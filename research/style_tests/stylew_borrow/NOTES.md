@@ -259,6 +259,100 @@ Only these changed (hook window = r11 render):
 | old 2D kit gun cues | - | dropped in the borrow windows ("fire" 760.44, "impact" 760.94); the locked kit files and check_sound_lock untouched (SOUND LOCK OK) |
 | loudness | -14 LUFS | -14.0 LUFS, peaks -2.9 dBFS (limiter -3 dBFS) |
 
+## r21 stills (critics on r20: placement right, punch lost; owner: aim each shot at its target) -> `sheet_smoke3d_r21.jpg` (r15 | r20 | r21)
+- r15's effects back where the engine had no better one (pending smoke3d, bwgl.mjs): the r15 shot lists are no longer emptied, so its flash layer
+  draws the musket tongues, the cannon fireball (~110 x 60 px, frames 1039 / 1040 at 100 / 60 %) and the muzzle dust ring on the logged frames,
+  and its burst pass the white jets (cap 0.8, grey by 0.9 s); its musket haze and cannon cloud are filtered out of its particle list (the roof soot
+  stays). The engine keeps the haze (per muzzle, ~20 px ahead, gone by ~5 s) and the cannon cloud; its own cannon flash is off (flash 0).
+- Cannon cloud: the engine's lit `billow` look, size 2.1, grey tint 0.70, puff alpha 0.42, windK 1.0, 30 m/s from the fort through the gun,
+  composited with the boxes cut out at cap 0.75 + soft knee: grey-white, lumpy, see-through edges, stretching up-right. Measured (local stills
+  vs `smoke3dhide`): centre 32 / 37 / 49 px from the gun box at +2 / +3 / +5 s, 99 x 116 -> 153 x 176 -> 165 x 185 px at +1 / +3 / +5 s, the
+  gun box 100 % visible, the house contrast loss 0 % (+0 .. +5 s).
+- Auto-aim (owner): `window.BW_AIM` in borrow.js (pending `autoaim`: unit positions from their start + every B.move); bwgl re-aims every shot
+  logged without an explicit aim (the default aim) at the declared target / the nearest enemy box; m3f drops its one-direction aim in --smoke3d
+  builds. Debug copy (`--var smoke3ddebug=1`): magenta arrows from each muzzle: the shooters left of FRASER angle right, those right of it angle
+  left. Volleys: boxes 100 % visible, haze centroid +35-39 px from the blue box centres (2-6 px in front of the muzzles). LOCK.md 8 (d).
+- Opening seam (`tools/opening_seam_r21.py`; the dive re-rendered from frame 210): (a) the framing correction eased in over 7.0-8.4 s (fits from
+  frame 244, held before): vertical motion eases 4 -> 0.6 -> 4.9 px / frame, no reversal; (b) the scene's plate dissolves in over 8.0-8.3 s while
+  the dive's fades: a plate on screen the whole time; (c) "Nelson■ Ferry" (in r15 too): the wagon w1 ended ON the place label and greyed there
+  when hidden at ~9.2 s; test-bw-hook-a.js now stops it below the label (PP(1602, 1146)). The seam stills use a RunPod preview of the new hook
+  (8.0-9.6 s, A4000, ~$0.019, pods empty).
+- Local snapshots miss the fireball's 60 % second frame (r15's own canvas code, unchanged; the GPU render shows it: r15 / r20 frame 1040).
+
+## r21 share -> `stylew_borrow_test_r21_share.mp4` (r18 share + new windows; r18 audio stream-copied, byte-identical)
+- Windows: m3d 40.0-54.6 (`--smoke3d --var smoke3dimpoff=-46,10`), m3f 3.26-41.26 (`--smoke3d`), hook-a 8.0-17.8 (`--smoke3d`, wagon clear of
+  the label), hook-a0 17.5-17.8 (plain, for the crossfade). Splice `tools/splice_r21.py`: 210-257 seam frames (`opening_seam_r21.py`, rebuilt from
+  the final hook render), 258-525 new hook, 526-533 hook -> hook-b crossfade recomposed, 534-739 r18, 740-2301 m3d xfade m3f. 2302 frames, 76.733 s.
+- RENDER FAULT on the first full render (one A4000, 3 workers): a dark (26,20,16) blocky ellipse + bands (Chrome compositor checkerboarding:
+  page background where map tiles were not painted, only around repainted overlays) on 1332 of 2302 share frames, periodic (~20-40 frames on,
+  ~10 off) in all three smoke3d windows; hook-a0 (no smoke3d), the 48-frame hook preview, r18 and r20 clean. Not data-driven: m3d (0 musket
+  shots, 1 cannon) went dark from 40.37 s, long before its shot. A 90-frame GPU bisect (m3d 40.0-43.0: as-is / smoke3dhide / no smoke3d) was
+  clean in all three, the as-is control included, so it is render-state dependent, not the scene code. Re-rendered with WORKERS=2 (A5000 secure):
+  0 dark frames. Gate for every later smoke3d render: the dark-patch detector (share of centre pixels within 4 of (26,20,16) > 15 %) must find 0.
+- Checks on the share: guard flash onsets 450 / 457 / 461 / 482 / 488 / 496 (new bright warm pixels vs the previous frame); cannon fireball
+  on 1039 (excess luma at the gun 601k) and 1040 (446k = 0.74 of 1039, the 60 % hold plus the white burst), gone on 1041; volley onsets 1901 and 1997.
+- RunPod: ~$0.019 preview + ~$0.031 first render + ~$0.0075 bisect + ~$0.058 re-render = ~$0.115; every pod terminated, pods list empty.
+
+## r22 share (LAST round; critics on r21: A 8.5 / 8.5 "with the seam fix, YES", B 9 YES) -> `stylew_borrow_test_r22_share.mp4`
+Only the four fixes; base = the r21 share (its audio stream-copied, md5 38668bd8... = r18 = r21). `tools/splice_r22.py`.
+1. Plate hand-off (8.0-8.3 s, two plates): the dive's date plaque (214x54 at 63,68) is moved/scaled in the page onto r15's plate box
+   (300x85 at 63,68, ~310x95 with its frame) over 7.3-7.95 s, warp-compensated so it lands on the box after the seam warp
+   (`tools/plate_track_r22.py` -> `dive_v6copy/plate_track_r22.json`, read via frames18.mjs PLQ=; measured on the seam frames 238-251:
+   (63-64, 68-71)-(363, 153-157)); with the track the plaque no longer fades (r15's plate dissolves in over the same box, 8.0-8.3 s).
+2. Wagon sliver (~9.0 s, hook-a): w2 stops beside w1 (PP 1636,1146), both fade out over T_THERE-0.25 .. -0.05 (was hideU 0.4 s from
+   T_THERE+0.1, fading dark at the frame edge); hook-a re-rendered 8.0-10.0 s. Dive wagons fade out before their box comes within
+   40 px of a frame edge. Lowest red box edge in share 190-290: y 1011 (69 px inside).
+3. Red markers in the white-out (6.7-6.9 s): unit boxes hidden while under cloud / white-out until the camera is out (7.5 s);
+   share frames 200-224: 0 red pixels. Dive re-rendered 180-259 (local, 1280x720); frames 180-209 eased onto r18's levels (+2-3).
+4. Cannon cloud: 5 lobes (one engine puff each: [u px downwind, v px across, delay, size] in `smoke3dlobes`; size 1.2, alpha 0.75
+   under the 0.75 cap, the CW world's sun / shade colours set to (225,223,218) / (120,124,132) over the lobe tint); the egg = --var
+   smoke3degg=1. Stills: 3-6 lobes ~30-45 px radius, centred 38 px from the gun at +1 s, drifting away from the fort as r21; composite
+   tops ~(181,182,166), undersides ~(111,113,96) over the green (alpha-capped); house contrast loss 0 % at +1..+4 s. m3d re-rendered
+   40.0-54.6 + m3f 3.26-3.6 (its crossfade frames) on one RTX A5000 SECURE, WORKERS=2.
+- Checks on the share: dark-frame detector 0 / 2302 (and 0 on each window); guard flash onsets 450 / 457 / 461 / 482 / 488 / 496;
+  fireball 1039 + 1040 (0.71 of 1039), gone 1041; volley onsets 1901 / 1997; 7.4-9.3 s viewed at 25 fps: one plate, no sliver, no
+  marker in the white-out; joins vs r21 (mean |diff|): 180 2.6, 299 2.3, 1170 2.0. RunPod ~$0.022, pods list empty.
+
+## r20 share -> `stylew_borrow_test_r20_share.mp4` (76.733 s, 2302 frames; r18 audio stream-copied, identical; -14.0 LUFS, -1.9 dBTP)
+- RunPod, 3 pods (A4000 / A4000 / A5000, all terminated, pods list empty): ~$0.035 + $0.032 + $0.038 = ~$0.105. Builds: m3d `--smoke3d --var
+  smoke3dimpoff=-46,10`, m3f + hook-a `--smoke3d`, hook-a0 = the locked hook (crossfade only).
+- Render check fixes (found on the first splice: the guard had NO visible flash): the flashes now live in their own engine world drawn straight
+  to the canvas (not capped, not cut out: the guard's muzzles sit at the red box), 18 px out along the aim, quads 80 / 160 px (visible core
+  ~35 px + halo ~70 px), and on the shot's frame (time rounded to the frame start, as r15: the engine waited one frame for a shot 0.3 ms after
+  a frame start). m3f + hook re-rendered; m3d reused (no muskets).
+- Splice (`tools/splice_r20.py`): share 234-257 = the opening seam frames (`opening_seam_r20.py`), 405-533 the new hook (+ the recomposed
+  hook -> hook-b crossfade), 740-2301 new m3d xfaded into new m3f.
+- Guard flash check (every frame 448-500, new bright warm pixels vs the previous frame): flash onsets at frames 450, 457, 461, 482, 488, 496 =
+  the six shot sounds (15.000, 15.233, 15.367, 16.067, 16.267, 16.533 s) and the same frames as r15; each a visible burst (~530-570 px).
+  Volleys 63.37 / 66.56: the r20 onsets fall on the same frames as r15's ripple. Seams: no step at 234 / 258 (the dive camera settling into
+  the crossfade), 405 / 526-534 / 740 / 1162-1170 as r19.
+
+## r20 stills (critic A 6.5 / owner "why did you push the smoke of the gun to the house?" + critic B 7.5) -> `sheet_smoke3d_r20.jpg` (r15 | r19 | r20), `sheet_seam_r20.jpg`
+- The engine's smoke code kept (fx.smokeLine / fx.cannon / fx.flash, film units, our camera / Z); source, direction and scale fixed for black
+  powder (bwgl.mjs smoke3d pending region rewritten; build `--smoke3d`, m3d also `--var smoke3dimpoff=-46,10`):
+  - muskets (PPU 60): per logged shot (the audio's list) a jet smokeLine at its muzzle (4 puffs thrown ~45-105 px, mean 75, along the aim,
+    life ~1 s) + a haze smokeLine (3 puffs ~20 px in front, life 4.2 x 0.75-1.25 -> gone by ~5 s) + one flash ON its time (fx.flash: v8
+    colours, core ~40 px, halo ~85 px: r15 had core 8 + tongue 35 + glow 80). The engine draws no flashes of its own any more (critic B: the
+    guard's 16.067 / 16.267 / 16.533 flashes off the sound came from the engine's own ripple). Jets and haze in two engine worlds composited
+    like r15: jets cap 0.8, haze cap 0.40 + soft knee, unit boxes / tags / banners cut out. Composite converts the engine's linear output to
+    sRGB (rendered into a target the gm grey came out ~80 instead of ~150).
+  - cannon (PPU 60): fx.cannon size 1.2, jet x0.5/1.2 (~33-66 px toward the fort: the ring is ~126 px from the muzzle), in its own world whose
+    wind blows from the target through the gun (20 m/s x windK 0.6), composited with the boxes cut out (cap 0.9); impact = a short dark dust
+    smokeLine (6 puffs, alpha 0.45, life ~1.2 s) + the engine's 0.08 s orange flash, in the fort yard west of the house.
+- Numbers (local stills vs the same build with `--var smoke3dhide=1`; `tools/measure_r20.py`):
+  - house contrast (std of luma, 150 x 110 crop on the walls; ref ~67): r15 loss 2-25 %, r19 50-81 % from +1 s (13.2 at the white flag),
+    r20 0 % at +0 / +0.5 / +0.6 / +1 / +1.5 / +2 / white flag 53.1 / +3 / +5 / +8 s.
+  - gun cloud (r20): centre 40-47 px from the gun box centre (the muzzle side), equivalent radius 55 (+0.5) -> 78 (+3) px, drifts ~7 px/s to
+    the upper right (+3 -> +5 s, relative to the gun box; the camera moves after 53.3), faded to ~45 % by +8 s; the gun box 100 % visible.
+  - impact (r20): 15-21 x 21-32 px, visible +0.6 to +1.5 s, gone by +2.0 s.
+  - volley 1 (r15 / r19 / r20): min box visibility blue 88-97 / 20-64 / 100 %, red 90-98 / 28-46 / 100 %; haze centroid +32-47 / -47-+11 /
+    +35-42 px from the blue box centres = r20 +2-9 px in front of the muzzle line (the flashes sit 33 px below the box centres).
+- Opening seam (critic B: two 1780 plates, two Nelson's Ferry labels, a doubled wagon marker and river at 8.45-8.55 s): dive_v6copy/index.html
+  fades its own plaque, place label and wagons out over 8.0-8.3 s; frames 234-258 re-rendered locally (frames18.mjs, 1280 x 720);
+  `tools/opening_seam_r20.py` warps each dive frame onto r15's framing (ECC affine, scale ~0.99-0.97, shift ~+23-32, +15-38 px; eased in
+  8.0-8.4 s; grey difference to r15 15 -> 12) and redoes the 8.4-8.6 crossfade. No doubles left; ~0.3 s with no plate before r15's.
+- The hook guard (night) cannot be snapshotted locally (times out with and without the flag): its flashes are the same per-shot code.
+
 ## r19 share -> `stylew_borrow_test_r19_share.mp4` (76.733 s, 2302 frames, r18 audio stream-copied: identical; -14.0 LUFS, -1.9 dBTP)
 - Coordinator: muskets at PPU 150 (the film's smoke-to-box ratio); the cannon alone at PPU 110 (`--var smoke3dcanppu=110`: a second film-unit
   engine world for the gun, seed 1518) so the fort and the white flag stay readable; the impact in the fort yard (`smoke3dimpoff=-46,10`) at
