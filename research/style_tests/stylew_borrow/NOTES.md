@@ -293,6 +293,26 @@ Only these changed (hook window = r11 render):
   on 1039 (excess luma at the gun 601k) and 1040 (446k = 0.74 of 1039, the 60 % hold plus the white burst), gone on 1041; volley onsets 1901 and 1997.
 - RunPod: ~$0.019 preview + ~$0.031 first render + ~$0.0075 bisect + ~$0.058 re-render = ~$0.115; every pod terminated, pods list empty.
 
+## r22 share (LAST round; critics on r21: A 8.5 / 8.5 "with the seam fix, YES", B 9 YES) -> `stylew_borrow_test_r22_share.mp4`
+Only the four fixes; base = the r21 share (its audio stream-copied, md5 38668bd8... = r18 = r21). `tools/splice_r22.py`.
+1. Plate hand-off (8.0-8.3 s, two plates): the dive's date plaque (214x54 at 63,68) is moved/scaled in the page onto r15's plate box
+   (300x85 at 63,68, ~310x95 with its frame) over 7.3-7.95 s, warp-compensated so it lands on the box after the seam warp
+   (`tools/plate_track_r22.py` -> `dive_v6copy/plate_track_r22.json`, read via frames18.mjs PLQ=; measured on the seam frames 238-251:
+   (63-64, 68-71)-(363, 153-157)); with the track the plaque no longer fades (r15's plate dissolves in over the same box, 8.0-8.3 s).
+2. Wagon sliver (~9.0 s, hook-a): w2 stops beside w1 (PP 1636,1146), both fade out over T_THERE-0.25 .. -0.05 (was hideU 0.4 s from
+   T_THERE+0.1, fading dark at the frame edge); hook-a re-rendered 8.0-10.0 s. Dive wagons fade out before their box comes within
+   40 px of a frame edge. Lowest red box edge in share 190-290: y 1011 (69 px inside).
+3. Red markers in the white-out (6.7-6.9 s): unit boxes hidden while under cloud / white-out until the camera is out (7.5 s);
+   share frames 200-224: 0 red pixels. Dive re-rendered 180-259 (local, 1280x720); frames 180-209 eased onto r18's levels (+2-3).
+4. Cannon cloud: 5 lobes (one engine puff each: [u px downwind, v px across, delay, size] in `smoke3dlobes`; size 1.2, alpha 0.75
+   under the 0.75 cap, the CW world's sun / shade colours set to (225,223,218) / (120,124,132) over the lobe tint); the egg = --var
+   smoke3degg=1. Stills: 3-6 lobes ~30-45 px radius, centred 38 px from the gun at +1 s, drifting away from the fort as r21; composite
+   tops ~(181,182,166), undersides ~(111,113,96) over the green (alpha-capped); house contrast loss 0 % at +1..+4 s. m3d re-rendered
+   40.0-54.6 + m3f 3.26-3.6 (its crossfade frames) on one RTX A5000 SECURE, WORKERS=2.
+- Checks on the share: dark-frame detector 0 / 2302 (and 0 on each window); guard flash onsets 450 / 457 / 461 / 482 / 488 / 496;
+  fireball 1039 + 1040 (0.71 of 1039), gone 1041; volley onsets 1901 / 1997; 7.4-9.3 s viewed at 25 fps: one plate, no sliver, no
+  marker in the white-out; joins vs r21 (mean |diff|): 180 2.6, 299 2.3, 1170 2.0. RunPod ~$0.022, pods list empty.
+
 ## r20 share -> `stylew_borrow_test_r20_share.mp4` (76.733 s, 2302 frames; r18 audio stream-copied, identical; -14.0 LUFS, -1.9 dBTP)
 - RunPod, 3 pods (A4000 / A4000 / A5000, all terminated, pods list empty): ~$0.035 + $0.032 + $0.038 = ~$0.105. Builds: m3d `--smoke3d --var
   smoke3dimpoff=-46,10`, m3f + hook-a `--smoke3d`, hook-a0 = the locked hook (crossfade only).

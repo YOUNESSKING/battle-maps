@@ -277,6 +277,8 @@ else {
     const MJ = mk3(Z, 1517, [20, -7]), MH = mk3(Z, 1519, [20, -7]), MF = mk3(Z, 1520, [20, -7]);   // MF: the flashes, drawn straight to the canvas (r15 drew them on their own layer: never capped, never cut out)
     const CN3 = C.vcannon || [], g0 = CN3[0], wdir = g0 ? (() => { const dx = g0[1] - g0[6], dz = g0[2] - g0[7], l = Math.hypot(dx, dz) || 1; return [30 * dx / l, 30 * dz / l]; })() : [20, -7];   // r21: 30 m/s (the cloud stretches downwind, away from the fort)
     const CW = mk3(Zc, 1518, wdir);
+    const LOB = GV3.smoke3degg ? null : JSON.parse(GV3.smoke3dlobes || "[[0,0,0,1],[34,-24,0.04,0.9],[30,26,0.07,0.95],[70,2,0.1,0.85],[-24,6,0.02,0.8]]");   // r22 lobes [u px, v px, delay s, size k]
+    const LS = +GV3.smoke3dlobesize || 1.2, LJ = +GV3.smoke3dlobejet || 0.04, LT = +GV3.smoke3dlobetint || 0.8, LA = +GV3.smoke3dlobealpha || 0.75;   // lobe puff alpha (the comp caps the cloud at 0.75)
     const IO = String(GV3.smoke3dimpoff || "0,0").split(",").map(Number);
     // per-muzzle emitter: a 1 map-px line at the muzzle; rate set so the engine spawns exactly n puffs in [t, t + dt]
     const emit = (w, x, z, ax, az, t, n, dt, o) => { const l = Math.hypot(ax - x, az - z) || 1, ux = (ax - x) / l, uz = (az - z) / l, Lu = 1 / w.Zs;
@@ -288,11 +290,18 @@ else {
     for (const [ts, x, z, ax, az, ti, tx, tz] of CN3) { const l = Math.hypot(ax - x, az - z) || 1;
       const CS = +GV3.smoke3dcansize || 2.1, CL = GV3.smoke3dcanlook || "billow";   // r21: the lit billow look (white tops, shaded undersides), size 2.1: ~100-190 px, centred <= 41 px from the gun (--var to try others); the engine's own flash off (flash 0): r15's fireball is drawn
       const CA = +GV3.smoke3dcanalpha || 0.42, CT = +GV3.smoke3dcantint || 0.70;   // r21 (coordinator: r15's grey-white, see-through-edged cloud, not a white ball): grey tint, lower puff alpha, more drift
-      CW.fx.cannon(CW.W(x, z, 0.05), ts, { size: CS, look: CL, jet: 0.5 / CS, flash: 0, alpha: CA, tint: [CT, CT, CT + 0.02], windK: 1.0, dir: [(ax - x) / l, (az - z) / l] });
+      if (!LOB) CW.fx.cannon(CW.W(x, z, 0.05), ts, { size: CS, look: CL, jet: 0.5 / CS, flash: 0, alpha: CA, tint: [CT, CT, CT + 0.02], windK: 1.0, dir: [(ax - x) / l, (az - z) / l] });
+      // r22 (critic A on r21: "a smooth grey egg"): the cloud as 5 lobes (one engine puff each, its own small jet) on a downwind cluster: lobe
+      // offsets in screen px (u = downwind = away from the fort, v = across), delay s, size factor; the egg = --var smoke3degg=1
+      else { const wl = Math.hypot(wdir[0], wdir[1]) || 1, ux = wdir[0] / wl, uz = wdir[1] / wl;
+        LOB.forEach(([u, v, dl, k], i) => CW.fx.cannon(CW.W(x + (ux * u - uz * v) * KK, z + (uz * u + ux * v) * KK, 0.05), ts + dl, { size: LS * k, look: CL, puffs: 1, dust: i ? 0 : 4, jet: LJ, flash: 0,
+          alpha: LA, tint: [LT, LT, LT], windK: 1.0, dir: [(ax - x) / l, (az - z) / l] })); }
       if (ti >= 0) { const ix = tx + IO[0], iz = tz + IO[1];
         emit(CW, ix, iz, ix + (ax - x) / l, iz + (az - z) / l, ts + ti, 6, 0.06, { look: "gm", tint: [0.25, 0.22, 0.18], size: 0.45, alpha: 0.45, life: 1.2, muzzle: MUZ(10, Zc), height: 0.3, windK: 0.2 });
         CW.fx.flash(CW.W(ix, iz, 0.03), ts + ti, { size: 0.35, life: 0.08, color: [1.2, 0.55, 0.16], alpha: 0.8 }); } }
     [MJ, MH, MF, CW].forEach((w) => w.fx.setNight(V3.night ? 1 : 0));
+    // r22 lobe light: the gun cloud's own sun / shade colours = the targets (tops sRGB (225,223,218), undersides (120,124,132)) / the lobe tint (linear)
+    if (LOB && !V3.night) { const un = CW.fx.batch.material.uniforms, li = (c) => Math.pow(c / 255, 2.2) / LT; un.uSunCol.value.setRGB(li(225), li(223), li(218)); un.uShadeCol.value.setRGB(li(120), li(124), li(132)); }
     // the r15 composite (copied: alpha cap + soft knee + box / tag / banner cut-outs) for the musket worlds
     const RT3 = new THREE.WebGLRenderTarget(1280, 720, { type: THREE.HalfFloatType, depthBuffer: false }), NR = 24, rc3 = Array.from({ length: NR }, () => new THREE.Vector4(-1, -1, -1, -1)), rm3 = new Float32Array(NR);
     const cmp3 = new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,

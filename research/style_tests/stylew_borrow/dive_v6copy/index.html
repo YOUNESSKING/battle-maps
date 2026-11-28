@@ -256,6 +256,8 @@ function drawOurs(t) {
     const p = o.path ? o.path(t) : o.p; if (a <= 0.002) { o.e.style.opacity = "0"; continue; }
     const s = world.projectMap(p[0], p[1], 0.05); if (!s.visible) { o.e.style.opacity = "0"; continue; }
     a *= 1 - 0.9 * fx.cloudAlphaAt(s.x, s.y);
+    if (o.path && t > 6.0) a *= clamp(Math.min(Math.min(s.x, 1280 - s.x) - 40, Math.min(s.y, 720 - s.y) - 37.4) / 8);   // r22 (critics: slivers at the frame edge): a wagon leaves before its box comes within 40 output px of an edge
+    if (o.e.className === "ub" && t > 6.0) a *= 1 - sstep(0.04, 0.25, Math.max(t < 7.5 ? fx.cloudAlphaAt(s.x, s.y) : 0, whiteAt(tv(t))));   // (the cloud counts only until the camera is out at 7.5 s: no blinking afterwards)   // r22 (critic B on r21: red markers showing through the white-out at 6.7-6.9 s): unit boxes stay hidden until the camera is out of the cloud
     if (o.handoff) a *= 1 - sstep(HO[0], HO[1], t);   // r20 (critic B: two plates / labels / wagons in the 8.4-8.6 crossfade): the dive's own overlays leave before the hand-off   // under a cloud: dimmed by its alpha there (v6 does this for its pinned names)
     const dy = o.drop ? -40 * (1 - sstep(o.t0, o.t0 + 0.3, t)) : 0, sc = o.stamp ? 1 + 0.6 * (1 - sstep(o.t0, o.t0 + 0.18, t)) : 1;
     o.e.style.transform = `translate(${s.x.toFixed(1)}px,${(s.y + dy).toFixed(1)}px) translate(-50%,-50%) scale(${sc.toFixed(3)})`; o.e.style.opacity = a.toFixed(3); }
@@ -270,7 +272,12 @@ O.plaque.date(TT.T_DATE + 0.05, { month: "1780" });
 O.film.grade(tO(DV.deck), "none", 0.5 * TA); O.film.grade(tO(DV.emerge), "day", 0.8 * TA);
 
 window.__draw = (t) => {
-  { const ho = (1 - sstep(HO[0], HO[1], t)).toFixed(3); document.querySelectorAll("#ov .plq > *").forEach((c) => { c.style.opacity = ho; }); }   // r20: the dive's pocket-watch / date plaque too (its children: the overlay animates the plaque's own opacity)
+  { const ho = (window.PLQT ? 1 : 1 - sstep(HO[0], HO[1], t)).toFixed(3);   // r22: with the plate track the plaque stays on (r15's plate dissolves in over the same box: fading both let the map show through)
+  document.querySelectorAll("#ov .plq > *").forEach((c) => { c.style.opacity = ho; }); }
+  { const pe = document.querySelector("#ov .plq.pdate"), q = window.PLQT && window.PLQT[Math.round(t * 30)];   // r22 (critics on r21: two plates in the 8.0-8.3 hand-off): the date plaque grows / slides onto r15's plate box (track from tools/plate_track_r22.py, warp-compensated)
+    if (pe && q) { pe.style.transform = ""; const r = pe.getBoundingClientRect(), rx = r.left * 1.5, ry = r.top * 1.5, [dx, dy, sx, sy, qx, qy] = q; pe.dataset.r22 = "1";
+      pe.style.transformOrigin = "0 0"; pe.style.transform = `translate(${(qx + (rx - dx) * sx - rx).toFixed(2)}px,${(qy + (ry - dy) * sy - ry).toFixed(2)}px) scale(${sx.toFixed(4)},${sy.toFixed(4)})`; }
+    else if (pe && pe.dataset.r22) { pe.style.transform = ""; delete pe.dataset.r22; } }   // r20: the dive's pocket-watch / date plaque too (its children: the overlay animates the plaque's own opacity)
   const v = tv(t);
   gradeAt(v);
   O.film.set({ grain: lerp(0.04, 0.03, sstep(DV.full - 0.3, DV.wIn, v) * (1 - sstep(DV.emerge, DV.clear, v))).toFixed(3) });

@@ -7,6 +7,7 @@ const exe = fs.readdirSync("/root/.cache/hyperframes/chrome/chrome-headless-shel
 const b = await puppeteer.launch({ executablePath: exe, args: ["--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 const p = await b.newPage(); await p.setViewport({ width: +(process.env.VW || 1920), height: +(process.env.VH || 1080) });
 await p.evaluateOnNewDocument(() => {  });
+if (process.env.PLQ) await p.evaluateOnNewDocument((j) => { window.PLQT = JSON.parse(j); }, fs.readFileSync(process.env.PLQ, "utf8"));   // r22: the date plaque track
 p.on("pageerror", (e) => console.log("pageerror:", e.message));
 await p.goto(`http://localhost:${srv.address().port}/`, { waitUntil: "load", timeout: 180000 });
 await p.evaluate(async () => { await document.fonts.ready; const br = window.__hf && window.__hf.buildReady ? Object.values(window.__hf.buildReady) : []; await Promise.all(br); });
