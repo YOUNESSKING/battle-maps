@@ -19,7 +19,7 @@
    "path": "marion/kit/js/borrow.js",
    "mode": "sections",
    "what": "the BW module: BW.LOCK (v2), named blocks, auto-aim, plaque, key, ledger, gold title, shots, effect of fire, cannon (superseded CSS clouds unhashed)",
-   "sha256": "847263a4544a48c5012f86f3430b5fe72f0a49c67c09719faf8d4afe13c6cd7c",
+   "sha256": "8616977cba566e5e4d0fb0500c6ef0abe1d0f24acb08c9236671dbb83f7b3011",
    "pending": {
     "clouds": "cea642b2695555ffe122b98dddfdea09ed94abc335bbe7490b96a5b1806d7399"
    }
@@ -783,7 +783,7 @@
    "path": "research/look_lock_stylew/golden/golden.json",
    "mode": "file",
    "what": "golden reference (r22 / local)",
-   "sha256": "720e67c3a9f668edca8901b3f5c960cdbb96d1935f76b596bdc6a0944d03cad4"
+   "sha256": "75298a38a97c915563458ac56e5382e3750af4a8a6b1dd13c6de578668ea2c4d"
   },
   {
    "path": "research/look_lock_stylew/golden/guard_flash1_crop.png",
@@ -852,10 +852,58 @@
    "sha256": "a99b2573a2eef9cc26a54deb97eb443a235e712b522c32a05db3d32f3fa1024b"
   },
   {
+   "path": "research/look_lock_stylew/golden/local/dive_1s0.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "a2f42c7975ffbe6a139188f7a2461a46a21e5225066de30273c69024f2532530"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/dive_4s0.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "a0a7c714811388635412cbe26e95c53998740c318a8d0004567cdde674c52757"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/dive_5s9.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "0dff1ac4a14d88528ca6d60163e1803e226d63132450abc1f6b151da56d8f8a0"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/dive_6s3.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "d4836c3b24ee9ab8d025ba69acc2ab884ed633f2b917204a2cefa95165323ead"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/dive_6s6.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "b1d1b282b52803838b96a3f50cb8f7d14eff73a8e28fef9aeaa022549537c2b0"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/dive_7s0.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "beba00c8966b0cf2b26ce646942d7964526e587dce8881ce7cbb02cd1afb385b"
+  },
+  {
    "path": "research/look_lock_stylew/golden/local/focus_circle.png",
    "mode": "file",
    "what": "golden reference (r22 / local)",
    "sha256": "bf00be2eee6e2832e7a540923e7f91aa5340aa131bbf8bf105466c631e4b5ab4"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/guard_flash1.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "beef998f3ffe65f753d566fe4ab2ea1224eee762d4abb85d119aeb09f098852e"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/guard_flash2.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "b396dccfb0c9076651d6ebc39b929115c3824e1488f704b51cb4cb24b5c0ae88"
   },
   {
    "path": "research/look_lock_stylew/golden/local/haze_5s.png",
@@ -1318,6 +1366,19 @@
   "local_ref": {
    "px6": 0.5,
    "p995": 6.0
+  },
+  "local-dive": {
+   "ssim": 0.9,
+   "dmean": 5.0,
+   "dpct": 14.0,
+   "d40": 1.0,
+   "full": {
+    "ssim": 0.9,
+    "dmean": 5.0,
+    "dpct": 14.0,
+    "d40": 1.0
+   },
+   "note": "the dive rendered locally vs r22: worst observed ssim 0.929 (6.3 s), colour 3.9; r22's dive frames 0-179 are the r18 render re-encoded through every later splice (5 x264 generations), 180-209 eased +2-3 levels; tier 2 (golden/local) is the drift check"
   }
  }
 }

@@ -314,7 +314,9 @@ const BW = (() => {
   { const prev = tl.eventCallback("onUpdate"); tl.eventCallback("onUpdate", function () { if (prev) prev.apply(this, arguments); drive(); }); }   // again after every child tween rendered (ledger rows grow: the frame follows)
   const finish = () => { const px = SHOTS.map(([t, x, y]) => { tl.seek(t, false); const wx = gsap.getProperty(WORLD, "x"), ws = gsap.getProperty(WORLD, "scaleX"), wy = gsap.getProperty(WORLD, "y");
       return [t, +(wx + x * ws).toFixed(1), +(wy + y * ws).toFixed(1)]; });
-    document.documentElement.setAttribute("data-shots", JSON.stringify(px)); tl.seek(0, false); drive(); };
+    const cn = ((window.BWGL_CFG || {}).vcannon || []).map(([t, x, y]) => { tl.seek(t, false); const wx = gsap.getProperty(WORLD, "x"), ws = gsap.getProperty(WORLD, "scaleX"), wy = gsap.getProperty(WORLD, "y");
+      return [t, +(wx + x * ws).toFixed(1), +(wy + y * ws).toFixed(1)]; });   // lock v2: the cannon flashes too (look-lock tools/make_shots.py -> the --mp4 flash-sync check)
+    document.documentElement.setAttribute("data-shots", JSON.stringify(px)); document.documentElement.setAttribute("data-cannon", JSON.stringify(cn)); tl.seek(0, false); drive(); };
   return { O, TS, gl, smokeGL, LOCK, smoke, capBox, musketVolley, musketShot, goldSlam, goldTitle, soot, date, note, dateNow, time, rowParts, legend, row, gold, clouds, shot, volley, hit, wipe, rout, captured, dip, cannon, shake, tilt, finish, WR, sstep, lerp, clamp };
 })();
 window.BW = BW;

@@ -161,6 +161,7 @@ LINT_ERR = [
     (r"\bBW\.LOCK\b[^\n;]*?(?<![=!<>])=(?!=)", "changes BW.LOCK in a scene"),
     (r"\.gmo\b", "restyles the GM overlay (plaque / key / ledger / timeline) in a scene"),
     (r"\bBW\.smokeGL\(|\bsmoke\s*:\s*\[", "the r4 smoke curtains (not part of the approved look)"),
+    (r"\bGD\.var\.[\w$]+\s*=(?!=)|\bGD\.var\[[^\]]+\]\s*=(?!=)", "a scene sets a build variable (GD.var): look switches / smoke3d tuning are build-time and locked"),
 ]
 SUPERSEDED = [   # lock v2: errors in film scenes, warnings in the reference test scenes (REF_SCENES)
     (r"\bdive\s*:|\bdiveOff\s*:|\bstratus\s*:", "the r13g cloud dive is FORBIDDEN (lock v2: the opening is the v6 dive block, dive_v6copy)"),
@@ -241,13 +242,31 @@ def judge(r, T):
     return bad
 
 
-def frames_local(L, only, work):
+def frames_dive(L, only, work):
+    """the opening dive (dive_v6copy) rendered locally with frames18.mjs (SwiftShader, 1280 x 720, the r22 plate track), lanczos to 1080p.
+    r22's own dive frames are these local renders (frames 180-209 eased +2-3 levels in the splice; 210+ go through the seam warp)."""
+    from PIL import Image
+    G = json.load(open(os.path.join(GOLD, "golden.json")))["frames"]; G = [g for g in G if (not only or g["id"] in only) and g.get("compare") == "local-dive"]
+    D = os.path.join(REPO, "research/style_tests/stylew_borrow/dive_v6copy"); out = os.path.join(work, "dive"); os.makedirs(out, exist_ok=True); res = []
+    if G: subprocess.run(["python3", "tools/make_assets.py", "films/marion_r22.json"], cwd=D, check=True, capture_output=True)
+    for g in G:
+        n = g["frame"]; f = os.path.join(out, f"f{n:04d}.jpg")
+        for k in range(2):
+            env = dict(os.environ, VW="1280", VH="720", N0=str(n), N1=str(n + 1), PLQ=os.path.join(D, "plate_track_r22.json"))
+            subprocess.run(["node", os.path.join(D, "tools/frames18.mjs"), D, out], env=env, capture_output=True, timeout=1500)
+            if os.path.exists(f): break
+        if os.path.exists(f): p = os.path.join(out, f"{g['id']}.png"); Image.open(f).convert("RGB").resize((1920, 1080), Image.LANCZOS).save(p); res.append((g, p))
+        else: res.append((g, None))
+    return res
+
+
+def frames_local(L, only, work, looktest=False):
     G = json.load(open(os.path.join(GOLD, "golden.json")))["frames"]; G = [g for g in G if (not only or g["id"] in only) and g.get("compare") == "local"]
     os.makedirs(work, exist_ok=True); M = os.path.join(REPO, "marion"); shots = {}
     subprocess.run(["python3", "kit/make_kit.py"], cwd=M, check=True, capture_output=True)
     for src in sorted({g["scene"] for g in G}):
         b = next(g["build"] for g in G if g["scene"] == src); sc = "looklock-" + src   # a throwaway copy: the real test scene folders stay untouched
-        r = subprocess.run(["python3", "kit/build_scene.py", sc] + b.split() + ["--src", src, "--borrow"], cwd=M, capture_output=True, text=True)
+        r = subprocess.run(["python3", "kit/build_scene.py", sc] + b.split() + ["--src", src, "--borrow"] + (["--look-test"] if looktest else []), cwd=M, capture_output=True, text=True)
         if r.returncode or "SYNTAX ERROR" in r.stdout: raise SystemExit(f"build {src} failed:\n{r.stdout[-800:]}{r.stderr[-800:]}")
         lo, nc = (any(g.get(k) for g in G if g["scene"] == src) for k in ("lores_clouds", "no_clouds"))
         if lo or nc:   # the PENDING clouds (not tested): low resolution, or off where none is on screen, so SwiftShader stays inside the snapshot timeout
@@ -281,7 +300,8 @@ def check_frames(L, pairs, kind, save_refs=False):
     for g, f in pairs:
         if not f: fails.append(f"{g['id']}: no frame rendered"); print(f"| {g['id']} | {g['block']} | - | - | - | - | - | NO FRAME |"); continue
         r = compare(f, os.path.join(GOLD, g["crop_png"]), g["crop"]); rf = compare(f, os.path.join(GOLD, g["full_png"]), None, (960, 540))
-        bad = judge(r, T) + [f"full {x}" for x in judge(rf, T["full"])]
+        Tg = L["frame_thresholds"].get("local-dive", T) if (g.get("compare") == "local-dive" and kind == "local") else T   # the dive: r22's dive frames went through up to 5 x264 generations (r18 -> r22 splices)
+        bad = judge(r, Tg) + [f"full {x}" for x in judge(rf, Tg["full"])]
         rp = os.path.join(GOLD, "local", g["id"] + ".png"); dr = None
         if save_refs:
             from PIL import Image
@@ -385,6 +405,7 @@ def main():
     ap.add_argument("--audio"); ap.add_argument("--cues", default="cannon=34.63,impact=35.13,volley=63.37,later=66.56"); ap.add_argument("--voice", default="40-44")
     ap.add_argument("--voice-dir"); ap.add_argument("--relock")
     ap.add_argument("--save-local-refs", action="store_true", help="OWNER RELOCK ONLY: store the local stills as golden/local/ references")
+    ap.add_argument("--look-test", action="store_true", help="--frames of an OWNER look test: build the changed look anyway (shows what moved)")
     ap.add_argument("--lint-dive", nargs="*", default=[]); ap.add_argument("--shots"); ap.add_argument("--film", action="store_true", help="--mp4 of a film: skip the golden frames (r22 layout only)")
     a = ap.parse_args(); L = json.load(open(LOCK))
     if a.relock: relock(L, a.relock); return 0
@@ -412,12 +433,14 @@ def main():
     only = set(filter(None, a.only.split(",")))
     work = a.work or tempfile.mkdtemp(prefix="looklock_", dir=os.environ.get("TMPDIR", "/tmp"))
     if a.mp4:
+        if not a.shots: print("WARNING: flash sync NOT checked (no --shots): make the shots file with tools/make_shots.py from the built scenes")
         fails = mp4_checks(a.mp4, json.load(open(a.shots)) if a.shots else [])
         for x in fails: print("MP4 FAIL:", x)
         print(f"render checks: {'FAIL' if fails else 'PASS'}"); bad |= bool(fails)
     if a.frames or (a.mp4 and not a.film):
-        pairs = frames_local(L, only, work) if a.frames else frames_mp4(L, a.mp4, only, work)
+        pairs = (frames_local(L, only, work, a.look_test) + frames_dive(L, only, work)) if a.frames else frames_mp4(L, a.mp4, only, work)
         fails = check_frames(L, pairs, "local" if a.frames else "mp4", a.save_local_refs and a.frames)
+        if a.look_test and a.frames: print("LOOK TEST (--look-test): the scenes were built with a changed look on purpose; this is NOT a film check")
         for x in fails: print("FRAMES FAIL:", x)
         print(f"frames vs golden ({len(pairs)}): {'FAIL' if fails else 'PASS'}  (stills in {work})"); bad |= bool(fails)
     if a.audio:
