@@ -16,7 +16,7 @@ const BW = (() => {
   const W = 1920, H = 1080, R0 = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sstep = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); }, lerp = (a, b, k) => a + (b - a) * k;
   // LOOK-LOCK begin presets (v1 = r15). Values copied unchanged from the approved test scenes (test-bw-m3f r15, test-bw-hook-a, test-bw-m3d).
-  const LOCK = Object.freeze({ v: 1,
+  const LOCK = Object.freeze({ v: 2,
     smoke: {   // -> BWGL_CFG.volley (bwgl.mjs)
       "musket.day": { jet: [60, 80], front: 20, cap: 0.4, a0: 0.36, haze: 1, burstCap: 0.8, burstLen: [60, 90], puffSpread: [0.05, 0.5], puffR: [16, 24], lumps: 0.45, life: 5.5, fade: 2.6, tau: 3,
         windAt: 0.8, shear: 0.8, stretch: 0.05, jetGrow: 1.3, jetWindAt: 0.8, greyAt: [0.4, 0.9], burstWhite: [235, 233, 228], burstGrey: [175, 178, 182], hazeGrey: [[140, 143, 147], [175, 178, 182]],
@@ -132,7 +132,7 @@ const BW = (() => {
     G.rig.style.opacity = (a * (1 - fly)).toFixed(3); G.shadow.style.opacity = "0";
     G.shadow.style.transform = `translate(${(-ry * 2).toFixed(1)}px,0) scale(${grow.toFixed(4)})`;
     if (G.subEl) G.subEl.style.opacity = (G.o.sub ? sstep(G.o.sub[1], G.o.sub[1] + 0.35, t) * (1 - fly) * (G.o.fly ? 1 : 1 - sstep(G.tOff, G.tOff + 0.35, t)) : 0).toFixed(3); } });
-  // LOOK-LOCK pending-begin clouds (NOT approved, owner 2026-11-28: the clouds + the opening dive are being redone)
+  // LOOK-LOCK pending-begin clouds (SUPERSEDED in lock v2: CSS sprite clouds, unused)
   // ================================================================== 6. clouds + the dive (v6 white cumulus, perspective sprites over the flat map)
   // cloud sprite: cauliflower lobes lit from the upper left (white tops, grey-blue undersides), soft eroded edges
   const cloudTex = (seed) => { const R = R0(seed), w = 520, h = 360, c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d");
@@ -182,7 +182,7 @@ const BW = (() => {
         c.sh.style.transform = `translate(${(gx + c.r * ws * 0.45 - shs).toFixed(1)}px,${(gy + c.r * ws * 0.3 - shs * 0.7).toFixed(1)}px) scale(${(2 * shs / 128).toFixed(4)},${(1.4 * shs / 128).toFixed(4)})`;
         c.sh.style.opacity = (a * 0.16 * (1 - sstep(0.4, 0.8, hs))).toFixed(3); } } });   // r2: no white veil (1a: no white flash)
   // LOOK-LOCK pending-end clouds
-  // LOOK-LOCK pending-begin autoaim
+  // LOOK-LOCK begin autoaim (lock v2 = r22: the default aim of every BW.musketShot / BW.musketVolley without `aim`)
   // r21 (owner 2026-11-28: "each firing unit finds its target and aims at it"): BW_AIM(t, x, y, targets?) -> the map point a muzzle at (x, y)
   // aims at, at time t: the nearest of `targets` (unit ids) if given, else the nearest ENEMY unit box (the other colour than the unit nearest the
   // muzzle = the shooter's own). Unit positions at t come from their start + every B.move (logged here; B.move itself is unchanged). The 3D layer
@@ -198,7 +198,7 @@ const BW = (() => {
     let cand = (targets || []).filter((id) => B.units[id]);
     if (!cand.length) { const own = all.reduce((b, id) => (b == null || d2(id) < d2(b) ? id : b), null); cand = own == null ? [] : all.filter((id) => redU(id) !== redU(own)); }
     const best = cand.reduce((b, id) => (b == null || d2(id) < d2(b) ? id : b), null); return best == null ? null : posAt(best, t); };
-  // LOOK-LOCK pending-end autoaim
+  // LOOK-LOCK end autoaim
   // ================================================================== 7. musket shots: one flash + one powder puff per shot, a "musket" cue per shot (flintlock stem)
   const SHOTS = [];
   // r8: one flintlock shot = a "musket" sound cue + an entry for the 3D layer, which draws the pan flash, the muzzle tongue, the glow, the sparks
@@ -288,7 +288,7 @@ const BW = (() => {
   // ================================================================== 7c. r9: a cannon shot (3D layer: fireball flash, glow, dust ring, smoke burst + heavy cloud, impact)
   // The sound stays the locked kit cue the scene already has (K.gun -> "fire" / K.impact -> "impact") on the flash frame; o.unit recoils.
   const cannon = (p, t, aim, o = {}) => { t = Math.ceil(t * 30 - 1e-6) / 30; gl({});
-    (window.BWGL_CFG.vcannon = window.BWGL_CFG.vcannon || []).push([+t.toFixed(4), p[0], p[1], aim[0], aim[1], o.impact ?? -1, o.target ? o.target[0] : aim[0], o.target ? o.target[1] : aim[1]]);
+    (window.BWGL_CFG.vcannon = window.BWGL_CFG.vcannon || []).push([+t.toFixed(4), p[0], p[1], aim[0], aim[1], o.impact ?? -1, o.target ? o.target[0] : aim[0], o.target ? o.target[1] : aim[1]].concat(o.impactOff ? [o.impactOff] : []));   // lock v2: o.impactOff [dx, dy] map px = the impact dust on open ground beside the target (content)
     if (o.unit && B.units[o.unit]) { const blk = B.units[o.unit].el.querySelector(".blk"), d = away(aim, p), r = o.recoil ?? 2.2;
       tl.to(blk, { x: d[0] * r, y: d[1] * r, duration: 0.05, ease: "power3.out" }, t); tl.to(blk, { x: 0, y: 0, duration: 0.9, ease: "power2.inOut" }, t + 0.12); }
     return O; };
@@ -314,7 +314,9 @@ const BW = (() => {
   { const prev = tl.eventCallback("onUpdate"); tl.eventCallback("onUpdate", function () { if (prev) prev.apply(this, arguments); drive(); }); }   // again after every child tween rendered (ledger rows grow: the frame follows)
   const finish = () => { const px = SHOTS.map(([t, x, y]) => { tl.seek(t, false); const wx = gsap.getProperty(WORLD, "x"), ws = gsap.getProperty(WORLD, "scaleX"), wy = gsap.getProperty(WORLD, "y");
       return [t, +(wx + x * ws).toFixed(1), +(wy + y * ws).toFixed(1)]; });
-    document.documentElement.setAttribute("data-shots", JSON.stringify(px)); tl.seek(0, false); drive(); };
+    const cn = ((window.BWGL_CFG || {}).vcannon || []).map(([t, x, y]) => { tl.seek(t, false); const wx = gsap.getProperty(WORLD, "x"), ws = gsap.getProperty(WORLD, "scaleX"), wy = gsap.getProperty(WORLD, "y");
+      return [t, +(wx + x * ws).toFixed(1), +(wy + y * ws).toFixed(1)]; });   // lock v2: the cannon flashes too (look-lock tools/make_shots.py -> the --mp4 flash-sync check)
+    document.documentElement.setAttribute("data-shots", JSON.stringify(px)); document.documentElement.setAttribute("data-cannon", JSON.stringify(cn)); tl.seek(0, false); drive(); };
   return { O, TS, gl, smokeGL, LOCK, smoke, capBox, musketVolley, musketShot, goldSlam, goldTitle, soot, date, note, dateNow, time, rowParts, legend, row, gold, clouds, shot, volley, hit, wipe, rout, captured, dip, cannon, shake, tilt, finish, WR, sstep, lerp, clamp };
 })();
 window.BW = BW;

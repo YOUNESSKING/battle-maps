@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1280, height=720">
-<title>Style W borrow r18: v6 dive copy</title>
+<title>Style W borrow: the opening dive (lock v2 = r22)</title>
 <!-- GM3D clip (EXPERIMENT, free of STYLE_LOCK): 3D world (world.js) + fx (fx.js) + GM overlay (overlay.js) + our Style W troops,
      all driven by ONE paused GSAP timeline. Composition 1280x720; the GM overlay is authored at 1920x1080 and scaled by 2/3. -->
 <script src="vendor/gsap.min.js"></script>
 <script src="overlay.js"></script>
 <script src="assets/world_data.js"></script>
 <script src="assets/pins.js"></script>
+<script src="assets/film.js"></script>   <!-- lock v2: the film's content (tools/make_assets.py films/<film>.json) -->
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 <style>
   @font-face { font-family: "CG"; font-weight: 600; src: url("assets/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
@@ -56,14 +57,15 @@
   window.__timelines = window.__timelines || {};
   window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
   window.__hf.buildReady.gm3dClip = new Promise((res) => { window.__clipBuilt = res; });
-  window.__clk = { t: 0 }; window.__draw = null; window.DUR = 9.2;
+  window.__clk = { t: 0 }; window.__draw = null; window.DUR = window.DIVE.dur;
   const tl = gsap.timeline({ paused: true });
   tl.to(window.__clk, { t: window.DUR, duration: window.DUR, ease: "none", onUpdate: () => { if (window.__draw) window.__draw(window.__clk.t); } }, 0);
   window.__timelines["main"] = tl; window.__tl = tl;
 </script>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="9.2" data-width="1280" data-height="720">
+<div id="root" data-composition-id="main" data-start="0" data-duration="9.2" data-width="1280" data-height="720">   <!-- data-duration = DIVE.dur (set below for other films) -->
+  <script>document.getElementById("root").dataset.duration = String(window.DIVE.dur);</script>
   <svg width="0" height="0" style="position:absolute"><filter id="gmgrade" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feComponentTransfer>
     <feFuncR type="table" tableValues="0 1"/><feFuncG type="table" tableValues="0 1"/><feFuncB type="table" tableValues="0 1"/></feComponentTransfer></filter></svg>
   <svg width="0" height="0" style="position:absolute"><filter id="r18m" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feComponentTransfer>
@@ -82,13 +84,13 @@
 import * as THREE from "three";
 import { initWorld } from "./world.js";
 import { createFX, loadCloudNoise } from "./fx.js";
-const T = window.T, tl = window.__tl, D = window.GM3D_DATA, PNS = window.PINS, TT = PNS.T;
+const T = window.T, tl = window.__tl, D = window.GM3D_DATA, FD = window.DIVE, SQ = FD.seam;   // FD = the film (content), SQ = its seam times (= its SW + the locked offsets)
 const W = 1280, H = 720, SC = 1.5;   // overlay space = 1.5 x canvas px
 const U = 1 / D.geo.mpu;             // world units per metre (as v6)
 const lerp = (a, b, k) => a + (b - a) * k, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const sstep = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
-// r18 retime (linear, v6's proportions kept): v6 SW 16.4 -> our SW 7.0, v6 land 19.75 -> our 8.4  =>  ours = TA * v6 + TB
-const TA = 1.4 / 3.35, TB = 7.0 - TA * 16.4, tv = (t) => (t - TB) / TA, tO = (v) => TA * v + TB;
+// r18 retime (linear, v6's proportions kept): v6 SW 16.4 -> the film's SW (r22: 7.0), v6 land 19.75 -> SW + landDur (r22: 8.4)  =>  ours = TA * v6 + TB
+const TA = FD.landDur / 3.35, TB = FD.sw - TA * 16.4, tv = (t) => (t - TB) / TA, tO = (v) => TA * v + TB;
 window.__r18 = { TA, TB };
 
 // ---------------- v6 camera beats (verbatim, v6 clip time) ----------------
@@ -104,7 +106,7 @@ const keys = [
   { t: DV.emerge, region: "close", at: [1518.5, 705.2], dist: 61, tilt: 27, yaw: 0.5, fov: 31.5, ease: "lin" },
   // r18 hand-off: v6's land key (at [1519.6, 704.6], dist 40, tilt 38, yaw -2, fov 32) is replaced by the framing of our 2D Style W camera over
   // Nelson's Ferry at the hand-off (2D camAt(8.5) = map (1310.9, 893.4), scale 13.34, tilt 7 deg -> 27.9 v6 units of height at fov 32)
-  { t: DV.land, region: "close", at: [1517.41, 698.66], dist: 48.7, tilt: 7, yaw: 0, fov: 32, ease: "out" },
+  { t: DV.land, region: "close", at: FD.landKey.at, dist: FD.landKey.dist, tilt: FD.landKey.tilt, yaw: FD.landKey.yaw, fov: FD.landKey.fov, ease: "out" },   // r22: at [1517.41, 698.66], dist 48.7, tilt 7, yaw 0, fov 32
 ];
 const world = initWorld(document.getElementById("gl"), { base: "assets/", keys, width: W, height: H, antialias: false, shadowSize: 1536, bridgeBurnT: null });
 await world.ready;
@@ -232,23 +234,21 @@ const pin = (e, p, t0, t1, region, fade = 0.35, drop = false) => { PNL.appendChi
 const XS = `<svg viewBox="0 0 36 24" preserveAspectRatio="none"><line x1="0" y1="0" x2="36" y2="24" stroke="#f4eedd" stroke-width="2.4"/><line x1="36" y1="0" x2="0" y2="24" stroke="#f4eedd" stroke-width="2.4"/></svg>`;
 const WH = `<svg viewBox="0 0 36 24"><circle cx="18" cy="12" r="7" fill="none" stroke="#f4eedd" stroke-width="2"/><g stroke="#f4eedd" stroke-width="1.6"><line x1="18" y1="5" x2="18" y2="19"/><line x1="11" y1="12" x2="25" y2="12"/><line x1="13" y1="7" x2="23" y2="17"/><line x1="23" y1="7" x2="13" y2="17"/></g></svg>`;
 const box = (sym, ech) => { const e = document.createElement("div"); e.className = "ub"; e.innerHTML = sym + (ech ? `<div class="ech">${ech}</div>` : ""); return e; };
-const U4 = PNS.units, T4 = TT.TZ0 + 0.5;
-pin(box(XS, "XX"), U4.pC, 0, T4, "wide"); pin(box(XS, "XX"), U4.pK, 0, T4, "wide");
-pin(box(XS, "II"), U4.pM, TT.T_GRIP, T4, "wide", 0.3, true); pin(box(XS, "II"), U4.pN, TT.T_GRIP + 0.35, T4, "wide", 0.3, true);
-// the wagons roll up the Charleston road (r15: march over 0-4.6 s, then on to the south landing)
-const RD = PNS.roadCN, RL = [0]; for (let i = 1; i < RD.length; i++) RL.push(RL[i - 1] + Math.hypot(RD[i][0] - RD[i - 1][0], RD[i][1] - RD[i - 1][1]));
-const onRoad = (f) => { const s = f * RL[RL.length - 1]; let i = 1; while (i < RL.length - 1 && RL[i] < s) i++; const k = (s - RL[i - 1]) / Math.max(1e-6, RL[i] - RL[i - 1]); return [lerp(RD[i - 1][0], RD[i][0], k), lerp(RD[i - 1][1], RD[i][1], k)]; };
-const WG = [[0.55, 0.97, 0], [0.38, 0.95, 0.2]].map(([f0, f1, d]) => { const o = pin(box(WH, ""), [0, 0], 0, 9.0, "both"); o.handoff = true; o.path = (t) => onRoad(lerp(f0, f1, clamp((t - d) / (7.6 - d)) ** 0.9)); return o; });
-const flag = (src, p) => { const e = document.createElement("img"); e.className = "fl"; e.src = src; return pin(e, p, 0, SW_O - 0.2, "wide"); };
+// lock v2: the film's pins (films/<film>.json -> assets/film.js), in its order: box | wagon | flag | stamp | label (+ the trace)
+const RDS = {}; for (const k in FD.roads) { const RD = FD.roads[k], RL = [0]; for (let i = 1; i < RD.length; i++) RL.push(RL[i - 1] + Math.hypot(RD[i][0] - RD[i - 1][0], RD[i][1] - RD[i - 1][1])); RDS[k] = [RD, RL]; }
+const onRoad = (k, f) => { const [RD, RL] = RDS[k], s = f * RL[RL.length - 1]; let i = 1; while (i < RL.length - 1 && RL[i] < s) i++; const q = (s - RL[i - 1]) / Math.max(1e-6, RL[i] - RL[i - 1]); return [lerp(RD[i - 1][0], RD[i][0], q), lerp(RD[i - 1][1], RD[i][1], q)]; };
 const SW_O = tO(16.4);
-flag("assets/gb_flag_1606.png", PNS.gb); flag("assets/moultrie_flag.png", PNS.sc);
-{ const e = document.createElement("div"); e.className = "stamp"; e.textContent = "ONE ROAD"; const o = pin(e, PNS.stamp, TT.T_ROAD, TT.TZ0 + 0.1, "wide", 0.25); o.stamp = true; }
-// "one road": the light ink trace Charleston -> Nelson's Ferry -> Camden (as r15's TRACE: parchment line with a dark casing, drawn in 1.1 s)
-const TRP = [...PNS.roadCN, ...PNS.roadNC], TR0 = TT.T_ROAD - 0.1, TR1 = TT.TZ0 + 0.2;
+const SYM = { X: XS, W: WH };
+for (const q of FD.pins) {
+  if (q.kind === "box") pin(box(SYM[q.sym], q.ech), q.p, q.t0, q.t1, q.region, q.fade ?? 0.35, !!q.drop);
+  else if (q.kind === "wagon") { const [f0, f1] = q.f, d = q.delay, o = pin(box(WH, ""), [0, 0], 0, 9.0, "both"); o.handoff = true; o.path = (t) => onRoad(q.road, lerp(f0, f1, clamp((t - d) / (SQ.wagonEnd - d)) ** 0.9)); }   // the wagons roll up their road, gone before the hand-off
+  else if (q.kind === "flag") { const e = document.createElement("img"); e.className = "fl"; e.src = q.src; pin(e, q.p, 0, SW_O - FD.flagsOffBeforeSwap, "wide"); }
+  else if (q.kind === "stamp") { const e = document.createElement("div"); e.className = "stamp"; e.textContent = q.text; const o = pin(e, q.p, q.t0, q.t1, "wide", q.fade); o.stamp = true; }
+  else if (q.kind === "label") { const e = document.createElement("div"); e.className = "pl"; e.style.fontSize = q.size + "px"; e.textContent = q.text; const o = pin(e, q.p, q.t0, 99, "both", q.fade); o.label = true; o.handoff = true; } }   // v6's pinned place name (.pl), on its word, held through the landing
+// the trace (as r15's TRACE: parchment line with a dark casing, drawn in 1.1 s)
+const TRP = FD.trace.roads.flatMap((k) => FD.roads[k]), TR0 = FD.trace.t0, TR1 = FD.trace.t1;
 const trG = document.createElementNS(NSV, "g"); trG.innerHTML = `<path fill="none" stroke="rgba(20,16,8,.6)" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="#f3e6b8" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>`; SVG.appendChild(trG);
-// "Nelson's Ferry": v6's pinned place name (.pl), on its word, held through the landing
-{ const e = document.createElement("div"); e.className = "pl"; e.style.fontSize = "26px"; e.textContent = "Nelson's Ferry"; const o = pin(e, [PNS.nfl[0], PNS.nfl[1] + 1.2], TT.T_NF, 99, "both", 0.6); o.label = true; o.handoff = true; }
-const HO = [8.0, 8.3];   // r20: the dive's plaque, place label and wagons fade out over 8.0-8.3 s (r15's take over in the 8.4-8.6 crossfade)
+const HO = SQ.handoff;   // r20: the dive's plaque, place label and wagons fade out over 8.0-8.3 s (r15's take over in the 8.4-8.6 crossfade)
 function drawOurs(t) {
   const reg = world.region, fx = reg === "wide" ? fxW : fxC;
   for (const o of OUR) { const on = t >= o.t0 && t < o.t1 && (o.region === "both" || o.region === reg); let a = on ? Math.min(sstep(o.t0, o.t0 + o.fade, t), 1 - sstep(o.t1 - o.fade, o.t1, t)) : 0;
@@ -256,8 +256,8 @@ function drawOurs(t) {
     const p = o.path ? o.path(t) : o.p; if (a <= 0.002) { o.e.style.opacity = "0"; continue; }
     const s = world.projectMap(p[0], p[1], 0.05); if (!s.visible) { o.e.style.opacity = "0"; continue; }
     a *= 1 - 0.9 * fx.cloudAlphaAt(s.x, s.y);
-    if (o.path && t > 6.0) a *= clamp(Math.min(Math.min(s.x, 1280 - s.x) - 40, Math.min(s.y, 720 - s.y) - 37.4) / 8);   // r22 (critics: slivers at the frame edge): a wagon leaves before its box comes within 40 output px of an edge
-    if (o.e.className === "ub" && t > 6.0) a *= 1 - sstep(0.04, 0.25, Math.max(t < 7.5 ? fx.cloudAlphaAt(s.x, s.y) : 0, whiteAt(tv(t))));   // (the cloud counts only until the camera is out at 7.5 s: no blinking afterwards)   // r22 (critic B on r21: red markers showing through the white-out at 6.7-6.9 s): unit boxes stay hidden until the camera is out of the cloud
+    if (o.path && t > SQ.edgeAfter) a *= clamp(Math.min(Math.min(s.x, 1280 - s.x) - 40, Math.min(s.y, 720 - s.y) - 37.4) / 8);   // r22 (critics: slivers at the frame edge): a wagon leaves before its box comes within 40 output px of an edge
+    if (o.e.className === "ub" && t > SQ.edgeAfter) a *= 1 - sstep(0.04, 0.25, Math.max(t < SQ.cloudUntil ? fx.cloudAlphaAt(s.x, s.y) : 0, whiteAt(tv(t))));   // (the cloud counts only until the camera is out at 7.5 s: no blinking afterwards)   // r22 (critic B on r21: red markers showing through the white-out at 6.7-6.9 s): unit boxes stay hidden until the camera is out of the cloud
     if (o.handoff) a *= 1 - sstep(HO[0], HO[1], t);   // r20 (critic B: two plates / labels / wagons in the 8.4-8.6 crossfade): the dive's own overlays leave before the hand-off   // under a cloud: dimmed by its alpha there (v6 does this for its pinned names)
     const dy = o.drop ? -40 * (1 - sstep(o.t0, o.t0 + 0.3, t)) : 0, sc = o.stamp ? 1 + 0.6 * (1 - sstep(o.t0, o.t0 + 0.18, t)) : 1;
     o.e.style.transform = `translate(${s.x.toFixed(1)}px,${(s.y + dy).toFixed(1)}px) translate(-50%,-50%) scale(${sc.toFixed(3)})`; o.e.style.opacity = a.toFixed(3); }
@@ -268,7 +268,7 @@ function drawOurs(t) {
 // ---------------- GM overlay (as v6): the pocket-watch plaque, 1780 on "seventeen eighty" ----------------
 const O = GMOverlay.create(document.getElementById("ov"), { filmHost: document.getElementById("film"), tl, project: (p) => { const s = world.projectMap(p[0], p[1], p[2] || 0); return { x: s.x * SC, y: s.y * SC, visible: s.visible }; }, fontBase: "assets/fonts/", seed: 1863 });
 O.film.set({ grain: 0.04 });
-O.plaque.date(TT.T_DATE + 0.05, { month: "1780" });
+O.plaque.date(FD.plaque.t, { month: FD.plaque.month });
 O.film.grade(tO(DV.deck), "none", 0.5 * TA); O.film.grade(tO(DV.emerge), "day", 0.8 * TA);
 
 window.__draw = (t) => {
@@ -292,7 +292,7 @@ window.__draw = (t) => {
   // r18 hand-off grade match: over the last 0.6 s before the crossfade the 3D image eases onto the 2D frame's levels (measured on the landed
   // frames, centre 900 x 600: 3D mean (79.4, 82.6, 54.4) sd (21.7, 23.4, 16.7) vs 2D (71.8, 74.5, 43.1) sd (23.3, 24.5, 20.1)): per channel
   // out = slope * in + intercept, slope = sd2 / sd3, intercept = m2 - slope * m3
-  { const k = sstep(7.8, 8.4, t), M3 = [79.4, 82.6, 54.4], S3 = [21.7, 23.4, 16.7], M2 = [71.8, 74.5, 43.1], S2 = [23.3, 24.5, 20.1];
+  { const k = sstep(SQ.gradeIn[0], SQ.gradeIn[1], t), { M3, S3, M2, S2 } = FD.gradeMatch;   // r22: M3 (79.4, 82.6, 54.4) S3 (21.7, 23.4, 16.7) M2 (71.8, 74.5, 43.1) S2 (23.3, 24.5, 20.1)
     MF.forEach((f, c) => { const sl = S2[c] / S3[c], ic = (M2[c] - sl * M3[c]) / 255; f.setAttribute("slope", lerp(1, sl, k).toFixed(4)); f.setAttribute("intercept", lerp(0, ic, k).toFixed(4)); }); }
 };
 const MF = [...document.querySelectorAll("#r18m feFuncR, #r18m feFuncG, #r18m feFuncB")];

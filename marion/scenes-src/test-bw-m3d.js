@@ -236,7 +236,7 @@ const GABLE = SV(15, -18);
 // on the flash frame ("fire") and the impact ("impact"), as in the published scene (K.gun / K.impact).
 const TGF = Math.ceil((T_GUN + 0.15) * 30 - 1e-6) / 30;
 SFX("fire", TGF); SFX("impact", TGF + 0.5);
-BW.cannon([GUN[0] - 6, GUN[1] - 2], TGF, GABLE, { unit: "gun", impact: 0.5, target: GABLE });
+BW.cannon([GUN[0] - 6, GUN[1] - 2], TGF, GABLE, { unit: "gun", impact: 0.5, target: GABLE, impactOff: [-46, 10] });   // lock v2: the impact dust in the fort yard (was --var smoke3dimpoff=-46,10 in r20-r22)
 document.documentElement.setAttribute("data-bwt", JSON.stringify([T_NOON, T_12, T_ROOF, T_CLIMB, TGF, T_WHITE, T_150]));   // BW: word times for the test windows
 // the hit on the roof: the figures flinch on the impact, then scramble down off the roof (no one was killed at Fort Motte: no casualty marks)
 tl.to(RFIG.querySelectorAll(".rf"), { x: -1.2, duration: 0.05, yoyo: true, repeat: 3, ease: "none", stagger: 0.03 }, TGF + 0.5);

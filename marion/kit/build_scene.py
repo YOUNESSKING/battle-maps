@@ -16,7 +16,7 @@ from places import PLACES, RIVER_LINES  # noqa
 a = sys.argv[1:]; insets = []; src = None
 BORROW = "--borrow" in a   # opt-in TEST (research/style_tests/stylew_borrow): + vicksburg/engine/overlay.js + kit/js/borrow.js; scenes without it build unchanged
 if BORROW: a.remove("--borrow")
-# LOOK-LOCK pending-begin clouds (r16 painted clouds, opt-in --paint)
+# LOOK-LOCK pending-begin clouds (SUPERSEDED in lock v2: r16 painted clouds --paint, r17 engine clouds --cloud3d; unused, owner tests only)
 PAINT = "--paint" in a   # r16 opt-in (research/style_tests/stylew_borrow NOTES r16): + kit/js/paint_clouds.js + kit/paint_clouds/*.webp, GD.var.paint = "1"
 if PAINT: a.remove("--paint")
 CLOUD3D = "--cloud3d" in a   # r17 opt-in: the gm3d v6 engine clouds + dive (GD.var.cloud3d = "1"; --var tone=2d for the toned-to-2D variant)
@@ -31,9 +31,14 @@ while "--var" in a: i = a.index("--var"); k_, v_ = a[i + 1].split("=", 1); VARS[
 if PAINT: VARS["paint"] = "1"
 if CLOUD3D: VARS["cloud3d"] = "1"
 # LOOK-LOCK pending-end clouds
-# LOOK-LOCK pending-begin smoke3d
-if "--smoke3d" in a: a.remove("--smoke3d"); VARS["smoke3d"] = "1"   # r19 opt-in TEST: the 3D films' engine gun smoke copied verbatim (bwgl.mjs smoke3d)
-# LOOK-LOCK pending-end smoke3d
+# LOOK-LOCK begin smoke3d (lock v2 = r22, owner 2026-11-30): the 3D films' engine gun smoke (bwgl.mjs smoke3d) is the DEFAULT of every --borrow build
+if "--smoke3d" in a: a.remove("--smoke3d")   # r19-r22 flag: now the default (kept so old commands still build the same)
+SMOKE_R15 = "--smoke-r15" in a   # SUPERSEDED (lock v1 = r15 smoke path, unused): only with --look-test
+if SMOKE_R15: a.remove("--smoke-r15")
+if BORROW and not SMOKE_R15: VARS.setdefault("smoke3d", "1")
+_tune = sorted(k for k in VARS if k.startswith("smoke3d") and k != "smoke3d") + (["--paint"] if PAINT else []) + (["--cloud3d"] if CLOUD3D else []) + (["--smoke-r15"] if SMOKE_R15 else [])
+if BORROW and _tune and not LOOKTEST: sys.exit(f"LOOK LOCK: {', '.join(_tune)} tune / switch a locked or superseded look (research/look_lock_stylew/LOCK.md); an owner look test builds with --look-test")
+# LOOK-LOCK end smoke3d
 if "--src" in a: i = a.index("--src"); src = a[i + 1]; del a[i:i + 2]   # build scenes/<SCENE> from scenes-src/<src>.js (one source, several scenes)
 name, base = a[0], a[1]
 if a[2] == "--dur":
