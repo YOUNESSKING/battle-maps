@@ -1,18 +1,25 @@
 {
  "name": "Style W borrow look",
- "version": 1,
- "approved_short": "r15, owner 2026-11-28 (clouds + opening dive NOT approved)",
- "approved": "owner 2026-11-28: approved r15 as THE reference (\"I like everything\"); correction the same day: \"The clouds and the opening, I don't like them\" -> clouds + dive NOT locked, being redone",
- "reference": "research/style_tests/stylew_borrow/stylew_borrow_test_r15_share.mp4",
+ "version": 2,
+ "approved_short": "r22, owner 2026-11-30 (clouds + opening dive approved)",
+ "approved": "owner 2026-11-30: \"Ok lets do it\" (approves the r22 look as the locked look: the copied v6 opening dive, the engine gun smoke, auto-aim; critics A 9 realism/cool, B 9 sync)",
+ "reference": "research/style_tests/stylew_borrow/stylew_borrow_test_r22_share.mp4",
  "golden": "research/look_lock_stylew/golden/golden.json",
  "rules": "research/look_lock_stylew/LOCK.md",
- "history": [],
+ "history": [
+  {
+   "version": 1,
+   "approved": "owner 2026-11-28: approved r15 as THE reference (\"I like everything\"); correction the same day: \"The clouds and the opening, I don't like them\" -> clouds + dive NOT locked, being redone",
+   "reference": "research/style_tests/stylew_borrow/stylew_borrow_test_r15_share.mp4",
+   "commit": "be7eb30b"
+  }
+ ],
  "locked_files": [
   {
    "path": "marion/kit/js/borrow.js",
    "mode": "sections",
-   "what": "the BW module: BW.LOCK presets + named blocks, plaque, key, ledger, gold title, shots/volleys, hit/wipe/rout, cannon, tilt (section 6 CSS clouds = pending)",
-   "sha256": "f8ef2ce56730e90cfc4481e7715c7a166ee369180c34be187c95231e7ba13ee4",
+   "what": "the BW module: BW.LOCK (v2), named blocks, auto-aim, plaque, key, ledger, gold title, shots, effect of fire, cannon (superseded CSS clouds unhashed)",
+   "sha256": "847263a4544a48c5012f86f3430b5fe72f0a49c67c09719faf8d4afe13c6cd7c",
    "pending": {
     "clouds": "cea642b2695555ffe122b98dddfdea09ed94abc335bbe7490b96a5b1806d7399"
    }
@@ -20,20 +27,20 @@
   {
    "path": "marion/kit/js/bwgl.mjs",
    "mode": "sections",
-   "what": "the 3D layer: musket flashes + jets + haze, cannon fireball/jet/cloud, soot column, camera solve (dive/fair/stratus/white-out = pending)",
-   "sha256": "22f9e0536fcdc9cea671f84c6bc5cbe3b670b352bad7d587ddbe4d28dffd3049",
+   "what": "the 3D layer: r22 engine gun smoke (smoke3d) + r15 flashes / white bursts, camera solve (superseded r13 clouds unhashed)",
+   "sha256": "0ac8c351c66b8791e1b03fd4ad210795e7c876460bb69efebe975bec3f6d5b9b",
    "pending": {
-    "clouds": "243c8842e1a42e2ba987b2a75ea53ff758de5ad8caad64b009d73a903ab81dba",
+    "clouds": "8be0998b8653af30789dc2fc2d2490dfce688a6a5f0176151745c384c1921391",
     "clouds-frame": "03fe6a5c7e761f880d332a315366dbd28c293a7e4adf29bee1124101655f0d42"
    }
   },
   {
    "path": "marion/kit/build_scene.py",
    "mode": "sections",
-   "what": "the --borrow build (overlay + borrow.js + bwgl.mjs + three + fx.js; the fx.js cloud patches = pending)",
-   "sha256": "6d16975df379c974b3d5c3400d204057c24de3d6b2579629f22a4d67d51e98f0",
+   "what": "the --borrow build: smoke3d default, stops tuning / superseded switches, runs the gate (superseded --paint/--cloud3d code unhashed)",
+   "sha256": "cbc0abbc253420b0b4d193606d17cb81ff81d06db9efece4649ca32fa414fa8f",
    "pending": {
-    "clouds": "58ae6755a3cb7608604255d70bb49b1fb0b8b06b5404b0ab04621aceb4d82483"
+    "clouds": "6fabfd155495c6dc164bae0e26851de1a841d1e591213d628a1a0e9914d7533c"
    }
   },
   {
@@ -449,352 +456,496 @@
    "sha256": "47bc6e0a09115e65ff2e83b4d4e5434616e9147e3158ad30e7ab1da1189dd38f"
   },
   {
-   "path": "research/look_lock_stylew/golden/cannon_cloud_1s5_crop.png",
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/index.html",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "daec6a5dede3d1b5a3229ca1442d163b4f930b151266ef6dfd3fe458cac2a598"
+   "what": "the dive block page (v6 camera, clouds, white-out, grade; film content from assets/film.js)",
+   "sha256": "71e3a222afe7f6e28adc20b75b2c10e57a3e47cef2605aca9ab3ce7b1b3f78a2"
   },
   {
-   "path": "research/look_lock_stylew/golden/cannon_cloud_1s5_full.png",
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/world.js",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "00d0812b0fa9544916603a996896d45703cf10a68980f96a6bc2b9ce230b9394"
+   "what": "v6 3D world",
+   "sha256": "c9d458fb179ce9b485fbf7940279226f593aa6a9247b3227d2434ccb1f12e4a9"
   },
   {
-   "path": "research/look_lock_stylew/golden/cannon_cloud_4s_crop.png",
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/fx.js",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "3d527465c056fd66bae545c8e7d7c689bebafb757e3bfcbea6cd15031c8c68f5"
+   "what": "v6 engine fx (clouds)",
+   "sha256": "6c07ad869b8b600081ec6abf29a3efc8b608035eee4feb9a48f86cd453d899ef"
   },
   {
-   "path": "research/look_lock_stylew/golden/cannon_cloud_4s_full.png",
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/overlay.js",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "26471e274ea5f962235e95a4e4c743c79e729d5fa1e088ce61ca4bddbd6975f4"
+   "what": "GM overlay (dive plaque)",
+   "sha256": "b66bc2d66d8558272f13cb66b26fd36494b0c3b90afefda4be438c2df05d1b92"
   },
   {
-   "path": "research/look_lock_stylew/golden/cannon_flash2_crop.png",
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/cloudtex/noise128.bin",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "54b5ec5ad6dfcfa3eaac71bba539be9b07032ee563163100ff9da272cb00008f"
+   "what": "cloud noise",
+   "sha256": "8dfd1c47a7f6f55831f7e570bd85b04a7abfdbe7b618df160870b3a607b4c41d"
   },
   {
-   "path": "research/look_lock_stylew/golden/cannon_flash2_full.png",
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/tools/make_assets.py",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "38d603340cc725d5cb168dde70a1d7a7141dc32e9965cd099600621c47e58476"
+   "what": "film file -> dive assets",
+   "sha256": "e52593b5100f129f6c91709505141e71fd41dfddee1a3b18fccf2b348bc1f37e"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/tools/frames18.mjs",
+   "mode": "file",
+   "what": "dive frame renderer (local, SwiftShader)",
+   "sha256": "c542787150c80da6122fef78eda6c5705980438b4a80028088cb57c3efe2d24e"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/tools/plate_track_r22.py",
+   "mode": "file",
+   "what": "dive plaque -> 2D plate track (seam)",
+   "sha256": "cb2f1f030e6050cc8e396fa281be948f1fcf9a841c90f455f5f31360c7941022"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/tools/opening_seam_r22.py",
+   "mode": "file",
+   "what": "the seam: warp onto the 2D framing, plate dissolve, crossfade",
+   "sha256": "9d0d14c333c758864bcd457a906639bee3b60678eefeebba56a543c86593be4a"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/tools/splice_r22.py",
+   "mode": "file",
+   "what": "r22 splice (the model for a film's opening splice)",
+   "sha256": "07b7098b1f5638023ebaee1cfc381a2d5afd73401c9c752e3c7325169745e147"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/vendor/gsap.min.js",
+   "mode": "file",
+   "what": "dive vendor",
+   "sha256": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/vendor/three.module.min.js",
+   "mode": "file",
+   "what": "dive vendor",
+   "sha256": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cinzel-latin-600-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "61efc27ceb7d08bb841652fa8979c0b6833b92548b7f9544c07968a6c02f28e4"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cinzel-latin-700-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cinzel-latin-ext-600-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "a5779eb98b5046090f99169b529743e356b452909295ad7db4cb70011e0425e0"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cinzel-latin-ext-700-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "55b110958b9b614a410cf607c12b1ff2990fa3e5bd0bfacf17e5fd7dce681562"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-cyrillic-500-italic.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "05c0ceae1b682821281884a877ea9135bdeeb6e0d0eeebc79cf0a1211e494538"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-cyrillic-500-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "30aec8d9cdb4ea84534ffcd7c58b0f06069f63dc177b5aafd7438627dfe10fb8"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-cyrillic-600-italic.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "cb92ea139b34821f3145ff5735ef3ffcfb3070125fa75c73fbd993c7e9a861cb"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-cyrillic-600-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "012bad3c47fada69f033bab125a60357379d69080ecfd37282e636f8390c6bf9"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-cyrillic-700-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "a767c1a110fa77514eda50ac2f962e92f99db4b8760c2bea2a6c04cbdf9b02aa"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-500-italic.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "4fb55a7a6d564d428061fe12c82c896264bcc8b7f0b52840bf88e0db5b91256f"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-500-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "8197bf53615ddc8c423f444c7f0eec63b7fa0ba093fcfbec60dfdd28429b0fc8"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-600-italic.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "0b6719b25266b8f7f0b48e84eb8094db8d243c5b089a5fa48d350bc93f57127b"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-600-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "ae062b6d5ae308e7edf61b28b07b9984bbb6e961b1f34d9b2c2f4389c33f21ea"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-700-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "21a0fc1c5c22708cf4aa0c147fd32982e25bf9e21efec0ca31a4495ba41753eb"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-ext-500-italic.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "e4078de1cff9d0f515515d83cc4ecb8a1ddbaaa86b580bfbcee403d17980b1ed"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-ext-500-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "3de1b0f23516d8ff77cc1a5af88b6c19037a375ec52729a8a5633998f58aa609"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-ext-600-italic.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "b367d9fced0c6964c5e7deeeb323e0d12ddc7ddc1b406e3c190724c0c71eacb4"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-ext-600-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "4993f7f4feb5e31d94f54e3b11428337a06f0c8c8d9ffef331aabd7e6a81b4c8"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-ext-700-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "f6cf9ae2417875c056a91df3669b14099da0a004ed66460324208d3541e7fa86"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/oswald-latin-700-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "aae665c75af89ea7cb7d8ccc8b0911ea72267442ebcd84f6e3efa041ad3b3c16"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/cannon_1s_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "bdf068adf1cefcd6d12acc1fbc971a96ed6517a80c81ee78693b4f113fc482e5"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/cannon_1s_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "75f6b1ee7fc22df2637ae0490a33c57dca1a667001d44cae7b3b9cfc57507c6c"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/cannon_3s_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "1d02b6e1ca08303a692d09b0143983c3a9eff4c6a91130dae1e49dda96905b8e"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/cannon_3s_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "d3838046a6f0bbfba5332149bceb2001bd460bf80c6b32eb5582eb745b4b0937"
   },
   {
    "path": "research/look_lock_stylew/golden/cannon_flash_crop.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "bcb4e7976c1bd5028fe90ebf90c6539cf3fbe2b196e699611b96d66be3f7038a"
+   "what": "golden reference (r22 / local)",
+   "sha256": "ceed394488f9e76f71dbabefbd74dd8cae4cace3acfe1d3af9280200ae8a74f6"
   },
   {
    "path": "research/look_lock_stylew/golden/cannon_flash_full.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "8699ca8144ffcae6d102bef68cbbcb48574b5747b6a80fcee8d5c3c2a48c0e11"
+   "what": "golden reference (r22 / local)",
+   "sha256": "cc41ee0d4c1c6ab15d3bbb4c11462aba4f77af44830b68dc644f3b1f211d2242"
   },
   {
-   "path": "research/look_lock_stylew/golden/cannon_strike_crop.png",
+   "path": "research/look_lock_stylew/golden/dive_1s0_crop.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "ff623e4047f994b53fc4e158055099bbcae9fbec8658a4797c5038342ab64ff6"
+   "what": "golden reference (r22 / local)",
+   "sha256": "932cc4fc88e8e86f913e90347faa7a429d9801863bdb79c14c0a49c68054f87a"
   },
   {
-   "path": "research/look_lock_stylew/golden/cannon_strike_full.png",
+   "path": "research/look_lock_stylew/golden/dive_1s0_full.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "795cf46bd3e3dc514a54cc857c327bf2517e08f62e93c14b53dc36e9144eb116"
+   "what": "golden reference (r22 / local)",
+   "sha256": "932cc4fc88e8e86f913e90347faa7a429d9801863bdb79c14c0a49c68054f87a"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_4s0_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "c1ae7cdc7e722e414aa9916262648390da054a84a2b300b2f4c0f81753911705"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_4s0_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "c1ae7cdc7e722e414aa9916262648390da054a84a2b300b2f4c0f81753911705"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_5s9_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "f48be607eeb7770fec2e2f5108a327e81fd36da55c743ee48c9f0b09eedfe3b8"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_5s9_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "f48be607eeb7770fec2e2f5108a327e81fd36da55c743ee48c9f0b09eedfe3b8"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_6s3_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "55de6cfa68469d9f6c853fe78f3053b9e3d10cb47976b7fe47b53528593bbd36"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_6s3_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "55de6cfa68469d9f6c853fe78f3053b9e3d10cb47976b7fe47b53528593bbd36"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_6s6_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "32e20a62fed834688cfd2158b1c54a6dc9edc3825aaa94aebf66124dd2e856d6"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_6s6_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "32e20a62fed834688cfd2158b1c54a6dc9edc3825aaa94aebf66124dd2e856d6"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_7s0_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "0809071a688fa0b4c6393c2b00a70f960eea64df44f5967e97406e3eb786ce31"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_7s0_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "0809071a688fa0b4c6393c2b00a70f960eea64df44f5967e97406e3eb786ce31"
   },
   {
    "path": "research/look_lock_stylew/golden/focus_circle_crop.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "0c1f6d8ea2677b932d793d05814e3a6ad6bdfbcef0066def58b7734a173c1067"
+   "what": "golden reference (r22 / local)",
+   "sha256": "0257b80b6b8dd969a5da53c21d0ef095cfddfbba9d653bc107c2987bf0b3a0db"
   },
   {
    "path": "research/look_lock_stylew/golden/focus_circle_full.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "8131c4eebf699d681cce35d78ab4f7e60c0ba5fff8916817d2bbd72a819111bd"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/gold_name_slam_crop.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "e7d9b64a85e82ed5777adde80912a3151b19fbad7bbf18c22b096c5bbf30a2c7"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/gold_name_slam_full.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "e5f426c331961809b2585cb67f9d9908ecd76c1df710fdc8d7c1362ce6c3aaaa"
+   "what": "golden reference (r22 / local)",
+   "sha256": "0257b80b6b8dd969a5da53c21d0ef095cfddfbba9d653bc107c2987bf0b3a0db"
   },
   {
    "path": "research/look_lock_stylew/golden/gold_title_crop.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "8082ee27caa9605e1019c397ab2e4f293822d55f33fe315dd9ea70f4e900dee3"
+   "what": "golden reference (r22 / local)",
+   "sha256": "053b619955811cc32325a1bebdcfdf7edd187151a8771b5259eef1b6b0f12b11"
   },
   {
    "path": "research/look_lock_stylew/golden/gold_title_full.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "69ce1d8009577b73a6540b7a56ee87a18253c01a300de58f74b88d86e1e65ec8"
+   "what": "golden reference (r22 / local)",
+   "sha256": "54a46c11403a36bd3c745acaaaeaed3c961b655a8c08b3c50eb3ed6b50030419"
   },
   {
    "path": "research/look_lock_stylew/golden/golden.json",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "b012d7ce13155176841b39cf1c3b595aeb3d1606e9f4da3abe80a484ea9f5022"
+   "what": "golden reference (r22 / local)",
+   "sha256": "ea63e92de1b09c51bfc6d78da005334b3634b2970468b10f68703ff78185b719"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/guard_flash1_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "41a9060461e8f93e6d424b988a40ebf94d2346ea5976b1b2b241b988d161d0cc"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/guard_flash1_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "72dfe4456e2901be7b2702ee25f21fb6d28e78c92f4f437c927e363ae093f232"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/guard_flash2_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "4020709f754221191eccc7f08a86b4597d986cca6e42b70e88c668eb10d1f6e4"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/guard_flash2_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "467c104ea22894618a23b89e86c758f1e0285181f7e28ff866c33bec2c8e8e3c"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/haze_5s_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "13b1dce28d51905a10902650de685b9f8016e5e4a62997b44bd3adac64f58f5e"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/haze_5s_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "c46730d4cc058508cf405942419c48d6409e41f6ff015e3a533c8920ffcd9d84"
   },
   {
    "path": "research/look_lock_stylew/golden/ledger_crop.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "2a49dc534b7681cbf008f99662d309112bc480811ef2b9307531b4bfc583d4d9"
+   "what": "golden reference (r22 / local)",
+   "sha256": "4928a1d6a22e7a2e0e66ffb30951a5162db33a4824bceaf22d9af2c52b717a08"
   },
   {
    "path": "research/look_lock_stylew/golden/ledger_full.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "1cd63e83db76044ef74ce92067c4f925acd7dcab138a6d3195f518e32935d324"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/cannon_cloud_1s5.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "5ffeaca04e729e918c4cb16afdbaf91b6460e1457489d5d6f37c736f3121a204"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/cannon_cloud_4s.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "8fe0444a62d1da67ad9fa79ba0667a8c12536ceb1acaee206a4990341e298527"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/cannon_flash.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "2b7b6d1eb2afa239b1aeb01e0f81b5ed7ee11d12f873bea58dc22b00ed4ec4d0"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/cannon_flash2.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "cf21496ccced30077815464e66a21aacd787a24451782ef59685fa9b5f6baf91"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/cannon_strike.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "0c08697319c4423fc3629d259517c0707804c6caffe0df9c8860397f75776169"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/focus_circle.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "bf00be2eee6e2832e7a540923e7f91aa5340aa131bbf8bf105466c631e4b5ab4"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/gold_name_slam.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "84ba08dab6d94004ea52303661d6684312ac403aea47b2e9b5ab388f9405d9f8"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/gold_title.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "de5ad6b93c03bd13004528a79007ad1dc892cf37392362d12cb7427822ffde58"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/ledger.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "ec4ba51b3c95e693ac9b0cbcec5a0b9049e60a8c8759cb0a46fe0e7ec7bd96da"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/musket_flash.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "a286eb093bf4d4cdf93155c4cb3325d012dfe3c69745941e4258956968ed3970"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/musket_haze_2s.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "8cb39145e6b2f215cc6a3462717e36c9c8f97089cc978ab0a8a4a37abc949afd"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/musket_haze_5s.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "eacc6308178912a3a0a8dc9a09b20b10710c7acc335401af7eadaa66708c9d1a"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/musket_jets_0s3.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "8a703474ab62d9ba3cc76a3d937637ac4f12687c7b13fd8e36a42d9747f95bf9"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/musket_jets_0s8.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "f496b376a9371e0e68ecef2d3780577383e4e8e19633adc438b15130b2aa10ad"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/musket_night_jets.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "91850ac5db3c5e27ce741f004c4deefa4b5972e8d839e7174b1f4966c9bad48d"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/plaque_key_day.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "3d61e43e32ba02bc58db45a5c486d5d69fb5838ec4957a780e9388e19e9cf9ff"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/rout.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "100f4cafc5fa6bbd21baec77c42b7d3809ea95854b98e9ff7ab8077ffd3349ea"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/timeline_seals.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "7b1ba14030b12d4d0baf1de56bb21032f6823790dbcef838883fb8c582d4f1e2"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/local/wipe_out.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "d38555363df025bfa052ceac551e7e886d17b0657383b481f025ca94e210390b"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/musket_flash_crop.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "14808279e214ee0b606142cb508853f4afd29c99982a40dc45aa7f884a0bd7b0"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/musket_flash_full.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "8f1785c2f9e4071bea50d986f1773c0257399014695ba4ea77f7f6d4920e19e5"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/musket_haze_2s_crop.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "f46211269ca8f7ea0e0d67d54fe6b16e8a475f42acb2987cebc7dc896a735584"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/musket_haze_2s_full.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "895a0c1bad90d43039e46c82b5bcefc28d79bb223973f22c2cdc368d09112471"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/musket_haze_5s_crop.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "efa999cae3e39f4b941e38c26696d432188558a1f867660699c0194397d33277"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/musket_haze_5s_full.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "5b1f8668d08eb5ba236ca69e1904f76735098648439c13888ad5b06a460f74a1"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/musket_jets_0s3_crop.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "018408a82fefe43cb41b69b05094f61bfe80cd3c9befaab18bb857c01bbd606d"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/musket_jets_0s3_full.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "c84707c1201ca1d44d1c25dbea68a3d138d58e9159aa28a714db1b6039b015ae"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/musket_jets_0s8_crop.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "a8c97d5431aec6f92e051c94989c84fc9d6b9531f6620084da26e5f7abf0f093"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/musket_jets_0s8_full.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "a2552114b20019ffe8d8c2f3632088a3b86e1269362e4cf77d399ccb2caa6db5"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/musket_night_jets_crop.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "33a9ba89213f249ea54a3d2e575b9e941429c42a2cd833bba4c5692e6fe93921"
-  },
-  {
-   "path": "research/look_lock_stylew/golden/musket_night_jets_full.png",
-   "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "261a05dddc33b76e5c2ff03541a508c9858fe9a1c5d2acb18ffdd856ea9b7950"
+   "what": "golden reference (r22 / local)",
+   "sha256": "9891a36b1de05594adadf033b5ed257dbc6e96b2870809b7e114595c497dd997"
   },
   {
    "path": "research/look_lock_stylew/golden/plaque_key_day_crop.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "7a66bab8cf26e67f67aa868ea1bf537103957f6de40cfc75a1a1096ce1499cca"
+   "what": "golden reference (r22 / local)",
+   "sha256": "95ae3a148fe7fe4e4c4bec607099b7004effd88494a8787d9899cde0f21baeec"
   },
   {
    "path": "research/look_lock_stylew/golden/plaque_key_day_full.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "cade080fe8adf315025f8c5fd60417b6039bd08c38bb46b9576ce2bbf772e27c"
+   "what": "golden reference (r22 / local)",
+   "sha256": "88ef505cc97ad9c4e64adfcc543058be96e6efdbf751a13e746a07788b7bed09"
   },
   {
    "path": "research/look_lock_stylew/golden/rout_crop.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "b2e44460fa2db7966153fbf820f2d3bbf5a1166a57c5d41d3bf54b9bfbdc2cbf"
+   "what": "golden reference (r22 / local)",
+   "sha256": "ca694592043400f71a83418bf484e2b37d2babcd876aa90eea141812228e3ff1"
   },
   {
    "path": "research/look_lock_stylew/golden/rout_full.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "05a74e3b6f48ee6fe6f7b2f7e146b6b56525938af4d253beb60f10fb374476ac"
+   "what": "golden reference (r22 / local)",
+   "sha256": "443af2259171f60d0e7f4ea27c17735aeaadf92da1c445e531b317a605c3d763"
   },
   {
-   "path": "research/look_lock_stylew/golden/timeline_seals_crop.png",
+   "path": "research/look_lock_stylew/golden/seam_7s6_crop.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "4aa8e0ae146c2f2418467ce55bb32668c4b6b230024d69081033be65a19c3d79"
+   "what": "golden reference (r22 / local)",
+   "sha256": "9a60b7949e4a653b5004a3f723968c3c0997908500e97a13ec07fdd6949a6703"
   },
   {
-   "path": "research/look_lock_stylew/golden/timeline_seals_full.png",
+   "path": "research/look_lock_stylew/golden/seam_7s6_full.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "4b2eb23e84685ca3e87f4fffd0ffbc4cfa0f3f9f52afd08a7a36adeeaadb975e"
+   "what": "golden reference (r22 / local)",
+   "sha256": "9a60b7949e4a653b5004a3f723968c3c0997908500e97a13ec07fdd6949a6703"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/seam_8s2_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "c423932697a258675f11cf876e09af204ee9c951eb2ef2e83aaf1eebf9fe3f9e"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/seam_8s2_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "c423932697a258675f11cf876e09af204ee9c951eb2ef2e83aaf1eebf9fe3f9e"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/seam_8s6_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "c91be7fd299d4cd997aca54369d3a13afc83b3eb40a698ba13ee8a638358b469"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/seam_8s6_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "c91be7fd299d4cd997aca54369d3a13afc83b3eb40a698ba13ee8a638358b469"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/shots_r22.json",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "1bc0e6a7b3fa13eb805faa36e978d5b1271cd26052112270e6d41340220ed8e5"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/volley_0s1_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "d9d4c3673bd471f289abf1bf92e5b596ffcf2cf230c61d953c6125adc44a44a6"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/volley_0s1_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "89e8ccb39bef7e1fc4ea0a0f0c2c558ba6fb025b1eab51317ed183d3949ef2fc"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/volley_0s5_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "edd8dda8c4a3f04654a481166654f7f0731b5b9e02138aac28d9852977a26ca0"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/volley_0s5_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "a6a22e379505d38e03ab03ca0457585ddb44a26fcf9804e098d562d439a0eb97"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/volley_2s_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "dcc79bccd28d1f32c7ac843150261944a3d305054f4aa65745e3d4310592bb7d"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/volley_2s_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "5ffb8fd316b5d58a380fe43b1ac14a76ed8bed19ba8f7bb18d0aff5bcb9114c9"
   },
   {
    "path": "research/look_lock_stylew/golden/wipe_out_crop.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "992d4b18bafe4223bef3b16d0dc2c3a9c9012b4acd38e77c598cd7601ab078f9"
+   "what": "golden reference (r22 / local)",
+   "sha256": "e57e66c0376d31cd794a0a795cb728cc38e3cb311acbcb481b703f7b3c9492fd"
   },
   {
    "path": "research/look_lock_stylew/golden/wipe_out_full.png",
    "mode": "file",
-   "what": "golden reference (r15 / local)",
-   "sha256": "bc9ee08132cf0ed921f0341a3bc6662f41c51339dd0d41aa8f0ed290dc6b0784"
+   "what": "golden reference (r22 / local)",
+   "sha256": "ceafc66048fc8b6a4f49b66bf32270c0b6eef2838f051d4fae5fcd702bde9752"
   }
  ],
  "params": {
@@ -1005,19 +1156,62 @@
    "tolerance_db": 1.5,
    "lufs": -14.0,
    "lufs_tol": 0.3,
-   "true_peak_max": -1.5
+   "true_peak_max": -1.5,
+   "reference_r22": "the r22 audio = r15's (stream-copied since r18): reference_r15 applies"
+  },
+  "smoke3d": {
+   "smoke3dcanalpha": 0.42,
+   "smoke3dcanlook": "billow",
+   "smoke3dcansize": 2.1,
+   "smoke3dcantint": 0.7,
+   "smoke3dimpoff": "0,0",
+   "smoke3dlobealpha": 0.75,
+   "smoke3dlobejet": 0.04,
+   "smoke3dlobes": "[[0,0,0,1],[34,-24,0.04,0.9],[30,26,0.07,0.95],[70,2,0.1,0.85],[-24,6,0.02,0.8]]",
+   "smoke3dlobesize": 1.2,
+   "smoke3dlobetint": 0.8,
+   "smoke3dppu": 60.0
+  },
+  "dive": {
+   "retime": "ours = TA * v6 + TB, TA = landDur / 3.35, TB = sw - TA * 16.4 (v6 SW 16.4 -> sw, v6 land 19.75 -> sw + landDur)",
+   "landDur": 1.4,
+   "flagsOffBeforeSwap": 0.2,
+   "seam_offsets_s": {
+    "edgeAfter": -1.0,
+    "cloudUntil": 0.5,
+    "wagonEnd": 0.6,
+    "handoff": [
+     1.0,
+     1.3
+    ],
+    "gradeIn": [
+     0.8,
+     1.4
+    ],
+    "warp_easeIn": [
+     0.0,
+     1.4
+    ],
+    "plate_track": [
+     0.3,
+     0.95
+    ],
+    "plate_dissolve": [
+     1.0,
+     1.3
+    ],
+    "crossfade": [
+     1.4,
+     1.6
+    ]
+   },
+   "render": "1280 x 720 (frames18.mjs), lanczos to 1920 x 1080",
+   "reference_film": "dive_v6copy/films/marion_r22.json (sw 7.0)"
   }
  },
  "pending": {
-  "clouds": {
-   "status": "NOT APPROVED (owner 2026-11-28), being redone; no film may use the r13g dive",
-   "code": [
-    "marion/kit/js/bwgl.mjs pending regions 'clouds' + 'clouds-frame' (dives, fair cumulus, deck, stratus, white-out)",
-    "marion/kit/js/borrow.js pending region 'clouds' (BW.clouds CSS sprites)",
-    "marion/kit/build_scene.py pending region 'clouds' (fx.js skirtCut / baseRound / lumpK patches)",
-    "vicksburg/engine/cloudtex/noise128.bin"
-   ],
-   "params": "the r13g/r13h cloud field + deck + dive timings in marion/scenes-src/test-bw-hook-a.js (BW.gl fair / dive / diveOff / stratus) and the name-slam clouds in test-bw-hook-b.js: recorded there, NOT locked"
+  "superseded": {
+   "status": "SUPERSEDED in v2 (not for films): the r13g dive / r13 engine + sprite clouds, --paint (r16), --cloud3d (r17), the r15-only smoke (--smoke-r15); kept in unhashed 'pending' regions for the reference test scenes"
   },
   "soldiers_vs_boxes": {
    "status": "open owner decision for the 3D films (v14 soldiers vs the professional boxes); Style W uses unit boxes, not affected"

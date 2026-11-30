@@ -5,9 +5,11 @@
     rising over 8.0-8.3 s while the dive page fades its own plaque over the same 8.0-8.3 s: a plate is on screen the whole time.
 Then the 8.4-8.6 crossfade (frames 252-257: weight of the scene = (f - 251) / 7). Scene frames = the new hook-a render (SCENE_FRAMES/fNNNN.png
 or an mp4 whose frame 0 = share frame S0). Writes OUTDIR/fNNNN.png for 210..257.
-usage: python3 opening_seam_r22.py DIVE_FRAMES_DIR SCENE.mp4 S0 OUTDIR [F0=180]"""
+usage: python3 opening_seam_r22.py DIVE_FRAMES_DIR SCENE.mp4 S0 OUTDIR [F0=180]
+LOOK LOCK v2 (dive block): env DIVE_SW = the film's swap time (default 7.0 = r22); every frame number / window below moves with it."""
 import os, subprocess, sys, cv2, numpy as np
-DV, SC, S0, OUT = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]; os.makedirs(OUT, exist_ok=True); F0, F1, FIT0 = (int(sys.argv[5]) if len(sys.argv) > 5 else 180), 257, 244   # fits before ~8.1 s are unreliable (the dive is still far from the 2D framing)
+DT = float(os.environ.get("DIVE_SW", "7.0")) - 7.0; SH = round(DT * 30)   # lock v2: shift of the whole seam with the film's SW
+DV, SC, S0, OUT = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]; os.makedirs(OUT, exist_ok=True); F0, F1, FIT0 = (int(sys.argv[5]) if len(sys.argv) > 5 else 180 + SH), 257 + SH, 244 + SH   # fits before ~8.1 s are unreliable (the dive is still far from the 2D framing)
 def scene(i):
     a = ["ffmpeg", "-v", "error", "-i", SC, "-vf", f"select=eq(n\\,{i - S0})", "-vsync", "0", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
     return np.frombuffer(subprocess.run(a, capture_output=True).stdout, np.uint8).reshape(1080, 1920, 3)
@@ -16,7 +18,7 @@ g = lambda im: cv2.GaussianBlur(cv2.cvtColor(cv2.resize(im, (480, 270), interpol
 mask = np.full((270, 480), 255, np.uint8); mask[:45, :120] = 0
 dive = lambda f: cv2.resize(cv2.imread(f"{DV}/f{f:04d}.jpg"), (1920, 1080), interpolation=cv2.INTER_LANCZOS4)
 # the scene's plate: the cream box top-left of the frame at 8.6 s
-ref = scene(258); b, gch, r = [ref[..., k].astype(int) for k in range(3)]; pm = (r > 195) & (gch > 185) & (b > 150); pm[300:] = False; pm[:, 500:] = False
+ref = scene(258 + SH); b, gch, r = [ref[..., k].astype(int) for k in range(3)]; pm = (r > 195) & (gch > 185) & (b > 150); pm[300:] = False; pm[:, 500:] = False
 ys, xs = np.nonzero(pm); y0, y1, x0, x1 = ys.min() - 3, ys.max() + 4, xs.min() - 3, xs.max() + 4
 PA = np.zeros((1080, 1920), np.float32); PA[y0:y1, x0:x1] = 1; PA = cv2.GaussianBlur(PA, (0, 0), 1.5); print("plate box", x0, y0, x1, y1)
 fits = {}
@@ -24,10 +26,10 @@ for f in range(FIT0, F1 + 1):
     M = np.eye(2, 3, dtype=np.float32)
     _, M = cv2.findTransformECC(g(scene(f)), g(dive(f)), M, cv2.MOTION_AFFINE, (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6), mask, 5); M[:, 2] *= 4; fits[f] = M
 for f in range(F0, F1 + 1):
-    t = f / 30; d = dive(f); M = fits[max(f, FIT0)]; w = ss(7.0, 8.4, t); Mw = (1 - w) * np.eye(2, 3, dtype=np.float32) + w * M
+    t = f / 30; d = dive(f); M = fits[max(f, FIT0)]; w = ss(7.0 + DT, 8.4 + DT, t); Mw = (1 - w) * np.eye(2, 3, dtype=np.float32) + w * M
     out = cv2.warpAffine(d, Mw, (1920, 1080), flags=cv2.INTER_LANCZOS4 | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT).astype(float)
-    r = scene(f) if f >= 240 else None
-    if r is not None: pa = PA * ss(8.0, 8.3, t); out = out * (1 - pa[..., None]) + r.astype(float) * pa[..., None]   # the scene's plate dissolves in
-    if f >= 252: a = (f - 251) / 7; out = (1 - a) * out + a * r.astype(float)
+    r = scene(f) if f >= 240 + SH else None
+    if r is not None: pa = PA * ss(8.0 + DT, 8.3 + DT, t); out = out * (1 - pa[..., None]) + r.astype(float) * pa[..., None]   # the scene's plate dissolves in
+    if f >= 252 + SH: a = (f - 251 - SH) / 7; out = (1 - a) * out + a * r.astype(float)
     cv2.imwrite(f"{OUT}/f{f:04d}.png", np.clip(out, 0, 255).astype(np.uint8))
     print(f, f"w {w:.2f} shift ({Mw[0, 2]:+.1f},{Mw[1, 2]:+.1f})")

@@ -59,7 +59,7 @@ else {
     m.onBeforeCompile = (sh, r) => { prev(sh, r); const i = sh.fragmentShader.lastIndexOf("}");
       sh.fragmentShader = sh.fragmentShader.slice(0, i) + `\n  gl_FragColor = vec4(0.0, 0.0, 0.0, clamp(1.0 - gl_FragColor.g, 0.0, 1.0) * ${(C.shadowK ?? 0.9).toFixed(2)} * opacity);   // r13c: * opacity (a fading cloud system fades its shadow)\n}`; };
     const g = new THREE.Mesh(new THREE.PlaneGeometry(box[2], box[3]), m); g.rotation.x = -Math.PI / 2; g.position.set(box[0] + box[2] / 2, 0, box[1] + box[3] / 2); g.renderOrder = -20; sys.scene.add(g); return g; };
-  // LOOK-LOCK pending-begin clouds (NOT approved, owner 2026-11-28: the dive, the deck, the white-out and the cumulus are being redone; research/look_lock_stylew/LOCK.md)
+  // LOOK-LOCK pending-begin clouds (SUPERSEDED in lock v2: the r13g dive is FORBIDDEN for films; the v2 opening dive = research/style_tests/stylew_borrow/dive_v6copy; kept for the test scenes)
   // ---------------- dives (v8 timings, VX.DIVE_OFF_V8; an optional land offset)
   const OFF = { push: -3.8, deckIn: -1.7, full: -0.55, deck: -0.45, wIn: -0.35, inside: -0.15, SW: 0, warm: 0.15, emerge: 0.85, clear: 1.15, haze: 1.8, land: 3.35, ...(C.diveOff || {}) };
   const DV = C.dive ? (() => { const o = {}; for (const k in OFF) o[k] = C.dive.t + OFF[k]; return { ...o, over: C.dive.over }; })() : null;
@@ -242,7 +242,7 @@ else {
   // Flashes on a 2D canvas above the smoke: an 8 px white core AT the muzzle + a ragged yellow-orange tongue (35 x 10 px with 2-3 side lobes),
   // both x0.7, frame 1 100 % / frame 2 50 %; a pan spark 2 frames early; an additive glow (r 40 px, 30 %); 8 spark streaks over 0.2 s.
   // All sizes are 1080p screen px; K = world px per screen px at the scene's camera scale.
-  // LOOK-LOCK pending-begin smoke3d
+  // LOOK-LOCK begin smoke3d (lock v2 = r22, owner 2026-11-30: the default of every --borrow build; GD.var.smoke3d is set by build_scene.py)
   // r19 (owner 2026-11-28: "the gun smoke exactly like the 3D film: COPY it, don't re-create it"): the 3D films' own engine smoke, verbatim.
   // Source: vicksburg/engine/fx.js (= gm3d/clip/fx.js + the v8 per-shot muzzle flashes), copied into gl/fx.js by build_scene.py:
   //   musket = fx.smokeLine + SMOKE_GM (gmTall curtains, vicksburg/engine/scene.js) + the gm3d clip v8 volley options (gm3d/clip/index.html 209-212)
@@ -287,7 +287,7 @@ else {
     for (const [ts, x, z, ax, az] of (C.vshots || [])) {
       emit(MH, x, z, ax, az, ts + 0.05, 3, 0.2, { look: "gm", size: 0.95, alpha: 0.30, life: 4.2, muzzle: MUZ(20, Z), height: 1.6, windK: 0.6 });
     }   // r21: the jets and flashes are r15's again (its burst pass + flash layer, on the logged frames)
-    for (const [ts, x, z, ax, az, ti, tx, tz] of CN3) { const l = Math.hypot(ax - x, az - z) || 1;
+    for (const [ts, x, z, ax, az, ti, tx, tz, io8] of CN3) { const l = Math.hypot(ax - x, az - z) || 1;   // io8: BW.cannon o.impactOff (map px; lock v2: content input, replaces --var smoke3dimpoff)
       const CS = +GV3.smoke3dcansize || 2.1, CL = GV3.smoke3dcanlook || "billow";   // r21: the lit billow look (white tops, shaded undersides), size 2.1: ~100-190 px, centred <= 41 px from the gun (--var to try others); the engine's own flash off (flash 0): r15's fireball is drawn
       const CA = +GV3.smoke3dcanalpha || 0.42, CT = +GV3.smoke3dcantint || 0.70;   // r21 (coordinator: r15's grey-white, see-through-edged cloud, not a white ball): grey tint, lower puff alpha, more drift
       if (!LOB) CW.fx.cannon(CW.W(x, z, 0.05), ts, { size: CS, look: CL, jet: 0.5 / CS, flash: 0, alpha: CA, tint: [CT, CT, CT + 0.02], windK: 1.0, dir: [(ax - x) / l, (az - z) / l] });
@@ -296,7 +296,7 @@ else {
       else { const wl = Math.hypot(wdir[0], wdir[1]) || 1, ux = wdir[0] / wl, uz = wdir[1] / wl;
         LOB.forEach(([u, v, dl, k], i) => CW.fx.cannon(CW.W(x + (ux * u - uz * v) * KK, z + (uz * u + ux * v) * KK, 0.05), ts + dl, { size: LS * k, look: CL, puffs: 1, dust: i ? 0 : 4, jet: LJ, flash: 0,
           alpha: LA, tint: [LT, LT, LT], windK: 1.0, dir: [(ax - x) / l, (az - z) / l] })); }
-      if (ti >= 0) { const ix = tx + IO[0], iz = tz + IO[1];
+      if (ti >= 0) { const IOc = io8 || IO, ix = tx + IOc[0], iz = tz + IOc[1];
         emit(CW, ix, iz, ix + (ax - x) / l, iz + (az - z) / l, ts + ti, 6, 0.06, { look: "gm", tint: [0.25, 0.22, 0.18], size: 0.45, alpha: 0.45, life: 1.2, muzzle: MUZ(10, Zc), height: 0.3, windK: 0.2 });
         CW.fx.flash(CW.W(ix, iz, 0.03), ts + ti, { size: 0.35, life: 0.08, color: [1.2, 0.55, 0.16], alpha: 0.8 }); } }
     [MJ, MH, MF, CW].forEach((w) => w.fx.setNight(V3.night ? 1 : 0));
@@ -331,7 +331,7 @@ else {
           g.beginPath(); g.moveTo(mx, my); g.lineTo(e[0], e[1]); g.stroke(); g.beginPath(); g.moveTo(e[0], e[1]); g.lineTo(e[0] - ux * 9 - uy * 5, e[1] - uy * 9 + ux * 5); g.lineTo(e[0] - ux * 9 + uy * 5, e[1] - uy * 9 - ux * 5); g.fill(); } } } };   // r21: the gun cloud peak alpha 0.75 with the soft knee (see-through edges)   // r20: the gun's cloud too goes through the cut-out composite (the gun box stays above its smoke)
     window.__S3D = { Z, Zc, wind: wdir, shots: (C.vshots || []).length, cannon: CN3.length };
   }
-  // LOOK-LOCK pending-end smoke3d
+  // LOOK-LOCK end smoke3d
   let SMOKE = null;
   if ((C.vshots || []).length || (C.vcannon || []).length) {
     const V = C.volley || {}, K = V.K || 1, SH = (C.vshots || []).slice().sort((a, b) => a[0] - b[0]), CN = (C.vcannon || []).slice().sort((a, b) => a[0] - b[0]);
@@ -401,12 +401,12 @@ else {
     (C.vcolumn || []).forEach(([x, z, t0, t1, o = {}], j) => { const R = mb(9001 + j * 17); for (let t = t0; t < t1; t += 0.16) {
       PL.push({ i: -1, g: 1, t, x, z, h: R(), cell: Math.floor(R() * 8), ex: (R() - 0.5) * 8, ez: -6, eT: 0.6, g0: 0.35, gT: 3.0, gr: 0.03, ain: 0.3, rise: o.rise ?? 70,
         wind: o.wind || [10, -4], white: 0, fo: 2.5, sz: (o.r ?? 26) * (0.8 + 0.4 * R()) / 0.42, a0: 0.5 + 0.15 * R(), tau: 3.5, life: 6 + R(), w: 1.2 }); } });
-    // LOOK-LOCK pending-begin smoke3d
+    // LOOK-LOCK begin smoke3d-r15filter
     // r21 (critics on r20: placement right, punch lost): with --smoke3d r15's own effects stay where the engine has no better one: its flash layer
     // (musket tongues, the cannon fireball, the muzzle dust ring, on the logged frames) and its white jet bursts (cap 0.8, grey by 0.9 s); its
     // musket haze and its cannon cloud are taken out (the engine haze / cannon cloud of the smoke3d block replace them); the roof soot stays
     if (S3D) for (let k = PL.length - 1; k >= 0; k--) { const p = PL[k]; if (p.g ? p.w !== 1.2 : !p.jet) PL.splice(k, 1); }
-    // LOOK-LOCK pending-end smoke3d
+    // LOOK-LOCK end smoke3d-r15filter
     PL.sort((a, b) => a.t - b.t || (a.jet || 0) - (b.jet || 0));
     const N = PL.length, geo = new THREE.InstancedBufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3)); geo.setIndex([0, 1, 2, 0, 2, 3]);
     const iP = new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4), iQ = new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4);   // xyz size | alpha cell white -
@@ -598,9 +598,9 @@ else {
     renderer.setRenderTarget(null); renderer.clear(true, true, true);
     for (const s of systems) { if (!s.on(t)) continue; if (s.pre) s.pre(t); s.fx.update(t, camera); renderer.render(s.scene, camera); }
     if (SMOKE) SMOKE.draw(t);
-    // LOOK-LOCK pending-begin smoke3d
+    // LOOK-LOCK begin smoke3d-draw
     if (S3D) S3D.draw(t);
-    // LOOK-LOCK pending-end smoke3d
+    // LOOK-LOCK end smoke3d-draw
   };
   window.__BWGL = { draw, camera, renderer, systems, dive: DV };
   draw(window.tl ? window.tl.time() : 0);

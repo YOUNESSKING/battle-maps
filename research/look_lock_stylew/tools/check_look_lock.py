@@ -1,19 +1,19 @@
-"""LOOK LOCK gate for the Style W "borrow" look (lock v1 = the approved test r15, owner 2026-11-28). Run it before ANY render of a film
-that is built with `kit/build_scene.py ... --borrow`. Mirrors tools/check_sound_lock.py. Rules: research/look_lock_stylew/LOCK.md.
+"""LOOK LOCK gate for the Style W "borrow" look (lock v2 = the approved test r22, owner 2026-11-30: "Ok lets do it"; v1 = r15).
+Run it before ANY render of a film built with `kit/build_scene.py ... --borrow` (build_scene.py also runs (a) + (b) on every --borrow build).
+Mirrors tools/check_sound_lock.py. Rules: research/look_lock_stylew/LOCK.md.
 
 usage (from anywhere):
-  python3 research/look_lock_stylew/tools/check_look_lock.py                         (a) hashes + locked values  -> LOOK LOCK OK / BROKEN
-  python3 .../check_look_lock.py --lint marion/scenes-src/<scene>.js ...            (a) + (b) lint the scene sources for locked-value overrides
-  python3 .../check_look_lock.py --frames [--only id,id] [--work DIR]               (a) + (c) build the 4 test scenes, render local SwiftShader
-                                                                                     stills at the golden times, compare with golden/
-  python3 .../check_look_lock.py --mp4 FILE                                         (a) + (c) compare frames of an mp4 in the r15 layout
-                                                                                     (e.g. a re-render of the test windows) with golden/
-  python3 .../check_look_lock.py --audio FILE [--cues cannon=34.63,impact=35.13,volley=63.37,later=66.56 --voice 40-44] [--voice-dir VC]
-                                                                                     (a) + the shot-loudness / voice-margin check
-  python3 .../check_look_lock.py --relock "OWNER, date: exact approval words"       OWNER ONLY: write lock v(N+1) from the current files
-
-Exit code 0 = LOOK LOCK OK (warnings about the pending clouds / dive do not fail the gate), 1 = LOOK LOCK BROKEN or a check failed.
-"""
+  check_look_lock.py                                          (a) hashes + locked values (BW.LOCK, the smoke3d defaults, the dive's locked
+                                                              constants, the mix defaults) -> LOOK LOCK OK / LOOK LOCK BROKEN: <file>
+  check_look_lock.py --lint SCENE.js ...                      (b) lint scene sources for locked-value overrides / superseded looks
+  check_look_lock.py --lint-dive FILM.json                    (b) lint a film's dive file (dive_v6copy/films/*.json): content only
+  check_look_lock.py --frames [--only id,id] [--work DIR]     (c) local SwiftShader stills of the test scenes at the golden times vs golden/
+  check_look_lock.py --mp4 FILE [--shots SHOTS.json]          (c) REQUIRED on every rendered mp4: dark-frame detector + flash sync
+                                                              (+ the golden frames when FILE is in the r22 layout; --film skips those)
+  check_look_lock.py --audio FILE [--cues ... --voice A-B] [--voice-dir VC]   shot loudness / voice margins vs r15 = r22 (same audio)
+  check_look_lock.py --relock "OWNER, date: exact words"      OWNER ONLY: write lock v(N+1) from the current files
+Exit code 0 = OK, 1 = LOOK LOCK BROKEN or a check failed. Superseded looks (r13g dive, --paint, --cloud3d, the r15-only smoke) print warnings
+in the reference test scenes and are errors in any other scene."""
 import argparse, glob, hashlib, json, os, re, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__)); LL = os.path.dirname(HERE); REPO = os.path.abspath(os.path.join(LL, "..", ".."))
@@ -62,6 +62,38 @@ def node_lock():
     return json.loads(r.stdout)
 
 
+def smoke3d_defaults():
+    """the r22 gun-smoke defaults in bwgl.mjs (locked region smoke3d): `+GV3.smoke3dX || V` / `GV3.smoke3dX || "V"` -> {smoke3dX: V}"""
+    s = open(os.path.join(REPO, "marion/kit/js/bwgl.mjs")).read()
+    out = {k: float(v) for k, v in re.findall(r'\+GV3\.(smoke3d\w+) \|\| ([\d.]+)', s)}
+    out.update({k: v for k, v in re.findall(r'GV3\.(smoke3d\w+) \|\| "([^"]+)"', s)})
+    return dict(sorted(out.items()))
+
+
+DIVE_LOCKED = {"landDur": 1.4, "flagsOffBeforeSwap": 0.2}   # the v6 retime (v6 SW -> land 3.35 s becomes 1.4 s) and the flags' exit before the swap
+DIVE_CONTENT = {"name", "maps", "K", "target", "sw", "dur", "landKey", "gradeMatch", "plaque", "roads", "pins", "trace", "r15data", "_content"} | set(DIVE_LOCKED)
+DIVE_PIN = {"box": ({"kind", "sym", "ech", "p", "t0", "t1", "region", "fade", "drop"}, {"fade": (0.35, 0.3)}), "wagon": ({"kind", "road", "f", "delay"}, {}),
+            "flag": ({"kind", "src", "p"}, {}), "stamp": ({"kind", "text", "p", "t0", "t1", "fade"}, {"fade": (0.25,)}),
+            "label": ({"kind", "text", "p", "dy", "t0", "size", "fade"}, {"fade": (0.6,), "size": (26,)})}
+
+
+def lint_dive(path):
+    F = json.load(open(path)); errs = []; b = os.path.basename(path)
+    for k in F:
+        if k not in DIVE_CONTENT: errs.append(f"{b}: \"{k}\" is not a content input of the dive")
+    for k, v in DIVE_LOCKED.items():
+        if F.get(k, v) != v: errs.append(f"{b}: {k} = {F.get(k)} (locked {v})")
+    if F.get("dur", 0) < F.get("sw", 0) + 1.6: errs.append(f"{b}: dur must reach past the hand-off (>= sw + 1.6)")
+    for q in F.get("pins", []):
+        keys, fixed = DIVE_PIN.get(q.get("kind"), (None, None))
+        if keys is None: errs.append(f"{b}: unknown pin kind {q.get('kind')}"); continue
+        for k in q:
+            if k not in keys: errs.append(f"{b}: {q['kind']} pin key \"{k}\" is not content")
+        for k, ok in fixed.items():
+            if k in q and q[k] not in ok: errs.append(f"{b}: {q['kind']} {k} = {q[k]} (locked {ok})")
+    return errs
+
+
 def audio_defaults():
     s = open(os.path.join(REPO, "research/style_tests/stylew_borrow/tools/make_test_audio.py")).read()
     return {k: float(v) for k, v in re.findall(r'os\.environ\.get\("([A-Z0-9_]+)", "(-?[\d.]+)"\)', s)}
@@ -81,6 +113,8 @@ def check_hashes(L):
             if nl.get(k) != L["params"]["blocks"][k]: errs.append(f"marion/kit/js/borrow.js BW.LOCK.{k} differs from lock.json params.blocks.{k}")
         if nl.get("v") != L["version"]: errs.append(f"BW.LOCK.v = {nl.get('v')} but lock.json is version {L['version']}")
     except SystemExit as e: errs.append(str(e))
+    s3 = smoke3d_defaults()
+    if s3 != L["params"]["smoke3d"]: errs.append("marion/kit/js/bwgl.mjs smoke3d defaults differ from lock.json params.smoke3d: " + str({k: (s3.get(k), v) for k, v in L["params"]["smoke3d"].items() if s3.get(k) != v}))
     ad = audio_defaults()
     for k, v in L["params"]["audio"]["env_defaults"].items():
         if ad.get(k) != v: errs.append(f"make_test_audio.py default {k} = {ad.get(k)} (locked {v})")
@@ -128,10 +162,12 @@ LINT_ERR = [
     (r"\.gmo\b", "restyles the GM overlay (plaque / key / ledger / timeline) in a scene"),
     (r"\bBW\.smokeGL\(|\bsmoke\s*:\s*\[", "the r4 smoke curtains (not part of the approved look)"),
 ]
-LINT_WARN = [
-    (r"\bdive\s*:|\bdiveOff\s*:|\bstratus\s*:", "cloud dive not approved"),
-    (r"\bfair\s*:|\bBW\.clouds\(|\bshadowK\s*:", "clouds not approved (pending, not locked)"),
+SUPERSEDED = [   # lock v2: errors in film scenes, warnings in the reference test scenes (REF_SCENES)
+    (r"\bdive\s*:|\bdiveOff\s*:|\bstratus\s*:", "the r13g cloud dive is FORBIDDEN (lock v2: the opening is the v6 dive block, dive_v6copy)"),
+    (r"\bfair\s*:|\bBW\.clouds\(|\bshadowK\s*:", "r13 engine / sprite clouds are superseded (lock v2: clouds only in the v6 dive block)"),
+    (r"\bPC\.dive\(|GD\.var\.(paint|cloud3d)\b", "the r16 painted / r17 engine-cloud dive is superseded (unused)"),
 ]
+REF_SCENES = re.compile(r"^test-bw-")   # the approved test scenes keep their r13-r17 code paths (the r22 splice covers them)
 
 
 def lint(path, L):
@@ -140,9 +176,11 @@ def lint(path, L):
     ln = lambda m: nocom.count("\n", 0, m.start()) + 1
     for rx, why in LINT_ERR:
         for m in re.finditer(rx, nocom): errs.append(f"{os.path.basename(path)}:{ln(m)}: {why}")
-    for rx, why in LINT_WARN:
-        hits = [ln(m) for m in re.finditer(rx, nocom)]
-        if hits: warns.append(f"{os.path.basename(path)}:{','.join(map(str, sorted(set(hits))))}: WARNING: {why}")
+    ref = bool(REF_SCENES.match(os.path.basename(path)))
+    for rx, why in SUPERSEDED:
+        hits = sorted(set(ln(m) for m in re.finditer(rx, nocom)))
+        if hits and ref: warns.append(f"{os.path.basename(path)}:{','.join(map(str, hits))}: WARNING (reference test scene): {why}")
+        elif hits: errs += [f"{os.path.basename(path)}:{h}: {why}" for h in hits]
     B = L["params"]["blocks"]
     for line, arg in calls(nocom, "BW.smoke"):
         m = re.match(r'\s*"([^"]+)"\s*,?(.*)$', arg, re.S)
@@ -156,7 +194,7 @@ def lint(path, L):
             if w:
                 sp, ref = (float(w.group(1)) ** 2 + float(w.group(2)) ** 2) ** 0.5, B["windSpeed"][kind]
                 if abs(sp / ref - 1) > 0.25: errs.append(f"{os.path.basename(path)}:{line}: {kind} {wk} speed {sp:.1f} px/s vs locked {ref} (+-25 %): pick the direction only")
-    for name, locked in (("BW.cannon", {"recoil"}), ("BW.hit", {"back"}), ("BW.wipe", {"dust", "hold"}), ("BW.rout", set())):
+    for name, locked in (("BW.cannon", {"recoil", "k", "size"}), ("BW.hit", {"back"}), ("BW.wipe", {"dust", "hold"}), ("BW.rout", set())):
         for line, arg in calls(nocom, name):
             j = arg.find("{"); keys = top_keys(arg[j:]) if j >= 0 else []
             for k in keys:
@@ -174,8 +212,9 @@ def compare(a_png, golden_png, box, full=None):
     from PIL import Image
     from skimage.metrics import structural_similarity as ssim
     A = Image.open(a_png).convert("RGB")
-    A = A.crop(box) if full is None else A.resize(full, Image.LANCZOS)
-    A = np.asarray(A, np.float32); G = np.asarray(Image.open(golden_png).convert("RGB"), np.float32)
+    A = A.crop(box) if full is None else A.resize(full, Image.LANCZOS); Gi = Image.open(golden_png).convert("RGB")
+    if A.size != Gi.size: A = A.resize(Gi.size, Image.LANCZOS)   # crops wider than 1000 px are stored at half size
+    A = np.asarray(A, np.float32); G = np.asarray(Gi, np.float32)
     s = ssim(A.mean(2), G.mean(2), data_range=255, gaussian_weights=True, sigma=1.5)
     dm = float(np.abs(A.reshape(-1, 3).mean(0) - G.reshape(-1, 3).mean(0)).max())
     dp = float(np.abs(np.percentile(A.mean(2), [5, 50, 95, 99]) - np.percentile(G.mean(2), [5, 50, 95, 99])).max())
@@ -203,7 +242,7 @@ def judge(r, T):
 
 
 def frames_local(L, only, work):
-    G = json.load(open(os.path.join(GOLD, "golden.json")))["frames"]; G = [g for g in G if not only or g["id"] in only]
+    G = json.load(open(os.path.join(GOLD, "golden.json")))["frames"]; G = [g for g in G if (not only or g["id"] in only) and g.get("compare") == "local"]
     os.makedirs(work, exist_ok=True); M = os.path.join(REPO, "marion"); shots = {}
     subprocess.run(["python3", "kit/make_kit.py"], cwd=M, check=True, capture_output=True)
     for src in sorted({g["scene"] for g in G}):
@@ -259,6 +298,47 @@ def check_frames(L, pairs, kind, save_refs=False):
     return fails
 
 
+# ------------------------------------------------------------------ rendered mp4: dark frames + flash sync (required on every render)
+DARK = (26, 20, 16)   # Chrome compositor checkerboarding (r21): the page background where map tiles were not painted
+
+
+def mp4_checks(mp4, shots):
+    """one pass over every frame: (1) dark-frame detector: a frame is bad when > 15 % of its centre pixels (the middle 960 x 540, every 2nd
+    pixel) are within 4 of (26,20,16); (2) flash sync: every logged shot [frame, x, y] (x/y screen px, None = anywhere) must show NEW bright
+    warm pixels (R > 200, G > 140, R - B > 40, brighter by > 90 vs the previous frame) within 90 px on ITS frame; an isolated shot (no other
+    shot within 2 frames) or the first shot of a ripple must also have none on the frame before (the flash is not early). Thresholds from r22."""
+    import numpy as np
+    W, H = 1920, 1080; N = W * H * 3; want = {}
+    for n, x, y, *k in shots: want.setdefault(int(n), []).append((x, y, k[0] if k else ""))
+    frames = sorted(want); first = {n for n in frames if not any(0 < n - m <= 2 for m in frames)}
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", mp4, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    def hot(a, b, x, y, R=90):
+        y0, y1, x0, x1 = (0, H, 0, W) if x is None else (max(0, int(y - R)), min(H, int(y + R)), max(0, int(x - R)), min(W, int(x + R)))
+        A = a[y0:y1, x0:x1].astype(np.int16); B = b[y0:y1, x0:x1].astype(np.int16)
+        return int(((A[..., 0] > 200) & (A[..., 1] > 140) & (A[..., 0] - A[..., 2] > 40) & (A.sum(2) - B.sum(2) > 90)).sum())
+    prev = None; f = 0; dark = []; fails = []; on = {}; pre = {}
+    while True:
+        b = p.stdout.read(N)
+        if len(b) < N: break
+        a = np.frombuffer(b, np.uint8).reshape(H, W, 3); c = a[270:810:2, 480:1440:2].astype(np.int16)
+        dk = float((np.abs(c - DARK).max(2) <= 4).mean())
+        if dk > 0.15: dark.append((f, round(dk, 3)))
+        if prev is not None:
+            if f in want: on[f] = [hot(a, prev, x, y) for x, y, _ in want[f]]
+            if f + 1 in want: pre[f + 1] = [hot(a, prev, x, y) for x, y, _ in want[f + 1]]
+        prev = a; f += 1
+    p.wait()
+    print(f"dark-frame detector: {len(dark)} / {f} frames with > 15 % of the centre at (26,20,16)" + (f": {dark[:12]}" if dark else ""))
+    if dark: fails.append(f"{len(dark)} dark (compositor) frames, first {dark[:5]}: re-render those windows (fewer workers)")
+    if shots:
+        nbad = 0
+        for n in frames:
+            o, q = on.get(n, [0] * len(want[n])), pre.get(n, [0] * len(want[n])); ok = min(o) >= (60 if n in first else 5) and (n not in first or max(q) <= 20)
+            if not ok: nbad += 1; fails.append(f"flash sync: frame {n} ({want[n][0][2]}) new warm px {o} (frame before {q})")
+        print(f"flash sync: {len(frames) - nbad} / {len(frames)} shot frames with their flash on the frame ({len(first)} isolated / ripple-first checked for no early flash)")
+    return fails
+
+
 # ------------------------------------------------------------------ audio
 def check_audio(L, f, cues, voice, vdir):
     import numpy as np
@@ -294,7 +374,7 @@ def relock(L, words):
         h, pend = digest(spec)
         if h: spec["sha256"] = h; spec["pending"] = pend or spec.get("pending", {})
         if not spec.get("pending"): spec.pop("pending", None)
-    L["params"]["blocks"] = {k: v for k, v in node_lock().items() if k != "v"}; L["params"]["audio"]["env_defaults"] = audio_defaults()
+    L["params"]["blocks"] = {k: v for k, v in node_lock().items() if k != "v"}; L["params"]["audio"]["env_defaults"] = audio_defaults(); L["params"]["smoke3d"] = smoke3d_defaults()
     json.dump(L, open(LOCK, "w"), indent=1); print(f"wrote lock v{L['version']} -> {LOCK} (now bump BW.LOCK.v in borrow.js to {L['version']})")
 
 
@@ -305,15 +385,16 @@ def main():
     ap.add_argument("--audio"); ap.add_argument("--cues", default="cannon=34.63,impact=35.13,volley=63.37,later=66.56"); ap.add_argument("--voice", default="40-44")
     ap.add_argument("--voice-dir"); ap.add_argument("--relock")
     ap.add_argument("--save-local-refs", action="store_true", help="OWNER RELOCK ONLY: store the local stills as golden/local/ references")
+    ap.add_argument("--lint-dive", nargs="*", default=[]); ap.add_argument("--shots"); ap.add_argument("--film", action="store_true", help="--mp4 of a film: skip the golden frames (r22 layout only)")
     a = ap.parse_args(); L = json.load(open(LOCK))
     if a.relock: relock(L, a.relock); return 0
     errs, miss, warns = check_hashes(L); bad = False
     if subprocess.run(["git", "-C", REPO, "cat-file", "-e", "origin/main:research/look_lock_stylew/lock.json"], capture_output=True).returncode == 0 and \
        subprocess.run(["git", "-C", REPO, "diff", "--quiet", "origin/main", "--", "research/look_lock_stylew", "marion/kit/js/borrow.js"], capture_output=True).returncode:
-        warns.append("the lock itself (research/look_lock_stylew/ or borrow.js) differs from origin/main: only an owner-approved relock may change it (LOCK.md section 7)")
+        warns.append("the lock itself (research/look_lock_stylew/ or borrow.js) differs from origin/main: only an owner-approved relock may change it (LOCK.md section 8)")
     for w in warns: print("WARNING:", w)
     for m in miss: print(f"LOOK LOCK: locked sound file missing (not committed; restore it from its project): {m}")
-    print("pending (NOT locked, NOT approved): " + "; ".join(f"{k}: {v['status']}" for k, v in L["pending"].items()))
+    print("not locked (superseded / open): " + "; ".join(f"{k}: {v['status']}" for k, v in L["pending"].items()))
     if errs:
         for e in errs: print("LOOK LOCK BROKEN:", e)
         bad = True
@@ -324,9 +405,17 @@ def main():
         for x in w: print(x)
         for x in e: print("LINT ERROR:", x)
         print(f"lint {p}: {'FAIL' if e else 'ok'}" + (f" ({len(w)} warning lines)" if w else "")); bad |= bool(e)
+    for p in a.lint_dive:
+        e = lint_dive(p)
+        for x in e: print("LINT ERROR:", x)
+        print(f"lint-dive {p}: {'FAIL' if e else 'ok'}"); bad |= bool(e)
     only = set(filter(None, a.only.split(",")))
     work = a.work or tempfile.mkdtemp(prefix="looklock_", dir=os.environ.get("TMPDIR", "/tmp"))
-    if a.frames or a.mp4:
+    if a.mp4:
+        fails = mp4_checks(a.mp4, json.load(open(a.shots)) if a.shots else [])
+        for x in fails: print("MP4 FAIL:", x)
+        print(f"render checks: {'FAIL' if fails else 'PASS'}"); bad |= bool(fails)
+    if a.frames or (a.mp4 and not a.film):
         pairs = frames_local(L, only, work) if a.frames else frames_mp4(L, a.mp4, only, work)
         fails = check_frames(L, pairs, "local" if a.frames else "mp4", a.save_local_refs and a.frames)
         for x in fails: print("FRAMES FAIL:", x)

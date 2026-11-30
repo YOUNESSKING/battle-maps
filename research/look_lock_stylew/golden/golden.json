@@ -1,58 +1,211 @@
 {
- "source": "research/style_tests/stylew_borrow/stylew_borrow_test_r15_share.mp4",
- "lock": "v1 = r15",
- "note": "share time = frame/30 of the r15 share; scene_t = the test scene's own time (the render starts each window on the frame grid: round(start x 30) / 30 + k / 30; checked on the flash frames) (windows: A hook-a 0-17.8, B hook-b 29.34-32.34, B2 hook-b 44.24-48.64, D m3d 40.0-54.6, C m3f 3.26-41.26, joined with 8-frame crossfades). NO cloud / dive / white-out frames: the clouds and the opening dive are NOT approved (owner 2026-11-28). lores_clouds: the local still of that scene is rendered with the PENDING cloud raymarch at low resolution (0.4, 90 steps) so SwiftShader stays inside the snapshot timeout; the golden crops do not test the clouds. no_clouds: the PENDING cloud systems (fair cumulus + stratus) are switched off in that scene's local copy (they are not on screen at the golden time and their build overruns the snapshot timeout under SwiftShader).",
+ "source": "research/style_tests/stylew_borrow/stylew_borrow_test_r22_share.mp4",
+ "lock": "v2 = r22 (owner 2026-11-30: \"Ok lets do it\")",
+ "note": "frame = r22 share frame (30 fps); crop PNGs wider than 1000 px are stored at half size (compared at half size); compare 'local' = the test scene is rendered locally at scene_t and compared (tier 1 vs r22, tier 2 vs golden/local/); 'mp4' = only a rendered mp4 in the r22 layout is compared. lores_clouds: hook-b's leftover r13 cloud systems at low resolution in the local copy (SwiftShader timeout); not under test.",
  "frames": [
   {
-   "id": "musket_night_jets",
-   "frame": 491,
-   "share_t": 16.3667,
-   "window": "A",
-   "scene": "test-bw-hook-a",
-   "scene_t": 16.3667,
-   "build": "lowcountry hook-1 hook-2 --inset santee",
-   "block": "musket.night",
-   "what": "hook-a guard volley at night (6 shots from 15.0 s): flashes + jets of the night musket preset",
+   "id": "dive_1s0",
+   "frame": 30,
+   "share_t": 1.0,
+   "window": "dive",
+   "block": "dive",
+   "what": "the opening dive 1.0 s: v6 fair cumulus over our Lowcountry map, plaque 1780, British boxes, flags",
    "crop": [
-    420,
-    200,
-    900,
-    520
+    0,
+    0,
+    1920,
+    1080
    ],
-   "crop_png": "musket_night_jets_crop.png",
-   "full_png": "musket_night_jets_full.png",
-   "no_clouds": true
+   "crop_png": "dive_1s0_crop.png",
+   "full_png": "dive_1s0_full.png",
+   "compare": "mp4"
   },
   {
-   "id": "gold_name_slam",
-   "frame": 585,
-   "share_t": 19.5,
-   "window": "B",
-   "scene": "test-bw-hook-b",
-   "scene_t": 31.3,
-   "build": "lowcountry hook-3 hook-5 --inset santee --inset blackriver",
-   "block": "gold.slam",
-   "what": "the 3D gold name FRANCIS MARION on its word, map dimmed 35 % (crop = title only; the clouds around it are NOT locked)",
+   "id": "dive_4s0",
+   "frame": 120,
+   "share_t": 4.0,
+   "window": "dive",
+   "block": "dive",
+   "what": "4.0 s: ONE ROAD stamp + the road trace, wagons on the Charleston road, clouds",
    "crop": [
-    330,
-    750,
-    1590,
-    950
+    0,
+    0,
+    1920,
+    1080
    ],
-   "crop_png": "gold_name_slam_crop.png",
-   "full_png": "gold_name_slam_full.png",
-   "lores_clouds": true
+   "crop_png": "dive_4s0_crop.png",
+   "full_png": "dive_4s0_full.png",
+   "compare": "mp4"
+  },
+  {
+   "id": "dive_5s9",
+   "frame": 177,
+   "share_t": 5.9,
+   "window": "dive",
+   "block": "dive",
+   "what": "5.9 s: the push toward Nelson's Ferry",
+   "crop": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "crop_png": "dive_5s9_crop.png",
+   "full_png": "dive_5s9_full.png",
+   "compare": "mp4"
+  },
+  {
+   "id": "dive_6s3",
+   "frame": 189,
+   "share_t": 6.3,
+   "window": "dive",
+   "block": "dive",
+   "what": "6.3 s: falling, the deck begins",
+   "crop": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "crop_png": "dive_6s3_crop.png",
+   "full_png": "dive_6s3_full.png",
+   "compare": "mp4"
+  },
+  {
+   "id": "dive_6s6",
+   "frame": 198,
+   "share_t": 6.6,
+   "window": "dive",
+   "block": "dive",
+   "what": "6.6 s: inside the cumulus deck (boxes fade under cloud)",
+   "crop": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "crop_png": "dive_6s6_crop.png",
+   "full_png": "dive_6s6_full.png",
+   "compare": "mp4"
+  },
+  {
+   "id": "dive_7s0",
+   "frame": 210,
+   "share_t": 7.0,
+   "window": "dive",
+   "block": "dive",
+   "what": "7.0 s: the white-out at the swap SW (no red markers)",
+   "crop": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "crop_png": "dive_7s0_crop.png",
+   "full_png": "dive_7s0_full.png",
+   "compare": "mp4"
+  },
+  {
+   "id": "seam_7s6",
+   "frame": 228,
+   "share_t": 7.6,
+   "window": "dive",
+   "block": "seam",
+   "what": "7.6 s: emerging over the Santee, stratus tearing",
+   "crop": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "crop_png": "seam_7s6_crop.png",
+   "full_png": "seam_7s6_full.png",
+   "compare": "mp4"
+  },
+  {
+   "id": "seam_8s2",
+   "frame": 246,
+   "share_t": 8.2,
+   "window": "dive",
+   "block": "seam",
+   "what": "8.2 s: landed, the dive plaque tracked onto r15's plate box, Nelson's Ferry label",
+   "crop": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "crop_png": "seam_8s2_crop.png",
+   "full_png": "seam_8s2_full.png",
+   "compare": "mp4"
+  },
+  {
+   "id": "seam_8s6",
+   "frame": 258,
+   "share_t": 8.6,
+   "window": "hook-a",
+   "block": "seam",
+   "what": "8.6 s: after the crossfade into the 2D hook scene (one plate, THE ARMIES, the wagons)",
+   "crop": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "crop_png": "seam_8s6_crop.png",
+   "full_png": "seam_8s6_full.png",
+   "compare": "mp4",
+   "scene": "test-bw-hook-a",
+   "scene_t": 8.6,
+   "build": "lowcountry hook-1 hook-2 --inset santee"
+  },
+  {
+   "id": "guard_flash1",
+   "frame": 450,
+   "share_t": 15.0,
+   "window": "hook-a",
+   "block": "musket.night",
+   "what": "guard shot 1 (15.000 s): flash on its sound frame",
+   "crop": [
+    650,
+    330,
+    1000,
+    600
+   ],
+   "crop_png": "guard_flash1_crop.png",
+   "full_png": "guard_flash1_full.png",
+   "compare": "mp4",
+   "scene": "test-bw-hook-a",
+   "scene_t": 15.0,
+   "build": "lowcountry hook-1 hook-2 --inset santee"
+  },
+  {
+   "id": "guard_flash2",
+   "frame": 457,
+   "share_t": 15.2333,
+   "window": "hook-a",
+   "block": "musket.night",
+   "what": "guard shot 2 (15.233 s): flash on its sound frame",
+   "crop": [
+    650,
+    330,
+    1000,
+    600
+   ],
+   "crop_png": "guard_flash2_crop.png",
+   "full_png": "guard_flash2_full.png",
+   "compare": "mp4",
+   "scene": "test-bw-hook-a",
+   "scene_t": 15.233333333333333,
+   "build": "lowcountry hook-1 hook-2 --inset santee"
   },
   {
    "id": "gold_title",
    "frame": 705,
    "share_t": 23.5,
    "window": "B2",
-   "scene": "test-bw-hook-b",
-   "scene_t": 47.4667,
-   "build": "lowcountry hook-3 hook-5 --inset santee --inset blackriver",
    "block": "gold.title",
-   "what": "the gold title + THREE GREATEST TACTICAL MOVES subtitle",
+   "what": "the 3D gold title + THREE GREATEST TACTICAL MOVES",
    "crop": [
     230,
     330,
@@ -61,6 +214,10 @@
    ],
    "crop_png": "gold_title_crop.png",
    "full_png": "gold_title_full.png",
+   "compare": "local",
+   "scene": "test-bw-hook-b",
+   "scene_t": 47.4667,
+   "build": "lowcountry hook-3 hook-5 --inset santee --inset blackriver",
    "lores_clouds": true
   },
   {
@@ -68,11 +225,8 @@
    "frame": 900,
    "share_t": 30.0,
    "window": "D",
-   "scene": "test-bw-m3d",
-   "scene_t": 45.6,
-   "build": "congaree m3-7 m3-9",
    "block": "plaque + key",
-   "what": "pocket-watch date plaque (1781 / 12 May) top-left + THE ARMIES key bottom-left, a plain map shot",
+   "what": "pocket-watch plaque (1781 / 12 May) + THE ARMIES key (the owner's choice for borrow films)",
    "crop": [
     0,
     0,
@@ -81,139 +235,78 @@
    ],
    "crop_png": "plaque_key_day_crop.png",
    "full_png": "plaque_key_day_full.png",
-   "extra_crops": {
-    "key": [
-     20,
-     880,
-     320,
-     1060
-    ]
-   }
+   "compare": "local",
+   "scene": "test-bw-m3d",
+   "scene_t": 45.6,
+   "build": "congaree m3-7 m3-9"
   },
   {
    "id": "cannon_flash",
    "frame": 1039,
    "share_t": 34.6333,
    "window": "D",
-   "scene": "test-bw-m3d",
-   "scene_t": 50.2333,
-   "build": "congaree m3-7 m3-9",
    "block": "cannon",
-   "what": "cannon flash frame 1: ragged fireball cone + white core + ground glow (share 34.633)",
+   "what": "cannon frame 1039: r15 fireball on its sound frame",
    "crop": [
     800,
-    180,
+    150,
     1400,
     620
    ],
    "crop_png": "cannon_flash_crop.png",
-   "full_png": "cannon_flash_full.png"
+   "full_png": "cannon_flash_full.png",
+   "compare": "local",
+   "scene": "test-bw-m3d",
+   "scene_t": 50.2333,
+   "build": "congaree m3-7 m3-9"
   },
   {
-   "id": "cannon_flash2",
-   "frame": 1040,
-   "share_t": 34.6667,
+   "id": "cannon_1s",
+   "frame": 1069,
+   "share_t": 35.6333,
    "window": "D",
-   "scene": "test-bw-m3d",
-   "scene_t": 50.2667,
-   "build": "congaree m3-7 m3-9",
    "block": "cannon",
-   "what": "cannon flash frame 2 (60 %), jet starting",
+   "what": "cannon +1 s: the 5-lobe cloud at the gun, drifting away from the fort",
    "crop": [
     800,
-    180,
+    150,
     1400,
     620
    ],
-   "crop_png": "cannon_flash2_crop.png",
-   "full_png": "cannon_flash2_full.png"
+   "crop_png": "cannon_1s_crop.png",
+   "full_png": "cannon_1s_full.png",
+   "compare": "local",
+   "scene": "test-bw-m3d",
+   "scene_t": 51.2333,
+   "build": "congaree m3-7 m3-9"
   },
   {
-   "id": "cannon_strike",
-   "frame": 1054,
-   "share_t": 35.1333,
+   "id": "cannon_3s",
+   "frame": 1129,
+   "share_t": 37.6333,
    "window": "D",
-   "scene": "test-bw-m3d",
-   "scene_t": 50.7333,
-   "build": "congaree m3-7 m3-9",
    "block": "cannon",
-   "what": "the round shot strikes the gable (+0.5 s): dirt burst, thinned jet over the roof",
+   "what": "cannon +3 s: the lobed cloud thinning, the fort readable (white flag)",
    "crop": [
     800,
-    180,
+    150,
     1400,
     620
    ],
-   "crop_png": "cannon_strike_crop.png",
-   "full_png": "cannon_strike_full.png"
-  },
-  {
-   "id": "cannon_cloud_1s5",
-   "frame": 1084,
-   "share_t": 36.1333,
-   "window": "D",
+   "crop_png": "cannon_3s_crop.png",
+   "full_png": "cannon_3s_full.png",
+   "compare": "local",
    "scene": "test-bw-m3d",
-   "scene_t": 51.7333,
-   "build": "congaree m3-7 m3-9",
-   "block": "cannon",
-   "what": "cannon cloud +1.5 s: dense dark-bottomed jet head",
-   "crop": [
-    800,
-    180,
-    1400,
-    620
-   ],
-   "crop_png": "cannon_cloud_1s5_crop.png",
-   "full_png": "cannon_cloud_1s5_full.png"
-  },
-  {
-   "id": "cannon_cloud_4s",
-   "frame": 1159,
-   "share_t": 38.6333,
-   "window": "D",
-   "scene": "test-bw-m3d",
-   "scene_t": 54.2333,
-   "build": "congaree m3-7 m3-9",
-   "block": "cannon",
-   "what": "cannon cloud +4 s: drifted, thinning (gone by ~8 s)",
-   "crop": [
-    800,
-    180,
-    1400,
-    620
-   ],
-   "crop_png": "cannon_cloud_4s_crop.png",
-   "full_png": "cannon_cloud_4s_full.png"
-  },
-  {
-   "id": "timeline_seals",
-   "frame": 1260,
-   "share_t": 42.0,
-   "window": "C",
-   "scene": "test-bw-m3f",
-   "scene_t": 6.5333,
-   "build": "edisto m3-11 m3-12",
-   "block": "timeline + plaque",
-   "what": "wax-seal timeline along the bottom + the date plaque rolled to 30 August",
-   "crop": [
-    400,
-    950,
-    1500,
-    1080
-   ],
-   "crop_png": "timeline_seals_crop.png",
-   "full_png": "timeline_seals_full.png"
+   "scene_t": 53.2333,
+   "build": "congaree m3-7 m3-9"
   },
   {
    "id": "focus_circle",
    "frame": 1368,
    "share_t": 45.6,
    "window": "C",
-   "scene": "test-bw-m3f",
-   "scene_t": 10.1333,
-   "build": "edisto m3-11 m3-12",
    "block": "focus",
-   "what": "the soft focus light circle on 'in a thick wood' (darker outside, warm light inside)",
+   "what": "the focus light circle on 'in a thick wood'",
    "crop": [
     0,
     0,
@@ -221,113 +314,99 @@
     1080
    ],
    "crop_png": "focus_circle_crop.png",
-   "full_png": "focus_circle_full.png"
+   "full_png": "focus_circle_full.png",
+   "compare": "local",
+   "scene": "test-bw-m3f",
+   "scene_t": 10.1333,
+   "build": "edisto m3-11 m3-12"
   },
   {
-   "id": "musket_flash",
-   "frame": 1902,
-   "share_t": 63.4,
+   "id": "volley_0s1",
+   "frame": 1904,
+   "share_t": 63.4667,
    "window": "C",
-   "scene": "test-bw-m3f",
-   "scene_t": 27.9333,
-   "build": "edisto m3-11 m3-12",
    "block": "musket.day",
-   "what": "first musket flashes of the ambush ripple (share 63.40)",
+   "what": "volley +0.1 s: tongues + white bursts on the shot frames, aimed (auto-aim) at the red boxes",
    "crop": [
     700,
     250,
     1300,
     520
    ],
-   "crop_png": "musket_flash_crop.png",
-   "full_png": "musket_flash_full.png"
+   "crop_png": "volley_0s1_crop.png",
+   "full_png": "volley_0s1_full.png",
+   "compare": "local",
+   "scene": "test-bw-m3f",
+   "scene_t": 28.0,
+   "build": "edisto m3-11 m3-12"
   },
   {
-   "id": "musket_jets_0s3",
-   "frame": 1910,
-   "share_t": 63.6667,
+   "id": "volley_0s5",
+   "frame": 1916,
+   "share_t": 63.8667,
    "window": "C",
-   "scene": "test-bw-m3f",
-   "scene_t": 28.2,
-   "build": "edisto m3-11 m3-12",
    "block": "musket.day",
-   "what": "musket jets +0.3 s: 4 clumps with gaps, white",
+   "what": "volley +0.5 s: per-muzzle jets + white bursts",
    "crop": [
     700,
     250,
     1300,
     520
    ],
-   "crop_png": "musket_jets_0s3_crop.png",
-   "full_png": "musket_jets_0s3_full.png"
-  },
-  {
-   "id": "musket_jets_0s8",
-   "frame": 1925,
-   "share_t": 64.1667,
-   "window": "C",
+   "crop_png": "volley_0s5_crop.png",
+   "full_png": "volley_0s5_full.png",
+   "compare": "local",
    "scene": "test-bw-m3f",
-   "scene_t": 28.7,
-   "build": "edisto m3-11 m3-12",
-   "block": "musket.day",
-   "what": "musket jets +0.8 s: clumps still separate, white -> grey",
-   "crop": [
-    700,
-    250,
-    1300,
-    520
-   ],
-   "crop_png": "musket_jets_0s8_crop.png",
-   "full_png": "musket_jets_0s8_full.png"
+   "scene_t": 28.4,
+   "build": "edisto m3-11 m3-12"
   },
   {
-   "id": "musket_haze_2s",
+   "id": "volley_2s",
    "frame": 1961,
    "share_t": 65.3667,
    "window": "C",
-   "scene": "test-bw-m3f",
-   "scene_t": 29.9,
-   "build": "edisto m3-11 m3-12",
    "block": "musket.day",
-   "what": "musket haze +2 s: grey haze carried downwind, round soft cards, no slab",
+   "what": "volley +2 s: the engine haze per muzzle, in front of the line",
    "crop": [
     700,
     250,
     1300,
     520
    ],
-   "crop_png": "musket_haze_2s_crop.png",
-   "full_png": "musket_haze_2s_full.png"
+   "crop_png": "volley_2s_crop.png",
+   "full_png": "volley_2s_full.png",
+   "compare": "local",
+   "scene": "test-bw-m3f",
+   "scene_t": 29.9,
+   "build": "edisto m3-11 m3-12"
   },
   {
-   "id": "musket_haze_5s",
+   "id": "haze_5s",
    "frame": 2051,
    "share_t": 68.3667,
    "window": "C",
-   "scene": "test-bw-m3f",
-   "scene_t": 32.9,
-   "build": "edisto m3-11 m3-12",
    "block": "musket.day",
-   "what": "volley 1 +5 s: its haze gone (the buckshot ripple's haze from 66.56 is still drifting)",
+   "what": "volley 1 +5 s: its haze gone (the buckshot ripple's haze still drifting)",
    "crop": [
     700,
     250,
     1300,
     520
    ],
-   "crop_png": "musket_haze_5s_crop.png",
-   "full_png": "musket_haze_5s_full.png"
+   "crop_png": "haze_5s_crop.png",
+   "full_png": "haze_5s_full.png",
+   "compare": "local",
+   "scene": "test-bw-m3f",
+   "scene_t": 32.9,
+   "build": "edisto m3-11 m3-12"
   },
   {
    "id": "wipe_out",
    "frame": 2142,
    "share_t": 71.4,
    "window": "C",
-   "scene": "test-bw-m3f",
-   "scene_t": 35.9333,
-   "build": "edisto m3-11 m3-12",
    "block": "wipe",
-   "what": "wipe-out of the second red box: dark box + dust puff + casualty marks (+0.35 s)",
+   "what": "wipe-out of the second red box",
    "crop": [
     750,
     250,
@@ -335,18 +414,19 @@
     560
    ],
    "crop_png": "wipe_out_crop.png",
-   "full_png": "wipe_out_full.png"
+   "full_png": "wipe_out_full.png",
+   "compare": "local",
+   "scene": "test-bw-m3f",
+   "scene_t": 35.9333,
+   "build": "edisto m3-11 m3-12"
   },
   {
    "id": "rout",
    "frame": 2219,
    "share_t": 73.9667,
    "window": "C",
-   "scene": "test-bw-m3f",
-   "scene_t": 38.5,
-   "build": "edisto m3-11 m3-12",
    "block": "rout",
-   "what": "rout: 4 box-coloured pieces scattering south-west, one wounded straggler (+0.6 s)",
+   "what": "rout: pieces scatter, one straggler",
    "crop": [
     750,
     300,
@@ -354,18 +434,19 @@
     700
    ],
    "crop_png": "rout_crop.png",
-   "full_png": "rout_full.png"
+   "full_png": "rout_full.png",
+   "compare": "local",
+   "scene": "test-bw-m3f",
+   "scene_t": 38.5,
+   "build": "edisto m3-11 m3-12"
   },
   {
    "id": "ledger",
    "frame": 2290,
    "share_t": 76.3333,
    "window": "C",
-   "scene": "test-bw-m3f",
-   "scene_t": 40.8667,
-   "build": "edisto m3-11 m3-12",
    "block": "ledger",
-   "what": "parchment result list (PARKER'S FERRY, 3 rows) top-right + the date plaque",
+   "what": "parchment ledger (3 rows) + the plaque",
    "crop": [
     1240,
     60,
@@ -373,7 +454,11 @@
     380
    ],
    "crop_png": "ledger_crop.png",
-   "full_png": "ledger_full.png"
+   "full_png": "ledger_full.png",
+   "compare": "local",
+   "scene": "test-bw-m3f",
+   "scene_t": 40.8667,
+   "build": "edisto m3-11 m3-12"
   }
  ]
 }
