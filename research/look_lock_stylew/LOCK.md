@@ -66,7 +66,7 @@ for the flash-sync check.
 | dive_1s0, dive_4s0, dive_5s9, dive_6s3, dive_6s6, dive_7s0 | 30, 120, 177, 189, 198, 210 | mp4 | the dive: field, ONE ROAD, push, deck, inside, white-out |
 | seam_7s6, seam_8s2, seam_8s6 | 228, 246, 258 | mp4 | emerge; plate tracked onto r15's box + label; after the crossfade |
 | guard_flash1, guard_flash2 | 450, 457 | mp4 | the night guard's flashes on their sound frames |
-| gold_title | 705 | local | gold title + subtitle |
+| gold_title | 705 | mp4 | gold title + subtitle (the hook-b scene crashes in the local snapshot) |
 | plaque_key_day | 900 | local | pocket-watch plaque + THE ARMIES |
 | cannon_flash, cannon_1s, cannon_3s | 1039, 1069, 1129 | local | r15 fireball on the sound frame; the 5-lobe cloud at +1 s / +3 s |
 | focus_circle | 1368 | local | focus light circle |
@@ -74,8 +74,8 @@ for the flash-sync check.
 | wipe_out, rout, ledger | 2142, 2219, 2290 | local | effect of fire, the ledger |
 
 `golden/local/` holds the same `local` moments rendered locally from the locked code. That is tier 2 (section 4). The dive is a separate
-page rendered frame by frame, and the hook scene times out in the local snapshot, so those moments are compared only against a rendered
-mp4.
+page rendered frame by frame, and the hook scenes (hook-a, hook-b) time out or crash in the local snapshot, so those moments are compared
+only against a rendered mp4.
 
 ## 3. The building blocks (how a film calls them)
 
@@ -161,7 +161,8 @@ python3 research/look_lock_stylew/tools/check_look_lock.py --audio <render>.mp4 
   - **Dark-frame detector:** a frame is bad when more than 15 % of its centre pixels (the middle 960 x 540) are within 4 of (26,20,16).
     That is the Chrome compositor checkerboarding seen in the first r21 render. It must find 0.
   - **Flash sync:** every logged shot (`--shots`: [frame, x, y]) must show new bright warm pixels within 90 px on ITS frame. An isolated
-    shot, or the first shot of a ripple, must also show none on the frame before. r22: 55 / 55.
+    shot, or the first shot of a ripple, must also show none on the frame before. r22: 35 / 35 shot frames (55 logged shots); a test
+    clip with a drawn (26,20,16) block and the shots moved 2 frames late FAILS both checks.
   - Without `--film`, the 24 golden frames are also compared (only for renders in the r22 layout; the self-test on r22 is SSIM 1.0).
 - **Audio.** As v1. r22 = r15: cannon +9.7, impact +5.6, first ripple +4.7, later ripple -0.2 dB vs the voice-only stretch (+-1.5),
   -14.0 LUFS (+-0.3), true peak <= -1.5 dBTP.

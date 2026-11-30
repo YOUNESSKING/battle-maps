@@ -293,6 +293,12 @@ Only these changed (hook window = r11 render):
   on 1039 (excess luma at the gun 601k) and 1040 (446k = 0.74 of 1039, the 60 % hold plus the white burst), gone on 1041; volley onsets 1901 and 1997.
 - RunPod: ~$0.019 preview + ~$0.031 first render + ~$0.0075 bisect + ~$0.058 re-render = ~$0.115; every pod terminated, pods list empty.
 
+## LOOK LOCK v2 = r22 (owner 2026-11-30: "Ok lets do it") -> `research/look_lock_stylew/LOCK.md`
+- The r22 smoke (ex `--smoke3d`) and auto-aim are the `--borrow` defaults; m3d's `--var smoke3dimpoff=-46,10` became `BW.cannon(..., { impactOff: [-46, 10] })`.
+- The dive is a block: `dive_v6copy/films/<film>.json` (maps, target, times, overlays) -> `tools/make_assets.py` -> `assets/film.js`; the seam
+  tools take `DIVE_SW`. Render-identical to r22 (config dumps, 0 px on local stills, 0 px on 10 dive frames).
+- `--paint`, `--cloud3d`, `--smoke-r15` and the r13g dive: superseded (owner test builds only, `--look-test`).
+
 ## r22 share (LAST round; critics on r21: A 8.5 / 8.5 "with the seam fix, YES", B 9 YES) -> `stylew_borrow_test_r22_share.mp4`
 Only the four fixes; base = the r21 share (its audio stream-copied, md5 38668bd8... = r18 = r21). `tools/splice_r22.py`.
 1. Plate hand-off (8.0-8.3 s, two plates): the dive's date plaque (214x54 at 63,68) is moved/scaled in the page onto r15's plate box

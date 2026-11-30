@@ -1,7 +1,7 @@
 {
  "source": "research/style_tests/stylew_borrow/stylew_borrow_test_r22_share.mp4",
  "lock": "v2 = r22 (owner 2026-11-30: \"Ok lets do it\")",
- "note": "frame = r22 share frame (30 fps); crop PNGs wider than 1000 px are stored at half size (compared at half size); compare 'local' = the test scene is rendered locally at scene_t and compared (tier 1 vs r22, tier 2 vs golden/local/); 'mp4' = only a rendered mp4 in the r22 layout is compared. lores_clouds: hook-b's leftover r13 cloud systems at low resolution in the local copy (SwiftShader timeout); not under test.",
+ "note": "frame = r22 share frame (30 fps); crop PNGs wider than 1000 px are stored at half size (compared at half size); compare 'local' = the test scene is rendered locally at scene_t and compared (tier 1 vs r22, tier 2 vs golden/local/); 'mp4' = only a rendered mp4 in the r22 layout is compared.",
  "frames": [
   {
    "id": "dive_1s0",
@@ -214,11 +214,11 @@
    ],
    "crop_png": "gold_title_crop.png",
    "full_png": "gold_title_full.png",
-   "compare": "local",
+   "compare": "mp4",
    "scene": "test-bw-hook-b",
    "scene_t": 47.4667,
    "build": "lowcountry hook-3 hook-5 --inset santee --inset blackriver",
-   "lores_clouds": true
+   "note": "local snapshot of test-bw-hook-b crashes (Target closed) on this machine since v2 (r15-era v1 needed retries): mp4 compare only"
   },
   {
    "id": "plaque_key_day",

@@ -783,7 +783,7 @@
    "path": "research/look_lock_stylew/golden/golden.json",
    "mode": "file",
    "what": "golden reference (r22 / local)",
-   "sha256": "ea63e92de1b09c51bfc6d78da005334b3634b2970468b10f68703ff78185b719"
+   "sha256": "720e67c3a9f668edca8901b3f5c960cdbb96d1935f76b596bdc6a0944d03cad4"
   },
   {
    "path": "research/look_lock_stylew/golden/guard_flash1_crop.png",
@@ -832,6 +832,78 @@
    "mode": "file",
    "what": "golden reference (r22 / local)",
    "sha256": "9891a36b1de05594adadf033b5ed257dbc6e96b2870809b7e114595c497dd997"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/cannon_1s.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "e542cdd009dc54a7c569cedfe3eca956aa9451f14bb36d38dead9c3e88e80308"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/cannon_3s.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "ddab797bcbd06a4b9ca48a0824f2d5a56ad214fff134eeb397aad69634358954"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/cannon_flash.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "a99b2573a2eef9cc26a54deb97eb443a235e712b522c32a05db3d32f3fa1024b"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/focus_circle.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "bf00be2eee6e2832e7a540923e7f91aa5340aa131bbf8bf105466c631e4b5ab4"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/haze_5s.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "e01b32a623a5d800d6d09ed1be7aa7ed887b27ce532078eaa7e00556ec448030"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/ledger.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "ec4ba51b3c95e693ac9b0cbcec5a0b9049e60a8c8759cb0a46fe0e7ec7bd96da"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/plaque_key_day.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "3d61e43e32ba02bc58db45a5c486d5d69fb5838ec4957a780e9388e19e9cf9ff"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/rout.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "100f4cafc5fa6bbd21baec77c42b7d3809ea95854b98e9ff7ab8077ffd3349ea"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/volley_0s1.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "88c3d15d8d312df1a81d06fa29aa035811b87a4992bb7931ebfd1a0cef501528"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/volley_0s5.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "fb7f014c1f64d5d5bd84f75a9d4e70732e998c53fe2e630c365f7d7ee6caecd0"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/volley_2s.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "8f6a6e4c687db1123082d74e314fd2ed402b8b45eddc101bb3f9fc6f9de5705a"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/wipe_out.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "0949a67ec4bf4650ebf86a2249a2f8b8c7d48b173f7134983f475426c3ec36ac"
   },
   {
    "path": "research/look_lock_stylew/golden/plaque_key_day_crop.png",
@@ -1220,29 +1292,29 @@
  "frame_thresholds": {
   "local": {
    "ssim": 0.94,
-   "dmean": 3.0,
-   "dpct": 12.0,
+   "dmean": 5.0,
+   "dpct": 14.0,
    "d40": 1.0,
    "full": {
     "ssim": 0.96,
-    "dmean": 3.0,
-    "dpct": 12.0,
+    "dmean": 4.5,
+    "dpct": 14.0,
     "d40": 1.0
    }
   },
   "mp4": {
    "ssim": 0.94,
-   "dmean": 3.0,
-   "dpct": 12.0,
+   "dmean": 5.0,
+   "dpct": 14.0,
    "d40": 1.0,
    "full": {
     "ssim": 0.96,
-    "dmean": 3.0,
-    "dpct": 12.0,
+    "dmean": 4.5,
+    "dpct": 14.0,
     "d40": 1.0
    }
   },
-  "note": "tier 1 (vs r15 golden, GPU h264 vs local SwiftShader): calibrated on lock v1, worst observed crop ssim 0.964, colour 1.6, tones 8, >40 lv 0.26 %, full ssim 0.973; coarse: it proves the kit still LOOKS like r15. tier 2 (local_ref, --frames only): the local still vs golden/local/ (the same renderer, deterministic: 0 px differ run to run): a blurred difference > 6 levels on > 0.5 % of the crop, or p99.5 > 6, fails; this is the drift detector (it fails on musket.day cap 0.4 -> 0.6 + haze grey -30, which tier 1 alone passes).",
+  "note": "v2 tier 1 (vs the r22 golden: GPU render re-encoded through the r19-r22 splices vs local SwiftShader): calibrated on lock v2, worst observed crop ssim 0.968, mean colour 4.0 (an even ~3.5-level offset on the m3f window), tones 9.7, >40 lv 0.04 %, full ssim 0.979, full colour 3.2; coarse: it proves the kit still LOOKS like r22. tier 2 (local_ref, --frames only): the local still vs golden/local/ (same renderer): a blurred difference > 6 levels on > 0.5 % of the crop, or p99.5 > 6, fails = the drift detector (v1 test: a smoke cap 0.4 -> 0.6 + haze -30 passes tier 1, fails tier 2). mp4 self-test on r22 = 1.0 / 0.",
   "local_ref": {
    "px6": 0.5,
    "p995": 6.0
