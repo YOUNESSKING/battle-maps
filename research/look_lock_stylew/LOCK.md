@@ -58,14 +58,14 @@ r22 frame map, 30 fps:
 
 `golden/` holds 24 stills from r22, each as an effect crop (`<id>_crop.png`; crops wider than 1000 px are stored at half size) plus
 the whole frame at 960 x 540. `golden.json` records for each still: the r22 frame, the window, the test scene and its own time, the
-block, the crop, and whether it is compared `local` or `mp4`. `golden/shots_r22.json` holds the 55 logged shots (frame, screen x/y)
+block, the crop, and whether it is compared `local`, `local-dive` or `mp4`. `golden/shots_r22.json` holds the 55 logged shots (frame, screen x/y)
 for the flash-sync check.
 
 | id | frame | compare | shows |
 |---|---|---|---|
-| dive_1s0, dive_4s0, dive_5s9, dive_6s3, dive_6s6, dive_7s0 | 30, 120, 177, 189, 198, 210 | mp4 | the dive: field, ONE ROAD, push, deck, inside, white-out |
-| seam_7s6, seam_8s2, seam_8s6 | 228, 246, 258 | mp4 | emerge; plate tracked onto r15's box + label; after the crossfade |
-| guard_flash1, guard_flash2 | 450, 457 | mp4 | the night guard's flashes on their sound frames |
+| dive_1s0, dive_4s0, dive_5s9, dive_6s3, dive_6s6, dive_7s0 | 30, 120, 177, 189, 198, 210 | local-dive | the dive: field, ONE ROAD, push, deck, inside, white-out |
+| seam_7s6, seam_8s2, seam_8s6 | 228, 246, 258 | mp4 | emerge; plate tracked onto r15's box + label; after the crossfade (the seam is a per-film warp of two renders) |
+| guard_flash1, guard_flash2 | 450, 457 | local | the night guard's flashes on their sound frames |
 | gold_title | 705 | mp4 | gold title + subtitle (the hook-b scene crashes in the local snapshot) |
 | plaque_key_day | 900 | local | pocket-watch plaque + THE ARMIES |
 | cannon_flash, cannon_1s, cannon_3s | 1039, 1069, 1129 | local | r15 fireball on the sound frame; the 5-lobe cloud at +1 s / +3 s |
@@ -73,9 +73,12 @@ for the flash-sync check.
 | volley_0s1, volley_0s5, volley_2s, haze_5s | 1904, 1916, 1961, 2051 | local | tongues + white bursts (auto-aimed), jets, engine haze, haze gone |
 | wipe_out, rout, ledger | 2142, 2219, 2290 | local | effect of fire, the ledger |
 
-`golden/local/` holds the same `local` moments rendered locally from the locked code. That is tier 2 (section 4). The dive is a separate
-page rendered frame by frame, and the hook scenes (hook-a, hook-b) time out or crash in the local snapshot, so those moments are compared
-only against a rendered mp4.
+`golden/local/` holds the same `local` / `local-dive` moments rendered locally from the locked code (20 stills). That is tier 2
+(section 4). Local rendering:
+- the dive page renders locally with `frames18.mjs` (r22's own dive frames are such local renders);
+- hook-a renders locally with its superseded r13 cloud systems switched off in the throwaway copy (none on screen at the guard);
+- hook-b crashes in the local snapshot ("Target closed"), so the gold title is compared only against a rendered mp4;
+- the seam frames are a per-film warp of two renders, so they too are compared only against a rendered mp4.
 
 ## 3. The building blocks (how a film calls them)
 
@@ -123,8 +126,16 @@ Pipeline (each step is a locked tool):
 6. Splice: dive frames up to the seam (lanczos to 1080p), the seam frames, then the 2D scene, as `splice_r22.py`.
 7. Run `check_look_lock.py --mp4` on the result. It is required.
 
-Lint the film file with `check_look_lock.py --lint-dive films/<film>.json`. Not proven yet: a dive for a second film. The first one is
-the pilot (section 5).
+Lint the film file with `check_look_lock.py --lint-dive films/<film>.json`.
+
+**Limits of the dive block in v2 (the first new film is the pilot, section 5):**
+- Not proven yet on a second film.
+- The dive's camera motion lasts about 7 s: v6's clip time at the film's t = 0 is 16.4 - SW / TA (r22: -0.35 s). With a later SW, v6's
+  first camera key is held until about SW - 7.35 s, so put SW near 7 s after the opening line.
+- `landKey` and `gradeMatch` are measured inputs, with no tool yet. Take `landKey` from the 2D camera's framing at the hand-off (NOTES r18).
+  Take `gradeMatch` as the mean and sd per channel over the centre 900 x 600 of the landed 3D frame and of the 2D frame.
+- `make_assets.py` reads the maps from `marion/assets/` only.
+- `splice_r22.py` is the r22 splice itself: a film's splice copies its pattern (dive frames, seam frames, then the scene).
 
 ## 4. The gate: `tools/check_look_lock.py`
 
@@ -133,7 +144,8 @@ the pilot (section 5).
 ```bash
 python3 research/look_lock_stylew/tools/check_look_lock.py --lint marion/scenes-src/<every scene>.js --lint-dive <dive film file>
 python3 research/look_lock_stylew/tools/check_look_lock.py --frames                     # local SwiftShader, the 'local' golden moments
-python3 research/look_lock_stylew/tools/check_look_lock.py --mp4 <render>.mp4 --film --shots <film shots>.json   # REQUIRED on every render
+python3 research/look_lock_stylew/tools/make_shots.py shots.json marion/scenes/<scene>:<first share frame>:<scene start s> ...
+python3 research/look_lock_stylew/tools/check_look_lock.py --mp4 <render>.mp4 --film --shots shots.json   # REQUIRED on every render
 python3 research/look_lock_stylew/tools/check_look_lock.py --audio <render>.mp4 --cues cannon=T,impact=T,volley=T,later=T --voice A-B
 ```
 
@@ -147,16 +159,27 @@ python3 research/look_lock_stylew/tools/check_look_lock.py --audio <render>.mp4 
   - a literal smoke config, or a locked key in `BW.smoke`;
   - a wind speed more than 25 % off the locked speed;
   - `BW.volley` / `BW.shot` / `BW.gold`;
-  - `K.FOCUS_* =`, a write to `BWGL_CFG.v*`, or `.gmo` CSS;
+  - `K.FOCUS_* =`, a write to `BWGL_CFG.v*` or to `GD.var` (look switches are build-time), or `.gmo` CSS;
   - locked effect sizes: `recoil`, `dust`, `hold`, `back`;
   - the superseded clouds and dive (in film scenes).
 
   `--lint-dive` checks that a film's dive file holds content only. `landDur` 1.4 and the pins' fades and sizes are locked.
-- **(c) Frames.** `--frames` renders the `local` golden moments from throwaway `looklock-*` builds of the test scenes. It checks two tiers:
+- **(c) Frames.** `--frames` renders the `local` golden moments from throwaway `looklock-*` builds of the test scenes, and the
+  `local-dive` moments with `frames18.mjs` (about 30 min for all 20). It checks two tiers:
   1. **Against r22:** SSIM, colour and tone percentiles on the crop and the whole frame. This tier is coarse, because GPU h264 and
-     SwiftShader never match exactly.
-  2. **Against `golden/local/`:** the same renderer, deterministic; any blurred difference of more than 6 levels on more than 0.5 % of
-     the crop fails. This is the drift detector.
+     SwiftShader never match exactly. Thresholds are in `lock.json`, calibrated on v2. Measured worst values:
+     - m3f: an even colour offset of 3-4 levels (the ledger at 4.0 against a limit of 5.0);
+     - the dive: SSIM 0.93, because r22's dive frames went through up to five x264 generations.
+  2. **Against `golden/local/`:** the same renderer, deterministic (0.0 on all 20 in two separate runs); a blurred difference of more
+     than 3 levels on more than 0.1 % of the crop (or p99.5 over 6) fails. This is the drift detector. v2 drift tests: each one
+     passed tier 1 and FAILED tier 2:
+     - musket haze alpha 0.30 -> 0.40: 2.4-2.8 % of the crop changed;
+     - cannon lobe alpha 0.75 -> 0.60: 1.6 %;
+     - the dive's sun direction (-0.7 -> -0.55): 3.8 %.
+     One caution: in one of eleven proof stills, the flag image differed by up to 33 levels, and a re-run of the same build gave 0.
+     If one still fails tier 2 on a flag only, re-run before calling it drift.
+  An owner look test of a changed value runs `--frames --look-test`. That builds the changed look anyway and shows what moved; it is
+  never a film check.
 - **`--mp4` (required on every rendered mp4):**
   - **Dark-frame detector:** a frame is bad when more than 15 % of its centre pixels (the middle 960 x 540) are within 4 of (26,20,16).
     That is the Chrome compositor checkerboarding seen in the first r21 render. It must find 0.
@@ -164,6 +187,8 @@ python3 research/look_lock_stylew/tools/check_look_lock.py --audio <render>.mp4 
     shot, or the first shot of a ripple, must also show none on the frame before. r22: 35 / 35 shot frames (55 logged shots); a test
     clip with a drawn (26,20,16) block and the shots moved 2 frames late FAILS both checks.
   - Without `--film`, the 24 golden frames are also compared (only for renders in the r22 layout; the self-test on r22 is SSIM 1.0).
+  - Without `--shots` the gate prints "WARNING: flash sync NOT checked". `tools/make_shots.py` writes the file from the built scenes
+    (their `data-shots` + `data-cannon`) and each window's first share frame.
 - **Audio.** As v1. r22 = r15: cannon +9.7, impact +5.6, first ripple +4.7, later ripple -0.2 dB vs the voice-only stretch (+-1.5),
   -14.0 LUFS (+-0.3), true peak <= -1.5 dBTP.
 

@@ -230,7 +230,7 @@ def drift(a_png, ref_png, box):
     A = Image.open(a_png).convert("RGB").crop(box); R = Image.open(ref_png).convert("RGB")
     if A.size != R.size: A = A.resize(R.size, Image.LANCZOS)
     d = np.abs(np.asarray(A.filter(ImageFilter.GaussianBlur(2)), np.float32) - np.asarray(R.filter(ImageFilter.GaussianBlur(2)), np.float32)).max(2)
-    return dict(px6=round(float((d > 6).mean() * 100), 3), p995=round(float(np.percentile(d, 99.5)), 1))
+    return dict(px3=round(float((d > 3).mean() * 100), 3), p995=round(float(np.percentile(d, 99.5)), 1))
 
 
 def judge(r, T):
@@ -296,7 +296,7 @@ def frames_mp4(L, mp4, only, work):
 
 def check_frames(L, pairs, kind, save_refs=False):
     T = L["frame_thresholds"][kind]; TD = L["frame_thresholds"]["local_ref"]; fails = []
-    print(f"| golden frame | block | crop ssim | colour | tones | >40 lv % | full ssim | local ref: px > 6 lv % | p99.5 | |"); print("|---|---|---|---|---|---|---|---|---|---|")
+    print(f"| golden frame | block | crop ssim | colour | tones | >40 lv % | full ssim | local ref: px > 3 lv % | p99.5 | |"); print("|---|---|---|---|---|---|---|---|---|---|")
     for g, f in pairs:
         if not f: fails.append(f"{g['id']}: no frame rendered"); print(f"| {g['id']} | {g['block']} | - | - | - | - | - | NO FRAME |"); continue
         r = compare(f, os.path.join(GOLD, g["crop_png"]), g["crop"]); rf = compare(f, os.path.join(GOLD, g["full_png"]), None, (960, 540))
@@ -311,10 +311,10 @@ def check_frames(L, pairs, kind, save_refs=False):
         if kind == "local":
             if os.path.exists(rp):
                 dr = drift(f, rp, g["crop"])
-                if dr["px6"] > TD["px6"] or dr["p995"] > TD["p995"]: bad.append(f"drift vs the local reference: {dr['px6']} % px > 6 levels (max {TD['px6']}), p99.5 {dr['p995']} (max {TD['p995']})")
+                if dr["px3"] > TD["px3"] or dr["p995"] > TD["p995"]: bad.append(f"drift vs the local reference: {dr['px3']} % px > 3 levels (max {TD['px3']}), p99.5 {dr['p995']} (max {TD['p995']})")
             else: bad.append("no local reference still (golden/local/)")
         if bad: fails.append(f"{g['id']} ({g['block']}): " + "; ".join(bad))
-        print(f"| {g['id']} | {g['block']} | {r['ssim']} | {r['dmean']} | {r['dpct']} | {r['d40']} | {rf['ssim']} | {dr['px6'] if dr else '-'} | {dr['p995'] if dr else '-'} | {'FAIL' if bad else 'ok'} |")
+        print(f"| {g['id']} | {g['block']} | {r['ssim']} | {r['dmean']} | {r['dpct']} | {r['d40']} | {rf['ssim']} | {dr['px3'] if dr else '-'} | {dr['p995'] if dr else '-'} | {'FAIL' if bad else 'ok'} |")
     return fails
 
 

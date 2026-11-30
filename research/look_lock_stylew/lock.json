@@ -1364,8 +1364,9 @@
   },
   "note": "v2 tier 1 (vs the r22 golden: GPU render re-encoded through the r19-r22 splices vs local SwiftShader): calibrated on lock v2, worst observed crop ssim 0.968, mean colour 4.0 (an even ~3.5-level offset on the m3f window), tones 9.7, >40 lv 0.04 %, full ssim 0.979, full colour 3.2; coarse: it proves the kit still LOOKS like r22. tier 2 (local_ref, --frames only): the local still vs golden/local/ (same renderer): a blurred difference > 6 levels on > 0.5 % of the crop, or p99.5 > 6, fails = the drift detector (v1 test: a smoke cap 0.4 -> 0.6 + haze -30 passes tier 1, fails tier 2). mp4 self-test on r22 = 1.0 / 0.",
   "local_ref": {
-   "px6": 0.5,
-   "p995": 6.0
+   "px3": 0.1,
+   "p995": 6.0,
+   "note": "v2: blurred (2 px) difference > 3 levels on > 0.1 % of the crop, or p99.5 > 6, fails. Baseline 0.0 on all 20 in two runs. v2 drift test: musket haze alpha 0.30 -> 0.40 = 2.4-2.8 %, cannon lobe alpha 0.75 -> 0.60 = 1.6 % (tier 1 passed both). A rare renderer flake on a flag image (once in eleven proof stills) can exceed it: re-run before calling it drift."
   },
   "local-dive": {
    "ssim": 0.9,
