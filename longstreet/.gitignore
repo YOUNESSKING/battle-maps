@@ -1,0 +1,15 @@
+logs/
+assets/src/
+assets/*_hd_lift*.jpg
+assets/*_w.jpg
+assets/*_w_close.jpg
+assets/nva.jpg
+assets/manassas.jpg
+assets/fredsburg.jpg
+assets/wilderness.jpg
+assets/chicka.jpg
+assets/southeast.jpg
+assets/*_land.png
+assets/media/music.wav
+dive/assets/
+dive/frames*/
