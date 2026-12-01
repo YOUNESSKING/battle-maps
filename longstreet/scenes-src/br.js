@@ -47,7 +47,7 @@ WAVES.forEach(([w, t0, [v1, v2], tr], k) => { const ids = [0, 1, 2].map((i) => w
   BW.musketVolley(ids.map((id, i) => [WX(ROWY[i]) + 40, ROWY[i]]), v1 + 0.75, 0.45, 8, { seed: 80 + k });
   BW.musketVolley(FRONT.map((p) => [p[0] + 12, p[1]]), v2, 0.6, 18, { seed: 90 + k, shake: ids }); });
 // labels and beats on their words
-PLACE_LABEL("Marye's Heights", PLACE("maryes_heights"), T_MH + 0.05, { dx: -170, dy: -20, size: 26 });
+PLACE_LABEL("Marye's Heights", PLACE("maryes_heights"), T_MH + 0.05, { dx: 0, dy: -120, size: 26 });
 [...FRONT.map((_, i) => "b" + (i + 1)), "s1", "s2"].forEach((id, i) => PULSE(B.units[id].el.querySelector(".blk"), T_3R + 0.1 + i * 0.1));
 inkTrace(WALL, T_WALL + 0.1, T_WALL + 3.3, 3.0).setAttribute("stroke", "#efe3c8");
 // "fourteen assaults": a small ledger-style card (THE ARMIES has stepped out)

@@ -32,10 +32,10 @@ const camAt = (t) => { let c = SEGS[0].a;
 const camKeys = () => { const ts = new Set(); for (let t = 0; t <= END + 1e-6; t += 0.05) ts.add(+t.toFixed(3));
   SEGS.forEach((g) => { ts.add(g.t0); if (g.t0 > 0.003) ts.add(+(g.t0 - 0.002).toFixed(4)); ts.add(Math.min(END, g.t1)); });
   return [...ts].filter((t) => t >= 0 && t <= END).sort((a, b) => a - b).map((t) => [t, ...camAt(t), "none"]); };
-const RICHP = [1394, 1598];                                 // Richmond's direction on the south edge of nva (Richmond itself is ~30 miles further south)
+const RICHP = [1397, 1570];                                 // Richmond's direction on the south edge of nva (Richmond itself is ~30 miles further south)
 const CN0 = [1394, 1140, 1.12], CN1 = [1394, 1160, 1.2];    // night: the south edge of the map (frame bottom = map bottom)
 const BANP = [1352, 880];                                   // manassas px: the "?" banner on the wing beside Jackson (as hook-c)
-const CB0 = [1430, 985, 1.95], CB1 = [1424, 978, 2.08];
+const CB0 = [1440, 860, 1.85], CB1 = [1436, 852, 1.95];
 const T1 = T_WAIT - 0.04, T2 = T_HIT - 0.04, T3 = T_WILD - 0.04, T4 = T_THESE;   // snap-cut times
 const C1 = [1650, 830, 1.62], C2 = [1300, 718, 2.5], C3 = [1520, 980, 1.3];      // layer px (manassas / chicka / wilderness)
 seg(0, T_NOW - 0.05, CN0, CN1);
