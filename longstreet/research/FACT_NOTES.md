@@ -1,0 +1,79 @@
+# Longstreet #22: FACT NOTES (every on-screen / spoken number and claim, with source and label)
+
+Sources: FACTCHECK_A (Second Manassas, Fredericksburg, Gettysburg, family), FACTCHECK_B (Chickamauga + our Thomas film), FACTCHECK_C (the
+Wilderness, wounding, life), GEO.json (OSM / NPS-tagged coordinates). ABT = American Battlefield Trust; NPS = National Park Service.
+[V] = verified on a fetched page this session; [S] = standard figure in 2+ references, from the checkers' knowledge; [H] = hedged on screen.
+
+## Hook
+- Aug 1862: Lee split his army in front of a bigger Union army (Pope ~70,000 with reinforcements vs Lee ~55,000, ABT [V]); Jackson's wing
+  (~24,000, NPS) marched around Pope's rear to Manassas Junction (depot burned 27 Aug) [V/S]. Spoken: "split his army in two, right in front
+  of a bigger Union army, and sent half of it around the enemy, to Manassas."
+- "Twenty-five thousand of his men hid in the woods there for more than a day": Longstreet's wing ~25,000 (28,000 with Anderson), on the field
+  by about noon 29 Aug, attacked ~4 PM 30 Aug (~28 h) [V ABT + NPS]; Pope did not know they were there [S].
+- "in a few hours, they smashed the Union army, and sent it running back toward Washington": ~4 PM to dark; Pope retreated over Bull Run to
+  Centreville that night and on to the Washington defences [S].
+- Jackson's men behind the unfinished railroad, attacked all day 29 Aug [V ABT/NPS]. Lee asked Longstreet to attack, he declined (Union troops
+  on his flank: Porter at Dawkins Branch) [S]; "more than once" is the safe wording (sources say up to three times) [H].
+- Three children (Mary Anne, James, Augustus Baldwin) died of scarlet fever in Richmond, 25 Jan - 1 Feb 1862 (Hollywood Cemetery markers;
+  a Dispatch notice gives 24-25 Jan for the first two). Spoken "in about a week"; "seven months earlier" (Jan -> Aug 1862) [V search].
+- "the biggest gamble of the war": our framing of Lee's divided army (rhetorical, not a statistic).
+
+## Background
+- Born 8 Jan 1821, Edgefield District SC; raised in Georgia (and Alabama) [V Wikipedia]; 41 in Aug 1862.
+- West Point 1842, 54th of 56 ("near the bottom of his class") [V]. Wounded in the thigh at Chapultepec, 12 Sep 1847, carrying the colours [V].
+- Friend of Grant; attended Grant's wedding 22 Aug 1848 (best man disputed: we say only "was at his wedding") [V].
+
+## Move 1: Second Manassas (29-30 Aug 1862)
+- Pope's plan: crush Jackson before help arrived; repeated attacks on 29 Aug along the unfinished railroad [V ABT].
+- Longstreet's wing through Thoroughfare Gap (28 Aug), on Jackson's right by about noon 29 Aug, across the Warrenton Turnpike [V/S].
+- 30 Aug: Pope concluded the Confederates were retreating and ordered a pursuit (near midday) [V ABT].
+- ~3 PM: Porter's attack (6,000-8,000) on Jackson's line at the Deep Cut, enfiladed by Confederate guns (S.D. Lee's battalion near the
+  Brawner farm) [V/S]; Pope had moved troops (Reynolds) from his left to support it, leaving Chinn Ridge thinly held [S].
+- ~4 PM: the counterattack, ~25,000-28,000 men; NPS: "the largest simultaneous mass assault of the war" (attributed on screen) [V].
+- Past Groveton, over Chinn Ridge toward Henry Hill, ~1.5-2 miles ("almost two miles") [S]. Union rearguard on Henry Hill held until dark;
+  Pope crossed Bull Run at the Stone Bridge that night [S].
+- Losses: Union ~14,500 (ABT 14,462), Confederate ~7,400 (ABT 7,387) [V]. Pope relieved 12 Sep ("within two weeks") [V].
+
+## Bridge
+- Fredericksburg 13 Dec 1862: Longstreet's corps on Marye's Heights; men at the stone wall in the sunken road, firing in ranks (often given as
+  three or four deep) [S]; ~14 Union assaults ("about fourteen"; sources 14-16) [S, H]; none reached the wall; Union losses in front of Marye's
+  Heights >7,000 (total Union ~12,600) [S, H].
+- The "chicken could not live on that field" line was NOT used (attribution unverified).
+- Gettysburg: by his own account he urged a move around the Union flank and a defensive battle; Lee attacked; Pickett's Charge ~12,500 men,
+  about half lost [S]. Neutral wording only.
+
+## Move 2: Chickamauga (19-20 Sep 1863)
+- Transfer began 9 Sep 1863; the Knoxville line was in Union hands (Burnside took Knoxville 2-3 Sep); route via the Carolinas, Augusta, Atlanta;
+  ~900-1,000 miles ("nearly a thousand miles"), a dozen or so railroads (NPS 16, ECW 10) [V NPS handbook + ECW]; only part arrived in time [V].
+- Longstreet arrived at Catoosa Platform near Ringgold ~2 PM 19 Sep; no guide; reached Bragg ~11 PM; given the Left Wing [V his report via ECW].
+- Union line along the LaFayette Road, Thomas behind log breastworks at Kelly Field [V].
+- Eight brigades, ~10,000 men, in a deep column (our Thomas film: "more than ten thousand", 8 brigades) [V].
+- Order to Wood: "close up on Reynolds as fast as possible, and support him" (verbatim) [V]; "a little before eleven" [H]; Wood pulled out ->
+  a gap ~a quarter of a mile near the Brotherton farm [V]; Longstreet's column struck ~11:10 [V].
+- Bushrod Johnson's division through the gap first, Hood's behind; Hood badly wounded, right leg amputated [V]. About a third of the Union army
+  routed toward Chattanooga with Rosecrans [V]. Thomas held Snodgrass Hill / Horseshoe Ridge until dark [V].
+- Losses: Union 16,170; Confederate 18,454 (same as our Thomas film) [V]; "bloodiest battle of the war in the West" [V]; Bragg did not
+  follow up; the Union held Chattanooga [V].
+- NOT used: the "nearly captured by pickets" story (no source).
+
+## Move 3: the Wilderness (5-6 May 1864)
+- Grant (general-in-chief since Mar 1864) crossed the Rapidan 4 May into the Wilderness [V]. Lee meant to fight in the thickets where Union
+  numbers and artillery counted for less [S]. Longstreet's corps >30 miles away near Gordonsville [V].
+- ~5 AM 6 May: Hancock's II Corps attack on the Orange Plank Road broke Hill's corps back to the Widow Tapp field, where Lee was with Poague's guns [V].
+- ~6 AM: Longstreet's two divisions (Field, Kershaw) arrived at the double-quick after a night march [V]. The Texas Brigade would not advance
+  until Lee, who had started to lead them, went to the rear (narrated without a quote) [V].
+- ~10 AM: an unfinished railroad bed south of the road, past the Union left (Lee's engineer M.L. Smith's report) [V]; Sorrel led several
+  brigades (Mahone senior; 3 + 1 reduced, Davis's disputed: "several brigades") along it [V/H]; ~11 AM attack on Hancock's left flank; the
+  line folded left to right back to the Brock Road (~1 mile) [V].
+- "rolled me up like a wet blanket": postwar, as Longstreet recalled Hancock's words (labelled AS LONGSTREET RECALLED IT) [V via memoir].
+- Around midday: Longstreet riding forward with Gen. Micah Jenkins was shot by his own men (Mahone's brigade, 12th Virginia) in the smoke;
+  bullet through the throat into the right shoulder; Jenkins killed [V].
+- Same road (Orange Plank Road) as Jackson's wounding by his own men (2 May 1863); measured distance between the two sites 3.6 miles
+  (GEO.json NPS points): spoken "about four miles" [H, rounded].
+- ~4:15 PM Lee's attack on the Brock Road line failed; brush fires burned the log breastworks [V].
+- Losses: Union ~17,600 (17,666); Confederate ~11,000 (estimates 7,500-11,400) [V/H].
+- He returned in October 1864, writing with his left hand; at Appomattox [V/S].
+
+## Ending
+- After the war he stayed Grant's friend; many former comrades shunned him (one neutral line; no party name) [V].
+- Died 2 Jan 1904, Gainesville, Georgia, aged 82 [V].

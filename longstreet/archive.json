@@ -1,0 +1,84 @@
+{
+ "5": [
+  {
+   "photo": "assets/media/headline_split.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 4.5
+  },
+  {
+   "photo": "assets/media/arch_longstreet_b.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "dur": 6.0,
+   "depth": true,
+   "frame": true,
+   "label": "JAMES LONGSTREET"
+  },
+  {
+   "photo": "assets/media/arch_chapultepec.jpg",
+   "move": "left",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 6.0,
+   "depth": true,
+   "frame": true,
+   "label": "STORMING OF CHAPULTEPEC \u00b7 1847"
+  },
+  {
+   "photo": "assets/media/arch_grant.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "dur": 4.4,
+   "depth": true,
+   "frame": true,
+   "label": "ULYSSES S. GRANT"
+  }
+ ],
+ "12": [
+  {
+   "photo": "assets/media/arch_getty_town.jpg",
+   "move": "left",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 4.8,
+   "depth": true,
+   "frame": true,
+   "label": "GETTYSBURG \u00b7 JULY 1863"
+  },
+  {
+   "photo": "assets/media/arch_getty_ridge.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 4.2,
+   "depth": true,
+   "frame": true,
+   "label": "GETTYSBURG \u00b7 1863"
+  },
+  {
+   "photo": "assets/media/headline_getty.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 7.6
+  }
+ ]
+}

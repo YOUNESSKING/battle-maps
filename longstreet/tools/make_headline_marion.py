@@ -1,12 +1,11 @@
-"""Designed newspaper / letter headline cards for the Marion video (no real masthead). -> assets/media/headline_<id>.jpg"""
+"""Designed newspaper / letter headline cards for the Longstreet video (no real masthead). -> assets/media/headline_<id>.jpg"""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy import ndimage
 SB = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"; SR = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
 CARDS = {
-    "camden": ("CAMDEN, SOUTH CAROLINA  \u00b7  AUGUST 1780", ["AMERICAN ARMY", "ROUTED AT CAMDEN"], "General Gates's Southern Army is shattered; Cornwallis holds South Carolina"),
-    "charleston": ("CHARLESTON, SOUTH CAROLINA  \u00b7  MAY 1780", ["CHARLESTON", "SURRENDERS"], "General Lincoln lays down the whole Southern Army after a siege of six weeks"),
-    "eutaw": ("EUTAW SPRINGS, SOUTH CAROLINA  \u00b7  SEPTEMBER 1781", ["BATTLE AT", "EUTAW SPRINGS"], "Greene attacks the British camp; both armies are left bleeding"),
+    "split": ("VIRGINIA  \u00b7  AUGUST 1862", ["LEE SPLITS", "HIS ARMY IN TWO"], "Half of it marches around the enemy, to Manassas"),
+    "getty": ("GETTYSBURG, PENNSYLVANIA  \u00b7  JULY 1863", ["LEE CHOOSES", "TO ATTACK"], ""),
 }
 PW, PH = 2400, 1350
 for key, (top, lines, sub) in CARDS.items():

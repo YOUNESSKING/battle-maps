@@ -24,7 +24,7 @@ total = T["duration"] + 6
 starts = {p["tag"].split("|")[0].replace("MAP:", "").replace("ARCHIVE:", "").strip(): p["start"] for p in T["paragraphs"]}
 chap = re.findall(r'\("([\w-]+)",\s*"[^"]*"\)', open("tools/assemble_full.py").read().split("CHAPTERS")[1].split("]")[0])
 # section boundaries: move 2 start, move 3 start, ending start (chapters 3, 4, 5 of 5)
-cuts = [starts[c] for c in chap[2:5]] if len(chap) >= 5 else [total * 0.4, total * 0.67, total * 0.92]
+cuts = [starts[c] for c in ("m2-1", "m3-1", "end-1")] if "m2-1" in starts else [total * 0.4, total * 0.67, total * 0.92]
 bounds = [0.0] + cuts + [total]
 inputs, f = [], []
 for i, tr in enumerate(TRACKS):

@@ -22,22 +22,21 @@ paras, total = T["paragraphs"], T["duration"]
 key = lambda p: p["tag"].split("|")[0].replace("MAP:", "").replace("ARCHIVE:", "").strip()
 idx = {key(p): i for i, p in enumerate(paras)}
 SCENES = {  # scene name -> (first tag, last tag)
-    "hook-a": ("hook-1", "hook-2"), "hook-b": ("hook-3", "hook-5"),
-    "m1a": ("m1-1", "m1-2"), "m1b": ("m1-3", "m1-4"), "m1c": ("m1-5", "m1-6"), "m1d": ("m1-7", "m1-7"), "m1d2": ("m1-8", "m1-9"), "m1e": ("m1-10", "sub"),
-    "m2a": ("m2-1", "m2-5"), "m2b": ("m2-6", "m2-8"), "m2c": ("m2-9", "m2-11"),
-    "m3a": ("m3-1", "m3-2"), "m3b": ("m3-3", "m3-5"), "m3c": ("m3-6", "m3-6"), "m3d": ("m3-7", "m3-9"), "m3e": ("m3-10", "m3-10"),
-    "m3f": ("m3-11", "m3-12"), "m3g": ("m3-13", "m3-13"), "m3h": ("m3-14", "end-2"),
+    "hook-a": ("hook-1", "hook-2"), "hook-c": ("hook-3", "hook-3"), "hook-b": ("hook-4", "hook-5"),
+    "m1a": ("m1-1", "m1-2"), "m1b": ("m1-3", "m1-3"), "m1c": ("m1-4", "m1-5"), "br": ("br-1", "br-1"), "sub": ("sub", "sub"),
+    "m2a": ("m2-1", "m2-1"), "m2b": ("m2-2", "m2-3"), "m2c": ("m2-4", "m2-5"),
+    "m3a": ("m3-1", "m3-1"), "m3b": ("m3-2", "m3-2"), "m3c": ("m3-3", "m3-4"), "m3d": ("m3-5", "m3-6"), "end": ("end-1", "end-2"),
 }
-CHAPTERS = [("hook-1", "Intro: The Raid at Nelson's Ferry"), ("m1-1", "Move 1: Strike in the Dark (Aug-Oct 1780)"),
-            ("m2-1", "Move 2: Tarleton's Chase (Nov 1780)"), ("m3-1", "Move 3: Breaking the Chain of Forts (Apr-Sep 1781)"),
-            ("end-1", "Legacy")]
+CHAPTERS = [("hook-1", "Intro: The Gamble at Manassas"), ("m1-1", "Move 1: The Wait (Second Manassas, Aug 1862)"),
+            ("br-1", "Fredericksburg and Gettysburg"), ("m2-1", "Move 2: The Gap (Chickamauga, Sep 1863)"),
+            ("m3-1", "Move 3: The Hidden Road (The Wilderness, May 1864)"), ("end-1", "Legacy")]
 ARCH_FILE = os.environ.get("ARCHIVE", "archive.json")  # FRONTLINES test: build/frontlines/archive_frontlines.json
 ARCH = json.load(open(ARCH_FILE)) if os.path.exists(ARCH_FILE) else {}
-NAME = os.environ.get("NAME", "marion")  # output name: build/<NAME>.mp4 (+ its own video-only track and segment folder)
+NAME = os.environ.get("NAME", "longstreet")  # output name: build/<NAME>.mp4 (+ its own video-only track and segment folder)
 FLY = json.loads(os.environ.get("FLY", "{}"))  # {"move1-1": "scenes/fly1/renders/fly1.mp4", ...}: 3D flyover for the first 9.5 s, 1 s dissolve into the map
 starts = [p["start"] for p in paras] + [total]
 enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS), "-an"]
-SEG = "build/seg" if NAME == "marion" else f"build/seg_{NAME}"
+SEG = "build/seg" if NAME == "longstreet" else f"build/seg_{NAME}"
 os.makedirs(SEG, exist_ok=True)
 FONT = "tools/oswald-latin-700-normal.ttf"
 
@@ -75,7 +74,7 @@ def still(src, dur, out, n):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", src, "-vf", vf, "-frames:v", str(frames), *enc, out], check=True)
 
 
-VONLY = f"build/video_only_{H}p.mp4" if NAME == "marion" else f"build/{NAME}_video_only_{H}p.mp4"
+VONLY = f"build/video_only_{H}p.mp4" if NAME == "longstreet" else f"build/{NAME}_video_only_{H}p.mp4"
 ARCH_EVENTS = []   # (absolute time, duration, shot) of archive shots: paper sound on headline cards, projector loop under framed shots
 INSERTS = json.load(open('archive_inserts.json')) if os.path.exists('archive_inserts.json') else {}
 segs, i = [], 0
