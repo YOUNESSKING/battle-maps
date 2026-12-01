@@ -17,3 +17,4 @@ assets/*_m*.jpg
 assets/*_m_*.png
 scenes-src/test-smoke.js
 # final basemaps are force-added (git add -f) once baked
+assets/media/sfx/
