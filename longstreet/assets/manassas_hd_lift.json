@@ -1,0 +1,20 @@
+{
+ "name": "manassas_hd_lift",
+ "center": [
+  38.808,
+  -77.585
+ ],
+ "zoom": 13,
+ "origin_world_px": [
+  595170,
+  802115
+ ],
+ "size": [
+  2880,
+  1620
+ ],
+ "meters_per_px": 14.89,
+ "sea_below": 0.5,
+ "credit": "Terrain: Mapzen / AWS Terrain Tiles (open data)",
+ "hd_scale": 2
+}
