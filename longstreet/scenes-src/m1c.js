@@ -23,10 +23,10 @@ const T_ONLY = at(P5, "Only a Union rearguard"), T_HH = at(P5, "Henry Hill"), T_
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.25 });
 camera([[0, 1640, 840, 2.1], [T_SURGE, 1650, 838, 2.05], [T_LARGEST, 1690, 815, 1.85, "power2.inOut"], [T_GROV - 0.3, 1705, 812, 1.85], [T_2MI, 1745, 805, 1.9, "power2.inOut"],
-  [T_ONLY + 0.6, 1790, 775, 2.3, "power2.inOut"], [T_NIGHT, 1810, 760, 2.3], [T_SB, 1860, 728, 2.15, "power2.inOut"], [T_UL + 0.4, 1860, 735, 2.0, "power2.inOut"], [END, 1850, 740, 1.98]]);
+  [T_ONLY + 0.6, 1790, 775, 2.3, "power2.inOut"], [T_NIGHT, 1810, 760, 2.3], [T_SB, 1860, 728, 2.15, "power2.inOut"], [T_UL + 0.4, 1860, 735, 2.0, "power2.inOut"], [T_FIRST, 1840, 725, 2.0], [T_WAIT - 0.4, 1770, 690, 2.0, "power2.inOut"], [END, 1765, 688, 2.0]]);
 const onLine = (path, d, off = 0) => { let acc = 0; for (let i = 1; i < path.length; i++) { const a = path[i - 1], b = path[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
   if (acc + L >= d || i === path.length - 1) { const q = Math.min(1, (d - acc) / L), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L; return [a[0] + ux * L * q - uy * off, a[1] + uy * L * q + ux * off]; } acc += L; } };
-const GRADE = GD.bake.rails.find((r) => r.id === "unfinished").path;
+const GRADE = ((p) => (p[0][0] < p[p.length - 1][0] ? p.slice().reverse() : p))(GD.bake.rails.find((r) => r.id === "unfinished").path);   // Sudley (NE) end first
 const ADD = (p, dx, dy = 0) => [p[0] + dx, p[1] + dy];
 // plaque, THE ARMIES (steps out before the ledger), dusk / night
 BW.dateNow("30 AUGUST 1862");
@@ -36,14 +36,14 @@ BW.legend(0.6, T_UL - 0.4, [{ name: "Confederates", sub: "Longstreet's wing", co
 LIGHT("dusk", T_HOLD, 3.0, 0.4); LIGHT("night", T_NIGHT, 2.0, 0.7);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0: Jackson's line, the guns, Longstreet's hidden line (dimmed); the thin Union line
-[28, 88, 148, 208].forEach((d, i) => UNIT("j" + (i + 1), "allies", onLine(GRADE, d, 13), "infantry", { ech: "XX" }));
-UNIT("g1", "allies", [1586, 776], "artillery", { ech: "" }); UNIT("g2", "allies", [1614, 800], "artillery", { ech: "" });
+[30, 100, 170, 240, 310].forEach((d, i) => UNIT("j" + (i + 1), "allies", onLine(GRADE, d, 13), "infantry", { ech: "XX" }));
+UNIT("g1", "allies", [1586, 776], "artillery", { ech: "" }); UNIT("g2", "allies", [1614, 800], "artillery", { ech: "" }); hideU(["g1", "g2"], T_SURGE - 0.6);
 // the wing: start S0 -> mid M -> N -> final F (halts to fire between the bounds)
 const L = {
-  l1: [[1597, 806], [1640, 796], [1672, 786], [1712, 774]],
-  l2: [[1590, 856], [1645, 852], [1690, 842], [1732, 826]],
-  l3: [[1596, 905], [1660, 900], [1716, 886], [1770, 860]],
-  l4: [[1604, 952], [1672, 948], [1738, 928], [1798, 900]],
+  l1: [[1597, 806], [1640, 796], [1678, 786], [1735, 772]],
+  l2: [[1590, 856], [1645, 852], [1695, 842], [1752, 836]],
+  l3: [[1596, 905], [1660, 900], [1722, 888], [1792, 872]],
+  l4: [[1604, 952], [1672, 948], [1745, 930], [1822, 912]],
   l5: [[1545, 822], [1592, 812], [1622, 806], [1660, 800]] };
 const LIDS = Object.keys(L), HIDE = "brightness(.62) saturate(.55) opacity(.6)";
 LIDS.forEach((id) => { UNIT(id, "allies", L[id][0], "infantry", { ech: "XX" }); const b = B.units[id].el.querySelector(".blk"); gsap.set(b, { filter: HIDE });
@@ -80,11 +80,11 @@ BW.musketVolley(FR(3, ["l1", "l2"]), V4, 0.6, 16, { seed: 45, shake: ["hh"] });
 BW.hit("hh", V4 + 0.35, { from: L.l1[3], at: [1812, 764], loss: 0.1, marks: 2, until: T_NIGHT });
 // caption on its words; place labels on their words
 B.caption("LARGEST SIMULTANEOUS MASS ASSAULT OF THE WAR", T_LARGEST + 0.05, T_SWEPT - 0.1);
-PLACE_LABEL("Groveton", PLACE("groveton"), T_GROV + 0.05, { dx: -10, dy: 26, size: 24 });
-PLACE_LABEL("Chinn Ridge", PLACE("chinn_ridge"), T_CHINN + 0.05, { dx: 0, dy: 34, size: 24 });
-PLACE_LABEL("Henry Hill", PLACE("henry_hill"), T_HENRY + 0.05, { dx: 30, dy: -78, size: 24 });
+PLACE_LABEL("Groveton", PLACE("groveton"), T_GROV + 0.05, { dx: -30, dy: -64, size: 24 });
+PLACE_LABEL("Chinn Ridge", PLACE("chinn_ridge"), T_CHINN + 0.05, { dx: -10, dy: -72, size: 24 });
+PLACE_LABEL("Henry Hill", PLACE("henry_hill"), T_HENRY + 0.05, { dx: 80, dy: 26, size: 24 });
 // "almost two miles": FORM 1 blue hatching on the ground taken (Groveton - Chinn Ridge - Bald Hill)
-HATCH([[[1612, 782], [1700, 768], [1745, 786], [1790, 830], [1815, 905], [1720, 962], [1618, 968], [1606, 880]]], "allies", T_2MI + 0.05);
+HATCH([[[1612, 782], [1700, 768], [1745, 786], [1800, 820], [1836, 920], [1730, 968], [1618, 968], [1606, 880]]], "allies", T_2MI + 0.05);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // m1-5 "Only a Union rearguard on Henry Hill, holding until dark": focus; the rearguard fires and holds; dusk
 focus([1822, 756], 90, T_HH + 0.05, T_DARK + 0.4);
@@ -106,8 +106,11 @@ BW.O.ledger.show(T_UL - 0.05, { title: "SECOND MANASSAS", sub: "29-30 August 186
 BW.rowParts("red", [["Union: about 14,500", T_14 + 0.05]]);
 BW.rowParts("blue", [["Confederates: about 7,400", T_74 + 0.05]]);
 BW.O.ledger.hide(T_WITHIN - 0.1);
+// "That was the first part of Longstreet's method": the light on Longstreet, his banner pulses
+focus(L.l5[3], 90, T_FIRST + 0.05, T_WAIT + 0.2);
+tl.fromTo(LONG.firstElementChild, { scale: 1 }, { scale: 1.18, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, T_FIRST + 0.3);
 GG.METHOD = ["WAIT FOR THE MISTAKE", "HIT ONE POINT", "FIND THE HIDDEN ROAD"]; GG.METHOD_TITLE = "LONGSTREET'S METHOD";
-const MC = GG.method(1, T_WAIT - 0.15, null, [T_WAIT + 0.05]); MC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; MC.style.top = "210px";
+const MC = GG.method(1, T_WAIT - 0.15, null, [T_WAIT + 0.05]); MC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; MC.style.top = "150px";
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32], { show: true });
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.tilt([[0, 6, 1.05], [END, 6.5, 1.055]]);

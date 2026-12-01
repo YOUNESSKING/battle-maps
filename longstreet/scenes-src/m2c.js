@@ -31,7 +31,7 @@ const SNOD = PLACE("snodgrass_hill"), GLENN = PLACE("widow_glenn");
 camera([[0, 1300, 722, 3.1], [T_HOODM, 1290, 722, 3.0], [T_APART + 1.0, 1268, 716, 2.8, "power2.inOut"], [T_BROKE, 1262, 706, 2.7],
   [T_CHAT + 0.4, 1200, 640, 2.0, "power2.inOut"], [T_SWEPT + 0.6, 1196, 646, 2.05], [T_HOODF + 0.6, 1252, 696, 2.6, "power2.inOut"],
   [T_THOM + 0.6, 1244, 672, 3.0, "power2.inOut"], [T_DARK + 0.4, 1240, 668, 3.05], [T_UL + 2.0, 1236, 640, 1.7, "power2.inOut"],
-  [T_BUT, 1232, 630, 1.72], [T_BUT + 2.6, 1220, 470, 1.25, "power2.inOut"], [END, 1214, 462, 1.28]]);
+  [T_BUT, 1232, 630, 1.72], [T_BUT + 2.6, 1190, 470, 1.25, "power2.inOut"], [END, 1184, 462, 1.28]]);
 // the watch continues from m2b (11:10), on screen at frame 0
 BW.time(0, { hands: "11:10", header: "20 SEPTEMBER 1863" });
 { const pc = BW.O.root.querySelector(".pclock"); let w = BW.O.root.querySelector(".hh"); while (w.parentElement !== pc.parentElement) w = w.parentElement;
@@ -51,14 +51,14 @@ Object.entries(UL).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech
 ["bra", "dav"].forEach((id) => gsap.set(B.units[id].el.querySelector(".blk"), { filter: "brightness(.92) saturate(.9)" }));   // hit at the end of m2b
 UNIT("ros", "british", [GLENN[0] + 4, GLENN[1] + 14], "cavalry", { ech: "" });
 const RB = BANNER("rosecrans", "William Rosecrans", "gb", "ros", 0, { side: "sw", until: T_SWEPT + 2.0 });
-BANNER("thomas", "George Thomas", "gb", "th2", 0, { side: "up" });
+BANNER("thomas", "George Thomas", "gb", "th2", 0, { side: "nw" });
 const CY = 725, CIDS = ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"], C0 = (k) => [1296 + 22 * k, CY];
 CIDS.forEach((id, k) => UNIT(id, "allies", C0(k), "infantry", { ech: "X", name: k === 0 ? "JOHNSON" : "", nameAt: T_JOHN + 0.15 }));
 BANNER("longstreet", "James Longstreet", "sc", [1506, 712], 0, { side: "up", until: T_HOODM - 0.1 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // m2-4: "Bushrod Johnson's men went through the gap first"
 march("c1", [C0(0), [1272, 724], [1240, 724]], T_JOHN + 0.1, 2.9, { trail: false, dustOp: 0.45 });
-march("c2", [C0(1), [1292, 728], [1262, 744], [1246, 760]], T_JOHN + 0.4, 3.4, { trail: false, dustOp: 0.45 });
+march("c2", [C0(1), [1292, 728], [1270, 742], [1258, 750]], T_JOHN + 0.4, 3.4, { trail: false, dustOp: 0.45 });
 BW.musketVolley([[1284, 716], [1286, 738]], T_THRU + 0.2, 0.7, 16, { seed: 61, shake: ["dav", "bra"] });
 BW.hit("dav", T_THRU + 0.55, { from: [1286, 728], at: UL.dav, loss: 0.12, marks: 2, until: T_BROKE });
 BW.hit("bra", T_THRU + 0.7, { from: [1286, 720], at: UL.bra, loss: 0.1, marks: 2, until: T_BROKE });
@@ -88,7 +88,7 @@ BW.hit("c4", T_HOODF + 0.5, { from: [1270, 700], at: [1290, 746], marks: 1, unti
 BW.dip(HB, T_LEG + 0.05); tl.to(HB, { autoAlpha: 0, duration: 0.8 }, T_LEG + 1.3);
 // "Only George Thomas, on a hill by the Snodgrass farm, held on until dark": Thomas's box to the ridge; label + focus; the attacks on the ridge
 march("th2", [UL.th2, [1290, 640], [1262, 638]], T_HOODF, 2.4, { trail: false, dustOp: 0.3 });
-PLACE_LABEL("Snodgrass Hill", SNOD, T_SNOD + 0.05, { dy: 26, size: 26 });
+PLACE_LABEL("Snodgrass Hill", SNOD, T_SNOD + 0.05, { dx: -205, dy: -30, size: 26 });
 focus([SNOD[0] - 2, SNOD[1] + 2], 36, T_SNOD, T_DARK + 1.0);
 march("c1", [[1240, 724], [1224, 692]], T_THOM - 0.4, 1.6, { trail: false, dustOp: 0.35 });
 march("c3", [[1272, 708], [1252, 688]], T_THOM - 0.2, 1.6, { trail: false, dustOp: 0.35 });
@@ -96,8 +96,12 @@ BW.musketVolley([[1216, 684], [1258, 680]], T_SNOD + 0.6, 0.8, 18, { seed: 83, s
 BW.hit("bra", T_SNOD + 1.0, { from: [1224, 690], at: [1214, 662], loss: 0.08, marks: 2, until: T_UL + 1 });
 BW.hit("wood", T_SNOD + 1.2, { from: [1252, 688], at: [1238, 654], loss: 0.08, marks: 2, until: T_UL + 1 });
 march("c1", [[1224, 692], [1228, 706]], T_HELD + 0.3, 1.2, { trail: false, dust: false });   // the attack falls back: the ridge holds
-march("c3", [[1252, 688], [1256, 702]], T_HELD + 0.4, 1.2, { trail: false, dust: false });
+march("c3", [[1252, 688], [1264, 708]], T_HELD + 0.4, 1.2, { trail: false, dust: false });
 LIGHT("dusk", T_DARK - 0.1, 2.2, 0.5);
+BW.date("20 SEPTEMBER 1863", T_DARK + 0.1);   // no clock time spoken after 11:10: back to the date plate at dusk
+// the wide shot (m2-5): the rear brigades and the crowded Union boxes close up (fade) so the boxes stay >= ~50 px apart at s 1.7
+tl.to(["c5", "c6", "c7", "c8"].map((id) => B.units[id].el), { autoAlpha: 0, duration: 0.8, stagger: 0.08 }, T_UL - 0.6);
+tl.to(["wood", "th3"].map((id) => B.units[id].el), { autoAlpha: 0, duration: 0.8 }, T_UL - 0.4);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // m2-5: the ledger (THE ARMIES steps out), each number on its words
 BW.O.ledger.show(T_UL - 0.05, { title: "CHICKAMAUGA", sub: "killed, wounded and missing" });
@@ -114,8 +118,8 @@ const RV = PLACE("rossville_gap");
 march("th2", [[1262, 638], [1240, 600], [1200, 480], [RV[0] - 24, RV[1] + 40]], T_BUT + 0.2, 3.4, { trail: false, dustOp: 0.35 });
 march("bra", [[1214, 662], [1150, 600], [1100, 480], [RV[0] + 26, RV[1] + 40]], T_BUT + 0.3, 3.6, { trail: false, dustOp: 0.35 });
 march("rey", [UL.rey, [1298, 590], [1300, 456], [1270, 370], [RV[0] + 2, RV[1] - 4]], T_BUT + 0.1, 3.8, { trail: false, dustOp: 0.35 });
-tl.to([B.units.th1.el, B.units.th3.el, B.units.wood.el], { autoAlpha: 0, duration: 0.8 }, T_BUT + 0.2);
-PLACE_LABEL("&#9650; Chattanooga", [RV[0], RV[1] - 90], T_CHATT + 0.05, { dy: -10, size: 30 });
+tl.to(B.units.th1.el, { autoAlpha: 0, duration: 0.8 }, T_BUT + 0.2);
+PLACE_LABEL("&#9650; Chattanooga", [RV[0], RV[1] - 90], T_CHATT + 0.05, { dx: 190, dy: -10, size: 30 });
 RING([RV[0], RV[1] + 20], 150, 78, T_HELDC + 0.1, 1.4, END + 1);
 ["c1", "c2", "c3", "c4"].forEach((id, i) => PULSE(id, T_BUT + 0.2 + i * 0.08, 1.15));
 // ---------------------------------------------------------------------------------------------------------------------------------

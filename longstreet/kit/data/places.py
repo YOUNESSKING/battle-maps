@@ -201,3 +201,14 @@ C_LAF[:] = [(34.8000, -85.2800)] + C_LAF + [(35.0300, -85.2900)]
 C_DRY[:] = [(34.8800, -85.3600)] + C_DRY + [MCFAR, (34.9650, -85.3000), ROSSV]
 MAPS["chicka"]["roads"].append(("glenn_dry", [GLENN, (34.9100, -85.2850), (34.9150, -85.3100), C_DRY[1]]))
 M_MANGAINES[:] = M_MANGAINES + [(38.7650, -77.5000), MJCT]
+# r2 (dead ends after the first bake): edges / junctions
+C_LAF[0] = (34.7700, -85.2800)
+C_DRY[:] = [(34.8600, -85.5000)] + C_DRY[1:] + [(34.9833, -85.2860)]
+_tel_near = min(F_TELEGRAPH, key=lambda q: (q[0] - F_SUNKEN[0][0]) ** 2 + (q[1] - F_SUNKEN[0][1]) ** 2)
+F_TELEGRAPH[:] = [FXB] + F_TELEGRAPH + [(38.2000, -77.5100)]
+F_PLANK[:] = [FXB] + F_PLANK + [(38.2800, -77.6100)]
+F_TOWN_ROAD[:] = [F_SUNKEN[-1], (38.3021, -77.4636)]
+MAPS["fredsburg"]["roads"].append(("sunken_tel", [F_SUNKEN[0], _tel_near]))
+W_BROCK[:] = W_BROCK + [(38.3260, -77.7000)]
+C_GLENNKELLY[:] = C_GLENNKELLY + [min(C_LAF, key=lambda q: (q[0] - C_GLENNKELLY[-1][0]) ** 2 + (q[1] - C_GLENNKELLY[-1][1]) ** 2)]
+MAPS["chicka"]["roads"] = [r if r[0] != "glenn_dry" else ("glenn_dry", [C_GLENNKELLY[0]] + r[1][1:]) for r in MAPS["chicka"]["roads"]]

@@ -140,7 +140,7 @@ BW.wipe("u1", T_RUN + 0.35, { from: PP(1760, 860), at: PP(1800, 830), marks: 3 }
 BW.rout("u2", T_RUN + 0.55, { dir: [0.8, -0.6], n: 4 });
 const PIKE_E = [[1820, 752], [1936, 676], [2077, 632], [2208, 604], [2332, 580], [2460, 560]];   // manassas_bake road "pike": the Stone Bridge -> Centreville -> east
 [["u0", [1830, 715]], ["u3", [1960, 760]], ["u4", [1810, 640]]].forEach(([id, p], i) => {
-  march(id, [PP(...p), PP(1930, 690), PP(2060 + 70 * i, 636 - 18 * i)], T_RUN + 0.2 + 0.15 * i, Math.max(1.2, END - T_RUN - 0.6), { trail: false, ...DUST }); });
+  march(id, [PP(...p), PP(1930, 690), PP(2060 + 70 * i, 636 - 18 * i)], T_RUN + 0.2 + 0.15 * i, Math.max(1.2, END - T_RUN - 0.6), { trail: false, dust: false }); });
 arw({ pts: PIKE_E.map((q) => PP(...q)), side: "rome", t: T_WASH, dur: 1.4, width: 9 / CH4[2] });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // BW: gun smoke (ONE preset: musket day; K = 1 / the camera scale at the volleys; wind direction only), tilt (r22's path)

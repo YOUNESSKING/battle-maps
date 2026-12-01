@@ -30,8 +30,8 @@ const T_BEF = at(P3, "a little before eleven"), T_WRONG = at(P3, "a Union order 
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "morning", lightK: 0.3 });
 const GLENN = PLACE("widow_glenn"), BROTH = PLACE("brotherton");
-const C0 = [1330, 712, 3.0], CW = [1282, 560, 1.9], CC = [1372, 715, 3.0], CQ = [1326, 722, 3.1], CG = [1306, 726, 3.35];
-camera([[0, ...C0], [T_THOM, 1322, 700, 3.05], [T_OW + 0.1, 1320, 690, 3.0], [T_OW + 2.2, ...CW, "power2.inOut"], [T_HOLD, 1286, 570, 1.95],
+const C0 = [1330, 712, 3.0], CW = [1282, 600, 1.9], CC = [1372, 715, 3.0], CQ = [1326, 722, 3.1], CG = [1306, 726, 3.35];
+camera([[0, ...C0], [T_THOM, 1322, 700, 3.05], [T_OW + 0.1, 1320, 690, 3.0], [T_OW + 2.2, ...CW, "power2.inOut"], [T_HOLD, 1286, 606, 1.95],
   [T_LONG + 0.1, 1290, 600, 2.1], [T_USUAL + 0.6, ...CC, "power2.inOut"], [T_AIM, 1362, 718, 3.05], [T_BEF + 0.2, 1350, 720, 3.0],
   [T_TOLD + 1.6, ...CQ, "power2.inOut"], [T_GAP, 1316, 724, 3.15], [T_QM + 0.6, ...CG, "power2.inOut"], [T_1110, 1310, 726, 3.3],
   [T_HIT + 0.4, 1318, 726, 3.2, "power2.inOut"], [END, 1316, 726, 3.25]]);
@@ -50,9 +50,9 @@ BANNER("rosecrans", "William Rosecrans", "gb", "ros", T_ROS + 0.05, { side: "sw"
 // "along the LaFayette Road": the road glows + label
 const LAF = GD.bake.roads.find((r) => r.id === "lafayette").paths[0];
 inkTrace(LAF.filter((q) => q[1] > 590 && q[1] < 800), T_HELD + 0.1, T_THOM + 0.4, 2.6);
-PLACE_LABEL("LaFayette Road", [1288, 600], T_ROAD + 0.05, { dx: -110, dy: -10, size: 24, rot: -8 });
+PLACE_LABEL("LaFayette Road", [1296, 695], T_ROAD + 0.05, { dx: 118, dy: -14, size: 24 });
 // "George Thomas dug in behind log breastworks": his banner + the works (an arc east of his boxes)
-BANNER("thomas", "George Thomas", "gb", "th2", T_THOM + 0.05, { side: "up" });
+BANNER("thomas", "George Thomas", "gb", "th2", T_THOM + 0.05, { side: "nw" });
 inkTrace([[1318, 600], [1326, 612], [1329, 630], [1330, 648], [1328, 664], [1322, 676]], T_LOGS + 0.1, T_OW + 1.0, 3.2);
 // "dug in behind log breastworks": two blue boxes of Bragg's right wing attack Thomas's works (Polk, since 9:30); the works hold; "between Bragg": they pulse
 UNIT("pk1", "allies", [1368, 606], "infantry", { ech: "XX", t: T_THOM + 0.5 });
@@ -65,9 +65,9 @@ march("pk2", [[1352, 644], [1370, 640]], T_OW + 0.3, 1.4, { trail: false, dust: 
 PULSE("pk1", T_BRAGG + 0.05); PULSE("pk2", T_BRAGG + 0.15);
 tl.to([B.units.pk1.el, B.units.pk2.el], { autoAlpha: 0, duration: 0.7 }, T_USUAL - 0.4);
 // "the railroad city of Chattanooga": a thin red arrow up the road + the name at the north edge (the city lies off the map)
-{ const N = LAF.filter((q) => q[1] > 335 && q[1] < 596).slice().sort((a, b) => b[1] - a[1]);
+{ const N = LAF.filter((q) => q[1] > 366 && q[1] < 596).slice().sort((a, b) => b[1] - a[1]);
   arw({ pts: N.filter((q, i) => i % 2 === 0), side: "rome", t: T_CHATT + 0.05, dur: 1.3, width: AW(CW[2], 10) }); }
-PLACE_LABEL("&#9650; Chattanooga", [1240, 318], T_CHATT + 0.1, { dy: -10, size: 28 });
+PLACE_LABEL("&#9650; Chattanooga", [1262, 360], T_CHATT + 0.1, { dy: -10, size: 28 });
 // "it only had to hold": the red line pulses N -> S
 ["th1", "th2", "th3", "rey", "bra", "wood", "dav", "she"].forEach((id, i) => PULSE(id, T_HOLD + 0.1 + i * 0.08, 1.18));
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -78,7 +78,7 @@ CIDS.forEach((id, k) => { UNIT(id, "allies", THIN(k), "infantry", { ech: "X", t:
   tl.fromTo(B.units[id].el.querySelector(".blk"), { filter: "brightness(.8) saturate(.55) opacity(.75)" }, { filter: "brightness(.8) saturate(.55) opacity(.75)", duration: 0.01, immediateRender: false }, T_USUAL);
   tl.to(B.units[id].el.querySelector(".blk"), { filter: "brightness(1) saturate(1) opacity(1)", duration: 0.4 }, T_INST + 0.1);
   march(id, [THIN(k), [1356 + (COLX(k) - 1356) * 0.5, (THIN(k)[1] + CY) / 2], [COLX(k), CY]], T_INST + 0.15 + k * 0.05, 1.3, { trail: false, dustOp: 0.3 }); });
-SIDEFLAG("sc", [1500, 760]);
+SIDEFLAG("sc", [1396, 612], T_THOM + 0.6);
 BANNER("longstreet", "James Longstreet", "sc", [1506, 712], T_LONG + 0.05, { side: "up" });
 // the card: 8 BRIGADES · ~10,000 MEN (one big card; THE ARMIES steps out)
 { const C = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:14px 58px 18px;background:rgb(18,16,12);border-top:6px solid #c9b48a;color:#f7f3ea;box-shadow:0 20px 44px rgba(0,0,0,.6)">

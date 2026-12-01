@@ -23,7 +23,7 @@ camera([[0, 1682, 722, 2.5], [T_MEN, 1675, 725, 2.55], [T_FRONT, 1668, 735, 2.6,
 const onLine = (path, d, off = 0) => { let acc = 0; for (let i = 1; i < path.length; i++) { const a = path[i - 1], b = path[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
   if (acc + L >= d || i === path.length - 1) { const q = Math.min(1, (d - acc) / L), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L; return [a[0] + ux * L * q - uy * off, a[1] + uy * L * q + ux * off]; } acc += L; } };
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
-const GRADE = GD.bake.rails.find((r) => r.id === "unfinished").path;
+const GRADE = ((p) => (p[0][0] < p[p.length - 1][0] ? p.slice().reverse() : p))(GD.bake.rails.find((r) => r.id === "unfinished").path);   // Sudley (NE) end first
 // plaque + THE ARMIES
 BW.dateNow("29 AUGUST 1862");
 B.date("30 AUGUST 1862", T_30 + 0.05); SFX("tick", T_30 + 0.15);
@@ -31,7 +31,7 @@ BW.time(T_3 + 0.05, { hands: "15:00", header: "30 AUGUST 1862" }); SFX("tick", T
 BW.legend(0.8, END + 1, [{ name: "Confederates", sub: "Jackson and Longstreet", color: "#2c57b7" }, { name: "Union", sub: "Pope's army", color: "#bc2528" }]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0: Jackson's line behind the grade, Longstreet's hidden line (dimmed) south of the pike, the Union left on Chinn Ridge, Henry Hill
-[28, 88, 148, 208].forEach((d, i) => UNIT("j" + (i + 1), "allies", onLine(GRADE, d, 13), "infantry", { ech: "XX" }));
+[30, 100, 170, 240, 310].forEach((d, i) => UNIT("j" + (i + 1), "allies", onLine(GRADE, d, 13), "infantry", { ech: "XX" }));
 const HIDE = "brightness(.62) saturate(.55) opacity(.6)";
 [["l2", [1590, 856]], ["l3", [1596, 905]], ["l4", [1604, 952]], ["l5", [1545, 822]]].forEach(([id, p]) => { UNIT(id, "allies", p, "infantry", { ech: "XX" }); gsap.set(B.units[id].el.querySelector(".blk"), { filter: HIDE }); });
 UNIT("c1", "british", [1735, 808], "infantry", { ech: "X" });
@@ -45,9 +45,9 @@ arw({ pts: [[1782, 660], [1735, 650], [1690, 640]], side: "rome", t: T_PURS + 0.
 const RS = [["r1", [1702, 748], [1654, 698]], ["r2", [1732, 714], [1684, 664]], ["r3", [1762, 680], [1714, 632]]];
 RS.forEach(([id, p0], i) => UNIT(id, "british", p0, "infantry", { ech: "X", t: T_MEN + 0.1 + i * 0.15, name: i === 1 ? "PORTER" : "", nameAt: T_PORTER }));
 RS.forEach(([id, p0, p1], i) => march(id, [p0, p1], T_FIELDS - 0.3 + i * 0.1, T_DEEP - T_FIELDS + 0.2, { dustSize: 22, dustOp: 0.35, trail: false }));
-PLACE_LABEL("Deep Cut", onLine(GRADE, 127, 0), T_DEEP + 0.05, { dx: -70, dy: -64, size: 24 });
+PLACE_LABEL("Deep Cut", PLACE("deep_cut"), T_DEEP + 0.05, { dx: -90, dy: -40, size: 24 });
 // they reach the grade: the front boxes of Jackson's line brace (shake)
-["j2", "j3"].forEach((id, i) => BW.shake(id, T_DEEP + 0.3 + i * 0.1, 2));
+["j3", "j4"].forEach((id, i) => BW.shake(id, T_DEEP + 0.3 + i * 0.1, 2));
 // "right across the front of Longstreet's guns": two gun boxes on Battery Heights (ridge S of the pike); they pulse on "Longstreet's guns"
 const G1 = [1586, 776], G2 = [1614, 800];
 UNIT("g1", "allies", G1, "artillery", { ech: "", t: T_FRONT + 0.3 });

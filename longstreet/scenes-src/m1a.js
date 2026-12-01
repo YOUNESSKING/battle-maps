@@ -4,7 +4,7 @@
 // manassas map px: the unfinished railroad = GD.bake.rails "unfinished" (Sudley 1700,575 -> Deep Cut ~1627,679 -> Brawner 1528,746 -> SW);
 //   Buck Hill / Pope's HQ 29 Aug 1763,681; Stone House 1784,729; Thoroughfare Gap 679,686; Gainesville 1280,899; Stuart's Hill (Lee) 1517,877;
 //   Dawkins Branch 1683,996 (Porter, 29 Aug, on the Manassas-Gainesville road).
-// m1-1 (close on Jackson's line, s 2.7): frame 0 = blue boxes behind the grade, the first red wave marching at them (title card MOVE 1 · THE WAIT
+// m1-1 (close on Jackson's line, s 2.5): frame 0 = blue boxes behind the grade, the first red wave marching at them (title card MOVE 1 · THE WAIT
 //   alone on the opening words); "John Pope": his banner at Buck Hill; "found Jackson": Jackson's banner on his line; "twenty-ninth of August":
 //   plaque 29 AUGUST 1862; "threw division after division": volleys from the grade (auto-aim), wave 1 hit and routed, wave 2 drops in and comes on;
 //   "the unfinished railroad": ink trace along the grade; "In other words": focus light on Jackson's line; wave 2 hit, stalls, falls back.
@@ -24,8 +24,8 @@ const T_BUT = at(P2, "But by about noon"), T_NOON = at(P2, "noon"), T_LW = at(P2
   T_FLANK = at(P2, "on his flank"), T_WHOLE = at(P2, "the whole field"), T_ASKED = at(P2, "Lee asked more than once"), T_WAIT = at(P2, "asked to wait");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08 });
-const C0 = [1645, 672, 2.7], CW = [1185, 775, 1.12], CL = [1600, 850, 1.8];
-camera([[0, ...C0], [T_BUT - 0.2, 1642, 676, 2.72], [T_LW - 0.1, ...CW, "power2.inOut"], [T_HID, 1200, 780, 1.14], [T_LEE - 0.3, ...CL, "power2.inOut"],
+const C0 = [1668, 642, 2.5], CW = [1185, 775, 1.12], CL = [1600, 850, 1.8];
+camera([[0, ...C0], [T_BUT - 0.2, 1665, 646, 2.52], [T_LW - 0.1, ...CW, "power2.inOut"], [T_HID, 1200, 780, 1.14], [T_LEE - 0.3, ...CL, "power2.inOut"],
   [T_WHOLE - 0.2, 1605, 855, 1.84], [T_ASKED + 0.6, 1610, 850, 1.66, "power2.inOut"], [END, 1610, 848, 1.64]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // helpers: screen card, point along a polyline (fraction by length) with a normal offset (+ = left of the path direction)
@@ -33,7 +33,7 @@ const scr0 = (html, css) => { const el = document.createElement("div"); el.style
 const onLine = (path, d, off = 0) => { let acc = 0; for (let i = 1; i < path.length; i++) { const a = path[i - 1], b = path[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
   if (acc + L >= d || i === path.length - 1) { const q = Math.min(1, (d - acc) / L), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L; return [a[0] + ux * L * q - uy * off, a[1] + uy * L * q + ux * off]; } acc += L; } };
 const PULSE = (el, t, k = 1.18) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
-const GRADE = GD.bake.rails.find((r) => r.id === "unfinished").path;   // Sudley (NE) -> Brawner (SW): + offset = north-west, behind Jackson's line
+const GRADE = ((p) => (p[0][0] < p[p.length - 1][0] ? p.slice().reverse() : p))(GD.bake.rails.find((r) => r.id === "unfinished").path);   // Sudley (NE) end first   // Sudley (NE) -> Brawner (SW): + offset = north-west, behind Jackson's line
 // ---------------------------------------------------------------------------------------------------------------------------------
 // title card (alone on the opening words), plaque, THE ARMIES
 const TITLE = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(14,12,10);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
@@ -47,13 +47,13 @@ const ARMIES = [{ name: "Confederates", sub: "Jackson and Longstreet", color: "#
 BW.legend(T_29 + 0.8, T_25 - 0.3, ARMIES);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // Jackson's line: four blue boxes just behind the grade (Sudley end -> Brawner end); his banner on "found Jackson"
-const JD = [28, 88, 148, 208], JIDS = ["j1", "j2", "j3", "j4"];
+const JD = [30, 100, 170, 240, 310], JIDS = ["j1", "j2", "j3", "j4", "j5"];
 JD.forEach((d, i) => UNIT(JIDS[i], "allies", onLine(GRADE, d, 13), "infantry", { ech: "XX" }));
 BANNER("jackson", "Stonewall Jackson", "sc", "j2", T_FOUND + 0.1, { side: "nw", until: T_LEE - 0.6 });
 // Pope's banner at Buck Hill (his HQ on 29 Aug), east by the Stone House
 BANNER("pope", "John Pope", "gb", [1772, 690], T_POPE + 0.1, { side: "ne", until: T_LEE - 0.6 });
 // wave 1: three red boxes march at the grade from frame 0 (units on screen in the first second)
-const AW1 = [[62, "r1"], [122, "r2"], [182, "r3"]], AW2 = [[44, "s1"], [104, "s2"], [164, "s3"]];
+const AW1 = [[95, "r1"], [165, "r2"], [235, "r3"]], AW2 = [[65, "s1"], [135, "s2"], [205, "s3"]];
 const W1END = {}, W2END = {};
 AW1.forEach(([d, id], i) => { const p0 = onLine(GRADE, d, -128), p1 = onLine(GRADE, d, -42); W1END[id] = p1; UNIT(id, "british", p0, "infantry", { ech: "X" });
   march(id, [p0, p1], 0.2 + i * 0.15, T_THREW + 0.4 - 0.2 - i * 0.15, { dustSize: 22, dustOp: 0.35, trail: false }); });
@@ -63,20 +63,20 @@ AW2.forEach(([d, id], i) => { const p0 = onLine(GRADE, d, -150), p1 = onLine(GRA
 // the volleys: from the front of the grade (auto-aim at the nearest red box), the red waves answer
 const FRONT = (d0, d1) => [onLine(GRADE, d0, 2), onLine(GRADE, (d0 + d1) / 2, 2), onLine(GRADE, d1, 2)];
 const V1 = T_THREW + 0.5, V2 = T_AFTER + 0.45, V3 = T_OW + 0.4, V4 = T_HALF + 0.2;
-BW.musketVolley(FRONT(40, 200), V1, 0.6, 24, { seed: 11, shake: ["r1", "r2", "r3"] });
-BW.musketVolley([onLine(GRADE, 70, -48), onLine(GRADE, 175, -48)], V1 + 0.9, 0.5, 10, { seed: 12 });
-BW.musketVolley(FRONT(50, 200), V2, 0.6, 20, { seed: 13, shake: ["r1", "r2", "r3"] });
+BW.musketVolley(FRONT(70, 260), V1, 0.6, 24, { seed: 11, shake: ["r1", "r2", "r3"] });
+BW.musketVolley([onLine(GRADE, 100, -48), onLine(GRADE, 230, -48)], V1 + 0.9, 0.5, 10, { seed: 12 });
+BW.musketVolley(FRONT(80, 260), V2, 0.6, 20, { seed: 13, shake: ["r1", "r2", "r3"] });
 AW1.forEach(([d, id], i) => { const from = onLine(GRADE, d, 13);
   BW.hit(id, V1 + 0.35 + i * 0.08, { from, at: W1END[id], loss: 0.12, marks: 2, until: T_BUT });
   BW.hit(id, V2 + 0.35 + i * 0.08, { from, at: W1END[id], loss: 0.14, marks: 2, shaken: true, until: T_BUT });
   BW.rout(id, T_JL + 0.3 + i * 0.15, { dir: [0.72, 0.69], n: 4, seed: 20 + i }); });
 // "the unfinished railroad": a pale ink trace along Jackson's part of the grade
-{ const pts = []; for (let d = 0; d <= 250; d += 12) pts.push(onLine(GRADE, d, 0)); inkTrace(pts, T_UNF + 0.1, T_UNF + 3.2, 2.6).setAttribute("stroke", "#efe3c8"); }
+{ const pts = []; for (let d = 0; d <= 330; d += 12) pts.push(onLine(GRADE, d, 0)); inkTrace(pts, T_UNF + 0.1, T_UNF + 3.2, 2.6).setAttribute("stroke", "#efe3c8"); }
 // "In other words": the focus light on Jackson's line; wave 2 is shot up and stalls ("Pope believed ... winning": it keeps trying, then falls back)
-focus(onLine(GRADE, 120, 0), 120, T_OW + 0.05, T_WIN + 0.6);
-BW.musketVolley(FRONT(30, 190), V3, 0.6, 22, { seed: 14, shake: ["s1", "s2", "s3"] });
-BW.musketVolley([onLine(GRADE, 50, -56), onLine(GRADE, 160, -56)], V3 + 1.0, 0.5, 10, { seed: 15 });
-BW.musketVolley(FRONT(30, 190), V4, 0.6, 18, { seed: 16, shake: ["s1", "s2", "s3"] });
+focus(onLine(GRADE, 160, 0), 130, T_OW + 0.05, T_WIN + 0.6);
+BW.musketVolley(FRONT(45, 225), V3, 0.6, 22, { seed: 14, shake: ["s1", "s2", "s3"] });
+BW.musketVolley([onLine(GRADE, 70, -56), onLine(GRADE, 200, -56)], V3 + 1.0, 0.5, 10, { seed: 15 });
+BW.musketVolley(FRONT(45, 225), V4, 0.6, 18, { seed: 16, shake: ["s1", "s2", "s3"] });
 AW2.forEach(([d, id], i) => { const from = onLine(GRADE, d, 13);
   BW.hit(id, V3 + 0.35 + i * 0.08, { from, at: W2END[id], loss: 0.12, marks: 2, until: T_LEE });
   BW.hit(id, V4 + 0.35 + i * 0.08, { from, at: W2END[id], loss: 0.14, marks: 2, shaken: true, until: T_LEE });
@@ -119,5 +119,5 @@ B.move("p1", T_WHOLE, 2.0, 1668, 978); B.move("p2", T_WHOLE + 0.3, 2.0, 1716, 99
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32, 38, 44], { show: true });
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.tilt([[0, 6, 1.05], [END, 6.5, 1.055]]);
-BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 2.7, wind: [30, -30] }) });
+BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 2.5, wind: [30, -30] }) });
 }

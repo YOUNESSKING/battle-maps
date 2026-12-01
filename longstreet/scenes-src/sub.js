@@ -4,7 +4,7 @@
 // sub (calm, wide, late summer 1863; no spoken date: the plaque shows the year only): frame 0 = Lee's army in blue boxes along the Rapidan
 //   south of Culpeper, the Union army in red boxes north of it (quiet: the boxes shift a little). "Longstreet was on a train": a blue train box
 //   (wheel) drops at Orange with Longstreet's banner; "heading for the other end of the Confederacy": it runs south-west down the railroad past
-//   Gordonsville and off the map edge, a thin blue arrow points on; "a field you have never seen": the light on the empty south-west edge;
+//   to Gordonsville, a thin blue arrow points on south-west off the map edge; "a field you have never seen": the light on the empty south-west edge;
 //   E.subscribe on the subscribing clause.
 {
 const P = "sub";
@@ -22,8 +22,8 @@ BW.legend(0.6, END + 1, [{ name: "Confederates", sub: "Lee's army", color: "#2c5
 const OR = PLACE("orange"), GO = PLACE("gordonsville"), SW = [GO[0] - 26, GO[1] + 46], OFF = [GO[0] - 62, GO[1] + 96];
 UNIT("tr", "allies", [OR[0] + 26, OR[1] - 30], "supply", { ech: "", t: T_LS + 0.1 });
 BANNER("longstreet", "James Longstreet", "sc", "tr", T_LS + 0.15, { side: "west" });
-march("tr", [[OR[0] + 26, OR[1] - 30], OR, [(OR[0] + GO[0]) / 2, (OR[1] + GO[1]) / 2], GO, SW], T_TRAIN + 0.3, T_NEVER - T_TRAIN + 0.6, { dustSize: 20, dustOp: 0.3 });
-arw({ pts: [GO, SW, OFF], side: "carth", t: T_CONF + 0.2, dur: 1.0, width: AW(1.22, 9) });
+march("tr", [[OR[0] + 26, OR[1] - 30], OR, [(OR[0] + GO[0]) / 2, (OR[1] + GO[1]) / 2], [GO[0] + 6, GO[1] - 12]], T_TRAIN + 0.3, T_NEVER - T_TRAIN, { dustSize: 20, dustOp: 0.3 });
+arw({ pts: [[GO[0] - 4, GO[1] + 14], SW, OFF], side: "carth", t: T_CONF + 0.2, dur: 1.0, width: AW(1.22, 9) });
 focus(GO, 120, T_NEVER + 0.1, T_MORN + 1.2);
 // subscribe bridge (1b): the button on the subscribing clause
 E.subscribe(T_SUBS - 0.35, END - 0.1);
