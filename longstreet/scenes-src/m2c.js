@@ -66,7 +66,7 @@ tl.to(B.units.c1.el.querySelector(".tag"), { autoAlpha: 0, duration: 0.4 }, T_AP
 // "with Hood's men right behind them": Hood's banner on the next box (Longstreet's steps aside; Hood led the column)
 const HB = BANNER("hood", "John Bell Hood", "sc", "c4", T_HOODM + 0.05, { side: "se" });
 march("c3", [C0(2), [1300, 722], [1272, 708]], T_HOODM + 0.1, 3.0, { trail: false, dustOp: 0.45 });
-march("c4", [C0(3), [1306, 736], [1290, 746]], T_HOODM + 0.4, 3.2, { trail: false, dustOp: 0.45 });
+march("c4", [C0(3), [1310, 736], [1298, 748]], T_HOODM + 0.4, 3.2, { trail: false, dustOp: 0.45 });
 [4, 5, 6, 7].forEach((k) => march(CIDS[k], [C0(k), [C0(k)[0] - 66, CY]], T_HOODM + 0.8 + (k - 4) * 0.15, 3.4, { trail: false, dustOp: 0.35 }));
 BW.musketVolley([[1250, 734], [1252, 756]], T_APART - 0.1, 0.7, 14, { seed: 73, shake: ["she", "dav"] });
 // "The Union right fell apart": Davis breaks (rout), Sheridan is hit; the ground taken (FORM 1)
@@ -84,7 +84,7 @@ PLACE_LABEL("&#9650; Chattanooga", [1086, 500], T_CHAT + 0.15, { dy: -34, size: 
 march("ros", [[GLENN[0] + 4, GLENN[1] + 14], [1200, 770], [1150, 680], [1100, 560]], T_SWEPT - 0.3, 2.6, { trail: false, dustOp: 0.45 });
 tl.to(B.units.ros.el, { autoAlpha: 0, duration: 0.5 }, T_SWEPT + 2.0);
 // "Hood fell badly wounded and lost his leg": a small mark at his box, the banner dips and fades
-BW.hit("c4", T_HOODF + 0.5, { from: [1270, 700], at: [1290, 746], marks: 1, until: T_UL });
+BW.hit("c4", T_HOODF + 0.5, { from: [1270, 700], at: [1298, 748], marks: 1, until: T_UL });
 BW.dip(HB, T_LEG + 0.05); tl.to(HB, { autoAlpha: 0, duration: 0.8 }, T_LEG + 1.3);
 // "Only George Thomas, on a hill by the Snodgrass farm, held on until dark": Thomas's box to the ridge; label + focus; the attacks on the ridge
 march("th2", [UL.th2, [1290, 640], [1262, 638]], T_HOODF, 2.4, { trail: false, dustOp: 0.3 });
@@ -95,8 +95,8 @@ march("c3", [[1272, 708], [1252, 688]], T_THOM - 0.2, 1.6, { trail: false, dustO
 BW.musketVolley([[1216, 684], [1258, 680]], T_SNOD + 0.6, 0.8, 18, { seed: 83, shake: ["bra", "wood"] });
 BW.hit("bra", T_SNOD + 1.0, { from: [1224, 690], at: [1214, 662], loss: 0.08, marks: 2, until: T_UL + 1 });
 BW.hit("wood", T_SNOD + 1.2, { from: [1252, 688], at: [1238, 654], loss: 0.08, marks: 2, until: T_UL + 1 });
-march("c1", [[1224, 692], [1228, 706]], T_HELD + 0.3, 1.2, { trail: false, dust: false });   // the attack falls back: the ridge holds
-march("c3", [[1252, 688], [1264, 708]], T_HELD + 0.4, 1.2, { trail: false, dust: false });
+march("c1", [[1224, 692], [1218, 708]], T_HELD + 0.3, 1.2, { trail: false, dust: false });   // the attack falls back: the ridge holds
+march("c3", [[1252, 688], [1268, 712]], T_HELD + 0.4, 1.2, { trail: false, dust: false });
 LIGHT("dusk", T_DARK - 0.1, 2.2, 0.5);
 BW.date("20 SEPTEMBER 1863", T_DARK + 0.1);   // no clock time spoken after 11:10: back to the date plate at dusk
 // the wide shot (m2-5): the rear brigades and the crowded Union boxes close up (fade) so the boxes stay >= ~50 px apart at s 1.7
@@ -115,12 +115,12 @@ const MC = GG.method(2, T_METH + 0.3, T_BUT - 0.1, [T_METH + 0.7, T_HIT1 + 0.05]
 BANNER("longstreet", "James Longstreet", "sc", "c2", T_LS + 0.05, { side: "sw" });
 // "But Bragg did not follow it up, and the Union army held on in Chattanooga": Thomas's men march north to Rossville; the name + a red ring
 const RV = PLACE("rossville_gap");
-march("th2", [[1262, 638], [1240, 600], [1200, 480], [RV[0] - 24, RV[1] + 40]], T_BUT + 0.2, 3.4, { trail: false, dustOp: 0.35 });
-march("bra", [[1214, 662], [1150, 600], [1100, 480], [RV[0] + 26, RV[1] + 40]], T_BUT + 0.3, 3.6, { trail: false, dustOp: 0.35 });
-march("rey", [UL.rey, [1298, 590], [1300, 456], [1270, 370], [RV[0] + 2, RV[1] - 4]], T_BUT + 0.1, 3.8, { trail: false, dustOp: 0.35 });
+march("th2", [[1262, 638], [1240, 600], [1200, 480], [RV[0] - 44, RV[1] + 44]], T_BUT + 0.2, 3.4, { trail: false, dustOp: 0.35 });
+march("bra", [[1214, 662], [1150, 600], [1100, 480], [RV[0] + 44, RV[1] + 44]], T_BUT + 0.3, 3.6, { trail: false, dustOp: 0.35 });
+march("rey", [UL.rey, [1298, 590], [1300, 456], [1270, 370], [RV[0], RV[1] - 8]], T_BUT + 0.1, 3.8, { trail: false, dustOp: 0.35 });
 tl.to(B.units.th1.el, { autoAlpha: 0, duration: 0.8 }, T_BUT + 0.2);
 PLACE_LABEL("&#9650; Chattanooga", [RV[0], RV[1] - 90], T_CHATT + 0.05, { dx: 190, dy: -10, size: 30 });
-RING([RV[0], RV[1] + 20], 150, 78, T_HELDC + 0.1, 1.4, END + 1);
+RING([RV[0], RV[1] + 20], 160, 92, T_HELDC + 0.1, 1.4, END + 1);
 ["c1", "c2", "c3", "c4"].forEach((id, i) => PULSE(id, T_BUT + 0.2 + i * 0.08, 1.15));
 // ---------------------------------------------------------------------------------------------------------------------------------
 const ARMIES = [{ name: "Confederates", sub: "Longstreet's wing", color: "#2c57b7" }, { name: "Union", sub: "Rosecrans's army", color: "#bc2528" }];

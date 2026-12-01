@@ -26,7 +26,7 @@ const T_9 = at(P1, "ninth of September"), T_MEN = at(P1, "Longstreet's men"), T_
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.1 });
 const ORA = PLACE("orange"), KNOX = PLACE("knoxville"), RING = PLACE("ringgold"), AUG = PLACE("augusta"), ATL = PLACE("atlanta"), WILM = PLACE("wilmington");
-const BRG = [770, 976];   // Bragg's HQ for the night of 19/20 Sep: east of the Chickamauga field, south-west of Ringgold (map symbol)
+const BRG = [784, 997];   // Bragg's HQ for the night of 19/20 Sep: east of the Chickamauga field, south-west of Ringgold (map symbol)
 camera([[0, 1640, 640, 0.95], [T_SHORT - 0.3, 1600, 660, 0.95], [T_KNOX + 0.8, 1520, 700, 0.92, "power2.inOut"], [T_LONG, 1500, 740, 0.9],
   [T_CAR + 1.4, 1420, 860, 0.86, "power2.inOut"], [T_ONLY, 1300, 880, 0.9], [T_HIM + 2.6, 900, 980, 1.6, "power2.inOut"], [T_GUIDE, 860, 970, 1.75],
   [T_FOUND + 1.6, 800, 958, 2.25, "power2.inOut"], [END, 790, 958, 2.35]]);
@@ -55,11 +55,11 @@ const LEGS = [[LEG(0, iP), T_LEAVE + 0.1, T_UNION], [LEG(iP, iW), T_UNION, T_CAR
   [LEG(iA, iT), T_DOZEN, T_ONLY + 1.2], [LEG(iT, iR), T_ONLY + 1.2, T_RING - 0.2]];
 // the lead train (Longstreet's) and the rear train (the part that arrived late)
 UNIT("tr1", "allies", J[0], "supply", { ech: "" });
-UNIT("tr2", "allies", [J[0][0] + 24, J[0][1] - 38], "supply", { ech: "" });
+UNIT("tr2", "allies", [J[0][0] - 74, J[0][1] + 12], "supply", { ech: "" });
 SIDEFLAG("sc", "tr1");
 LEGS.forEach(([pts, t0, t1], k) => { march("tr1", pts, t0, t1 - t0, { trail: false, dust: false, n: Math.max(12, Math.round(pts.length / 2)) }); TRAIL(pts, t0, t1 - t0, T_FOUND + 1.0); });
 // the rear train follows ~2 legs behind and stalls near Augusta on "Only part of them arrived in time"
-march("tr2", [[J[0][0] + 24, J[0][1] - 38], J[0]], T_LEAVE + 0.9, 1.0, { trail: false, dust: false });
+march("tr2", [[J[0][0] - 74, J[0][1] + 12], J[0]], T_LEAVE + 0.9, 1.0, { trail: false, dust: false });
 march("tr2", LEG(0, iW), T_LEAVE + 1.9, T_1000 + 0.4 - T_LEAVE - 1.9, { trail: false, dust: false, n: 30 });
 const iA2 = Math.round((iW + iA * 2) / 3);
 march("tr2", LEG(iW, iA2), T_1000 + 0.4, T_ONLY + 0.6 - T_1000 - 0.4, { trail: false, dust: false, n: 20 });
@@ -70,10 +70,10 @@ tl.to(B.units.tr2.el, { autoAlpha: 0, duration: 0.8 }, T_HIM + 1.8);   // off fr
 // "The short line through Knoxville was in Union hands": the Knoxville line glows (ink), label, a red Union box on it, a small ink cross
 { const KL = GD.bake.rails.find((r) => r.id === "knox").path;
   inkTrace(KL, T_SHORT + 0.05, T_LONG + 0.6, 3.0); }
-PLACE_LABEL("Knoxville", KNOX, T_KNOX + 0.05, { dy: -78, size: 26 });
+PLACE_LABEL("Knoxville", KNOX, T_KNOX + 0.05, { dy: 30, size: 26 });
 UNIT("kx", "british", [KNOX[0] + 6, KNOX[1] + 4], "infantry", { ech: "", t: T_UNION + 0.05 });
 SIDEFLAG("gb", "kx", T_UNION + 0.3);
-crosses([[KNOX[0] + 70, KNOX[1] - 52]], T_UNION + 0.5, T_CAR + 1.0, 16);   // on the line just north-east of the town (the cut)
+crosses([[KNOX[0] + 70, KNOX[1] - 52]], T_UNION + 0.5, T_CAR + 1.0, 24);   // on the line just north-east of the town (the cut)
 SFX("hit", T_UNION + 0.6);
 // "the long way round, through the Carolinas, Augusta and Atlanta": labels on their words (the trains are on the way)
 PLACE_LABEL("The Carolinas", [1880, 930], T_CAR + 0.05, { dy: 0, size: 30 });
@@ -93,7 +93,7 @@ PLACE_LABEL("Ringgold", RING, T_RING + 0.05, { dx: 40, dy: 22, size: 26 });
 LIGHT("afternoon", T_AFT, 2.0, 0.4);
 BW.date("19 SEPTEMBER 1863", T_19 + 0.05); SFX("tick", T_19 + 0.15);
 // "Nobody sent a guide. He found the headquarters of Braxton Bragg": a wandering ink trace in the dark from the station to Bragg's HQ
-inkTrace([[RING[0] - 4, RING[1] + 6], [RING[0] - 10, RING[1] - 10], [RING[0] - 22, RING[1] - 6], [RING[0] - 18, RING[1] + 10], [BRG[0] + 18, BRG[1] - 2], [BRG[0] + 10, BRG[1]]],
+inkTrace([[RING[0] - 4, RING[1] + 6], [RING[0] - 10, RING[1] - 10], [RING[0] - 22, RING[1] - 6], [RING[0] - 18, RING[1] + 10], [BRG[0] + 14, BRG[1] - 16], [BRG[0] + 8, BRG[1] - 8]],
   T_GUIDE + 0.3, T_BRAGG + 2.4, 2.6);
 UNIT("bg", "allies", BRG, "infantry", { ech: "XXXX", t: T_BRAGG - 0.1, name: "BRAGG", nameAt: T_BRAGG + 0.1 });
 // "around eleven that night": night + the watch at 11 PM

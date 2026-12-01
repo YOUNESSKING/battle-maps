@@ -45,7 +45,7 @@ arw({ pts: [[1782, 660], [1735, 650], [1690, 640]], side: "rome", t: T_PURS + 0.
 const RS = [["r1", [1702, 748], [1654, 698]], ["r2", [1732, 714], [1684, 664]], ["r3", [1762, 680], [1714, 632]]];
 RS.forEach(([id, p0], i) => UNIT(id, "british", p0, "infantry", { ech: "X", t: T_MEN + 0.1 + i * 0.15, name: i === 1 ? "PORTER" : "", nameAt: T_PORTER }));
 RS.forEach(([id, p0, p1], i) => march(id, [p0, p1], T_FIELDS - 0.3 + i * 0.1, T_DEEP - T_FIELDS + 0.2, { dustSize: 22, dustOp: 0.35, trail: false }));
-PLACE_LABEL("Deep Cut", PLACE("deep_cut"), T_DEEP + 0.05, { dx: -90, dy: -40, size: 24 });
+PLACE_LABEL("Deep Cut", PLACE("deep_cut"), T_DEEP + 0.05, { dx: -30, dy: 52, size: 24 });
 // they reach the grade: the front boxes of Jackson's line brace (shake)
 ["j3", "j4"].forEach((id, i) => BW.shake(id, T_DEEP + 0.3 + i * 0.1, 2));
 // "right across the front of Longstreet's guns": two gun boxes on Battery Heights (ridge S of the pike); they pulse on "Longstreet's guns"

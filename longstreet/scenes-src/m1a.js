@@ -51,7 +51,7 @@ const JD = [30, 100, 170, 240, 310], JIDS = ["j1", "j2", "j3", "j4", "j5"];
 JD.forEach((d, i) => UNIT(JIDS[i], "allies", onLine(GRADE, d, 13), "infantry", { ech: "XX" }));
 BANNER("jackson", "Stonewall Jackson", "sc", "j2", T_FOUND + 0.1, { side: "nw", until: T_LEE - 0.6 });
 // Pope's banner at Buck Hill (his HQ on 29 Aug), east by the Stone House
-BANNER("pope", "John Pope", "gb", [1772, 690], T_POPE + 0.1, { side: "ne", until: T_LEE - 0.6 });
+BANNER("pope", "John Pope", "gb", [1846, 708], T_POPE + 0.1, { side: "ne", until: T_LEE - 0.6 });
 // wave 1: three red boxes march at the grade from frame 0 (units on screen in the first second)
 const AW1 = [[95, "r1"], [165, "r2"], [235, "r3"]], AW2 = [[65, "s1"], [135, "s2"], [205, "s3"]];
 const W1END = {}, W2END = {};
@@ -102,7 +102,7 @@ BW.legend(T_25 + 3.6, END + 1, ARMIES);
 const HIDE = "brightness(.62) saturate(.55) opacity(.6)";
 SLOTS.forEach(([id], i) => tl.to(B.units[id].el.querySelector(".blk"), { filter: HIDE, duration: 0.6 }, T_HID + 0.1 + i * 0.08));
 // "Pope had no idea they were there": the light on Pope at Buck Hill
-focus([1772, 690], 80, T_NOIDEA + 0.05, T_LEE - 0.3);
+focus([1846, 708], 80, T_NOIDEA + 0.05, T_LEE - 0.3);
 // "Lee wanted to attack at once": Lee's banner at Stuart's Hill (his HQ behind the line)
 const LEE = BANNER("lee", "Robert E. Lee", "sc", NUDGE([1512, 880], { s: CL[2] }), T_LEE + 0.05, { side: "west" });
 // "not yet": a small caption on the spoken words

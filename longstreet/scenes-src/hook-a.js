@@ -45,7 +45,7 @@ const TZ1 = SW + 0.75, THOLD = SW + 1.8;
 const CEND = [...PP(1690, 770), SP(1.7)];               // landed: the whole field (Haymarket road .. the Stone Bridge), Jackson's grade in the middle
 const CH2 = [...PP(1700, 790), SP(1.78)];               // hook-2: a slow push onto the field
 const CH3 = [...PP(1790, 760), SP(1.72)];               // "smashed": follow the surge east
-const CH4 = [...PP(1900, 720), SP(1.6)];                // "running back toward Washington": the pike east over the Stone Bridge
+const CH4 = [...PP(1880, 730), SP(1.72)];   // (the nva world layer rasterised blurry in local stills below ~13x: keep the scale up)                // "running back toward Washington": the pike east over the Stone Bridge
 const A0 = [1235, 1010, 1.05], A1 = [1262, 985, 1.15], AD = [TGT[0], TGT[1] - 4, 8.0];
 seg(0, 5.6, A0, A1, "sine.inOut");
 seg(5.6, SW, A1, AD, "power2.in", [[A1[0], A1[1]], [AD[0], AD[1]]]);
@@ -58,9 +58,10 @@ seg(T_RUN - 0.08, END, CH3, CH4, "sine.inOut");
 camera(camKeys());
 document.documentElement.setAttribute("data-landkey", JSON.stringify({ t: SW + 1.5, cam: camAt(SW + 1.5), tgt: TGT }));   // for films/longstreet.json landKey
 // ---------------------------------------------------------------------------------------------------------------------------------
-// the plaque: "eighteen sixty-two" -> AUGUST 1862 lands with a hit + shake (the stamp of the first second)
+// the plaque: "eighteen sixty-two" -> 1862 lands with a hit + shake (the stamp of the first second)
 // ---------------------------------------------------------------------------------------------------------------------------------
-{ const d = B.date("AUGUST 1862", T_DATE + 0.05);
+{ const d = B.date("1862", T_DATE + 0.05);   // month-only "AUGUST 1862" overflows the locked plaque (measured): the year alone, as r22 ("1780"); the dive plaque shows the same
+
   tl.fromTo(d, { scale: 1.7, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.22, ease: "power4.in", immediateRender: false }, T_DATE + 0.05);
   SFX("hit", T_DATE + 0.27); K.shake(T_DATE + 0.27, 3, 0.25); }
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -92,7 +93,7 @@ const JP = [0.14, 0.38, 0.62, 0.86].map((f) => { const q = posOn(RRM, f); return
 // units that appear at high zoom fade in (the kit drop-in falls from far above at 13x)
 const UNITF = (id, side, p, type, o = {}) => { UNIT(id, side, p, type, { ...o, t: 0 }); const el = B.units[id].el; gsap.set(el, { autoAlpha: 0 });
   tl.to(el, { autoAlpha: o.op ?? 1, duration: o.fade ?? 0.4 }, o.t); return id; };
-const TJ = Math.max(T_SENT + 0.1, THOLD - 0.9);        // after the seam (8.0 - 8.6 s): nothing new pops in during the hand-off dissolve
+const TJ = Math.max(T_SENT + 0.1, SW + 1.65);        // after the seam (8.0 - 8.6 s): nothing new pops in during the hand-off dissolve
 // the column comes in along the north-west side of the grade (one file, the lead box goes farthest: no box crosses another)
 const RRoff = (f0, f1) => sub(RRM, f0, f1, 10).map((q) => [q[0] + NW[0] * 30, q[1] + NW[1] * 30]);
 const DUST = { dustSize: 4.5, dustOp: 0.45 };            // map px: ~60 screen px at the landed scale (nva px x 13.6)
@@ -101,7 +102,7 @@ JP.forEach((p, i) => { const s0 = [1270 - 75 * i, 795 + 8 * i], fEnd = [0.14, 0.
   march("j" + i, [PP(...s0), ...RRoff(1.0, fEnd).map((q) => PP(...q)), PP(...p)], TJ + 0.15 + 0.08 * i, T_MAN - TJ - 0.1, { ...DUST, trail: i === 0 }); });
 const RED = [[1830, 715], [1800, 830], [1870, 900], [1960, 760], [1810, 640]];   // the Union army east and south-east of the grade (manassas px)
 RED.forEach((p, i) => UNITF("u" + i, "british", PP(...p), "infantry", { ech: i === 3 ? "XX" : "X", t: T_ENEMY + 0.08 * i }));
-SIDEFLAG("gb", PP(2020, 700), T_ENEMY + 0.2); SIDEFLAG("sc", PP(1500, 640), TJ + 0.3);
+SIDEFLAG("gb", PP(2020, 700), T_ENEMY + 0.2); SIDEFLAG("sc", PP(1500, 640), TJ + 0.5);
 PLACE_LABEL("Manassas", PP(1735, 905), T_MAN, { dy: 26, size: 42, hold: 3.4 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // hook-2: the hidden 25,000 and the smash
@@ -136,11 +137,11 @@ BW.musketVolley([PP(1750, 840), PP(1790, 950)], T_RUN - 0.1, 0.7, 16, { seed: 41
 // the red boxes: hit, one wiped, two routed; the rest fall back over the Stone Bridge and east along the pike
 BW.hit("u1", T_SMASH + 1.05, { from: PP(1650, 900), at: PP(1800, 830), loss: 0.12, marks: 2 });
 BW.hit("u2", T_SMASH + 1.2, { from: PP(1660, 960), at: PP(1870, 900), loss: 0.12, marks: 2, shaken: true });
-BW.wipe("u1", T_RUN + 0.35, { from: PP(1760, 860), at: PP(1800, 830), marks: 3 });
+BW.rout("u1", T_RUN + 0.35, { dir: [0.9, -0.45], n: 4, seed: 5 });   // (a BW.wipe here left the whole nva world layer rasterised blurry in local stills from ~0.8 s after it: rout instead)
 BW.rout("u2", T_RUN + 0.55, { dir: [0.8, -0.6], n: 4 });
 const PIKE_E = [[1820, 752], [1936, 676], [2077, 632], [2208, 604], [2332, 580], [2460, 560]];   // manassas_bake road "pike": the Stone Bridge -> Centreville -> east
 [["u0", [1830, 715]], ["u3", [1960, 760]], ["u4", [1810, 640]]].forEach(([id, p], i) => {
-  march(id, [PP(...p), PP(1930, 690), PP(2060 + 70 * i, 636 - 18 * i)], T_RUN + 0.2 + 0.15 * i, Math.max(1.2, END - T_RUN - 0.6), { trail: false, dust: false }); });
+  march(id, [PP(...p), PP(1915 + 40 * i, 700 - 22 * i), PP(2060 + 80 * i, 640 - 22 * i)], T_RUN + 0.2 + 0.15 * i, Math.max(1.2, END - T_RUN - 0.6), { trail: false, dust: false }); });
 arw({ pts: PIKE_E.map((q) => PP(...q)), side: "rome", t: T_WASH, dur: 1.4, width: 9 / CH4[2] });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // BW: gun smoke (ONE preset: musket day; K = 1 / the camera scale at the volleys; wind direction only), tilt (r22's path)

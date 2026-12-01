@@ -30,9 +30,9 @@ const T_BEF = at(P3, "a little before eleven"), T_WRONG = at(P3, "a Union order 
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "morning", lightK: 0.3 });
 const GLENN = PLACE("widow_glenn"), BROTH = PLACE("brotherton");
-const C0 = [1330, 712, 3.0], CW = [1282, 600, 1.9], CC = [1372, 715, 3.0], CQ = [1326, 722, 3.1], CG = [1306, 726, 3.35];
-camera([[0, ...C0], [T_THOM, 1322, 700, 3.05], [T_OW + 0.1, 1320, 690, 3.0], [T_OW + 2.2, ...CW, "power2.inOut"], [T_HOLD, 1286, 606, 1.95],
-  [T_LONG + 0.1, 1290, 600, 2.1], [T_USUAL + 0.6, ...CC, "power2.inOut"], [T_AIM, 1362, 718, 3.05], [T_BEF + 0.2, 1350, 720, 3.0],
+const C0 = [1330, 712, 3.0], CW = [1292, 610, 2.3], CC = [1372, 715, 3.0], CQ = [1326, 722, 3.1], CG = [1306, 726, 3.35];
+camera([[0, ...C0], [T_THOM, 1322, 700, 3.05], [T_OW + 0.1, 1320, 690, 3.0], [T_OW + 2.2, ...CW, "power2.inOut"], [T_HOLD, 1294, 614, 2.32],
+  [T_LONG + 0.1, 1300, 620, 2.4], [T_USUAL + 0.6, ...CC, "power2.inOut"], [T_AIM, 1362, 718, 3.05], [T_BEF + 0.2, 1350, 720, 3.0],
   [T_TOLD + 1.6, ...CQ, "power2.inOut"], [T_GAP, 1316, 724, 3.15], [T_QM + 0.6, ...CG, "power2.inOut"], [T_1110, 1310, 726, 3.3],
   [T_HIT + 0.4, 1318, 726, 3.2, "power2.inOut"], [END, 1316, 726, 3.25]]);
 BW.dateNow("20 SEPTEMBER 1863");
@@ -65,9 +65,9 @@ march("pk2", [[1352, 644], [1370, 640]], T_OW + 0.3, 1.4, { trail: false, dust: 
 PULSE("pk1", T_BRAGG + 0.05); PULSE("pk2", T_BRAGG + 0.15);
 tl.to([B.units.pk1.el, B.units.pk2.el], { autoAlpha: 0, duration: 0.7 }, T_USUAL - 0.4);
 // "the railroad city of Chattanooga": a thin red arrow up the road + the name at the north edge (the city lies off the map)
-{ const N = LAF.filter((q) => q[1] > 366 && q[1] < 596).slice().sort((a, b) => b[1] - a[1]);
+{ const N = LAF.filter((q) => q[1] > 404 && q[1] < 596).slice().sort((a, b) => b[1] - a[1]);
   arw({ pts: N.filter((q, i) => i % 2 === 0), side: "rome", t: T_CHATT + 0.05, dur: 1.3, width: AW(CW[2], 10) }); }
-PLACE_LABEL("&#9650; Chattanooga", [1262, 360], T_CHATT + 0.1, { dy: -10, size: 28 });
+PLACE_LABEL("&#9650; Chattanooga", [1302, 400], T_CHATT + 0.1, { dy: -10, size: 28 });
 // "it only had to hold": the red line pulses N -> S
 ["th1", "th2", "th3", "rey", "bra", "wood", "dav", "she"].forEach((id, i) => PULSE(id, T_HOLD + 0.1 + i * 0.08, 1.18));
 // ---------------------------------------------------------------------------------------------------------------------------------

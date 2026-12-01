@@ -4,7 +4,7 @@
 //   about fourteen assaults, none reached the wall; more than 7,000 fell in front of it. The assaults were in the afternoon: NO fog (the
 //   13 Dec fog is attested only for the early morning). fredsburg map px: the town 1493,763; the wall (sunken road) ~1377,819 -> 1408,910;
 //   Marye's Heights 1304,825 (GNIS) / Brompton 1383,867.
-// br-1 (close, s ~3): frame 0 = the blue line behind the wall (front row) with a second row on the slope, the first red wave marching out of the
+// br-1 (close, s ~3.3): frame 0 = the blue line behind the wall (front row) with a second row on the slope, the first red wave marching out of the
 //   town (units on screen in the first second). "Longstreet": his banner on the heights; each red wave crosses the plain, the wall fires (auto-aimed
 //   volleys), the wave is hit and routed short of the wall, the next wave comes out of the town. "thirteenth of December": plaque; "Marye's
 //   Heights": label; "three ranks deep": the blue rows pulse; "a stone wall": ink trace along the sunken road; "fourteen assaults": small card
@@ -17,7 +17,7 @@ const T_LS = at(P, "Longstreet had learned"), T_DEF = at(P, "on defense"), T_13 
   T_FELL = at(P, "fell in front of it");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.25 });
-camera([[0, 1432, 858, 2.9], [T_13, 1425, 860, 3.0], [T_MH - 0.3, 1405, 858, 2.85, "power2.inOut"], [T_WALL, 1415, 866, 3.05, "power2.inOut"], [T_7K, 1428, 864, 2.95], [END, 1430, 862, 2.9]]);
+camera([[0, 1440, 856, 3.2], [T_13, 1434, 858, 3.3], [T_MH - 0.3, 1405, 852, 3.1, "power2.inOut"], [T_WALL, 1420, 864, 3.35, "power2.inOut"], [T_7K, 1434, 862, 3.25], [END, 1436, 860, 3.2]]);
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 const PULSE = (el, t, k = 1.18) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 BW.dateNow("30 AUGUST 1862");
@@ -47,7 +47,7 @@ WAVES.forEach(([w, t0, [v1, v2], tr], k) => { const ids = [0, 1, 2].map((i) => w
   BW.musketVolley(ids.map((id, i) => [WX(ROWY[i]) + 40, ROWY[i]]), v1 + 0.75, 0.45, 8, { seed: 80 + k });
   BW.musketVolley(FRONT.map((p) => [p[0] + 12, p[1]]), v2, 0.6, 18, { seed: 90 + k, shake: ids }); });
 // labels and beats on their words
-PLACE_LABEL("Marye's Heights", PLACE("maryes_heights"), T_MH + 0.05, { dx: -20, dy: -60, size: 26 });
+PLACE_LABEL("Marye's Heights", PLACE("maryes_heights"), T_MH + 0.05, { dx: -170, dy: -20, size: 26 });
 [...FRONT.map((_, i) => "b" + (i + 1)), "s1", "s2"].forEach((id, i) => PULSE(B.units[id].el.querySelector(".blk"), T_3R + 0.1 + i * 0.1));
 inkTrace(WALL, T_WALL + 0.1, T_WALL + 3.3, 3.0).setAttribute("stroke", "#efe3c8");
 // "fourteen assaults": a small ledger-style card (THE ARMIES has stepped out)
@@ -60,5 +60,5 @@ B.caption("7,000+ FELL", T_7K + 0.1, END);
 if (GD.var.audit) LABEL_AUDIT([2, 6, 10, 14, 18], { show: true });
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.tilt([[0, 6, 1.05], [END, 6.5, 1.055]]);
-BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 3.0, wind: [36, 22] }) });
+BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 3.3, wind: [36, 22] }) });
 }
