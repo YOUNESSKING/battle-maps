@@ -69,7 +69,7 @@ tl.to(B.units.tr2.el, { autoAlpha: 0, duration: 0.8 }, T_HIM + 1.8);   // off fr
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "The short line through Knoxville was in Union hands": the Knoxville line glows (ink), label, a red Union box on it, a small ink cross
 { const KL = GD.bake.rails.find((r) => r.id === "knox").path;
-  inkTrace(KL.filter((q, i) => i % 2 === 0 || i === KL.length - 1), T_SHORT + 0.05, T_LONG + 0.6, 3.0); }
+  inkTrace(KL, T_SHORT + 0.05, T_LONG + 0.6, 3.0); }
 PLACE_LABEL("Knoxville", KNOX, T_KNOX + 0.05, { dy: -78, size: 26 });
 UNIT("kx", "british", [KNOX[0] + 6, KNOX[1] + 4], "infantry", { ech: "", t: T_UNION + 0.05 });
 SIDEFLAG("gb", "kx", T_UNION + 0.3);
