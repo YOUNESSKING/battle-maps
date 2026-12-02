@@ -115,7 +115,9 @@ JP.forEach((p, i) => { const s0 = i < 2 ? [1335 - 50 * i, 792 + 7 * i] : [1270 -
 const RED = [[1830, 715], [1800, 830], [1870, 900], [1960, 760], [1810, 640]];   // the Union army east and south-east of the grade (manassas px)
 RED.forEach((p, i) => UNITF("u" + i, "british", PP(...p), "infantry", { ech: i === 3 ? "XX" : "X", t: T_ENEMY + 0.08 * i }));
 SIDEFLAG("gb", PP(2020, 700), T_ENEMY + 0.2); SIDEFLAG("sc", PP(1500, 640), TJ + 0.5);
-PLACE_LABEL("Manassas", PP(1735, 905), T_MAN, { dy: 26, size: 42, hold: 3.4 });
+// R3 (round 3): "Manassas" is spoken 10.07-10.83 s (after "to" 9.94; pauses in voice.wav), after the landing (8.3-8.8): carved on the landed framing
+//   from the onset of the word (nothing on screen before the narrator says it)
+PLACE_LABEL("Manassas", PP(1735, 905), Math.min(T_MAN, 10.07), { dy: 26, size: 42, hold: 3.6 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // hook-2: the hidden 25,000 and the smash
 // ---------------------------------------------------------------------------------------------------------------------------------

@@ -46,7 +46,9 @@ const T_ELEV = at(P4, "At about eleven"), T_BURST = at(P4, "they burst out of th
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.06, light: "morning", lightK: 0.22 });
 // critic A3 / B5: no static stretch: the camera drifts along the grade to the open flank, then follows the head of Sorrel's column east
-const _CK = [[0, 1644, 810, 2.74], [T_TEN, 1646, 820, 2.7], [T_UNF + 0.2, 1650, 866, 2.3, "power2.inOut"], [T_PAST + 1.0, 1680, 872, 2.36, "sine.inOut"],
+// R2 (round 3): 0 .. T_PAST + 1 is one slow continuous drift (no hold between keys: linear inner segments), down from the road front to the grade
+const _CK = [[0, 1644, 810, 2.74], [T_TEN, 1646, 822, 2.68, "sine.in"], [T_HID, 1648, 838, 2.54, "none"], [T_UNF + 0.2, 1651, 860, 2.38, "none"],
+  [T_SOUTH, 1662, 868, 2.33, "none"], [T_PAST + 1.0, 1680, 872, 2.36, "sine.out"],
   [T_INST + 2.3, 1666, 884, 2.32, "sine.inOut"], [T_SEV + 0.3, 1652, 892, 2.3, "sine.inOut"], [T_ALONG + 1.8, 1676, 888, 2.32, "sine.inOut"],
   [T_BURST - 0.1, 1700, 862, 2.4, "sine.inOut"], [T_BURST + 0.6, 1704, 846, 2.45, "sine.inOut"], [T_FELL, 1718, 776, 2.55, "power2.inOut"], [T_ROLL, 1716, 772, 2.56], [END, 1714, 770, 2.58]];
 camera([_CK[0]]);   // the start view now; the keyed moves (with the volley holds) are added at the end, after every volley is known
@@ -87,6 +89,9 @@ BANNER("longstreet", "James Longstreet", "sc", "ls", 0, { side: "sw" });
 // "Around ten, Lee's engineers reported something hidden by the trees"
 BW.time(T_TEN + 0.05, { hands: "10:00", header: "6 MAY 1864" }); SFX("tick", T_TEN + 0.15);
 ["f2", "f1", "k1", "k2"].forEach((id, i) => PULSE(id, T_HID + 0.1 + i * 0.08, 1.15));
+// R2 (round 3): the Union line shifts on "Around ten" (a short step west, pressing the blue line) and dresses back on "running just south"
+RIDS.forEach((id, i) => { const p = RP(i), q = [p[0] - 8, p[1] - 3];
+  march(id, [p, q], T_TEN + 0.4 + i * 0.12, 1.4, { trail: false, dustOp: 0.25 }); march(id, [q, p], T_SOUTH + 0.1 + (3 - i) * 0.12, 1.3, { trail: false, dustOp: 0.2 }); });
 // "an unfinished railroad bed, running just south of the road": the bed glows + label; "past the end of the Union line": the open flank
 //   critic A3 / B5: the trace starts growing east along the grade on "something hidden" (before its label), reaches past the end of the red line
 //   on "past the end of the Union line" and stays until the reveal (the grade is the subject of the paragraph)
@@ -95,6 +100,7 @@ BW.time(T_TEN + 0.05, { hands: "10:00", header: "6 MAY 1864" }); SFX("tick", T_T
   tl.to(TR, { opacity: 0.7, duration: 0.3 }, T_HID + 0.1);
   tl.fromTo(TR, { attr: { "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": L * 0.5 }, duration: T_UNF - T_HID, ease: "sine.inOut", immediateRender: false }, T_HID + 0.1);
   tl.to(TR, { attr: { "stroke-dashoffset": 0 }, duration: T_PAST - T_UNF + 0.4, ease: "sine.inOut" }, T_UNF + 0.1);
+  tl.to(TR, { opacity: 1, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut" }, T_SOUTH);   // R2: a pulse on "running just south of the road"
   tl.to(TR, { opacity: 0, duration: 0.8 }, T_INST + 0.4); }
 PLACE_LABEL("Unfinished railroad", RL(1540), T_UNF + 0.15, { dx: 0, dy: 22, size: 26, rot: -16 });
 focus([1738, 872], 70, T_PAST - 0.05, T_INST + 0.6);   // the open red left flank, between the end of the line and the grade
