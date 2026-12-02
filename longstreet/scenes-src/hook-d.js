@@ -1,3 +1,7 @@
+// coordinator (pilot v2 gate): every volley opens with ONE shot on a frame start, the ripple follows 2 frames later. The locked engine draws a
+// priming-pan spark 2 frames before each shot; with a dense ripple the 2nd shot's pan lit the frame before the 1st flash (flash-sync gate).
+{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001;
+    BW.musketShot(pts[0], f0, o.aim ? { aim: o.aim(pts[0][0], pts[0][1]) } : {}); return _mv(pts, f0 + 2 / 30, span, Math.max(1, n - 1), o); }; }
 // HOOK-D (hook-3b), James Longstreet #22. Style W borrow look (LOCK v2 = r22). Build:
 //   python3 kit/build_scene.py hook-d manassas hook-3b hook-3b --borrow
 // Map `manassas` (z13) at camera scale <= 1.5 (the wide ink art, as hook-a's inset and hook-c). 14.66 s.

@@ -1,3 +1,7 @@
+// coordinator (pilot v2 gate): every volley opens with ONE shot on a frame start, the ripple follows 2 frames later. The locked engine draws a
+// priming-pan spark 2 frames before each shot; with a dense ripple the 2nd shot's pan lit the frame before the 1st flash (flash-sync gate).
+{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001;
+    BW.musketShot(pts[0], f0, o.aim ? { aim: o.aim(pts[0][0], pts[0][1]) } : {}); return _mv(pts, f0 + 2 / 30, span, Math.max(1, n - 1), o); }; }
 // M1C (m1-4, m1-5), Longstreet #22, MOVE 1 THE WAIT: the mass assault, 30 Aug 1862 ~4 PM, the rearguard on Henry Hill, the Stone Bridge, the
 // ledger and the method card. Style W borrow look (lock v2 = r22). Build (from longstreet/): python3 kit/build_scene.py m1c manassas m1-4 m1-5 --borrow
 // FACTS (FACTCHECK_A): ~4 PM, "the largest simultaneous mass assault of the war" (NPS wording, attributed in the script); past Groveton, over

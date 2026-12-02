@@ -1,3 +1,7 @@
+// coordinator (pilot v2 gate): every volley opens with ONE shot on a frame start, the ripple follows 2 frames later. The locked engine draws a
+// priming-pan spark 2 frames before each shot; with a dense ripple the 2nd shot's pan lit the frame before the 1st flash (flash-sync gate).
+{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001;
+    BW.musketShot(pts[0], f0, o.aim ? { aim: o.aim(pts[0][0], pts[0][1]) } : {}); return _mv(pts, f0 + 2 / 30, span, Math.max(1, n - 1), o); }; }
 // M3B (m3-2), Longstreet #22, MOVE 3 THE HIDDEN ROAD: dawn 6 May 1864 on the Orange Plank Road, Hancock's attack and Longstreet's arrival.
 // Style W borrow look (LOCK v2 = r22), content only. Build (from longstreet/): python3 kit/build_scene.py m3b wilderness m3-2 m3-2 --borrow
 // Map `wilderness` (z14, ~7.5 m per map px; the dense woods ARE the Wilderness). Map px: Widow Tapp farm 1595,855 (on the road); Brock / Plank

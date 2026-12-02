@@ -1,3 +1,7 @@
+// coordinator (pilot v2 gate): every volley opens with ONE shot on a frame start, the ripple follows 2 frames later. The locked engine draws a
+// priming-pan spark 2 frames before each shot; with a dense ripple the 2nd shot's pan lit the frame before the 1st flash (flash-sync gate).
+{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001;
+    BW.musketShot(pts[0], f0, o.aim ? { aim: o.aim(pts[0][0], pts[0][1]) } : {}); return _mv(pts, f0 + 2 / 30, span, Math.max(1, n - 1), o); }; }
 // M1A (m1-1, m1-2), Longstreet #22, MOVE 1 THE WAIT. Style W borrow look (lock v2 = r22). Build (from longstreet/):
 //   python3 kit/build_scene.py m1a manassas m1-1 m1-2 --borrow
 // Sides: Confederates BLUE ("allies", banner nation "sc"), Union RED ("british", nation "gb").
@@ -71,12 +75,12 @@ const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.
   const a = pts[0], b = pts[pts.length - 1]; pts.splice(0, 1, [a[0] - q[0] * e, a[1] - q[1] * e]);
   if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
   let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
-  const n = Math.max(8, Math.min(33, Math.round(28 * L * s / 320))), span = n >= 26 ? 0.55 : Math.max(0.2, n / 50);
-  BW.musketVolley(pts, t0, span, n, o); };
+  const n = Math.max(8, Math.min(33, Math.round(28 * L * s / 320))), span = o.span ?? (n >= 26 ? 0.55 : Math.max(0.2, n / 50)); const { span: _sp, ...oo } = o;
+  BW.musketVolley(pts, t0, span, n, oo); };
 const JB = (ids) => ids.map((id) => onLine(GRADE, JD[JIDS.indexOf(id)], 13));   // Jackson's firing boxes (centres; VFRONT puts the line on their muzzle edges along the grade)
 const V1 = T_THREW + 0.5, V2 = T_AFTER + 0.45, V3 = T_OW + 0.4, V4 = T_HALF + 0.2;
-VFRONT(JB(["j2", "j3", "j4"]), onLine(GRADE, 165, -42), V1, { seed: 11, shake: ["r1", "r2", "r3"] });
-VFRONT(AW1.map(([, id]) => W1END[id]), onLine(GRADE, 165, 13), V1 + 0.9, { seed: 12 });   // wave 1 answers from where it halted
+VFRONT(JB(["j2", "j3", "j4"]), onLine(GRADE, 165, -42), V1, { seed: 111, shake: ["r1", "r2", "r3"] });
+VFRONT(AW1.map(([, id]) => W1END[id]), onLine(GRADE, 165, 13), V1 + 0.9, { seed: 112 });   // wave 1 answers from where it halted
 VFRONT(JB(["j2", "j3", "j4"]), onLine(GRADE, 165, -42), V2, { seed: 13, shake: ["r1", "r2", "r3"] });
 AW1.forEach(([d, id], i) => { const from = onLine(GRADE, d, 13);
   BW.hit(id, V1 + 0.35 + i * 0.08, { from, at: W1END[id], loss: 0.12, marks: 2, until: T_BUT });
@@ -86,9 +90,9 @@ AW1.forEach(([d, id], i) => { const from = onLine(GRADE, d, 13);
 { const pts = []; for (let d = 0; d <= 330; d += 12) pts.push(onLine(GRADE, d, 0)); inkTrace(pts, T_UNF + 0.1, T_UNF + 3.2, 2.6).setAttribute("stroke", "#efe3c8"); }
 // "In other words": the focus light on Jackson's line; wave 2 is shot up and stalls ("Pope believed ... winning": it keeps trying, then falls back)
 focus(onLine(GRADE, 160, 0), 130, T_OW + 0.05, T_WIN + 0.6);
-VFRONT(JB(["j1", "j2", "j3", "j4"]), onLine(GRADE, 135, -50), V3, { seed: 14, shake: ["s1", "s2", "s3"] });
-VFRONT(AW2.map(([, id]) => W2END[id]), onLine(GRADE, 135, 13), V3 + 1.0, { seed: 15 });   // wave 2 answers from where it halted
-VFRONT(JB(["j1", "j2", "j3", "j4"]), onLine(GRADE, 135, -50), V4, { seed: 16, shake: ["s1", "s2", "s3"] });
+VFRONT(JB(["j1", "j2", "j3", "j4"]), onLine(GRADE, 135, -50), V3, { seed: 414, shake: ["s1", "s2", "s3"] });
+VFRONT(AW2.map(([, id]) => W2END[id]), onLine(GRADE, 135, 13), V3 + 1.1, { seed: 15, span: 0.3 });   // wave 2 answers from where it halted
+VFRONT(JB(["j1", "j2", "j3", "j4"]), onLine(GRADE, 135, -50), V4, { seed: 316, shake: ["s1", "s2", "s3"] });
 AW2.forEach(([d, id], i) => { const from = onLine(GRADE, d, 13);
   BW.hit(id, V3 + 0.35 + i * 0.08, { from, at: W2END[id], loss: 0.12, marks: 2, until: T_LEE });
   BW.hit(id, V4 + 0.35 + i * 0.08, { from, at: W2END[id], loss: 0.14, marks: 2, shaken: true, until: T_LEE });

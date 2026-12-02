@@ -70,13 +70,15 @@ GAIN = (rms_peak(imp) - 8) - rms_peak(probe) + MU_DB
 print(f"cannon impact {rms_peak(imp):.1f} dB, raw volley {rms_peak(probe):.1f} dB -> musket stem gain {GAIN:+.1f} dB")
 
 parts, log = [], []
+FILM_END = max(b_ for _, b_, _ in SEGS); CARRY = [None, None]   # film: stem tails (guns, booms, muskets, kit cues) run on into the next window
 ONLY = os.environ.get("ONLY")   # r14h: build one window only (A/B snippets)
 if ONLY: SEGS = [q for q in SEGS if q[2] == ONLY]
-for (a, b, name) in SEGS:
+for (a, b_real, name) in SEGS:
+    b = min(b_real + 3.0, FILM_END + 3.0)   # film: process 3 s past the window end so the tails are whole; only cues inside [a, b_real) are used
     d = b - a; n = int(round(d * SR)); t0, cues, shots, bwt = scene(name)
     vo = voice(a, d); vo = np.pad(vo, ((0, max(0, n - len(vo))), (0, 0)))[:n]
     mu = rd(f"{M}/assets/media/music.wav", s=a, d=d); mu = np.pad(mu, ((0, max(0, n - len(mu))), (0, 0)))[:n]
-    kit = [[t + t0 - a, k, name] for k, t in cues if a <= t + t0 < b and k not in ("mg", "musket")]
+    kit = [[t + t0 - a, k, name] for k, t in cues if a <= t + t0 < b_real and k not in ("mg", "musket")]
     # r10 (owner: "the artillery should be like the film 3D, I like that sound"): the cannon shot is mixed as in the 3D films (Andrew Jackson v4,
     # ajackson/tools/assemble.py + OWNER_DECISIONS row 14): the 3D films' gun sound (goosegreen candidates/cand1_hit.wav at -15 dB) +4 dB,
     # ducked only 25 % under the voice, its onset (0.115 s into the file) on the flash frame. The locked kit files are untouched.
@@ -88,7 +90,7 @@ for (a, b, name) in SEGS:
     kitg = [c for c in kit if c[1] in KEEPK]; kit = [c for c in kit if c[1] not in KEEPK]   # r14h: the kit impact joins the cannon stem
     K.render(kit, d, TMPP + "_kit.wav"); fx = rd(TMPP + "_kit.wav"); fx = np.pad(fx, ((0, max(0, n - len(fx))), (0, 0)))[:n]; os.remove(TMPP + "_kit.wav")
     # musket shots: [t, screen x, screen y] (scene time), grouped into ripples
-    sh = sorted([[t + t0 - a, x, y] for t, x, y in shots if a <= t + t0 < b - 0.05])
+    sh = sorted([[t + t0 - a, x, y] for t, x, y in shots if a <= t + t0 < b_real - 0.05])
     st = np.zeros((n + SR * 3, 2), np.float32); groups = []
     for s in sh:
         if groups and s[0] - groups[-1][-1][0] < 0.9: groups[-1].append(s)
@@ -181,7 +183,7 @@ for (a, b, name) in SEGS:
         np.save(os.environ["DUMP_MU"], np.stack([mf.mean(1), mt.mean(1), fx.mean(1), vo.mean(1)])); print("  kit cues:", [(c[1], round(c[0], 2)) for c in kit])
     print(f"  stems (100 ms max RMS): voice {vref:.1f} | cannon {_pk(cnS):.1f} | muskets {_pk(musS):.1f} dB")
     FDK = float(os.environ.get("FIRE_DUCK", "0.6"))
-    vo = vo + cnS + musS + fr[:n] * (1 - FDK * venv)[:, None]   # r14i: the fire ducked 60 % under the voice
+    SX = cnS + musS + fr[:n] * (1 - FDK * venv)[:, None]; vo = vo + SX   # r14i: the fire ducked 60 % under the voice
     # battle bed: the 3D films' distant-warfare ambience, battle windows only (from the first visible shot), 1 s fades, -23 dB, ducked 35 %
     tb = (sh[0][0] - 0.8) if sh else (guns[0][0] - 1.0) if guns else None
     if tb is not None and tb < d - 1:
@@ -191,7 +193,11 @@ for (a, b, name) in SEGS:
     if dropped: print(f"  dropped kit gun cues: {[(c[1], round(c[0] + a, 2)) for c in dropped]}")
     for l in log3: print(f"  3D-film sound: {l[0]:32s} {l[1]:+.0f} dB at {l[2]} (film s)")
     print(f"{str(name):16s} {a:7.2f}-{b:7.2f}  kit cues {len(kit):3d}  musket shots {len(sh):3d} in {len(groups)} ripples")
-    parts.append((vo, mu, fx, vk))
+    nr = int(round((b_real - a) * SR)); vv = vo[:nr].copy(); ff = fx[:nr].copy()
+    for arr, cy in ((vv, CARRY[0]), (ff, CARRY[1])):
+        if cy is not None: m_ = min(len(cy), len(arr)); arr[:m_] += cy[:m_]
+    CARRY = [SX[nr:].copy(), fx[nr:].copy()]   # the next window gets these tails (stems only: never voice or music)
+    parts.append((vv, mu[:nr], ff, vk[:nr]))
 
 # --- concat (10 ms joins under the picture's fade through black) and the assemble_full.py chain: music 0.08 ducked (ratio 6), sfx ducked (ratio 3)
 XF = float(os.environ.get("XF", "0"))   # r5: straight crossfades of XF s at the joins (the picture uses xfade with the same overlap)
@@ -207,7 +213,7 @@ def cat(i):
     return y
 tmp = TMPP + "_"
 for i, nm in enumerate(("vo", "mu", "fx", "vk")): sf.write(f"{tmp}{nm}.wav", cat(i), SR, subtype="FLOAT")
-D = sum(b - a for a, b, _ in SEGS) - XF * (len(SEGS) - 1)
+D = sum(b_ - a_ for a_, b_, _ in SEGS) - XF * (len(SEGS) - 1)
 # r14h (advisor): the compressors are keyed by the VOICE only (vk), the music bed 0.05 (was 0.08), no limiter before the loudness stage
 f = ["[3:a]asplit=2[key][key2]", "[2:a][key2]sidechaincompress=threshold=0.03:ratio=2:attack=10:release=300[sfx]",
      "[1:a]volume=0.05[mus]", "[mus][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[musd]",

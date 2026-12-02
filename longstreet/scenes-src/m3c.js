@@ -1,3 +1,7 @@
+// coordinator (pilot v2 gate): every volley opens with ONE shot on a frame start, the ripple follows 2 frames later. The locked engine draws a
+// priming-pan spark 2 frames before each shot; with a dense ripple the 2nd shot's pan lit the frame before the 1st flash (flash-sync gate).
+{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001;
+    BW.musketShot(pts[0], f0, o.aim ? { aim: o.aim(pts[0][0], pts[0][1]) } : {}); return _mv(pts, f0 + 2 / 30, span, Math.max(1, n - 1), o); }; }
 // M3C (m3-3, m3-4), Longstreet #22, MOVE 3 THE HIDDEN ROAD: the unfinished railroad and the flank attack, 6 May 1864 (10-11 AM).
 // Style W borrow look (LOCK v2 = r22), content only. Build (from longstreet/): python3 kit/build_scene.py m3c wilderness m3-3 m3-4 --borrow
 // Map `wilderness` (z14). Map px: Tapp farm 1595,855; Brock / Plank junction 1739,722; the unfinished railroad (baked GD.bake.rails "unfinished",

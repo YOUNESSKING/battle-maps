@@ -1,3 +1,7 @@
+// coordinator (pilot v2 gate): every volley opens with ONE shot on a frame start, the ripple follows 2 frames later. The locked engine draws a
+// priming-pan spark 2 frames before each shot; with a dense ripple the 2nd shot's pan lit the frame before the 1st flash (flash-sync gate).
+{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001;
+    BW.musketShot(pts[0], f0, o.aim ? { aim: o.aim(pts[0][0], pts[0][1]) } : {}); return _mv(pts, f0 + 2 / 30, span, Math.max(1, n - 1), o); }; }
 // M2C (m2-4, m2-5), Longstreet #22, MOVE 2 THE GAP: the breakthrough at Chickamauga, Thomas's stand, the result. Style W borrow look
 // (LOCK v2 = r22), content only. Build (from longstreet/): python3 kit/build_scene.py m2c chicka m2-4 m2-5 --borrow
 // Map `chicka` (z13). Map px: Brotherton 1289,720; Dyer house 1236,718; Widow Glenn 1234,770; Snodgrass hill 1233,648 (house 1246,639);

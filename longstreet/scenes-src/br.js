@@ -1,3 +1,7 @@
+// coordinator (pilot v2 gate): every volley opens with ONE shot on a frame start, the ripple follows 2 frames later. The locked engine draws a
+// priming-pan spark 2 frames before each shot; with a dense ripple the 2nd shot's pan lit the frame before the 1st flash (flash-sync gate).
+{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001;
+    BW.musketShot(pts[0], f0, o.aim ? { aim: o.aim(pts[0][0], pts[0][1]) } : {}); return _mv(pts, f0 + 2 / 30, span, Math.max(1, n - 1), o); }; }
 // BR (br-1), Longstreet #22, BRIDGE: Fredericksburg, 13 Dec 1862 (defence first). Style W borrow look (lock v2 = r22).
 // Build (from longstreet/): python3 kit/build_scene.py br fredsburg br-1 br-1 --borrow
 // FACTS (script / FACTCHECK): Longstreet's men held Marye's Heights, three ranks deep behind the stone wall at its foot (the sunken road);

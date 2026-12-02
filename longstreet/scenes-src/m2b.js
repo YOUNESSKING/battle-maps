@@ -1,3 +1,7 @@
+// coordinator (pilot v2 gate): every volley opens with ONE shot on a frame start, the ripple follows 2 frames later. The locked engine draws a
+// priming-pan spark 2 frames before each shot; with a dense ripple the 2nd shot's pan lit the frame before the 1st flash (flash-sync gate).
+{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001;
+    BW.musketShot(pts[0], f0, o.aim ? { aim: o.aim(pts[0][0], pts[0][1]) } : {}); return _mv(pts, f0 + 2 / 30, span, Math.max(1, n - 1), o); }; }
 // M2B (m2-2, m2-3), Longstreet #22, MOVE 2 THE GAP: Chickamauga, morning of 20 Sep 1863, up to the column hitting the gap. Style W borrow look
 // (LOCK v2 = r22), content only. Build (from longstreet/): python3 kit/build_scene.py m2b chicka m2-2 m2-3 --borrow
 // Map `chicka` (z13, 15.7 m per map px). Map px (GEO.json, OSM): Kelly field 1283,643; Poe field 1277,673; Brotherton cabin 1289,720; Dyer house
