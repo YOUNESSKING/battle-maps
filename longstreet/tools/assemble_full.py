@@ -100,7 +100,7 @@ while i < len(paras):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{SEG}/p.txt", "-c", "copy", out], check=True)
     elif not tag.startswith("ARCHIVE") and render and os.path.exists(render):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0.0, (round(starts[i] * FPS) - round(t0 * FPS) - 0.5) / FPS):.4f}", "-i", render, "-t", f"{dur:.3f}",
-                        "-vf", f"scale={W}:{H},tpad=stop_mode=clone:stop_duration=3", "-t", f"{dur:.3f}", *enc, out], check=True)
+                        "-vf", f"scale={W}:{H},tpad=stop_mode=clone:stop_duration=3", "-frames:v", str(round(starts[i + 1] * FPS) - round(starts[i] * FPS)), *enc, out], check=True)
         if key(paras[i]) in FLY and os.path.exists(FLY[key(paras[i])]):
             tmp = out[:-4] + "_fly.mp4"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", "9.5", "-i", FLY[key(paras[i])], "-ss", "8.5", "-i", out, "-filter_complex",
