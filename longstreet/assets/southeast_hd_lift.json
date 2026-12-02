@@ -1,0 +1,20 @@
+{
+ "name": "southeast_hd_lift",
+ "center": [
+  35.6,
+  -81.6
+ ],
+ "zoom": 8,
+ "origin_world_px": [
+  16473,
+  25014
+ ],
+ "size": [
+  2880,
+  1620
+ ],
+ "meters_per_px": 497.21,
+ "sea_below": 0.5,
+ "credit": "Terrain: Mapzen / AWS Terrain Tiles (open data)",
+ "hd_scale": 2
+}

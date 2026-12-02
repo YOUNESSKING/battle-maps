@@ -1,0 +1,53 @@
+{
+ "m1-5": {
+  "from": "Within two weeks",
+  "to": "removed from command.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_pope_retreat.jpg",
+    "move": "left",
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "POPE'S ARMY IN RETREAT \u00b7 SKETCHED BY A. WAUD, 1862"
+   }
+  ]
+ },
+ "m2-5": {
+  "from": "and the South's greatest victory",
+  "to": "victory there.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_lee_gordon_mill.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "CHICKAMAUGA BATTLEFIELD \u00b7 1863"
+   }
+  ]
+ },
+ "m3-6": {
+  "from": "Longstreet survived.",
+  "to": "writing with his left hand,",
+  "shots": [
+   {
+    "photo": "assets/media/arch_longstreet_war.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.42
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "JAMES LONGSTREET"
+   }
+  ]
+ }
+}
