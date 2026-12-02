@@ -35,7 +35,7 @@ ARCH = json.load(open(ARCH_FILE)) if os.path.exists(ARCH_FILE) else {}
 NAME = os.environ.get("NAME", "longstreet")  # output name: build/<NAME>.mp4 (+ its own video-only track and segment folder)
 FLY = json.loads(os.environ.get("FLY", "{}"))  # {"move1-1": "scenes/fly1/renders/fly1.mp4", ...}: 3D flyover for the first 9.5 s, 1 s dissolve into the map
 starts = [p["start"] for p in paras] + [total]
-enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS), "-an"]
+enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", str(FPS), "-an"]
 SEG = "build/seg" if NAME == "longstreet" else f"build/seg_{NAME}"
 os.makedirs(SEG, exist_ok=True)
 FONT = "tools/oswald-latin-700-normal.ttf"
