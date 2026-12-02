@@ -22,3 +22,8 @@ Inputs: `THUMB_CRITIC1.md` (13 fixes), `THUMB_CRITIC2.md`. Code: `tools/make_thu
 
 ## Re-check (critic fixes 13)
 Sheet rebuilt (`thumb_sheet.jpg` with the 168x94 and 360x202 rows). Face of A at feed size is now as large as the "TRAITOR?" face. Both pass spelling, no flags, no insignia, no painted soldiers. Not re-reviewed by the two critic agents yet.
+
+## Final polish (coordinator, 2026-12-02)
+- B: deleted the thin bright glowing river line (it read as a second arrow); the move arrow is now the only bright blue shape; the centre keeps the dim hairline rivers.
+- A: blue blocks slightly lighter (72,102,156); POPE'S ARMY tag moved 25 px right to leave more space after the arrowhead.
+- Sheet rebuilt.
