@@ -17,8 +17,8 @@
   ]
  },
  "m2-5": {
-  "from": "It was the bloodiest battle",
-  "to": "in the West,",
+  "from": "and the South's greatest victory",
+  "to": "victory there.",
   "shots": [
    {
     "photo": "assets/media/arch_lee_gordon_mill.jpg",
@@ -42,7 +42,7 @@
     "move": "in",
     "focus": [
      0.5,
-     0.2
+     0.42
     ],
     "depth": true,
     "frame": true,

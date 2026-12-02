@@ -7,7 +7,7 @@
     0.5,
     0.45
    ],
-   "dur": 4.5
+   "dur": 2.0
   },
   {
    "photo": "assets/media/arch_longstreet_b.jpg",
@@ -16,7 +16,7 @@
     0.5,
     0.18
    ],
-   "dur": 6.0,
+   "dur": 10.2,
    "depth": true,
    "frame": true,
    "label": "JAMES LONGSTREET"
@@ -28,7 +28,7 @@
     0.5,
     0.45
    ],
-   "dur": 6.0,
+   "dur": 5.8,
    "depth": true,
    "frame": true,
    "label": "STORMING OF CHAPULTEPEC \u00b7 1847"
@@ -40,7 +40,6 @@
     0.5,
     0.35
    ],
-   "dur": 4.4,
    "depth": true,
    "frame": true,
    "label": "ULYSSES S. GRANT"
@@ -54,7 +53,7 @@
     0.5,
     0.45
    ],
-   "dur": 4.8,
+   "dur": 4.6,
    "depth": true,
    "frame": true,
    "label": "GETTYSBURG \u00b7 JULY 1863"
@@ -66,10 +65,9 @@
     0.5,
     0.45
    ],
-   "dur": 4.2,
+   "dur": 3.8,
    "depth": true,
-   "frame": true,
-   "label": "GETTYSBURG \u00b7 1863"
+   "frame": true
   },
   {
    "photo": "assets/media/headline_getty.jpg",
@@ -78,7 +76,29 @@
     0.5,
     0.45
    ],
-   "dur": 7.6
+   "dur": 3.1
+  },
+  {
+   "photo": "assets/media/arch_getty_town.jpg",
+   "move": "right",
+   "focus": [
+    0.4,
+    0.5
+   ],
+   "dur": 3.4,
+   "depth": true,
+   "frame": true
+  },
+  {
+   "photo": "assets/media/arch_getty_ridge.jpg",
+   "move": "left",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "PICKETT'S CHARGE \u00b7 3 JULY 1863"
   }
  ]
 }
