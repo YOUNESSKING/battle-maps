@@ -19,7 +19,7 @@ def cutout(face_h, flip, grade, crop_top=0, feather=0):
     """face_h = hair-top to beard-bottom height in px (source: 85..1000 = 915 px)"""
     b = SRC.copy(); a = np.array(b.split()[3]).astype(np.float32)
     a = cv2.erode(a, np.ones((11, 11), np.uint8), 1); _, a = cv2.threshold(a, 128, 255, cv2.THRESH_BINARY); a = cv2.GaussianBlur(a, (3, 3), 0)   # hard 2 px matte
-    rgb = ImageEnhance.Contrast(b.convert("RGB")).enhance(1.1); rgb = ImageEnhance.Color(rgb).enhance(1.08)
+    rgb = b.convert("RGB").filter(ImageFilter.GaussianBlur(0.9)); rgb = ImageEnhance.Contrast(rgb).enhance(1.05); rgb = ImageEnhance.Color(rgb).enhance(0.9)
     b = rgb.convert("RGBA"); b.putalpha(Image.fromarray(a.astype(np.uint8))); fx = 560
     if flip: b = b.transpose(Image.FLIP_LEFT_RIGHT); fx = 1152 - 560
     s_ = face_h / 915.0; return b.resize((int(b.width * s_), int(b.height * s_)), Image.LANCZOS), (fx * s_, 85 * s_)
@@ -100,25 +100,32 @@ def gm(word, sub, key):
     glyph = glyph.resize((min(900, int(glyph.width * 1.2)), glyph.height), Image.LANCZOS); gx, gy = int(800 - glyph.width / 2), 30
     fs = ImageFont.truetype(SER, 42); s = "   ".join(" ".join(w) for w in sub.split()); sy_ = gy + glyph.height + 24
     tm = Image.new("L", (W, H), 0); tm.paste(glyph, (gx, gy)); ImageDraw.Draw(tm).text((800, sy_), s, font=fs, fill=255, anchor="ma")
-    rv = v8["branch_rivers"](seed=9); rv.putalpha(ImageChops.subtract(rv.split()[3].point(lambda v: int(v * 0.32)), tm.filter(ImageFilter.MaxFilter(31)))); im = Image.alpha_composite(im, rv)
-    sx, sy = 700, 585; ix, iy = 1100, 560
-    ic = Image.open("youtube/thumb/icon_vidiq_henryhill.png").convert("RGBA"); ic = ic.crop(ic.getbbox())
+    rv = v8["branch_rivers"](seed=9); rv.putalpha(ImageChops.subtract(rv.split()[3].point(lambda v: int(v * 0.45)), tm.filter(ImageFilter.MaxFilter(31)))); im = Image.alpha_composite(im, rv)
+    # one brighter glowing river through the empty centre (Bull Run, schematic) so the middle of the map is not bare
+    kp = np.array([(400, 372), (500, 336), (610, 366), (700, 424), (790, 440), (880, 478)], float); tt = np.linspace(0, 1, len(kp)); t2 = np.linspace(0, 1, 120)
+    br = [(float(np.interp(t, tt, kp[:, 0])), float(np.interp(t, tt, kp[:, 1]))) for t in t2]
+    from scipy.ndimage import gaussian_filter1d
+    bx_, by_ = gaussian_filter1d([q[0] for q in br], 7, mode="nearest"), gaussian_filter1d([q[1] for q in br], 7, mode="nearest"); br = list(zip(bx_, by_))
+    gl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(gl); gd.line(br, fill=(80, 150, 235, 150), width=20, joint="curve")
+    im = Image.alpha_composite(im, gl.filter(ImageFilter.GaussianBlur(9))); ln = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(ln).line(br, fill=(190, 220, 255, 190), width=3, joint="curve"); im = Image.alpha_composite(im, ln)
+    sx, sy = 560, 520; ix, iy = 1050, 500
+    ic = Image.open("youtube/thumb/icon_vidiq_stonebridge_raw.png").convert("RGBA"); ic = ic.crop(ic.getbbox())
     ia = np.array(ic.split()[3]).astype(float); h0 = int(ic.height * 0.66); ia[h0:] *= np.linspace(1, 0, ic.height - h0)[:, None] ** 2.2; ic.putalpha(Image.fromarray(ia.astype(np.uint8)))   # no white cloud plate
-    ic.thumbnail((380, 380), Image.LANCZOS); px, py = int(ix - ic.width / 2), int(iy - ic.height * 0.62)
+    ic.thumbnail((410, 410), Image.LANCZOS); px, py = int(ix - ic.width / 2), int(iy - ic.height * 0.62)
     lx, ly = px + ic.width * 0.565, py + ic.height * 0.47                  # lantern position in the icon
     bloom = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(bloom).ellipse([lx - 150, ly - 150, lx + 150, ly + 150], fill=(255, 138, 42, 150)); im = Image.alpha_composite(im, bloom.filter(ImageFilter.GaussianBlur(60)))
     im.alpha_composite(ic, (px, py))
     hot = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(hot).ellipse([lx - 90, ly - 90, lx + 90, ly + 90], fill=(255, 160, 60, 120)); im = Image.alpha_composite(im, hot.filter(ImageFilter.GaussianBlur(30)))
-    im = glossy_seal(im, (sx, sy), 80)
-    im = v5["taper_arrow"](im, [(sx + 72, sy - 4), (850, sy - 46), (ix - 170, sy - 8)], 36, 16, (126, 195, 255, 255), glow=(70, 150, 240, 170))
-    fl = ImageFont.truetype(SER, 36)
-    for t, (x, y), anc in [("THOROUGHFARE GAP", (sx, sy + 82), "ma"), ("HENRY HILL", (ix, 668), "ma")]:
+    im = glossy_seal(im, (sx, sy), 92)
+    im = v5["taper_arrow"](im, [(sx + 100, sy - 4), (740, sy - 110), (ix - 195, sy - 15)], 40, 20, (110, 178, 255, 255), glow=(70, 150, 240, 200))
+    fl = ImageFont.truetype(SER, 30)
+    for t, (x, y), anc in [("THOROUGHFARE GAP", (490, 632), "ls"), ("STONE BRIDGE", (1015, 632), "ms")]:
         g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).text((x, y), t, font=fl, fill=(255, 210, 140, 160), anchor=anc); im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(6)))
         im = v5["text_shadow"](im, (x, y), t, fl, (246, 232, 196), anc, off=(2, 3), blur=3, op=220, stroke_width=1, stroke_fill=(246, 232, 196))
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); shg = Image.new("RGBA", glyph.size, (0, 0, 0, 255)); shg.putalpha(glyph.point(lambda v: int(v * 0.5))); sh.alpha_composite(shg, (gx, gy + 8))
     im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(12))); col = Image.new("RGBA", glyph.size, (244, 236, 216, 255)); col.putalpha(glyph); im.alpha_composite(col, (gx, gy))
     im = v5["text_shadow"](im, (800, sy_), s, fs, (232, 220, 192), "ma", off=(0, 3), blur=4, op=180)
-    b, (fx, fy) = cutout(470, flip=True, grade="warm"); x0, y0 = int(215 - fx), int(170 - fy)
+    b, (fx, fy) = cutout(520, flip=True, grade="warm"); x0, y0 = int(185 - fx), int(130 - fy)
     im = place(im, b, x0, y0, (156, 196, 255), "right")
     out = f"youtube/thumb/longstreet-B-gm-{key}.jpg"; im.convert("RGB").save(out, quality=94); outs.append(out)
 gm("HE WAITED.", "THEN 25,000 MEN STRUCK", "HE_WAITED")
