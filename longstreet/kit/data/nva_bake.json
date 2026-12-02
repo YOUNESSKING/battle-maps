@@ -16,12 +16,12 @@
     953.5
    ],
    "label": {
-    "side": "SW",
+    "side": "hand",
     "box": [
-     1314.0,
-     824.0,
-     1643.0,
-     878.5
+     1694.5,
+     721.5,
+     1991.5,
+     766.5
     ]
    }
   },
@@ -3650,7 +3650,6 @@
   }
  ],
  "log": [
-  "label washington: side N -> SW (water 0%, overlap 0%)",
   "label fredericksburg: side SE -> S (water 2%, overlap 0%)"
  ]
 }

@@ -28,8 +28,8 @@ const T_ELEV = at(P4, "At about eleven"), T_BURST = at(P4, "they burst out of th
   T_TOLD = at(P4, "as Longstreet told it"), T_ROLL = at(P4, "rolled up like a wet blanket");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.06, light: "morning", lightK: 0.22 });
-camera([[0, 1644, 810, 2.74], [T_TEN, 1646, 820, 2.7], [T_UNF + 0.2, 1660, 896, 2.36, "power2.inOut"], [T_SEV, 1662, 900, 2.36], [T_OOS + 0.5, 1682, 900, 2.4],
-  [T_BURST, 1704, 868, 2.5, "power2.inOut"], [T_FELL, 1718, 820, 2.55, "power2.inOut"], [T_ROLL, 1716, 800, 2.56], [END, 1714, 798, 2.58]]);
+camera([[0, 1644, 810, 2.74], [T_TEN, 1646, 820, 2.7], [T_UNF + 0.2, 1660, 862, 2.3, "power2.inOut"], [T_SEV, 1662, 866, 2.3], [T_OOS + 0.5, 1682, 868, 2.36],
+  [T_BURST, 1704, 840, 2.45, "power2.inOut"], [T_FELL, 1718, 776, 2.55, "power2.inOut"], [T_ROLL, 1716, 772, 2.56], [END, 1714, 770, 2.58]]);
 // the watch continues from m3b (6 AM), on screen at frame 0
 BW.time(0, { hands: "06:00", header: "6 MAY 1864" });
 { const pc = BW.O.root.querySelector(".pclock"); let w = BW.O.root.querySelector(".hh"); while (w.parentElement !== pc.parentElement) w = w.parentElement;
@@ -61,7 +61,7 @@ focus([1740, 880], 70, T_PAST - 0.05, T_INST + 0.6);
 // "Instead of attacking head-on again": the frontal line holds (pulse)
 ["f1", "k1"].forEach((id, i) => PULSE(id, T_INST + 0.1 + i * 0.1, 1.15));
 // "Moxley Sorrel, with several brigades along that railroad cut, out of sight": four boxes south of the road, down to the bed, east along it
-const S0 = { s1: [1596, 922], s2: [1626, 944], s3: [1566, 950], s4: [1596, 972] }, SE = { s1: RL(1772), s2: RL(1742), s3: RL(1712), s4: RL(1682) };
+const S0 = { s1: [1626, 918], s2: [1656, 936], s3: [1622, 958], s4: [1652, 976] }, SE = { s1: RL(1772), s2: RL(1742), s3: RL(1712), s4: RL(1682) };
 const SIDS = ["s1", "s2", "s3", "s4"];
 SIDS.forEach((id, i) => UNIT(id, "allies", S0[id], "infantry", { ech: "X", t: i === 0 ? T_SOR + 0.05 : T_SEV + 0.05 + (i - 1) * 0.12, name: i === 0 ? "SORREL" : "", nameAt: T_SOR + 0.15 }));
 SIDS.forEach((id, i) => { const x0 = 1600 - i * 6; march(id, [S0[id], RL(x0), ...RAIL.filter((q) => q[0] > x0 + 4 && q[0] < SE[id][0] - 4), SE[id]], T_ALONG + 0.05 + i * 0.12, T_ELEV - T_ALONG - 0.5, { trail: false, dustOp: 0.25 });
@@ -95,9 +95,10 @@ UNIT("r6", "british", [1772, 780], "infantry", { ech: "XX", t: T_BROCK + 0.25 })
 { const BR = GD.bake.roads.find((r) => r.id === "brock").paths[0], i0 = BR.findIndex((q) => q[0] < 1900 && q[1] < 910 && q[1] > 600);
   const seg = []; for (let i = i0; i < BR.length && BR[i][1] > 560 && BR[i][0] < 1900; i++) seg.push(BR[i]);
   inkTrace(seg, T_BROCK + 0.05, T_BROCK + 3.0, 3.0); }
-PLACE_LABEL("Brock Road", [1752, 600], T_BROCK + 0.1, { dx: 74, dy: 0, size: 28 });
+PLACE_LABEL("Brock Road", [1800, 724], T_BROCK + 0.1, { dx: 60, dy: 0, size: 30 });
 // "rolled up like a wet blanket": the quote card (verbatim part of Hancock's words as Longstreet recalled them)
-quote("&ldquo;ROLLED ME UP LIKE A WET BLANKET&rdquo;", "HANCOCK, AS LONGSTREET TOLD IT", T_ROLL - 0.05, END + 1, { col: "#c4121f", size: 52, top: 806, mw: 1300 });
+{ const QC = quote("&ldquo;ROLLED ME UP LIKE A WET BLANKET&rdquo;", "HANCOCK, AS LONGSTREET TOLD IT", T_ROLL - 0.05, END + 1, { col: "#c4121f", size: 52, top: 806, mw: 1300 });
+  QC.style.justifyContent = "flex-end"; QC.style.paddingRight = "110px"; }   // right of Longstreet's banner (bottom-left)
 // ---------------------------------------------------------------------------------------------------------------------------------
 const ARMIES = [{ name: "Confederates", sub: "Longstreet's corps", color: "#2c57b7" }, { name: "Union", sub: "Hancock's II Corps", color: "#bc2528" }];
 BW.legend(0, T_ROLL - 0.3, ARMIES);

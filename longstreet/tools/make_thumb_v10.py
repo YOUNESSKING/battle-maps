@@ -1,4 +1,4 @@
-"""Marion thumbnails v9 (owner 2026-11-17; harsh critics round 6): the portrait is now a TRUE cut-out (oil repaint of the lithograph,
+"""Longstreet B (Grand Maneuver recipe; copy of the Marion v10 script, inputs/positions/labels changed). Marion docs: v9 (owner 2026-11-17; harsh critics round 6): the portrait is now a TRUE cut-out (oil repaint of the lithograph,
 helmet in frame, top feathered, shoulders bleeding off the bottom, facing the action, warm rim light + drop shadow, overlapping the scene).
 Grant style: 14 red + 6 blue small grounded blocks (perspective shrink), thick solid cream escape arrow with dark outline.
 GM style: wide GONE., one glowing main river + few hairlines, glossy seal with steel sabres, bold ivory labels, big lit island payoff.
@@ -6,22 +6,23 @@ usage (from marion/): python3 tools/make_thumb_v10.py"""
 import math, numpy as np, runpy, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageChops
 W, H = 1280, 720; AN = "tools/Anton-Regular.ttf"; OS = "tools/oswald-latin-700-normal.ttf"; SER = "tools/cinzel-600.ttf"
-v5 = runpy.run_path("tools/make_thumb_v5.py", run_name="lib")
-v8 = runpy.run_path("tools/make_thumb_v8.py", run_name="lib")
-SRC = Image.open("youtube/thumb/marion_oil_cut_clean.png").convert("RGBA")   # 1152x2048; face centre (560, 890), brow..chin ~260
+import ast
+def _defs(path, names):
+    """load only the named helper functions from an older Marion script (their module-level code needs Marion-only files)"""
+    src = open(path).read(); tree = ast.parse(src); ns = dict(globals()); ns.update(W=W, H=H, math=math, np=np)
+    for n in tree.body:
+        if isinstance(n, ast.FunctionDef) and n.name in names: exec(compile(ast.Module([n], []), path, "exec"), ns)
+    return {k: ns[k] for k in names}
+v5 = _defs("tools/make_thumb_v5.py", ["taper_arrow", "text_shadow"]); v8 = _defs("tools/make_thumb_v8.py", ["branch_rivers"])
+SRC = Image.open("youtube/thumb/longstreet_oil_cut.png").convert("RGBA")   # 1152x2048; face centre (560, 890), brow..chin ~260
 def cutout(face_h, flip, grade, crop_top=0, feather=0):
-    b = SRC.crop((0, crop_top, 1152, 2048)); a = np.array(b.split()[3]).astype(np.float32)
-    a = cv2.erode(a, np.ones((7, 7), np.uint8), 1); _, a = cv2.threshold(a, 128, 255, cv2.THRESH_BINARY); a = cv2.GaussianBlur(a, (3, 3), 0)   # hard 2 px matte
-    if feather: a[:feather] *= np.linspace(0, 1, feather)[:, None]
-    rgb = b.convert("RGB")
-    if grade == "cool":
-        rgb = ImageEnhance.Color(rgb).enhance(0.62); rgb = ImageEnhance.Contrast(rgb).enhance(1.25)
-        rgb = Image.blend(rgb, ImageChops.multiply(rgb, Image.new("RGB", rgb.size, (215, 225, 240))), 0.5)
-        rgb = rgb.point(lambda v: min(255, int(v * 1.06)))
-    else: rgb = ImageEnhance.Contrast(rgb).enhance(1.1)
+    """face_h = hair-top to beard-bottom height in px (source: 85..1000 = 915 px)"""
+    b = SRC.copy(); a = np.array(b.split()[3]).astype(np.float32)
+    a = cv2.erode(a, np.ones((11, 11), np.uint8), 1); _, a = cv2.threshold(a, 128, 255, cv2.THRESH_BINARY); a = cv2.GaussianBlur(a, (3, 3), 0)   # hard 2 px matte
+    rgb = ImageEnhance.Contrast(b.convert("RGB")).enhance(1.1); rgb = ImageEnhance.Color(rgb).enhance(1.08)
     b = rgb.convert("RGBA"); b.putalpha(Image.fromarray(a.astype(np.uint8))); fx = 560
     if flip: b = b.transpose(Image.FLIP_LEFT_RIGHT); fx = 1152 - 560
-    s = face_h / 260.0; return b.resize((int(b.width * s), int(b.height * s)), Image.LANCZOS), (fx * s, (890 - crop_top) * s)
+    s_ = face_h / 915.0; return b.resize((int(b.width * s_), int(b.height * s_)), Image.LANCZOS), (fx * s_, 85 * s_)
 def place(im, b, x0, y0, rim_col, rim_side):
     a = b.split()[3]
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sb = Image.new("RGBA", b.size, (0, 0, 0, 255)); sb.putalpha(a.point(lambda v: int(v * 0.75)))
@@ -96,34 +97,29 @@ def gm(word, sub, key):
     base = Image.new("RGB", (W, H), (14, 26, 46)); grad = Image.linear_gradient("L").resize((W, H)); base = Image.composite(Image.new("RGB", (W, H), (20, 39, 68)), base, grad.point(lambda v: int(v * 0.6)))
     n = Image.effect_noise((W, H), 22).convert("RGB"); base = Image.blend(base, ImageChops.overlay(base, n), 0.12); im = base.convert("RGBA")
     f0 = ImageFont.truetype(AN, 250); tmp = Image.new("L", (1600, 330), 0); ImageDraw.Draw(tmp).text((0, 0), word, font=f0, fill=255); glyph = tmp.crop(tmp.getbbox())
-    glyph = glyph.resize((min(1000, int(glyph.width * 1.35)), glyph.height), Image.LANCZOS); gx, gy = int(790 - glyph.width / 2), 30
-    fs = ImageFont.truetype(SER, 36); s = "   ".join(" ".join(w) for w in sub.split()); sy_ = gy + glyph.height + 24
-    tm = Image.new("L", (W, H), 0); tm.paste(glyph, (gx, gy)); ImageDraw.Draw(tm).text((790, sy_), s, font=fs, fill=255, anchor="ma")
+    glyph = glyph.resize((min(900, int(glyph.width * 1.2)), glyph.height), Image.LANCZOS); gx, gy = int(800 - glyph.width / 2), 30
+    fs = ImageFont.truetype(SER, 42); s = "   ".join(" ".join(w) for w in sub.split()); sy_ = gy + glyph.height + 24
+    tm = Image.new("L", (W, H), 0); tm.paste(glyph, (gx, gy)); ImageDraw.Draw(tm).text((800, sy_), s, font=fs, fill=255, anchor="ma")
     rv = v8["branch_rivers"](seed=9); rv.putalpha(ImageChops.subtract(rv.split()[3].point(lambda v: int(v * 0.32)), tm.filter(ImageFilter.MaxFilter(31)))); im = Image.alpha_composite(im, rv)
-    sx, sy = 560, 585; ix, iy = 1090, 560
-    ic = Image.open("youtube/thumb/icon_vidiq_lantern.png").convert("RGBA"); ic = ic.crop(ic.getbbox())
+    sx, sy = 700, 585; ix, iy = 1100, 560
+    ic = Image.open("youtube/thumb/icon_vidiq_henryhill.png").convert("RGBA"); ic = ic.crop(ic.getbbox())
     ia = np.array(ic.split()[3]).astype(float); h0 = int(ic.height * 0.66); ia[h0:] *= np.linspace(1, 0, ic.height - h0)[:, None] ** 2.2; ic.putalpha(Image.fromarray(ia.astype(np.uint8)))   # no white cloud plate
     ic.thumbnail((380, 380), Image.LANCZOS); px, py = int(ix - ic.width / 2), int(iy - ic.height * 0.62)
     lx, ly = px + ic.width * 0.565, py + ic.height * 0.47                  # lantern position in the icon
     bloom = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(bloom).ellipse([lx - 150, ly - 150, lx + 150, ly + 150], fill=(255, 138, 42, 150)); im = Image.alpha_composite(im, bloom.filter(ImageFilter.GaussianBlur(60)))
     im.alpha_composite(ic, (px, py))
     hot = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(hot).ellipse([lx - 90, ly - 90, lx + 90, ly + 90], fill=(255, 160, 60, 120)); im = Image.alpha_composite(im, hot.filter(ImageFilter.GaussianBlur(30)))
-    im = glossy_seal(im, (sx, sy), 66)
-    im = v5["taper_arrow"](im, [(sx + 72, sy - 4), (760, sy - 46), (ix - 150, sy - 8)], 36, 16, (126, 195, 255, 255), glow=(70, 150, 240, 170))
-    fl = ImageFont.truetype(SER, 40)
-    for t, (x, y), anc in [("OX SWAMP", (sx, sy + 82), "ma"), ("BENBOW'S FERRY", (ix, 668), "ma")]:
+    im = glossy_seal(im, (sx, sy), 80)
+    im = v5["taper_arrow"](im, [(sx + 72, sy - 4), (850, sy - 46), (ix - 170, sy - 8)], 36, 16, (126, 195, 255, 255), glow=(70, 150, 240, 170))
+    fl = ImageFont.truetype(SER, 36)
+    for t, (x, y), anc in [("THOROUGHFARE GAP", (sx, sy + 82), "ma"), ("HENRY HILL", (ix, 668), "ma")]:
         g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).text((x, y), t, font=fl, fill=(255, 210, 140, 160), anchor=anc); im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(6)))
         im = v5["text_shadow"](im, (x, y), t, fl, (246, 232, 196), anc, off=(2, 3), blur=3, op=220, stroke_width=1, stroke_fill=(246, 232, 196))
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); shg = Image.new("RGBA", glyph.size, (0, 0, 0, 255)); shg.putalpha(glyph.point(lambda v: int(v * 0.5))); sh.alpha_composite(shg, (gx, gy + 8))
     im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(12))); col = Image.new("RGBA", glyph.size, (244, 236, 216, 255)); col.putalpha(glyph); im.alpha_composite(col, (gx, gy))
-    im = v5["text_shadow"](im, (790, sy_), s, fs, (232, 220, 192), "ma", off=(0, 3), blur=4, op=180)
-    b, (fx, fy) = cutout(140, flip=False, grade="warm"); x0, y0 = int(240 - fx), int(560 - fy)
+    im = v5["text_shadow"](im, (800, sy_), s, fs, (232, 220, 192), "ma", off=(0, 3), blur=4, op=180)
+    b, (fx, fy) = cutout(470, flip=True, grade="warm"); x0, y0 = int(215 - fx), int(170 - fy)
     im = place(im, b, x0, y0, (156, 196, 255), "right")
-    out = f"youtube/thumb/marion-V10-gm-{key}.jpg"; im.convert("RGB").save(out, quality=94); outs.append(out)
-grant("HE RAN.", "HE_RAN"); gm("HE RAN.", "THEN TARLETON TURNED BACK", "HE_RAN")
-s = Image.new("RGB", (2 * 640 + 60, 620), (24, 22, 20)); d = ImageDraw.Draw(s); F2 = ImageFont.truetype(OS, 22)
-for i, o in enumerate(outs):
-    im = Image.open(o); x = 20 + i * 660
-    s.paste(im.resize((640, 360), Image.LANCZOS), (x, 40)); d.text((x, 10), o.split("V10-")[1][:-4], font=F2, fill=(230, 220, 200))
-    s.paste(im.resize((360, 202), Image.LANCZOS), (x, 410)); s.paste(im.resize((168, 94), Image.LANCZOS), (x + 380, 410))
-s.save("youtube/thumb/sheet_v10.jpg", quality=92); print(outs)
+    out = f"youtube/thumb/longstreet-B-gm-{key}.jpg"; im.convert("RGB").save(out, quality=94); outs.append(out)
+gm("HE WAITED.", "THEN 25,000 MEN STRUCK", "HE_WAITED")
+print(outs)

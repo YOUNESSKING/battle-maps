@@ -33,7 +33,7 @@ const T_COST = at(P6, "The Wilderness cost"), T_17 = at(P6, "seventeen thousand 
   T_APPO = at(P6, "at Appomattox");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.06, light: "morning", lightK: 0.12 });
-camera([[0, 1714, 798, 2.58], [T_RODE + 0.2, 1682, 778, 3.05, "power2.inOut"], [T_FIRE, 1680, 774, 3.15], [T_JK + 0.4, 1684, 772, 3.15],
+camera([[0, 1714, 770, 2.58], [T_RODE + 0.2, 1682, 778, 3.05, "power2.inOut"], [T_FIRE, 1680, 774, 3.15], [T_JK + 0.4, 1684, 772, 3.15],
   [T_SAME + 0.2, 1700, 760, 2.9], [T_4MI + 1.4, 2050, 690, 1.55, "power2.inOut"], [T_YEAR + 0.6, 2046, 690, 1.56], [T_WITHOUT + 1.2, 1724, 742, 2.55, "power2.inOut"],
   [T_FIRES, 1730, 728, 2.62], [T_COST + 1.0, 1700, 790, 1.75, "power2.inOut"], [END, 1698, 792, 1.72]]);
 // the watch continues from m3c (11 AM), on screen at frame 0

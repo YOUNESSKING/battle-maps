@@ -77,3 +77,19 @@ Wilderness, wounding, life), GEO.json (OSM / NPS-tagged coordinates). ABT = Amer
 ## Ending
 - After the war he stayed Grant's friend; many former comrades shunned him (one neutral line; no party name) [V].
 - Died 2 Jan 1904, Gainesville, Georgia, aged 82 [V].
+
+## Packaging claims (titles + thumbnails; PACKAGING_GUIDE 0b item 2; details in youtube/youtube_metadata.md)
+| Claim (where) | Verdict | Source / FACT_NOTES row |
+|---|---|---|
+| "The General Who Waited and Won" (title A) | TRUE, figurative but literal in substance: he asked Lee to wait ("Longstreet said not yet", "Each time, Longstreet asked to wait"), then the counterattack broke Pope | Hook + Move 1 rows (ABT, NPS [V]; "more than once" is the safe wording [H]) |
+| "HE WAITED." (thumbnail A and B) | TRUE: the wing was on the field by ~noon 29 Aug and attacked ~4 PM 30 Aug (~28 h), hidden; Pope did not know | Hook row "Twenty-five thousand ... more than a day" [V ABT + NPS]; Move 1 rows |
+| "THEN 25,000 MEN STRUCK" (thumbnail B) | TRUE with the usual rounding: the counterattack was ~25,000-28,000 men; NPS: "largest simultaneous mass assault of the war" | Move 1 row ~4 PM [V] |
+| THOROUGHFARE GAP (seal, B) | TRUE: Longstreet's wing marched through the gap on 28 Aug | Move 1 row [V/S] |
+| HENRY HILL (tag A, label B) | TRUE: the counterattack drove Pope's left over Chinn Ridge toward Henry Hill, where a Union rearguard held until dark | Move 1 rows [S] |
+| POPE'S ARMY (tag A) | TRUE: John Pope commanded the Union Army of Virginia | Hook row (ABT [V]) |
+| Blue Confederate / red Union blocks (A) | TRUE to our films' side colours; positions are schematic (Jackson on the railroad grade, Longstreet's wing on his right, Union in front) | Move 1 rows; script "Sides" |
+| No flag on either thumbnail | Period rule (Confederate First National only if a flag is shown; the battle flag is wrong for the film's rule and is used by competitors) | script "Sides / Flags" |
+| "The Hidden Railroad That Rolled Up Hancock's Corps in the Wilderness" (title B) | TRUE: Hancock's II Corps; Longstreet's men used an unfinished railroad bed south of the Orange Plank Road, struck its left flank ~11 AM 6 May, and the line folded ~1 mile to the Brock Road. "Hidden" = unseen approach (figurative, hedged); only ONE corps, so not "Grant's army" | Move 3 rows (Lee's engineer M.L. Smith's report; "rolled me up like a wet blanket" as Longstreet recalled it) [V/H] |
+| "Manassas, Chickamauga and the Hidden Railroad in the Wilderness" (title C) | TRUE: the three moves | script moves 1-3 |
+| "Top 3 Legendary Tactical Moves" (title A format) | Channel format (rhetorical) | n/a |
+| NOT used: "warned Lee", "blamed him", "Old War Horse", "28 hours" in the main title, "slow", "traitor" | Competitor angle / approximate figure | OWNER_DECISIONS 1 |
