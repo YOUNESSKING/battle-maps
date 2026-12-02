@@ -12,7 +12,8 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "data"))
 from places import MAPS  # noqa
 import water as WM  # noqa
 import json
-W, H = 5760, 3240
+from proj import MW, MH, IW, R as RS  # noqa  (hi-res test)
+W, H = MW, MH
 _CACHE = {}
 
 
@@ -20,7 +21,7 @@ def build_swamp(m, water):
     if m in _CACHE: return _CACHE[m]
     C = MAPS[m]; S = C.get("swamp")
     if not S: _CACHE[m] = np.zeros((H, W), bool); return _CACHE[m]
-    f = 4; h, w = H // f, W // f
+    f = int(4 * RS); h, w = H // f, W // f   # hi-res test: the work grid keeps its world size (4 px of the 5760 image)
     e = np.load(f"{ROOT}/assets/src/{m}_hd_elev.npy").astype(np.float32); e[e < -50] = 0
     e = cv2.resize(e, (w, h), interpolation=cv2.INTER_AREA); e = cv2.GaussianBlur(e, (0, 0), 1.5)
     R = np.zeros((h, w), bool)
@@ -30,7 +31,7 @@ def build_swamp(m, water):
     lev = ndimage.minimum_filter(np.where(R, e, 1e4), size=7)          # river level: the low point of the channel (DEM noise / bank pixels)
     lev = np.where(R, np.minimum(lev, e), 1e4)
     dist, (iy, ix) = ndimage.distance_transform_edt(~R, return_indices=True)
-    mpp = json.load(open(f"{ROOT}/assets/{m}.json"))["meters_per_px"] / 2 * f
+    mpp = json.load(open(f"{ROOT}/assets/{m}.json"))["meters_per_px"] / IW * f
     hand = e - lev[iy, ix]
     sw = (hand <= S["hand"]) & (dist * mpp <= S["dist"])
     k = S.get("close", 6)
@@ -43,21 +44,21 @@ def build_swamp(m, water):
     for poly in S.get("add", []):   # forced swamp (lat/lon polygons): e.g. the Wilson dam embankment strip (a modern ridge in the DEM)
         from proj import ll2px
         from PIL import Image, ImageDraw
-        im = Image.new("L", (w, h), 0); ImageDraw.Draw(im).polygon([(ll2px(m, la, lo)[0] * 2 / f, ll2px(m, la, lo)[1] * 2 / f) for la, lo in poly], fill=255); ADD = np.maximum(ADD, np.asarray(im) / 255.0)
+        im = Image.new("L", (w, h), 0); ImageDraw.Draw(im).polygon([(ll2px(m, la, lo)[0] * IW / f, ll2px(m, la, lo)[1] * IW / f) for la, lo in poly], fill=255); ADD = np.maximum(ADD, np.asarray(im) / 255.0)
     for nm, lo0, lo1, la_bot in S.get("dry_south", []):   # bluff side of the river (1920 quads): no swamp south of the channel in [lo0, lo1]
         from proj import ll2px
         Rj = json.load(open(f"{HERE}/data/rivers_{m}.json")).get(nm, [])
         pts = sorted([p for seg in Rj for p in seg if lo0 <= p[1] <= lo1], key=lambda p: p[1])
         if len(pts) > 1:
             from PIL import Image, ImageDraw
-            im = Image.new("L", (w, h), 0); q = [(ll2px(m, la, lo)[0] * 2 / f, ll2px(m, la, lo)[1] * 2 / f + 6) for la, lo in pts]
-            q += [(q[-1][0], ll2px(m, la_bot, lo1)[1] * 2 / f), (q[0][0], ll2px(m, la_bot, lo0)[1] * 2 / f)]
+            im = Image.new("L", (w, h), 0); q = [(ll2px(m, la, lo)[0] * IW / f, ll2px(m, la, lo)[1] * IW / f + 6) for la, lo in pts]
+            q += [(q[-1][0], ll2px(m, la_bot, lo1)[1] * IW / f), (q[0][0], ll2px(m, la_bot, lo0)[1] * IW / f)]
             ImageDraw.Draw(im).polygon(q, fill=255); DRY = np.maximum(DRY, np.asarray(im) / 255.0)
     for edge in S.get("dry_north", []):   # upland north of the 1920 swamp edge (Lake Marion drowned it; it was never swamp)
         from proj import ll2px
         from PIL import Image, ImageDraw
-        q = [(ll2px(m, la, lo)[0] * 2 / f, ll2px(m, la, lo)[1] * 2 / f) for la, lo in edge]
-        ytop = ll2px(m, max(la for la, lo in edge) + 0.012, 0)[1] * 2 / f   # close the polygon just above the edge (never the whole map north of it)
+        q = [(ll2px(m, la, lo)[0] * IW / f, ll2px(m, la, lo)[1] * IW / f) for la, lo in edge]
+        ytop = ll2px(m, max(la for la, lo in edge) + 0.012, 0)[1] * IW / f   # close the polygon just above the edge (never the whole map north of it)
         q += [(q[-1][0], ytop), (q[0][0], ytop)]
         im = Image.new("L", (w, h), 0); ImageDraw.Draw(im).polygon(q, fill=255); DRY = np.maximum(DRY, np.asarray(im) / 255.0)
     # organic edge: blur + low-frequency noise before the threshold (no ruler-straight edges where a clip line cuts the floodplain)

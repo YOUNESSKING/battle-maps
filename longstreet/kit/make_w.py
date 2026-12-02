@@ -23,10 +23,13 @@ import os as _os0, sys as _sys0; _sys0.path.insert(0, _os0.path.join(_os0.path.d
 from places import MAPS as _M0
 for kv in [f'{k}={v}' for k, v in _M0[base].get('w_args', {}).items()] + sys.argv[3:]:   # MARION r2: per-map make_w options (places.py w_args)
     k, v = kv.split('='); P[k] = type(P[k])(v) if not isinstance(P[k], str) else v
-W, H = 5760, 3240; rng = np.random.default_rng(P['seed']); K = P['K']
+import os as _os1; _sys0.path.insert(0, _os1.path.dirname(_os1.path.abspath(__file__)))
+from proj import MW, MH, IW, R as RS, map_s  # hi-res test: MW image width (default 5760), IW image px per world px, RS = MW / 5760
+W, H = MW, MH; rng = np.random.default_rng(P['seed']); K0 = P['K']; K = K0 * RS   # K = image px per screen px of the wide look (s ~ 1.33)
 
 def fbm(sig, shape=(H, W)):
     """normalised gaussian noise; large sigmas built on a reduced grid."""
+    if sig >= 24: sig = sig * RS                       # hi-res test: large fields (woods layout, mottle) keep their world size; fine grain stays image-px fine
     f = 8 if sig >= 24 else 1
     n = ndimage.gaussian_filter(rng.standard_normal((shape[0] // f + 1, shape[1] // f + 1)).astype(np.float32), sig / f)
     n /= n.std() + 1e-6
@@ -42,14 +45,14 @@ water, RIV = build_water(base); wB = water; wD = np.zeros_like(water)
 from swamp import build_swamp
 SWP = build_swamp(base, water)   # MARION: cypress swamp (bool, image px)
 print('swamp %.1f%%' % (100 * SWP.mean()), flush=True)
-CFG = MAPS[base]; US = 2.0 / CFG["s"]                       # image px per screen px at the map's typical camera scale
+CFG = MAPS[base]; US = IW / map_s(CFG)                       # image px per screen px at the map's typical camera scale
 KEEPI = Image.new("L", (W // 4, H // 4), 0); _kd = ImageDraw.Draw(KEEPI)
 for _id, _pts in CFG["roads"]:                             # cleared lanes: no trees within ~9 screen px of a road
-    _p = [(ll2px(base, la, lo)[0] / 2, ll2px(base, la, lo)[1] / 2) for la, lo in _pts]; _kd.line(_p, fill=255, width=max(2, int(round(CFG.get('lane', 18) * US / 4))), joint="curve")
+    _p = [(ll2px(base, la, lo)[0] * IW / 4, ll2px(base, la, lo)[1] * IW / 4) for la, lo in _pts]; _kd.line(_p, fill=255, width=max(2, int(round(CFG.get('lane', 18) * US / 4))), joint="curve")
 for _k, _t in CFG["towns"].items():
-    _x, _y = ll2px(base, _t[1], _t[2]); _r = _t[3] * 1.5 * US / 4; _kd.ellipse([_x / 2 - _r, _y / 2 - _r, _x / 2 + _r, _y / 2 + _r], fill=255)
+    _x, _y = ll2px(base, _t[1], _t[2]); _x, _y = _x * IW / 2, _y * IW / 2; _r = _t[3] * 1.5 * US / 4; _kd.ellipse([_x / 2 - _r, _y / 2 - _r, _x / 2 + _r, _y / 2 + _r], fill=255)
 for la, lo, rm in CFG["keep"]:
-    _x, _y = ll2px(base, la, lo); _r = rm / MAPS_MPP / 2 if False else rm / __import__("json").load(open(f"assets/{base}.json"))["meters_per_px"] / 2
+    _x, _y = ll2px(base, la, lo); _x, _y = _x * IW / 2, _y * IW / 2; _r = rm / MAPS_MPP / 2 if False else rm / __import__("json").load(open(f"assets/{base}.json"))["meters_per_px"] * IW / 4
     _kd.ellipse([_x / 2 - _r, _y / 2 - _r, _x / 2 + _r, _y / 2 + _r], fill=255)
 KEEP = np.asarray(KEEPI.resize((W, H), Image.NEAREST)) > 0
 
@@ -187,7 +190,7 @@ def sh(m, dy): o = np.zeros_like(m); (o.__setitem__(slice(dy, None), m[:-dy]) if
 
 # ---------- WIDE look: warm khaki paper ----------
 g = np.array([float(c) for c in P['ground'].split(',')], np.float32)
-v = fbm(120) * 2.0 + fbm(24 * K / 1.5) * 2.2 + fbm(9) * 3.0 + fbm(3) * 1.6
+v = fbm(120) * 2.0 + fbm(24 * K0 / 1.5) * 2.2 + fbm(9) * 3.0 + fbm(3) * 1.6
 a = np.stack([g[0] + v + fbm(6) * 1.5, g[1] + v, g[2] + v * 0.75], -1) + rng.standard_normal((H, W, 1)).astype(np.float32) * 2
 # river: cut-paper bevel. top inner band blue-grey (shadow side), pale fill, sharp lower edge + warm dark line under it
 top = np.zeros_like(water); below = np.zeros_like(water)
@@ -222,9 +225,9 @@ if SWP.any():
     a = a * (1 - 0.32 * swf) + SWC * 0.32 * swf
     a = glints(a, 11.0, 6 * K, 13 * K, 1.4 * K, 0.6, 17)
 a[water] = (77, 125, 154) if P['green'] else (213, 229, 240); a[top] = (60, 100, 126) if P['green'] else (154, 173, 183)
-wm = cv2.GaussianBlur(cv2.dilate(water.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 2)[..., None]
-a = a * (1 - wm) + cv2.GaussianBlur(a, (0, 0), 1.0) * wm
-img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+wm = cv2.GaussianBlur(cv2.dilate(water.astype(np.uint8), np.ones((round(5 * RS), round(5 * RS)), np.uint8)).astype(np.float32), (0, 0), 2 * RS)[..., None]
+a = a * (1 - wm) + cv2.GaussianBlur(a, (0, 0), 1.0 * RS) * wm
+img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); del a, v, wm, yy   # hi-res test: free the ground arrays (memory)
 
 # ---------- vegetation (drawn at 2x, then softened) ----------
 SS = 2; S = SS * K
@@ -354,17 +357,17 @@ if MULT:
     Fa = np.asarray(F.resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.5 * K))).astype(np.float32)[..., None] / 255
     Fa[water] = 1.0
     img = Image.fromarray(np.clip(np.asarray(img).astype(np.float32) * Fa, 0, 255).astype(np.uint8)); del Fa, F
-img.paste(G, (0, 0), G); img = Image.fromarray(carve(np.asarray(img).astype(np.float32), water).astype(np.uint8)); img.save(out, quality=92); print(out, 'clumps', len(clumps), 'trees', len(trees), 'patches', n)
+img.paste(G, (0, 0), G); del G, fn, _rd; img = Image.fromarray(carve(np.asarray(img).astype(np.float32), water).astype(np.uint8)); img.save(out, quality=92); print(out, 'clumps', len(clumps), 'trees', len(trees), 'patches', n)
 
 # ---------- CLOSE battle look (same woods + rivers; tuned for s ~ 3): mossy turf, top-down canopies; vignette is done in CSS ----------
 if P['close']:
-    q = 1 / 1.5                                        # screen px -> image px at s ~ 3
-    lum = 5 * fbm(max(0.5, 0.7 * q)) + 4 * fbm(1.6 * q) + 3 * fbm(5 * q) + 2.5 * fbm(40 * q)
-    fl = fbm(3 * q); sp = (fbm(1.0) > 1.4)[..., None]
+    q0 = 1 / 1.5; q = q0 * RS                          # screen px -> image px at s ~ 3 (q0: the 5760 value, for the fine turf noise)
+    lum = 5 * fbm(max(0.5, 0.7 * q0)) + 4 * fbm(1.6 * q0) + 3 * fbm(5 * q0) + 2.5 * fbm(40 * q0)
+    fl = fbm(3 * q0); sp = (fbm(1.0) > 1.4)[..., None]
     c = np.stack([106 + lum + fl * 4, 111 + lum - fl, 61 + lum * 0.75 - fl * 2], -1) + sp * np.array([6, 0, -4], np.float32); del sp
     c = story_paint(c, close=True)
     bank = (cv2.dilate(water.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0) & ~water
-    bs = cv2.GaussianBlur(sh2(water, round(2 * K), round(1.5 * K)).astype(np.float32) * (~water), (0, 0), 2)[..., None]
+    bs = cv2.GaussianBlur(sh2(water, round(2 * K), round(1.5 * K)).astype(np.float32) * (~water), (0, 0), 2 * RS)[..., None]
     c = c * (1 - 0.35 * bs); c[water] = (77, 125, 154); c[top] = (60, 100, 126)
     if SWP.any():   # MARION: dark wet ground under the swamp canopies + glints (seen between the crowns)
         swf = cv2.GaussianBlur(SWP.astype(np.float32), (0, 0), 3)[..., None] * (0.85 + 0.15 * fbm(20))[..., None]
