@@ -78,8 +78,9 @@ BANNER("hancock", "Winfield Hancock", "gb", "r2", T_HANC + 0.05, { side: "ne" })
 // "struck the tired Confederate lines on the Orange Plank Road": the red line advances west, fires, Hill's boxes are hit
 const RA = [-45, -15, 15, 45], RIDS = ["r1", "r2", "r3", "r4"];
 RIDS.forEach((id, i) => march(id, [R0[id], LP(1726, RA[i])], T_STRUCK + 0.05 + i * 0.08, 1.45, { trail: false, dustOp: 0.35 }));   // volley fix: halted before they fire
-VFRONT(RIDS.map((id, i) => LP(1726, RA[i])), LP(1700, 0), T_STRUCK + 1.75, { seed: 31, shake: ["h1", "h2", "h3"] });   // the whole red front r1-r4
-["h1", "h2", "h3"].forEach((id, i) => BW.hit(id, T_STRUCK + 2.0 + i * 0.12, { from: R(1720), at: H0[id], loss: 0.1, marks: 2, until: T_CAME + 2 }));
+const T_V1 = Math.max(T_STRUCK + 1.75, T_BROKE - 0.55);   // critic B12: the volley in the pause after "...Orange Plank Road." (not on "ORANGE")
+VFRONT(RIDS.map((id, i) => LP(1726, RA[i])), LP(1700, 0), T_V1, { seed: 31, shake: ["h1", "h2", "h3"] });   // the whole red front r1-r4
+["h1", "h2", "h3"].forEach((id, i) => BW.hit(id, T_V1 + 0.25 + i * 0.12, { from: R(1720), at: H0[id], loss: 0.1, marks: 2, until: T_CAME + 2 }));
 inkTrace(RSEG(1450, 1745), T_OPR + 0.05, T_TAPP - 0.2, 2.8);
 PLACE_LABEL("Orange Plank Road", R(1572), T_OPR + 0.1, { dx: -30, dy: -44, size: 30, rot: -43 });
 // "They broke, and ran back toward the Widow Tapp's field": Hill's boxes fall back to the farm; the red line follows up the road

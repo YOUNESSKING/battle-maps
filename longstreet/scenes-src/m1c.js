@@ -49,6 +49,8 @@ BW.dateNow("30 AUGUST 1862");
 BW.time(T_4 + 0.05, { hands: "16:00", header: "30 AUGUST 1862" }); SFX("tick", T_4 + 0.15);
 B.date("30 AUGUST 1862", T_NIGHT + 0.05);
 BW.legend(0.6, T_UL - 0.4, [{ name: "Confederates", sub: "Longstreet's wing", color: "#2c57b7" }, { name: "Union", sub: "Pope's army", color: "#bc2528" }]);
+// critic B1: the night dim tweens the filter of #pins / #overlay; with no start value GSAP began it at brightness(0) (units snapped black)
+gsap.set(["pins", "overlay"].map((i) => document.getElementById(i)), { filter: "brightness(1) saturate(1)" });
 LIGHT("dusk", T_HOLD, 3.0, 0.4); LIGHT("night", T_NIGHT, 2.0, 0.7);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0: Jackson's line, the guns, Longstreet's hidden line (dimmed); the thin Union line
@@ -96,7 +98,7 @@ VFRONT(FR(3, ["l1", "l2"]), [1812, 764], V4, { seed: 45, shake: ["hh"] });
 BW.hit("hh", V4 + 0.35, { from: L.l1[3], at: [1812, 764], loss: 0.1, marks: 2, until: T_NIGHT });
 // caption on its words; place labels on their words
 B.caption("LARGEST SIMULTANEOUS MASS ASSAULT OF THE WAR", T_LARGEST + 0.05, T_SWEPT - 0.1);
-PLACE_LABEL("Groveton", PLACE("groveton"), T_GROV + 0.05, { dx: -30, dy: -64, size: 24 });
+PLACE_LABEL("Groveton", PLACE("groveton"), T_GROV + 0.05, { dx: 10, dy: -95, size: 24 });   // critic A12: clear of Longstreet's banner
 PLACE_LABEL("Chinn Ridge", PLACE("chinn_ridge"), T_CHINN + 0.05, { dx: -10, dy: -72, size: 24 });
 PLACE_LABEL("Henry Hill", PLACE("henry_hill"), T_HENRY + 0.05, { dx: 80, dy: 26, size: 24 });
 // "almost two miles": FORM 1 blue hatching on the ground taken (Groveton - Chinn Ridge - Bald Hill)

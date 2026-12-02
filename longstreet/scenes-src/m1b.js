@@ -39,11 +39,15 @@ UNIT("c2", "british", [1772, 834], "infantry", { ech: "X" });
 UNIT("hh", "british", [1812, 764], "infantry", { ech: "X" });
 // "Pope made up his mind": his banner NE of the field; "ordered a pursuit": a thin solid red arrow west at the grade
 BANNER("pope", "John Pope", "gb", [1806, 646], T_POPE + 0.1, { side: "ne" });
-arw({ pts: [[1782, 660], [1735, 650], [1690, 640]], side: "rome", t: T_PURS + 0.1, dur: 0.9, width: AW(2.55, 9) });
+// critic A10: the arrow starts at a red box beside Pope, and that box marches along it (it becomes Porter's centre brigade r2)
+const PU0 = [1784, 676], PU1 = [1732, 714];
+const RS = [["r1", [1702, 748], [1654, 698]], ["r2", PU1, [1684, 664]], ["r3", [1762, 680], [1714, 632]]];
+UNIT("r2", "british", PU0, "infantry", { ech: "X", t: T_PURS + 0.05, name: "PORTER", nameAt: T_PORTER });
+arw({ pts: [PU0, [1752, 700], [1720, 723]], side: "rome", t: T_PURS + 0.25, dur: 1.4, width: AW(2.55, 9) });
+march("r2", [PU0, PU1], T_PURS + 0.25, 1.5, { dustSize: 22, dustOp: 0.35, trail: false });
 // ---------------------------------------------------------------------------------------------------------------------------------
-// "the men of Fitz John Porter": three red brigade boxes east of the Deep Cut, tag PORTER; "marched across open fields": NW at the grade
-const RS = [["r1", [1702, 748], [1654, 698]], ["r2", [1732, 714], [1684, 664]], ["r3", [1762, 680], [1714, 632]]];
-RS.forEach(([id, p0], i) => UNIT(id, "british", p0, "infantry", { ech: "X", t: T_MEN + 0.1 + i * 0.15, name: i === 1 ? "PORTER" : "", nameAt: T_PORTER }));
+// "the men of Fitz John Porter": two more red brigade boxes beside the pursuit box, east of the Deep Cut, tag PORTER; "marched across open fields": NW at the grade
+RS.forEach(([id, p0], i) => { if (id !== "r2") UNIT(id, "british", p0, "infantry", { ech: "X", t: T_MEN + 0.1 + i * 0.15 }); });
 RS.forEach(([id, p0, p1], i) => march(id, [p0, p1], T_FIELDS - 0.3 + i * 0.1, T_DEEP - T_FIELDS + 0.2, { dustSize: 22, dustOp: 0.35, trail: false }));
 PLACE_LABEL("Deep Cut", PLACE("deep_cut"), T_DEEP + 0.05, { dx: -30, dy: 52, size: 24 });
 // they reach the grade: the front boxes of Jackson's line brace (shake)
