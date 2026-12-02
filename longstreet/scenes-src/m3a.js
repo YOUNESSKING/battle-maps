@@ -17,7 +17,7 @@
 {
 const P = "m3-1";
 const T_1864 = at(P, "eighteen sixty-four"), T_GRANT = at(P, "Ulysses Grant"), T_CROSS = at(P, "crossed the Rapidan River"), T_RAP = at(P, "Rapidan River"),
-  T_4 = at(P, "fourth of May"), T_PLAN = at(P, "His plan was simple"), T_WILD = at(P, "the Wilderness"), T_BEFORE = at(P, "before Lee could stop him"),
+  T_4 = at(P, "fourth of May"), T_PLAN = at(P, "He meant to march"), T_WILD = at(P, "the Wilderness"), T_BEFORE = at(P, "before Lee could stop him"),
   T_OPEN = at(P, "force him into the open"), T_LEEM = at(P, "Lee meant to fight him"), T_TREES = at(P, "in the trees"), T_NUM = at(P, "Union numbers and guns"),
   T_OW = at(P, "In other words"), T_FRIEND = at(P, "old friend was the enemy"), T_FIGHT = at(P, "when the fighting began"), T_CORPS = at(P, "Longstreet's corps"),
   T_30 = at(P, "more than thirty miles away");

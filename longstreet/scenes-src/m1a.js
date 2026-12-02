@@ -18,7 +18,7 @@ const P1 = "m1-1", P2 = "m1-2";
 const T_POPE = at(P1, "John Pope"), T_FOUND = at(P1, "found Jackson"), T_29 = at(P1, "twenty-ninth of August"), T_THREW = at(P1, "he threw division"),
   T_AFTER = at(P1, "after division"), T_JL = at(P1, "Jackson's line"), T_UNF = at(P1, "the unfinished railroad"), T_OW = at(P1, "In other words"),
   T_HALF = at(P1, "half of Lee's army"), T_WIN = at(P1, "and winning");
-const T_BUT = at(P2, "But by about noon"), T_NOON = at(P2, "noon"), T_LW = at(P2, "Longstreet's wing"), T_25 = at(P2, "twenty-five thousand"),
+const T_BUT = at(P2, "But by about noon"), T_NOON = at(P2, "noon"), T_LW = at(P2, "Longstreet's wing"), T_25 = at(P2, "formed on Jackson's right"),
   T_TG = at(P2, "Thoroughfare Gap"), T_FORMED = at(P2, "formed on Jackson's right"), T_PIKE = at(P2, "across the turnpike"), T_HID = at(P2, "hidden in the woods"),
   T_NOIDEA = at(P2, "Pope had no idea"), T_LEE = at(P2, "Lee wanted"), T_NY = at(P2, "not yet"), T_UT = at(P2, "Union troops were on his flank"),
   T_FLANK = at(P2, "on his flank"), T_WHOLE = at(P2, "the whole field"), T_ASKED = at(P2, "Lee asked more than once"), T_WAIT = at(P2, "asked to wait");
@@ -96,7 +96,7 @@ PLACE_LABEL("Thoroughfare Gap", TG, T_TG + 0.05, { dy: 34, size: 26 });
 const C25 = scr0(`<div style="padding:14px 46px 18px;background:rgb(18,16,12);border-top:6px solid #c9b48a;font-family:Oswald;font-weight:700;color:#f7f3ea;text-align:center;box-shadow:0 20px 44px rgba(0,0,0,.6)">
   <div style="font-size:24px;letter-spacing:.34em;color:#d8c9a3">LONGSTREET'S WING</div><div style="font-size:84px;letter-spacing:.04em;line-height:1.05;color:#9fc0ea">25,000 <span style="font-size:44px;color:#f7f3ea">MEN</span></div></div>`,
   "left:0;right:0;top:120px;display:flex;justify-content:center;transform-origin:50% 30%;");
-slam(C25, T_25, { from: 1.5, shake: 3, until: T_25 + 3.0 });
+gsap.set(C25, { display: "none" });   // coordinator (critic B): the 25,000 figure is spoken only in the hook (no repeated statistic)
 BW.legend(T_25 + 3.6, END + 1, ARMIES);
 // "hidden in the woods": the line dims (only the blue edges read)
 const HIDE = "brightness(.62) saturate(.55) opacity(.6)";

@@ -21,3 +21,15 @@ Each decision: what, why. The owner pre-approved everything ("give it my approva
    them there). The builder's map-name regex only knows Marion's six names, so `tools/map_slots.py` writes Marion-named projection files
    (`assets/lowcountry.json` = nva, ...) whose `name` field is our real map name: GD.maps gets our maps without touching a locked file.
 9. **Length:** ~1,700 words, ~12 min (brief: ~12-14 min).
+10. **Pilot round 1 (critics A 5/5, B 5/6, both NO)** -> fixes before the full render: script v2 (re-voiced 8 paragraphs, voice A
+    spliced paragraph-by-paragraph with `tools/splice_voiceA.py`): "the other half" (hook-2), hook-3 split into hook-3 (the cannon, in the
+    pause after "gambled and lost") + hook-3b (the musket waves) because a scene has ONE smoke preset; "urged to attack" (not an order);
+    the flashback cut to one sentence (no unsourced "would not be rushed"); "and then be shot by his own men" (it was ~1 h, not minutes);
+    the 25,000 figure only once (hook); "The Union plan was to hold on" / Grant "meant to march" (no triple "plan was simple"); m3-1 gets a
+    real stake ("an army almost twice his size in open country").
+11. **Smoke size**: our volleys fired 24-33 shots from ~20-120 px lines -> one blob 4-5x r22's size. Fix = content only: fire along the
+    whole front of the firing boxes (~28 shots per ~300 screen px, as r22's m3f), from where the boxes are at the shot time.
+12. **Flash-sync gate**: added `tools/shot_risk.py` (pre-render check of the gate's ripple-first rule) and run it on every scene.
+13. **Dive blue units**: the locked dive page draws every box red; blue Confederate units are added as image pins (`kind: flag`,
+    `assets/blue_box.png`) through the film file only (no locked file touched).
+14. Thumbnail word **HE WAITED.**; titles A (vidIQ 92) / B 93 / C 91 (youtube/youtube_metadata.md).

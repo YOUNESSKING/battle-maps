@@ -93,3 +93,8 @@ Wilderness, wounding, life), GEO.json (OSM / NPS-tagged coordinates). ABT = Amer
 | "Manassas, Chickamauga and the Hidden Railroad in the Wilderness" (title C) | TRUE: the three moves | script moves 1-3 |
 | "Top 3 Legendary Tactical Moves" (title A format) | Channel format (rhetorical) | n/a |
 | NOT used: "warned Lee", "blamed him", "Old War Horse", "28 hours" in the main title, "slow", "traitor" | Competitor angle / approximate figure | OWNER_DECISIONS 1 |
+
+## Script v2 additions (critic round on the pilot)
+- "Lee would face an army almost twice his size": Grant's armies at the Wilderness ~118,000-120,000 vs Lee ~61,000-66,000 (NPS / ABT) [S].
+- hook-3b "was urged to attack. He said no.": Lee suggested / urged an attack on 29 Aug; not an order [S, FACTCHECK_A].
+- hook-5 "and then be shot by his own men": the flank attack ~11 AM, the wounding around midday (~1 h later) [V].
