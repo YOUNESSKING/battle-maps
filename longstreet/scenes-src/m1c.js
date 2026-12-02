@@ -28,6 +28,18 @@ const onLine = (path, d, off = 0) => { let acc = 0; for (let i = 1; i < path.len
   if (acc + L >= d || i === path.length - 1) { const q = Math.min(1, (d - acc) / L), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L; return [a[0] + ux * L * q - uy * off, a[1] + uy * L * q + ux * off]; } acc += L; } };
 const GRADE = ((p) => (p[0][0] < p[p.length - 1][0] ? p.slice().reverse() : p))(GD.bake.rails.find((r) => r.id === "unfinished").path);   // Sudley (NE) end first
 const ADD = (p, dx, dy = 0) => [p[0] + dx, p[1] + dy];
+// VOLLEY FRONT (critic A on the pilot: our smoke read 4-5x r22's size): every volley runs along the WHOLE front of the boxes that fire it,
+//   from where they stand at the shot time: the line joins their muzzle edges (the side facing `foe`, ~22 screen px ahead of the box
+//   centres) and runs out to the outer box edges (26 screen px); r22 density = 28 shots per ~320 screen px (8 min for one box); the span keeps
+//   ~50 shots/s so the flashes stay <= 2 frames apart (flash-sync gate). Content only (positions, times, counts).
+const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.length, c = boxes.reduce((a, p) => [a[0] + p[0] / m, a[1] + p[1] / m], [0, 0]);
+  const l = Math.hypot(foe[0] - c[0], foe[1] - c[1]) || 1, d = [(foe[0] - c[0]) / l, (foe[1] - c[1]) / l], q = [-d[1], d[0]], e = 26 / s;
+  const pts = boxes.slice().sort((a, b) => a[0] * q[0] + a[1] * q[1] - b[0] * q[0] - b[1] * q[1]).map((p) => [p[0] + d[0] * 22 / s, p[1] + d[1] * 22 / s]);
+  const a = pts[0], b = pts[pts.length - 1]; pts.splice(0, 1, [a[0] - q[0] * e, a[1] - q[1] * e]);
+  if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
+  let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const n = Math.max(8, Math.min(33, Math.round(28 * L * s / 320))), span = n >= 26 ? 0.55 : Math.max(0.2, n / 50);
+  BW.musketVolley(pts, t0, span, n, o); };
 // plaque, THE ARMIES (steps out before the ledger), dusk / night
 BW.dateNow("30 AUGUST 1862");
 BW.time(T_4 + 0.05, { hands: "16:00", header: "30 AUGUST 1862" }); SFX("tick", T_4 + 0.15);
@@ -58,25 +70,25 @@ UNIT("h2", "british", [1842, 742], "infantry", { ech: "X" });
 UNIT("c1", "british", [1750, 708], "infantry", { ech: "X" });
 UNIT("c2", "british", [1786, 722], "infantry", { ech: "X" });
 // "surged forward ... at once": three bounds east in a wide arc (the right swings furthest), dust
-const B1 = T_SURGE, B2 = T_WAR - 0.6, B3 = T_CHINN + 0.5;
+const B1 = T_SURGE, B2 = T_WAR - 0.6, B3 = T_CHINN + 0.7;   // volley fix: every bound ends before its halt volley (the boxes stand still when they fire)
 LIDS.forEach((id, i) => { const d = id === "l5" ? 0.9 : i * 0.08;
   march(id, [L[id][0], L[id][1]], B1 + d, 3.0, { dustSize: 28, dustOp: 0.45, trail: false });
-  march(id, [L[id][1], L[id][2]], B2 + d, 2.6, { dustSize: 28, dustOp: 0.45, trail: false });
-  march(id, [L[id][2], L[id][3]], B3 + d, 2.4, { dustSize: 28, dustOp: 0.45, trail: false }); });
-const FR = (k, ids) => ids.map((id) => ADD(L[id][k], 14, 0));
+  march(id, [L[id][1], L[id][2]], B2 + (id === "l5" ? 0.3 : d), 2.2, { dustSize: 28, dustOp: 0.45, trail: false });
+  march(id, [L[id][2], L[id][3]], B3 + d, 2.0, { dustSize: 28, dustOp: 0.45, trail: false }); });
+const FR = (k, ids) => ids.map((id) => L[id][k]);   // the firing boxes' centres at halt k (VFRONT puts the line on their muzzle edges)
 // volleys at the halts (auto-aim at the nearest red box), the red line answers
 const V1 = B1 + 3.3, V2 = T_GROV + 0.05, V3 = T_CHINN + 0.05, V4 = T_2MI + 0.3;
-BW.musketVolley(FR(1, ["l1", "l2", "l3", "l4"]), V1, 0.5, 33, { seed: 41, shake: ["n1", "k1", "k2"] });
-BW.musketVolley([[1696, 768], [1744, 812], [1780, 838]], V1 + 1.1, 0.5, 24, { seed: 42 });
+VFRONT(FR(1, ["l1", "l2", "l3", "l4"]), [1790, 840], V1, { seed: 41, shake: ["n1", "k1", "k2"] });
+VFRONT([[1702, 758], [1752, 802], [1786, 830]], [1640, 850], V1 + 1.1, { seed: 42 });   // the red line answers (n1, k1, k2)
 BW.hit("n1", V1 + 0.4, { from: L.l1[1], at: [1702, 758], loss: 0.12, marks: 2, until: T_NIGHT });
 BW.hit("k1", V1 + 0.5, { from: L.l2[1], at: [1752, 802], loss: 0.12, marks: 2, until: T_NIGHT });
-BW.musketVolley(FR(2, ["l5", "l1", "l2"]), V2, 0.5, 28, { seed: 43, shake: ["n1"] });
+VFRONT(FR(2, ["l5", "l1", "l2"]), [1740, 770], V2, { seed: 43, shake: ["n1"] });
 BW.wipe("n1", V2 + 0.4, { from: L.l1[2], at: [1702, 758], marks: 3, until: T_NIGHT });
-BW.musketVolley(FR(2, ["l2", "l3", "l4"]), V3, 0.5, 28, { seed: 44, shake: ["k1", "k2"] });
+VFRONT(FR(2, ["l2", "l3", "l4"]), [1800, 830], V3, { seed: 44, shake: ["k1", "k2"] });
 BW.hit("k1", V3 + 0.3, { from: L.l2[2], at: [1752, 802], loss: 0.15, marks: 2, shaken: true, until: T_NIGHT });
 BW.rout("k1", V3 + 0.8, { dir: [0.7, -0.7], n: 4, seed: 51 });
 BW.rout("k2", V3 + 1.2, { dir: [0.8, -0.6], n: 4, seed: 52 });
-BW.musketVolley(FR(3, ["l1", "l2"]), V4, 0.5, 28, { seed: 45, shake: ["hh"] });
+VFRONT(FR(3, ["l1", "l2"]), [1812, 764], V4, { seed: 45, shake: ["hh"] });
 BW.hit("hh", V4 + 0.35, { from: L.l1[3], at: [1812, 764], loss: 0.1, marks: 2, until: T_NIGHT });
 // caption on its words; place labels on their words
 B.caption("LARGEST SIMULTANEOUS MASS ASSAULT OF THE WAR", T_LARGEST + 0.05, T_SWEPT - 0.1);
@@ -88,8 +100,8 @@ HATCH([[[1612, 782], [1700, 768], [1745, 786], [1800, 820], [1836, 920], [1730, 
 // ---------------------------------------------------------------------------------------------------------------------------------
 // m1-5 "Only a Union rearguard on Henry Hill, holding until dark": focus; the rearguard fires and holds; dusk
 focus([1822, 756], 90, T_HH + 0.05, T_DARK + 0.4);
-BW.musketVolley([[1800, 770], [1834, 750]], T_HH + 0.4, 0.5, 28, { seed: 46, shake: ["l1", "l2"] });
-BW.musketVolley(FR(3, ["l1", "l2"]), T_HOLD + 0.3, 0.5, 28, { seed: 47, shake: ["hh", "h2"] });
+VFRONT([[1812, 764], [1842, 742]], [1745, 805], T_HH + 0.4, { seed: 46, shake: ["l1", "l2"] });
+VFRONT(FR(3, ["l1", "l2"]), [1825, 755], T_HOLD + 0.3, { seed: 47, shake: ["hh", "h2"] });
 BW.hit("l1", T_HH + 0.75, { from: [1812, 764], at: L.l1[3], loss: 0.06, marks: 1, until: T_NIGHT + 2 });
 BW.hit("hh", T_HOLD + 0.65, { from: L.l1[3], at: [1812, 764], loss: 0.08, marks: 1, until: T_NIGHT + 2 });
 // "That night it crossed Bull Run at the Stone Bridge and fell back toward Washington": the red boxes leave east over the bridge (trail)

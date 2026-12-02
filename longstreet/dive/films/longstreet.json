@@ -56,7 +56,7 @@
   ]
  },
  "plaque": {
-  "t": 0.61,
+  "t": 0.36,
   "month": "1862"
  },
  "roads": {
@@ -491,24 +491,6 @@
    "region": "wide"
   },
   {
-   "kind": "wagon",
-   "road": "PK",
-   "f": [
-    0.42,
-    0.97
-   ],
-   "delay": 0
-  },
-  {
-   "kind": "wagon",
-   "road": "PK",
-   "f": [
-    0.28,
-    0.93
-   ],
-   "delay": 0.2
-  },
-  {
    "kind": "flag",
    "src": "assets/gb_flag_1606.png",
    "p": [
@@ -520,8 +502,8 @@
    "kind": "flag",
    "src": "assets/moultrie_flag.png",
    "p": [
-    910,
-    983
+    905,
+    1060
    ]
   },
   {
@@ -534,6 +516,46 @@
    "t0": 3.3899999999999997,
    "t1": 5.3567,
    "fade": 0.25
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1305,
+    1012
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1425,
+    948
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1120,
+    868
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1052,
+    912
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    985,
+    958
+   ]
   }
  ],
  "trace": {

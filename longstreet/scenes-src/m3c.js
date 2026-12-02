@@ -42,6 +42,19 @@ const ON = (L, x) => { for (let i = 1; i < L.length; i++) if (L[i][0] >= x) { co
 const R = (x) => ON(PR, x), NV = [0.678, 0.735], LP = (x, k) => { const p = R(x); return [p[0] + NV[0] * k, p[1] + NV[1] * k]; };
 const RAIL = GD.bake.rails.find((r) => r.id === "unfinished").path.slice().sort((a, b) => a[0] - b[0]), RL = (x) => ON(RAIL, x);
 const HIDE = "brightness(.62) saturate(.55) opacity(.6)", FULL = "brightness(1) saturate(1) opacity(1)";
+// VOLLEY FRONT (critic A on the pilot: our smoke read 4-5x r22's size): every volley runs along the WHOLE front of the boxes that fire it,
+//   from where they stand at the shot time: the line joins their muzzle edges (the side facing `foe`, ~22 screen px ahead of the box
+//   centres) and runs out to the outer box edges (26 screen px); r22 density = 28 shots per ~320 screen px (8 min for one box); the span keeps
+//   ~50 shots/s so the flashes stay <= 2 frames apart (flash-sync gate). Content only (positions, times, counts).
+const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.length, c = boxes.reduce((a, p) => [a[0] + p[0] / m, a[1] + p[1] / m], [0, 0]);
+  const l = Math.hypot(foe[0] - c[0], foe[1] - c[1]) || 1, d = [(foe[0] - c[0]) / l, (foe[1] - c[1]) / l], q = [-d[1], d[0]], e = 26 / s;
+  const pts = boxes.slice().sort((a, b) => a[0] * q[0] + a[1] * q[1] - b[0] * q[0] - b[1] * q[1]).map((p) => [p[0] + d[0] * 22 / s, p[1] + d[1] * 22 / s]);
+  const a = pts[0], b = pts[pts.length - 1]; pts.splice(0, 1, [a[0] - q[0] * e, a[1] - q[1] * e]);
+  if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
+  let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const n = Math.max(8, Math.min(33, Math.round(28 * L * s / 320))), span = n >= 26 ? 0.55 : Math.max(0.2, n / 50);
+  BW.musketVolley(pts, t0, span, n, o); };
+const MID = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 (as m3b ends)
 const RA = [-45, -15, 15, 45], RIDS = ["r1", "r2", "r3", "r4"], RP = (i) => LP(1684, RA[i]);
@@ -73,14 +86,14 @@ BW.time(T_ELEV + 0.05, { hands: "11:00", header: "6 MAY 1864" }); SFX("tick", T_
 const SA = { s1: [1774, 852], s2: [1748, 866], s3: [1720, 876], s4: [1692, 884] };
 SIDS.forEach((id, i) => { tl.fromTo(B.units[id].el.querySelector(".blk"), { filter: HIDE }, { filter: FULL, duration: 0.3, immediateRender: false }, T_BURST);
   march(id, [SE[id], SA[id]], T_BURST + 0.05 + i * 0.06, 1.3, { trail: false, dustOp: 0.45 }); });
-BW.musketVolley([[1690, 870], [1778, 838]], T_LF + 0.1, 0.5, 28, { seed: 71, shake: ["r4", "r3"] });
+VFRONT(SIDS.map((id) => SA[id]), MID(RP(3), RP(2)), T_LF + 0.1, { seed: 71, shake: ["r4", "r3"] });   // Sorrel's whole front s1-s4 (halted at SA since T_BURST + 1.5)
 BW.hit("r4", T_LF + 0.45, { from: [1740, 860], at: RP(3), loss: 0.12, marks: 2, until: END + 1 });
 // "The Union line folded up from left to right": r4 (the left, south) routs, then r3; the blue line advances; r2 is hit
 const ESC = [0.8, -0.6];
 BW.rout("r4", T_FOLD + 0.1, { dir: ESC, n: 4 });
 const SB = { s1: [1764, 830], s2: [1740, 842], s3: [1712, 852], s4: [1684, 860] };
-SIDS.forEach((id, i) => march(id, [SA[id], SB[id]], T_FOLD + 0.2 + i * 0.05, 1.4, { trail: false, dustOp: 0.35 }));
-BW.musketVolley([[1700, 846], [1766, 820]], T_LR - 0.1, 0.5, 28, { seed: 83, shake: ["r3", "r2"] });
+SIDS.forEach((id, i) => march(id, [SA[id], SB[id]], T_FOLD + 0.2 + i * 0.05, 1.1, { trail: false, dustOp: 0.35 }));   // volley fix: halted before the next volley
+VFRONT(SIDS.map((id) => SB[id]), MID(RP(2), RP(1)), T_LR - 0.1, { seed: 83, shake: ["r3", "r2"] });   // the whole front s1-s4 at SB
 BW.hit("r3", T_LR + 0.2, { from: [1730, 840], at: RP(2), loss: 0.12, marks: 2, until: END + 1 });
 BW.rout("r3", T_LR + 0.6, { dir: ESC, n: 4 });
 BW.hit("r2", T_LR + 0.9, { from: [1720, 810], at: RP(1), loss: 0.08, marks: 1, until: END + 1 });

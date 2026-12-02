@@ -61,11 +61,23 @@ AW1.forEach(([d, id], i) => { const p0 = onLine(GRADE, d, -128), p1 = onLine(GRA
 AW2.forEach(([d, id], i) => { const p0 = onLine(GRADE, d, -150), p1 = onLine(GRADE, d, -50); W2END[id] = p1; UNIT(id, "british", p0, "infantry", { ech: "X", t: T_AFTER + 0.1 + i * 0.15 });
   march(id, [p0, p1], T_AFTER + 0.8 + i * 0.12, T_OW - T_AFTER - 0.5, { dustSize: 22, dustOp: 0.35, trail: false }); });
 // the volleys: from the front of the grade (auto-aim at the nearest red box), the red waves answer
-const FRONT = (d0, d1) => [onLine(GRADE, d0, 2), onLine(GRADE, (d0 + d1) / 2, 2), onLine(GRADE, d1, 2)];
+// VOLLEY FRONT (critic A on the pilot: our smoke read 4-5x r22's size): every volley runs along the WHOLE front of the boxes that fire it,
+//   from where they stand at the shot time: the line joins their muzzle edges (the side facing `foe`, ~22 screen px ahead of the box
+//   centres) and runs out to the outer box edges (26 screen px); r22 density = 28 shots per ~320 screen px (8 min for one box); the span keeps
+//   ~50 shots/s so the flashes stay <= 2 frames apart (flash-sync gate). Content only (positions, times, counts).
+const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.length, c = boxes.reduce((a, p) => [a[0] + p[0] / m, a[1] + p[1] / m], [0, 0]);
+  const l = Math.hypot(foe[0] - c[0], foe[1] - c[1]) || 1, d = [(foe[0] - c[0]) / l, (foe[1] - c[1]) / l], q = [-d[1], d[0]], e = 26 / s;
+  const pts = boxes.slice().sort((a, b) => a[0] * q[0] + a[1] * q[1] - b[0] * q[0] - b[1] * q[1]).map((p) => [p[0] + d[0] * 22 / s, p[1] + d[1] * 22 / s]);
+  const a = pts[0], b = pts[pts.length - 1]; pts.splice(0, 1, [a[0] - q[0] * e, a[1] - q[1] * e]);
+  if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
+  let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const n = Math.max(8, Math.min(33, Math.round(28 * L * s / 320))), span = n >= 26 ? 0.55 : Math.max(0.2, n / 50);
+  BW.musketVolley(pts, t0, span, n, o); };
+const JB = (ids) => ids.map((id) => onLine(GRADE, JD[JIDS.indexOf(id)], 13));   // Jackson's firing boxes (centres; VFRONT puts the line on their muzzle edges along the grade)
 const V1 = T_THREW + 0.5, V2 = T_AFTER + 0.45, V3 = T_OW + 0.4, V4 = T_HALF + 0.2;
-BW.musketVolley(FRONT(70, 260), V1, 0.6, 28, { seed: 11, shake: ["r1", "r2", "r3"] });
-BW.musketVolley([onLine(GRADE, 100, -48), onLine(GRADE, 230, -48)], V1 + 0.9, 0.5, 24, { seed: 12 });
-BW.musketVolley(FRONT(80, 260), V2, 0.6, 28, { seed: 13, shake: ["r1", "r2", "r3"] });
+VFRONT(JB(["j2", "j3", "j4"]), onLine(GRADE, 165, -42), V1, { seed: 11, shake: ["r1", "r2", "r3"] });
+VFRONT(AW1.map(([, id]) => W1END[id]), onLine(GRADE, 165, 13), V1 + 0.9, { seed: 12 });   // wave 1 answers from where it halted
+VFRONT(JB(["j2", "j3", "j4"]), onLine(GRADE, 165, -42), V2, { seed: 13, shake: ["r1", "r2", "r3"] });
 AW1.forEach(([d, id], i) => { const from = onLine(GRADE, d, 13);
   BW.hit(id, V1 + 0.35 + i * 0.08, { from, at: W1END[id], loss: 0.12, marks: 2, until: T_BUT });
   BW.hit(id, V2 + 0.35 + i * 0.08, { from, at: W1END[id], loss: 0.14, marks: 2, shaken: true, until: T_BUT });
@@ -74,9 +86,9 @@ AW1.forEach(([d, id], i) => { const from = onLine(GRADE, d, 13);
 { const pts = []; for (let d = 0; d <= 330; d += 12) pts.push(onLine(GRADE, d, 0)); inkTrace(pts, T_UNF + 0.1, T_UNF + 3.2, 2.6).setAttribute("stroke", "#efe3c8"); }
 // "In other words": the focus light on Jackson's line; wave 2 is shot up and stalls ("Pope believed ... winning": it keeps trying, then falls back)
 focus(onLine(GRADE, 160, 0), 130, T_OW + 0.05, T_WIN + 0.6);
-BW.musketVolley(FRONT(45, 225), V3, 0.6, 28, { seed: 14, shake: ["s1", "s2", "s3"] });
-BW.musketVolley([onLine(GRADE, 70, -56), onLine(GRADE, 200, -56)], V3 + 1.0, 0.5, 24, { seed: 15 });
-BW.musketVolley(FRONT(45, 225), V4, 0.6, 28, { seed: 16, shake: ["s1", "s2", "s3"] });
+VFRONT(JB(["j1", "j2", "j3", "j4"]), onLine(GRADE, 135, -50), V3, { seed: 14, shake: ["s1", "s2", "s3"] });
+VFRONT(AW2.map(([, id]) => W2END[id]), onLine(GRADE, 135, 13), V3 + 1.0, { seed: 15 });   // wave 2 answers from where it halted
+VFRONT(JB(["j1", "j2", "j3", "j4"]), onLine(GRADE, 135, -50), V4, { seed: 16, shake: ["s1", "s2", "s3"] });
 AW2.forEach(([d, id], i) => { const from = onLine(GRADE, d, 13);
   BW.hit(id, V3 + 0.35 + i * 0.08, { from, at: W2END[id], loss: 0.12, marks: 2, until: T_LEE });
   BW.hit(id, V4 + 0.35 + i * 0.08, { from, at: W2END[id], loss: 0.14, marks: 2, shaken: true, until: T_LEE });

@@ -5,24 +5,28 @@
 // so this scene's camera is the r22 path (wide -> fall -> land) and HOLDS the landed framing CEND from SW + 0.75 to SW + 1.8 (= the dive's landKey).
 // Its content before the hand-off is covered by the dive (kept so the scene reads on its own and the sounds sit on their words).
 // hook-1 ("In August eighteen sixty-two, Robert E. Lee split his army in two, right in front of a bigger Union army, and sent half of it around
-//   the enemy, to Manassas."): frame 0 = `nva` wide, Pope's red boxes on the Rappahannock - Warrenton line, the two flags; "eighteen sixty-two":
-//   the plaque AUGUST 1862 lands (hit + shake); "split his army in two": the blue wing west of Warrenton splits, one column swings north-east
-//   round the red line through Thoroughfare Gap (ink trace); the fall + white-out (dive) onto the Manassas field (`manassas` inset, 8x, one
-//   camera); landed: "sent half of it around the enemy": Jackson's column marches in from the west to the unfinished railroad; "the enemy": the
-//   red boxes on the east side; "Manassas": the carved place name on its word.
-// hook-2 ("Twenty-five thousand of his men hid in the woods there for more than a day. Then, in a few hours, they smashed the Union army, and
-//   sent it running back toward Washington."): "Twenty-five thousand": the ivory/gold number card (count-up, ticks, hit); "hid in the woods": the
-//   dimmed blue boxes south-west of the pike (Brawner farm / Stuart's Hill); "for more than a day": dusk -> day; "they smashed": the hidden
-//   boxes go full colour and surge east onto Chinn Ridge / Henry Hill, musket volleys (auto-aim), red boxes hit / wiped / routed; "running back
-//   toward Washington": the red boxes retreat over the Stone Bridge east along the pike, a thin red trail east past Centreville.
+//   the enemy, to Manassas."): `nva` wide under the dive (Pope's red boxes, Lee's army, the split + ink trace); plaque 1862 (hit at 0.6 s, in the gap
+//   after "August"); fall + white-out onto the `manassas` inset; landed (hold SW+0.75..SW+1.8 = landKey); then Jackson's column marches in to the
+//   unfinished railroad, the Union boxes on "the enemy", MANASSAS carved on its word; the plaque rolls to "August / 1862" after the hand-off.
+// hook-2 (new take: "Then the other half, twenty-five thousand men, slipped in beside them and hid in the woods for more than a day. When they
+//   finally moved, they smashed the Union army in a few hours, and sent it running back toward Washington."): 25,000 / MEN card on "twenty-five
+//   thousand men" (HID IN THE WOODS on its words); the other wing marches in from the west beside Jackson's right, dims ("hid in the woods");
+//   dusk -> day ("more than a day"); "When they finally moved": out of the woods, east to a halt line, VOLLEY 1 in the pause 20.29-20.58 (the whole
+//   front, 4 boxes, ~310 screen px, from where they stand), on to a second halt line, VOLLEY 2 in the pause 23.20-23.53; the red line is hit, falls
+//   back and fades; "running back toward Washington": the rest retreat over the Stone Bridge along the pike + a thin red trail east.
 // No hero name, no Longstreet banner before the name slam (hook-b).
 const H1 = "hook-1", H2 = "hook-2";
 // at() offsets: the proportional estimate runs early on these phrases (checked against the pauses in voice.wav: "Robert E. Lee split ..." 2.30-4.82 s,
 // "right in front of ..." 5.34-7.44, "and sent half ..." 7.76-9.61, "they smashed the Union army" 17.93-19.53, "and sent it running back ..." 19.86-22.14)
 const T_DATE = at(H1, "eighteen sixty-two"), T_SPLIT = at(H1, "split his army in two", 0.8), T_FRONT = at(H1, "right in front of", 1.0),
   T_SENT = at(H1, "sent half of it around", 0.45), T_ENEMY = at(H1, "the enemy", 0.15), T_MAN = at(H1, "to Manassas", 0.25);
-const T_25 = at(H2, "Twenty-five thousand"), T_HID = at(H2, "hid in the woods"), T_DAY = at(H2, "for more than a day"), T_THEN = at(H2, "Then, in a few hours"),
-  T_SMASH = at(H2, "smashed the Union army", 0.55), T_RUN = at(H2, "running back", 0.55), T_WASH = at(H2, "toward Washington", 0.6);
+// hook-2 (new take): "Then the other half," 11.55-12.53 | "twenty-five thousand men," 12.88-14.40 | "slipped in beside them and hid in the woods for more
+// than a day." 14.77-18.24 | "When they finally moved," 18.97-20.29 | "they smashed the Union army in a few hours," 20.58-23.20 | "and sent it running back
+// toward Washington." 23.53-25.81 (pauses in voice.wav). The two volleys start IN the pauses 20.29-20.58 and 23.20-23.53 (no word under the onset).
+const T_OTHER = at(H2, "the other half"), T_25 = at(H2, "twenty-five thousand men"), T_SLIP = at(H2, "slipped in beside them", 0.2), T_HID = at(H2, "hid in the woods"),
+  T_DAY = at(H2, "for more than a day"), T_MOVED = at(H2, "When they finally moved"), T_SMASH = at(H2, "smashed the Union army"),
+  T_RUN = at(H2, "running back"), T_WASH = at(H2, "toward Washington");
+const V1 = 20.32, V2 = 23.23;   // volley onsets (scene s = film s: hook-a starts at 0), in the two pauses
 // ---------------------------------------------------------------------------------------------------------------------------------
 // maps + camera (one camera over `nva`; the manassas map sits in its true place inside it, 8x)
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -52,18 +56,20 @@ seg(5.6, SW, A1, AD, "power2.in", [[A1[0], A1[1]], [AD[0], AD[1]]]);
 seg(SW, TZ1, [AD[0], AD[1], 9.2], CEND, "power2.out");
 seg(TZ1 + 0.02, THOLD, CEND, CEND, "none");             // the hand-off hold (the seam warps the dive onto this framing)
 SFX("whoosh", T_FRONT - 0.45);
-seg(THOLD + 0.02, T_SMASH - 0.2, CEND, CH2, "sine.inOut");
-seg(T_SMASH - 0.18, T_RUN - 0.1, CH2, CH3, "sine.inOut");
-seg(T_RUN - 0.08, END, CH3, CH4, "sine.inOut");
+seg(THOLD + 0.02, T_MOVED, CEND, CH2, "sine.inOut");
+seg(T_MOVED + 0.02, V2 + 0.6, CH2, CH3, "sine.inOut");
+seg(V2 + 0.62, END, CH3, CH4, "sine.inOut");
 camera(camKeys());
 document.documentElement.setAttribute("data-landkey", JSON.stringify({ t: SW + 1.5, cam: camAt(SW + 1.5), tgt: TGT }));   // for films/longstreet.json landKey
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the plaque: "eighteen sixty-two" -> 1862 lands with a hit + shake (the stamp of the first second)
 // ---------------------------------------------------------------------------------------------------------------------------------
-{ const d = B.date("1862", T_DATE + 0.05);   // month-only "AUGUST 1862" overflows the locked plaque (measured): the year alone, as r22 ("1780"); the dive plaque shows the same
+{ const d = B.date("1862", 0.33);   // the hit (+0.27) lands at ~0.6 s, in the gap after "August" (critic B)   // month-only "AUGUST 1862" overflows the locked plaque (measured): the year alone, as r22 ("1780"); the dive plaque shows the same
 
-  tl.fromTo(d, { scale: 1.7, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.22, ease: "power4.in", immediateRender: false }, T_DATE + 0.05);
-  SFX("hit", T_DATE + 0.27); K.shake(T_DATE + 0.27, 3, 0.25); }
+  tl.fromTo(d, { scale: 1.7, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.22, ease: "power4.in", immediateRender: false }, 0.33);
+  SFX("hit", 0.6); K.shake(0.6, 3, 0.25); }
+// after the landing the plaque rolls to "August / 1862" (said at ~0.3 s; the one-line "AUGUST 1862" overflows the locked plaque)
+BW.date("AUGUST 1862", THOLD + 0.4, null, true, { month: "1862", day: "August", note: "x" });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // hook-1 on `nva` wide (under the dive): Pope's army on the Rappahannock - Warrenton line; Lee's army west of it; the split
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -111,38 +117,48 @@ PLACE_LABEL("Manassas", PP(1735, 905), T_MAN, { dy: 26, size: 42, hold: 3.4 });
 const ENT = [{ name: "Confederates", sub: "Lee's army", color: "#2c57b7" }, { name: "Union", sub: "the bigger army", color: "#bc2528" }];
 const T25C = T_25 + 0.02;
 BW.legend(THOLD - 0.3, T25C - 0.15, ENT);
-// "Twenty-five thousand": the number plaque (r22 card style), count-up with ticks, slam + hit
+// "twenty-five thousand men": the number plaque (r22 card style), count-up with ticks, slam + hit; "hid in the woods" subline on its words
 const CARD = (big, l1, l2) => `<div style="box-sizing:border-box;width:320px;min-height:130px;padding:12px 18px 12px;background:linear-gradient(170deg,#E6DEC5,#D2C6A3);border:1.5px solid #4E4532;border-radius:3px;box-shadow:inset 0 0 0 4px #DED5BA,inset 0 0 0 5px #7D7158,0 10px 24px rgba(0,0,0,.45);font-family:'GM Cinzel',serif;font-weight:700;color:#1E180E;text-align:center">
-  <div class="v" style="font-size:62px;line-height:1;letter-spacing:.04em;font-variant-numeric:lining-nums">${big}</div><div style="font-size:16px;letter-spacing:.2em;color:#2a4a8e;margin-top:6px">${l1}</div>${l2 ? `<div class="l2" style="font-size:14px;letter-spacing:.24em;color:#5A4F3A;margin-top:3px">${l2}</div>` : ""}</div>`;
-const TCARD_OFF = Math.min(T_THEN - 0.2, T25C + 4.4);
-{ const el = scr(CARD("0", "OF HIS MEN", "HID IN THE WOODS"), "right:58px;top:63px;display:flex;justify-content:center;transform-origin:50% 30%;", T25C, null, { autoAlpha: 0 });
+  <div class="v" style="font-size:62px;line-height:1;letter-spacing:.04em;font-variant-numeric:lining-nums">${big}</div><div style="font-size:20px;letter-spacing:.2em;color:#2a4a8e;margin-top:6px">${l1}</div>${l2 ? `<div class="l2" style="font-size:18px;letter-spacing:.2em;color:#5A4F3A;margin-top:3px">${l2}</div>` : ""}</div>`;
+const TCARD_OFF = T_MOVED - 0.3;
+{ const el = scr(CARD("0", "MEN", "HID IN THE WOODS"), "right:58px;top:63px;display:flex;justify-content:center;transform-origin:50% 30%;", T25C, null, { autoAlpha: 0 });
   slam(el, T25C, { from: 1.35, shake: 4, until: TCARD_OFF });
   const l2 = el.querySelector(".l2"); gsap.set(l2, { autoAlpha: 0 }); tl.fromTo(l2, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, T_HID);
   const v = el.querySelector(".v"), st = { x: 0 };
   tl.fromTo(st, { x: 0 }, { x: 25000, duration: 0.9, ease: "power2.out", immediateRender: false, onUpdate: () => { v.textContent = (Math.round(st.x / 1000) * 1000).toLocaleString("en-US"); } }, T25C + 0.2);
-  for (let k = 0; k < 7; k++) SFX("tick", T25C + 0.25 + k * 0.12); }
+  for (let k = 0; k < 4; k++) SFX("tick", T25C + 0.55 + k * 0.14); }
 BW.legend(TCARD_OFF + 0.5, END + 1, ENT);
-// "hid in the woods": the wing south-west of the pike (Brawner farm .. Stuart's Hill), dimmed
-const HW = [[1540, 845], [1452, 862], [1418, 930], [1500, 955], [1395, 1000]];
-HW.forEach((p, i) => UNITF("h" + i, "allies", PP(...p), "infantry", { ech: i === 0 ? "XX" : "X", t: T_HID + 0.1 * i, op: 0.5 }));
+// "slipped in beside them": the other wing comes in from the west (the Thoroughfare Gap road) and forms on Jackson's right, south of the pike;
+// "hid in the woods": dimmed
+const HW = [[1530, 790], [1515, 850], [1500, 910], [1485, 970]];                 // a north-south line beside Jackson's right (manassas px)
+const HS = HW.map((p, i) => [1180 + 0 * i, 760 + 70 * i]);                        // in from the west edge
+HW.forEach((p, i) => { UNITF("h" + i, "allies", PP(...HS[i]), "infantry", { ech: i === 0 ? "XX" : "X", t: T_SLIP + 0.1 * i });
+  march("h" + i, [PP(...HS[i]), PP(...p)], T_SLIP + 0.15 + 0.1 * i, T_HID - T_SLIP + 0.3, { ...DUST, trail: false });
+  tl.to(B.units["h" + i].el, { autoAlpha: 0.5, duration: 0.5 }, T_HID + 0.5 + 0.08 * i); });
 // "for more than a day": the light passes dusk and comes back
-LIGHT("dusk", T_DAY, 0.8); LIGHT("day", T_DAY + 1.4, 0.9);
-// "Then, in a few hours, they smashed the Union army": the wing comes out of the woods and sweeps east
-HW.forEach((p, i) => tl.to(B.units["h" + i].el, { autoAlpha: 1, duration: 0.4 }, T_THEN + 0.1 * i));
-const HM = [[1680, 820], [1610, 880], [1600, 945], [1680, 960], [1560, 1010]], HE = [[1785, 800], [1745, 860], [1720, 925], [1800, 935], [1680, 990]];
-HW.forEach((p, i) => march("h" + i, [PP(...p), PP(...HM[i]), PP(...HE[i])], T_SMASH - 0.1 + 0.06 * i, T_RUN - T_SMASH + 0.4, DUST));
-// musket volleys along the front as it closes (auto-aim at the nearest red box)
-BW.musketVolley([PP(1640, 860), PP(1690, 975)], T_SMASH + 0.9, 0.6, 28, { seed: 22 });
-BW.musketVolley([PP(1750, 840), PP(1790, 950)], T_RUN - 0.1, 0.6, 28, { seed: 41, shake: ["u1", "u2"] });
-// the red boxes: hit, one wiped, two routed; the rest fall back over the Stone Bridge and east along the pike
-BW.hit("u1", T_SMASH + 1.05, { from: PP(1650, 900), at: PP(1800, 830), loss: 0.12, marks: 2 });
-BW.hit("u2", T_SMASH + 1.2, { from: PP(1660, 960), at: PP(1870, 900), loss: 0.12, marks: 2, shaken: true });
-BW.rout("u1", T_RUN + 0.35, { dir: [0.9, -0.45], n: 4, seed: 5 });   // (a BW.wipe here left the whole nva world layer rasterised blurry in local stills from ~0.8 s after it: rout instead)
-BW.rout("u2", T_RUN + 0.55, { dir: [0.8, -0.6], n: 4 });
-const PIKE_E = [[1820, 752], [1936, 676], [2077, 632], [2208, 604], [2332, 580], [2460, 560]];   // manassas_bake road "pike": the Stone Bridge -> Centreville -> east
+LIGHT("dusk", T_DAY, 0.8); LIGHT("day", T_DAY + 1.3, 0.9);
+// "When they finally moved": out of the woods, east to a halt line; HALT, volley 1 (pause 20.29-20.58); on, halt, volley 2 (pause 23.20-23.53)
+HW.forEach((p, i) => tl.to(B.units["h" + i].el, { autoAlpha: 1, duration: 0.3 }, T_MOVED + 0.05 * i));
+const HM = [[1675, 772], [1662, 832], [1649, 892], [1636, 952]], HE = [[1765, 765], [1752, 825], [1739, 885], [1726, 945]];   // fronts ~180 manassas px = ~310 screen px
+HW.forEach((p, i) => { march("h" + i, [PP(...p), PP(...HM[i])], T_MOVED + 0.1, V1 - T_MOVED - 0.25, { ...DUST, trail: false });
+  march("h" + i, [PP(...HM[i]), PP(...HE[i])], V1 + 0.9, V2 - V1 - 1.15, { ...DUST, trail: false }); });
+const MUZ = (L, dx) => [PP(L[0][0] + dx, L[0][1]), PP(L[L.length - 1][0] + dx, L[L.length - 1][1])];   // the muzzles: ~20 px ahead (east) of the halted boxes
+BW.musketVolley(MUZ(HM, 20), V1, 0.55, 28, { seed: 22, shake: ["u1", "u2"] });
+BW.musketVolley(MUZ(HE, 20), V2, 0.55, 28, { seed: 41, shake: ["u1", "u2", "u0"] });
+// the red line in front of them: hit by volley 1, routed by volley 2; the rest fall back over the Stone Bridge toward Washington
+BW.hit("u1", V1 + 0.35, { from: PP(1670, 830), at: PP(1800, 830), loss: 0.12, marks: 2 });
+BW.hit("u2", V1 + 0.5, { from: PP(1650, 900), at: PP(1870, 900), loss: 0.12, marks: 2, shaken: true });
+// (no BW.rout / BW.wipe in this scene: at the nva 13x camera both left the whole world layer rasterised blurry from their pieces' animation on;
+//  bisected 2026-12-02 in local stills, also seen in the GPU pilot. Here the broken boxes are hit again, fall back and fade instead.)
+BW.hit("u1", V2 + 0.35, { from: PP(1760, 825), at: PP(1800, 830), loss: 0.15, marks: 2, shaken: true });
+BW.hit("u2", V2 + 0.5, { from: PP(1745, 885), at: PP(1870, 900), loss: 0.15, marks: 2, shaken: true });
+B.move("u1", V2 + 0.8, 1.2, ...PP(1850, 800)); B.move("u2", V2 + 0.9, 1.2, ...PP(1925, 860));
+hideU(["u1", "u2"], V2 + 1.6);
+// "toward Washington": a thin red retreat trail east along the pike (Stone Bridge -> Centreville -> off the frame)
+const PIKE_E = [[1820, 752], [1936, 676], [2077, 632], [2208, 604], [2332, 580], [2460, 560]];   // manassas_bake road "pike"
+arw({ pts: PIKE_E.map((q) => PP(...q)), side: "rome", t: T_WASH, dur: 1.2, width: 9 / CH4[2] });
 [["u0", [1830, 715]], ["u3", [1960, 760]], ["u4", [1810, 640]]].forEach(([id, p], i) => {
-  march(id, [PP(...p), PP(1915 + 40 * i, 700 - 22 * i), PP(2060 + 80 * i, 640 - 22 * i)], T_RUN + 0.2 + 0.15 * i, Math.max(1.2, END - T_RUN - 0.6), { trail: false, dust: false }); });
-arw({ pts: PIKE_E.map((q) => PP(...q)), side: "rome", t: T_WASH, dur: 1.4, width: 9 / CH4[2] });
+  march(id, [PP(...p), PP(1915 + 45 * i, 705 - 25 * i), PP(2050 + 85 * i, 650 - 25 * i)], T_RUN + 0.1 + 0.15 * i, Math.max(1.2, END - T_RUN - 0.5), { trail: false, dust: false }); });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // BW: gun smoke (ONE preset: musket day; K = 1 / the camera scale at the volleys; wind direction only), tilt (r22's path)
 // ---------------------------------------------------------------------------------------------------------------------------------

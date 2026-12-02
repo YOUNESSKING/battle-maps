@@ -68,8 +68,20 @@ BANNER("lee", "Robert E. Lee", "sc", "e2", T_LEEM + 0.05, { side: "west", until:
 ["e1", "e2"].forEach((id, i) => PULSE(id, T_TREES + 0.1 + i * 0.12, 1.2));   // "in the trees": Lee's corps waiting at the edge of the woods
 // "In other words, this time Longstreet's old friend was the enemy": Grant's banner pulses
 { tl.fromTo(GBN.firstElementChild, { scale: 1 }, { scale: 1.18, duration: 0.3, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, T_FRIEND + 0.05); }
+// VOLLEY FRONT (critic A on the pilot: our smoke read 4-5x r22's size): every volley runs along the WHOLE front of the boxes that fire it,
+//   from where they stand at the shot time: the line joins their muzzle edges (the side facing `foe`, ~22 screen px ahead of the box
+//   centres) and runs out to the outer box edges (26 screen px); r22 density = 28 shots per ~320 screen px (8 min for one box); the span keeps
+//   ~50 shots/s so the flashes stay <= 2 frames apart (flash-sync gate). Content only (positions, times, counts).
+const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.length, c = boxes.reduce((a, p) => [a[0] + p[0] / m, a[1] + p[1] / m], [0, 0]);
+  const l = Math.hypot(foe[0] - c[0], foe[1] - c[1]) || 1, d = [(foe[0] - c[0]) / l, (foe[1] - c[1]) / l], q = [-d[1], d[0]], e = 26 / s;
+  const pts = boxes.slice().sort((a, b) => a[0] * q[0] + a[1] * q[1] - b[0] * q[0] - b[1] * q[1]).map((p) => [p[0] + d[0] * 22 / s, p[1] + d[1] * 22 / s]);
+  const a = pts[0], b = pts[pts.length - 1]; pts.splice(0, 1, [a[0] - q[0] * e, a[1] - q[1] * e]);
+  if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
+  let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const n = Math.max(8, Math.min(33, Math.round(28 * L * s / 320))), span = n >= 26 ? 0.55 : Math.max(0.2, n / 50);
+  BW.musketVolley(pts, t0, span, n, o); };
 // "when the fighting began": the first shots at the edge of the woods (Ewell on the turnpike against the red column; auto-aim)
-BW.musketVolley([[1092, 1364], [1100, 1358]], T_FIGHT + 0.1, 0.5, 28, { seed: 13, shake: ["u2"] });
+VFRONT([[1084, 1368]], [1132, 1350], T_FIGHT + 0.1, { seed: 13, shake: ["u2"] });   // Ewell's box e1 alone (halted since T_LEEM + 0.8): a short line
 BW.hit("u2", T_FIGHT + 0.5, { from: [1084, 1368], at: [1132, 1350], marks: 1, until: END + 1 });
 // "Longstreet's corps was still more than thirty miles away": two blue boxes far west (near Gordonsville), his banner, the long trace to the woods
 UNIT("l1", "allies", [914, 1524], "infantry", { ech: "XX", t: T_CORPS + 0.05 });
@@ -80,6 +92,6 @@ PLACE_LABEL("30+ miles", [1046, 1478], T_30 + 0.4, { dx: 46, dy: 12, size: 28, r
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.legend(T_GRANT + 1.2, END + 1, [{ name: "Confederates", sub: "Lee's army", color: "#2c57b7" }, { name: "Union", sub: "Grant's army", color: "#bc2528" }]);
 BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);
-BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 2.28, wind: [-30, -12] }) });
+BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 2.22, wind: [-30, -12] }) });
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32], { show: true });
 }

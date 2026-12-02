@@ -35,17 +35,30 @@ BANNER("longstreet", "James Longstreet", "sc", [WX(868) - 90, 872], T_LS + 0.1, 
 // the red waves: out of the town, across the plain, stopped ~45 px short of the wall
 const WAVES = [["a", 0.2, [T_DEF - 0.2, T_DEF + 1.1], T_13 + 0.6], ["b", T_FXB - 0.6, [T_3R, T_3R + 1.3], T_WALL + 0.4], ["c", T_WALL - 0.2, [T_14 + 0.2, T_14 + 1.4], T_NOT + 0.4]];
 const ST = [[1482, 812], [1494, 848], [1500, 884]];
+// VOLLEY FRONT (critic A on the pilot: our smoke read 4-5x r22's size): every volley runs along the WHOLE front of the boxes that fire it,
+//   from where they stand at the shot time: the line joins their muzzle edges (the side facing `foe`, ~22 screen px ahead of the box
+//   centres) and runs out to the outer box edges (26 screen px); r22 density = 28 shots per ~320 screen px (8 min for one box); the span keeps
+//   ~50 shots/s so the flashes stay <= 2 frames apart (flash-sync gate). Content only (positions, times, counts).
+const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.length, c = boxes.reduce((a, p) => [a[0] + p[0] / m, a[1] + p[1] / m], [0, 0]);
+  const l = Math.hypot(foe[0] - c[0], foe[1] - c[1]) || 1, d = [(foe[0] - c[0]) / l, (foe[1] - c[1]) / l], q = [-d[1], d[0]], e = 26 / s;
+  const pts = boxes.slice().sort((a, b) => a[0] * q[0] + a[1] * q[1] - b[0] * q[0] - b[1] * q[1]).map((p) => [p[0] + d[0] * 22 / s, p[1] + d[1] * 22 / s]);
+  const a = pts[0], b = pts[pts.length - 1]; pts.splice(0, 1, [a[0] - q[0] * e, a[1] - q[1] * e]);
+  if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
+  let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const n = Math.max(8, Math.min(33, Math.round(28 * L * s / 320))), span = n >= 26 ? 0.55 : Math.max(0.2, n / 50);
+  BW.musketVolley(pts, t0, span, n, o); };
 WAVES.forEach(([w, t0, [v1, v2], tr], k) => { const ids = [0, 1, 2].map((i) => w + (i + 1));
-  ids.forEach((id, i) => { const p0 = ST[i], p1 = [WX(ROWY[i]) + 46 + (k === 1 ? 6 : 0), ROWY[i] + (k - 1) * 4];
+  const P1 = [];
+  ids.forEach((id, i) => { const p0 = ST[i], p1 = [WX(ROWY[i]) + 46 + (k === 1 ? 6 : 0), ROWY[i] + (k - 1) * 4]; P1.push(p1);
     UNIT(id, "british", p0, "infantry", { ech: "X", t: t0 > 0.3 ? t0 + i * 0.12 : 0 });
     march(id, [p0, p1], t0 + 0.3 + i * 0.12, v1 - t0 - 0.5, { dustSize: 18, dustOp: 0.3, trail: false });
     BW.hit(id, v1 + 0.35 + i * 0.08, { from: FRONT[i], at: p1, loss: 0.12, marks: 2, until: END + 1 });
     BW.hit(id, v2 + 0.35 + i * 0.08, { from: FRONT[i], at: p1, loss: 0.14, marks: 2, shaken: true, until: END + 1 });
     BW.rout(id, tr + i * 0.15, { dir: [0.9, -0.35], n: 4, seed: 60 + k * 3 + i }); });
   // the wall fires twice per wave (auto-aim at the nearest red box), the wave answers once
-  BW.musketVolley(FRONT.map((p) => [p[0] + 12, p[1]]), v1, 0.5, 28, { seed: 170 + k, shake: ids });
-  BW.musketVolley(ids.map((id, i) => [WX(ROWY[i]) + 40, ROWY[i]]), v1 + 0.4, 0.4, 24, { seed: 181 + k });
-  BW.musketVolley(FRONT.map((p) => [p[0] + 12, p[1]]), v2, 0.5, 28, { seed: 190 + k, shake: ids }); });
+  VFRONT(FRONT, [WX(868) + 120, 868], v1, { seed: 170 + k, shake: ids });   // the wall: the front rows b1-b3
+  VFRONT(P1, [WX(868) - 60, 868], v1 + 0.4, { seed: 181 + k });                // the wave answers from where it halted
+  VFRONT(FRONT, [WX(868) + 120, 868], v2, { seed: 190 + k, shake: ids }); });
 // labels and beats on their words
 PLACE_LABEL("Marye's Heights", PLACE("maryes_heights"), T_MH + 0.05, { dx: 0, dy: -120, size: 26 });
 [...FRONT.map((_, i) => "b" + (i + 1)), "s1", "s2"].forEach((id, i) => PULSE(B.units[id].el.querySelector(".blk"), T_3R + 0.1 + i * 0.1));

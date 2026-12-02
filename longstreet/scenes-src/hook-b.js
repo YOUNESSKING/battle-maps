@@ -2,24 +2,24 @@
 //   python3 kit/build_scene.py hook-b nva hook-4 hook-5 --borrow --inset manassas --inset chicka --inset wilderness
 //   (the insets only feed the full-frame layers: Manassas for the banner + cut 1, Chickamauga cut 2, the Wilderness cut 3)
 // Model: marion/scenes-src/test-bw-hook-b.js (hard cuts behind a black frame, name slam, three snap cuts, gold title). No cloud calls (lock v2).
-// hook-4 (the twist as action): hard cut to dark; "Seven months earlier": the plaque rolls BACK to January / 1862 (ticks); `nva` at night, the
-//   south edge (Richmond lies just off it): "in Richmond" a single warm house glow at the bottom edge + the place name; "three of his children":
-//   stamp THREE (cream on dark, hit); "in about a week": the glow sinks to an ember. "Now he stood": hard cut, day, the Manassas field (layer):
-//   Jackson's line behind the grade, the dimmed wing on its right, the "?" banner; the plaque rolls forward to 29 August / 1862 (ticks).
+// hook-4 (new: ONE sentence, "Seven months earlier, in Richmond, scarlet fever had killed three of his children in about a week."): hard cut to dark;
+//   the plaque rolls BACK to January / 1862 (ticks); `nva` at night, the south edge (Richmond lies just off it): "in Richmond" a single warm house
+//   glow at the bottom edge + the place name; "three of his children": stamp THREE (cream on dark, hit); "in about a week": the glow sinks to an
+//   ember. "His name was": hard cut, day, the Manassas field (layer): Jackson's line, the dimmed wing, the "?" banner; the plaque back to 29 August.
 // hook-5: "James Longstreet": the "?" banner reveals Longstreet (BN.reveal, hit) + BW.goldSlam (map dimmed); the wing comes out of the woods
 //   (full colour). Three snap cuts (black frame, whoosh + hit):
 //   1 "He would wait" (Manassas layer): the blue mass sweeps east onto Chinn Ridge / Henry Hill, the red boxes rout; stamp THE WAIT
 //   2 "He would hit" (Chickamauga layer): a red box pulls out of the line at Brotherton (the gap), a blue column drives through it; stamp THE GAP
-//   3 "And in the Wilderness" (Wilderness layer): blue boxes along the unfinished railroad (ink trace), then wheel north into the red flank,
+//   3 "And in the Wilderness ... and then be shot by his own men" (Wilderness layer): blue boxes along the unfinished railroad (ink trace), then wheel north into the red flank,
 //     which rolls up; stamp THE HIDDEN ROAD
 //   gold title JAMES LONGSTREET / THREE GREATEST TACTICAL MOVES on "These are James Longstreet's three greatest tactical moves".
 {
 const H4 = "hook-4", H5 = "hook-5";
 const T_SEVEN = at(H4, "Seven months earlier"), T_RICH = at(H4, "in Richmond"), T_FEVER = at(H4, "scarlet fever"), T_THREE = at(H4, "three of his children"),
-  T_WEEK = at(H4, "in about a week"), T_NOW = at(H4, "Now he stood"), T_GAMBLE = at(H4, "the biggest gamble"), T_RUSH = at(H4, "would not be rushed");
-const T_NAME = at(H5, "His name was"), T_JL = at(H5, "James Longstreet"), T_WAIT = at(H5, "He would wait"), T_MAN = at(H5, "at Manassas"),
+  T_WEEK = at(H4, "in about a week");
+const T_NOW = at(H5, "His name was") - 0.03, T_NAME = T_NOW, T_JL = at(H5, "James Longstreet"), T_WAIT = at(H5, "He would wait"), T_MAN = at(H5, "at Manassas"),
   T_HIT = at(H5, "He would hit"), T_MIST = at(H5, "by mistake"), T_WILD = at(H5, "And in the Wilderness"), T_ROLL = at(H5, "roll up a whole Union corps"),
-  T_SHOT = at(H5, "minutes before"), T_THESE = at(H5, "These are"), T_JLS = at(H5, "James Longstreet's"), T_MOVES = at(H5, "three greatest tactical moves");
+  T_SHOT = at(H5, "be shot by his own men"), T_THESE = at(H5, "These are"), T_JLS = at(H5, "James Longstreet's"), T_MOVES = at(H5, "three greatest tactical moves");
 LIVING({ clouds: 0.1 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // camera (one timeline-driven path; every jump hidden by a black cut frame). nva px until T_NOW, then layer (manassas / chicka / wilderness) px
@@ -68,7 +68,7 @@ const TRACE = (pts, t, until, w = 4, draw = 1.0) => { const g = document.createE
 // ---------------------------------------------------------------------------------------------------------------------------------
 const PQ = BW.dateNow("29 AUGUST 1862");
 BW.date("JANUARY 1862", T_SEVEN + 0.12, null, true, { month: "1862", day: "January", note: "x" }); for (let k = 0; k < 5; k++) SFX("tick", T_SEVEN + 0.16 + k * 0.12);
-BW.date("29 AUGUST 1862", T_NOW + 0.1); for (let k = 0; k < 5; k++) SFX("tick", T_NOW + 0.14 + k * 0.12);
+BW.date("29 AUGUST 1862", T_NOW + 0.1);   // back to the story's present on the cut (no ticks: "His name was" is spoken here)
 tl.to(PQ, { autoAlpha: 0, duration: 0.15 }, T2 - 0.06);   // the snap cuts to 1863 / 1864 run without a date (no unspoken date on screen)
 // ---------------------------------------------------------------------------------------------------------------------------------
 // hook-4: the cut to dark, night on the south edge of Northern Virginia; Richmond's single glow; THREE
@@ -101,7 +101,6 @@ HW.forEach((p, i) => { UNITF("h" + i, "allies", p, "infantry", { ech: i === 0 ? 
 [[1745, 840], [1800, 700], [1905, 742]].forEach((p, i) => UNITF("r" + i, "british", p, "infantry", { ech: i === 2 ? "XX" : "X", t: T_NOW - 0.02, until: T1 - 0.01 }));
 SIDEFLAG("gb", [1960, 690], T_NOW - 0.02, T1 - 0.02);
 const BAN = BANNER("longstreet", "James Longstreet", "sc", BANP, T_NOW + 0.02, { myst: T_JL, mystName: "?", side: "nw", pop: 1.3, bright: 1.12, until: T1 - 0.02 });
-TRACE(RRM, T_GAMBLE, T_GAMBLE + 2.2, 4, 0.9);   // "the biggest gamble": the line Jackson held (the trap) traced once
 // ---------------------------------------------------------------------------------------------------------------------------------
 // hook-5: the name slam at the banner
 // ---------------------------------------------------------------------------------------------------------------------------------

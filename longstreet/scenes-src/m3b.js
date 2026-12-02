@@ -37,6 +37,18 @@ const R = (x) => { for (let i = 1; i < PR.length; i++) if (PR[i][0] >= x) { cons
 const NV = [0.678, 0.735];   // across the road (south) on the Tapp - Brock stretch
 const LP = (x, k) => { const p = R(x); return [p[0] + NV[0] * k, p[1] + NV[1] * k]; };
 const RSEG = (x0, x1, k = 0) => { const pts = [R(x0), ...PR.filter((q) => q[0] > x0 && q[0] < x1), R(x1)]; return pts.map((p) => [p[0] + NV[0] * k, p[1] + NV[1] * k]); };
+// VOLLEY FRONT (critic A on the pilot: our smoke read 4-5x r22's size): every volley runs along the WHOLE front of the boxes that fire it,
+//   from where they stand at the shot time: the line joins their muzzle edges (the side facing `foe`, ~22 screen px ahead of the box
+//   centres) and runs out to the outer box edges (26 screen px); r22 density = 28 shots per ~320 screen px (8 min for one box); the span keeps
+//   ~50 shots/s so the flashes stay <= 2 frames apart (flash-sync gate). Content only (positions, times, counts).
+const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.length, c = boxes.reduce((a, p) => [a[0] + p[0] / m, a[1] + p[1] / m], [0, 0]);
+  const l = Math.hypot(foe[0] - c[0], foe[1] - c[1]) || 1, d = [(foe[0] - c[0]) / l, (foe[1] - c[1]) / l], q = [-d[1], d[0]], e = 26 / s;
+  const pts = boxes.slice().sort((a, b) => a[0] * q[0] + a[1] * q[1] - b[0] * q[0] - b[1] * q[1]).map((p) => [p[0] + d[0] * 22 / s, p[1] + d[1] * 22 / s]);
+  const a = pts[0], b = pts[pts.length - 1]; pts.splice(0, 1, [a[0] - q[0] * e, a[1] - q[1] * e]);
+  if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
+  let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const n = Math.max(8, Math.min(33, Math.round(28 * L * s / 320))), span = n >= 26 ? 0.55 : Math.max(0.2, n / 50);
+  BW.musketVolley(pts, t0, span, n, o); };
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 (dawn): Hill's corps across the road (tired, not entrenched), Hancock's corps on the Brock Road
 const H0 = { h1: LP(1700, -30), h2: LP(1700, 0), h3: LP(1700, 30) };
@@ -48,15 +60,15 @@ BW.time(T_SIXTH + 0.05, { hands: "05:00", header: "6 MAY 1864" }); SFX("tick", T
 BANNER("hancock", "Winfield Hancock", "gb", "r2", T_HANC + 0.05, { side: "ne" });
 // "struck the tired Confederate lines on the Orange Plank Road": the red line advances west, fires, Hill's boxes are hit
 const RA = [-45, -15, 15, 45], RIDS = ["r1", "r2", "r3", "r4"];
-RIDS.forEach((id, i) => march(id, [R0[id], LP(1726, RA[i])], T_STRUCK + 0.05 + i * 0.08, 1.8, { trail: false, dustOp: 0.35 }));
-BW.musketVolley([LP(1714, -52), LP(1714, 52)], T_STRUCK + 1.7, 0.5, 28, { seed: 31, shake: ["h1", "h2", "h3"] });
+RIDS.forEach((id, i) => march(id, [R0[id], LP(1726, RA[i])], T_STRUCK + 0.05 + i * 0.08, 1.45, { trail: false, dustOp: 0.35 }));   // volley fix: halted before they fire
+VFRONT(RIDS.map((id, i) => LP(1726, RA[i])), LP(1700, 0), T_STRUCK + 1.75, { seed: 31, shake: ["h1", "h2", "h3"] });   // the whole red front r1-r4
 ["h1", "h2", "h3"].forEach((id, i) => BW.hit(id, T_STRUCK + 2.0 + i * 0.12, { from: R(1720), at: H0[id], loss: 0.1, marks: 2, until: T_CAME + 2 }));
 inkTrace(RSEG(1450, 1745), T_OPR + 0.05, T_TAPP - 0.2, 2.8);
 PLACE_LABEL("Orange Plank Road", R(1572), T_OPR + 0.1, { dx: -30, dy: -44, size: 30, rot: -43 });
 // "They broke, and ran back toward the Widow Tapp's field": Hill's boxes fall back to the farm; the red line follows up the road
 const HB = { h1: [1606, 790], h2: [1626, 826], h3: [1644, 866] };
 ["h1", "h2", "h3"].forEach((id, i) => march(id, [H0[id], HB[id]], T_BROKE + 0.1 + i * 0.1, 1.6, { trail: false, dustOp: 0.35 }));
-RIDS.forEach((id, i) => march(id, [LP(1726, RA[i]), LP(1672, RA[i])], T_BROKE + 0.5 + i * 0.08, T_BREAK - T_BROKE, { trail: false, dustOp: 0.3 }));
+RIDS.forEach((id, i) => march(id, [LP(1726, RA[i]), LP(1672, RA[i])], T_BROKE + 0.5 + i * 0.08, T_BREAK - T_BROKE - 0.8, { trail: false, dustOp: 0.3 }));   // volley fix: halted before the farm volley
 PLACE_LABEL("Widow Tapp's field", PLACE("tapp_field"), T_TAPP + 0.05, { dx: -110, dy: 20, size: 28 });
 // "where Lee himself stood with a few guns": Lee's HQ box + banner; a blue artillery box by the farm
 const LEE0 = [1556, 800];
@@ -64,7 +76,7 @@ UNIT("lee", "allies", LEE0, "cavalry", { ech: "", t: T_LEE - 0.1 });
 const LB = BANNER("lee", "Robert E. Lee", "sc", "lee", T_LEE + 0.05, { side: "nw", until: T_WOODS + 0.6 });
 UNIT("gn", "allies", [1550, 846], "artillery", { ech: "", t: T_GUNS + 0.05 });
 // "Lee's army was breaking": a second red volley at the farm
-BW.musketVolley([LP(1664, -50), LP(1664, 50)], T_BREAK + 0.1, 0.5, 28, { seed: 43, shake: ["h1", "h2", "h3"] });
+VFRONT(RIDS.map((id, i) => LP(1672, RA[i])), [1626, 826], T_BREAK + 0.1, { seed: 43, shake: ["h1", "h2", "h3"] });   // the whole red front r1-r4 at the farm
 ["h1", "h2", "h3"].forEach((id, i) => BW.hit(id, T_BREAK + 0.4 + i * 0.1, { from: R(1664), at: HB[id], loss: 0.08, until: T_CAME + 2 }));
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "at about six": the watch; "Longstreet's men came up the road at the double-quick": two columns from the west, both sides of the road
@@ -82,8 +94,8 @@ PULSE("f1", T_REF + 0.05, 1.22);
 march("lee", [LEE0, [1594, 786], [1624, 780]], T_LEAD - 0.1, 1.4, { trail: false, dustOp: 0.35 });
 march("lee", [[1624, 780], [1594, 786], LEE0], T_BACK + 0.05, 1.2, { trail: false, dustOp: 0.35 });
 // "Then they stopped Hancock in the woods": the blue line fires, every red box is hit and gives a step back east
-march("f1", [LP(1630, -22), LP(1640, -22)], T_STOP - 0.3, 0.5, { trail: false, dust: false });
-BW.musketVolley([LP(1642, -70), LP(1642, 70)], T_STOP + 0.05, 0.5, 28, { seed: 57, shake: RIDS });
+march("f1", [LP(1630, -22), LP(1640, -22)], T_STOP - 0.6, 0.5, { trail: false, dust: false });   // volley fix: the step ends before the volley
+VFRONT([LP(1640, -22), ...["f2", "k1", "k2"].map((id) => LP(1630, CE[id]))], LP(1672, 0), T_STOP + 0.05, { seed: 57, shake: RIDS });   // the whole blue front f1, f2, k1, k2
 RIDS.forEach((id, i) => { BW.hit(id, T_STOP + 0.35 + i * 0.1, { from: R(1640), at: LP(1672, RA[i]), loss: 0.1, marks: 2, until: END + 1 });
   B.move(id, T_STOP + 0.6 + i * 0.08, 0.8, ...LP(1684, RA[i])); });
 // ---------------------------------------------------------------------------------------------------------------------------------

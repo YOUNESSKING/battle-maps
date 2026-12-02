@@ -40,6 +40,18 @@ BW.dateNow("20 SEPTEMBER 1863");
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 const PULSE = (id, t, k = 1.25) => tl.fromTo(B.units[id].el.querySelector(".blk"), { scale: 1 }, { scale: k, duration: 0.22, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const tagOff = (id, t) => { const tg = B.units[id].el.querySelector(".tag"); if (tg) tl.to(tg, { autoAlpha: 0, duration: 0.4 }, t); };
+// VOLLEY FRONT (critic A on the pilot: our smoke read 4-5x r22's size): every volley runs along the WHOLE front of the boxes that fire it,
+//   from where they stand at the shot time: the line joins their muzzle edges (the side facing `foe`, ~22 screen px ahead of the box
+//   centres) and runs out to the outer box edges (26 screen px); r22 density = 28 shots per ~320 screen px (8 min for one box); the span keeps
+//   ~50 shots/s so the flashes stay <= 2 frames apart (flash-sync gate). Content only (positions, times, counts).
+const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.length, c = boxes.reduce((a, p) => [a[0] + p[0] / m, a[1] + p[1] / m], [0, 0]);
+  const l = Math.hypot(foe[0] - c[0], foe[1] - c[1]) || 1, d = [(foe[0] - c[0]) / l, (foe[1] - c[1]) / l], q = [-d[1], d[0]], e = 26 / s;
+  const pts = boxes.slice().sort((a, b) => a[0] * q[0] + a[1] * q[1] - b[0] * q[0] - b[1] * q[1]).map((p) => [p[0] + d[0] * 22 / s, p[1] + d[1] * 22 / s]);
+  const a = pts[0], b = pts[pts.length - 1]; pts.splice(0, 1, [a[0] - q[0] * e, a[1] - q[1] * e]);
+  if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
+  let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const n = Math.max(8, Math.min(33, Math.round(28 * L * s / 320))), span = n >= 26 ? 0.55 : Math.max(0.2, n / 50);
+  BW.musketVolley(pts, t0, span, n, o); };
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the Union line (frame 0), N -> S; Rosecrans's HQ at the Widow Glenn house
 const UL = { th1: [1309, 617], th2: [1313, 640], th3: [1309, 663], rey: [1301, 685], bra: [1296, 705], wood: [1291, 727], dav: [1286, 751], she: [1270, 778] };
@@ -59,7 +71,7 @@ UNIT("pk1", "allies", [1368, 606], "infantry", { ech: "XX", t: T_THOM + 0.5 });
 UNIT("pk2", "allies", [1372, 640], "infantry", { ech: "XX", t: T_THOM + 0.7 });
 march("pk1", [[1368, 606], [1350, 610]], T_THOM + 1.0, 1.4, { trail: false, dustOp: 0.35 });
 march("pk2", [[1372, 640], [1352, 644]], T_THOM + 1.1, 1.4, { trail: false, dustOp: 0.35 });
-BW.musketVolley([[1342, 602], [1344, 652]], T_LOGS + 0.5, 0.7, 33, { seed: 21, shake: ["th1", "th2"] });
+VFRONT([[1350, 610], [1352, 644]], [1311, 628], T_LOGS + 0.75, { seed: 21, shake: ["th1", "th2"] });   // pk1 + pk2 fire from where they halted (march ends T_THOM + 2.5)
 march("pk1", [[1350, 610], [1366, 606]], T_OW + 0.2, 1.4, { trail: false, dust: false });   // the attack breaks on the works, falls back
 march("pk2", [[1352, 644], [1370, 640]], T_OW + 0.3, 1.4, { trail: false, dust: false });
 PULSE("pk1", T_BRAGG + 0.05); PULSE("pk2", T_BRAGG + 0.15);
@@ -112,8 +124,8 @@ PLACE_LABEL("Brotherton", BROTH, T_BRO + 0.05, { dx: -92, dy: -16, size: 26 });
 // "At about ten past eleven": the watch; "Longstreet's column hit exactly there"
 BW.O.plaque.label(T_1110 + 0.05, "");
 BW.time(T_1110 + 0.05, { hands: "11:10", header: "20 SEPTEMBER 1863" }); SFX("tick", T_1110 + 0.15);
-CIDS.forEach((id, k) => march(id, [[COLX(k), CY], [COLX(k) - 38, CY + 1]], T_1110 + 0.9 + k * 0.04, T_HIT - T_1110 + 0.2, { trail: false, dustOp: 0.4 }));
-BW.musketVolley([[1292, 716], [1294, 738]], T_HIT + 0.3, 0.6, 28, { seed: 47, shake: ["bra", "dav"] });
+CIDS.forEach((id, k) => march(id, [[COLX(k), CY], [COLX(k) - 38, CY + 1]], T_1110 + 0.9 + k * 0.04, T_HIT - T_1110 - 0.8, { trail: false, dustOp: 0.4 }));   // volley fix: the head is in the gap before it fires
+VFRONT([[COLX(0) - 38, CY + 1]], [1250, CY], T_HIT + 0.3, { seed: 47, shake: ["bra", "dav"] });   // the column's head (c1) fires: one box = a short line
 BW.hit("bra", T_HIT + 0.65, { from: [1296, 724], at: UL.bra, loss: 0.1, marks: 2 });
 BW.hit("dav", T_HIT + 0.8, { from: [1296, 728], at: UL.dav, loss: 0.1, marks: 2 });
 // ---------------------------------------------------------------------------------------------------------------------------------

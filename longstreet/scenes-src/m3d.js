@@ -50,6 +50,18 @@ const R = (x) => ON(PR, x), NV = [0.678, 0.735], LP = (x, k) => { const p = R(x)
 const RSEG = (x0, x1, k = 0) => [R(x0), ...PR.filter((q) => q[0] > x0 && q[0] < x1), R(x1)].map((p) => [p[0] + NV[0] * k, p[1] + NV[1] * k]);
 const BRK = (() => { const BR = GD.bake.roads.find((r) => r.id === "brock").paths[0], i0 = BR.findIndex((q) => q[0] < 1900 && q[1] < 910 && q[1] > 600), seg = [];
   for (let i = i0; i < BR.length && BR[i][1] > 560 && BR[i][0] < 1900; i++) seg.push(BR[i]); return seg; })();
+// VOLLEY FRONT (critic A on the pilot: our smoke read 4-5x r22's size): every volley runs along the WHOLE front of the boxes that fire it,
+//   from where they stand at the shot time: the line joins their muzzle edges (the side facing `foe`, ~22 screen px ahead of the box
+//   centres) and runs out to the outer box edges (26 screen px); r22 density = 28 shots per ~320 screen px (8 min for one box); the span keeps
+//   ~50 shots/s so the flashes stay <= 2 frames apart (flash-sync gate). Content only (positions, times, counts).
+const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.length, c = boxes.reduce((a, p) => [a[0] + p[0] / m, a[1] + p[1] / m], [0, 0]);
+  const l = Math.hypot(foe[0] - c[0], foe[1] - c[1]) || 1, d = [(foe[0] - c[0]) / l, (foe[1] - c[1]) / l], q = [-d[1], d[0]], e = 26 / s;
+  const pts = boxes.slice().sort((a, b) => a[0] * q[0] + a[1] * q[1] - b[0] * q[0] - b[1] * q[1]).map((p) => [p[0] + d[0] * 22 / s, p[1] + d[1] * 22 / s]);
+  const a = pts[0], b = pts[pts.length - 1]; pts.splice(0, 1, [a[0] - q[0] * e, a[1] - q[1] * e]);
+  if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
+  let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const n = Math.max(8, Math.min(33, Math.round(28 * L * s / 320))), span = n >= 26 ? 0.55 : Math.max(0.2, n / 50);
+  BW.musketVolley(pts, t0, span, n, o); };
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 (as m3c ends)
 const RB = { r1: [1746, 650], r2: [1741, 692], r5: [1752, 736], r6: [1772, 780] };
@@ -76,7 +88,7 @@ march("jk", [LP(1612, -14), ...RSEG(1620, 1646, -14), JK1], T_JEN + 0.3, T_SMOKE
 // "In the smoke, men from his own side opened fire": Mahone's boxes face the road; ONE ragged volley at the riders
 ["k2", "s4"].forEach((id, i) => PULSE(id, T_OWN + 0.1 + i * 0.1, 1.18));
 const AIMR = (x, y) => [LS1[0] - 4 + (x - 1730) * 0.12, LS1[1] - 4];   // into the road at the riders (deliberate aim: the friendly-fire beat)
-BW.musketVolley([[1712, 800], [1748, 816]], T_FIRE + 0.05, 0.5, 28, { seed: 97, aim: AIMR, shake: ["ls", "jk"] });
+VFRONT([BL.k2, [1752, 826]], LS1, T_FIRE + 0.05, { seed: 97, aim: AIMR, shake: ["ls", "jk"] });   // Mahone's k2 + s4 (s4 halted since T_RODE + 1.7), the deliberate aim kept
 BW.hit("ls", T_FIRE + 0.4, { from: [1730, 808], at: LS1, loss: 0.08, marks: 1, until: T_WITHOUT + 1 });
 [0, 1, 2].forEach((i) => tl.fromTo(LSB, { x: 0 }, { x: i % 2 ? -5 : 5, duration: 0.06, yoyo: true, repeat: 1, ease: "none", immediateRender: false }, T_FIRE + 0.4 + i * 0.13));
 // "A bullet went through Longstreet's throat and into his shoulder": stamp (spoken words), the banner dips
@@ -103,7 +115,7 @@ BIDS.slice(0, 4).forEach((id) => tl.fromTo(B.units[id].el.querySelector(".blk"),
 const LEEB = BANNER("lee", "Robert E. Lee", "sc", "f2", T_STRUCK + 0.05, { side: "nw", until: T_COST - 0.2 });
 const AT = { f2: [1712, 664], f1: [1708, 704], k1: [1720, 748], k2: [1738, 794] }, AF = { f1: LP(1684, -36), f2: BL.f2, k1: LP(1684, 36), k2: BL.k2 };
 ["f2", "f1", "k1", "k2"].forEach((id, i) => march(id, [AF[id], AT[id]], T_STRUCK + 0.2 + i * 0.08, 1.4, { trail: false, dustOp: 0.45 }));
-BW.musketVolley([[1734, 640], [1762, 790]], T_STRUCK + 1.5, 0.5, 28, { seed: 113, shake: ["f1", "f2", "k1", "k2"] });
+VFRONT(["r1", "r2", "r5", "r6"].map((id) => RB[id]), [1700, 720], T_STRUCK + 1.5, { seed: 113, shake: ["f1", "f2", "k1", "k2"] });   // the whole Brock Road line r1-r6 (static) fires into the attack
 ["f2", "f1", "k1", "k2"].forEach((id, i) => BW.hit(id, T_STRUCK + 1.8 + i * 0.1, { from: [1748, 716], at: AT[id], loss: 0.1, marks: 2, until: T_COST + 2 }));
 BW.rout("f1", T_THROWN + 0.05, { dir: [-0.8, 0.6], n: 4 });
 BW.rout("k1", T_THROWN + 0.2, { dir: [-0.8, 0.6], n: 4 });

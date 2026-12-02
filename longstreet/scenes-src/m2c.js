@@ -44,6 +44,18 @@ const RING = (p, r0, r1, t, dur, until, col = "#e0473f") => { const c = document
   c.style.filter = "drop-shadow(0 0 3px rgba(0,0,0,.8))"; OVL.appendChild(c); onCam((s) => c.setAttribute("stroke-width", (3.2 / s).toFixed(3)));
   tl.to(c, { opacity: 0.95, duration: 0.3 }, t); tl.fromTo(c, { attr: { r: r0 } }, { attr: { r: r1 }, duration: dur, ease: "power2.inOut", immediateRender: false }, t);
   if (until != null) tl.to(c, { opacity: 0, duration: 0.5 }, until); return c; };
+// VOLLEY FRONT (critic A on the pilot: our smoke read 4-5x r22's size): every volley runs along the WHOLE front of the boxes that fire it,
+//   from where they stand at the shot time: the line joins their muzzle edges (the side facing `foe`, ~22 screen px ahead of the box
+//   centres) and runs out to the outer box edges (26 screen px); r22 density = 28 shots per ~320 screen px (8 min for one box); the span keeps
+//   ~50 shots/s so the flashes stay <= 2 frames apart (flash-sync gate). Content only (positions, times, counts).
+const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.length, c = boxes.reduce((a, p) => [a[0] + p[0] / m, a[1] + p[1] / m], [0, 0]);
+  const l = Math.hypot(foe[0] - c[0], foe[1] - c[1]) || 1, d = [(foe[0] - c[0]) / l, (foe[1] - c[1]) / l], q = [-d[1], d[0]], e = 26 / s;
+  const pts = boxes.slice().sort((a, b) => a[0] * q[0] + a[1] * q[1] - b[0] * q[0] - b[1] * q[1]).map((p) => [p[0] + d[0] * 22 / s, p[1] + d[1] * 22 / s]);
+  const a = pts[0], b = pts[pts.length - 1]; pts.splice(0, 1, [a[0] - q[0] * e, a[1] - q[1] * e]);
+  if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
+  let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const n = Math.max(8, Math.min(33, Math.round(28 * L * s / 320))), span = n >= 26 ? 0.55 : Math.max(0.2, n / 50);
+  BW.musketVolley(pts, t0, span, n, o); };
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 (as m2b ends): the Union line, Rosecrans's HQ, the blue column in the gap
 const UL = { th1: [1309, 617], th2: [1313, 640], th3: [1309, 663], rey: [1301, 685], wood: [1266, 684], bra: [1296, 705], dav: [1286, 751], she: [1270, 778] };
@@ -57,9 +69,10 @@ CIDS.forEach((id, k) => UNIT(id, "allies", C0(k), "infantry", { ech: "X", name: 
 BANNER("longstreet", "James Longstreet", "sc", [1506, 712], 0, { side: "up", until: T_HOODM - 0.1 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // m2-4: "Bushrod Johnson's men went through the gap first"
-march("c1", [C0(0), [1272, 724], [1240, 724]], T_JOHN + 0.1, 2.9, { trail: false, dustOp: 0.45 });
+march("c1", [C0(0), [1280, 724]], T_JOHN + 0.1, 1.5, { trail: false, dustOp: 0.45 });   // volley fix: the head halts in the gap, fires both ways, goes on
+march("c1", [[1280, 724], [1240, 724]], T_THRU + 0.85, 1.6, { trail: false, dustOp: 0.45 });
 march("c2", [C0(1), [1292, 728], [1270, 742], [1258, 750]], T_JOHN + 0.4, 3.4, { trail: false, dustOp: 0.45 });
-BW.musketVolley([[1284, 716], [1286, 738]], T_THRU + 0.2, 0.7, 33, { seed: 61, shake: ["dav", "bra"] });
+VFRONT([[1280, 724]], [1240, 724], T_THRU + 0.2, { seed: 61, shake: ["dav", "bra"] });   // c1 alone (one box: a short line across it, auto-aim at Davis / Brannan)
 BW.hit("dav", T_THRU + 0.55, { from: [1286, 728], at: UL.dav, loss: 0.12, marks: 2, until: T_BROKE });
 BW.hit("bra", T_THRU + 0.7, { from: [1286, 720], at: UL.bra, loss: 0.1, marks: 2, until: T_BROKE });
 tl.to(B.units.c1.el.querySelector(".tag"), { autoAlpha: 0, duration: 0.4 }, T_APART + 0.6);
@@ -68,7 +81,7 @@ const HB = BANNER("hood", "John Bell Hood", "sc", "c4", T_HOODM + 0.05, { side: 
 march("c3", [C0(2), [1300, 722], [1272, 708]], T_HOODM + 0.1, 3.0, { trail: false, dustOp: 0.45 });
 march("c4", [C0(3), [1310, 736], [1298, 748]], T_HOODM + 0.4, 3.2, { trail: false, dustOp: 0.45 });
 [4, 5, 6, 7].forEach((k) => march(CIDS[k], [C0(k), [C0(k)[0] - 66, CY]], T_HOODM + 0.8 + (k - 4) * 0.15, 3.4, { trail: false, dustOp: 0.35 }));
-BW.musketVolley([[1250, 734], [1252, 756]], T_APART - 0.1, 0.7, 33, { seed: 73, shake: ["she", "dav"] });
+VFRONT([[1258, 750]], [1280, 770], T_APART - 0.1, { seed: 73, shake: ["she", "dav"] });   // c2 alone, halted at [1258, 750] since T_JOHN + 3.8
 // "The Union right fell apart": Davis breaks (rout), Sheridan is hit; the ground taken (FORM 1)
 BW.hit("she", T_APART + 0.3, { from: [1250, 750], at: UL.she, loss: 0.12, marks: 2, until: T_BROKE + 1 });
 BW.rout("dav", T_APART + 0.6, { dir: [-0.75, -0.65], n: 4 });
@@ -92,7 +105,7 @@ PLACE_LABEL("Snodgrass Hill", SNOD, T_SNOD + 0.05, { dx: -205, dy: -30, size: 26
 focus([SNOD[0] - 2, SNOD[1] + 2], 36, T_SNOD, T_DARK + 1.0);
 march("c1", [[1240, 724], [1224, 692]], T_THOM - 0.4, 1.6, { trail: false, dustOp: 0.35 });
 march("c3", [[1272, 708], [1252, 688]], T_THOM - 0.2, 1.6, { trail: false, dustOp: 0.35 });
-BW.musketVolley([[1216, 684], [1258, 680]], T_SNOD + 0.6, 0.8, 38, { seed: 83, shake: ["bra", "wood"] });
+VFRONT([[1224, 692], [1252, 688]], [1226, 656], T_SNOD + 0.6, { seed: 83, shake: ["bra", "wood"] });   // c1 + c3 (halted since T_THOM + 1.4) fire up the ridge
 BW.hit("bra", T_SNOD + 1.0, { from: [1224, 690], at: [1214, 662], loss: 0.08, marks: 2, until: T_UL + 1 });
 BW.hit("wood", T_SNOD + 1.2, { from: [1252, 688], at: [1238, 654], loss: 0.08, marks: 2, until: T_UL + 1 });
 march("c1", [[1224, 692], [1218, 708]], T_HELD + 0.3, 1.2, { trail: false, dust: false });   // the attack falls back: the ridge holds
@@ -127,6 +140,6 @@ const ARMIES = [{ name: "Confederates", sub: "Longstreet's wing", color: "#2c57b
 BW.legend(0, T_UL - 0.2, ARMIES);
 BW.legend(T_BUT + 0.4, END + 1, ARMIES);
 BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);
-BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 2.9, wind: [-40, -14] }) });
+BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 3.0, wind: [-40, -14] }) });
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 30, 50], { show: true });
 }
