@@ -33,7 +33,7 @@ Pairing (0c item 2): title A states the result ("waited and won"); the thumbnail
 ## Thumbnails (1280x720 JPG)
 | File | Recipe | What it shows | Fits |
 |---|---|---|---|
-| `thumb_A.jpg` (MAIN) | Back Door (published Grant look) | vidIQ painted aerial of the Second Manassas field (no people), our BLUE (Confederate) and RED (Union) unit blocks, one grungy sweep arrow to HENRY HILL, tags HENRY HILL + POPE'S ARMY, sepia Longstreet right, red brush band HE WAITED. | A, C (B ok) |
+| `thumb_A.jpg` (MAIN) | Back Door (published Grant look) | vidIQ painted aerial of the Second Manassas field (no people), our BLUE (Confederate) and RED (Union) unit blocks, one grungy sweep arrow from the blue wing round the red flank to HENRY HILL, tags HENRY HILL + POPE'S ARMY, sepia Longstreet right, red brush band HE WAITED. | A, C (B ok) |
 | `thumb_B.jpg` (Test & Compare) | Grand Maneuver | navy map, colour Longstreet left, HE WAITED. + "THEN 25,000 MEN STRUCK", red wax seal with crossed sabres at THOROUGHFARE GAP, one glowing blue arrow to a painted farmhouse on HENRY HILL | A, C |
 `thumb_sheet.jpg`: both, with a 168x94 feed row and 360x202 sidebar row next to the published references and four competitor thumbnails. Critics: `THUMB_CRITICS.md`. Code: `tools/make_thumb_backdoor.py`, `tools/make_thumb_v10.py`, `tools/make_thumb_sheet_ls.py`.
 No flags on either (period rule; the Confederate battle flag is on both competitor thumbnails). The face is a vidIQ oil repaint of the war-time photograph (`assets/media/arch_longstreet_b.jpg`), cut with rembg (isnet), 2 px matte.
