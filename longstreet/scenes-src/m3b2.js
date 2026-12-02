@@ -55,33 +55,24 @@ BIDS.forEach((id, i) => PULSE(id, T_MEN + 0.1 + i * 0.08));
 focus(R(1684), 74, T_ROAD + 0.05, T_ROAD + 3.4);
 RIDS.forEach((id, i) => PULSE(id, T_ROAD + 0.3 + i * 0.08, 1.15));
 // ---------------------------------------------------------------------------------------------------------------------------------
-// the decision card on "put yourself in Longstreet's place"; A / B on their own words; 3 ticks on "Tell us in the comments"; NO reveal
-// (that is m3c's railroad move): the default option tweens, the reveal and the kit's own fade-out (all set after END) are removed,
-// and the card + its dim fade out over the last 0.4 s (m3c opens on the clear map)
-const DC = E.decide({ sub: "THE WILDERNESS · 6 MAY 1864", a: "KEEP ATTACKING UP THE ROAD", b: "FIND ANOTHER WAY AROUND", real: 1, t: T_PUT - 0.1, tCount: T_TELL + 0.2, tReveal: END + 0.5, until: END + 0.5 });
-{ const os = [DC.querySelector(".o0"), DC.querySelector(".o1")], back = DC.previousElementSibling;
-  os.forEach((o) => tl.getTweensOf(o).filter((tw) => tw.startTime() < T_PUT + 1.5 || tw.startTime() > END - 0.01).forEach((tw) => tw.kill()));
-  [DC, back].forEach((el) => tl.getTweensOf(el).filter((tw) => tw.startTime() > END - 0.01).forEach((tw) => tw.kill()));
-  window.SFX_CUES = (window.SFX_CUES || []).filter((c) => c[1] < END - 0.05); document.documentElement.setAttribute("data-sfx", JSON.stringify(window.SFX_CUES));
-  gsap.set(os, { autoAlpha: 0 });
-  tl.fromTo(os[0], { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.4, immediateRender: false }, T_A + 0.1); SFX("tick", T_A + 0.15);
-  tl.fromTo(os[1], { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.4, immediateRender: false }, T_B + 0.1); SFX("tick", T_B + 0.15);
-  // nothing before its word: OR with option B, the comments line on "Tell us in the comments"
-  const orx = os[0].nextElementSibling, cd = DC.querySelector(".cd"); gsap.set([orx, cd], { autoAlpha: 0 });
-  tl.fromTo(orx, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_B);
-  tl.fromTo(cd, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.35, immediateRender: false }, T_TELL + 0.02);
-  back.style.background = "rgba(6,8,12,0.64)";   // the woods, the red line on the road and the focus light read under the card
-  tl.to([DC, back], { autoAlpha: 0, duration: 0.4 }, END - 0.4); }
+// the decision card (the locked overlay's GM-styled BW.O.engage.decide; silent, so the kit SFX are added here) on "put yourself in Longstreet's
+// place"; A / B on their own words (OR with B); the comments line + 3 ticks on "Tell us in the comments"; NO reveal (that is m3c's railroad
+// move); until: null (no kit fade-out), the card + its dim fade out over the last 0.4 s (m3c opens on the clear map). The watch (HUD layer)
+// stays above the dim.
+BW.O.engage.decide({ sub: "THE WILDERNESS · 6 MAY 1864", a: "KEEP ATTACKING UP THE ROAD", b: "FIND ANOTHER WAY AROUND", real: 1, t: T_PUT - 0.1,
+  tA: T_A + 0.1, tB: T_B + 0.1, tNote: T_TELL + 0.02, tCount: T_TELL + 0.2, until: null, dim: 0.9 });
+const DC = [...BW.O.root.querySelectorAll(".eng-dec")].pop(), DIM = [...BW.O.root.querySelectorAll(".dim")].pop();
+SFX("hit", T_PUT - 0.05); SFX("tick", T_A + 0.15); SFX("tick", T_B + 0.15); [0, 1, 2].forEach((k) => SFX("tick", T_TELL + 0.2 + k * 0.8));
+tl.to([DC, DIM], { autoAlpha: 0, duration: 0.4 }, END - 0.4);
 // "his corps still holds the road": a soft warm light on the red line across the road, above the card's dim (below the card), following the camera
-{ const back = DC.previousElementSibling, Q = R(1684), F = document.createElement("div"), t0 = T_ROAD + 0.05, t1 = T_ROAD + 3.6;
+{ const Q = R(1684), F = document.createElement("div"), t0 = T_ROAD + 0.05, t1 = T_ROAD + 3.6;
   F.style.cssText = "position:absolute;left:0;top:0;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;"
     + "background:radial-gradient(circle,rgba(255,236,190,.28) 0%,rgba(255,220,160,.16) 38%,rgba(255,200,130,.06) 62%,rgba(255,200,130,0) 72%)";
-  SCN.insertBefore(F, DC); const SP = (t) => { const [cx, cy, cs] = CAM_AT(t); return { x: 960 + (Q[0] - cx) * cs, y: 540 + (Q[1] - cy) * cs }; };
+  DIM.after(F); const SP = (t) => { const [cx, cy, cs] = CAM_AT(t); return { x: 960 + (Q[0] - cx) * cs, y: 540 + (Q[1] - cy) * cs }; };
   gsap.set(F, { autoAlpha: 0, ...SP(t0) });
   tl.fromTo(F, { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.7, ease: "power2.out", immediateRender: false }, t0);
   for (let k = 1; k <= 8; k++) { const a = t0 + (t1 - t0) * (k - 1) / 8, b = t0 + (t1 - t0) * k / 8; tl.fromTo(F, SP(a), { ...SP(b), duration: b - a, ease: "none", immediateRender: false }, a); }
   tl.to(F, { autoAlpha: 0, duration: 0.8 }, t1 - 0.8); }
-SCN.insertBefore(document.getElementById("bw-host"), document.getElementById("credit"));   // the watch plaque stays above the card's dim layer (as m2a lifts the date)
 PULSE("ls", T_PUT + 0.3, 1.2);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // THE ARMIES as m3b ends, on screen at frame 0; it steps out for the card (m3c fades it back in)

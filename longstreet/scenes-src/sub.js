@@ -5,7 +5,7 @@
 //   south of Culpeper, the Union army in red boxes north of it (quiet: the boxes shift a little). "Longstreet was on a train": a blue train box
 //   (wheel) drops at Orange with Longstreet's banner; "heading for the other end of the Confederacy": it runs south-west down the railroad past
 //   to Gordonsville, a thin blue arrow points on south-west off the map edge; "a field you have never seen": the light on the empty south-west edge;
-//   E.subscribe on the subscribing clause.
+//   the subscribe button (BW.O.engage.subscribe, GM overlay) on the subscribing clause.
 {
 const P = "sub";
 const T_LS = at(P, "Longstreet was on a train"), T_TRAIN = at(P, "on a train"), T_HEAD = at(P, "heading for the other end"), T_CONF = at(P, "of the Confederacy"),
@@ -26,6 +26,7 @@ march("tr", [[OR[0] + 26, OR[1] - 30], OR, [(OR[0] + GO[0]) / 2, (OR[1] + GO[1])
 arw({ pts: [[GO[0] - 4, GO[1] + 14], SW, OFF], side: "carth", t: T_CONF + 0.2, dur: 1.0, width: AW(1.22, 9) });
 focus(GO, 120, T_NEVER + 0.1, T_MORN + 1.2);
 // subscribe bridge (1b): the button on the subscribing clause
-E.subscribe(T_SUBS - 0.35, END - 0.1);
+{ const t = T_SUBS - 0.35; BW.O.engage.subscribe(t, END - 0.1);   // the locked overlay's GM-styled button (silent): the old card's kit ticks (click + bell)
+  [1.28, 1.6, 1.85].forEach((d) => SFX("tick", t + d)); }
 BW.tilt([[0, 6, 1.05], [END, 6.3, 1.052]]);
 }

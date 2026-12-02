@@ -8,7 +8,7 @@
 //   end-1 frame 0: the calm wide map, Longstreet's banner, the plaque OCTOBER 1864 (as m3d ends). "Ulysses Grant": Grant's banner beside his
 //   (the friendship pay-off); "never forgave him": Grant's banner steps away, Longstreet's stands alone; "nineteen oh four": plaque 1904, his
 //   banner dips; "Wait for the mistake. Hit one point. Find the hidden road.": the method card THE LONGSTREET METHOD lights 1-2-3 on the words.
-//   end-2: E.final (the three numbered cards on "One", "Two", "three"; "1, 2 OR 3?" on "Tell us in the comments"); the cards are gone by ~619 s
+//   end-2: BW.O.engage.final (the three numbered cards on "One", "Two", "three"; "1, 2 OR 3?" on "Tell us in the comments"); the cards are gone by ~619 s
 //   (scene ~29.9 s; "Tell us" is spoken at ~618.1 s): the last stretch keeps the map clean for the YouTube end screen (only the corner subscribe button, on "Subscribe").
 {
 const P1 = "end-1", P2 = "end-2";
@@ -37,15 +37,15 @@ tl.to(LSB, { autoAlpha: 0, duration: 0.8 }, T_SO - 0.4);
 GG.METHOD = ["WAIT FOR THE MISTAKE", "HIT ONE POINT", "FIND THE HIDDEN ROAD"]; GG.METHOD_TITLE = "THE LONGSTREET METHOD";
 { const MC = GG.method(3, T_S1 - 0.2, T_SO - 0.2, [T_S1 - 0.05, T_S2 - 0.05, T_S3 - 0.05]); MC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; MC.style.top = "210px"; }
 // ---------------------------------------------------------------------------------------------------------------------------------
-// end-2: the final question (E.final): the numbered cards on the spoken numbers; gone by ~618 s; corner subscribe on "Subscribe"
-const EF = E.final({ moves: [["THE WAIT", "1862"], ["THE GAP", "1863"], ["THE HIDDEN ROAD", "1864"]], tShow: T_SO - 0.1,
-  tNums: [T_ONE, T_TWO, T_THREE], tAsk: T_TELL - 0.1, tFamily: T_WHICH - 0.2, tSub: T_SUB - 0.3, until: END - 0.2 });
-EF.querySelector(".fam").innerHTML = `TELL US WHICH COMMANDER WE SHOULD COVER NEXT`;
-EF.querySelector(".q").textContent = "WHICH WAS LONGSTREET'S GREATEST MOVE?"; EF.querySelector(".q").style.fontSize = "60px";
-{ const hd = EF.firstElementChild; gsap.set(hd, { autoAlpha: 0 }); tl.set(hd, { autoAlpha: 0 }, 0); tl.fromTo(hd, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_TELL); hd.style.fontSize = "40px"; }
-EF.querySelector(".ans").style.fontSize = "70px"; EF.querySelector(".fam").style.fontSize = "40px";
-const EBACK = EF.previousElementSibling;
-tl.to([EF, EBACK], { autoAlpha: 0, duration: 0.6 }, T_CLEAN);
-window.SFX_CUES = (window.SFX_CUES || []).filter(([k]) => !String(k).startsWith("ref:")); document.documentElement.setAttribute("data-sfx", JSON.stringify(window.SFX_CUES));
+// end-2: the final question (the locked overlay's GM-styled BW.O.engage.final; silent, so the old card's kit SFX are added here): the numbered
+// cards on the spoken numbers, "1, 2 OR 3?" + the comments line on "Tell us in the comments", the next-commander line on its words; the
+// cards + dim leave at T_CLEAN (clean map for the end screen); the corner subscribe on "Subscribe" stays to the end
+BW.O.engage.final({ moves: [["THE WAIT", "1862"], ["THE GAP", "1863"], ["THE HIDDEN ROAD", "1864"]], tShow: T_SO - 0.1, tNums: [T_ONE, T_TWO, T_THREE],
+  q: "WHICH WAS HIS GREATEST MOVE?", ask: "1, 2 OR 3?", tAsk: T_TELL - 0.1, extra: "TELL US WHICH COMMANDER WE SHOULD COVER NEXT", tExtra: T_WHICH - 0.2,
+  tSub: T_SUB - 0.3, subUntil: END + 1, until: T_CLEAN });
+{ const EF = [...BW.O.root.querySelectorAll(".eng-fin")].pop(), hd = EF.querySelector(".sb");   // "TELL US IN THE COMMENTS" only on its words
+  gsap.set(hd, { autoAlpha: 0 }); tl.fromTo(hd, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_TELL); }
+[T_ONE, T_TWO, T_THREE].forEach((t) => SFX("hit", t)); SFX("hit", T_TELL - 0.1);
+[1.28, 1.6, 1.85].forEach((d) => SFX("tick", T_SUB - 0.3 + d));
 BW.tilt([[0, 6, 1.05], [END, 6.3, 1.052]]);
 }
