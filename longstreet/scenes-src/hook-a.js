@@ -109,7 +109,7 @@ const RRoff = (f0, f1) => sub(RRM, f0, f1, 10).map((q) => [q[0] + NW[0] * 30, q[
 const DUST = { dustSize: 4.5, dustOp: 0.45 };            // map px: ~60 screen px at the landed scale (nva px x 13.6)
 JP.forEach((p, i) => { const s0 = [1270 - 75 * i, 795 + 8 * i], fEnd = [0.14, 0.38, 0.62, 0.86][i];
   UNITF("j" + i, "allies", PP(...s0), "infantry", { ech: i === 1 ? "XX" : "X", t: TJ + 0.08 * i });
-  march("j" + i, [PP(...s0), ...RRoff(1.0, fEnd).map((q) => PP(...q)), PP(...p)], TJ + 0.15 + 0.08 * i, T_MAN - TJ - 0.1, { ...DUST, trail: i === 0 }); });
+  march("j" + i, [PP(...s0), ...RRoff(1.0, fEnd).map((q) => PP(...q)), PP(...p)], TJ + 0.15 + 0.08 * i, T_MAN - TJ - 0.1, { ...DUST, trail: false }); });
 const RED = [[1830, 715], [1800, 830], [1870, 900], [1960, 760], [1810, 640]];   // the Union army east and south-east of the grade (manassas px)
 RED.forEach((p, i) => UNITF("u" + i, "british", PP(...p), "infantry", { ech: i === 3 ? "XX" : "X", t: T_ENEMY + 0.08 * i }));
 SIDEFLAG("gb", PP(2020, 700), T_ENEMY + 0.2); SIDEFLAG("sc", PP(1500, 640), TJ + 0.5);
@@ -126,7 +126,7 @@ const CARD = (big, l1, l2) => `<div style="box-sizing:border-box;width:320px;min
   <div class="v" style="font-size:62px;line-height:1;letter-spacing:.04em;font-variant-numeric:lining-nums">${big}</div><div style="font-size:20px;letter-spacing:.2em;color:#2a4a8e;margin-top:6px">${l1}</div>${l2 ? `<div class="l2" style="font-size:18px;letter-spacing:.2em;color:#5A4F3A;margin-top:3px">${l2}</div>` : ""}</div>`;
 const TCARD_OFF = T_MOVED - 0.3;
 { const el = scr(CARD("0", "MEN", "HID IN THE WOODS"), "right:58px;top:63px;display:flex;justify-content:center;transform-origin:50% 30%;", T25C, null, { autoAlpha: 0 });
-  slam(el, T25C, { from: 1.35, shake: 4, until: TCARD_OFF });
+  slam(el, T25C, { from: 1.35, sfx: false, shake: false, until: TCARD_OFF });   // pilot 2: on its words, no slam hit (it masked "twenty-five")
   const l2 = el.querySelector(".l2"); gsap.set(l2, { autoAlpha: 0 }); tl.fromTo(l2, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, T_HID);
   const v = el.querySelector(".v"), st = { x: 0 };
   tl.fromTo(st, { x: 0 }, { x: 25000, duration: 0.9, ease: "power2.out", immediateRender: false, onUpdate: () => { v.textContent = (Math.round(st.x / 1000) * 1000).toLocaleString("en-US"); } }, T25C + 0.2);
@@ -147,22 +147,29 @@ const HM = [[1675, 772], [1662, 832], [1649, 892], [1636, 952]], HE = [[1765, 76
 HW.forEach((p, i) => { march("h" + i, [PP(...p), PP(...HM[i])], T_MOVED + 0.1, V1 - T_MOVED - 0.25, { ...DUST, trail: false });
   march("h" + i, [PP(...HM[i]), PP(...HE[i])], V1 + 0.9, V2 - V1 - 1.15, { ...DUST, trail: false }); });
 const MUZ = (L, dx) => [PP(L[0][0] + dx, L[0][1]), PP(L[L.length - 1][0] + dx, L[L.length - 1][1])];   // the muzzles: ~20 px ahead (east) of the halted boxes
-BW.musketVolley(MUZ(HM, 20), V1, 0.55, 28, { seed: 22, shake: ["u1", "u2"] });
-BW.musketVolley(MUZ(HE, 20), V2, 0.55, 28, { seed: 41, shake: ["u1", "u2", "u0"] });
+// N3: explicit aim at the red box in front of each muzzle (volley 2 pointed north along the line with auto-aim)
+const AIMR = (cands) => (x, y) => cands.map((c) => PP(...c)).reduce((b, q) => (Math.hypot(q[0] - x, q[1] - y) < Math.hypot(b[0] - x, b[1] - y) ? q : b));
+const AIM1 = AIMR([[1830, 715], [1800, 830], [1870, 900]]);
+// volley 1 opens from the CENTRE of the front (two opening shots there), then ripples out both ways: a fuller first frame
+{ const [A, Bp] = MUZ(HM, 20), C = [(A[0] + Bp[0]) / 2, (A[1] + Bp[1]) / 2];
+  BW.musketVolley([C, A], V1, 0.55, 14, { seed: 22, aim: AIM1, shake: ["u1", "u2"] });
+  BW.musketVolley([C, Bp], V1, 0.55, 14, { seed: 23, aim: AIM1 }); }
+BW.musketVolley(MUZ(HE, 20), V2, 0.55, 28, { seed: 41, aim: AIM1, shake: ["u1", "u2", "u0"] });
 // the red line in front of them: hit by volley 1, routed by volley 2; the rest fall back over the Stone Bridge toward Washington
 BW.hit("u1", V1 + 0.35, { from: PP(1670, 830), at: PP(1800, 830), loss: 0.12, marks: 2 });
 BW.hit("u2", V1 + 0.5, { from: PP(1650, 900), at: PP(1870, 900), loss: 0.12, marks: 2, shaken: true });
 // (no BW.rout / BW.wipe in this scene: at the nva 13x camera both left the whole world layer rasterised blurry from their pieces' animation on;
 //  bisected 2026-12-02 in local stills, also seen in the GPU pilot. Here the broken boxes are hit again, fall back and fade instead.)
-BW.hit("u1", V2 + 0.35, { from: PP(1760, 825), at: PP(1800, 830), loss: 0.15, marks: 2, shaken: true });
-BW.hit("u2", V2 + 0.5, { from: PP(1745, 885), at: PP(1870, 900), loss: 0.15, marks: 2, shaken: true });
+BW.hit("u1", V2 + 0.35, { from: PP(1760, 825), at: PP(1800, 830), loss: 0.15, marks: 0, shaken: true });   // N9: no marks (they read as stains in the haze)
+BW.hit("u2", V2 + 0.5, { from: PP(1745, 885), at: PP(1870, 900), loss: 0.15, marks: 0, shaken: true });
 B.move("u1", V2 + 0.8, 1.2, ...PP(1850, 800)); B.move("u2", V2 + 0.9, 1.2, ...PP(1925, 860));
 hideU(["u1", "u2"], V2 + 1.6);
 // "toward Washington": a thin red retreat trail east along the pike (Stone Bridge -> Centreville -> off the frame)
-const PIKE_E = [[1820, 752], [1936, 676], [2077, 632], [2208, 604], [2332, 580], [2460, 560]];   // manassas_bake road "pike"
-arw({ pts: PIKE_E.map((q) => PP(...q)), side: "rome", t: T_WASH, dur: 1.2, width: 9 / CH4[2] });
-[["u0", [1830, 715]], ["u3", [1960, 760]], ["u4", [1810, 640]]].forEach(([id, p], i) => {
-  march(id, [PP(...p), PP(1915 + 45 * i, 705 - 25 * i), PP(2050 + 85 * i, 650 - 25 * i)], T_RUN + 0.1 + 0.15 * i, Math.max(1.2, END - T_RUN - 0.5), { trail: false, dust: false }); });
+const PIKE_E = [[1820, 752], [1936, 676], [2077, 632], [2190, 608]];   // manassas_bake road "pike"; N7: ends on screen, before Centreville, so its head shows
+arw({ pts: PIKE_E.map((q) => PP(...q)), side: "rome", t: T_WASH, dur: 1.2, width: 4.5 / CH4[2] });
+// N7: three separate lanes (north / middle / south of the pike), the easternmost box leads: no box rides on another
+[["u4", [1810, 640], [1900, 615], [2010, 585]], ["u0", [1830, 715], [1930, 690], [2105, 650]], ["u3", [1960, 760], [2050, 705], [2200, 640]]].forEach(([id, p, m, e], i) => {
+  march(id, [PP(...p), PP(...m), PP(...e)], T_RUN + 0.1 + 0.15 * i, Math.max(1.2, END - T_RUN - 0.5), { trail: false, dust: false }); });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // BW: gun smoke (ONE preset: musket day; K = 1 / the camera scale at the volleys; wind direction only), tilt (r22's path)
 // ---------------------------------------------------------------------------------------------------------------------------------
