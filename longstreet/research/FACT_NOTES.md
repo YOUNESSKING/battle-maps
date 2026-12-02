@@ -81,18 +81,20 @@ Wilderness, wounding, life), GEO.json (OSM / NPS-tagged coordinates). ABT = Amer
 ## Packaging claims (titles + thumbnails; PACKAGING_GUIDE 0b item 2; details in youtube/youtube_metadata.md)
 | Claim (where) | Verdict | Source / FACT_NOTES row |
 |---|---|---|
-| "The General Who Waited and Won" (title A) | TRUE, figurative but literal in substance: he asked Lee to wait ("Longstreet said not yet", "Each time, Longstreet asked to wait"), then the counterattack broke Pope | Hook + Move 1 rows (ABT, NPS [V]; "more than once" is the safe wording [H]) |
-| "HE WAITED." (thumbnail A and B) | TRUE: the wing was on the field by ~noon 29 Aug and attacked ~4 PM 30 Aug (~28 h), hidden; Pope did not know | Hook row "Twenty-five thousand ... more than a day" [V ABT + NPS]; Move 1 rows |
+| "The General Who Smashed Pope at Second Manassas" (title A, changed 2026-12-02; old A "Waited and Won" dropped because it repeated the word) | TRUE: the ~4 PM 30 Aug counterattack broke Pope's left, Union ~14,500 lost vs Confederate ~7,400, Pope crossed Bull Run that night and was relieved within two weeks | Move 1 rows (ABT 14,462 / 7,387 [V]; NPS "largest simultaneous mass assault" [V]; Pope relieved 12 Sep [V]) |
+| "HE WAITED." (thumbnail A and B; title A no longer repeats it) | TRUE: the wing was on the field by ~noon 29 Aug and attacked ~4 PM 30 Aug (~28 h), hidden; Pope did not know | Hook row "Twenty-five thousand ... more than a day" [V ABT + NPS]; Move 1 rows |
 | "THEN 25,000 MEN STRUCK" (thumbnail B) | TRUE with the usual rounding: the counterattack was ~25,000-28,000 men; NPS: "largest simultaneous mass assault of the war" | Move 1 row ~4 PM [V] |
 | THOROUGHFARE GAP (seal, B) | TRUE: Longstreet's wing marched through the gap on 28 Aug | Move 1 row [V/S] |
-| HENRY HILL (tag A, label B) | TRUE: the counterattack drove Pope's left over Chinn Ridge toward Henry Hill, where a Union rearguard held until dark | Move 1 rows [S] |
-| POPE'S ARMY (tag A) | TRUE: John Pope commanded the Union Army of Virginia | Hook row (ABT [V]) |
+| STONE BRIDGE (payoff label, thumbnail B; replaces HENRY HILL) | TRUE: Pope's army crossed Bull Run at the Stone Bridge that night (30 Aug) and fell back toward Washington. We do NOT claim Henry Hill was taken: the Union rearguard held it until dark | Move 1 rows "Union rearguard on Henry Hill held until dark; Pope crossed Bull Run at the Stone Bridge that night" [S]; script m1-5 |
+| LONGSTREET tag (A, on the blue wing) | TRUE: the blue blocks are Longstreet's wing (Confederates BLUE in our films); positions schematic | Move 1 rows [V/S] |
+| A arrow: blue wing into the Union left flank | TRUE in direction and kind: the counterattack hit Pope's left (Chinn Ridge side) from the west; schematic | Move 1 rows (Reynolds had been moved from Pope's left to support Porter, leaving Chinn Ridge thinly held [S]) |
+| POPE'S ARMY (tag A, now ON the red blocks) | TRUE: John Pope commanded the Union Army of Virginia | Hook row (ABT [V]) |
 | Blue Confederate / red Union blocks (A) | TRUE to our films' side colours; positions are schematic (Jackson on the railroad grade, Longstreet's wing on his right, Union in front) | Move 1 rows; script "Sides" |
 | No flag on either thumbnail | Period rule (Confederate First National only if a flag is shown; the battle flag is wrong for the film's rule and is used by competitors) | script "Sides / Flags" |
 | "The Hidden Railroad That Rolled Up Hancock's Corps in the Wilderness" (title B) | TRUE: Hancock's II Corps; Longstreet's men used an unfinished railroad bed south of the Orange Plank Road, struck its left flank ~11 AM 6 May, and the line folded ~1 mile to the Brock Road. "Hidden" = unseen approach (figurative, hedged); only ONE corps, so not "Grant's army" | Move 3 rows (Lee's engineer M.L. Smith's report; "rolled me up like a wet blanket" as Longstreet recalled it) [V/H] |
 | "Manassas, Chickamauga and the Hidden Railroad in the Wilderness" (title C) | TRUE: the three moves | script moves 1-3 |
 | "Top 3 Legendary Tactical Moves" (title A format) | Channel format (rhetorical) | n/a |
-| NOT used: "warned Lee", "blamed him", "Old War Horse", "28 hours" in the main title, "slow", "traitor" | Competitor angle / approximate figure | OWNER_DECISIONS 1 |
+| NOT used: "warned Lee", "blamed him", "Old War Horse", "28 hours" in the main title, "Waited and Won" in title A (repeats the word), HENRY HILL as a payoff, "slow", "traitor" | Competitor angle / approximate figure | OWNER_DECISIONS 1 |
 
 ## Script v2 additions (critic round on the pilot)
 - "Lee would face an army almost twice his size": Grant's armies at the Wilderness ~118,000-120,000 vs Lee ~61,000-66,000 (NPS / ABT) [S].
