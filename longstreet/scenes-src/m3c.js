@@ -73,14 +73,14 @@ BW.time(T_ELEV + 0.05, { hands: "11:00", header: "6 MAY 1864" }); SFX("tick", T_
 const SA = { s1: [1774, 852], s2: [1748, 866], s3: [1720, 876], s4: [1692, 884] };
 SIDS.forEach((id, i) => { tl.fromTo(B.units[id].el.querySelector(".blk"), { filter: HIDE }, { filter: FULL, duration: 0.3, immediateRender: false }, T_BURST);
   march(id, [SE[id], SA[id]], T_BURST + 0.05 + i * 0.06, 1.3, { trail: false, dustOp: 0.45 }); });
-BW.musketVolley([[1690, 870], [1778, 838]], T_LF + 0.1, 0.7, 18, { seed: 71, shake: ["r4", "r3"] });
+BW.musketVolley([[1690, 870], [1778, 838]], T_LF + 0.1, 0.5, 28, { seed: 71, shake: ["r4", "r3"] });
 BW.hit("r4", T_LF + 0.45, { from: [1740, 860], at: RP(3), loss: 0.12, marks: 2, until: END + 1 });
 // "The Union line folded up from left to right": r4 (the left, south) routs, then r3; the blue line advances; r2 is hit
 const ESC = [0.8, -0.6];
 BW.rout("r4", T_FOLD + 0.1, { dir: ESC, n: 4 });
 const SB = { s1: [1764, 830], s2: [1740, 842], s3: [1712, 852], s4: [1684, 860] };
 SIDS.forEach((id, i) => march(id, [SA[id], SB[id]], T_FOLD + 0.2 + i * 0.05, 1.4, { trail: false, dustOp: 0.35 }));
-BW.musketVolley([[1700, 846], [1766, 820]], T_LR - 0.1, 0.6, 14, { seed: 83, shake: ["r3", "r2"] });
+BW.musketVolley([[1700, 846], [1766, 820]], T_LR - 0.1, 0.5, 28, { seed: 83, shake: ["r3", "r2"] });
 BW.hit("r3", T_LR + 0.2, { from: [1730, 840], at: RP(2), loss: 0.12, marks: 2, until: END + 1 });
 BW.rout("r3", T_LR + 0.6, { dir: ESC, n: 4 });
 BW.hit("r2", T_LR + 0.9, { from: [1720, 810], at: RP(1), loss: 0.08, marks: 1, until: END + 1 });

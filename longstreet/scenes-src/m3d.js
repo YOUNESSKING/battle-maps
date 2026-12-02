@@ -76,7 +76,7 @@ march("jk", [LP(1612, -14), ...RSEG(1620, 1646, -14), JK1], T_JEN + 0.3, T_SMOKE
 // "In the smoke, men from his own side opened fire": Mahone's boxes face the road; ONE ragged volley at the riders
 ["k2", "s4"].forEach((id, i) => PULSE(id, T_OWN + 0.1 + i * 0.1, 1.18));
 const AIMR = (x, y) => [LS1[0] - 4 + (x - 1730) * 0.12, LS1[1] - 4];   // into the road at the riders (deliberate aim: the friendly-fire beat)
-BW.musketVolley([[1712, 800], [1748, 816]], T_FIRE + 0.05, 0.6, 12, { seed: 97, aim: AIMR, shake: ["ls", "jk"] });
+BW.musketVolley([[1712, 800], [1748, 816]], T_FIRE + 0.05, 0.5, 28, { seed: 97, aim: AIMR, shake: ["ls", "jk"] });
 BW.hit("ls", T_FIRE + 0.4, { from: [1730, 808], at: LS1, loss: 0.08, marks: 1, until: T_WITHOUT + 1 });
 [0, 1, 2].forEach((i) => tl.fromTo(LSB, { x: 0 }, { x: i % 2 ? -5 : 5, duration: 0.06, yoyo: true, repeat: 1, ease: "none", immediateRender: false }, T_FIRE + 0.4 + i * 0.13));
 // "A bullet went through Longstreet's throat and into his shoulder": stamp (spoken words), the banner dips
@@ -103,7 +103,7 @@ BIDS.slice(0, 4).forEach((id) => tl.fromTo(B.units[id].el.querySelector(".blk"),
 const LEEB = BANNER("lee", "Robert E. Lee", "sc", "f2", T_STRUCK + 0.05, { side: "nw", until: T_COST - 0.2 });
 const AT = { f2: [1712, 664], f1: [1708, 704], k1: [1720, 748], k2: [1738, 794] }, AF = { f1: LP(1684, -36), f2: BL.f2, k1: LP(1684, 36), k2: BL.k2 };
 ["f2", "f1", "k1", "k2"].forEach((id, i) => march(id, [AF[id], AT[id]], T_STRUCK + 0.2 + i * 0.08, 1.4, { trail: false, dustOp: 0.45 }));
-BW.musketVolley([[1734, 640], [1762, 790]], T_STRUCK + 1.5, 0.7, 18, { seed: 113, shake: ["f1", "f2", "k1", "k2"] });
+BW.musketVolley([[1734, 640], [1762, 790]], T_STRUCK + 1.5, 0.5, 28, { seed: 113, shake: ["f1", "f2", "k1", "k2"] });
 ["f2", "f1", "k1", "k2"].forEach((id, i) => BW.hit(id, T_STRUCK + 1.8 + i * 0.1, { from: [1748, 716], at: AT[id], loss: 0.1, marks: 2, until: T_COST + 2 }));
 BW.rout("f1", T_THROWN + 0.05, { dir: [-0.8, 0.6], n: 4 });
 BW.rout("k1", T_THROWN + 0.2, { dir: [-0.8, 0.6], n: 4 });

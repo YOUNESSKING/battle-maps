@@ -69,7 +69,7 @@ BANNER("lee", "Robert E. Lee", "sc", "e2", T_LEEM + 0.05, { side: "west", until:
 // "In other words, this time Longstreet's old friend was the enemy": Grant's banner pulses
 { tl.fromTo(GBN.firstElementChild, { scale: 1 }, { scale: 1.18, duration: 0.3, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, T_FRIEND + 0.05); }
 // "when the fighting began": the first shots at the edge of the woods (Ewell on the turnpike against the red column; auto-aim)
-BW.musketVolley([[1092, 1364], [1100, 1358]], T_FIGHT + 0.1, 0.6, 8, { seed: 13, shake: ["u2"] });
+BW.musketVolley([[1092, 1364], [1100, 1358]], T_FIGHT + 0.1, 0.5, 28, { seed: 13, shake: ["u2"] });
 BW.hit("u2", T_FIGHT + 0.5, { from: [1084, 1368], at: [1132, 1350], marks: 1, until: END + 1 });
 // "Longstreet's corps was still more than thirty miles away": two blue boxes far west (near Gordonsville), his banner, the long trace to the woods
 UNIT("l1", "allies", [914, 1524], "infantry", { ech: "XX", t: T_CORPS + 0.05 });

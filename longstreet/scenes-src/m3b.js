@@ -49,7 +49,7 @@ BANNER("hancock", "Winfield Hancock", "gb", "r2", T_HANC + 0.05, { side: "ne" })
 // "struck the tired Confederate lines on the Orange Plank Road": the red line advances west, fires, Hill's boxes are hit
 const RA = [-45, -15, 15, 45], RIDS = ["r1", "r2", "r3", "r4"];
 RIDS.forEach((id, i) => march(id, [R0[id], LP(1726, RA[i])], T_STRUCK + 0.05 + i * 0.08, 1.8, { trail: false, dustOp: 0.35 }));
-BW.musketVolley([LP(1714, -52), LP(1714, 52)], T_STRUCK + 1.7, 0.7, 16, { seed: 31, shake: ["h1", "h2", "h3"] });
+BW.musketVolley([LP(1714, -52), LP(1714, 52)], T_STRUCK + 1.7, 0.5, 28, { seed: 31, shake: ["h1", "h2", "h3"] });
 ["h1", "h2", "h3"].forEach((id, i) => BW.hit(id, T_STRUCK + 2.0 + i * 0.12, { from: R(1720), at: H0[id], loss: 0.1, marks: 2, until: T_CAME + 2 }));
 inkTrace(RSEG(1450, 1745), T_OPR + 0.05, T_TAPP - 0.2, 2.8);
 PLACE_LABEL("Orange Plank Road", R(1572), T_OPR + 0.1, { dx: -30, dy: -44, size: 30, rot: -43 });
@@ -64,7 +64,7 @@ UNIT("lee", "allies", LEE0, "cavalry", { ech: "", t: T_LEE - 0.1 });
 const LB = BANNER("lee", "Robert E. Lee", "sc", "lee", T_LEE + 0.05, { side: "nw", until: T_WOODS + 0.6 });
 UNIT("gn", "allies", [1550, 846], "artillery", { ech: "", t: T_GUNS + 0.05 });
 // "Lee's army was breaking": a second red volley at the farm
-BW.musketVolley([LP(1664, -50), LP(1664, 50)], T_BREAK + 0.1, 0.6, 14, { seed: 43, shake: ["h1", "h2", "h3"] });
+BW.musketVolley([LP(1664, -50), LP(1664, 50)], T_BREAK + 0.1, 0.5, 28, { seed: 43, shake: ["h1", "h2", "h3"] });
 ["h1", "h2", "h3"].forEach((id, i) => BW.hit(id, T_BREAK + 0.4 + i * 0.1, { from: R(1664), at: HB[id], loss: 0.08, until: T_CAME + 2 }));
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "at about six": the watch; "Longstreet's men came up the road at the double-quick": two columns from the west, both sides of the road
@@ -83,7 +83,7 @@ march("lee", [LEE0, [1594, 786], [1624, 780]], T_LEAD - 0.1, 1.4, { trail: false
 march("lee", [[1624, 780], [1594, 786], LEE0], T_BACK + 0.05, 1.2, { trail: false, dustOp: 0.35 });
 // "Then they stopped Hancock in the woods": the blue line fires, every red box is hit and gives a step back east
 march("f1", [LP(1630, -22), LP(1640, -22)], T_STOP - 0.3, 0.5, { trail: false, dust: false });
-BW.musketVolley([LP(1642, -70), LP(1642, 70)], T_STOP + 0.05, 0.7, 18, { seed: 57, shake: RIDS });
+BW.musketVolley([LP(1642, -70), LP(1642, 70)], T_STOP + 0.05, 0.5, 28, { seed: 57, shake: RIDS });
 RIDS.forEach((id, i) => { BW.hit(id, T_STOP + 0.35 + i * 0.1, { from: R(1640), at: LP(1672, RA[i]), loss: 0.1, marks: 2, until: END + 1 });
   B.move(id, T_STOP + 0.6 + i * 0.08, 0.8, ...LP(1684, RA[i])); });
 // ---------------------------------------------------------------------------------------------------------------------------------
