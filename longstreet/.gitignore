@@ -19,3 +19,8 @@ scenes-src/test-smoke.js
 # final basemaps are force-added (git add -f) once baked
 assets/media/sfx/
 renders_full/
+build/last_frame.png
+build/tail_list.txt
+build/tail.mp4
+build/video_tail.mp4
+build/film_audio_tail.wav
