@@ -49,13 +49,20 @@ Wait for the mistake. Hit one point. Find the hidden road.
 Which was Longstreet's greatest move: the wait at Second Manassas, the gap at Chickamauga, or the hidden railroad in the Wilderness? Tell us in the comments, and tell us which commander we should cover next.
 
 CHAPTERS
-[PLACEHOLDER: the coordinator fills the chapters from the final timeline]
+0:00 Intro: The Gamble at Manassas
+1:35 Move 1: The Wait (Second Manassas, Aug 1862)
+3:34 Fredericksburg and Gettysburg
+4:32 Move 2: The Gap (Chickamauga, Sep 1863)
+7:01 Move 3: The Hidden Road (The Wilderness, May 1864)
+10:15 Legacy
 
 SOURCES
-[PLACEHOLDER: the coordinator pastes the final source list from research/FACT_NOTES.md; at minimum: American Battlefield Trust and National Park Service pages on Second Manassas, Chickamauga and the Wilderness; Longstreet's own reports and memoir "From Manassas to Appomattox" (1896) for the quotes labelled as his recollection]
+American Battlefield Trust: Second Manassas, Chickamauga and the Wilderness battle pages
+National Park Service: Manassas National Battlefield Park, Chickamauga and Chattanooga National Military Park, Fredericksburg and Spotsylvania National Military Park
+James Longstreet, From Manassas to Appomattox (1896), used only for his own recollections, which the video labels as his account
 
 ABOUT THE PICTURES
-The Longstreet portrait on the thumbnail is an AI oil repaint of a war-time photograph. The thumbnail background, the farmhouse icon and the repaint are AI-made images. The unit blocks, maps and animation are original to this channel.
+The Longstreet portrait on the thumbnail is an AI oil repaint of a war-time photograph. The thumbnail background, the Stone Bridge icon and the repaint are AI-made images. The unit blocks, maps and animation are original to this channel.
 
 MUSIC
 "Long Note One", "Wounded", "Long Note Two", "Anguish" by Kevin MacLeod. Licensed under Creative Commons: By Attribution 4.0.
