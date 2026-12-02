@@ -50,7 +50,7 @@ for l in meta.splitlines():
 assert len(titles) == 3, titles
 TA, TB, FEED = "youtube/thumb_A.jpg", "youtube/thumb_B.jpg", "youtube/thumb/feed_strip.jpg"
 def dur(sec): return "%d:%02d" % (sec // 60, sec % 60)
-LEN = dur(652)
+LEN = dur(668)   # 11:08 with the 16 s end-screen tail
 story = [Spacer(1, 18 * mm), P("JAMES LONGSTREET", "cover"), P("TOP 3 LEGENDARY TACTICAL MOVES", "cover"), Spacer(1, 4 * mm),
          P("Publishing guide: everything you need to upload the finished video", "coversub"), Spacer(1, 8 * mm), img(TA, 150), Spacer(1, 3 * mm),
          P("Main thumbnail 'HE WAITED.' in the channel's published Grant 'THE BACK DOOR' recipe: Longstreet (AI oil repaint of a war-time photograph, sepia) over an AI-painted aerial of the Second Manassas field with our own unit blocks, blue = Confederates, red = Union. Alternative for Test &amp; compare: the same word in the Grand Maneuver style.", "coversub"), PageBreak()]
