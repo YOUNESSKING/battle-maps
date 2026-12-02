@@ -1,0 +1,107 @@
+// M3C (m3-3, m3-4), Longstreet #22, MOVE 3 THE HIDDEN ROAD: the unfinished railroad and the flank attack, 6 May 1864 (10-11 AM).
+// Style W borrow look (LOCK v2 = r22), content only. Build (from longstreet/): python3 kit/build_scene.py m3c wilderness m3-3 m3-4 --borrow
+// Map `wilderness` (z14). Map px: Tapp farm 1595,855; Brock / Plank junction 1739,722; the unfinished railroad (baked GD.bake.rails "unfinished",
+//   a pale graded bank) 1391,1079 -> 1636,1009 -> 1738,986 -> 1868,1034 -> 1960,1080, SOUTH of the Plank Road; the Brock Road runs N-S through the
+//   junction (x ~1740-1750 north of it) and south-east (1779,803 -> 1831,861 -> 1885,908).
+// Frame 0 = m3b's last frame: the blue line (Field north / Kershaw south, TEXANS) facing the red line on the road east of Tapp's, Longstreet at
+//   his HQ box south of the road, Hancock's banner on the red line, the watch at 6 AM.
+// FACT_NOTES / FACTCHECK_C: ~10 AM Lee's engineer (M.L. Smith) reported the unfinished railroad bed south of the road, past the Union left;
+//   Sorrel led several brigades along it; ~11 AM they struck Hancock's left flank; the line folded left to right back to the Brock Road (~1 mile);
+//   "rolled me up like a wet blanket": postwar, as Longstreet recalled Hancock's words (card kicker AS LONGSTREET TOLD IT, spoken).
+// Beats (spoken words):
+//   m3-3 "Around ten": the watch 10 AM. "something hidden by the trees": the blue line pulses (waiting). "an unfinished railroad bed": the bed
+//   glows (ink) + label. "past the end of the Union line": focus light on the open red left flank. "Instead of attacking head-on again": the
+//   blue line pulses. "Moxley Sorrel": a blue box with the tag SORREL; "with several brigades": three more boxes; "along that railroad cut":
+//   they march south to the bed and east along it; "out of sight": they dim (hidden in the cut).
+//   m3-4 "At about eleven": the watch 11 AM. "they burst out of the woods": full colour, they turn north into the red flank, a volley (auto-aim).
+//   "folded up from left to right": the southern red box is hit and routed, then the next (south -> north); the blue line advances; FORM 1
+//   blue hatching on the ground taken. "fell back about a mile": the last red boxes fall back east; "the Brock Road": ink trace + label, two
+//   rallied red boxes on it. "rolled up like a wet blanket": the quote card (kicker HANCOCK, AS LONGSTREET TOLD IT; THE ARMIES steps out).
+{
+const P3 = "m3-3", P4 = "m3-4";
+const T_NOT = at(P3, "stopping Hancock was not enough"), T_TEN = at(P3, "Around ten"), T_ENG = at(P3, "Lee's engineers reported"), T_HID = at(P3, "something hidden by the trees"),
+  T_UNF = at(P3, "an unfinished railroad bed"), T_SOUTH = at(P3, "running just south of the road"), T_PAST = at(P3, "past the end of the Union line"),
+  T_INST = at(P3, "Instead of attacking head-on again"), T_SENT = at(P3, "Longstreet sent his chief of staff"), T_SOR = at(P3, "Moxley Sorrel"),
+  T_SEV = at(P3, "with several brigades"), T_ALONG = at(P3, "along that railroad cut"), T_OOS = at(P3, "out of sight");
+const T_ELEV = at(P4, "At about eleven"), T_BURST = at(P4, "they burst out of the woods"), T_LF = at(P4, "Hancock's left flank"), T_FOLD = at(P4, "The Union line folded up"),
+  T_LR = at(P4, "from left to right"), T_FELL = at(P4, "fell back about a mile"), T_BROCK = at(P4, "the Brock Road"), T_YEARS = at(P4, "Years later"),
+  T_TOLD = at(P4, "as Longstreet told it"), T_ROLL = at(P4, "rolled up like a wet blanket");
+// ---------------------------------------------------------------------------------------------------------------------------------
+LIVING({ clouds: 0.06, light: "morning", lightK: 0.22 });
+camera([[0, 1644, 810, 2.74], [T_TEN, 1646, 820, 2.7], [T_UNF + 0.2, 1660, 896, 2.36, "power2.inOut"], [T_SEV, 1662, 900, 2.36], [T_OOS + 0.5, 1682, 900, 2.4],
+  [T_BURST, 1704, 868, 2.5, "power2.inOut"], [T_FELL, 1718, 820, 2.55, "power2.inOut"], [T_ROLL, 1716, 800, 2.56], [END, 1714, 798, 2.58]]);
+// the watch continues from m3b (6 AM), on screen at frame 0
+BW.time(0, { hands: "06:00", header: "6 MAY 1864" });
+{ const pc = BW.O.root.querySelector(".pclock"); let w = BW.O.root.querySelector(".hh"); while (w.parentElement !== pc.parentElement) w = w.parentElement;
+  [pc, w].forEach((el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, y: 0 }); }); }
+// ---------------------------------------------------------------------------------------------------------------------------------
+const PULSE = (id, t, k = 1.22) => tl.fromTo(B.units[id].el.querySelector(".blk"), { scale: 1 }, { scale: k, duration: 0.22, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
+const PR = (() => { const P0 = GD.bake.roads.find((r) => r.id === "plank").paths[0], i0 = P0.findIndex((q) => q[0] > 1395 && q[1] < 1040), out = [];
+  for (let i = i0; i < P0.length; i++) if (!out.length || P0[i][0] > out[out.length - 1][0] + 0.5) out.push(P0[i]); return out; })();
+const ON = (L, x) => { for (let i = 1; i < L.length; i++) if (L[i][0] >= x) { const a = L[i - 1], b = L[i], k = (x - a[0]) / (b[0] - a[0]); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; } return L[L.length - 1]; };
+const R = (x) => ON(PR, x), NV = [0.678, 0.735], LP = (x, k) => { const p = R(x); return [p[0] + NV[0] * k, p[1] + NV[1] * k]; };
+const RAIL = GD.bake.rails.find((r) => r.id === "unfinished").path.slice().sort((a, b) => a[0] - b[0]), RL = (x) => ON(RAIL, x);
+const HIDE = "brightness(.62) saturate(.55) opacity(.6)", FULL = "brightness(1) saturate(1) opacity(1)";
+// ---------------------------------------------------------------------------------------------------------------------------------
+// frame 0 (as m3b ends)
+const RA = [-45, -15, 15, 45], RIDS = ["r1", "r2", "r3", "r4"], RP = (i) => LP(1684, RA[i]);
+RIDS.forEach((id, i) => { UNIT(id, "british", RP(i), "infantry", { ech: "XX" }); gsap.set(B.units[id].el.querySelector(".blk"), { filter: "brightness(.92) saturate(.9)" }); });
+const HBN = BANNER("hancock", "Winfield Hancock", "gb", "r2", 0, { side: "ne" });
+const BL = { f1: LP(1640, -22), f2: LP(1630, -62), k1: LP(1630, 22), k2: LP(1630, 62) };
+Object.entries(BL).forEach(([id, p]) => UNIT(id, "allies", p, "infantry", { ech: "XX" }));
+UNIT("ls", "allies", [1574, 930], "cavalry", { ech: "" });
+BANNER("longstreet", "James Longstreet", "sc", "ls", 0, { side: "sw" });
+// "Around ten, Lee's engineers reported something hidden by the trees"
+BW.time(T_TEN + 0.05, { hands: "10:00", header: "6 MAY 1864" }); SFX("tick", T_TEN + 0.15);
+["f2", "f1", "k1", "k2"].forEach((id, i) => PULSE(id, T_HID + 0.1 + i * 0.08, 1.15));
+// "an unfinished railroad bed, running just south of the road": the bed glows + label; "past the end of the Union line": the open flank
+inkTrace(RAIL.filter((q) => q[0] > 1380 && q[0] < 1970), T_UNF + 0.05, T_PAST + 1.2, 3.4).setAttribute("stroke", "#efe3c8");
+PLACE_LABEL("Unfinished railroad", RL(1540), T_UNF + 0.15, { dx: 0, dy: 22, size: 26, rot: -16 });
+focus([1740, 880], 70, T_PAST - 0.05, T_INST + 0.6);
+// "Instead of attacking head-on again": the frontal line holds (pulse)
+["f1", "k1"].forEach((id, i) => PULSE(id, T_INST + 0.1 + i * 0.1, 1.15));
+// "Moxley Sorrel, with several brigades along that railroad cut, out of sight": four boxes south of the road, down to the bed, east along it
+const S0 = { s1: [1596, 922], s2: [1626, 944], s3: [1566, 950], s4: [1596, 972] }, SE = { s1: RL(1772), s2: RL(1742), s3: RL(1712), s4: RL(1682) };
+const SIDS = ["s1", "s2", "s3", "s4"];
+SIDS.forEach((id, i) => UNIT(id, "allies", S0[id], "infantry", { ech: "X", t: i === 0 ? T_SOR + 0.05 : T_SEV + 0.05 + (i - 1) * 0.12, name: i === 0 ? "SORREL" : "", nameAt: T_SOR + 0.15 }));
+SIDS.forEach((id, i) => { const x0 = 1600 - i * 6; march(id, [S0[id], RL(x0), ...RAIL.filter((q) => q[0] > x0 + 4 && q[0] < SE[id][0] - 4), SE[id]], T_ALONG + 0.05 + i * 0.12, T_ELEV - T_ALONG - 0.5, { trail: false, dustOp: 0.25 });
+  tl.fromTo(B.units[id].el.querySelector(".blk"), { filter: FULL }, { filter: HIDE, duration: 0.6, immediateRender: false }, T_OOS + 0.05); });
+tl.to(B.units.s1.el.querySelector(".tag"), { autoAlpha: 0, duration: 0.4 }, T_OOS + 0.5);
+// ---------------------------------------------------------------------------------------------------------------------------------
+// m3-4 "At about eleven, they burst out of the woods into Hancock's left flank"
+BW.time(T_ELEV + 0.05, { hands: "11:00", header: "6 MAY 1864" }); SFX("tick", T_ELEV + 0.15);
+const SA = { s1: [1774, 852], s2: [1748, 866], s3: [1720, 876], s4: [1692, 884] };
+SIDS.forEach((id, i) => { tl.fromTo(B.units[id].el.querySelector(".blk"), { filter: HIDE }, { filter: FULL, duration: 0.3, immediateRender: false }, T_BURST);
+  march(id, [SE[id], SA[id]], T_BURST + 0.05 + i * 0.06, 1.3, { trail: false, dustOp: 0.45 }); });
+BW.musketVolley([[1690, 870], [1778, 838]], T_LF + 0.1, 0.7, 18, { seed: 71, shake: ["r4", "r3"] });
+BW.hit("r4", T_LF + 0.45, { from: [1740, 860], at: RP(3), loss: 0.12, marks: 2, until: END + 1 });
+// "The Union line folded up from left to right": r4 (the left, south) routs, then r3; the blue line advances; r2 is hit
+const ESC = [0.8, -0.6];
+BW.rout("r4", T_FOLD + 0.1, { dir: ESC, n: 4 });
+const SB = { s1: [1764, 830], s2: [1740, 842], s3: [1712, 852], s4: [1684, 860] };
+SIDS.forEach((id, i) => march(id, [SA[id], SB[id]], T_FOLD + 0.2 + i * 0.05, 1.4, { trail: false, dustOp: 0.35 }));
+BW.musketVolley([[1700, 846], [1766, 820]], T_LR - 0.1, 0.6, 14, { seed: 83, shake: ["r3", "r2"] });
+BW.hit("r3", T_LR + 0.2, { from: [1730, 840], at: RP(2), loss: 0.12, marks: 2, until: END + 1 });
+BW.rout("r3", T_LR + 0.6, { dir: ESC, n: 4 });
+BW.hit("r2", T_LR + 0.9, { from: [1720, 810], at: RP(1), loss: 0.08, marks: 1, until: END + 1 });
+const BA = { f1: LP(1680, -22), f2: LP(1680, -62), k1: LP(1680, 22), k2: LP(1680, 62) };
+["f1", "f2", "k1", "k2"].forEach((id, i) => march(id, [BL[id], BA[id]], T_LR + 0.4 + i * 0.08, 2.2, { trail: false, dustOp: 0.35 }));
+HATCH([[1650, 720], [1700, 694], [1734, 700], [1748, 756], [1784, 806], [1798, 870], [1730, 900], [1680, 880], [1650, 820]], "allies", T_FELL + 0.2, { hold: 2.6 });
+// "and fell back about a mile to the Brock Road": r1 + r2 back to the road; two rallied red boxes on it; the road glows + label
+march("r1", [RP(0), [1746, 650]], T_FELL + 0.05, 1.6, { trail: false, dustOp: 0.35 });
+march("r2", [RP(1), [1741, 692]], T_FELL + 0.15, 1.6, { trail: false, dustOp: 0.35 });
+UNIT("r5", "british", [1752, 736], "infantry", { ech: "XX", t: T_BROCK + 0.1 });
+UNIT("r6", "british", [1772, 780], "infantry", { ech: "XX", t: T_BROCK + 0.25 });
+{ const BR = GD.bake.roads.find((r) => r.id === "brock").paths[0], i0 = BR.findIndex((q) => q[0] < 1900 && q[1] < 910 && q[1] > 600);
+  const seg = []; for (let i = i0; i < BR.length && BR[i][1] > 560 && BR[i][0] < 1900; i++) seg.push(BR[i]);
+  inkTrace(seg, T_BROCK + 0.05, T_BROCK + 3.0, 3.0); }
+PLACE_LABEL("Brock Road", [1752, 600], T_BROCK + 0.1, { dx: 74, dy: 0, size: 28 });
+// "rolled up like a wet blanket": the quote card (verbatim part of Hancock's words as Longstreet recalled them)
+quote("&ldquo;ROLLED ME UP LIKE A WET BLANKET&rdquo;", "HANCOCK, AS LONGSTREET TOLD IT", T_ROLL - 0.05, END + 1, { col: "#c4121f", size: 52, top: 806, mw: 1300 });
+// ---------------------------------------------------------------------------------------------------------------------------------
+const ARMIES = [{ name: "Confederates", sub: "Longstreet's corps", color: "#2c57b7" }, { name: "Union", sub: "Hancock's II Corps", color: "#bc2528" }];
+BW.legend(0, T_ROLL - 0.3, ARMIES);
+BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);
+BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 2.5, wind: [-34, -16] }) });
+if (GD.var.audit) LABEL_AUDIT([2, 10, 20, 30, 38], { show: true });
+}

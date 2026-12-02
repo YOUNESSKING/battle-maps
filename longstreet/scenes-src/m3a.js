@@ -13,7 +13,7 @@
 //   "the Wilderness": label + dark-woods focus light. "before Lee could stop him": Lee's two corps march east (turnpike / plank road).
 //   "force him into the open": a thin red arrow south-east out of the woods. "Lee meant to fight him": Lee's banner. "Union numbers and guns":
 //   the red boxes pulse. "old friend was the enemy": Grant's banner pulses. "Longstreet's corps": two blue boxes far west (near Gordonsville)
-//   + Longstreet's banner; "more than thirty miles away": a long ink trace from them to the woods + a small "30+ miles" label.
+//   + Longstreet's banner ("when the fighting began": first shots of Ewell against the red column); "more than thirty miles away": a long ink trace from them to the woods + a small "30+ miles" label.
 {
 const P = "m3-1";
 const T_1864 = at(P, "eighteen sixty-four"), T_GRANT = at(P, "Ulysses Grant"), T_CROSS = at(P, "crossed the Rapidan River"), T_RAP = at(P, "Rapidan River"),
@@ -34,7 +34,7 @@ const TITLE = scr0(`<div style="text-align:center;font-family:Oswald;font-weight
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">MOVE 3</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">THE HIDDEN ROAD</div></div>`,
   "left:0;right:0;top:350px;display:flex;justify-content:center;transform-origin:50% 40%;");
 slam(TITLE, 0.15, { from: 1.6, shake: 4, until: T_GRANT - 0.15 });
-BW.date("MAY 1864", T_1864 + 0.05); SFX("tick", T_1864 + 0.15);
+BW.date("MAY 1864", T_1864 + 0.05, undefined, true, { month: "1864", day: "May", note: "x" }); SFX("tick", T_1864 + 0.15);
 BW.date("4 MAY 1864", T_4 + 0.05); SFX("tick", T_4 + 0.15);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0: Grant's army (red) north of the Rapidan, two columns heading for Germanna Ford and Ely's Ford; Lee's army (blue) round Orange
@@ -48,35 +48,38 @@ march("u1", [U0.u1, [1118, 1302], GER, [1158, 1341], [1172, 1360]], T_CROSS + 0.
 march("u2", [U0.u2, [1092, 1284], [1122, 1306], GER, [1146, 1336], [1132, 1350]], T_CROSS + 0.7, 4.0, { trail: false, dustOp: 0.4 });
 march("u3", [U0.u3, [1204, 1314], ELY, [1226, 1354], [1236, 1368]], T_CROSS + 0.3, 3.6, { trail: false, dustOp: 0.4 });
 march("u4", [U0.u4, [1176, 1296], [1200, 1318], ELY, [1206, 1352], [1202, 1372]], T_CROSS + 1.0, 4.0, { trail: false, dustOp: 0.4 });
-PLACE_LABEL("Rapidan River", [1178, 1318], T_RAP + 0.05, { dx: 0, dy: -12, size: 26, rot: 6 });
+PLACE_LABEL("Rapidan River", [1062, 1322], T_RAP + 0.05, { dx: 0, dy: 6, size: 28, rot: 3 });   // west of Germanna Ford, off the crossing columns
 // "the Wilderness": the label + the dark woods (focus light)
-PLACE_LABEL("The Wilderness", [1186, 1392], T_WILD + 0.05, { dy: 18, size: 30 });
+PLACE_LABEL("The Wilderness", [1186, 1392], T_WILD + 0.05, { dy: 14, size: 36 });
 focus([1186, 1368], 62, T_WILD - 0.05, T_OPEN + 0.6);
 // "before Lee could stop him": Lee's two corps march east, Ewell on the turnpike (north), Hill on the plank road (the baked road)
 const L0 = { e1: [948, 1398], e2: [962, 1426] };
 UNIT("e1", "allies", L0.e1, "infantry", { ech: "XXX" });
 UNIT("e2", "allies", L0.e2, "infantry", { ech: "XXX" });
 SIDEFLAG("sc", [930, 1385]);
-march("e1", [L0.e1, [1000, 1392], [1048, 1380], [1094, 1370]], T_BEFORE + 0.05, T_LEEM - T_BEFORE + 0.8, { trail: false, dustOp: 0.4 });
+march("e1", [L0.e1, [996, 1384], [1044, 1372], [1084, 1368]], T_BEFORE + 0.05, T_LEEM - T_BEFORE + 0.8, { trail: false, dustOp: 0.4 });
 const RD = GD.bake.roads.find((r) => r.id === "fxb_orange").paths[0].slice().sort((a, b) => a[0] - b[0]).filter((q) => q[0] > 965 && q[0] < 1105);
 march("e2", [L0.e2, ...RD, [1118, 1402]], T_BEFORE + 0.3, T_LEEM - T_BEFORE + 1.0, { trail: false, dustOp: 0.4 });
 // "force him into the open": a thin red arrow south-east out of the woods (Grant's aim: the open ground beyond)
-arw({ pts: [[1214, 1388], [1240, 1420], [1268, 1452]], side: "rome", t: T_OPEN + 0.05, dur: 0.9, width: AW(2.5, 9) });
+arw({ pts: [[1214, 1390], [1236, 1414], [1256, 1434]], side: "rome", t: T_OPEN + 0.05, dur: 0.9, width: AW(2.5, 9) });
 // "Lee meant to fight him right there, in the trees": Lee's banner on Hill's corps; "Union numbers and guns would count for less": red pulse
-BANNER("lee", "Robert E. Lee", "sc", "e2", T_LEEM + 0.05, { side: "sw", until: T_CORPS - 0.2 });
+BANNER("lee", "Robert E. Lee", "sc", "e2", T_LEEM + 0.05, { side: "west", until: T_CORPS - 0.2 });
 ["u1", "u2", "u3", "u4"].forEach((id, i) => PULSE(id, T_NUM + 0.1 + i * 0.1, 1.2));
-tl.to(["u1", "u2", "u3", "u4"].map((id) => B.units[id].el.querySelector(".blk")), { filter: "brightness(.82) saturate(.7)", duration: 0.6 }, T_NUM + 0.9);
-tl.to(["u1", "u2", "u3", "u4"].map((id) => B.units[id].el.querySelector(".blk")), { filter: "brightness(1) saturate(1)", duration: 0.6 }, T_OW + 0.2);
+["e1", "e2"].forEach((id, i) => PULSE(id, T_TREES + 0.1 + i * 0.12, 1.2));   // "in the trees": Lee's corps waiting at the edge of the woods
 // "In other words, this time Longstreet's old friend was the enemy": Grant's banner pulses
 { tl.fromTo(GBN.firstElementChild, { scale: 1 }, { scale: 1.18, duration: 0.3, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, T_FRIEND + 0.05); }
+// "when the fighting began": the first shots at the edge of the woods (Ewell on the turnpike against the red column; auto-aim)
+BW.musketVolley([[1092, 1364], [1100, 1358]], T_FIGHT + 0.1, 0.6, 8, { seed: 13, shake: ["u2"] });
+BW.hit("u2", T_FIGHT + 0.5, { from: [1084, 1368], at: [1132, 1350], marks: 1, until: END + 1 });
 // "Longstreet's corps was still more than thirty miles away": two blue boxes far west (near Gordonsville), his banner, the long trace to the woods
 UNIT("l1", "allies", [914, 1524], "infantry", { ech: "XX", t: T_CORPS + 0.05 });
 UNIT("l2", "allies", [946, 1548], "infantry", { ech: "XX", t: T_CORPS + 0.2 });
 BANNER("longstreet", "James Longstreet", "sc", "l1", T_CORPS + 0.1, { side: "nw" });
-inkTrace([[964, 1532], [1010, 1500], [1060, 1462], [1100, 1430], [1138, 1408]], T_30 + 0.05, END + 0.5, 3.0);
-PLACE_LABEL("30+ miles", [1046, 1478], T_30 + 0.4, { dx: 40, dy: 10, size: 24, rot: -34 });
+inkTrace([[964, 1532], [1010, 1500], [1060, 1462], [1100, 1430], [1138, 1408]], T_30 + 0.05, END + 0.5, 4.4).setAttribute("stroke", "#efe3c8");
+PLACE_LABEL("30+ miles", [1046, 1478], T_30 + 0.4, { dx: 46, dy: 12, size: 28, rot: -34 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.legend(T_GRANT + 1.2, END + 1, [{ name: "Confederates", sub: "Lee's army", color: "#2c57b7" }, { name: "Union", sub: "Grant's army", color: "#bc2528" }]);
 BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);
+BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 2.28, wind: [-30, -12] }) });
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32], { show: true });
 }

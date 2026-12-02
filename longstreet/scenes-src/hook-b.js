@@ -149,7 +149,7 @@ HB.forEach((p, i) => { UNITF("e" + i, "allies", p, "infantry", { ech: i === 0 ? 
   march("e" + i, [HE[i], HN[i]], T_ROLL + 0.05 + 0.06 * i, 1.0, { trail: false, dustSize: 34, dustOp: 0.35 }); });
 RF.forEach((p, i) => { BW.hit("f" + i, T_ROLL + 0.9 + 0.45 * i, { from: [p[0] + 40, p[1] + 80], at: p, loss: 0.1 }); BW.rout("f" + i, T_ROLL + 1.35 + 0.45 * i, { dir: [0.55, -0.85], n: 4 }); });
 SIDEFLAG("sc", [900, 1120], T3 - 0.02, T4 - 0.3); SIDEFLAG("gb", [1790, 690], T3 - 0.02, T4 - 0.3);
-wstampL("THE HIDDEN ROAD", 1240, 1290, T3 + 0.2, T4 - 0.1, null, 34);
+wstampL("THE WILDERNESS", 1240, 1290, T3 + 0.2, T4 - 0.1, null, 34);   // coordinator: 1c, a spoken word ("in the Wilderness")
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the title: the Wilderness shot dims, JAMES LONGSTREET / THREE GREATEST TACTICAL MOVES
 // ---------------------------------------------------------------------------------------------------------------------------------
