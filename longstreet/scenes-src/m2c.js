@@ -1,6 +1,18 @@
 // coordinator (pilot v2 gate): every volley opens with ONE shot on a frame start, the ripple follows 2 frames later. The locked engine draws a
 // priming-pan spark 2 frames before each shot; with a dense ripple the 2nd shot's pan lit the frame before the 1st flash (flash-sync gate).
-{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001;
+// flash-sync camera holds: every volley start is recorded (_VT) and camera(_camH(keys)) holds the camera still from 0.13 s before it to 0.03 s after
+// (the frames before a ripple-first shot must not light new warm px near it: a moving camera shifts the red boxes' pink X).
+const _VT = [];
+const _camH = (keys) => { let K = keys.map((k) => k.slice());
+  const pos = (t) => { if (t <= K[0][0]) return K[0].slice(1, 4);
+    for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const a = K[i - 1], b = K[i], p = gsap.parseEase(b[4] || "sine.inOut")((t - a[0]) / Math.max(b[0] - a[0], 0.01));
+      return [1, 2, 3].map((j) => a[j] + (b[j] - a[j]) * p); }
+    return K[K.length - 1].slice(1, 4); };
+  [...new Set(_VT)].sort((a, b) => a - b).forEach((tv) => { const h0 = tv - 0.13, h1 = tv + 0.03, p = pos(h0);
+    K = K.filter((k) => k[0] < h0 - 0.02 || k[0] > h1 + 0.02); const i = K.findIndex((k) => k[0] > h1);
+    const ins = [[h0, ...p, "sine.inOut"], [h1, ...p, "none"]]; if (i < 0) K.push(...ins); else K.splice(i, 0, ...ins); });
+  return K.filter((k, i) => i === 0 || k[0] > 0); };
+{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001; _VT.push(f0);
     BW.musketShot(pts[0], f0, o.aim ? { aim: o.aim(pts[0][0], pts[0][1]) } : {}); return _mv(pts, f0 + 2 / 30, span, Math.max(1, n - 1), o); }; }
 // M2C (m2-4, m2-5), Longstreet #22, MOVE 2 THE GAP: the breakthrough at Chickamauga, Thomas's stand, the result. Style W borrow look
 // (LOCK v2 = r22), content only. Build (from longstreet/): python3 kit/build_scene.py m2c chicka m2-4 m2-5 --borrow
@@ -32,10 +44,11 @@ const T_UL = at(P5, "The Union lost"), T_16 = at(P5, "sixteen thousand"), T_CL =
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "morning", lightK: 0.3 });
 const SNOD = PLACE("snodgrass_hill"), GLENN = PLACE("widow_glenn");
-camera([[0, 1300, 722, 3.1], [T_HOODM, 1290, 722, 3.0], [T_APART + 1.0, 1268, 716, 2.8, "power2.inOut"], [T_BROKE, 1262, 706, 2.7],
+const _CK = [[0, 1300, 722, 3.1], [T_HOODM, 1290, 722, 3.0], [T_APART + 1.0, 1268, 716, 2.8, "power2.inOut"], [T_BROKE, 1262, 706, 2.7],
   [T_CHAT + 0.4, 1200, 640, 2.0, "power2.inOut"], [T_SWEPT + 0.6, 1196, 646, 2.05], [T_HOODF + 0.6, 1252, 696, 2.6, "power2.inOut"],
   [T_THOM + 0.6, 1244, 672, 3.0, "power2.inOut"], [T_DARK + 0.4, 1240, 668, 3.05], [T_UL + 2.0, 1236, 640, 1.7, "power2.inOut"],
-  [T_BUT, 1232, 630, 1.72], [T_BUT + 2.6, 1190, 470, 1.25, "power2.inOut"], [END, 1184, 462, 1.28]]);
+  [T_BUT, 1232, 630, 1.72], [T_BUT + 2.6, 1190, 470, 1.25, "power2.inOut"], [END, 1184, 462, 1.28]];
+camera([_CK[0]]);   // the start view now; the keyed moves (with the volley holds) are added at the end, after every volley is known
 // the watch continues from m2b (11:10), on screen at frame 0
 BW.time(0, { hands: "11:10", header: "20 SEPTEMBER 1863" });
 { const pc = BW.O.root.querySelector(".pclock"); let w = BW.O.root.querySelector(".hh"); while (w.parentElement !== pc.parentElement) w = w.parentElement;
@@ -143,6 +156,7 @@ RING([RV[0], RV[1] + 20], 160, 92, T_HELDC + 0.1, 1.4, END + 1);
 const ARMIES = [{ name: "Confederates", sub: "Longstreet's wing", color: "#2c57b7" }, { name: "Union", sub: "Rosecrans's army", color: "#bc2528" }];
 BW.legend(0, T_UL - 0.2, ARMIES);
 BW.legend(T_BUT + 0.4, END + 1, ARMIES);
+camera(_camH(_CK));
 BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 3.0, wind: [-40, -14] }) });
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 30, 50], { show: true });

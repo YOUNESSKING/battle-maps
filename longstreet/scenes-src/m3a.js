@@ -1,6 +1,18 @@
 // coordinator (pilot v2 gate): every volley opens with ONE shot on a frame start, the ripple follows 2 frames later. The locked engine draws a
 // priming-pan spark 2 frames before each shot; with a dense ripple the 2nd shot's pan lit the frame before the 1st flash (flash-sync gate).
-{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001;
+// flash-sync camera holds: every volley start is recorded (_VT) and camera(_camH(keys)) holds the camera still from 0.13 s before it to 0.03 s after
+// (the frames before a ripple-first shot must not light new warm px near it: a moving camera shifts the red boxes' pink X).
+const _VT = [];
+const _camH = (keys) => { let K = keys.map((k) => k.slice());
+  const pos = (t) => { if (t <= K[0][0]) return K[0].slice(1, 4);
+    for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const a = K[i - 1], b = K[i], p = gsap.parseEase(b[4] || "sine.inOut")((t - a[0]) / Math.max(b[0] - a[0], 0.01));
+      return [1, 2, 3].map((j) => a[j] + (b[j] - a[j]) * p); }
+    return K[K.length - 1].slice(1, 4); };
+  [...new Set(_VT)].sort((a, b) => a - b).forEach((tv) => { const h0 = tv - 0.13, h1 = tv + 0.03, p = pos(h0);
+    K = K.filter((k) => k[0] < h0 - 0.02 || k[0] > h1 + 0.02); const i = K.findIndex((k) => k[0] > h1);
+    const ins = [[h0, ...p, "sine.inOut"], [h1, ...p, "none"]]; if (i < 0) K.push(...ins); else K.splice(i, 0, ...ins); });
+  return K.filter((k, i) => i === 0 || k[0] > 0); };
+{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001; _VT.push(f0);
     BW.musketShot(pts[0], f0, o.aim ? { aim: o.aim(pts[0][0], pts[0][1]) } : {}); return _mv(pts, f0 + 2 / 30, span, Math.max(1, n - 1), o); }; }
 // M3A (m3-1), Longstreet #22, MOVE 3 THE HIDDEN ROAD: Grant crosses the Rapidan, 4 May 1864. Style W borrow look (LOCK v2 = r22), content only.
 // Build (from longstreet/): python3 kit/build_scene.py m3a nva m3-1 m3-1 --borrow
@@ -27,9 +39,10 @@ const T_1864 = at(P, "eighteen sixty-four"), T_GRANT = at(P, "Ulysses Grant"), T
   T_30 = at(P, "more than thirty miles away");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08 });
-camera([[0, 1130, 1318, 2.3], [T_GRANT, 1132, 1320, 2.32], [T_4 + 0.4, 1150, 1345, 2.45, "power2.inOut"], [T_WILD + 1.2, 1165, 1368, 2.6, "power2.inOut"],
+const _CK = [[0, 1130, 1318, 2.3], [T_GRANT, 1132, 1320, 2.32], [T_4 + 0.4, 1150, 1345, 2.45, "power2.inOut"], [T_WILD + 1.2, 1165, 1368, 2.6, "power2.inOut"],
   [T_BEFORE + 0.4, 1150, 1370, 2.5], [T_LEEM, 1090, 1365, 2.3, "power2.inOut"], [T_FRIEND, 1080, 1360, 2.28], [T_CORPS + 1.6, 1030, 1355, 2.08, "power2.inOut"],
-  [END, 1028, 1356, 2.06]]);
+  [END, 1028, 1356, 2.06]];
+camera([_CK[0]]);   // the start view now; the keyed moves (with the volley holds) are added at the end, after every volley is known
 // ---------------------------------------------------------------------------------------------------------------------------------
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 const PULSE = (id, t, k = 1.25) => tl.fromTo(B.units[id].el.querySelector(".blk"), { scale: 1 }, { scale: k, duration: 0.22, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
@@ -95,6 +108,7 @@ inkTrace([[964, 1532], [1010, 1500], [1060, 1462], [1100, 1430], [1138, 1408]], 
 PLACE_LABEL("30+ miles", [1046, 1478], T_30 + 0.4, { dx: 46, dy: 12, size: 28, rot: -34 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.legend(T_GRANT + 1.2, END + 1, [{ name: "Confederates", sub: "Lee's army", color: "#2c57b7" }, { name: "Union", sub: "Grant's army", color: "#bc2528" }]);
+camera(_camH(_CK));
 BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 2.22, wind: [-30, -12] }) });
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32], { show: true });

@@ -1,6 +1,18 @@
 // coordinator (pilot v2 gate): every volley opens with ONE shot on a frame start, the ripple follows 2 frames later. The locked engine draws a
 // priming-pan spark 2 frames before each shot; with a dense ripple the 2nd shot's pan lit the frame before the 1st flash (flash-sync gate).
-{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001;
+// flash-sync camera holds: every volley start is recorded (_VT) and camera(_camH(keys)) holds the camera still from 0.13 s before it to 0.03 s after
+// (the frames before a ripple-first shot must not light new warm px near it: a moving camera shifts the red boxes' pink X).
+const _VT = [];
+const _camH = (keys) => { let K = keys.map((k) => k.slice());
+  const pos = (t) => { if (t <= K[0][0]) return K[0].slice(1, 4);
+    for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const a = K[i - 1], b = K[i], p = gsap.parseEase(b[4] || "sine.inOut")((t - a[0]) / Math.max(b[0] - a[0], 0.01));
+      return [1, 2, 3].map((j) => a[j] + (b[j] - a[j]) * p); }
+    return K[K.length - 1].slice(1, 4); };
+  [...new Set(_VT)].sort((a, b) => a - b).forEach((tv) => { const h0 = tv - 0.13, h1 = tv + 0.03, p = pos(h0);
+    K = K.filter((k) => k[0] < h0 - 0.02 || k[0] > h1 + 0.02); const i = K.findIndex((k) => k[0] > h1);
+    const ins = [[h0, ...p, "sine.inOut"], [h1, ...p, "none"]]; if (i < 0) K.push(...ins); else K.splice(i, 0, ...ins); });
+  return K.filter((k, i) => i === 0 || k[0] > 0); };
+{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001; _VT.push(f0);
     BW.musketShot(pts[0], f0, o.aim ? { aim: o.aim(pts[0][0], pts[0][1]) } : {}); return _mv(pts, f0 + 2 / 30, span, Math.max(1, n - 1), o); }; }
 // HOOK-D (hook-3b), James Longstreet #22. Style W borrow look (LOCK v2 = r22). Build:
 //   python3 kit/build_scene.py hook-d manassas hook-3b hook-3b --borrow
@@ -43,7 +55,7 @@ W1F.forEach((f, i) => UNIT("a" + i, "british", wpos(f, 175), "infantry", { ech: 
 W2F.forEach((f, i) => UNIT("b" + i, "british", wpos(f, 190), "infantry", { ech: "X", t: T_WAVE + 0.1 * i }));
 UNIT("r9", "british", [1905, 800], "infantry", { ech: "XX" });   // the Union reserve, east
 const wave = (ids, fr, tIn, tFire, tBack, kBack) => {
-  ids.forEach((id, i) => B.move(id, tIn + 0.06 * i, tFire - tIn - 0.15, ...wpos(fr[i], 70)));                    // march in and HALT before the volley
+  ids.forEach((id, i) => B.move(id, tIn + 0.06 * i, tFire - tIn - 0.4, ...wpos(fr[i], 70)));   // march in and HALT >= 0.28 s before the volley (flash sync)
   BW.musketVolley([off(wpos(fr[0], 70), NW, 18), off(wpos(fr[2], 70), NW, 18)], tFire, 0.55, 28, { seed: Math.round(tFire * 10) });   // muzzles ~18 px ahead of the halted boxes
   ids.forEach((id, i) => B.move(id, tBack + 0.06 * i, 0.9, ...wpos(fr[i], kBack))); };   // the two waves recoil to different depths (no box on another)                          // recoil
 wave(["a0", "a1", "a2"], W1F, T_PIN + 0.6, P1, P1 + 1.55, 235);
@@ -66,8 +78,8 @@ SFX("hit", T_NO_END + 0.02);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // camera (always moving, scale <= 1.5): push onto the line for wave 1, pull back for "all day", pan to the wing and the "?" banner
 // ---------------------------------------------------------------------------------------------------------------------------------
-camera([[0, 1610, 735, 1.3], [P1 - 0.6, 1640, 735, 1.45, "sine.inOut"], [P2 - 1.2, 1660, 765, 1.36, "sine.inOut"], [P2 + 0.4, 1640, 780, 1.34, "sine.inOut"],
-  [T_GEN + 1.6, 1480, 880, 1.46, "power2.inOut"], [END, 1460, 895, 1.5, "sine.inOut"]]);
+camera(_camH([[0, 1610, 735, 1.3], [P1 - 0.6, 1640, 735, 1.45, "sine.inOut"], [P2 - 1.2, 1660, 765, 1.36, "sine.inOut"], [P2 + 0.4, 1640, 780, 1.34, "sine.inOut"],
+  [T_GEN + 1.6, 1480, 880, 1.46, "power2.inOut"], [END, 1460, 895, 1.5, "sine.inOut"]]));
 BW.dateNow("29 AUGUST 1862");
 BW.legend(0, END + 1, [{ name: "Confederates", sub: "Lee's army", color: "#2c57b7" }, { name: "Union", sub: "the bigger army", color: "#bc2528" }]);
 BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);

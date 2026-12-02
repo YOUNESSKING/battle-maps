@@ -1,6 +1,18 @@
 // coordinator (pilot v2 gate): every volley opens with ONE shot on a frame start, the ripple follows 2 frames later. The locked engine draws a
 // priming-pan spark 2 frames before each shot; with a dense ripple the 2nd shot's pan lit the frame before the 1st flash (flash-sync gate).
-{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001;
+// flash-sync camera holds: every volley start is recorded (_VT) and camera(_camH(keys)) holds the camera still from 0.13 s before it to 0.03 s after
+// (the frames before a ripple-first shot must not light new warm px near it: a moving camera shifts the red boxes' pink X).
+const _VT = [];
+const _camH = (keys) => { let K = keys.map((k) => k.slice());
+  const pos = (t) => { if (t <= K[0][0]) return K[0].slice(1, 4);
+    for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const a = K[i - 1], b = K[i], p = gsap.parseEase(b[4] || "sine.inOut")((t - a[0]) / Math.max(b[0] - a[0], 0.01));
+      return [1, 2, 3].map((j) => a[j] + (b[j] - a[j]) * p); }
+    return K[K.length - 1].slice(1, 4); };
+  [...new Set(_VT)].sort((a, b) => a - b).forEach((tv) => { const h0 = tv - 0.13, h1 = tv + 0.03, p = pos(h0);
+    K = K.filter((k) => k[0] < h0 - 0.02 || k[0] > h1 + 0.02); const i = K.findIndex((k) => k[0] > h1);
+    const ins = [[h0, ...p, "sine.inOut"], [h1, ...p, "none"]]; if (i < 0) K.push(...ins); else K.splice(i, 0, ...ins); });
+  return K.filter((k, i) => i === 0 || k[0] > 0); };
+{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001; _VT.push(f0);
     BW.musketShot(pts[0], f0, o.aim ? { aim: o.aim(pts[0][0], pts[0][1]) } : {}); return _mv(pts, f0 + 2 / 30, span, Math.max(1, n - 1), o); }; }
 // M3B (m3-2), Longstreet #22, MOVE 3 THE HIDDEN ROAD: dawn 6 May 1864 on the Orange Plank Road, Hancock's attack and Longstreet's arrival.
 // Style W borrow look (LOCK v2 = r22), content only. Build (from longstreet/): python3 kit/build_scene.py m3b wilderness m3-2 m3-2 --borrow
@@ -29,8 +41,9 @@ const T_FIVE = at(P, "At about five"), T_SIXTH = at(P, "sixth of May"), T_HANC =
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.06, light: "morning", lightK: 0.5 });
 LIGHT("morning", T_SIX, 3.0, 0.28);   // full daylight comes up after six
-camera([[0, 1690, 772, 2.7], [T_STRUCK, 1684, 776, 2.7], [T_BROKE + 0.2, 1650, 800, 2.66, "power2.inOut"], [T_BREAK, 1640, 806, 2.66],
-  [T_CAME + 0.2, 1600, 862, 2.5, "power2.inOut"], [T_TEX, 1608, 848, 2.54], [T_STOP - 0.2, 1640, 812, 2.72, "power2.inOut"], [END, 1644, 810, 2.74]]);
+const _CK = [[0, 1690, 772, 2.7], [T_STRUCK, 1684, 776, 2.7], [T_BROKE + 0.2, 1650, 800, 2.66, "power2.inOut"], [T_BREAK, 1640, 806, 2.66],
+  [T_CAME + 0.2, 1600, 862, 2.5, "power2.inOut"], [T_TEX, 1608, 848, 2.54], [T_STOP - 0.2, 1640, 812, 2.72, "power2.inOut"], [END, 1644, 810, 2.74]];
+camera([_CK[0]]);   // the start view now; the keyed moves (with the volley holds) are added at the end, after every volley is known
 BW.dateNow("4 MAY 1864");
 // ---------------------------------------------------------------------------------------------------------------------------------
 const PULSE = (id, t, k = 1.25) => tl.fromTo(B.units[id].el.querySelector(".blk"), { scale: 1 }, { scale: k, duration: 0.22, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
@@ -104,6 +117,7 @@ RIDS.forEach((id, i) => { BW.hit(id, T_STOP + 0.35 + i * 0.1, { from: R(1640), a
   B.move(id, T_STOP + 0.6 + i * 0.08, 0.8, ...LP(1684, RA[i])); });
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.legend(0.8, END + 1, [{ name: "Confederates", sub: "Hill's and Longstreet's corps", color: "#2c57b7" }, { name: "Union", sub: "Hancock's II Corps", color: "#bc2528" }]);
+camera(_camH(_CK));
 BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 2.66, wind: [-34, -16] }) });
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32], { show: true });

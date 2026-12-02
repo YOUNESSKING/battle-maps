@@ -103,7 +103,7 @@ for (a, b_real, name) in SEGS:
                  shots=[dict(tShare=t, at=dict(px=[x, y])) for t, x, y in g])
         T.render_volley(L, st, e, rng, log)
         i0 = max(0, int((g[0][0] - 0.12) * SR)); i1 = int((max(g[1][0] if len(g) > 1 else g[0][0] + 1.5, g[0][0] + FRONT_S) - 0.01) * SR); front[i0:i1] = 1
-        if False: boost[i0:i1] = db(2)   # (r14: one ambush shot of the m3f test; not used in the film)   # r14 (critic B): the first ambush shot +2 dB over the voice
+        if g is groups[0]: boost[i0:i1] = db(2)   # r14 (critic B): the first ripple of a window +2 dB over the voice (r22: the m3f ambush; film: every window's first)   # r14 (critic B): the first ambush shot +2 dB over the voice
     f = int(0.01 * SR); front = np.convolve(front, np.ones(f) / f, "same")
     tail = st * (1 - front)[:, None]; st = st * (front * boost)[:, None]
     w = int(0.05 * SR); env = np.sqrt(np.convolve((vo ** 2).mean(1), np.ones(w) / w, "same")); env = (env > 0.01).astype(np.float32)
@@ -149,7 +149,7 @@ for (a, b_real, name) in SEGS:
     print(f"  stems (100 ms max RMS, pre-mix): voice {_pk(vo):.1f} dB | cannon {_pk(cn[:n] * (1 - 0.15 * venv)[:, None]):.1f} dB | muskets {_pk(mus_shots):.1f} dB")
     # r14h (owner: guns clearly louder): the cannon stem (kit impact + 3D gun + boom + fire) and the musket stem are each pushed into their own
     # limiter to a short-term level set against THIS window's voice (cannon = voice + CN_REL dB, muskets = voice + MU_REL dB, 100 ms max RMS)
-    vk = vo.copy(); vref = _pk(vo)
+    vk = vo.copy(); _va = max(0.0, a - 8.0); vref = _pk(voice(_va, (b_real - a) + (a - _va) + 8.0))   # film: the voice level over >= ~20 s around the window (r22's windows were 15-38 s long; a 5 s scene's own level misplaced its boom)
     def prelim(x, target, ceil, grmax=None):   # r14j: grmax caps the limiter's reduction (dB): the gain stops rising instead of squashing a wall
         if _pk(x) < -100: return x
         g = target - _pk(x)
