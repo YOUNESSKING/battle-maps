@@ -42,7 +42,7 @@ GG.METHOD = ["WAIT FOR THE MISTAKE", "HIT ONE POINT", "FIND THE HIDDEN ROAD"]; G
 // cards + dim leave at T_CLEAN (clean map for the end screen); the corner subscribe on "Subscribe" stays to the end
 BW.O.engage.final({ moves: [["THE WAIT", "1862"], ["THE GAP", "1863"], ["THE HIDDEN ROAD", "1864"]], tShow: T_SO - 0.1, tNums: [T_ONE, T_TWO, T_THREE],
   q: "WHICH WAS HIS GREATEST MOVE?", ask: "1, 2 OR 3?", tAsk: T_TELL - 0.1, extra: "TELL US WHICH COMMANDER WE SHOULD COVER NEXT", tExtra: T_WHICH - 0.2,
-  tSub: T_SUB - 0.3, subUntil: END + 1, until: T_CLEAN });
+  tSub: T_SUB - 0.3, subUntil: T_SUB + 2.2, until: T_CLEAN });   // critic B r1 fix 10: the subscribe clears within ~2 s (clean end-screen tail)
 { const EF = [...BW.O.root.querySelectorAll(".eng-fin")].pop(), hd = EF.querySelector(".sb");   // "TELL US IN THE COMMENTS" only on its words
   gsap.set(hd, { autoAlpha: 0 }); tl.fromTo(hd, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_TELL); }
 [T_ONE, T_TWO, T_THREE].forEach((t) => SFX("hit", t)); SFX("hit", T_TELL - 0.1);
