@@ -33,3 +33,7 @@ Each decision: what, why. The owner pre-approved everything ("give it my approva
 13. **Dive blue units**: the locked dive page draws every box red; blue Confederate units are added as image pins (`kind: flag`,
     `assets/blue_box.png`) through the film file only (no locked file touched).
 14. Thumbnail word **HE WAITED.**; titles A (vidIQ 92) / B 93 / C 91 (youtube/youtube_metadata.md).
+15. **Critic B round 1 script fixes (fixed-length splice):** br-1 "But Longstreet was just as dangerous on defense."; m2-2 "The Union plan was to stand firm."; m3-1 date
+    moved to the front ("On the fourth of May, eighteen sixty-four, ..."); m3-3 "another unfinished railroad bed, just like at Manassas" and
+    "his chief of staff, Moxley Sorrel". Re-voiced only these 4 paragraphs, converted to voice A and fitted into their OLD slots (m3-3 atempo 1.012,
+    the rest padded with silence); starts unchanged, br-1/m2-2/m3-1 ends shortened; voice_owner.wav still 651.864 s, so no scene timing shifts.
