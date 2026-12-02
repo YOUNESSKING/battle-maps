@@ -62,7 +62,7 @@ tl.to(["lee", "gn"].map((id) => B.units[id].el), { autoAlpha: 0, duration: 0.8, 
 BIDS.forEach((id, i) => PULSE(id, T_MEN + 0.1 + i * 0.08));
 focus(R(1680), 74, T_ROAD + 0.05, T_YARDS);
 // "still holds the road": the road the red line holds glows red (ink trace in the Union colour)
-inkTrace(RSEG(1662, 1760), T_SHR + 0.05, T_YARDS + 0.4, 4.2).setAttribute("stroke", "#c4262b");
+inkTrace(RSEG(1662, 1760), T_SHR + 0.05, T_YARDS + 0.4, 6.0).setAttribute("stroke", "#c4262b");
 // "nobody can see more than a few yards": the woods close in (the focus moves onto the thickets round the two lines as the push ends tight)
 focus(LP(1660, 30), 56, T_YARDS + 0.05, T_A - 0.2);
 RIDS.forEach((id, i) => PULSE(id, T_ROAD + 0.3 + i * 0.08, 1.15));

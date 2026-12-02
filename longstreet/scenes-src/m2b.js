@@ -15,7 +15,7 @@
 //   at Kelly field; "log breastworks": an ink trace of the works. "between Bragg": two blue boxes of Bragg's right wing press Thomas (volley; the
 //   works hold). "Chattanooga": label at the north edge + a thin red arrow up the road. "only had to hold": the red boxes pulse.
 //   "Longstreet": his banner east of the field; "the usual long, thin line": eight dim blue boxes in a thin line; "Instead, he stacked": they close
-//   into one deep column; "eight brigades" / "about ten thousand men": the card; "aimed at a single point": a thin blue arrow + focus.
+//   into a loose block, "one behind the other": the tight column 2 wide x 4 deep (R1 A9); "eight brigades" / "about ten thousand men": the card; "aimed at a single point": a thin blue arrow + focus.
 //   "a little before eleven": the watch, "Before 11". "Rosecrans told": a red courier rides to Wood; "Thomas Wood": tag WOOD; "close up on
 //   Reynolds": tag REYNOLDS + the quote card (verbatim); "pulled his whole division out": Wood's box marches north; "a gap": focus light;
 //   "a quarter of a mile": ink bracket + caption; "Brotherton farm": label; "ten past eleven": the watch 11:10; "hit exactly there": the column
@@ -75,7 +75,7 @@ UNIT("pk1", "allies", [1368, 606], "infantry", { ech: "XX", t: T_THOM + 0.5 });
 UNIT("pk2", "allies", [1372, 640], "infantry", { ech: "XX", t: T_THOM + 0.7 });
 march("pk1", [[1368, 606], [1350, 610]], T_THOM + 1.0, 1.4, { trail: false, dustOp: 0.35 });
 march("pk2", [[1372, 640], [1352, 644]], T_THOM + 1.1, 1.4, { trail: false, dustOp: 0.35 });
-VFRONT([[1350, 610], [1352, 644]], [1311, 628], T_LOGS + 0.75, { seed: 21, shake: ["th1", "th2"] });   // pk1 + pk2 fire from where they halted (march ends T_THOM + 2.5)
+VFRONT([[1350, 610], [1352, 644]], [1311, 628], T_OW - 0.45, { seed: 21, shake: ["th1", "th2"] });   // pk1 + pk2 fire from where they halted (march ends T_THOM + 2.5); R1 B12: in the pause after "left." (film ~320.2), not on "In other words"
 march("pk1", [[1350, 610], [1366, 606]], T_OW + 0.2, 1.4, { trail: false, dust: false });   // the attack breaks on the works, falls back
 march("pk2", [[1352, 644], [1370, 640]], T_OW + 0.3, 1.4, { trail: false, dust: false });
 PULSE("pk1", T_BRAGG + 0.05); PULSE("pk2", T_BRAGG + 0.15);
@@ -88,12 +88,18 @@ PLACE_LABEL("&#9650; Chattanooga", [1302, 400], T_CHATT + 0.1, { dy: -10, size: 
 ["th1", "th2", "th3", "rey", "bra", "wood", "dav", "she"].forEach((id, i) => PULSE(id, T_HOLD + 0.1 + i * 0.08, 1.18));
 // ---------------------------------------------------------------------------------------------------------------------------------
 // Longstreet: "the usual long, thin line" (eight dim boxes N-S), "Instead, he stacked eight brigades ... one behind the other, in a deep column"
-const CY = 724, COLX = (k) => 1334 + 22 * k, THIN = (k) => [1356, 672 + 21 * k];
+// R1 A9: the deep column is 2 boxes wide x 4 deep (spacing ~1.1 box), its head aimed west at the Brotherton gap (Wood's place, y ~727):
+//   "Instead, he stacked": the thin line slides into a loose 2 x 4 block; "one behind the other": it closes up into the tight column.
+//   m2c frame 0 = COL(k) moved 38 px west (keep COL / CY / DX / DY in step with m2c.js).
+const CY = 726, DX = 21, DY = 15, COL = (k, f = 1) => [1334 + DX * f * Math.floor(k / 2), CY + (k % 2 ? 1 : -1) * DY * f / 2], THIN = (k) => [1356, 672 + 21 * k];
+const COLX = (k) => COL(k)[0];
 const CIDS = ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"];
 CIDS.forEach((id, k) => { UNIT(id, "allies", THIN(k), "infantry", { ech: "X", t: T_USUAL + 0.05 + k * 0.06 });
   tl.fromTo(B.units[id].el.querySelector(".blk"), { filter: "brightness(.8) saturate(.55) opacity(.75)" }, { filter: "brightness(.8) saturate(.55) opacity(.75)", duration: 0.01, immediateRender: false }, T_USUAL);
   tl.to(B.units[id].el.querySelector(".blk"), { filter: "brightness(1) saturate(1) opacity(1)", duration: 0.4 }, T_INST + 0.1);
-  march(id, [THIN(k), [1356 + (COLX(k) - 1356) * 0.5, (THIN(k)[1] + CY) / 2], [COLX(k), CY]], T_INST + 0.15 + k * 0.05, 1.3, { trail: false, dustOp: 0.3 }); });
+  const L = [COL(0)[0] + (COL(k)[0] - COL(0)[0]) * 1.5, CY + (COL(k)[1] - CY) * 1.6];   // the loose block (same head)
+  march(id, [THIN(k), [(THIN(k)[0] + L[0]) / 2 + 6, (THIN(k)[1] + L[1]) / 2], L], T_INST + 0.15 + k * 0.05, 1.4, { trail: false, dustOp: 0.3 });
+  march(id, [L, COL(k)], T_BEH + 0.05 + (7 - k) * 0.04, 0.9, { trail: false, dustOp: 0.25 }); });
 SIDEFLAG("sc", [1396, 612], T_THOM + 0.6);
 BANNER("longstreet", "James Longstreet", "sc", [1506, 712], T_LONG + 0.05, { side: "up" });
 // the card: 8 BRIGADES · ~10,000 MEN (one big card; THE ARMIES steps out)
@@ -104,7 +110,7 @@ BANNER("longstreet", "James Longstreet", "sc", [1506, 712], T_LONG + 0.05, { sid
   slam(C, T_8 + 0.05, { from: 1.4, shake: 3, until: T_AIM + 0.3 });
   tl.to(C.querySelector(".p2"), { autoAlpha: 1, duration: 0.3 }, T_10K + 0.05); SFX("tick", T_10K + 0.1); }
 CIDS.forEach((id, k) => PULSE(id, T_DEEP + 0.05 + k * 0.05, 1.15));
-arw({ pts: [[COLX(0) - 12, CY], [1312, CY + 1], [1298, CY + 2]], side: "carth", t: T_AIM + 0.05, dur: 0.9, width: AW(CC[2], 10) });
+arw({ pts: [[COLX(0) - 12, CY], [1312, CY], [1298, CY + 1]], side: "carth", t: T_AIM + 0.05, dur: 0.9, width: AW(CC[2], 10) });
 focus([1292, 727], 30, T_AIM + 0.4, T_BEF + 1.0);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // m2-3: "a little before eleven": the watch (no exact minute spoken: text "Before 11")
@@ -128,8 +134,8 @@ PLACE_LABEL("Brotherton", BROTH, T_BRO + 0.05, { dx: -92, dy: -16, size: 26 });
 // "At about ten past eleven": the watch; "Longstreet's column hit exactly there"
 BW.O.plaque.label(T_1110 + 0.05, "");
 BW.time(T_1110 + 0.05, { hands: "11:10", header: "20 SEPTEMBER 1863" }); SFX("tick", T_1110 + 0.15);
-CIDS.forEach((id, k) => march(id, [[COLX(k), CY], [COLX(k) - 38, CY + 1]], T_1110 + 0.9 + k * 0.04, T_HIT - T_1110 - 0.8, { trail: false, dustOp: 0.4 }));   // volley fix: the head is in the gap before it fires
-VFRONT([[COLX(0) - 38, CY + 1]], [1250, CY], T_HIT + 0.3, { seed: 47, shake: ["bra", "dav"] });   // the column's head (c1) fires: one box = a short line
+CIDS.forEach((id, k) => march(id, [COL(k), [COL(k)[0] - 38, COL(k)[1]]], T_1110 + 0.9 + k * 0.04, T_HIT - T_1110 - 0.8, { trail: false, dustOp: 0.4 }));   // volley fix: the head is in the gap before it fires
+VFRONT([[COL(0)[0] - 38, COL(0)[1]], [COL(1)[0] - 38, COL(1)[1]]], [1250, CY], T_HIT + 0.3, { seed: 47, shake: ["bra", "dav"] });   // the column's head pair (c1 + c2) fires
 BW.hit("bra", T_HIT + 0.65, { from: [1296, 724], at: UL.bra, loss: 0.1, marks: 2 });
 BW.hit("dav", T_HIT + 0.8, { from: [1296, 728], at: UL.dav, loss: 0.1, marks: 2 });
 // ---------------------------------------------------------------------------------------------------------------------------------

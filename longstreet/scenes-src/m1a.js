@@ -91,7 +91,7 @@ AW1.forEach(([d, id], i) => { const from = onLine(GRADE, d, 13);
 // "In other words": the focus light on Jackson's line; wave 2 is shot up and stalls ("Pope believed ... winning": it keeps trying, then falls back)
 focus(onLine(GRADE, 160, 0), 130, T_OW + 0.05, T_WIN + 0.6);
 VFRONT(JB(["j1", "j2", "j3", "j4"]), onLine(GRADE, 135, -50), V3, { seed: 816, shake: ["s1", "s2", "s3"] });
-VFRONT(AW2.map(([, id]) => W2END[id]), onLine(GRADE, 135, 13), V3 + 1.1, { seed: 25, span: 0.3 });   // wave 2 answers from where it halted
+VFRONT(AW2.map(([, id]) => W2END[id]), onLine(GRADE, 135, 13), V3 + 1.1, { seed: 26, span: 0.3 });   // wave 2 answers from where it halted
 VFRONT(JB(["j1", "j2", "j3", "j4"]), onLine(GRADE, 135, -50), V4, { seed: 816, shake: ["s1", "s2", "s3"] });
 AW2.forEach(([d, id], i) => { const from = onLine(GRADE, d, 13);
   BW.hit(id, V3 + 0.35 + i * 0.08, { from, at: W2END[id], loss: 0.12, marks: 2, until: T_LEE });

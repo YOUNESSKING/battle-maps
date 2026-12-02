@@ -97,6 +97,8 @@ inkTrace([[RING[0] - 4, RING[1] + 6], [RING[0] - 10, RING[1] - 10], [RING[0] - 2
   T_GUIDE + 0.3, T_BRAGG + 2.4, 2.6);
 UNIT("bg", "allies", BRG, "infantry", { ech: "XXXX", t: T_BRAGG - 0.1, name: "BRAGG", nameAt: T_BRAGG + 0.1 });
 // "around eleven that night": night + the watch at 11 PM
+// R1 B1: give the night dim a real start value (without it GSAP tweened the filter from brightness(0): every box, banner and portrait snapped black)
+gsap.set(["pins", "overlay"].map((i) => document.getElementById(i)), { filter: "brightness(1) saturate(1)" });
 LIGHT("night", T_11 - 0.1, 1.6, 0.85);
 BW.time(T_11 + 0.4, { hands: "23:00", header: "19 SEPTEMBER 1863" }); SFX("tick", T_11 + 0.5);
 // "was handed half the army, on a field he had never seen"

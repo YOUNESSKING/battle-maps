@@ -9,13 +9,13 @@
 //   13 Dec fog is attested only for the early morning). fredsburg map px: the town 1493,763; the wall (sunken road) ~1377,819 -> 1408,910;
 //   Marye's Heights 1304,825 (GNIS) / Brompton 1383,867.
 // br-1 (close, s ~3.3): frame 0 = the blue line behind the wall (front row) with a second row on the slope, the first red wave marching out of the
-//   town (units on screen in the first second). "Longstreet": his banner on the heights; each red wave crosses the plain, the wall fires (auto-aimed
+//   town (units on screen in the first second). "Longstreet" (re-voiced: "But Longstreet was just as dangerous on defense."): his banner on the heights; each red wave crosses the plain, the wall fires (auto-aimed
 //   volleys), the wave is hit and routed short of the wall, the next wave comes out of the town. "thirteenth of December": plaque; "Marye's
 //   Heights": label; "three ranks deep": the blue rows pulse; "a stone wall": ink trace along the sunken road; "fourteen assaults": small card
 //   ~14 ASSAULTS; "Not one reached the wall": the last wave breaks; "more than seven thousand men fell": caption 7,000+ FELL.
 {
 const P = "br-1";
-const T_LS = at(P, "Longstreet had learned"), T_DEF = at(P, "on defense"), T_13 = at(P, "thirteenth of December"), T_FXB = at(P, "at Fredericksburg"),
+const T_LS = at(P, "Longstreet was just as dangerous"), T_DEF = at(P, "on defense"), T_13 = at(P, "thirteenth of December"), T_FXB = at(P, "at Fredericksburg"),
   T_MH = at(P, "Marye's Heights"), T_3R = at(P, "three ranks deep"), T_WALL = at(P, "a stone wall"), T_FOOT = at(P, "at its foot"),
   T_SENT = at(P, "The Union sent"), T_14 = at(P, "fourteen assaults"), T_NOT = at(P, "Not one reached the wall"), T_7K = at(P, "more than seven thousand"),
   T_FELL = at(P, "fell in front of it");
@@ -37,7 +37,7 @@ FRONT.forEach((p, i) => UNIT("b" + (i + 1), "allies", p, "infantry", { ech: "X" 
 SECOND.forEach((p, i) => UNIT("s" + (i + 1), "allies", p, "infantry", { ech: "X" }));
 BANNER("longstreet", "James Longstreet", "sc", [WX(868) - 90, 872], T_LS + 0.1, { side: "west" });
 // the red waves: out of the town, across the plain, stopped ~45 px short of the wall
-const WAVES = [["a", 0.2, [T_DEF - 0.2, T_DEF + 1.1], T_13 + 0.6], ["b", T_FXB - 0.6, [T_3R, T_3R + 1.3], T_WALL + 0.4], ["c", T_WALL - 0.2, [T_14 + 0.2, T_14 + 1.4], T_NOT + 0.4]];
+const WAVES = [["a", 0.2, [T_DEF + 0.1, T_13 + 0.4], T_FXB + 0.3], ["b", T_FXB - 0.6, [T_3R, T_3R + 1.3], T_WALL + 0.4], ["c", T_WALL - 0.2, [T_14 + 0.2, T_14 + 1.4], T_NOT + 0.4]];
 const ST = [[1482, 812], [1494, 848], [1500, 884]];
 // VOLLEY FRONT (critic A on the pilot: our smoke read 4-5x r22's size): every volley runs along the WHOLE front of the boxes that fire it,
 //   from where they stand at the shot time: the line joins their muzzle edges (the side facing `foe`, ~22 screen px ahead of the box

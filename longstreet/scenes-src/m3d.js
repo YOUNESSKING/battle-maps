@@ -16,14 +16,14 @@
 //   m3-5 "Longstreet rode forward on the Plank Road": his HQ box rides east up the road (the boxes beside it make room); "General Micah
 //   Jenkins": a small blue rider box with the tag JENKINS beside him (no portrait: a tag, not a banner). "men from his own side": two
 //   boxes (Mahone's) in the woods south of the road turn to the road; "opened fire": ONE ragged volley aimed at the riders (the friendly-fire beat),
-//   Longstreet's box is hit, his banner shakes. "into his shoulder": stamp THROAT AND SHOULDER (spoken words), his banner dips. "Jenkins was
+//   Longstreet's box is hit, his banner shakes. "through Longstreet's throat": stamp WOUNDED (sub THROAT AND SHOULDER on "into his shoulder"), his banner dips. "Jenkins was
 //   killed": Jenkins's box is wiped out (tag fades). "on the same road, about four miles": the camera pulls back east, an ink trace runs east
 //   along the Plank Road to Jackson's site; "Stonewall Jackson": label JACKSON · MAY 1863 + a small ink cross. "Without Longstreet": back
 //   in, his banner and box leave; "lost its push": the blue boxes dim. "At four o'clock": the watch 4 PM; "Lee struck the Brock Road line":
 //   Lee's banner, the blue boxes attack the red line, a red volley; "was thrown back": two blue boxes rout, the others fall back; "brush fires
 //   burned": fire glows along the breastworks (ink trace on "along the breastworks").
 //   m3-6 (wide): the ledger THE WILDERNESS (each part on its words); the method card, line 3 on "Find the hidden road"; (archive insert from
-//   "Longstreet survived" to "left hand": simple map underneath); "in October": plaque OCTOBER 1864; "he was with Lee": Longstreet's banner back.
+//   "Longstreet survived" to "left hand": simple map underneath); "in October": plaque OCTOBER 1864; "he was with Lee": Longstreet's banner back; "at Appomattox": plaque APRIL 1865.
 {
 const P5 = "m3-5", P6 = "m3-6";
 const T_RODE = at(P5, "Longstreet rode forward"), T_JEN = at(P5, "General Micah Jenkins"), T_SMOKE = at(P5, "In the smoke"), T_OWN = at(P5, "men from his own side"),
@@ -95,9 +95,12 @@ const AIMR = (x, y) => [LS1[0] - 4 + (x - 1730) * 0.12, LS1[1] - 4];   // into t
 VFRONT([BL.k2, [1752, 826]], LS1, T_FIRE + 0.05, { seed: 97, aim: AIMR, shake: ["ls", "jk"] });   // Mahone's k2 + s4 (s4 halted since T_RODE + 1.7), the deliberate aim kept
 BW.hit("ls", T_FIRE + 0.4, { from: [1730, 808], at: LS1, loss: 0.08, marks: 1, until: T_WITHOUT + 1 });
 [0, 1, 2].forEach((i) => tl.fromTo(LSB, { x: 0 }, { x: i % 2 ? -5 : 5, duration: 0.06, yoyo: true, repeat: 1, ease: "none", immediateRender: false }, T_FIRE + 0.4 + i * 0.13));
-// "A bullet went through Longstreet's throat and into his shoulder": stamp (spoken words), the banner dips
+// "A bullet went through Longstreet's throat and into his shoulder": the banner dips; critic B13: the script's WOUNDED stamp (cream on dark,
+//   like the hook's THREE) on "through Longstreet's throat", the small THROAT AND SHOULDER tag as its subline (on screen from its words on)
 BW.dip(LSB, T_THROAT + 0.05);
-stampP("THROAT AND SHOULDER", LS1[0] - 2, LS1[1] - 30, T_SHOULDER + 0.15, T_JK + 1.6, 20);
+{ const st = scr0(stampHTML("WOUNDED", "#f0e6c8", 64, -6, "THROAT AND SHOULDER"), "left:0;right:0;top:250px;display:flex;justify-content:center;");
+  const sb = st.firstElementChild.lastElementChild; gsap.set(sb, { autoAlpha: 0 }); tl.to(sb, { autoAlpha: 1, duration: 0.3 }, T_SHOULDER + 0.1);
+  slam(st, T_THROAT + 0.05, { from: 2.2, shake: 3, until: T_JK + 1.4 }); }
 // "Jenkins was killed": his box is wiped out (tag fades)
 BW.wipe("jk", T_JK + 0.1, { from: [1730, 808], at: JK1, marks: 2, until: T_WITHOUT + 1 });
 // "on the same road, about four miles from where Stonewall Jackson had been shot by his own men one year earlier": the camera pulls back east,
@@ -142,6 +145,8 @@ const MC = GG.method(3, T_THIRD + 0.3, T_SURV - 0.1, [T_THIRD + 0.6, T_THIRD + 0
 // "He came back in October" (under the archive insert): the plaque; "he was with Lee at the very end": Longstreet's banner back on his line
 BW.date("OCTOBER 1864", T_OCT + 0.05, undefined, true, { month: "1864", day: "October", note: "x" });
 BANNER("longstreet", "James Longstreet", "sc", "f2", T_WITH + 0.05, { side: "nw" });
+// critic B15: "at Appomattox": the plaque APRIL 1865 (year and month only)
+BW.date("APRIL 1865", T_APPO + 0.1, undefined, true, { month: "1865", day: "April", note: "x" }); SFX("tick", T_APPO + 0.2);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const ARMIES = [{ name: "Confederates", sub: "Longstreet's corps", color: "#2c57b7" }, { name: "Union", sub: "Hancock's II Corps", color: "#bc2528" }];
 BW.legend(0, T_COST - 0.2, ARMIES);

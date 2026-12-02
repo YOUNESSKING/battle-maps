@@ -24,22 +24,22 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 //   where Union numbers and artillery counted for less; Longstreet's corps >30 miles away near Gordonsville ("Gordonsville" is NOT spoken: no label).
 // Beats (spoken words):
 //   frame 0: title card MOVE 3 · THE HIDDEN ROAD (masks the cut), red Union boxes north of the Rapidan, blue boxes of Lee's army at Orange.
-//   "eighteen sixty-four": plaque MAY 1864. "Ulysses Grant": his banner (red) on the lead box. "crossed the Rapidan River": the red boxes cross at
-//   Germanna and Ely's Fords (dust), "Rapidan River": the river name beside the fords. "fourth of May": plaque 4 MAY 1864.
+//   (m3-1 re-voiced: "On the fourth of May, eighteen sixty-four, ...") "eighteen sixty-four": plaque 4 MAY 1864. "Ulysses Grant": his banner (red) on the lead box. "crossed the Rapidan River": the red boxes cross at
+//   Germanna and Ely's Fords (dust), "Rapidan River": the river name beside the fords.
 //   "the Wilderness": label + dark-woods focus light. "before Lee could stop him": Lee's two corps march east (turnpike / plank road).
 //   "force him into the open": a thin red arrow south-east out of the woods. "Lee meant to fight him": Lee's banner. "Union numbers and guns":
-//   the red boxes pulse. "old friend was the enemy": Grant's banner pulses. "Longstreet's corps": two blue boxes far west (near Gordonsville)
+//   the red boxes pulse. "almost twice his size": card ~120,000 VS ~65,000 (THE ARMIES steps out). "in open country": a red arrow south-east. "old friend was the enemy": Grant's banner pulses. "Longstreet's corps": two blue boxes far west (near Gordonsville)
 //   + Longstreet's banner ("when the fighting began": first shots of Ewell against the red column); "more than thirty miles away": a long ink trace from them to the woods + a small "30+ miles" label.
 {
 const P = "m3-1";
 const T_1864 = at(P, "eighteen sixty-four"), T_GRANT = at(P, "Ulysses Grant"), T_CROSS = at(P, "crossed the Rapidan River"), T_RAP = at(P, "Rapidan River"),
   T_4 = at(P, "fourth of May"), T_PLAN = at(P, "He meant to march"), T_WILD = at(P, "the Wilderness"), T_BEFORE = at(P, "before Lee could stop him"),
   T_OPEN = at(P, "force him into the open"), T_LEEM = at(P, "Lee meant to fight him"), T_TREES = at(P, "in the trees"), T_NUM = at(P, "Union numbers and guns"),
-  T_OW = at(P, "In other words"), T_FRIEND = at(P, "old friend was the enemy"), T_FIGHT = at(P, "when the fighting began"), T_CORPS = at(P, "Longstreet's corps"),
+  T_OW = at(P, "In other words"), T_TWICE = at(P, "almost twice his size"), T_OC = at(P, "in open country"), T_FRIEND = at(P, "old friend was the enemy"), T_FIGHT = at(P, "when the fighting began"), T_CORPS = at(P, "Longstreet's corps"),
   T_30 = at(P, "more than thirty miles away");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08 });
-const _CK = [[0, 1130, 1318, 2.3], [T_GRANT, 1132, 1320, 2.32], [T_4 + 0.4, 1150, 1345, 2.45, "power2.inOut"], [T_WILD + 1.2, 1165, 1368, 2.6, "power2.inOut"],
+const _CK = [[0, 1130, 1318, 2.3], [T_GRANT, 1132, 1320, 2.32], [T_RAP + 0.6, 1150, 1345, 2.45, "power2.inOut"], [T_WILD + 1.2, 1165, 1368, 2.6, "power2.inOut"],
   [T_BEFORE + 0.4, 1150, 1370, 2.5], [T_LEEM, 1090, 1365, 2.3, "power2.inOut"], [T_FRIEND, 1080, 1360, 2.28], [T_CORPS + 1.6, 1030, 1355, 2.08, "power2.inOut"],
   [END, 1028, 1356, 2.06]];
 camera([_CK[0]]);   // the start view now; the keyed moves (with the volley holds) are added at the end, after every volley is known
@@ -51,8 +51,8 @@ const TITLE = scr0(`<div style="text-align:center;font-family:Oswald;font-weight
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">MOVE 3</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">THE HIDDEN ROAD</div></div>`,
   "left:0;right:0;top:350px;display:flex;justify-content:center;transform-origin:50% 40%;");
 slam(TITLE, 0.15, { from: 1.6, shake: 4, until: T_GRANT - 0.15 });
-BW.date("MAY 1864", T_1864 + 0.05, undefined, true, { month: "1864", day: "May", note: "x" }); SFX("tick", T_1864 + 0.15);
-BW.date("4 MAY 1864", T_4 + 0.05); SFX("tick", T_4 + 0.15);
+// m3-1 re-voiced: "On the fourth of May, eighteen sixty-four": the plaque 4 MAY 1864 once the whole date is spoken
+BW.date("4 MAY 1864", T_1864 + 0.05); SFX("tick", T_1864 + 0.15);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0: Grant's army (red) north of the Rapidan, two columns heading for Germanna Ford and Ely's Ford; Lee's army (blue) round Orange
 const GER = PLACE("germanna_ford"), ELY = PLACE("elys_ford");
@@ -84,6 +84,13 @@ BANNER("lee", "Robert E. Lee", "sc", "e2", T_LEEM + 0.05, { side: "west", until:
 ["u1", "u2", "u3", "u4"].forEach((id, i) => PULSE(id, T_NUM + 0.1 + i * 0.1, 1.2));
 ["e1", "e2"].forEach((id, i) => PULSE(id, T_TREES + 0.1 + i * 0.12, 1.2));   // "in the trees": Lee's corps waiting at the edge of the woods
 // "In other words, this time Longstreet's old friend was the enemy": Grant's banner pulses
+// critic B7: "almost twice his size": a small number card (FACT_NOTES: Grant ~118,000-120,000 vs Lee ~61,000-66,000; THE ARMIES steps out)
+{ const C = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:12px 46px 14px;background:rgb(18,16,12);border-top:6px solid #c9b48a;color:#f7f3ea;box-shadow:0 20px 44px rgba(0,0,0,.6)">
+    <span style="font-size:64px;letter-spacing:.06em;color:#ff8a80">~120,000</span><span style="font-size:40px;letter-spacing:.12em;color:#d8c9a3"> &nbsp;VS&nbsp; </span><span style="font-size:64px;letter-spacing:.06em;color:#9fc0ea">~65,000</span></div>`,
+    "left:0;right:0;top:170px;display:flex;justify-content:center;transform-origin:50% 50%;");   // top: clear of the carved "Fredericksburg"
+  slam(C, T_TWICE + 0.05, { from: 1.4, shake: 3, until: T_FRIEND - 0.3 }); }
+// "in open country": a red arrow out of the Wilderness to the south-east (the open ground Grant was making for)
+arw({ pts: [[1196, 1386], [1236, 1424], [1286, 1462]], side: "rome", t: T_OC + 0.05, dur: 1.0, width: AW(2.3, 11) });
 { tl.fromTo(GBN.firstElementChild, { scale: 1 }, { scale: 1.18, duration: 0.3, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, T_FRIEND + 0.05); }
 // VOLLEY FRONT (critic A on the pilot: our smoke read 4-5x r22's size): every volley runs along the WHOLE front of the boxes that fire it,
 //   from where they stand at the shot time: the line joins their muzzle edges (the side facing `foe`, ~22 screen px ahead of the box
@@ -107,7 +114,8 @@ BANNER("longstreet", "James Longstreet", "sc", "l1", T_CORPS + 0.1, { side: "nw"
 inkTrace([[964, 1532], [1010, 1500], [1060, 1462], [1100, 1430], [1138, 1408]], T_30 + 0.05, END + 0.5, 4.4).setAttribute("stroke", "#efe3c8");
 PLACE_LABEL("30+ miles", [1046, 1478], T_30 + 0.4, { dx: 46, dy: 12, size: 28, rot: -34 });
 // ---------------------------------------------------------------------------------------------------------------------------------
-BW.legend(T_GRANT + 1.2, END + 1, [{ name: "Confederates", sub: "Lee's army", color: "#2c57b7" }, { name: "Union", sub: "Grant's army", color: "#bc2528" }]);
+{ const AR = [{ name: "Confederates", sub: "Lee's army", color: "#2c57b7" }, { name: "Union", sub: "Grant's army", color: "#bc2528" }];
+  BW.legend(T_GRANT + 1.2, T_TWICE - 0.3, AR); BW.legend(T_FRIEND + 0.2, END + 1, AR); }   // steps out for the number card
 camera(_camH(_CK));
 BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 2.22, wind: [-30, -12] }) });

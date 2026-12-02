@@ -81,14 +81,15 @@ Object.entries(UL).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech
 UNIT("ros", "british", [GLENN[0] + 4, GLENN[1] + 14], "cavalry", { ech: "" });
 const RB = BANNER("rosecrans", "William Rosecrans", "gb", "ros", 0, { side: "sw", until: T_SWEPT + 2.0 });
 BANNER("thomas", "George Thomas", "gb", "th2", 0, { side: "nw" });
-const CY = 725, CIDS = ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"], C0 = (k) => [1296 + 22 * k, CY];
+// R1 A9: m2b ends with the deep column 2 wide x 4 deep (COL(k) in m2b.js, 38 px west): keep CY / DX / DY in step with m2b.js
+const CY = 726, DX = 21, DY = 15, CIDS = ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"], C0 = (k) => [1296 + DX * Math.floor(k / 2), CY + (k % 2 ? 1 : -1) * DY / 2];
 CIDS.forEach((id, k) => UNIT(id, "allies", C0(k), "infantry", { ech: "X", name: k === 0 ? "JOHNSON" : "", nameAt: T_JOHN + 0.15 }));
 BANNER("longstreet", "James Longstreet", "sc", [1506, 712], 0, { side: "up", until: T_HOODM - 0.1 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // m2-4: "Bushrod Johnson's men went through the gap first"
 march("c1", [C0(0), [1280, 724]], T_JOHN + 0.1, 1.5, { trail: false, dustOp: 0.45 });   // volley fix: the head halts in the gap, fires both ways, goes on
 march("c1", [[1280, 724], [1240, 724]], T_THRU + 0.85, 1.6, { trail: false, dustOp: 0.45 });
-march("c2", [C0(1), [1292, 728], [1270, 742], [1258, 750]], T_JOHN + 0.4, 3.4, { trail: false, dustOp: 0.45 });
+march("c2", [C0(1), [1288, 736], [1270, 742], [1258, 750]], T_JOHN + 0.4, 3.4, { trail: false, dustOp: 0.45 });
 VFRONT([[1280, 724]], [1240, 724], T_THRU + 0.2, { seed: 61, shake: ["dav", "bra"] });   // c1 alone (one box: a short line across it, auto-aim at Davis / Brannan)
 BW.hit("dav", T_THRU + 0.55, { from: [1286, 728], at: UL.dav, loss: 0.12, marks: 2, until: T_BROKE });
 BW.hit("bra", T_THRU + 0.7, { from: [1286, 720], at: UL.bra, loss: 0.1, marks: 2, until: T_BROKE });
@@ -97,7 +98,7 @@ tl.to(B.units.c1.el.querySelector(".tag"), { autoAlpha: 0, duration: 0.4 }, T_AP
 const HB = BANNER("hood", "John Bell Hood", "sc", "c4", T_HOODM + 0.05, { side: "se" });
 march("c3", [C0(2), [1300, 722], [1272, 708]], T_HOODM + 0.1, 3.0, { trail: false, dustOp: 0.45 });
 march("c4", [C0(3), [1310, 736], [1298, 748]], T_HOODM + 0.4, 3.2, { trail: false, dustOp: 0.45 });
-[4, 5, 6, 7].forEach((k) => march(CIDS[k], [C0(k), [C0(k)[0] - 66, CY]], T_HOODM + 0.8 + (k - 4) * 0.15, 3.4, { trail: false, dustOp: 0.35 }));
+[4, 5, 6, 7].forEach((k) => march(CIDS[k], [C0(k), [C0(k)[0] - 40, C0(k)[1]]], T_HOODM + 0.8 + (k - 4) * 0.15, 3.4, { trail: false, dustOp: 0.35 }));
 VFRONT([[1258, 750]], [1280, 770], T_APART - 0.1, { seed: 73, shake: ["she", "dav"] });   // c2 alone, halted at [1258, 750] since T_JOHN + 3.8
 // "The Union right fell apart": Davis breaks (rout), Sheridan is hit; the ground taken (FORM 1)
 BW.hit("she", T_APART + 0.3, { from: [1250, 750], at: UL.she, loss: 0.12, marks: 2, until: T_BROKE + 1 });
@@ -127,7 +128,8 @@ BW.hit("bra", T_SNOD + 1.0, { from: [1224, 690], at: [1214, 662], loss: 0.08, ma
 BW.hit("wood", T_SNOD + 1.2, { from: [1252, 688], at: [1238, 654], loss: 0.08, marks: 2, until: T_UL + 1 });
 march("c1", [[1224, 692], [1218, 708]], T_HELD + 0.3, 1.2, { trail: false, dust: false });   // the attack falls back: the ridge holds
 march("c3", [[1252, 688], [1268, 712]], T_HELD + 0.4, 1.2, { trail: false, dust: false });
-LIGHT("dusk", T_DARK - 0.1, 2.2, 0.5);
+LIGHT("dusk", T_DARK - 0.1, 1.0, 0.5);
+LIGHT("day", T_UL - 0.55, 1.2);   // R1 A4: the dusk ends before the ledger: the ledger, the archive and the method recap sit on the normal green grade
 BW.date("20 SEPTEMBER 1863", T_DARK + 0.1);   // no clock time spoken after 11:10: back to the date plate at dusk
 // the wide shot (m2-5): the rear brigades and the crowded Union boxes close up (fade) so the boxes stay >= ~50 px apart at s 1.7
 tl.to(["c5", "c6", "c7", "c8"].map((id) => B.units[id].el), { autoAlpha: 0, duration: 0.8, stagger: 0.08 }, T_UL - 0.6);
@@ -138,7 +140,7 @@ BW.O.ledger.show(T_UL - 0.05, { title: "CHICKAMAUGA", sub: "killed, wounded and 
 BW.rowParts("red", [["Union: ", T_UL + 0.1], ["16,170", T_16 + 0.05]]);
 BW.rowParts("blue", [["Confederates: ", T_CL + 0.1], ["18,454", T_18 + 0.05]]);
 BW.O.ledger.hide(T_BLOODY - 0.3);
-B.caption("BLOODIEST BATTLE IN THE WEST", T_BLOODY + 0.05, T_VIC + 0.8);
+B.caption("BLOODIEST BATTLE IN THE WEST", T_BLOODY + 0.05, at(P5, "and the South's") - 0.1);   // R1 B14: fully up on its words, out before the archive insert ("and the South's greatest victory")
 // the method card, line 2 on "Hit one point"; Longstreet's banner back on the column
 GG.METHOD = ["WAIT FOR THE MISTAKE", "HIT ONE POINT", "FIND THE HIDDEN ROAD"]; GG.METHOD_TITLE = "THE LONGSTREET METHOD";
 const MC = GG.method(2, T_METH + 0.3, T_BUT - 0.1, [T_METH + 0.7, T_HIT1 + 0.05]); MC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; MC.style.top = "210px";
