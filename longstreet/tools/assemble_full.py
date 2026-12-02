@@ -129,6 +129,7 @@ while i < len(paras):
 if not AUDIO_ONLY:
     open(f"{SEG}/list.txt", "w").write("".join(f"file '{os.path.abspath(s)}'\n" for s in segs))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{SEG}/list.txt", "-c", "copy", VONLY], check=True)
+if os.environ.get("VIDEO_ONLY"): print("video only:", VONLY); sys.exit(0)   # Longstreet: the sound = tools/make_film_audio.py (the locked r22 mix)
 
 # audio: mix voice + ducked music (peak-limited) -> build/mix.wav, then two-pass loudnorm to -14 LUFS
 subprocess.run(["python3", "tools/sfx_cues.py"], check=True)
