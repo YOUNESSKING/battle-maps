@@ -25,7 +25,7 @@ def formation(im, c, col, cols, rows, cw=15, ch=9, gap=3, ang=-0.42):
             shade = tuple(int(v_ * rng.uniform(0.9, 1.04)) for v_ in col); d.polygon(pts, fill=shade + (255,), outline=tuple(int(v_ * 0.6) for v_ in col) + (255,))
     arr = np.array(lay).astype(np.float32); f = 0.82 + 0.36 * BGL; arr[..., :3] = np.clip(arr[..., :3] * f[..., None], 0, 255); lay = Image.fromarray(arr.astype(np.uint8))
     im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(3 * k))); return Image.alpha_composite(im, lay)
-RED, BLUE = (168, 52, 42), (58, 86, 138)
+RED, BLUE = (168, 52, 42), (72, 102, 156)
 # Jackson's line (Confederate BLUE) along the unfinished railroad grade: stops at x~560 so nothing blue sits near the arrow's head
 for (x, y, c, r) in [(40, 232, 7, 2), (170, 243, 7, 2), (300, 254, 7, 2), (430, 264, 7, 2)]:
     im = formation(im, (x, y), BLUE, c, r, ang=0.085)
@@ -74,7 +74,7 @@ def parchment(im, xy, lines, size=30):
     out = im.copy(); out.paste(paper, (0, 0), m); d = ImageDraw.Draw(out)
     for i, l in enumerate(lines): d.text((x + pw / 2, y + 11 + i * (size + 6)), l, font=f, fill=(40, 28, 16), anchor="ma")
     return out
-im = parchment(im, (560, 296), ["POPE'S ARMY"], 26); im = parchment(im, (10, 292), ["LONGSTREET"], 24)
+im = parchment(im, (585, 292), ["POPE'S ARMY"], 26); im = parchment(im, (10, 292), ["LONGSTREET"], 24)
 # ---------- big sepia portrait right, on dark ----------
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 nz = np.array(Image.effect_noise((W, H), 80).convert("L").filter(ImageFilter.GaussianBlur(40))).astype(np.float32)
