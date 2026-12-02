@@ -104,11 +104,13 @@ const JP = [0.14, 0.38, 0.62, 0.86].map((f) => { const q = posOn(RRM, f); return
 const UNITF = (id, side, p, type, o = {}) => { UNIT(id, side, p, type, { ...o, t: 0 }); const el = B.units[id].el; gsap.set(el, { autoAlpha: 0 });
   tl.to(el, { autoAlpha: o.op ?? 1, duration: o.fade ?? 0.4 }, o.t); return id; };
 const TJ = Math.max(T_SENT + 0.1, SW + 1.65);        // after the seam (8.0 - 8.6 s): nothing new pops in during the hand-off dissolve
+// R1 A8 (pilot D3/N8): the two lead boxes of Jackson's column (j0, j1) are already standing on the landed framing (faded in under the white-out
+// at SW + 0.3, so the landing is not an empty field; no trails, no march until TJ); the dive's blue pins come down the same western road (JR trace)
 // the column comes in along the north-west side of the grade (one file, the lead box goes farthest: no box crosses another)
 const RRoff = (f0, f1) => sub(RRM, f0, f1, 10).map((q) => [q[0] + NW[0] * 30, q[1] + NW[1] * 30]);
 const DUST = { dustSize: 4.5, dustOp: 0.45 };            // map px: ~60 screen px at the landed scale (nva px x 13.6)
-JP.forEach((p, i) => { const s0 = [1270 - 75 * i, 795 + 8 * i], fEnd = [0.14, 0.38, 0.62, 0.86][i];
-  UNITF("j" + i, "allies", PP(...s0), "infantry", { ech: i === 1 ? "XX" : "X", t: TJ + 0.08 * i });
+JP.forEach((p, i) => { const s0 = i < 2 ? [1335 - 50 * i, 792 + 7 * i] : [1270 - 75 * i, 795 + 8 * i], fEnd = [0.14, 0.38, 0.62, 0.86][i];
+  UNITF("j" + i, "allies", PP(...s0), "infantry", { ech: i === 1 ? "XX" : "X", t: i < 2 ? SW + 0.3 + 0.05 * i : TJ + 0.08 * i, fade: i < 2 ? 0.3 : 0.4 });
   march("j" + i, [PP(...s0), ...RRoff(1.0, fEnd).map((q) => PP(...q)), PP(...p)], TJ + 0.15 + 0.08 * i, T_MAN - TJ - 0.1, { ...DUST, trail: false }); });
 const RED = [[1830, 715], [1800, 830], [1870, 900], [1960, 760], [1810, 640]];   // the Union army east and south-east of the grade (manassas px)
 RED.forEach((p, i) => UNITF("u" + i, "british", PP(...p), "infantry", { ech: i === 3 ? "XX" : "X", t: T_ENEMY + 0.08 * i }));
@@ -165,8 +167,11 @@ BW.hit("u2", V2 + 0.5, { from: PP(1745, 885), at: PP(1870, 900), loss: 0.15, mar
 B.move("u1", V2 + 0.8, 1.2, ...PP(1850, 800)); B.move("u2", V2 + 0.9, 1.2, ...PP(1925, 860));
 hideU(["u1", "u2"], V2 + 1.6);
 // "toward Washington": a thin red retreat trail east along the pike (Stone Bridge -> Centreville -> off the frame)
-const PIKE_E = [[1820, 752], [1936, 676], [2077, 632], [2190, 608]];   // manassas_bake road "pike"; N7: ends on screen, before Centreville, so its head shows
-arw({ pts: PIKE_E.map((q) => PP(...q)), side: "rome", t: T_WASH, dur: 1.2, width: 4.5 / CH4[2] });
+// R1 A5: half the width (core ~4 px + a ~3 px dark edge instead of a ~17 px pipe: arw's edge is 1.2 / CAM_S map px, set at build time with CAM_S = 1,
+// so it is reset here), ends ~200 px west of Centreville (2334, 580) so the head (~15 px wide) shows on the frame
+const PIKE_E = [[1820, 752], [1936, 676], [2077, 632], [2135, 619]];   // manassas_bake road "pike"
+{ const g = arw({ pts: PIKE_E.map((q) => PP(...q)), side: "rome", t: T_WASH, dur: 1.2, width: 8 / CH4[2] }), w = 4 / CH4[2];
+  g.querySelectorAll("path")[0].setAttribute("stroke-width", (w + 3 / CH4[2]).toFixed(3)); }
 // N7: three separate lanes (north / middle / south of the pike), the easternmost box leads: no box rides on another
 [["u4", [1810, 640], [1900, 615], [2010, 585]], ["u0", [1830, 715], [1930, 690], [2105, 650]], ["u3", [1960, 760], [2050, 705], [2200, 640]]].forEach(([id, p, m, e], i) => {
   march(id, [PP(...p), PP(...m), PP(...e)], T_RUN + 0.1 + 0.15 * i, Math.max(1.2, END - T_RUN - 0.5), { trail: false, dust: false }); });
