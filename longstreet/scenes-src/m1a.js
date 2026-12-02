@@ -63,9 +63,9 @@ AW2.forEach(([d, id], i) => { const p0 = onLine(GRADE, d, -150), p1 = onLine(GRA
 // the volleys: from the front of the grade (auto-aim at the nearest red box), the red waves answer
 const FRONT = (d0, d1) => [onLine(GRADE, d0, 2), onLine(GRADE, (d0 + d1) / 2, 2), onLine(GRADE, d1, 2)];
 const V1 = T_THREW + 0.5, V2 = T_AFTER + 0.45, V3 = T_OW + 0.4, V4 = T_HALF + 0.2;
-BW.musketVolley(FRONT(70, 260), V1, 0.6, 24, { seed: 11, shake: ["r1", "r2", "r3"] });
-BW.musketVolley([onLine(GRADE, 100, -48), onLine(GRADE, 230, -48)], V1 + 0.9, 0.5, 10, { seed: 12 });
-BW.musketVolley(FRONT(80, 260), V2, 0.6, 20, { seed: 13, shake: ["r1", "r2", "r3"] });
+BW.musketVolley(FRONT(70, 260), V1, 0.6, 28, { seed: 11, shake: ["r1", "r2", "r3"] });
+BW.musketVolley([onLine(GRADE, 100, -48), onLine(GRADE, 230, -48)], V1 + 0.9, 0.5, 24, { seed: 12 });
+BW.musketVolley(FRONT(80, 260), V2, 0.6, 28, { seed: 13, shake: ["r1", "r2", "r3"] });
 AW1.forEach(([d, id], i) => { const from = onLine(GRADE, d, 13);
   BW.hit(id, V1 + 0.35 + i * 0.08, { from, at: W1END[id], loss: 0.12, marks: 2, until: T_BUT });
   BW.hit(id, V2 + 0.35 + i * 0.08, { from, at: W1END[id], loss: 0.14, marks: 2, shaken: true, until: T_BUT });
@@ -74,9 +74,9 @@ AW1.forEach(([d, id], i) => { const from = onLine(GRADE, d, 13);
 { const pts = []; for (let d = 0; d <= 330; d += 12) pts.push(onLine(GRADE, d, 0)); inkTrace(pts, T_UNF + 0.1, T_UNF + 3.2, 2.6).setAttribute("stroke", "#efe3c8"); }
 // "In other words": the focus light on Jackson's line; wave 2 is shot up and stalls ("Pope believed ... winning": it keeps trying, then falls back)
 focus(onLine(GRADE, 160, 0), 130, T_OW + 0.05, T_WIN + 0.6);
-BW.musketVolley(FRONT(45, 225), V3, 0.6, 22, { seed: 14, shake: ["s1", "s2", "s3"] });
-BW.musketVolley([onLine(GRADE, 70, -56), onLine(GRADE, 200, -56)], V3 + 1.0, 0.5, 10, { seed: 15 });
-BW.musketVolley(FRONT(45, 225), V4, 0.6, 18, { seed: 16, shake: ["s1", "s2", "s3"] });
+BW.musketVolley(FRONT(45, 225), V3, 0.6, 28, { seed: 14, shake: ["s1", "s2", "s3"] });
+BW.musketVolley([onLine(GRADE, 70, -56), onLine(GRADE, 200, -56)], V3 + 1.0, 0.5, 24, { seed: 15 });
+BW.musketVolley(FRONT(45, 225), V4, 0.6, 28, { seed: 16, shake: ["s1", "s2", "s3"] });
 AW2.forEach(([d, id], i) => { const from = onLine(GRADE, d, 13);
   BW.hit(id, V3 + 0.35 + i * 0.08, { from, at: W2END[id], loss: 0.12, marks: 2, until: T_LEE });
   BW.hit(id, V4 + 0.35 + i * 0.08, { from, at: W2END[id], loss: 0.14, marks: 2, shaken: true, until: T_LEE });

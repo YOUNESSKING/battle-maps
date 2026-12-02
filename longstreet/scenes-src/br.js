@@ -33,7 +33,7 @@ FRONT.forEach((p, i) => UNIT("b" + (i + 1), "allies", p, "infantry", { ech: "X" 
 SECOND.forEach((p, i) => UNIT("s" + (i + 1), "allies", p, "infantry", { ech: "X" }));
 BANNER("longstreet", "James Longstreet", "sc", [WX(868) - 90, 872], T_LS + 0.1, { side: "west" });
 // the red waves: out of the town, across the plain, stopped ~45 px short of the wall
-const WAVES = [["a", 0.2, [T_DEF - 0.2, T_DEF + 0.9], T_13 + 0.6], ["b", T_FXB - 0.6, [T_3R, T_3R + 1.1], T_WALL + 0.4], ["c", T_WALL - 0.2, [T_14 + 0.2, T_14 + 1.2], T_NOT + 0.4]];
+const WAVES = [["a", 0.2, [T_DEF - 0.2, T_DEF + 1.1], T_13 + 0.6], ["b", T_FXB - 0.6, [T_3R, T_3R + 1.3], T_WALL + 0.4], ["c", T_WALL - 0.2, [T_14 + 0.2, T_14 + 1.4], T_NOT + 0.4]];
 const ST = [[1482, 812], [1494, 848], [1500, 884]];
 WAVES.forEach(([w, t0, [v1, v2], tr], k) => { const ids = [0, 1, 2].map((i) => w + (i + 1));
   ids.forEach((id, i) => { const p0 = ST[i], p1 = [WX(ROWY[i]) + 46 + (k === 1 ? 6 : 0), ROWY[i] + (k - 1) * 4];
@@ -43,9 +43,9 @@ WAVES.forEach(([w, t0, [v1, v2], tr], k) => { const ids = [0, 1, 2].map((i) => w
     BW.hit(id, v2 + 0.35 + i * 0.08, { from: FRONT[i], at: p1, loss: 0.14, marks: 2, shaken: true, until: END + 1 });
     BW.rout(id, tr + i * 0.15, { dir: [0.9, -0.35], n: 4, seed: 60 + k * 3 + i }); });
   // the wall fires twice per wave (auto-aim at the nearest red box), the wave answers once
-  BW.musketVolley(FRONT.map((p) => [p[0] + 12, p[1]]), v1, 0.6, 22, { seed: 70 + k, shake: ids });
-  BW.musketVolley(ids.map((id, i) => [WX(ROWY[i]) + 40, ROWY[i]]), v1 + 0.75, 0.45, 8, { seed: 80 + k });
-  BW.musketVolley(FRONT.map((p) => [p[0] + 12, p[1]]), v2, 0.6, 18, { seed: 90 + k, shake: ids }); });
+  BW.musketVolley(FRONT.map((p) => [p[0] + 12, p[1]]), v1, 0.5, 28, { seed: 170 + k, shake: ids });
+  BW.musketVolley(ids.map((id, i) => [WX(ROWY[i]) + 40, ROWY[i]]), v1 + 0.4, 0.4, 24, { seed: 181 + k });
+  BW.musketVolley(FRONT.map((p) => [p[0] + 12, p[1]]), v2, 0.5, 28, { seed: 190 + k, shake: ids }); });
 // labels and beats on their words
 PLACE_LABEL("Marye's Heights", PLACE("maryes_heights"), T_MH + 0.05, { dx: 0, dy: -120, size: 26 });
 [...FRONT.map((_, i) => "b" + (i + 1)), "s1", "s2"].forEach((id, i) => PULSE(B.units[id].el.querySelector(".blk"), T_3R + 0.1 + i * 0.1));

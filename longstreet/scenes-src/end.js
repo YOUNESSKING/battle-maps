@@ -22,7 +22,7 @@ const T_CLEAN = T_TELL + 1.2;   // the final cards leave ~1 s after "1, 2 OR 3?"
 LIVING({ clouds: 0.1, light: "afternoon", lightK: 0.25 });
 camera([[0, 1220, 1220, 1.5], [T_UG, 1226, 1214, 1.48], [T_DIED, 1250, 1180, 1.3, "power2.inOut"], [T_S1, 1280, 1150, 1.12, "power2.inOut"],
   [T_SO, 1300, 1120, 1.02, "power2.inOut"], [END, 1310, 1110, 0.98]]);
-BW.dateNow("OCTOBER 1864");
+BW.dateNow("OCTOBER 1864"); BW.date("OCTOBER 1864", 0.01, undefined, false, { month: "1864", day: "October", note: "x" });   // the two-line plaque as m3d ends
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "After the war, he stayed friends with Ulysses Grant": the two banners side by side on the quiet map (between the old battlefields)
 const LSB = BANNER("longstreet", "James Longstreet", "sc", [1150, 1262], 0, { side: "up" });
@@ -41,7 +41,7 @@ GG.METHOD = ["WAIT FOR THE MISTAKE", "HIT ONE POINT", "FIND THE HIDDEN ROAD"]; G
 const EF = E.final({ moves: [["THE WAIT", "1862"], ["THE GAP", "1863"], ["THE HIDDEN ROAD", "1864"]], tShow: T_SO - 0.1,
   tNums: [T_ONE, T_TWO, T_THREE], tAsk: T_TELL - 0.1, tFamily: T_WHICH - 0.2, tSub: T_SUB - 0.3, until: END - 0.2 });
 EF.querySelector(".fam").innerHTML = `TELL US WHICH COMMANDER WE SHOULD COVER NEXT`;
-EF.querySelector(".q").textContent = "WHICH WAS LONGSTREET'S GREATEST MOVE?"; EF.querySelector(".q").style.fontSize = "68px";
+EF.querySelector(".q").textContent = "WHICH WAS LONGSTREET'S GREATEST MOVE?"; EF.querySelector(".q").style.fontSize = "60px";
 { const hd = EF.firstElementChild; gsap.set(hd, { autoAlpha: 0 }); tl.set(hd, { autoAlpha: 0 }, 0); tl.fromTo(hd, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_TELL); hd.style.fontSize = "40px"; }
 EF.querySelector(".ans").style.fontSize = "70px"; EF.querySelector(".fam").style.fontSize = "40px";
 const EBACK = EF.previousElementSibling;

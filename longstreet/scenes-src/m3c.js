@@ -64,7 +64,7 @@ focus([1740, 880], 70, T_PAST - 0.05, T_INST + 0.6);
 const S0 = { s1: [1626, 918], s2: [1656, 936], s3: [1622, 958], s4: [1652, 976] }, SE = { s1: RL(1772), s2: RL(1742), s3: RL(1712), s4: RL(1682) };
 const SIDS = ["s1", "s2", "s3", "s4"];
 SIDS.forEach((id, i) => UNIT(id, "allies", S0[id], "infantry", { ech: "X", t: i === 0 ? T_SOR + 0.05 : T_SEV + 0.05 + (i - 1) * 0.12, name: i === 0 ? "SORREL" : "", nameAt: T_SOR + 0.15 }));
-SIDS.forEach((id, i) => { const x0 = 1600 - i * 6; march(id, [S0[id], RL(x0), ...RAIL.filter((q) => q[0] > x0 + 4 && q[0] < SE[id][0] - 4), SE[id]], T_ALONG + 0.05 + i * 0.12, T_ELEV - T_ALONG - 0.5, { trail: false, dustOp: 0.25 });
+SIDS.forEach((id, i) => { const x0 = 1640 - i * 28;   // each to its own point on the bed: a column, not a clump march(id, [S0[id], RL(x0), ...RAIL.filter((q) => q[0] > x0 + 4 && q[0] < SE[id][0] - 4), SE[id]], T_ALONG + 0.05 + i * 0.12, T_ELEV - T_ALONG - 0.5, { trail: false, dustOp: 0.25 });
   tl.fromTo(B.units[id].el.querySelector(".blk"), { filter: FULL }, { filter: HIDE, duration: 0.6, immediateRender: false }, T_OOS + 0.05); });
 tl.to(B.units.s1.el.querySelector(".tag"), { autoAlpha: 0, duration: 0.4 }, T_OOS + 0.5);
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -87,6 +87,7 @@ BW.hit("r2", T_LR + 0.9, { from: [1720, 810], at: RP(1), loss: 0.08, marks: 1, u
 const BA = { f1: LP(1680, -22), f2: LP(1680, -62), k1: LP(1680, 22), k2: LP(1680, 62) };
 ["f1", "f2", "k1", "k2"].forEach((id, i) => march(id, [BL[id], BA[id]], T_LR + 0.4 + i * 0.08, 2.2, { trail: false, dustOp: 0.35 }));
 HATCH([[1650, 720], [1700, 694], [1734, 700], [1748, 756], [1784, 806], [1798, 870], [1730, 900], [1680, 880], [1650, 820]], "allies", T_FELL + 0.2, { hold: 2.6 });
+march("ls", [[1574, 930], [1612, 884]], T_FELL + 0.3, 1.6, { trail: false, dustOp: 0.3 });   // Longstreet follows up (off the frame corner)
 // "and fell back about a mile to the Brock Road": r1 + r2 back to the road; two rallied red boxes on it; the road glows + label
 march("r1", [RP(0), [1746, 650]], T_FELL + 0.05, 1.6, { trail: false, dustOp: 0.35 });
 march("r2", [RP(1), [1741, 692]], T_FELL + 0.15, 1.6, { trail: false, dustOp: 0.35 });

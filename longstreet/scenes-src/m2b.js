@@ -59,7 +59,7 @@ UNIT("pk1", "allies", [1368, 606], "infantry", { ech: "XX", t: T_THOM + 0.5 });
 UNIT("pk2", "allies", [1372, 640], "infantry", { ech: "XX", t: T_THOM + 0.7 });
 march("pk1", [[1368, 606], [1350, 610]], T_THOM + 1.0, 1.4, { trail: false, dustOp: 0.35 });
 march("pk2", [[1372, 640], [1352, 644]], T_THOM + 1.1, 1.4, { trail: false, dustOp: 0.35 });
-BW.musketVolley([[1342, 602], [1344, 652]], T_LOGS + 0.5, 0.7, 16, { seed: 21, shake: ["th1", "th2"] });
+BW.musketVolley([[1342, 602], [1344, 652]], T_LOGS + 0.5, 0.7, 33, { seed: 21, shake: ["th1", "th2"] });
 march("pk1", [[1350, 610], [1366, 606]], T_OW + 0.2, 1.4, { trail: false, dust: false });   // the attack breaks on the works, falls back
 march("pk2", [[1352, 644], [1370, 640]], T_OW + 0.3, 1.4, { trail: false, dust: false });
 PULSE("pk1", T_BRAGG + 0.05); PULSE("pk2", T_BRAGG + 0.15);
@@ -113,7 +113,7 @@ PLACE_LABEL("Brotherton", BROTH, T_BRO + 0.05, { dx: -92, dy: -16, size: 26 });
 BW.O.plaque.label(T_1110 + 0.05, "");
 BW.time(T_1110 + 0.05, { hands: "11:10", header: "20 SEPTEMBER 1863" }); SFX("tick", T_1110 + 0.15);
 CIDS.forEach((id, k) => march(id, [[COLX(k), CY], [COLX(k) - 38, CY + 1]], T_1110 + 0.9 + k * 0.04, T_HIT - T_1110 + 0.2, { trail: false, dustOp: 0.4 }));
-BW.musketVolley([[1292, 716], [1294, 738]], T_HIT + 0.3, 0.6, 14, { seed: 47, shake: ["bra", "dav"] });
+BW.musketVolley([[1292, 716], [1294, 738]], T_HIT + 0.3, 0.6, 28, { seed: 47, shake: ["bra", "dav"] });
 BW.hit("bra", T_HIT + 0.65, { from: [1296, 724], at: UL.bra, loss: 0.1, marks: 2 });
 BW.hit("dav", T_HIT + 0.8, { from: [1296, 728], at: UL.dav, loss: 0.1, marks: 2 });
 // ---------------------------------------------------------------------------------------------------------------------------------

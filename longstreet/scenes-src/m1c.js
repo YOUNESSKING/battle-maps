@@ -65,18 +65,18 @@ LIDS.forEach((id, i) => { const d = id === "l5" ? 0.9 : i * 0.08;
   march(id, [L[id][2], L[id][3]], B3 + d, 2.4, { dustSize: 28, dustOp: 0.45, trail: false }); });
 const FR = (k, ids) => ids.map((id) => ADD(L[id][k], 14, 0));
 // volleys at the halts (auto-aim at the nearest red box), the red line answers
-const V1 = B1 + 3.3, V2 = T_GROV + 0.05, V3 = T_CHINN + 0.05, V4 = T_2MI + 0.1;
-BW.musketVolley(FR(1, ["l1", "l2", "l3", "l4"]), V1, 0.7, 26, { seed: 41, shake: ["n1", "k1", "k2"] });
-BW.musketVolley([[1696, 768], [1744, 812], [1780, 838]], V1 + 1.1, 0.5, 12, { seed: 42 });
+const V1 = B1 + 3.3, V2 = T_GROV + 0.05, V3 = T_CHINN + 0.05, V4 = T_2MI + 0.3;
+BW.musketVolley(FR(1, ["l1", "l2", "l3", "l4"]), V1, 0.5, 33, { seed: 41, shake: ["n1", "k1", "k2"] });
+BW.musketVolley([[1696, 768], [1744, 812], [1780, 838]], V1 + 1.1, 0.5, 24, { seed: 42 });
 BW.hit("n1", V1 + 0.4, { from: L.l1[1], at: [1702, 758], loss: 0.12, marks: 2, until: T_NIGHT });
 BW.hit("k1", V1 + 0.5, { from: L.l2[1], at: [1752, 802], loss: 0.12, marks: 2, until: T_NIGHT });
-BW.musketVolley(FR(2, ["l5", "l1", "l2"]), V2, 0.6, 20, { seed: 43, shake: ["n1"] });
+BW.musketVolley(FR(2, ["l5", "l1", "l2"]), V2, 0.5, 28, { seed: 43, shake: ["n1"] });
 BW.wipe("n1", V2 + 0.4, { from: L.l1[2], at: [1702, 758], marks: 3, until: T_NIGHT });
-BW.musketVolley(FR(2, ["l2", "l3", "l4"]), V3, 0.6, 22, { seed: 44, shake: ["k1", "k2"] });
+BW.musketVolley(FR(2, ["l2", "l3", "l4"]), V3, 0.5, 28, { seed: 44, shake: ["k1", "k2"] });
 BW.hit("k1", V3 + 0.3, { from: L.l2[2], at: [1752, 802], loss: 0.15, marks: 2, shaken: true, until: T_NIGHT });
 BW.rout("k1", V3 + 0.8, { dir: [0.7, -0.7], n: 4, seed: 51 });
 BW.rout("k2", V3 + 1.2, { dir: [0.8, -0.6], n: 4, seed: 52 });
-BW.musketVolley(FR(3, ["l1", "l2"]), V4, 0.6, 16, { seed: 45, shake: ["hh"] });
+BW.musketVolley(FR(3, ["l1", "l2"]), V4, 0.5, 28, { seed: 45, shake: ["hh"] });
 BW.hit("hh", V4 + 0.35, { from: L.l1[3], at: [1812, 764], loss: 0.1, marks: 2, until: T_NIGHT });
 // caption on its words; place labels on their words
 B.caption("LARGEST SIMULTANEOUS MASS ASSAULT OF THE WAR", T_LARGEST + 0.05, T_SWEPT - 0.1);
@@ -88,8 +88,8 @@ HATCH([[[1612, 782], [1700, 768], [1745, 786], [1800, 820], [1836, 920], [1730, 
 // ---------------------------------------------------------------------------------------------------------------------------------
 // m1-5 "Only a Union rearguard on Henry Hill, holding until dark": focus; the rearguard fires and holds; dusk
 focus([1822, 756], 90, T_HH + 0.05, T_DARK + 0.4);
-BW.musketVolley([[1800, 770], [1834, 750]], T_HH + 0.4, 0.6, 14, { seed: 46, shake: ["l1", "l2"] });
-BW.musketVolley(FR(3, ["l1", "l2"]), T_HOLD + 0.3, 0.6, 16, { seed: 47, shake: ["hh", "h2"] });
+BW.musketVolley([[1800, 770], [1834, 750]], T_HH + 0.4, 0.5, 28, { seed: 46, shake: ["l1", "l2"] });
+BW.musketVolley(FR(3, ["l1", "l2"]), T_HOLD + 0.3, 0.5, 28, { seed: 47, shake: ["hh", "h2"] });
 BW.hit("l1", T_HH + 0.75, { from: [1812, 764], at: L.l1[3], loss: 0.06, marks: 1, until: T_NIGHT + 2 });
 BW.hit("hh", T_HOLD + 0.65, { from: L.l1[3], at: [1812, 764], loss: 0.08, marks: 1, until: T_NIGHT + 2 });
 // "That night it crossed Bull Run at the Stone Bridge and fell back toward Washington": the red boxes leave east over the bridge (trail)

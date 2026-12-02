@@ -59,7 +59,7 @@ BANNER("longstreet", "James Longstreet", "sc", [1506, 712], 0, { side: "up", unt
 // m2-4: "Bushrod Johnson's men went through the gap first"
 march("c1", [C0(0), [1272, 724], [1240, 724]], T_JOHN + 0.1, 2.9, { trail: false, dustOp: 0.45 });
 march("c2", [C0(1), [1292, 728], [1270, 742], [1258, 750]], T_JOHN + 0.4, 3.4, { trail: false, dustOp: 0.45 });
-BW.musketVolley([[1284, 716], [1286, 738]], T_THRU + 0.2, 0.7, 16, { seed: 61, shake: ["dav", "bra"] });
+BW.musketVolley([[1284, 716], [1286, 738]], T_THRU + 0.2, 0.7, 33, { seed: 61, shake: ["dav", "bra"] });
 BW.hit("dav", T_THRU + 0.55, { from: [1286, 728], at: UL.dav, loss: 0.12, marks: 2, until: T_BROKE });
 BW.hit("bra", T_THRU + 0.7, { from: [1286, 720], at: UL.bra, loss: 0.1, marks: 2, until: T_BROKE });
 tl.to(B.units.c1.el.querySelector(".tag"), { autoAlpha: 0, duration: 0.4 }, T_APART + 0.6);
@@ -68,7 +68,7 @@ const HB = BANNER("hood", "John Bell Hood", "sc", "c4", T_HOODM + 0.05, { side: 
 march("c3", [C0(2), [1300, 722], [1272, 708]], T_HOODM + 0.1, 3.0, { trail: false, dustOp: 0.45 });
 march("c4", [C0(3), [1310, 736], [1298, 748]], T_HOODM + 0.4, 3.2, { trail: false, dustOp: 0.45 });
 [4, 5, 6, 7].forEach((k) => march(CIDS[k], [C0(k), [C0(k)[0] - 66, CY]], T_HOODM + 0.8 + (k - 4) * 0.15, 3.4, { trail: false, dustOp: 0.35 }));
-BW.musketVolley([[1250, 734], [1252, 756]], T_APART - 0.1, 0.7, 14, { seed: 73, shake: ["she", "dav"] });
+BW.musketVolley([[1250, 734], [1252, 756]], T_APART - 0.1, 0.7, 33, { seed: 73, shake: ["she", "dav"] });
 // "The Union right fell apart": Davis breaks (rout), Sheridan is hit; the ground taken (FORM 1)
 BW.hit("she", T_APART + 0.3, { from: [1250, 750], at: UL.she, loss: 0.12, marks: 2, until: T_BROKE + 1 });
 BW.rout("dav", T_APART + 0.6, { dir: [-0.75, -0.65], n: 4 });
@@ -92,7 +92,7 @@ PLACE_LABEL("Snodgrass Hill", SNOD, T_SNOD + 0.05, { dx: -205, dy: -30, size: 26
 focus([SNOD[0] - 2, SNOD[1] + 2], 36, T_SNOD, T_DARK + 1.0);
 march("c1", [[1240, 724], [1224, 692]], T_THOM - 0.4, 1.6, { trail: false, dustOp: 0.35 });
 march("c3", [[1272, 708], [1252, 688]], T_THOM - 0.2, 1.6, { trail: false, dustOp: 0.35 });
-BW.musketVolley([[1216, 684], [1258, 680]], T_SNOD + 0.6, 0.8, 18, { seed: 83, shake: ["bra", "wood"] });
+BW.musketVolley([[1216, 684], [1258, 680]], T_SNOD + 0.6, 0.8, 38, { seed: 83, shake: ["bra", "wood"] });
 BW.hit("bra", T_SNOD + 1.0, { from: [1224, 690], at: [1214, 662], loss: 0.08, marks: 2, until: T_UL + 1 });
 BW.hit("wood", T_SNOD + 1.2, { from: [1252, 688], at: [1238, 654], loss: 0.08, marks: 2, until: T_UL + 1 });
 march("c1", [[1224, 692], [1218, 708]], T_HELD + 0.3, 1.2, { trail: false, dust: false });   // the attack falls back: the ridge holds

@@ -132,8 +132,8 @@ HW.forEach((p, i) => tl.to(B.units["h" + i].el, { autoAlpha: 1, duration: 0.4 },
 const HM = [[1680, 820], [1610, 880], [1600, 945], [1680, 960], [1560, 1010]], HE = [[1785, 800], [1745, 860], [1720, 925], [1800, 935], [1680, 990]];
 HW.forEach((p, i) => march("h" + i, [PP(...p), PP(...HM[i]), PP(...HE[i])], T_SMASH - 0.1 + 0.06 * i, T_RUN - T_SMASH + 0.4, DUST));
 // musket volleys along the front as it closes (auto-aim at the nearest red box)
-BW.musketVolley([PP(1640, 860), PP(1690, 975)], T_SMASH + 0.9, 0.7, 16, { seed: 22 });
-BW.musketVolley([PP(1750, 840), PP(1790, 950)], T_RUN - 0.1, 0.7, 16, { seed: 41, shake: ["u1", "u2"] });
+BW.musketVolley([PP(1640, 860), PP(1690, 975)], T_SMASH + 0.9, 0.6, 28, { seed: 22 });
+BW.musketVolley([PP(1750, 840), PP(1790, 950)], T_RUN - 0.1, 0.6, 28, { seed: 41, shake: ["u1", "u2"] });
 // the red boxes: hit, one wiped, two routed; the rest fall back over the Stone Bridge and east along the pike
 BW.hit("u1", T_SMASH + 1.05, { from: PP(1650, 900), at: PP(1800, 830), loss: 0.12, marks: 2 });
 BW.hit("u2", T_SMASH + 1.2, { from: PP(1660, 960), at: PP(1870, 900), loss: 0.12, marks: 2, shaken: true });

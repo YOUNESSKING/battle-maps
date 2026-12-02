@@ -10,8 +10,8 @@
 //   losses Union ~17,600, Confederate ~11,000; back in October 1864 writing with his left hand; at Appomattox.
 // Beats (spoken words):
 //   m3-5 "Longstreet rode forward on the Plank Road": his HQ box rides east up the road (the boxes beside it make room); "General Micah
-//   Jenkins": a small blue rider box with the tag JENKINS beside him (no portrait: a tag, not a banner). "men from his own side": two of
-//   Mahone's boxes in the woods south of the road turn to the road; "opened fire": ONE ragged volley aimed at the riders (the friendly-fire beat),
+//   Jenkins": a small blue rider box with the tag JENKINS beside him (no portrait: a tag, not a banner). "men from his own side": two
+//   boxes (Mahone's) in the woods south of the road turn to the road; "opened fire": ONE ragged volley aimed at the riders (the friendly-fire beat),
 //   Longstreet's box is hit, his banner shakes. "into his shoulder": stamp THROAT AND SHOULDER (spoken words), his banner dips. "Jenkins was
 //   killed": Jenkins's box is wiped out (tag fades). "on the same road, about four miles": the camera pulls back east, an ink trace runs east
 //   along the Plank Road to Jackson's site; "Stonewall Jackson": label JACKSON · MAY 1863 + a small ink cross. "Without Longstreet": back
@@ -60,31 +60,30 @@ const BL = { f1: LP(1680, -22), f2: LP(1680, -62), k1: LP(1680, 22), k2: LP(1680
 Object.entries(BL).forEach(([id, p]) => UNIT(id, "allies", p, "infantry", { ech: "XX" }));
 const SB = { s1: [1764, 830], s2: [1740, 842], s3: [1712, 852], s4: [1684, 860] };
 Object.entries(SB).forEach(([id, p]) => UNIT(id, "allies", p, "infantry", { ech: "X" }));
-UNIT("ls", "allies", [1574, 930], "cavalry", { ech: "" });
+UNIT("ls", "allies", [1612, 884], "cavalry", { ech: "" });
 const LSB = BANNER("longstreet", "James Longstreet", "sc", "ls", 0, { side: "sw", until: T_WITHOUT + 0.8 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "Longstreet rode forward on the Plank Road to finish it": the boxes beside the road make room; his HQ box rides east up the road
 march("f1", [BL.f1, LP(1684, -36)], T_RODE, 1.0, { trail: false, dust: false });
 march("k1", [BL.k1, LP(1684, 36)], T_RODE, 1.0, { trail: false, dust: false });
-march("s3", [SB.s3, [1734, 808]], T_RODE + 0.2, 1.4, { trail: false, dust: false });   // Mahone's men: two boxes come up in the woods south of the road
-march("s4", [SB.s4, [1708, 800]], T_RODE + 0.3, 1.4, { trail: false, dust: false });
+march("s4", [SB.s4, [1752, 826]], T_RODE + 0.3, 1.4, { trail: false, dust: false });   // Mahone's men: k2 + s4 in the woods just south of the road
 march("s1", [SB.s1, [1780, 846]], T_RODE + 0.3, 1.2, { trail: false, dust: false });
 march("s2", [SB.s2, [1748, 856]], T_RODE + 0.3, 1.2, { trail: false, dust: false });
 const LS1 = LP(1666, 0), JK1 = LP(1652, -14);
-march("ls", [[1574, 930], LP(1582, 14), ...RSEG(1600, 1660, 4), LS1], T_RODE + 0.1, T_SMOKE - T_RODE + 0.4, { trail: false, dustOp: 0.4 });
+march("ls", [[1612, 884], LP(1618, 12), ...RSEG(1628, 1660, 4), LS1], T_RODE + 0.1, T_SMOKE - T_RODE + 0.4, { trail: false, dustOp: 0.4 });
 UNIT("jk", "allies", LP(1612, -14), "cavalry", { ech: "", t: T_JEN - 0.05, name: "JENKINS", nameAt: T_JEN + 0.15 });
 march("jk", [LP(1612, -14), ...RSEG(1620, 1646, -14), JK1], T_JEN + 0.3, T_SMOKE - T_JEN + 0.2, { trail: false, dustOp: 0.4 });
 // "In the smoke, men from his own side opened fire": Mahone's boxes face the road; ONE ragged volley at the riders
-["s3", "s4"].forEach((id, i) => PULSE(id, T_OWN + 0.1 + i * 0.1, 1.18));
-const AIMR = (x, y) => [LS1[0] - 4 + (x - 1720) * 0.12, LS1[1] - 4];   // into the road at the riders (deliberate aim: the friendly-fire beat)
-BW.musketVolley([[1700, 792], [1740, 800]], T_FIRE + 0.05, 0.6, 12, { seed: 97, aim: AIMR, shake: ["ls", "jk"] });
-BW.hit("ls", T_FIRE + 0.4, { from: [1720, 798], at: LS1, loss: 0.08, marks: 1, until: T_WITHOUT + 1 });
+["k2", "s4"].forEach((id, i) => PULSE(id, T_OWN + 0.1 + i * 0.1, 1.18));
+const AIMR = (x, y) => [LS1[0] - 4 + (x - 1730) * 0.12, LS1[1] - 4];   // into the road at the riders (deliberate aim: the friendly-fire beat)
+BW.musketVolley([[1712, 800], [1748, 816]], T_FIRE + 0.05, 0.6, 12, { seed: 97, aim: AIMR, shake: ["ls", "jk"] });
+BW.hit("ls", T_FIRE + 0.4, { from: [1730, 808], at: LS1, loss: 0.08, marks: 1, until: T_WITHOUT + 1 });
 [0, 1, 2].forEach((i) => tl.fromTo(LSB, { x: 0 }, { x: i % 2 ? -5 : 5, duration: 0.06, yoyo: true, repeat: 1, ease: "none", immediateRender: false }, T_FIRE + 0.4 + i * 0.13));
 // "A bullet went through Longstreet's throat and into his shoulder": stamp (spoken words), the banner dips
 BW.dip(LSB, T_THROAT + 0.05);
 stampP("THROAT AND SHOULDER", LS1[0] - 2, LS1[1] - 30, T_SHOULDER + 0.15, T_JK + 1.6, 20);
 // "Jenkins was killed": his box is wiped out (tag fades)
-BW.wipe("jk", T_JK + 0.1, { from: [1720, 798], at: JK1, marks: 2, until: T_WITHOUT + 1 });
+BW.wipe("jk", T_JK + 0.1, { from: [1730, 808], at: JK1, marks: 2, until: T_WITHOUT + 1 });
 // "on the same road, about four miles from where Stonewall Jackson had been shot by his own men one year earlier": the camera pulls back east,
 //   an ink trace east along the Plank Road from Longstreet's spot to Jackson's (both on this map)
 const JW = PLACE("jackson_wounded");
