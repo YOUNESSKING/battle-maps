@@ -98,3 +98,5 @@ Wilderness, wounding, life), GEO.json (OSM / NPS-tagged coordinates). ABT = Amer
 - "Lee would face an army almost twice his size": Grant's armies at the Wilderness ~118,000-120,000 vs Lee ~61,000-66,000 (NPS / ABT) [S].
 - hook-3b "was urged to attack. He said no.": Lee suggested / urged an attack on 29 Aug; not an order [S, FACTCHECK_A].
 - hook-5 "and then be shot by his own men": the flank attack ~11 AM, the wounding around midday (~1 h later) [V].
+- (critic B round 2) "the South's greatest victory there" (m2-5): Chickamauga was the only major Confederate victory in the Western Theater (ABT; FACTCHECK_B) [V].
+- (critic B round 2) "in these woods nobody can see more than a few yards" (m3-2b): the Wilderness second-growth thicket, visibility a few yards (Rhea; NPS; FACTCHECK_C script-ready fact 1) [S].

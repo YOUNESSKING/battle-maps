@@ -196,7 +196,8 @@ for (a, b_real, name) in SEGS:
     nr = int(round((b_real - a) * SR)); vv = vo[:nr].copy(); ff = fx[:nr].copy()
     for arr, cy in ((vv, CARRY[0]), (ff, CARRY[1])):
         if cy is not None: m_ = min(len(cy), len(arr)); arr[:m_] += cy[:m_]
-    CARRY = [SX[nr:].copy(), fx[nr:].copy()]   # the next window gets these tails (stems only: never voice or music)
+    _fe = np.clip(1 - np.arange(len(SX) - nr) / (1.2 * SR), 0, 1)[:, None]   # film (critic B round 2): carried tails fade out over 1.2 s (a boom's late echoes must not play over the next scene's words)
+    CARRY = [SX[nr:] * _fe, fx[nr:] * _fe[:len(fx) - nr]]   # the next window gets these tails (stems only: never voice or music)
     parts.append((vv, mu[:nr], ff, vk[:nr]))
 
 # --- concat (10 ms joins under the picture's fade through black) and the assemble_full.py chain: music 0.08 ducked (ratio 6), sfx ducked (ratio 3)

@@ -109,7 +109,7 @@ tl.to(["h1", "h2", "h3"].map((id) => B.units[id].el), { autoAlpha: 0, duration: 
 // "The Texans in front refused to charge until Lee, who had tried to lead them himself, went back"
 PULSE("f1", T_REF + 0.05, 1.22);
 march("lee", [LEE0, [1594, 786], [1624, 780]], T_LEAD - 0.1, 1.4, { trail: false, dustOp: 0.35 });
-march("lee", [[1624, 780], [1594, 786], LEE0], T_BACK + 0.05, 1.2, { trail: false, dustOp: 0.35 });
+march("lee", [[1624, 780], [1594, 786], LEE0], T_BACK + 0.05, Math.min(1.2, T_STOP - T_BACK - 0.4), { trail: false, dustOp: 0.35 });   // flash sync: Lee and his banner are back and still before the volley
 // "Then they stopped Hancock in the woods": the blue line fires, every red box is hit and gives a step back east
 march("f1", [LP(1630, -22), LP(1640, -22)], T_STOP - 0.6, 0.5, { trail: false, dust: false });   // volley fix: the step ends before the volley
 VFRONT([LP(1640, -22), ...["f2", "k1", "k2"].map((id) => LP(1630, CE[id]))], LP(1672, 0), T_STOP + 0.05, { seed: 57, shake: RIDS });   // the whole blue front f1, f2, k1, k2
