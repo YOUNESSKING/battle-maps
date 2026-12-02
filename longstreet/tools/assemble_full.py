@@ -99,7 +99,7 @@ while i < len(paras):
         open(f"{SEG}/p.txt", "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{SEG}/p.txt", "-c", "copy", out], check=True)
     elif not tag.startswith("ARCHIVE") and render and os.path.exists(render):
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{starts[i] - t0:.3f}", "-i", render, "-t", f"{dur:.3f}",
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0.0, (round(starts[i] * FPS) - round(t0 * FPS) - 0.5) / FPS):.4f}", "-i", render, "-t", f"{dur:.3f}",
                         "-vf", f"scale={W}:{H},tpad=stop_mode=clone:stop_duration=3", "-t", f"{dur:.3f}", *enc, out], check=True)
         if key(paras[i]) in FLY and os.path.exists(FLY[key(paras[i])]):
             tmp = out[:-4] + "_fly.mp4"
@@ -123,6 +123,14 @@ while i < len(paras):
         png = f"{SEG}/{i:02d}.png"
         card(("MAP " + key(paras[i]) + " (not rendered yet)") if not tag.startswith("ARCHIVE") else tag, png)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", png, "-t", f"{dur:.3f}", *enc, out], check=True)
+    # frame-exact segments (owner film sync): paragraph i covers film frames round(start_i*FPS) .. round(start_i+1*FPS)
+    nf = round(starts[i + 1] * FPS) - round(starts[i] * FPS)
+    have = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets",
+                               "-of", "csv=p=0", out], capture_output=True, text=True).stdout.strip() or 0)
+    if have != nf:
+        fx = out[:-4] + "_fx.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-vf", f"fps={FPS},tpad=stop_mode=clone:stop_duration=1", "-frames:v", str(nf), *enc, fx], check=True)
+        os.replace(fx, out)
     segs.append(out); i += 1
     print(f"{starts[i - 1]:7.1f}s  {tag[:60]}", flush=True)
 
