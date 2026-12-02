@@ -151,7 +151,7 @@ BW.date("APRIL 1865", T_APPO + 0.1, undefined, true, { month: "1865", day: "Apri
 const ARMIES = [{ name: "Confederates", sub: "Longstreet's corps", color: "#2c57b7" }, { name: "Union", sub: "Hancock's II Corps", color: "#bc2528" }];
 BW.legend(0, T_COST - 0.2, ARMIES);
 BW.legend(T_WITH + 0.2, END + 1, ARMIES);
-BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);
+// BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);   // OFF (owner 2026-12-02: the 3D tilt blurs every frame; sharp without it)
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 2.9, wind: [-34, -16] }) });
 if (GD.var.audit) LABEL_AUDIT([2, 10, 20, 30, 40, 50], { show: true });
 }

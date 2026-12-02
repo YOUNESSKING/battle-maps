@@ -134,6 +134,6 @@ PULSE(LONG.firstElementChild, T_WAIT + 0.1);
 B.move("p1", T_WHOLE, 2.0, 1668, 978); B.move("p2", T_WHOLE + 0.3, 2.0, 1716, 996);
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32, 38, 44], { show: true });
 // ---------------------------------------------------------------------------------------------------------------------------------
-BW.tilt([[0, 6, 1.05], [END, 6.5, 1.055]]);
+// BW.tilt([[0, 6, 1.05], [END, 6.5, 1.055]]);   // OFF (owner 2026-12-02: the 3D tilt blurs every frame; sharp without it)
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 2.5, wind: [30, -30] }) });
 }

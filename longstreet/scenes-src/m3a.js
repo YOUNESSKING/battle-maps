@@ -117,7 +117,7 @@ PLACE_LABEL("30+ miles", [1046, 1478], T_30 + 0.4, { dx: 46, dy: 12, size: 28, r
 { const AR = [{ name: "Confederates", sub: "Lee's army", color: "#2c57b7" }, { name: "Union", sub: "Grant's army", color: "#bc2528" }];
   BW.legend(T_GRANT + 1.2, T_TWICE - 0.3, AR); BW.legend(T_FRIEND + 0.2, END + 1, AR); }   // steps out for the number card
 camera(_camH(_CK));
-BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);
+// BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);   // OFF (owner 2026-12-02: the 3D tilt blurs every frame; sharp without it)
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 2.22, wind: [-30, -12] }) });
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32], { show: true });
 }

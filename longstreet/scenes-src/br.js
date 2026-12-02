@@ -76,6 +76,6 @@ slam(C14, T_14 + 0.05, { from: 1.4, shake: 3, until: T_7K - 0.4 });
 B.caption("7,000+ FELL", T_7K + 0.1, END);
 if (GD.var.audit) LABEL_AUDIT([2, 6, 10, 14, 18], { show: true });
 // ---------------------------------------------------------------------------------------------------------------------------------
-BW.tilt([[0, 6, 1.05], [END, 6.5, 1.055]]);
+// BW.tilt([[0, 6, 1.05], [END, 6.5, 1.055]]);   // OFF (owner 2026-12-02: the 3D tilt blurs every frame; sharp without it)
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 3.3, wind: [36, 22] }) });
 }

@@ -7,25 +7,26 @@ out: assets/<map>_m[v].jpg, _m[v]_close.jpg, _m[v].json, _m[v]_water/_land.png  
      kit/data/<map>_bake.json (towns / labels / roads / crossings in map px, for the JS kit and the checks)
 Layer order (STYLE_LOCK 2e item 9): basemap -> painted relief (DEM, named ground only) -> ground texture -> lanes -> roads + timber
 bridges / ferry landings + flatboats -> painted towns -> carved arced town names. Everything is drawn for the map's typical camera
-scale s (places.py): sizes below are SCREEN px at that scale (US = basemap image px per screen px = 2 / s)."""
+scale s (places.py, or env MAP_S): sizes below are SCREEN px at that scale (US = basemap image px per screen px = IW / s; IW = MW / 2880,
+MW = env image width, default 5760)."""
 import json, math, os, random, sys, time
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__)); YT = os.path.dirname(HERE)
 for p in (HERE, os.path.join(HERE, "data"), os.path.join(HERE, "lib"), os.path.join(HERE, "lib", "towns")): sys.path.insert(0, p)
-from proj import ll2px  # noqa
+from proj import ll2px, MW, MH, IW, R as RS, map_s  # noqa  (hi-res test: MW image width, IW image px per world px, MAP_S camera-scale override)
 from places import MAPS  # noqa
 from water import build_water  # noqa
 from make_town import render_town, map_to_local  # noqa
 from label import render_label_curve, FONTS  # noqa
 Image.MAX_IMAGE_PIXELS = None
-W, H = 5760, 3240
+W, H = MW, MH
 m = sys.argv[1]; OPT = dict(a.split("=", 1) for a in sys.argv[2:] if "=" in a)
 VS = "_m" + OPT.get("v", "")   # output version: v=2 -> assets/<map>_m2*.jpg (new files; scenes built on _m keep their links). build_scene.py picks the highest version
-C = MAPS[m]; S = C["s"]; US = 2.0 / S
+C = MAPS[m]; S = map_s(C); US = IW / S
 J = json.load(open(f"{YT}/assets/{m}.json"))
-P = lambda la, lo: tuple(v * 2 for v in ll2px(m, la, lo))            # lat/lon -> basemap image px
+P = lambda la, lo: tuple(v * IW for v in ll2px(m, la, lo))            # lat/lon -> basemap image px
 t0 = time.time()
 WATER, _riv = build_water(m)
 from swamp import build_swamp
@@ -42,12 +43,12 @@ def smoothstep(e0, e1, x):
 def relief(img, close):
     if not C["relief"] and not C.get("mounds"): return img
     e = np.load(f"{YT}/assets/src/{m}_hd_elev.npy").astype(np.float32); e[e < -100] = 0; e = np.maximum(e, 0)
-    mpp0 = J["meters_per_px"] / 2
+    mpp0 = J["meters_per_px"] / IW
     for la, lo, rm, hm in C.get("mounds", []):   # MARION: a synthetic bump (the Santee Indian Mound under Fort Watson: too small for the DEM)
         cx, cy = P(la, lo); yy, xx = np.ogrid[:H, :W]; r2 = ((xx - cx) ** 2 + (yy - cy) ** 2) * mpp0 * mpp0
         e += hm * np.clip(1 - r2 / (rm * rm), 0, 1) ** 0.6
-    e = cv2.GaussianBlur(e, (0, 0), 2.2)
-    mpp = J["meters_per_px"] / 2
+    e = cv2.GaussianBlur(e, (0, 0), 2.2 * RS)
+    mpp = J["meters_per_px"] / IW
     gy, gx = np.gradient(e, mpp)
     ex = C.get("relief_ex", 2.6)                                  # vertical exaggeration (MARION r2: per map, the low bluffs need more)
     nx, ny, nz = -gx * ex, -gy * ex, np.ones_like(gx); nn = np.sqrt(nx * nx + ny * ny + 1)
@@ -58,10 +59,10 @@ def relief(img, close):
     for poly in C["relief"]: d.polygon([(P(la, lo)[0] / 4, P(la, lo)[1] / 4) for la, lo in poly], fill=255)
     for la, lo, rm, hm in C.get("mounds", []):
         cx, cy = P(la, lo); rr = rm * 2.2 / mpp0 / 4; d.ellipse([cx / 4 - rr, cy / 4 - rr, cx / 4 + rr, cy / 4 + rr], fill=255)
-    mk = cv2.resize(cv2.GaussianBlur(np.asarray(mask).astype(np.float32) / 255, (0, 0), 18), (W, H)) * (~WATER)
+    mk = cv2.resize(cv2.GaussianBlur(np.asarray(mask).astype(np.float32) / 255, (0, 0), 18 * RS), (W, H)) * (~WATER)
 
     lit = np.clip(sh, 0, None)[..., None] * mk[..., None]; shd = np.clip(-sh, 0, None)[..., None] * mk[..., None]
-    base_bl = cv2.GaussianBlur(img, (0, 0), 20)
+    base_bl = cv2.GaussianBlur(img, (0, 0), 20 * RS)
     LITC = np.clip(base_bl * 0.55 + np.array([168, 156, 104], np.float32) * 0.45, 0, 255)      # olive-tan lit crest (colours from the grass)
     SHDC = np.clip(base_bl * 0.45 + np.array([40, 42, 22], np.float32) * 0.55, 0, 255)        # olive-charcoal shade
     out = img * (1 - lit * 0.75) + LITC * lit * 0.75
@@ -166,7 +167,7 @@ for c in CROSS:
     _kept.append(c)
 CROSS = _kept
 for c in CROSS:
-    if c["kind"] == "bridge": print("  bridge", c["id"], round(c["x"] / 2), round(c["y"] / 2))
+    if c["kind"] == "bridge": print("  bridge", c["id"], round(c["x"] / IW), round(c["y"] / IW))
 
 # ------------------------------------------------------------------ 3. drawing helpers
 def draw_roads(img):
@@ -281,7 +282,7 @@ def crossings_layer():
             if cr["kind"] == "ferry":   # the flatboat a third of the way across (it is crossing), never in the middle of a label
                 bx, by = cr["a"][0] + (cr["b"][0] - cr["a"][0]) * 0.38, cr["a"][1] + (cr["b"][1] - cr["a"][1]) * 0.38
                 stamp(ov, (bx, by), fn_boat, 16 * f)
-    return np.asarray(ov).astype(np.float32)
+    return np.asarray(ov)   # uint8 (hi-res test: memory; over() converts to float32, same values)
 
 
 def towns_layer():
@@ -295,7 +296,7 @@ def towns_layer():
             for pth in r["paths"]:
                 dd = [math.hypot(x - c[0], y - c[1]) for x, y in pth]
                 if min(dd) < T["R"] * 1.2:
-                    rl.append(map_to_local([(x / 2, y / 2) for x, y in pth], (c[0] / 2, c[1] / 2), 1 / S))
+                    rl.append(map_to_local([(x / IW, y / IW) for x, y in pth], (c[0] / IW, c[1] / IW), 1 / S))
                     i0 = int(np.argmin(dd))
                     for dirn in (-1, 1):
                         j = i0
@@ -326,8 +327,8 @@ def towns_layer():
         _lab, _n = _nd.label(~WATER[ya:yb, xa:xb]); _cl = _lab[min(max(int(c[1]) - ya, 0), yb - ya - 1), min(max(int(c[0]) - xa, 0), xb - xa - 1)]
         if _cl: a[..., 3] *= cv2.GaussianBlur((_lab == _cl).astype(np.float32), (0, 0), 1.0)
         ov.alpha_composite(Image.fromarray(a.astype(np.uint8)), (xa, ya))
-        meta[k] = dict(name=T["name"], c=[round(c[0] / 2, 1), round(c[1] / 2, 1)], R=round(T["R"] / 2, 1), box=[xa / 2, ya / 2, xb / 2, yb / 2])
-    return np.asarray(ov).astype(np.float32), meta
+        meta[k] = dict(name=T["name"], c=[round(c[0] / IW, 1), round(c[1] / IW, 1)], R=round(T["R"] / IW, 1), box=[xa / IW, ya / IW, xb / IW, yb / IW])
+    return np.asarray(ov), meta
 
 
 SIDES = {"S": (0, 1), "N": (0, -1), "E": (1, 0), "W": (-1, 0), "SE": (0.75, 0.75), "SW": (-0.75, 0.75), "NE": (0.75, -0.75), "NW": (-0.75, -0.75)}
@@ -373,42 +374,52 @@ def labels_layer(tmeta, occupied):
         if (side != T["side"] and side != "hand") or wetf > 0.02: LOG.append(f"label {k}: side {T['side']} -> {side} (water {wetf:.0%}, overlap {occ:.0%})")
         ov.alpha_composite(li, (max(0, x0), max(0, y0)), (max(0, -x0), max(0, -y0)))
         a = np.asarray(li)[..., 3] > 20; ys, xs = np.nonzero(a)
-        out[k] = dict(side=side, box=[round((x0 + xs.min()) / 2, 1), round((y0 + ys.min()) / 2, 1), round((x0 + xs.max()) / 2, 1), round((y0 + ys.max()) / 2, 1)])
+        out[k] = dict(side=side, box=[round((x0 + xs.min()) / IW, 1), round((y0 + ys.min()) / IW, 1), round((x0 + xs.max()) / IW, 1), round((y0 + ys.max()) / IW, 1)])
         occupied[max(0, y0):y0 + li.height, max(0, x0):x0 + li.width] |= a[max(0, -y0):, max(0, -x0):][:min(H, y0 + li.height) - max(0, y0), :min(W, x0 + li.width) - max(0, x0)]
-    return np.asarray(ov).astype(np.float32), out
+    return np.asarray(ov), out
 
 
 def over(img, rgba):
+    if rgba.dtype == np.uint8: rgba = rgba.astype(np.float32)   # layers are kept as uint8 (memory); identical to the old float32 copies
     a = rgba[..., 3:4] / 255; return img * (1 - a) + rgba[..., :3] * a
 
 
 # ------------------------------------------------------------------ 4. ground texture (texture/make_texture.py, our masks)
 def textures():
+    if W == 5760: return _textures(W, H, BASES, WATER, 1.0)
+    # hi-res test: make_texture.py works on full float64 frames (too big for RAM at 11520): render it on the 5760 grid, upscale the overlay
+    T5 = _textures(5760, 3240, {k: cv2.resize(v, (5760, 3240), interpolation=cv2.INTER_AREA) for k, v in BASES.items()},
+                   cv2.resize(WATER.astype(np.uint8), (5760, 3240), interpolation=cv2.INTER_NEAREST).astype(bool), 5760 / W)
+    return {k: cv2.resize(v, (W, H), interpolation=cv2.INTER_CUBIC) for k, v in T5.items()}
+
+
+def _textures(W, H, BASES, WATER, sc):
     import make_texture as MT
     MT.W, MT.H = W, H
     rd = Image.new("L", (W // 2, H // 2), 0); d = ImageDraw.Draw(rd)
     for r in ROADS:
-        for c in r["paths"]: d.line([(x / 2, y / 2) for x, y in c], fill=255, width=max(2, int(12 * US / 2)))
-    for T in TOWNS.values(): d.ellipse([(T["c"][0] - T["R"] * 1.6) / 2, (T["c"][1] - T["R"] * 1.6) / 2, (T["c"][0] + T["R"] * 1.6) / 2, (T["c"][1] + T["R"] * 1.6) / 2], fill=255)
+        for c in r["paths"]: d.line([(x * sc / 2, y * sc / 2) for x, y in c], fill=255, width=max(2, int(12 * US * sc / 2)))
+    for T in TOWNS.values(): d.ellipse([(T["c"][0] - T["R"] * 1.6) * sc / 2, (T["c"][1] - T["R"] * 1.6) * sc / 2, (T["c"][0] + T["R"] * 1.6) * sc / 2, (T["c"][1] + T["R"] * 1.6) * sc / 2], fill=255)
     hard_ = cv2.resize(np.asarray(rd).astype(np.float32) / 255, (W, H))
     riv = cv2.dilate(WATER.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
-    data = {}
-    for key, base in BASES.items():
+    k_ = lambda n: np.ones((n, n), np.uint8)
+    def prep(base):   # hi-res test: per key on demand, not all kept at once (memory); same maths as before
         b = base / 255; wood = (cv2.GaussianBlur(b.mean(2), (0, 0), 2) < 72 / 255).astype(np.float32) * (1 - riv)
         hard = np.maximum(riv, hard_)
-        k_ = lambda n: np.ones((n, n), np.uint8)
         rock_off = np.maximum(cv2.dilate((hard > 0.5).astype(np.uint8), k_(41)), cv2.dilate((wood > 0.5).astype(np.uint8), k_(25))).astype(np.float32)
-        data[key] = (b, cv2.GaussianBlur(b, (0, 0), 24), riv, wood, hard, rock_off)
+        return b, wood, hard, rock_off
+    _, wood_w, _, ro_w = prep(BASES["w"]); ro_c = prep(BASES["close"])[3]; ro_all = np.maximum(ro_w, ro_c); del ro_w, ro_c
     dist = cv2.distanceTransform((1 - (riv > 0.5)).astype(np.uint8), cv2.DIST_L2, 5)
-    near_wood = cv2.GaussianBlur(data["w"][3], (0, 0), 70); near_wood = np.clip(near_wood / (near_wood.max() * 0.35 + 1e-6), 0, 1)
-    terr = (0.55) * (0.45 + 0.55 * np.clip(dist / 260.0, 0, 1)) * (1 - 0.75 * near_wood)
+    near_wood = cv2.GaussianBlur(wood_w, (0, 0), 70); near_wood = np.clip(near_wood / (near_wood.max() * 0.35 + 1e-6), 0, 1); del wood_w
+    terr = (0.55) * (0.45 + 0.55 * np.clip(dist / 260.0, 0, 1)) * (1 - 0.75 * near_wood); del dist, near_wood
     MT.rng = np.random.default_rng(1781)
-    lay = MT.layout(terr, np.maximum(data["w"][5], data["close"][5]))
+    lay = MT.layout(terr, ro_all); del terr
     out = {}
     for key in ("w", "close"):
         MT.rng = np.random.default_rng(1786)
-        b, bb, riv_, wood, hard, ro = data[key]
-        out[key] = MT.render(key, lay, b, bb, riv_, wood, hard, np.maximum(data["w"][5], data["close"][5])).astype(np.float32)
+        b, wood, hard, _ = prep(BASES[key]); bb = cv2.GaussianBlur(b, (0, 0), 24)
+        out[key] = MT.render(key, lay, b, bb, riv, wood, hard, ro_all)   # uint8 RGBA; over() converts
+        del b, bb, wood, hard
     return out
 
 
@@ -429,7 +440,7 @@ def ends_check():
                 for rid2, j, q in paths:
                     if (rid2, j) == (rid, i): continue
                     if min(math.hypot(x - a, y - b) for a, b in q) < 6 * US: why = "joins " + rid2
-            res.append((rid, i, round(x / 2), round(y / 2), why))
+            res.append((rid, i, round(x / IW), round(y / IW), why))
     return res
 
 
@@ -456,7 +467,7 @@ def rails_layer():
                     acc = 0; ux, uy = (b[0] - a[0]) / L_, (b[1] - a[1]) / L_; h = 4.6 * US
                     d.line([(b[0] - uy * h, b[1] + ux * h), (b[0] + uy * h, b[1] - ux * h)], fill=(58, 46, 32, 220), width=max(1, int(1.8 * US)))
             d.line(dense, fill=(46, 38, 28, 235), width=max(2, int(2.6 * US)), joint="curve")
-    return np.asarray(L).astype(np.float32)
+    return np.asarray(L)
 
 # ------------------------------------------------------------------ main
 ok = ends_check(); dead = [r for r in ok if not r[4]]
@@ -486,29 +497,32 @@ for key, base in BASES.items():
     if os.path.exists(out) and os.stat(out).st_nlink > 1: os.unlink(out)   # never write through a hard link into a scene folder
     Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).save(out + ".tmp.jpg", quality=92); os.replace(out + ".tmp.jpg", out)
     print("wrote", out, round(time.time() - t0), flush=True)
-J2 = dict(J); J2.update(name=f"{m}{VS}", hd_scale=2, baked_for_scale=S, credit=J.get("credit", ""))
+J2 = dict(J); J2.update(name=f"{m}{VS}", hd_scale=int(IW) if IW == int(IW) else IW, baked_for_scale=S, credit=J.get("credit", ""))
 json.dump(J2, open(f"{YT}/assets/{m}{VS}.json", "w"), indent=1)
 bake = dict(map=m, s=S, towns={k: dict(**tmeta[k], label=lmeta.get(k)) for k in tmeta},
-            roads=[dict(id=r["id"], paths=[[[round(x / 2, 1), round(y / 2, 1)] for x, y in p[::3] + [p[-1]]] for p in r["paths"]]) for r in ROADS],
-            crossings=[{k: (round(v / 2, 1) if isinstance(v, float) and k in ("x", "y", "w") else ([round(v[0] / 2, 1), round(v[1] / 2, 1)] if k in ("a", "b", "bank") else v)) for k, v in c.items()} for c in CROSS],
-            rails=[dict(id=r[0], kind=r[2], path=[[round(v / 2, 1) for v in P(la, lo)] for la, lo in r[1]]) for r in C.get("rails", [])],
+            roads=[dict(id=r["id"], paths=[[[round(x / IW, 1), round(y / IW, 1)] for x, y in p[::3] + [p[-1]]] for p in r["paths"]]) for r in ROADS],
+            crossings=[{k: (round(v / IW, 1) if isinstance(v, float) and k in ("x", "y", "w") else ([round(v[0] / IW, 1), round(v[1] / IW, 1)] if k in ("a", "b", "bank") else v)) for k, v in c.items()} for c in CROSS],
+            rails=[dict(id=r[0], kind=r[2], path=[[round(v / IW, 1) for v in P(la, lo)] for la, lo in r[1]]) for r in C.get("rails", [])],
             ends=[dict(road=r[0], seg=r[1], px=[r[2], r[3]], ok=r[4]) for r in ok], log=LOG)
 json.dump(bake, open(f"{HERE}/data/{m}_bake{VS[2:] and VS}.json", "w"), indent=1)
 # exclusion masks for the weather assets (weather.js / make_weather_assets.py): water, roads, towns, labels, woods
 MD = f"{HERE}/data/masks_{m}"; os.makedirs(MD, exist_ok=True)
-Image.fromarray(WATER.astype(np.uint8) * 255).save(f"{MD}/rivers_w.png", optimize=True)
-Image.fromarray((tw[..., 3] > 60).astype(np.uint8) * 255).save(f"{MD}/towns.png", optimize=True)
-Image.fromarray((lb[..., 3] > 60).astype(np.uint8) * 255).save(f"{MD}/labels.png", optimize=True)
-Image.fromarray(WOODS.astype(np.uint8) * 255).save(f"{MD}/woods_w.png", optimize=True)
+_m5 = lambda im: im if im.size == (5760, 3240) else im.resize((5760, 3240), Image.NEAREST)   # hi-res test: the weather masks stay on the 5760 grid
+_m5(Image.fromarray(WATER.astype(np.uint8) * 255)).save(f"{MD}/rivers_w.png", optimize=True)
+_m5(Image.fromarray((tw[..., 3] > 60).astype(np.uint8) * 255)).save(f"{MD}/towns.png", optimize=True)
+_m5(Image.fromarray((lb[..., 3] > 60).astype(np.uint8) * 255)).save(f"{MD}/labels.png", optimize=True)
+_m5(Image.fromarray(WOODS.astype(np.uint8) * 255)).save(f"{MD}/woods_w.png", optimize=True)
 _r = Image.new("L", (W, H), 0); _d = ImageDraw.Draw(_r)
 for r in ROADS:
     for c in r["paths"]: _d.line(c, fill=255, width=max(2, int(8 * US)))
-_r.save(f"{MD}/roads.png", optimize=True)
+_m5(_r).save(f"{MD}/roads.png", optimize=True)
 # map-px water / land alpha masks for the scenes (living-map water shimmer, hatching kept off the water): assets/<map>_m_water.png, _m_land.png
-_wm = cv2.resize(WATER.astype(np.float32), (W // 2, H // 2), interpolation=cv2.INTER_AREA)
-_sm = cv2.resize(SWAMP.astype(np.float32), (W // 2, H // 2), interpolation=cv2.INTER_AREA)   # MARION: the cypress swamp (scenes: m2-2 "the swamps glow")
+_wm = cv2.resize(WATER.astype(np.float32), (2880, 1620), interpolation=cv2.INTER_AREA)   # world px
+_sm = cv2.resize(SWAMP.astype(np.float32), (2880, 1620), interpolation=cv2.INTER_AREA)   # MARION: the cypress swamp (scenes: m2-2 "the swamps glow")
 for nm_, a_ in (("water", _wm), ("land", 1 - _wm), ("swamp", _sm)):
-    rgba = np.zeros((H // 2, W // 2, 4), np.uint8); rgba[..., :3] = 255; rgba[..., 3] = (np.clip(a_, 0, 1) * 255).astype(np.uint8)
-    Image.fromarray(rgba).save(f"{YT}/assets/{m}{VS}_{nm_}.png", optimize=True)
+    rgba = np.zeros((1620, 2880, 4), np.uint8); rgba[..., :3] = 255; rgba[..., 3] = (np.clip(a_, 0, 1) * 255).astype(np.uint8)
+    _po = f"{YT}/assets/{m}{VS}_{nm_}.png"
+    if os.path.exists(_po) and os.stat(_po).st_nlink > 1: os.unlink(_po)   # never write through a hard link into a scene folder
+    Image.fromarray(rgba).save(_po, optimize=True)
 for l in LOG: print("  !", l)
 print("done", m, round(time.time() - t0), "s")

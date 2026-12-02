@@ -10,7 +10,10 @@ from scipy import ndimage
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bake import tile, LOW, HIGH, PEAK, SEA, SEA_DEEP
 base = sys.argv[1]; exag = float(sys.argv[2]) if len(sys.argv) > 2 else 2.0
-J = json.load(open(f"assets/{base}.json")); z = J["zoom"] + 1; S = 2
+J = json.load(open(f"assets/{base}.json"))
+MW = int(os.environ.get("MW", 5760)); S = MW // J["size"][0]; RS = S / 2   # hi-res test: MW = image width (5760 = 2x the world); RS = factor vs the 5760 bake
+assert S * J["size"][0] == MW and S & (S - 1) == 0, "MW must be the world width x a power of 2"
+z = J["zoom"] + S.bit_length() - 1
 W, H = J["size"][0] * S, J["size"][1] * S
 x0, y0 = J["origin_world_px"][0] * S, J["origin_world_px"][1] * S
 ZT = min(z, 15); F = 2 ** (z - ZT)  # terrain tiles stop at z15: above it, fetch z15 and upsample (meade getty15)
@@ -28,7 +31,7 @@ sea_below = J.get("sea_below", 0.5); land = elev > sea_below
 le = np.where(land, elev, 0).astype(np.float32)
 LIFT = os.environ.get("LIFT") == "1"  # C1 'lifted Frontlines' TEST grade (research/MAP_COLOUR_REVIEW.md): writes only <map>_hd_lift
 SOFT = LIFT and z >= 11                 # P6: calmer close-up texture (smoothing 1.6, fine 0.04)
-sm = ndimage.gaussian_filter(le, 1.6 if SOFT else 1.0)
+sm = ndimage.gaussian_filter(le, (1.6 if SOFT else 1.0) * RS)
 gy, gx = np.gradient(sm * exag, mpp)
 slope, aspect = np.arctan(np.hypot(gx, gy)), np.arctan2(-gx, gy)
 def shade(az, alt):
@@ -36,11 +39,11 @@ def shade(az, alt):
     return np.clip(np.sin(alt) * np.cos(slope) + np.cos(alt) * np.sin(slope) * np.cos(az - aspect), 0, 1)
 hs = 0.45 * shade(315, 38) + 0.25 * shade(260, 45) + 0.18 * shade(15, 50) + 0.12 * shade(135, 60)   # multi-directional
 sl = np.clip(np.degrees(slope) / 25, 0, 1)                                                            # slope darkening
-ao = np.clip((ndimage.gaussian_filter(le, 18) - le) / 40, -1, 1)                                      # >0 in valleys, <0 on ridges
-fine = np.clip((le - ndimage.gaussian_filter(le, 2.5)) * exag / 6, -1, 1)                             # fine terrain texture
+ao = np.clip((ndimage.gaussian_filter(le, 18 * RS) - le) / 40, -1, 1)                                      # >0 in valleys, <0 on ridges
+fine = np.clip((le - ndimage.gaussian_filter(le, 2.5 * RS)) * exag / 6, -1, 1)                             # fine terrain texture
 light = np.clip(0.42 + 0.72 * hs - 0.16 * sl - 0.18 * np.clip(ao, 0, 1) + 0.08 * np.clip(-ao, 0, 1) + (0.04 if SOFT else 0.10) * fine, 0, 1.25)
 hi = max(np.percentile(le[land], 99.5) if land.any() else 1, 1); t = np.clip(le / hi, 0, 1)[..., None]
-coast = ndimage.gaussian_filter(land.astype(np.float32), 2.0)[..., None]
+coast = ndimage.gaussian_filter(land.astype(np.float32), 2.0 * RS)[..., None]
 rng = np.random.default_rng(218)
 def finish(rgb, out):
     g = np.asarray(Image.fromarray(rng.normal(128, 40, (H // 2, W // 2)).clip(0, 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), np.float32)

@@ -181,4 +181,4 @@ const PIKE_E = [[1820, 752], [1936, 676], [2077, 632], [2135, 619]];   // manass
 // BW: gun smoke (ONE preset: musket day; K = 1 / the camera scale at the volleys; wind direction only), tilt (r22's path)
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.gl({ mpu: 128, volley: BW.smoke("musket.day", { K: 1 / SP(1.74), wind: [40, -14] }) });
-BW.tilt([[0, 38, 1.0], [5.6, 36, 1.0], [SW - 0.02, 10, 1.0, "power2.in"], [SW, 14, 1.0, "none"], [TZ1, 7, 1.05, "power2.out"], [END, 7, 1.06]]);
+BW.tilt([[0, 38, 1.0], [5.6, 36, 1.0], [SW - 0.02, 10, 1.0, "power2.in"], [SW, 14, 1.0, "none"], [TZ1, 0, 1.0, "power2.out"]]);   // flat after the landing (owner 2026-12-02: the 3D tilt blurs every frame)

@@ -90,6 +90,6 @@ PULSE("ls", T_PUT + 0.3, 1.2);
 // THE ARMIES as m3b ends, on screen at frame 0; it steps out for the card (m3c fades it back in)
 BW.legend(0, T_PUT - 0.3, [{ name: "Confederates", sub: "Hill's and Longstreet's corps", color: "#2c57b7" }, { name: "Union", sub: "Hancock's II Corps", color: "#bc2528" }]);
 { const lg = BW.O.root.querySelector(".legend"); tl.getTweensOf(lg).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(lg, { autoAlpha: 1, y: 0 }); }
-BW.tilt([[0, 7, 1.06], [END, 6, 1.05]]);   // m3b ends on 7 / 1.06, m3c opens on 6 / 1.05
+// BW.tilt([[0, 7, 1.06], [END, 6, 1.05]]);   // m3b ends on 7 / 1.06, m3c opens on 6 / 1.05   // OFF (owner 2026-12-02: the 3D tilt blurs every frame; sharp without it)
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 19], { show: true });
 }

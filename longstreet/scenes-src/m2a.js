@@ -107,6 +107,6 @@ focus([BRG[0] - 6, BRG[1] - 8], 46, T_FIELD - 0.1, END + 1);
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.legend(T_UNION + 0.4, T_1000 - 0.2, [{ name: "Confederates", sub: "Longstreet's corps", color: "#2c57b7" }, { name: "Union", sub: "holding East Tennessee", color: "#bc2528" }]);
 BW.legend(T_ONLY + 0.4, END + 1, [{ name: "Confederates", sub: "Longstreet's corps", color: "#2c57b7" }, { name: "Union", sub: "holding East Tennessee", color: "#bc2528" }]);
-BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);
+// BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);   // OFF (owner 2026-12-02: the 3D tilt blurs every frame; sharp without it)
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32], { show: true });
 }

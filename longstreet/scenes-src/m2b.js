@@ -143,7 +143,7 @@ const ARMIES = [{ name: "Confederates", sub: "Bragg's army + Longstreet", color:
 BW.legend(T_ROS + 0.4, T_8 - 0.2, ARMIES);
 BW.legend(T_AIM + 0.6, T_CLOSE - 0.25, ARMIES);
 BW.legend(T_OBEY + 1.0, END + 1, ARMIES);
-BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);
+// BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);   // OFF (owner 2026-12-02: the 3D tilt blurs every frame; sharp without it)
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 3.1, wind: [-40, -14] }) });
 if (GD.var.audit) LABEL_AUDIT([2, 10, 20, 30, 40, 50], { show: true });
 }

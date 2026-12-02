@@ -119,7 +119,7 @@ RIDS.forEach((id, i) => { BW.hit(id, T_STOP + 0.35 + i * 0.1, { from: R(1640), a
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.legend(0.8, END + 1, [{ name: "Confederates", sub: "Hill's and Longstreet's corps", color: "#2c57b7" }, { name: "Union", sub: "Hancock's II Corps", color: "#bc2528" }]);
 camera(_camH(_CK));
-BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);
+// BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);   // OFF (owner 2026-12-02: the 3D tilt blurs every frame; sharp without it)
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 2.66, wind: [-34, -16] }) });
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32], { show: true });
 }

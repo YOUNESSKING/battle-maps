@@ -159,7 +159,7 @@ const ARMIES = [{ name: "Confederates", sub: "Longstreet's wing", color: "#2c57b
 BW.legend(0, T_UL - 0.2, ARMIES);
 BW.legend(T_BUT + 0.4, END + 1, ARMIES);
 camera(_camH(_CK));
-BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);
+// BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);   // OFF (owner 2026-12-02: the 3D tilt blurs every frame; sharp without it)
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 3.0, wind: [-40, -14] }) });
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 30, 50], { show: true });
 }
