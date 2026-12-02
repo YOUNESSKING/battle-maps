@@ -41,7 +41,7 @@ const WAVES = [["a", 0.2, [T_DEF - 0.2, T_DEF + 1.1], T_13 + 0.6], ["b", T_FXB -
 const ST = [[1482, 812], [1494, 848], [1500, 884]];
 // VOLLEY FRONT (critic A on the pilot: our smoke read 4-5x r22's size): every volley runs along the WHOLE front of the boxes that fire it,
 //   from where they stand at the shot time: the line joins their muzzle edges (the side facing `foe`, ~22 screen px ahead of the box
-//   centres) and runs out to the outer box edges (26 screen px); r22 density = 28 shots per ~320 screen px (8 min for one box); the span keeps
+//   centres) and runs out to the outer box edges (26 screen px); r22 density = 28 shots per ~320 screen px (critic A6 r1: cut to 18, our smoke read 1.5-2x r22) (8 min for one box); the span keeps
 //   ~50 shots/s so the flashes stay <= 2 frames apart (flash-sync gate). Content only (positions, times, counts).
 const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.length, c = boxes.reduce((a, p) => [a[0] + p[0] / m, a[1] + p[1] / m], [0, 0]);
   const l = Math.hypot(foe[0] - c[0], foe[1] - c[1]) || 1, d = [(foe[0] - c[0]) / l, (foe[1] - c[1]) / l], q = [-d[1], d[0]], e = 26 / s;
@@ -49,7 +49,7 @@ const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.
   const a = pts[0], b = pts[pts.length - 1]; pts.splice(0, 1, [a[0] - q[0] * e, a[1] - q[1] * e]);
   if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
   let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
-  const n = Math.max(8, Math.min(33, Math.round(28 * L * s / 320))), span = n >= 26 ? 0.55 : Math.max(0.2, n / 50);
+  const n = Math.max(8, Math.min(22, Math.round(18 * L * s / 320))), span = n >= 26 ? 0.55 : Math.max(0.2, n / 50);
   BW.musketVolley(pts, t0, span, n, o); };
 WAVES.forEach(([w, t0, [v1, v2], tr], k) => { const ids = [0, 1, 2].map((i) => w + (i + 1));
   const P1 = [];
