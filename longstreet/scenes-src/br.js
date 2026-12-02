@@ -60,7 +60,7 @@ WAVES.forEach(([w, t0, [v1, v2], tr], k) => { const ids = [0, 1, 2].map((i) => w
     BW.hit(id, v2 + 0.35 + i * 0.08, { from: FRONT[i], at: p1, loss: 0.14, marks: 2, shaken: true, until: END + 1 });
     BW.rout(id, tr + i * 0.15, { dir: [0.9, -0.35], n: 4, seed: 60 + k * 3 + i }); });
   // the wall fires twice per wave (auto-aim at the nearest red box), the wave answers once
-  VFRONT(FRONT, [WX(868) + 120, 868], v1, { seed: 170 + k, shake: ids });   // the wall: the front rows b1-b3
+  VFRONT(FRONT, [WX(868) + 120, 868], v1, { seed: 270 + k, shake: ids });   // the wall: the front rows b1-b3
   VFRONT(P1, [WX(868) - 60, 868], v1 + 0.4, { seed: 181 + k });                // the wave answers from where it halted
   VFRONT(FRONT, [WX(868) + 120, 868], v2, { seed: 190 + k, shake: ids }); });
 // labels and beats on their words
