@@ -160,5 +160,5 @@ BW.goldTitle("JAMES LONGSTREET", T_JLS - 0.15, END + 5, { y: 470, w: 1420, tGrow
 // THE ARMIES: steps out for the name slam and the title (one big thing at a time)
 BW.legend(0, T_JL - 0.15, [{ name: "Confederates", sub: "Lee's army", color: "#2c57b7" }, { name: "Union", sub: "the bigger army", color: "#bc2528" }]);
 BW.legend(TG1 + 0.4, T4 - 0.3, [{ name: "Confederates", sub: "Longstreet's men", color: "#2c57b7" }, { name: "Union", sub: "the bigger army", color: "#bc2528" }]);
-BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);
+// BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);   // OFF (owner 2026-12-02: the 3D tilt blurs every frame; sharp without it)
 }

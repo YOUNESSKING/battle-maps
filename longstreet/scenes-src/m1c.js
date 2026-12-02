@@ -131,6 +131,6 @@ GG.METHOD = ["WAIT FOR THE MISTAKE", "HIT ONE POINT", "FIND THE HIDDEN ROAD"]; G
 const MC = GG.method(1, T_WAIT - 0.15, null, [T_WAIT + 0.05]); MC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; MC.style.top = "150px";
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32], { show: true });
 // ---------------------------------------------------------------------------------------------------------------------------------
-BW.tilt([[0, 6, 1.05], [END, 6.5, 1.055]]);
+// BW.tilt([[0, 6, 1.05], [END, 6.5, 1.055]]);   // OFF (owner 2026-12-02: the 3D tilt blurs every frame; sharp without it)
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 1.9, wind: [34, -25] }) });
 }

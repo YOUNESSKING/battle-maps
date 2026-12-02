@@ -31,5 +31,5 @@ focus([GO[0] + 30, GO[1] + 10], 120, T_NEVER + 0.1, T_MORN + 1.2);
 // subscribe bridge (1b): the button on the subscribing clause
 { const t = T_SUBS - 0.35; BW.O.engage.subscribe(t, END - 0.1);   // the locked overlay's GM-styled button (silent): the old card's kit ticks (click + bell)
   [1.28, 1.6, 1.85].forEach((d) => SFX("tick", t + d)); }
-BW.tilt([[0, 6, 1.05], [END, 6.3, 1.052]]);
+// BW.tilt([[0, 6, 1.05], [END, 6.3, 1.052]]);   // OFF (owner 2026-12-02: the 3D tilt blurs every frame; sharp without it)
 }

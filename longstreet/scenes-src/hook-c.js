@@ -42,7 +42,7 @@ camera([[0, 1640, 735, 1.3], [T_PAUSE - 0.2, 1684, 760, 1.5, "power2.inOut"], [E
 BW.date("29 AUGUST 1862", T_29 + 0.05); for (let k = 0; k < 4; k++) SFX("tick", T_29 + 0.1 + k * 0.12);
 BW.legend(0, END + 1, [{ name: "Confederates", sub: "Lee's army", color: "#2c57b7" }, { name: "Union", sub: "the bigger army", color: "#bc2528" }]);
 { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }   // N6: full opacity across the cut
-BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);
+// BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);   // OFF (owner 2026-12-02: the 3D tilt blurs every frame; sharp without it)
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the ONE Union cannon shot, in the pause after "lost"
 // ---------------------------------------------------------------------------------------------------------------------------------

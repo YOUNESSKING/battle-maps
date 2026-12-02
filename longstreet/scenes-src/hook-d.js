@@ -89,7 +89,7 @@ camera(_camH([[0, 1688, 762, 1.5],   // frame 0 = hook-c's last framing
 BW.dateNow("29 AUGUST 1862");
 BW.legend(0, END + 1, [{ name: "Confederates", sub: "Lee's army", color: "#2c57b7" }, { name: "Union", sub: "the bigger army", color: "#bc2528" }]);
 { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }   // N6: full opacity across the cut
-BW.tilt([[0, 7, 1.06], [END, 7, 1.06]]);   // = hook-c's last tilt
+// BW.tilt([[0, 7, 1.06], [END, 7, 1.06]]);   // = hook-c's last tilt   // OFF (owner 2026-12-02: the 3D tilt blurs every frame; sharp without it)
 // gun smoke: ONE preset (musket day); K = 1 / the camera scale at the volleys (~1.4); the wind direction only (north-east, away from the banner)
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 1.42, wind: [30, -30] }) });
 }

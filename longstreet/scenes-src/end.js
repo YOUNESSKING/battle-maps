@@ -47,5 +47,5 @@ BW.O.engage.final({ moves: [["THE WAIT", "1862"], ["THE GAP", "1863"], ["THE HID
   gsap.set(hd, { autoAlpha: 0 }); tl.fromTo(hd, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_TELL); }
 [T_ONE, T_TWO, T_THREE].forEach((t) => SFX("hit", t)); SFX("hit", T_TELL - 0.1);
 [1.28, 1.6, 1.85].forEach((d) => SFX("tick", T_SUB - 0.3 + d));
-BW.tilt([[0, 6, 1.05], [END, 6.3, 1.052]]);
+// BW.tilt([[0, 6, 1.05], [END, 6.3, 1.052]]);   // OFF (owner 2026-12-02: the 3D tilt blurs every frame; sharp without it)
 }
