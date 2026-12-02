@@ -24,7 +24,7 @@ LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.25 });
 camera([[0, 1440, 856, 3.2], [T_13, 1434, 858, 3.3], [T_MH - 0.3, 1405, 852, 3.1, "power2.inOut"], [T_WALL, 1420, 864, 3.35, "power2.inOut"], [T_7K, 1434, 862, 3.25], [END, 1436, 860, 3.2]]);
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 const PULSE = (el, t, k = 1.18) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
-BW.dateNow("30 AUGUST 1862");
+BW.dateNow("1862");   // critic A2: year only until "thirteenth of December" is spoken (never 30 August on Fredericksburg)
 B.date("13 DECEMBER 1862", T_13 + 0.05); SFX("tick", T_13 + 0.15);
 BW.legend(0.6, T_14 - 0.3, [{ name: "Confederates", sub: "Longstreet's corps", color: "#2c57b7" }, { name: "Union", sub: "Burnside's army", color: "#bc2528" }]);
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -70,7 +70,7 @@ inkTrace(WALL, T_WALL + 0.1, T_WALL + 3.3, 3.0).setAttribute("stroke", "#efe3c8"
 // "fourteen assaults": a small ledger-style card (THE ARMIES has stepped out)
 const C14 = scr0(`<div style="padding:12px 40px 14px;background:rgb(18,16,12);border-top:6px solid #c9b48a;font-family:Oswald;font-weight:700;color:#f7f3ea;text-align:center;box-shadow:0 20px 44px rgba(0,0,0,.6)">
   <div style="font-size:64px;letter-spacing:.06em;line-height:1.05;color:#ff8a80">~14 <span style="color:#f7f3ea">ASSAULTS</span></div></div>`,
-  "left:0;right:0;top:120px;display:flex;justify-content:center;");
+  "left:0;right:0;top:240px;display:flex;justify-content:center;");   // critic A13: 120 px lower, clear of "Fredericksburg"
 slam(C14, T_14 + 0.05, { from: 1.4, shake: 3, until: T_7K - 0.4 });
 // "more than seven thousand men fell in front of it"
 B.caption("7,000+ FELL", T_7K + 0.1, END);
