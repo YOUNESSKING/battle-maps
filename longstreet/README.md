@@ -1,8 +1,8 @@
 # Longstreet #22: "James Longstreet's Top 3 Legendary Tactical Moves"
 
 Finished 2026-12-02 (brief: `research/START_BATTLE_22_LONGSTREET.md`). Style W borrow look lock v2 (r22), voice A, 11:08 (10:52 narration +
-16 s clean end-screen tail), 1080p30, -14.1 LUFS. Master + 720p + PDF guide + thumbnails A/B: https://gofile.io/d/DSzW0wfo
-(1080p md5 76a5756bfc0eb793f0a6ea4aa21d546f).
+16 s clean end-screen tail), 1080p30, -14.1 LUFS. **v2 SHARP (2026-12-02, owner: "the maps are low quality"): the 3D tilt is off in every scene.** Master + 720p + PDF + thumbnails A/B:
+https://gofile.io/d/RftUOY2d (1080p md5 6cef16a9208f11fc51686bb7e477025f). v1 (tilt on, soft): https://gofile.io/d/DSzW0wfo.
 
 ## Moves
 1. THE WAIT: Second Manassas, 29-30 Aug 1862. 2. THE GAP: Chickamauga, 20 Sep 1863. 3. THE HIDDEN ROAD: the Wilderness, 6 May 1864.
@@ -44,6 +44,14 @@ kit's own dark card panels only (name slam, method card, MOVE title, checked by 
 5. **Night LIGHT needs a start value**: tweening the CSS filter of #pins/#overlay without one starts from brightness(0) (1 s black snap).
 6. **Fixed-length re-voice**: new paragraph audio fitted into its old slot (pad, or atempo <= 1.06) keeps every scene's timing.
 7. End-screen tail: `tools/add_tail.py` (last frame held, music matched to the mix and faded) + `TAIL=16 make_music_bed.py`.
+
+8. **`BW.tilt` blurs the whole picture** (owner 2026-12-02): the perspective rotateX + scale on the page wrapper makes Chrome draw the
+   frame flat and resample it, so maps, units and text all go soft (`build/sharpness_fix.jpg`). It is optional in the lock ("as v1");
+   v2 has it off everywhere (hook-a keeps it through the dive and eases flat after the landing). A higher-res bake (MW=11520) did not
+   help (`build/hires_test.jpg`); the bake chain keeps that MW/MAP_S option (default output byte-identical). Check a 100% crop of a
+   rendered close shot before every full render.
+9. v2 gate: 429/432 flash (three ripple-first shots show 24-49 px one frame early vs the 20 px limit: hook-a 698, m1a 3165, m1c 5677;
+   not visible at speed); dark = card panels; SOUND LOCK OK; -14.1 LUFS. RunPod total $2.18.
 
 ## Open (owner's call)
 - Woods style differs between the hook (`nva` ink clusters) and move 1 (`manassas` soft blobs): a manassas re-bake + re-render of move 1
