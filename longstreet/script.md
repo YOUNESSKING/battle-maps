@@ -76,7 +76,7 @@ Longstreet had learned something else that summer. The strongest place to be was
 At Gettysburg the next summer, by his own account, he urged Lee to swing around the Union flank and let the Union do the attacking. Lee chose to attack. On the third day, about half of the twelve and a half thousand men in Pickett's Charge did not come back.
 
 [MAP: sub | `nva` wide, calm, late summer 1863: E.subscribe on the subscribing clause (small button bottom-right, cursor click, bell); a train symbol leaves Virginia heading south-west]
-Two months later, Longstreet was on a train, heading for the other end of the Confederacy. So how do you win a battle on a field you have never seen, the morning after you arrive? That's the kind of question we answer here, and subscribing is how you catch the next one.
+Two months later, Longstreet was on a train, heading for the other end of the Confederacy. So how do you win a battle on a field you have never seen, the morning after you arrive? That's the kind of question we answer here, and subscribing is how you catch the next one. Here's how Longstreet did it.
 
 ---
 
@@ -108,6 +108,9 @@ In May eighteen sixty-four, Ulysses Grant, now commanding all the Union armies, 
 
 [MAP: m3-2 | `wilderness` close, dawn 6 MAY (plaque 6 MAY 1864 + time 5 AM): Hancock banner (red) on "Hancock"; the red II Corps boxes attack west up the ORANGE PLANK ROAD (label), musket volleys (auto-aim); A.P. Hill's blue boxes break back to TAPP FIELD (label on "Widow Tapp's field"); Lee banner by Tapp field; plaque time 6 AM on "about six"; Longstreet banner + two blue columns arrive at the double-quick from the west and deploy on both sides of the road; the leading blue box tags TEXANS on "Texans"; the red advance stops (BW.hit); smoke from the volleys]
 At about five on the morning of the sixth of May, the Union corps of Winfield Hancock struck the tired Confederate lines on the Orange Plank Road. They broke, and ran back toward the Widow Tapp's field, where Lee himself stood with a few guns. Lee's army was breaking. Then, at about six, Longstreet's men came up the road at the double-quick, after marching through the night. The Texans in front refused to charge until Lee, who had tried to lead them himself, went back. Then they stopped Hancock in the woods.
+
+[MAP: m3-2b | `wilderness` close, the woods dimmed: E.decide WHAT WOULD YOU DO? (sub: the Wilderness, 6 May 1864, about 10 AM) A = KEEP ATTACKING UP THE ROAD / B = FIND ANOTHER WAY AROUND, TELL US IN THE COMMENTS with 3 ticks; the reveal (B lights blue) comes in m3-3 on "Instead of attacking head-on again" (here: no reveal)]
+Now stop for a moment, and put yourself in Longstreet's place. Your men have stopped Hancock, but his corps still holds the road, and in these woods nobody can see more than a few yards. Do you keep attacking straight up the road, or do you look for another way around? Tell us in the comments what you would have done.
 
 [MAP: m3-3 | `wilderness` close: plaque time 10 AM on "around ten"; the UNFINISHED RAILROAD (the baked grade) glows as an ink trace on "unfinished railroad bed" (label on the words), running south of the road past the end of the red line (focus on the open flank); Sorrel tag on "Moxley Sorrel"; four blue boxes slip east along the cut, dimmed (out of sight) on "out of sight"]
 But stopping Hancock was not enough. Around ten, Lee's engineers reported something hidden by the trees: an unfinished railroad bed, running just south of the road, past the end of the Union line. Instead of attacking head-on again, Longstreet sent his chief of staff, a young colonel named Moxley Sorrel, with several brigades along that railroad cut, out of sight.

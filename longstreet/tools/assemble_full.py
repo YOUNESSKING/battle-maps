@@ -25,7 +25,7 @@ SCENES = {  # scene name -> (first tag, last tag)
     "hook-a": ("hook-1", "hook-2"), "hook-c": ("hook-3", "hook-3"), "hook-d": ("hook-3b", "hook-3b"), "hook-b": ("hook-4", "hook-5"),
     "m1a": ("m1-1", "m1-2"), "m1b": ("m1-3", "m1-3"), "m1c": ("m1-4", "m1-5"), "br": ("br-1", "br-1"), "sub": ("sub", "sub"),
     "m2a": ("m2-1", "m2-1"), "m2b": ("m2-2", "m2-3"), "m2c": ("m2-4", "m2-5"),
-    "m3a": ("m3-1", "m3-1"), "m3b": ("m3-2", "m3-2"), "m3c": ("m3-3", "m3-4"), "m3d": ("m3-5", "m3-6"), "end": ("end-1", "end-2"),
+    "m3a": ("m3-1", "m3-1"), "m3b": ("m3-2", "m3-2"), "m3b2": ("m3-2b", "m3-2b"), "m3c": ("m3-3", "m3-4"), "m3d": ("m3-5", "m3-6"), "end": ("end-1", "end-2"),
 }
 CHAPTERS = [("hook-1", "Intro: The Gamble at Manassas"), ("m1-1", "Move 1: The Wait (Second Manassas, Aug 1862)"),
             ("br-1", "Fredericksburg and Gettysburg"), ("m2-1", "Move 2: The Gap (Chickamauga, Sep 1863)"),

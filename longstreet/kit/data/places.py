@@ -96,7 +96,7 @@ MAPS = {
                 ("Pamunkey River", 2.2, (37.5, 38.0, -77.6, -76.5)), ("Shenandoah River", 2.4, (38.6, 39.4, -78.4, -77.6)),
                 ("Robinson River", 1.6, (38.2, 38.6, -78.4, -78.0))],
         creeks=0, swamp=None,
-        towns={"washington": ("Washington", *DC, 56, True, "N", 1790, [(30, -62), (95, -72), (165, -72), (235, -62)]), "fredericksburg": ("Fredericksburg", *FXB, 30, True, "SE", 1728),
+        towns={"washington": ("Washington", *DC, 56, True, "N", 1790, [(20, -62), (100, -74), (190, -74), (275, -62)]), "fredericksburg": ("Fredericksburg", *FXB, 30, True, "SE", 1728),
                "alexandria": ("Alexandria", *ALX, 22, False, "", 1749), "culpeper": ("Culpeper", *CULP, 18, False, "", 1759),
                "warrenton": ("Warrenton", *WARR, 14, False, "", 1810), "gordonsville": ("Gordonsville", *GORD, 14, False, "", 1813),
                "orange": ("Orange", *ORANGE, 12, False, "", 1749), "centreville": ("Centreville", *CENT, 10, False, "", 1792),

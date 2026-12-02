@@ -14,7 +14,7 @@
 const H = "hook-3b";
 const T_SJ = at(H, "Stonewall Jackson"), T_PIN = at(H, "pinned"), T_RR = at(H, "an unfinished railroad"), T_WAVE = at(H, "wave after wave"),
   T_GEN = at(H, "The general who had just arrived"), T_URGED = at(H, "urged to attack"), T_NO = at(H, "He said no");
-const P1 = 4.15, P2 = 8.09, T_NO_END = 13.95;            // the pauses after "railroad," and "all day." and the end of "no."
+const P1 = 4.15, P2 = 8.14, T_NO_END = 14.0;             // the pauses after "railroad," and "all day." and the end of "no."
 LIVING({ clouds: 0.1 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the line: Jackson's five boxes WEST of the unfinished railroad (facing south-east)
@@ -33,37 +33,37 @@ BANNER("jackson", "Stonewall Jackson", "sc", "j2", T_SJ + 0.05, { side: "nw", po
 // ---------------------------------------------------------------------------------------------------------------------------------
 // two Union waves: march ~105 map px (~150 screen px), halt, volley (the whole 3-box front), Jackson answers, recoil
 // ---------------------------------------------------------------------------------------------------------------------------------
-const W1F = [0.12, 0.32, 0.52], W2F = [0.45, 0.66, 0.86];
+const W1F = [0.12, 0.32, 0.52], W2F = [0.36, 0.56, 0.76];
 const wpos = (f, k) => off(posOn(RR, f), SE, k);
 W1F.forEach((f, i) => UNIT("a" + i, "british", wpos(f, 175), "infantry", { ech: "X", t: T_PIN + 0.1 * i }));
 W2F.forEach((f, i) => UNIT("b" + i, "british", wpos(f, 190), "infantry", { ech: "X", t: T_WAVE + 0.1 * i }));
 UNIT("r9", "british", [1905, 800], "infantry", { ech: "XX" });   // the Union reserve, east
-const wave = (ids, fr, tIn, tFire, tBack) => {
+const wave = (ids, fr, tIn, tFire, tBack, kBack) => {
   ids.forEach((id, i) => B.move(id, tIn + 0.06 * i, tFire - tIn - 0.15, ...wpos(fr[i], 70)));                    // march in and HALT before the volley
   BW.musketVolley([off(wpos(fr[0], 70), NW, 18), off(wpos(fr[2], 70), NW, 18)], tFire, 0.55, 28, { seed: Math.round(tFire * 10) });   // muzzles ~18 px ahead of the halted boxes
-  ids.forEach((id, i) => B.move(id, tBack + 0.06 * i, 0.9, ...wpos(fr[i], 165))); };                          // recoil
-wave(["a0", "a1", "a2"], W1F, T_PIN + 0.6, P1, P1 + 1.55);
-wave(["b0", "b1", "b2"], W2F, T_WAVE + 0.75, P2 - 0.95, P2 + 0.75);
+  ids.forEach((id, i) => B.move(id, tBack + 0.06 * i, 0.9, ...wpos(fr[i], kBack))); };   // the two waves recoil to different depths (no box on another)                          // recoil
+wave(["a0", "a1", "a2"], W1F, T_PIN + 0.6, P1, P1 + 1.55, 235);
+wave(["b0", "b1", "b2"], W2F, T_WAVE + 0.75, P2 - 0.95, P2 + 0.75, 135);
 // Jackson's answering volleys: from the boxes' front at the grade (they stand still), aimed by auto-aim at the halted wave
 BW.musketVolley([off(JP[0], SE, 18), off(JP[2], SE, 18)], P1 + 0.85, 0.55, 28, { seed: 71, shake: ["a0", "a1", "a2"] });
-BW.musketVolley([off(JP[2], SE, 18), off(JP[4], SE, 18)], P2, 0.55, 28, { seed: 83, shake: ["b0", "b1", "b2"] });
+BW.musketVolley([off(JP[1], SE, 18), off(JP[3], SE, 18)], P2, 0.55, 28, { seed: 83, shake: ["b0", "b1", "b2"] });
 ["a0", "a1", "a2"].forEach((id, i) => BW.hit(id, P1 + 1.1 + 0.08 * i, { from: JP[i], at: wpos(W1F[i], 70), loss: 0.08, shaken: i === 1 }));
-["b0", "b1", "b2"].forEach((id, i) => BW.hit(id, P2 + 0.25 + 0.08 * i, { from: JP[i + 2], at: wpos(W2F[i], 70), loss: 0.08, shaken: i === 1 }));
+["b0", "b1", "b2"].forEach((id, i) => BW.hit(id, P2 + 0.25 + 0.08 * i, { from: JP[i + 1], at: wpos(W2F[i], 70), loss: 0.08, shaken: i === 1 }));
 BW.hit("j1", P1 + 0.3, { from: wpos(0.32, 70), at: JP[1], loss: 0.04 }); BW.hit("j3", P2 - 0.6, { from: wpos(0.66, 70), at: JP[3], loss: 0.04 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "The general who had just arrived beside Jackson": his wing on Jackson's right (dimmed = hidden) + the "?" banner; "He said no."
 // ---------------------------------------------------------------------------------------------------------------------------------
-const HW = [[1530, 790], [1515, 850], [1500, 910], [1485, 970]];
+const HW = [[1455, 850], [1432, 908], [1409, 966], [1386, 1024]];   // south of Jackson's right end, clear of the Union waves
 HW.forEach((p, i) => { UNIT("h" + i, "allies", p, "infantry", { ech: i === 0 ? "XX" : "X", t: T_GEN + 0.1 * i });
   tl.to(B.units["h" + i].el, { opacity: 0.55, duration: 0.5 }, T_GEN + 0.7 + 0.1 * i); });
-const QB = BANNER("longstreet", "James Longstreet", "sc", [1420, 880], T_GEN + 0.25, { myst: END + 60, mystName: "?", side: "nw", pop: 1.3, bright: 1.12 });
+const QB = BANNER("longstreet", "James Longstreet", "sc", [1345, 905], T_GEN + 0.25, { myst: END + 60, mystName: "?", side: "nw", pop: 1.3, bright: 1.12 });
 tl.fromTo(QB.firstElementChild, { rotation: 0 }, { rotation: 5, transformOrigin: "50% 100%", duration: 0.08, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, T_NO_END);
 SFX("hit", T_NO_END + 0.02);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // camera (always moving, scale <= 1.5): push onto the line for wave 1, pull back for "all day", pan to the wing and the "?" banner
 // ---------------------------------------------------------------------------------------------------------------------------------
 camera([[0, 1610, 735, 1.3], [P1 - 0.6, 1640, 735, 1.45, "sine.inOut"], [P2 - 1.2, 1660, 765, 1.36, "sine.inOut"], [P2 + 0.4, 1640, 780, 1.34, "sine.inOut"],
-  [T_GEN + 1.6, 1530, 850, 1.46, "power2.inOut"], [END, 1505, 870, 1.5, "sine.inOut"]]);
+  [T_GEN + 1.6, 1480, 880, 1.46, "power2.inOut"], [END, 1460, 895, 1.5, "sine.inOut"]]);
 BW.dateNow("29 AUGUST 1862");
 BW.legend(0, END + 1, [{ name: "Confederates", sub: "Lee's army", color: "#2c57b7" }, { name: "Union", sub: "the bigger army", color: "#bc2528" }]);
 BW.tilt([[0, 6, 1.05], [END, 7, 1.06]]);

@@ -1,7 +1,7 @@
 {
  "voice": "am_michael",
  "speed": 1.0,
- "duration": 630.04,
+ "duration": 651.86,
  "paragraphs": [
   {
    "section": "HOOK (0:00 \u2013 ~0:58)",
@@ -105,98 +105,105 @@
    "section": "BRIDGE (~4:15 \u2013 ~5:15)",
    "tag": "MAP: sub | `nva` wide, calm, late summer 1863: E.subscribe on the subscribing clause (small button bottom-right, cursor click, bell); a train symbol leaves Virginia heading south-west",
    "start": 253.59,
-   "end": 269.87,
-   "text": "Two months later, Longstreet was on a train, heading for the other end of the Confederacy. So how do you win a battle on a field you have never seen, the morning after you arrive? That's the kind of question we answer here, and subscribing is how you catch the next one."
+   "end": 271.57,
+   "text": "Two months later, Longstreet was on a train, heading for the other end of the Confederacy. So how do you win a battle on a field you have never seen, the morning after you arrive? That's the kind of question we answer here, and subscribing is how you catch the next one. Here's how Longstreet did it."
   },
   {
    "section": "MOVE 2 \u2014 THE GAP (~5:15 \u2013 ~8:45)",
    "tag": "MAP: m2-1 | `southeast` wide: title card MOVE 2 \u00b7 THE GAP; plaque 9 SEPTEMBER 1863 on \"ninth of September\"; KNOXVILLE (label) with a red block on \"Knoxville\" (the short line cut, red X); the blue train symbol runs the long route RICHMOND -> WILMINGTON -> AUGUSTA -> ATLANTA -> RINGGOLD (labels on the spoken names), ink trail behind it; card NEARLY 1,000 MILES on \"nearly a thousand miles\"; plaque 19 SEPTEMBER on \"nineteenth\"; on \"around eleven that night\" the plaque time 11 PM (night light)",
-   "start": 271.27,
-   "end": 308.53,
+   "start": 272.97,
+   "end": 310.23,
    "text": "On the ninth of September, eighteen sixty-three, Longstreet's men began leaving Virginia by rail. The short line through Knoxville was in Union hands, so they went the long way round, through the Carolinas, Augusta and Atlanta. Nearly a thousand miles, on a dozen or so railroads. Only part of them arrived in time. Longstreet himself stepped off his train near Ringgold on the afternoon of the nineteenth. Nobody sent a guide. He found the headquarters of Braxton Bragg around eleven that night, and was handed half the army, on a field he had never seen."
   },
   {
    "section": "MOVE 2 \u2014 THE GAP (~5:15 \u2013 ~8:45)",
    "tag": "MAP: m2-2 | `chicka` close, morning 20 SEP (plaque 20 SEPTEMBER 1863): the red Union line along the LAFAYETTE ROAD (label on the word); Rosecrans banner (red) on \"William Rosecrans\"; Thomas banner (red) on \"George Thomas\" at Kelly field behind log breastworks (ink trace); CHATTANOOGA arrow/label north on \"Chattanooga\"; on \"deep column\" the blue boxes stack one behind another (8 boxes, card 8 BRIGADES \u00b7 ~10,000 on the words), Longstreet banner",
-   "start": 309.13,
-   "end": 337.72,
+   "start": 310.83,
+   "end": 339.42,
    "text": "The Union plan was to hold on. William Rosecrans held a line along the LaFayette Road, with George Thomas dug in behind log breastworks on his left. In other words, the Union army stood between Bragg and the railroad city of Chattanooga, and it only had to hold. But Longstreet did not spread his men in the usual long, thin line. Instead, he stacked eight brigades, about ten thousand men, one behind the other, in a deep column aimed at a single point."
   },
   {
    "section": "MOVE 2 \u2014 THE GAP (~5:15 \u2013 ~8:45)",
    "tag": "MAP: m2-3 | `chicka` close: plaque time \"BEFORE 11 AM\"; a small courier box rides to Wood's red division; quote card verbatim \"CLOSE UP ON REYNOLDS AS FAST AS POSSIBLE, AND SUPPORT HIM\" on the spoken words; Wood's red boxes pull out of the line northward; the empty stretch glows (focus) on \"a gap\"; BROTHERTON (label) on \"Brotherton farm\"; caption 1/4 MILE on \"quarter of a mile\"; plaque 11:10 on \"ten past eleven\"; the blue column hits the gap",
-   "start": 338.32,
-   "end": 362.36,
+   "start": 340.02,
+   "end": 364.06,
    "text": "Then, a little before eleven, a Union order went wrong. Rosecrans told one of his generals, Thomas Wood, to close up on Reynolds as fast as possible, and support him. Wood obeyed. He pulled his whole division out of the line, and a gap about a quarter of a mile wide opened near the Brotherton farm. At about ten past eleven, Longstreet's column hit exactly there."
   },
   {
    "section": "MOVE 2 \u2014 THE GAP (~5:15 \u2013 ~8:45)",
    "tag": "MAP: m2-4 | `chicka` close: the blue column pours through the gap (march, dust, volleys, auto-aim), DYER FIELD (label); Hood banner (blue) on \"Hood\" then BW.hit-style wound mark and the banner leans/fades on \"lost his leg\"; the red right wing routs west/north-west toward McFARLAND'S GAP (label) and CHATTANOOGA (arrow); FORM 1 blue hatching on the ground taken; Thomas holds SNODGRASS HILL (label on the word) with the focus circle, red boxes on the ridge; light dims to dusk on \"until dark\"",
-   "start": 362.96,
-   "end": 385.73,
+   "start": 364.66,
+   "end": 387.43,
    "text": "Bushrod Johnson's men went through the gap first, with Hood's men right behind them. The Union right fell apart. About a third of the Union army broke and streamed back toward Chattanooga, with Rosecrans himself swept along. Hood fell badly wounded and lost his leg. Only George Thomas, on a hill by the Snodgrass farm, held on until dark."
   },
   {
    "section": "MOVE 2 \u2014 THE GAP (~5:15 \u2013 ~8:45)",
    "tag": "MAP: m2-5 | `chicka` wide: parchment ledger CHICKAMAUGA: Union 16,170 / Confederates 18,454 on their words; caption BLOODIEST BATTLE IN THE WEST on the words; method card 2. HIT ONE POINT; cliffhanger: the red army holds CHATTANOOGA (label), a red ring",
-   "start": 386.33,
-   "end": 418.34,
+   "start": 388.03,
+   "end": 420.04,
    "text": "The Union lost sixteen thousand one hundred seventy men. The Confederates lost eighteen thousand four hundred fifty-four. It was the bloodiest battle of the war in the West, and the South's greatest victory there. That was the second part of Longstreet's method. Hit one point with everything you have, and when the enemy opens a door, go through it. But Bragg did not follow it up, and the Union army held on in Chattanooga. Longstreet's next great fight would be against a man he knew very well."
   },
   {
    "section": "MOVE 3 \u2014 THE HIDDEN ROAD (~8:45 \u2013 ~12:15)",
    "tag": "MAP: m3-1 | `nva` wide: title card MOVE 3 \u00b7 THE HIDDEN ROAD; plaque 4 MAY 1864 on \"fourth of May\"; Grant banner (red) on \"Ulysses Grant\"; the red army crosses the RAPIDAN (carved river name on the word) at the fords into THE WILDERNESS (place label, dark woods focus); Lee's two blue corps come east along the turnpike and the plank road; on \"more than thirty miles away\" Longstreet's blue corps far west near GORDONSVILLE (label) with a long ink trace to the woods",
-   "start": 419.74,
-   "end": 459.39,
+   "start": 421.44,
+   "end": 461.09,
    "text": "In May eighteen sixty-four, Ulysses Grant, now commanding all the Union armies, crossed the Rapidan River on the fourth of May. He meant to march through a dark, tangled forest called the Wilderness before Lee could stop him, and force him into the open. Lee meant to fight him right there, in the trees, where Union numbers and guns would count for less. In other words, if Grant got through those woods, Lee would face an army almost twice his size in open country. And this time, Longstreet's old friend was the enemy. And when the fighting began, Longstreet's corps was still more than thirty miles away."
   },
   {
    "section": "MOVE 3 \u2014 THE HIDDEN ROAD (~8:45 \u2013 ~12:15)",
    "tag": "MAP: m3-2 | `wilderness` close, dawn 6 MAY (plaque 6 MAY 1864 + time 5 AM): Hancock banner (red) on \"Hancock\"; the red II Corps boxes attack west up the ORANGE PLANK ROAD (label), musket volleys (auto-aim); A.P. Hill's blue boxes break back to TAPP FIELD (label on \"Widow Tapp's field\"); Lee banner by Tapp field; plaque time 6 AM on \"about six\"; Longstreet banner + two blue columns arrive at the double-quick from the west and deploy on both sides of the road; the leading blue box tags TEXANS on \"Texans\"; the red advance stops (BW.hit); smoke from the volleys",
-   "start": 459.99,
-   "end": 493.62,
+   "start": 461.69,
+   "end": 495.32,
    "text": "At about five on the morning of the sixth of May, the Union corps of Winfield Hancock struck the tired Confederate lines on the Orange Plank Road. They broke, and ran back toward the Widow Tapp's field, where Lee himself stood with a few guns. Lee's army was breaking. Then, at about six, Longstreet's men came up the road at the double-quick, after marching through the night. The Texans in front refused to charge until Lee, who had tried to lead them himself, went back. Then they stopped Hancock in the woods."
   },
   {
    "section": "MOVE 3 \u2014 THE HIDDEN ROAD (~8:45 \u2013 ~12:15)",
+   "tag": "MAP: m3-2b | `wilderness` close, the woods dimmed: E.decide WHAT WOULD YOU DO? (sub: the Wilderness, 6 May 1864, about 10 AM) A = KEEP ATTACKING UP THE ROAD / B = FIND ANOTHER WAY AROUND, TELL US IN THE COMMENTS with 3 ticks; the reveal (B lights blue) comes in m3-3 on \"Instead of attacking head-on again\" (here: no reveal)",
+   "start": 495.92,
+   "end": 515.44,
+   "text": "Now stop for a moment, and put yourself in Longstreet's place. Your men have stopped Hancock, but his corps still holds the road, and in these woods nobody can see more than a few yards. Do you keep attacking straight up the road, or do you look for another way around? Tell us in the comments what you would have done."
+  },
+  {
+   "section": "MOVE 3 \u2014 THE HIDDEN ROAD (~8:45 \u2013 ~12:15)",
    "tag": "MAP: m3-3 | `wilderness` close: plaque time 10 AM on \"around ten\"; the UNFINISHED RAILROAD (the baked grade) glows as an ink trace on \"unfinished railroad bed\" (label on the words), running south of the road past the end of the red line (focus on the open flank); Sorrel tag on \"Moxley Sorrel\"; four blue boxes slip east along the cut, dimmed (out of sight) on \"out of sight\"",
-   "start": 494.22,
-   "end": 518.08,
+   "start": 516.04,
+   "end": 539.9,
    "text": "But stopping Hancock was not enough. Around ten, Lee's engineers reported something hidden by the trees: an unfinished railroad bed, running just south of the road, past the end of the Union line. Instead of attacking head-on again, Longstreet sent his chief of staff, a young colonel named Moxley Sorrel, with several brigades along that railroad cut, out of sight."
   },
   {
    "section": "MOVE 3 \u2014 THE HIDDEN ROAD (~8:45 \u2013 ~12:15)",
    "tag": "MAP: m3-4 | `wilderness` close: plaque time 11 AM on \"about eleven\"; the four blue boxes turn north and burst out of the woods into the red flank (full colour, musket volleys, auto-aim, BW.hit then BW.rout one red box after another from left to right); FORM 1 blue hatching on the ground taken; the red line falls back east to the BROCK ROAD (label on the word); quote card \"ROLLED ME UP LIKE A WET BLANKET\" on the spoken words, kicker AS LONGSTREET RECALLED IT",
-   "start": 518.68,
-   "end": 534.78,
+   "start": 540.5,
+   "end": 556.6,
    "text": "At about eleven, they burst out of the woods into Hancock's left flank. The Union line folded up from left to right, and fell back about a mile to the Brock Road. Years later, as Longstreet told it, Hancock said he had been rolled up like a wet blanket."
   },
   {
    "section": "MOVE 3 \u2014 THE HIDDEN ROAD (~8:45 \u2013 ~12:15)",
    "tag": "MAP: m3-5 | `wilderness` close: Longstreet banner rides forward east on the Plank Road with the Jenkins banner; smoke drifts (volley smoke); on \"opened fire\" one ragged volley from blue boxes in the woods beside the road (Mahone) into the road at the riders (BW.musketVolley with aim at the riders: the friendly-fire beat), the banner shakes; stamp WOUNDED on \"through Longstreet's throat\" (cream on dark); Jenkins banner falls (fade) on \"killed\"; on \"four miles\" an ink trace east along the road to a small mark JACKSON \u00b7 MAY 1863 (label on the spoken words) off the east edge (camera pulls back); on \"four o'clock\" plaque 4 PM: blue boxes attack the red BROCK ROAD line and fall back; small fire glows along the breastworks on \"brush fires\" (FACT_NOTES: confirmed)",
-   "start": 535.38,
-   "end": 569.27,
+   "start": 557.2,
+   "end": 591.09,
    "text": "Longstreet rode forward on the Plank Road to finish it, with General Micah Jenkins beside him. In the smoke, men from his own side opened fire. A bullet went through Longstreet's throat and into his shoulder. Jenkins was killed. It happened on the same road, about four miles from where Stonewall Jackson had been shot by his own men one year earlier. Without Longstreet, the attack lost its push. At four o'clock, Lee struck the Brock Road line and was thrown back, as brush fires burned along the breastworks."
   },
   {
    "section": "MOVE 3 \u2014 THE HIDDEN ROAD (~8:45 \u2013 ~12:15)",
    "tag": "MAP: m3-6 | `wilderness` wide: parchment ledger THE WILDERNESS: Union ~17,600 / Confederates ~11,000 on their words; method card 3. FIND THE HIDDEN ROAD; plaque OCTOBER 1864 on \"October\"",
-   "start": 569.87,
-   "end": 591.78,
+   "start": 591.69,
+   "end": 613.6,
    "text": "The Wilderness cost about seventeen thousand six hundred Union soldiers, and about eleven thousand Confederates. That was the third part of Longstreet's method. Find the hidden road, and hit the flank nobody is watching. Longstreet survived. He came back in October, writing with his left hand, and he was with Lee at the very end, at Appomattox."
   },
   {
    "section": "ENDING (~12:15 \u2013 ~13:00)",
    "tag": "MAP: end-1 | `nva` wide, calm: Longstreet banner; the three moves as small seals on the map (Manassas, the Wilderness on nva; Chickamauga as a corner seal); method card THE LONGSTREET METHOD 1-2-3 on the spoken words (~3 s)",
-   "start": 593.18,
-   "end": 608.2,
+   "start": 615.0,
+   "end": 630.02,
    "text": "After the war, he stayed friends with Ulysses Grant, and many of his old comrades never forgave him for it. He died in Georgia in nineteen oh four, at eighty-two. Wait for the mistake. Hit one point. Find the hidden road."
   },
   {
    "section": "ENDING (~12:15 \u2013 ~13:00)",
    "tag": "MAP: end-2 | E.final: three numbered cards THE WAIT \u00b7 1862 / THE GAP \u00b7 1863 / THE HIDDEN ROAD \u00b7 1864 on the spoken numbers; 1, 2 OR 3?; \"which commander next\" line; corner subscribe button; last ~20 s map clean for the end screen",
-   "start": 608.8,
-   "end": 628.64,
+   "start": 630.62,
+   "end": 650.46,
    "text": "So which was James Longstreet's greatest move? One, the wait and the flank attack at Second Manassas. Two, the column through the gap at Chickamauga. Or three, the hidden railroad cut in the Wilderness? Tell us in the comments. And tell us which commander we should cover next. Subscribe, so you don't miss the next one."
   }
  ]
