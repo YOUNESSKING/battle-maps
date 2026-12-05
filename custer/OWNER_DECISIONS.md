@@ -48,3 +48,9 @@ overrule any of them.
 17. **Lock limit, owner backlog:** the locked engine's burst ray-march stops a burst only at RED boxes, so a Confederate (red) volley at blue
     boxes always throws the full 60-90 px burst however close the target is (m1b, m2b, m2c, m3c red volleys). r22 only had blue firing at red.
     Fixing it changes a locked file, so it is NOT done (backlog for the owner); the red volleys are kept short.
+18. **Pilot 2 hook fixes:** dive K = 2.0 (the re-baked gwide still showed void above the frame at 2.1-2.9; at 2.0 the baked "Gettysburg" is
+    ~75 px tall, was 270), closeBox/target/landKey re-derived, gradeMatch re-measured; plaque "July 1863" on "eighteen sixty-three"; Stuart's
+    ride shown as three timed red pins + a trace that ends before the clouds. hook-a: the close gettys look after the landing (one woods style
+    into hook-c/hook-d), red boxes halt ~80 screen px from the Michigan line, 22 + 18 shots; the volley ripple is the locked 4-clump ripple
+    with the per-shot spread scaled to this map's camera (a scene-side wrapper of BW.musketShot calls, content positions only; lint OK).
+    hook-c: no impact boom; gun on open ground east of the line. hook-d continues hook-c's last frame; Stuart's banner stays on Cress Ridge.
