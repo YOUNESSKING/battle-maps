@@ -46,7 +46,7 @@ BW.legend(0, END + 1, [{ name: "Union", sub: "cavalry", color: "#2c57b7" }, { na
 // the ONE Union cannon shot, in the pause after "afternoon,"
 // ---------------------------------------------------------------------------------------------------------------------------------
 const TGF = Math.ceil(T_SHOT * 30 - 1e-6) / 30;
-SFX("fire", TGF);
+SFX("fire", TGF); SFX("impact", TGF + 0.5);   // the boom on the visible impact (as m1d / Longstreet m1b)
 BW.cannon([GUN[0] + 4, GUN[1] - 14], TGF, TGT, { unit: "gun", impact: 0.5, target: TGT, impactOff: [-10, 52] });   // dust on open ground in front of the column
 // gun smoke: ONE preset (cannon); K = 1 / the camera scale at the shot; the cloud drifts away from the target (south, past the gun)
 BW.gl({ mpu: 8, volley: BW.smoke("cannon", { K: 1 / 2.1, cwind: [4, 16.3], capBoxes: [BW.capBox("target", [TGT[0] - 18, TGT[1] - 14, TGT[0] + 18, TGT[1] + 14], TGF + 0.4, END + 1)] }) });
