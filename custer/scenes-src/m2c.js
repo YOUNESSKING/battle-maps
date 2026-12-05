@@ -156,9 +156,9 @@ Object.entries(RO).forEach(([id, p], i) => { march(id, [p, [p[0] - 90, p[1] + 70
 const CH = { c6: [SWE.c6, [1240, 1082], [1170, 1160], [1110, 1192], [1040, 1220], [960, 1222], [880, 1224]],
   c5: [SWE.c5, [1215, 1080], [1150, 1170], [1085, 1205], [1010, 1224], [934, 1212]],
   c4: [SWE.c4, [1215, 1080], [1150, 1170], [1085, 1205]] };
-march("c6", CH.c6, T_FORDED - 0.3, 7.6, { trail: false, dustSize: 22, dustOp: 0.5, n: 40 });
-march("c5", CH.c5, T_FORDED - 0.1, 7.6, { trail: false, dustSize: 22, dustOp: 0.5, n: 40 });
-march("c4", CH.c4, T_FORDED + 0.7, 5.0, { trail: false, dustSize: 22, dustOp: 0.5, n: 30 });
+march("c6", CH.c6, T_FORDED + 0.5, 7.2, { trail: false, dustSize: 22, dustOp: 0.5, n: 40 });
+march("c5", CH.c5, T_FORDED + 0.7, 7.2, { trail: false, dustSize: 22, dustOp: 0.5, n: 40 });
+march("c4", CH.c4, T_FORDED + 1.3, 4.8, { trail: false, dustSize: 22, dustOp: 0.5, n: 30 });
 focus([903, 1268], 46, T_STRAS + 0.1, T_NEAR + 0.8);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // m2-5 "Near dark": night (start value set: no black snap)

@@ -27,3 +27,11 @@ overrule any of them.
    padding (several tempting numbers are unverified: Michigan Brigade strength, the "111 guns / 65 flags", Sheridan's table note).
 7. **Unverified, not used:** "the youngest general" (we say "one of the youngest"), the Sheridan-to-Libbie note quote, the "111 guns / 65
    flags" claim, Custer hitting "Gordon's flank" at Cedar Creek, the salute before Tom's Brook, Spangler's Mill.
+8. **Cedar Creek fog is spoken, not drawn.** The kit has no fog asset for a new map and a white veil is a look change (lock), so m2b shows
+   dawn light only while the narration says "out of a thick fog" (fog confirmed by NPS).
+9. **K = 1.2 in the dive film file** (Longstreet 2.9): at higher K the v6 camera showed empty void above gwide's top edge (Gettysburg sits
+   ~410 px below it). Content value of the film file; lint-dive OK. gradeMatch measured on the first dive pass (landed frame 252 vs hook-a 252).
+10. **Gold slam text "GEORGE A. CUSTER"** (16 letters, like JAMES LONGSTREET): the full name clipped in the locked title's fit-to-width.
+11. **hook-c cannon moved to the pause after "afternoon,"** so its cloud lives ~3 s on screen (the r22 golden compares +1 / +3 s).
+12. **Walker's artillery park drawn NE of the station by the station road** (GEO point unverified; script "right beside the station").
+13. Pilot = hook-a (dive + seam) + hook-c (cannon) + hook-d (volleys), 0-43.66 s. RunPod: one A5000 community pod ($0.16/h), terminated.
