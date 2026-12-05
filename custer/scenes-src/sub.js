@@ -20,8 +20,10 @@ const T_AFTER = at(P, "After Gettysburg"), T_FOUGHT = at(P, "fought on"), T_SEPT
   T_SUBS = at(P, "subscribing is how");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08 });
-camera([[0, 1540, 420, 1.02], [T_SEPT - 0.4, 1470, 450, 1.1], [T_WIN + 0.6, 1385, 505, 1.85, "power2.inOut"], [T_SOON, 1388, 508, 1.9],
-  [T_SHER - 0.2, 1392, 512, 1.82], [T_VALLEY + 1.4, 1270, 620, 1.3, "power2.inOut"], [T_LOST + 0.6, 1290, 600, 1.42, "power2.inOut"], [END, 1294, 596, 1.45]]);
+// fix r1 (critic A 12): the Winchester beat is framed north-west of the town so the baked "Washington" name (map 1385-1714 x 615-661) sits
+// below the frame's bottom edge (cy + 540 / s <= 613); the valley + its label come in on "in the Shenandoah Valley"
+camera([[0, 1540, 420, 1.02], [T_SEPT - 0.4, 1470, 450, 1.1], [T_WIN + 0.6, 1350, 374, 2.3, "power2.inOut"], [T_SOON, 1352, 375, 2.3],
+  [T_SHER - 0.2, 1354, 376, 2.28], [T_VALLEY + 1.4, 1270, 620, 1.3, "power2.inOut"], [T_LOST + 0.6, 1290, 600, 1.42, "power2.inOut"], [END, 1294, 596, 1.45]]);
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 BW.dateNow("JULY 1863");
 B.date("SEPT. 1864", T_SEPT + 0.05);   // "SEPTEMBER 1864" overflows the year-only plaque field
@@ -33,14 +35,15 @@ PLACE_LABEL("Gettysburg", [1684, 208], T_AFTER + 0.05, { dx: 0, dy: -40, size: 2
 UNIT("c1", "allies", [1684, 226], "cavalry", { ech: "X", name: "MICHIGAN", nameAt: T_FOUGHT });
 march("c1", [[1684, 226], [1650, 320], [1618, 405], [1540, 434], [1499, 447], [1452, 432], [1408, 418]], 0.4, T_WIN - 0.6, { dustSize: 18, dustOp: 0.3 });
 // "at Winchester": label; Early's line east of the town (red), Sheridan's infantry facing it (blue), both drop in on the word
-PLACE_LABEL("Winchester", [1344, 513], T_WIN + 0.05, { dx: -40, dy: 26, size: 24 });
+PLACE_LABEL("Winchester", [1344, 513], T_WIN + 0.05, { dx: -78, dy: -6, size: 32 });
 const RL = [["r1", [1392, 474]], ["r2", [1396, 514]], ["r3", [1394, 554]]];
 RL.forEach(([id, p], i) => UNIT(id, "british", p, "infantry", { ech: "XX", t: T_WIN + 0.2 + i * 0.12 }));
 UNIT("u1", "allies", [1458, 506], "infantry", { ech: "XX", t: T_WIN + 0.5 }); UNIT("u2", "allies", [1460, 556], "infantry", { ech: "XX", t: T_WIN + 0.62 });
 UNIT("c2", "allies", [1462, 426], "cavalry", { ech: "X", t: T_GREAT + 0.1 });
 // "the great cavalry charge that smashed the left flank": the two cavalry boxes charge down onto the north end; it is hit and routs
+{ const tg = B.units.c1.el.querySelector(".tag"); if (tg) tl.to(tg, { autoAlpha: 0, duration: 0.3 }, T_GREAT + 0.2); }   // fix r1: the tag would sit on r1 after the charge
 march("c1", [[1408, 418], [1398, 450]], T_GREAT + 0.3, T_SMASH - T_GREAT + 0.1, { dustSize: 24, dustOp: 0.5, trail: false });
-march("c2", [[1462, 426], [1430, 466]], T_GREAT + 0.4, T_SMASH - T_GREAT + 0.1, { dustSize: 24, dustOp: 0.5, trail: false });
+march("c2", [[1462, 426], [1436, 440]], T_GREAT + 0.4, T_SMASH - T_GREAT + 0.1, { dustSize: 24, dustOp: 0.5, trail: false });
 BW.hit("r1", T_SMASH + 0.5, { from: [1398, 450], at: [1392, 474], loss: 0.15, marks: 2, shaken: true, until: END });
 BW.rout("r1", T_SMASH + 1.3, { dir: [-0.6, 0.8], n: 4, seed: 71 });
 // "Jubal Early's army": his banner; the rest of his line falls back south (toward Strasburg)
@@ -53,7 +56,7 @@ hideU(["c1", "c2"], T_CUS + 0.3);
 BANNER("custer", "George A. Custer", "us", "cd", T_CUS + 0.2, { side: "nw" });
 BANNER("sheridan", "Philip Sheridan", "us", "u2", T_SHER + 0.05, { side: "ne" });
 // "in the Shenandoah Valley": label; the blue army moves up the valley behind Early (toward Middletown / Cedar Creek)
-PLACE_LABEL("Shenandoah Valley", [1196, 716], T_VALLEY + 0.4, { dx: 0, dy: 0, size: 26, rot: -38 });
+PLACE_LABEL("Shenandoah Valley", [1122, 788], T_VALLEY + 0.4, { dx: 0, dy: 0, size: 30, rot: -38 });
 march("cd", [[1438, 470], [1400, 474], [1350, 536], [1316, 562]], T_VALLEY + 0.2, 4.6, { dustSize: 18, dustOp: 0.3 });
 march("u1", [[1458, 506], [1410, 540], [1330, 572], [1290, 596]], T_VALLEY + 0.35, 4.6, { dustSize: 18, dustOp: 0.3 });
 march("u2", [[1460, 556], [1400, 576], [1352, 600], [1334, 616]], T_VALLEY + 0.5, 4.6, { dustSize: 18, dustOp: 0.3 });

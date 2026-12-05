@@ -12,14 +12,14 @@
 //   "one o'clock": the watch 1:00; "the Rummel farm": label; "Custer put his men on foot": his banner; "behind the fences": an ink trace along the
 //   fence line, the first carbine volley (in the pause after "fences,"); "5th Michigan": tag; "Spencer repeating rifles": caption; volley 2 + the
 //   red answer in the pause after "reloading."; "held off the Confederates at the barn": volley 3, the red boxes hit; "Custer's own battery
-//   duelled": the blue gun box pulses (no firing: one smoke preset per scene = musket), "Stuart's guns up on the ridge": the red gun pulses;
+//   duelled": both gun boxes named + lit, an ink exchange between them + pulses (no firing: one smoke preset per scene = musket; full r1 B5);
 //   "ammunition ran low": the blue line pulls back south; "Stuart's mounted Virginians charged": the red mounted box comes down off the ridge (dust).
 // Volley onsets in the voice pauses (silencedetect on voice.wav, scene s): 3.36-4.08, 6.40-6.80, 12.59-13.32, 15.28-15.81, 19.87-20.44.
 {
 const P = "m1-3";
 const T_ONE = at(P, "one o'clock"), T_RUM = at(P, "the Rummel farm"), T_CPUT = at(P, "Custer put his men"), T_FENCE = at(P, "behind the fences"),
   T_5TH = at(P, "5th Michigan"), T_SPEN = at(P, "Spencer repeating rifles"), T_SEVEN = at(P, "seven shots"), T_HELD = at(P, "They held off"),
-  T_BARN = at(P, "at the barn"), T_BATT = at(P, "Custer's own battery"), T_SG = at(P, "Stuart's guns"), T_LOW = at(P, "ammunition ran low"),
+  T_BARN = at(P, "at the barn"), T_BATT = at(P, "Custer's own battery"), T_SG = at(P, "Stuart's guns"), T_DUEL = at(P, "duelled"), T_RIDGE = at(P, "up on the ridge"), T_LOW = at(P, "ammunition ran low"),
   T_FELL = at(P, "they fell back"), T_VA = at(P, "Stuart's mounted Virginians");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.2 });
@@ -64,8 +64,8 @@ BANNER("stuart", "Jeb Stuart", "gb", "r3", 0, { side: "se", until: 0.9 });
 BANNER("gregg", "David Gregg", "us", "g1", 0, { side: "ne", until: 0.9 });
 BANNER("custer", "George A. Custer", "us", "b2", 0, { side: "nw", until: 0.9 });
 const BPOS = Object.fromEntries(BL.map(([id, p]) => [id, [p[0], p[1] - 4]])), RPOS = Object.fromEntries(RB.map(([id, p]) => [id, [p[0], p[1] + 4]]));
-UNIT("gb", "allies", [1912, 768], "artillery", { ech: "", t: 1.2 });
-UNIT("gr", "british", [1846, 530], "artillery", { ech: "", t: 1.3 });
+UNIT("gb", "allies", [1912, 768], "artillery", { ech: "", t: 1.2, name: "CUSTER'S GUNS", nameAt: T_BATT + 0.1 });
+UNIT("gr", "british", [1846, 530], "artillery", { ech: "", t: 1.3, name: "STUART'S GUNS", nameAt: T_SG + 0.1 });
 PLACE_LABEL("Rummel farm", [1785, 594], T_RUM + 0.05, { dx: 0, dy: -62, size: 24 });
 // "Custer put his men on foot": his banner beside the line (east, off the action)
 const CUS = BANNER("custer", "George A. Custer", "us", "b3", T_CPUT + 0.05, { side: "se" });   // audit: the gun box (gb) moved SE so the banner no longer hides it after the fall-back
@@ -82,9 +82,16 @@ RB.forEach(([id], i) => BW.hit(id, V2 + 0.35 + i * 0.08, { from: BPOS.b2, at: RP
 VFRONT(BF(), [1788, 610], V3, { seed: 133, shake: ["r1", "r2", "r3"] });
 RB.forEach(([id], i) => BW.hit(id, V3 + 0.35 + i * 0.08, { from: BPOS.b2, at: RPOS[id], loss: 0.12, marks: 2, shaken: i === 1, until: END }));
 focus([1788, 612], 80, T_BARN + 0.05, T_BATT - 0.2);
-// the gun duel (named, not fired: one smoke preset per scene = musket)
-PULSE(BLK("gb"), T_BATT + 0.2); PULSE(BLK("gb"), T_BATT + 0.9);
-PULSE(BLK("gr"), T_SG + 0.1); PULSE(BLK("gr"), T_SG + 0.8);
+// the gun duel (critic B5, full r1): both batteries named + lit, an ink exchange between them on "duelled" (not fired: one smoke
+// preset per scene = musket, and no musket flashes for guns): blue gun -> ridge, ridge -> blue gun, again; each box pulses as it "fires"
+focus([1880, 650], 150, T_BATT + 0.05, T_LOW - 0.2);
+const ARC = (a, b, bend, n = 14) => { const m = [(a[0] + b[0]) / 2 + bend[0], (a[1] + b[1]) / 2 + bend[1]];
+  return [...Array(n + 1)].map((_, k) => { const u = k / n; return [(1 - u) ** 2 * a[0] + 2 * u * (1 - u) * m[0] + u * u * b[0], (1 - u) ** 2 * a[1] + 2 * u * (1 - u) * m[1] + u * u * b[1]]; }); };
+const GB = [1906, 756], GR = [1852, 542];
+[[GB, GR, [96, 0], T_DUEL + 0.05], [GR, GB, [78, 0], T_DUEL + 0.75], [GB, GR, [96, 0], T_RIDGE + 0.1], [GR, GB, [78, 0], T_RIDGE + 0.8]].forEach(([a, b, bend, t]) =>
+  inkTrace(ARC(a, b, bend), t, t + 1.3, 2.0).setAttribute("stroke", "#efe3c8"));
+[["gb", T_BATT + 3.6], ["gr", T_SG + 3.6]].forEach(([id, t]) => tl.to(B.units[id].el.querySelector(".tag"), { autoAlpha: 0, duration: 0.4 }, t));   // tags ~3.5 s (m1c has none)
+PULSE(BLK("gb"), T_DUEL + 0.05); PULSE(BLK("gr"), T_DUEL + 0.75); PULSE(BLK("gb"), T_RIDGE + 0.1); PULSE(BLK("gr"), T_RIDGE + 0.8);
 // the red boxes answer once more as the blue fire slackens
 VFRONT(RF(), [1790, 676], VR2, { seed: 232, span: 0.22 });
 BL.forEach(([id], i) => BW.hit(id, VR2 + 0.35 + i * 0.08, { from: RPOS.r2, at: BPOS[id], loss: 0.06, marks: 1, until: END }));

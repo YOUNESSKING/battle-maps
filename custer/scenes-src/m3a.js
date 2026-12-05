@@ -25,7 +25,7 @@
 //   26.66-26.92, 28.98-29.39, 32.35-33.07, 36.93-37.54, 39.65-40.04, 42.53-42.87, 44.07-.
 {
 const P = "m3-1";
-const T_1865 = at(P, "eighteen sixty-five"), T_LINES = Math.max(at(P, "Lee's lines at Petersburg"), 3.2), T_BROKE = at(P, "broke after a siege"),
+const T_1865 = at(P, "eighteen sixty-five"), T_2APR = at(P, "second of April"), T_PETE = Math.max(at(P, "Petersburg"), 3.25), T_LINES = Math.max(at(P, "Lee's lines at Petersburg"), 3.2), T_BROKE = at(P, "broke after a siege"),
   T_RF = Math.max(at(P, "Richmond fell"), 8.4), T_PLAN = at(P, "Lee's plan"), T_WEST = at(P, "march west"), T_FOOD = Math.max(at(P, "pick up food"), 12.5),
   T_RAIL = at(P, "on the railroad"), T_SLIP = Math.max(at(P, "and then slip south"), 15.9), T_NC = at(P, "North Carolina"), T_OW = at(P, "In other words"),
   T_SUPP = at(P, "reached those supplies"), T_GOON = Math.max(at(P, "the war could go on"), 23.6), T_AMELIA = at(P, "At Amelia Court House"),
@@ -56,8 +56,9 @@ const TITLE = scr0(`<div style="text-align:center;font-family:Oswald;font-weight
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">MOVE 3</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">THE LAST ROAD</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
 slam(TITLE, 0.15, { from: 1.6, shake: 4, until: T_LINES - 0.35 });
-BW.dateNow("19 OCTOBER 1864");
-BW.date("2 APRIL 1865", T_1865 + 0.05); SFX("tick", T_1865 + 0.15);
+// fix r1 (critic A R5): frame 0 continues m2c's last plaque (APRIL 1865, rolled on "By the spring"); the day rolls on "second of April"
+BW.dateNow("APRIL 1865");
+BW.date("2 APRIL 1865", T_2APR + 0.3); SFX("tick", T_2APR + 0.4);
 BW.date("6 APRIL 1865", T_6 + 0.05); SFX("tick", T_6 + 0.15);
 BW.legend(T_LINES + 0.6, END + 1, [{ name: "Union", sub: "Grant's armies + Sheridan", color: "#2c57b7" }, { name: "Confederates", sub: "Lee's army", color: "#bc2528" }]);
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -76,6 +77,8 @@ BW.hit("rB", T_BROKE + 1.15, { from: [1580, 1495], at: RL.rB, loss: 0.1, marks: 
 const D1 = 124, GAP = 44;
 march("rB", [RL.rB, [1572, 1440], PT(D1)], T_BROKE + 1.6, 2.0, { trail: false, dustSize: 18, dustOp: 0.35 });
 march("rC", [RL.rC, [1606, 1436], PT(D1 - GAP)], T_BROKE + 1.8, 2.0, { trail: false, dustSize: 18, dustOp: 0.35 });
+// fix r1 (critic A 9): PETERSBURG carved on its word, between the baked "Richmond" (y <= 1308) and the Petersburg boxes (y >= 1450)
+PLACE_LABEL("Petersburg", [1622, 1420], T_PETE + 0.05, { dx: 0, dy: -24, size: 30 });
 // "Richmond fell": the Richmond box leaves south-west along the Danville railroad (to join at Amelia); blue hatching over both cities
 march("rA", [RL.rA, [1640, 1326], [1580, 1344], [1510, 1352], [1452, 1352]], T_RF + 0.2, 3.2, { trail: false, dustSize: 16, dustOp: 0.3 });
 march("bA", [BL.bA, [1690, 1300]], T_RF + 0.1, 1.4, { trail: false, dustSize: 18, dustOp: 0.4 });
@@ -102,7 +105,7 @@ PLACE_LABEL("&#9660; North Carolina", [1150, 1580], T_NC + 0.1, { dx: 120, dy: -
 focus([1176, 1398], 70, T_OW + 0.1, T_AMELIA - 0.2);
 ["t1", "t2"].forEach((id, i) => { PULSE(BLK(id), T_SUPP + 0.6 + i * 0.12, 1.25); PULSE(BLK(id), T_GOON + 0.2 + i * 0.12, 1.2); });
 // "At Amelia Court House": label; "the food Lee expected was not there": an empty supply mark on the rail + a red X
-PLACE_LABEL("Amelia Court House", [1411, 1368], T_AMELIA + 0.05, { dx: 40, dy: 40, size: 24 });
+PLACE_LABEL("Amelia Court House", [1411, 1368], T_AMELIA + 0.05, { dx: 40, dy: 40, size: 30 });
 UNIT("ea", "british", [1390, 1420], "supply", { ech: "", t: T_AMELIA + 0.9 });
 gsap.set(BLK("ea"), { opacity: 0.55, filter: "saturate(0.3)" });
 pinS(GG.pin(`<svg width="46" height="46" viewBox="-23 -23 46 46" style="display:block;overflow:visible"><path d="M-15 -15 L15 15 M15 -15 L-15 15" stroke="#1a1410" stroke-width="10" stroke-linecap="round"/>

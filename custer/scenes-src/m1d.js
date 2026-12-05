@@ -26,6 +26,7 @@ camera([[0, 1838, 680, 3.0], [1.8, 1824, 600, 2.55, "power2.inOut"], [T_STU, 182
   [T_OTHER, 1834, 630, 2.85], [T_BROKE, 1826, 612, 2.6, "power2.inOut"], [END, 1822, 606, 2.55]]);
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");
+const TAG0 = (id) => { const tg = B.units[id].el.querySelector(".tag"); if (!tg) return; tl.getTweensOf(tg).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(tg, { autoAlpha: 1 }); };   // cut continuity: a tag the previous scene ends with is up at frame 0 (no 0.3 s blink)
 BW.dateNow("JULY 1863");
 BW.time(0, { hands: "13:00", header: "JULY 1863" });
 { const pc = BW.O.root.querySelector(".pclock"); let w = BW.O.root.querySelector(".hh"); while (w.parentElement !== pc.parentElement) w = w.parentElement;
@@ -46,9 +47,9 @@ const CIDS = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) { const
   if (KS[id]) { UNIT(id, "british", KS[id], "cavalry", { ech: "II", ...(id === "k10" ? { name: "1ST VIRGINIA", nameAt: 0 } : {}) });
     march(id, [KS[id], SLOT(HEAD0, r, c)], 0.25 + r * 0.15, 1.8, { dustSize: 18, dustOp: 0.3, trail: false }); }
   else UNIT(id, "british", SLOT(HEAD0, r, c), "cavalry", { ech: "II", t: 0.8 + (r - 2) * 0.2 + c * 0.1 }); }
-{ const tg = B.units.k10.el.querySelector(".tag"); if (tg) tl.to(tg, { autoAlpha: 0, duration: 0.4 }, 0.6); }
+TAG0("k10"); { const tg = B.units.k10.el.querySelector(".tag"); if (tg) tl.to(tg, { autoAlpha: 0, duration: 0.4 }, 0.6); }
 UNIT("gr", "british", [1846, 530], "artillery", { ech: "" }); hideU(["gr"], 0.4);
-UNIT("m7", "allies", [1830, 778], "cavalry", { ech: "II", name: "7TH MICHIGAN", nameAt: 0 }); hideU(["m7"], 0.7);
+UNIT("m7", "allies", [1830, 778], "cavalry", { ech: "II", name: "7TH MICHIGAN", nameAt: 0 }); TAG0("m7"); hideU(["m7"], 0.7);
 BANNER("custer", "George A. Custer", "us", "m7", 0, { side: "nw", until: 0.6 });
 { gsap.set(FS, { x: 1866, y: 686, r: 80, k: 1 }); focApply(); tl.fromTo(FS, { k: 1 }, { k: 0, duration: 0.8, onUpdate: focApply, immediateRender: false }, 0.2); }
 // Union: the Michigan boxes south of the fields, the 1st Michigan at the monument, the guns, McIntosh's squadrons on the flanks (waiting in the woods' lee)
@@ -96,6 +97,8 @@ march("m1", [M1F, [1834, 640]], T_BROKE + 0.6, 1.6, { dust: false, trail: false 
 HATCH([[[1748, 570], [1880, 566], [1912, 640], [1900, 702], [1760, 700], [1730, 640]]], "allies", T_CR + 0.2);
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32], { show: true });
 // ---------------------------------------------------------------------------------------------------------------------------------
+// full r1 (critic A6): at K = 1 / 2.6 (= the camera scale at 7.77 / 11.77, s 2.62 / 2.70) the two clouds live on screen 6-10 s here and
+// LOCK: K = 1 / the camera scale at the shots (~2.6); the two clouds live 6-10 s side by side and grow as the locked cloud does (critic A noted 2-3 boxes; owner backlog, decision 23)
 BW.gl({ mpu: 16, volley: BW.smoke("cannon", { K: 1 / 2.6, cwind: [12, 12],
   capBoxes: [BW.capBox("target", [1760, 520, 1880, 660], TS1 + 0.4, TS2 + 4.0)] }) });
 }

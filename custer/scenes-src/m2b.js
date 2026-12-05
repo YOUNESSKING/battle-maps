@@ -70,11 +70,13 @@ const R0 = { g1: [1330, 1205], g2: [1290, 1250], g3: [1240, 1290], k1: [1000, 11
 Object.entries(R0).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: "XX" }));
 // "Early's men struck": the red columns close in on the VIII Corps camps (Gordon east / south-east, Kershaw over Cedar Creek from the south)
 const R1 = { g1: [1338, 1140], g2: [1312, 1178], g3: [1272, 1205], k1: [1158, 1176], k2: [1200, 1198] };
-march("g1", [R0.g1, R1.g1], T_FOG - 1.4, 2.6, { trail: false, dustSize: 14, dustOp: 0.3 });
-march("g2", [R0.g2, R1.g2], T_FOG - 1.2, 2.6, { trail: false, dustSize: 14, dustOp: 0.3 });
-march("g3", [R0.g3, R1.g3], T_FOG - 1.0, 2.6, { trail: false, dustSize: 14, dustOp: 0.3 });
-march("k1", [R0.k1, [1080, 1188], R1.k1], T_FOG - 1.6, 3.0, { trail: false, dustSize: 14, dustOp: 0.3 });
-march("k2", [R0.k2, [1110, 1220], R1.k2], T_FOG - 1.5, 3.0, { trail: false, dustSize: 14, dustOp: 0.3 });
+// fix r1 (flash-sync gate, film frames 10518 / 10616): every firing box stands still >= 0.3 s before its volley (a box still marching
+// on the frame before the ripple-first shot moved its pink X edges = "new warm px")
+march("g1", [R0.g1, R1.g1], T_FOG - 1.4, 2.2, { trail: false, dustSize: 14, dustOp: 0.3 });
+march("g2", [R0.g2, R1.g2], T_FOG - 1.2, 2.0, { trail: false, dustSize: 14, dustOp: 0.3 });
+march("g3", [R0.g3, R1.g3], T_FOG - 1.0, 1.8, { trail: false, dustSize: 14, dustOp: 0.3 });
+march("k1", [R0.k1, [1080, 1188], R1.k1], T_FOG - 1.6, 2.6, { trail: false, dustSize: 14, dustOp: 0.3 });
+march("k2", [R0.k2, [1110, 1220], R1.k2], T_FOG - 1.5, 2.6, { trail: false, dustSize: 14, dustOp: 0.3 });
 // volley 1 in the pause after "struck." (4.06-4.65): Gordon at VIII Corps (v2), Kershaw at v1
 const V1 = 4.1, V1b = 4.36;
 VFRONT([R1.g1, R1.g2, R1.g3], CAMP.v2, V1, { seed: 311, shake: ["v1", "v2"] });
@@ -82,10 +84,10 @@ VFRONT([R1.k1, R1.k2], CAMP.v1, V1b, { seed: 312, shake: ["v1"] });
 BW.hit("v2", V1 + 0.4, { from: R1.g2, at: CAMP.v2, loss: 0.14, marks: 2, shaken: true, until: T_FAR });
 BW.hit("v1", V1b + 0.35, { from: R1.k2, at: CAMP.v1, loss: 0.14, marks: 2, shaken: true, until: T_FAR });
 // "Two Union corps were caught in their camps and broke": VIII Corps routs north-west, the red line moves into its camps
-BW.rout("v2", T_TWO + 1.5, { dir: [-0.55, -0.85], n: 4 });
-BW.rout("v1", T_TWO + 1.8, { dir: [-0.45, -0.9], n: 4 });
+BW.rout("v2", T_TWO + 0.9, { dir: [-0.55, -0.85], n: 4 });
+BW.rout("v1", T_TWO + 1.15, { dir: [-0.45, -0.9], n: 4 });
 const R2 = { g1: [1338, 1095], g2: [1300, 1118], g3: [1258, 1142], k1: [1178, 1140], k2: [1218, 1172] };
-Object.keys(R2).forEach((id, i) => march(id, [R1[id], R2[id]], T_TWO + 2.0 + i * 0.1, 1.2, { trail: false, dustSize: 16, dustOp: 0.4 }));
+Object.keys(R2).forEach((id, i) => march(id, [R1[id], R2[id]], T_TWO + 1.3 + i * 0.08, 1.0, { trail: false, dustSize: 16, dustOp: 0.4 }));
 // volley 2 in the pause after "broke." (7.33-7.92): at the XIX Corps; XIX routs
 const V2 = 7.36;
 VFRONT([R2.k1, R2.g3, R2.g2], CAMP.x1, V2, { seed: 313, shake: ["x1", "x2"] });
@@ -105,8 +107,10 @@ Object.keys(R3).forEach((id, i) => march(id, [R2[id], R3[id]], T_LATE + 1.0 + i 
 focus([1378, 982], 60, T_MID + 0.05, T_LOST + 0.4);
 BW.date("19 OCTOBER 1864", T_LATE + 0.1);   // "late morning": back to the date (no clock time spoken until "half past ten", m2b2)
 // "had lost about twenty guns": the camps' two gun boxes go grey (captured); caption
-BW.captured("gA", T_LOST + 0.3); BW.captured("gB", T_LOST + 0.5);
-B.caption("~20 UNION GUNS LOST", T_20 + 0.05, T_20 + 3.0);
+// fix r1 (critic A 10): captured = grey with a RED edge (now Confederate-held), so they no longer read as Union guns behind the red line
+const REDEDGE = (id) => { B.units[id].el.querySelector(".blk").parentElement.lastElementChild.style.boxShadow = "0 0 0 3px #bc2528"; };
+BW.captured("gA", T_LOST + 0.3); REDEDGE("gA"); BW.captured("gB", T_LOST + 0.5); REDEDGE("gB");
+B.caption("ABOUT 20 UNION GUNS LOST", T_20 + 0.05, T_20 + 3.0);
 // "Out on the far right, Custer's division was facing Rosser again": his banner; Rosser's boxes come up from the south-west with his banner
 const CUS = BANNER("custer", "George A. Custer", "us", "c5", T_CDIV + 0.05, { side: "nw" });
 const RO = { ro1: [832, 952], ro2: [866, 1002], ro3: [900, 1050] };

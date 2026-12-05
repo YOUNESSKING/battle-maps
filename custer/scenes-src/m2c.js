@@ -53,12 +53,12 @@ const T_NEAR = at(P5, "Near dark"), T_BRIDGE = at(P5, "a small bridge"), T_BROKE
   T_3000 = at(P5, "three thousand"), T_BUT = at(P5, "But Early also lost"), T_40 = at(P5, "forty guns"), T_300 = at(P5, "three hundred wagons"),
   T_ONE = at(P5, "One of his generals"), T_RAM = at(P5, "Stephen Ramseur"), T_MORT = at(P5, "mortally wounded"), T_CAPT = at(P5, "captured by"),
   T_VT = at(P5, "Vermont troopers"), T_BROKEN = at(P5, "Early's army was broken"), T_SECOND = at(P5, "That was the second part"), T_HIT = at(P5, "hit him from behind"),
-  T_SPRING = at(P5, "By the spring"), T_LEE = at(P5, "Robert E. Lee's");
+  T_SPRING = at(P5, "By the spring"), T_LEE = at(P5, "Robert E. Lee's"), T_RUN = at(P5, "running");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.25 });
 const _CK = [[0, 1240, 930, 1.65], [T_LEFT3, 1236, 934, 1.65], [T_THEN + 1.4, 1150, 975, 1.6, "power2.inOut"], [T_CRUMB, 1170, 985, 1.62],
   [T_STAMP + 1.0, 1180, 1030, 1.66, "sine.inOut"], [T_FORDED + 0.4, 1130, 1100, 1.72, "power2.inOut"], [T_PIKE + 0.6, 950, 1220, 2.0, "power2.inOut"],
-  [T_BRIDGE + 0.4, 862, 1262, 2.35, "power2.inOut"], [T_TRAP + 0.4, 868, 1262, 2.35], [T_BUT, 872, 1258, 2.3], [T_RAM + 0.2, 876, 1258, 2.3],
+  [T_BRIDGE + 0.4, 846, 1270, 2.65, "power2.inOut"], [T_TRAP + 0.4, 852, 1268, 2.62], [T_BUT, 872, 1258, 2.3], [T_RAM + 0.2, 876, 1258, 2.3],
   [T_SECOND, 880, 1255, 2.25], [T_SPRING + 2.6, 1120, 1080, 1.4, "power2.inOut"], [END, 1124, 1076, 1.42]];
 camera([_CK[0]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -71,8 +71,8 @@ const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.
   const a = pts[0], b = pts[pts.length - 1]; pts.splice(0, 1, [a[0] - q[0] * e, a[1] - q[1] * e]);
   if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
   let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
-  const n = Math.max(8, Math.min(22, Math.round(18 * L * s / 320))), span = o.span ?? Math.max(0.2, n / 70); const { span: _sp, ...oo } = o;
-  BW.musketVolley(pts, t0, span, n, oo); };
+  const n = Math.max(8, Math.min(22, Math.round(18 * L * s / 320))), span = o.span ?? Math.max(0.2, n / 70); const { span: _sp, rev: _rv, ...oo } = o;
+  if (_rv) pts.reverse(); BW.musketVolley(pts, t0, span, n, oo); };   // fix r1: rev = the ripple opens at the other end of the front
 // the watch continues from m2b2 (10:30), on screen at frame 0; 4 PM on its words
 BW.time(0, { hands: "10:30", header: "19 OCTOBER 1864" });
 { const pc = BW.O.root.querySelector(".pclock"); let w = BW.O.root.querySelector(".hh"); while (w.parentElement !== pc.parentElement) w = w.parentElement;
@@ -92,7 +92,8 @@ Object.entries(RO).forEach(([id, p]) => UNIT(id, "british", p, "cavalry", { ech:
 const ROS = BANNER("rosser", "Thomas Rosser", "gb", "ro2", 0, { side: "sw", until: T_STAMP + 1.6 });
 const GUN = { gA: [1292, 1058], gB: [1200, 1112] };
 const CAP0 = (id) => { BW.captured(id, 0, 0.01); [...B.units[id].el.querySelector(".blk").parentElement.children].slice(-2).forEach((d) => gsap.set(d, { opacity: 1 })); };   // audit: grey AT frame 0 (a 0-time tween renders its start value on frame 0)
-Object.entries(GUN).forEach(([id, p]) => { UNIT(id, "allies", p, "artillery", { ech: "" }); CAP0(id); });
+Object.entries(GUN).forEach(([id, p]) => { UNIT(id, "allies", p, "artillery", { ech: "" }); CAP0(id);
+  B.units[id].el.querySelector(".blk").parentElement.lastElementChild.style.boxShadow = "0 0 0 3px #bc2528"; });   // fix r1: captured, red edge (as m2b)
 const RL = { k1: [1218, 952], g3: [1284, 936], g2: [1348, 924], g1: [1412, 912] };   // west (the Confederate left) -> east
 Object.entries(RL).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: "XX" }));
 const LO = { l1: [1232, 1120], l2: [1322, 1098], k2: [1266, 1094] };
@@ -132,7 +133,8 @@ SFX("tick", T_BEYOND + 0.3);
 VFRONT([CAV.c1, CAV.c2, CAV.c3], RO2.ro2, VC, { seed: 413, shake: ["ro1", "ro2", "ro3"] });
 ["ro1", "ro2", "ro3"].forEach((id, i) => BW.hit(id, VC + 0.4 + i * 0.07, { from: CAV.c2, at: RO2[id], loss: 0.08, marks: 1, until: T_FORDED + 2 }));
 // "came riding in behind them": they fire into the red rear in the pause after "them," (14.44-14.73)
-VFRONT([SWE.c4, SWE.c5, SWE.c6], [1300, 940], V3, { seed: 414, shake: ["k1", "g3", "g2"] });
+// fix r1 (flash-sync gate, film frame 12580): the ripple opens at the east end, away from Custer's banner (its gold rail sways within 90 px of the west end)
+VFRONT([SWE.c4, SWE.c5, SWE.c6], [1300, 940], V3, { seed: 414, shake: ["k1", "g3", "g2"], rev: true });
 // "the Confederate left crumbled, and the retreat became a stampede": the red line routs from its left (west) to its right
 BW.rout("k1", T_CRUMB + 0.25, { dir: [-0.55, 0.85], n: 4 });
 BW.rout("g3", T_CRUMB + 0.7, { dir: [-0.3, 0.95], n: 4 });
@@ -149,10 +151,12 @@ const PSN = (x) => PS.filter((q) => q[0] <= x);
 const FUG = { f1: [1350, 1050] };   // audit: one fugitive box, clear of Custer's boxes (f2 spawned on c6)
 Object.entries(FUG).forEach(([id, p], i) => UNIT(id, "british", p, "infantry", { ech: "", t: T_STAMP - 0.3 + i * 0.15 }));
 const LENP = (pts) => pts.reduce((a, q, i) => (i ? a + Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) : 0), 0);
-[["l1", LO.l1, 0.0], ["k2", LO.k2, 0.4], ["f1", FUG.f1, 0.8], ["l2", LO.l2, 1.2]].forEach(([id, p, dt]) => {
-  const pts = [p, ...PSN(p[0] - 10)]; pts.splice(pts.findIndex((q) => q[0] < 1080) + 1);   // audit: they clear the bridge (and fade) before Custer's boxes ford behind them
-  march(id, pts, T_STAMP - 0.2 + dt, LENP(pts) / 150, { trail: false, dustSize: 18, dustOp: 0.45, n: 40 });
-  tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_STAMP - 0.8 + dt + LENP(pts) / 150); });   // they run on out of the shot (the jam is shown at the bridge)
+// fix r1 (critic B F6): the fugitives keep streaming down the pike toward Strasburg through "chased the fugitives south, up the pike toward
+// Strasburg" (spaced ~40 px along the road, north of Custer's ford route), and fade into the town on "Near dark" (the jam rolls out of it)
+[["l1", LO.l1, 0.0, 975], ["k2", LO.k2, 0.4, 1008], ["f1", FUG.f1, 0.8, 1040], ["l2", LO.l2, 1.2, 1072]].forEach(([id, p, dt, x1], i) => {
+  const pts = [p, ...PSN(p[0] - 10).filter((q) => q[0] >= x1)];
+  march(id, pts, T_STAMP - 0.2 + dt, T_NEAR - (T_STAMP - 0.2 + dt), { trail: false, dustSize: 18, dustOp: 0.45, n: 50 });
+  tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.5 }, T_NEAR + 0.15 + i * 0.1); });
 arw({ pts: [[1290, 1050], ...PSN(1250).filter((q) => q[0] > 1080)], side: "rome", t: T_STAMP + 0.1, dur: 1.6, width: AW(1.66, 9) });
 Object.entries(RO2).forEach(([id, p], i) => { march(id, [p, [p[0] - 130, p[1] + 100]], T_STAMP + 0.3 + i * 0.12, 2.0, { trail: false, dustSize: 16, dustOp: 0.4 });
   tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_STAMP + 1.8 + i * 0.12); });
@@ -179,11 +183,14 @@ march("w1", JAM.w1, T_NEAR + 0.3, 2.6, { trail: false, dustSize: 12, dustOp: 0.3
 march("ga", JAM.ga, T_NEAR + 0.6, 2.4, { trail: false, dustSize: 12, dustOp: 0.3 });
 march("w2", JAM.w2, T_NEAR + 0.9, 2.0, { trail: false, dustSize: 12, dustOp: 0.3 });
 // "a small bridge south of Strasburg": the bridge (ink, across the stream on the pike) + focus; "broke down": the lead wagon goes down with it
-{ const a = -27.67 * Math.PI / 180, d = [Math.cos(a), Math.sin(a)], L = 14;
-  inkTrace([[BR[0] - d[0] * L, BR[1] - d[1] * L], [BR[0] + d[0] * L, BR[1] + d[1] * L]], T_BRIDGE + 0.05, T_BROKE + 0.15, 3.2).setAttribute("stroke", "#efe3c8"); }
+// fix r1 (critic B F6): a bigger bridge; on "broke down" it snaps (two bent stubs), a big ink cross, the lead wagon goes down with it
+{ const a = -27.67 * Math.PI / 180, d = [Math.cos(a), Math.sin(a)], n = [-d[1], d[0]], L = 20;
+  inkTrace([[BR[0] - d[0] * L, BR[1] - d[1] * L], [BR[0] + d[0] * L, BR[1] + d[1] * L]], T_BRIDGE + 0.05, T_BROKE + 0.1, 5).setAttribute("stroke", "#efe3c8");
+  [-1, 1].forEach((k) => inkTrace([[BR[0] + k * d[0] * L, BR[1] + k * d[1] * L], [BR[0] + k * d[0] * 6 + n[0] * 7, BR[1] + k * d[1] * 6 + n[1] * 7]], T_BROKE + 0.1, T_UL, 5).setAttribute("stroke", "#efe3c8")); }
 focus(BR, 34, T_BRIDGE + 0.05, T_GW + 0.6);
 BW.wipe("w1", T_BROKE + 0.05, { from: [820, 1270], at: [796, 1286], marks: 2, until: T_UL });
-crosses([BR], T_BROKE + 0.2, T_UL - 0.2, 14);
+pinS(GG.pin(`<svg width="46" height="46" viewBox="-23 -23 46 46" style="display:block;overflow:visible"><path d="M-15 -15 L15 15 M15 -15 L-15 15" stroke="#1a1410" stroke-width="10" stroke-linecap="round"/>
+  <path d="M-15 -15 L15 15 M15 -15 L-15 15" stroke="#d3242b" stroke-width="6" stroke-linecap="round"/></svg>`, BR[0], BR[1], { t: T_BROKE + 0.15, until: T_UL - 0.2 }));   // the m3a "not there" X
 SFX("hit", T_BROKE + 0.1);
 // "the guns and wagons behind it were trapped": they pulse, Custer's boxes ride up, the jam goes grey (captured)
 ["ga", "w2"].forEach((id, i) => PULSE(BLK(id), T_GW + 0.1 + i * 0.1, 1.15));
@@ -191,11 +198,11 @@ SFX("hit", T_BROKE + 0.1);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the ledger (THE ARMIES steps out), each number on its words
 BW.O.ledger.show(T_UL - 0.05, { title: "CEDAR CREEK", sub: "killed, wounded and missing" });
-BW.rowParts("blue", [["Union: ", T_UL + 0.1], ["~5,700", T_5700 + 0.05]]);
-BW.rowParts("red", [["Confederates: ", T_CL + 0.1], ["~3,000", T_3000 + 0.05]]);
+BW.rowParts("blue", [["Union: ", T_UL + 0.1], ["about 5,700", T_5700 + 0.05]]);
+BW.rowParts("red", [["Confederates: ", T_CL + 0.1], ["about 3,000", T_3000 + 0.05]]);
 BW.O.ledger.hide(T_BUT - 0.15);
 // "forty guns ... three hundred wagons": one card, the second part on its words
-{ const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:64px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">~40 GUNS<span class="w300" style="color:#c9b48a"> &#183; ~300 WAGONS</span></div>`, "", 380, T_40 + 0.05, T_RAM - 0.1);
+{ const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:58px;letter-spacing:0.05em;color:#f7f3ea;white-space:nowrap">ABOUT 40 GUNS<span class="w300" style="color:#c9b48a"> &#183; ABOUT 300 WAGONS</span></div>`, "", 380, T_40 + 0.05, T_RAM - 0.1);
   GC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)";
   const w = GC.querySelector(".w300"); gsap.set(w, { autoAlpha: 0 }); tl.to(w, { autoAlpha: 1, duration: 0.35 }, T_300 + 0.05); SFX("tick", T_300 + 0.1); }
 ["ga", "w2"].forEach((id, i) => PULSE(BLK(id), T_40 + 0.4 + i * 0.12, 1.15));
@@ -211,6 +218,12 @@ GG.METHOD = ["STRIKE TOGETHER", "HIT THE REAR", "GET THERE FIRST"]; GG.METHOD_TI
 const MC = GG.method(2, T_SECOND + 0.25, T_SPRING - 0.1, [T_SECOND + 0.7, T_HIT + 0.05]); MC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; MC.style.top = "210px";
 // "By the spring, it would be Robert E. Lee's whole army that was running": the camera pulls back wide; the blue boxes and Custer's banner pulse
 PULSE(CUS.firstElementChild, T_LEE + 0.05, 1.15);
+// fix r1 (critic B F4, A R5): the cliffhanger rolls the plaque to APRIL 1865 on "spring"; on "running" a small red retreat arrow runs off
+// south-west down the pike from Strasburg (the beaten army's road) and pulses (no new place names)
+BW.date("APRIL 1865", T_SPRING + 0.45); SFX("tick", T_SPRING + 0.55);
+{ const SWP = PIKE.filter((q) => q[0] > 560 && q[0] < 880).sort((a, b) => b[0] - a[0]).filter((q, i, A) => i % 6 === 0 || i === A.length - 1);
+  const RA = arw({ pts: SWP, side: "rome", t: T_RUN + 0.05, dur: 1.0, width: AW(1.42, 10) });
+  if (RA && RA.nodeType) tl.fromTo(RA, { opacity: 1 }, { opacity: 0.45, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, T_RUN + 1.1); }
 ["c4", "c5", "c6", "s1", "s2", "u1", "u2"].forEach((id, i) => PULSE(BLK(id), T_SPRING + 0.4 + i * 0.08, 1.12));
 // ---------------------------------------------------------------------------------------------------------------------------------
 const ARMIES = [{ name: "Union", sub: "Sheridan's army", color: "#2c57b7" }, { name: "Confederates", sub: "Early's army", color: "#bc2528" }];

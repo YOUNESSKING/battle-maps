@@ -14,7 +14,7 @@
 // m1-2 (pan east to East Cavalry Field, s 2.4): "Only one Union cavalry division": two blue cavalry boxes drop at the crossroads; "David Gregg":
 //   his banner; "the Hanover Road" / "the Low Dutch Road": labels; "Custer's brigade": four blue cavalry boxes + Custer's banner; "ride south":
 //   a thin blue arrow south that fades; "Gregg held on to it": Gregg's banner pulses, the boxes settle in; "only four days": the light on Custer;
-//   "at Hanover": a small tag at the east edge on the Hanover Road; "Around eleven": watch 11:00; "Cress Ridge": the red column comes down onto the
+//   "four days": the 4 DAYS tag + Custer's banner pulses; "at Hanover": a thin blue arrow east along the Hanover Road to the edge + "Hanover" (full r1 B4b); "Around eleven": watch 11:00; "Cress Ridge": the red column comes down onto the
 //   ridge (label) and dims in the woods; "four signal guns": four small flashes + puffs along the ridge (no gun sound: a calm scene, no smoke preset).
 {
 const P1 = "m1-1", P2 = "m1-2";
@@ -23,13 +23,14 @@ const T_WHILE = at(P1, "While Pickett's men"), T_PICK = at(P1, "Pickett's men"),
   T_LEE = at(P1, "out of touch with Lee"), T_OW = at(P1, "In other words"), T_FRONT = at(P1, "the charge in front of them"), T_BACKS = at(P1, "enemy cavalry behind their backs"),
   T_BP = at(P1, "on the Baltimore Pike");
 const T_ONLY = at(P2, "Only one Union cavalry division"), T_GREGG = at(P2, "David Gregg"), T_HR = at(P2, "the Hanover Road"), T_LD = at(P2, "the Low Dutch Road"),
-  T_CB = at(P2, "Custer's brigade"), T_SOUTH = at(P2, "ride south"), T_HELD = at(P2, "Gregg held on to it"), T_FOUR = at(P2, "only four days"),
+  T_CB = at(P2, "Custer's brigade"), T_SOUTH = at(P2, "ride south"), T_HELD = at(P2, "Gregg held on to it"), T_FOUR = at(P2, "only four days"), T_4D = at(P2, "four days"),
   T_HAN = at(P2, "at Hanover"), T_ELEVEN = at(P2, "Around eleven"), T_CRESS = at(P2, "Cress Ridge"), T_GUNS = at(P2, "four signal guns"), T_FIRED = at(P2, "fired four");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08 });
 camera([[0, 985, 862, 2.0], [T_JEB - 0.1, 990, 860, 2.02], [T_EAST + 0.8, 1330, 715, 1.42, "power2.inOut"], [T_OW - 0.3, 1320, 720, 1.44],
   [T_OW + 2.0, 1125, 878, 1.85, "power2.inOut"], [T_BP + 1.4, 1132, 872, 1.88], [T_GREGG - 0.2, 1815, 700, 2.35, "power2.inOut"],
-  [T_HAN, 1832, 700, 2.4], [T_CRESS + 0.2, 1795, 604, 2.3, "power2.inOut"], [END, 1792, 600, 2.32]]);
+  [T_FOUR - 0.4, 1838, 712, 2.38], [T_HAN - 0.3, 1880, 758, 2.4, "power2.inOut"], [T_ELEVEN + 0.3, 1884, 760, 2.4],
+  [T_CRESS + 0.5, 1795, 604, 2.3, "power2.inOut"], [END, 1792, 600, 2.32]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 const PULSE = (el, t, k = 1.18) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
@@ -94,9 +95,16 @@ const CUS = BANNER("custer", "George A. Custer", "us", "c2", T_CB + 0.2, { side:
 arw({ pts: [[1720, 772], [1690, 830], [1640, 890]], side: "carth", t: T_SOUTH + 0.1, dur: 1.0, width: AW(2.35, 9) });
 PULSE(GREGG.firstElementChild, T_HELD + 0.2);
 CB.forEach(([id, p], i) => B.move(id, T_HELD + 0.5 + i * 0.15, 1.6, p[0] + 6, p[1] - 10));
-// "only four days": the light on Custer's brigade; "at Hanover": a small tag at the east edge on the Hanover Road
+// "only four days": the light on Custer's brigade
 focus([1726, 748], 95, T_FOUR + 0.05, T_HAN + 0.4);
-PLACE_LABEL("to Hanover &rarr;", [2050, 866], T_HAN + 0.05, { dx: 0, dy: -36, size: 22 });
+// critic B4b (full r1): "four days" = the 4 DAYS tag beside Custer's banner (as in hook-d) + the banner pulses
+wstampL("4 DAYS", 1808, 690, T_4D + 0.05, T_HAN + 0.2, null, 24);
+PULSE(CUS.firstElementChild, T_4D + 0.3);
+// "at Hanover" (~12 km east, off the map): a thin blue arrow east along the Hanover Road to the frame edge + the name at its tip
+const HAN = ROAD("hanover"), HN = HAN.findIndex((q, i) => i > 0 && q[0] > HAN[i - 1][0]);   // the baked path runs east -> west; its first westward run
+const HANP = HAN.slice(0, HN > 0 ? HN : HAN.length).filter((q) => q[0] >= 1975 && q[0] <= 2215).reverse().filter((q, i, a) => i % 6 === 0 || i === a.length - 1);
+arw({ pts: HANP, side: "carth", t: T_HAN + 0.05, dur: 0.9, width: AW(2.4, 9) });
+PLACE_LABEL("Hanover &rarr;", [2160, 894], T_HAN + 0.15, { dx: 0, dy: -54, size: 28 });
 // "Around eleven, Stuart's men reached Cress Ridge": the red column comes down from the north onto the ridge, into the woods (dims)
 const CR = { s1: [1838, 500], s2: [1784, 488], s3: [1730, 478], s4: [1676, 466] };
 COL.forEach(([id, k]) => march(id, [HOLD[id], CR[id]], T_ELEVEN + 0.2 + k * 0.15, 2.6, { dustSize: 22, dustOp: 0.35, trail: false }));

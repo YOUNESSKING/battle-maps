@@ -39,8 +39,10 @@ const T_SURP = Math.max(at(P3, "But there was a surprise"), 27.64), T_BESIDE = a
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.2 });
 camera([[0, 1220, 1010, 1.6], [T_25, 1224, 1020, 1.6], [T_LEE + 0.9, 1420, 860, 1.05, "power2.inOut"], [T_STARVE + 0.2, 1410, 870, 1.08],
-  [T_LATE + 1.2, 1210, 1010, 1.75, "power2.inOut"], [T_TROOP, 1220, 1012, 1.78], [T_DROVE + 0.4, 1260, 1000, 1.66], [T_SURP + 0.9, 1290, 950, 1.55, "power2.inOut"],
-  [T_OPEN, 1292, 950, 1.58], [T_KEPT, 1296, 945, 1.66], [T_NINE, 1300, 940, 1.72], [T_TOOK, 1320, 920, 1.72], [END, 1324, 916, 1.74]]);
+  [T_LATE + 1.2, 1210, 1010, 1.75, "power2.inOut"], [T_TROOP, 1220, 1012, 1.78],
+  // fix r1 (critic A 11): one slow continuous move from the trains to the park across the m3-2 / m3-3 join (was a 2 s swing at 27.6 s)
+  [T_SURP + 1.8, 1300, 946, 1.56, "sine.inOut"],
+  [T_OPEN, 1302, 944, 1.58], [T_KEPT, 1306, 940, 1.64], [T_NINE, 1300, 940, 1.72], [T_TOOK, 1320, 920, 1.72], [END, 1324, 916, 1.74]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");
@@ -89,26 +91,29 @@ Object.entries(AT).forEach(([id, p], i) => march(id, [[DV[id][0], DV[id][1] - 24
 hideU(["t1", "t2", "t3"], T_SURP + 2.0);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // m3-3 "But there was a surprise": Walker's guns (a semicircle NE of the station by the station road, facing it)
-const G = { g1: [1318, 800], g2: [1314, 846], g3: [1334, 888], g4: [1376, 902], g5: [1420, 898] };
-Object.entries(G).forEach(([id, p], i) => UNIT(id, "british", p, "artillery", { ech: "", t: T_SURP + 0.15 + i * 0.12, ...(id === "g3" ? { name: "WALKER'S ARTILLERY", nameAt: T_RES + 0.05 } : {}) }));
-focus([1356, 856], 90, T_BESIDE + 0.1, T_OPEN - 0.2);
+// fix r1 (critics A R6 / B F7): 8 gun boxes (the script's "about twenty-five guns") in an arc (centre 1440,790, r 130) facing south-west to the
+// station; the label reads the spoken words, LEE'S RESERVE ARTILLERY, on "reserve artillery", below the arc, clear of every box
+const G = Object.fromEntries([60, 80, 100, 120, 140, 160, 180, 200].map((a, i) => ["g" + (i + 1), [Math.round(1440 + 130 * Math.cos(a * Math.PI / 180)), Math.round(790 + 130 * Math.sin(a * Math.PI / 180))]]));
+Object.entries(G).forEach(([id, p], i) => UNIT(id, "british", p, "artillery", { ech: "", t: T_SURP + 0.15 + i * 0.09 }));
+PLACE_LABEL("Lee's Reserve Artillery", [1440, 962], T_RES + 0.05, { dx: 0, dy: 0, size: 26 });
+focus([1400, 868], 110, T_BESIDE + 0.1, T_OPEN - 0.2);
 // the blue boxes regroup north of the station, facing the guns
 const BF = { c1: [1250, 1060], c2: [1196, 1046], c3: [1310, 1040], c4: [1150, 1016] };
 Object.entries(BF).forEach(([id, p], i) => B.move(id, T_SURP + 0.5 + i * 0.1, 1.2, ...p));
 // "and they opened fire": two shots in the voice pauses, impacts at the blue boxes
 // audit: imp = false drops the impact boom when it would land on a spoken word
-const SHOT = (gun, tw, tgtId, off, imp = true) => { const g = G[gun], t = Math.ceil(tw * 30 - 1e-6) / 30, tgt = BF[tgtId], m = [g[0] - 8, g[1] + 6];
+const SHOT = (gun, tw, tgtId, off, imp = true) => { const g = G[gun], t = Math.ceil(tw * 30 - 1e-6) / 30, tgt = BF[tgtId], l = Math.hypot(tgt[0] - g[0], tgt[1] - g[1]), m = [g[0] + (tgt[0] - g[0]) / l * 12, g[1] + (tgt[1] - g[1]) / l * 12];
   SFX("fire", t); if (imp) SFX("impact", t + 0.5); BW.cannon(m, t, tgt, { unit: gun, impact: 0.5, target: tgt, impactOff: off });
   BW.hit(tgtId, t + 0.5, { from: g, at: tgt, loss: 0.08, marks: 2, until: T_TOOK }); return t; };
-const TS1 = SHOT("g3", 35.66, "c3", [26, 18]);
-const TS2 = SHOT("g2", 38.36, "c1", [-28, 16], false);   // impact 38.87 would land on "Instead" (pause 38.32-38.71): no impact SFX
+const TS1 = SHOT("g4", 35.66, "c3", [26, 18]);
+const TS2 = SHOT("g5", 38.36, "c1", [-28, 16], false);   // impact 38.87 would land on "Instead" (pause 38.32-38.71): no impact SFX
 // "Custer kept attacking, charge after charge, into the dark": three charges go in and recoil, one per beat
 const CHG = (id, t, to) => { const p = BF[id]; march(id, [p, to], t, 0.7, { trail: false, dustSize: 26, dustOp: 0.55 });
   BW.hit(id, t + 0.75, { from: [1340, 870], at: to, loss: 0.05, marks: 1, until: T_TOOK });
   march(id, [to, p], t + 0.95, 0.9, { trail: false, dustSize: 18, dustOp: 0.35 }); };
-CHG("c3", T_KEPT + 0.05, [1352, 960]);
-CHG("c1", T_CAC + 0.05, [1288, 950]);
-CHG("c2", T_DARK - 0.1, [1262, 904]);
+CHG("c3", T_KEPT + 0.05, [1356, 968]);
+CHG("c1", T_CAC + 0.05, [1290, 952]);
+CHG("c2", T_DARK - 0.1, [1256, 900]);
 // "into the dark": night (start value set: no black snap); "bright moonlight": a lighter night grade (confirmed; no moon drawn)
 gsap.set(["pins", "overlay"].map((i) => document.getElementById(i)), { filter: "brightness(1) saturate(1)" });
 LIGHT("night", T_DARK + 0.1, 2.0, 0.7);
@@ -116,15 +121,17 @@ LIGHT0("night", T_MOON + 0.1, 1.6, 0.42); NIGHT_DIM(T_MOON + 0.1, 0.88, 1.6);
 // "the Confederate line broke": the final charge onto the guns, two guns rout, the rest are taken
 const FIN = { c3: [1372, 940], c1: [1330, 924], c2: [1286, 866], c4: [1278, 806] };
 Object.entries(FIN).forEach(([id, to], i) => march(id, [BF[id], to], T_MOON + 0.3 + i * 0.1, T_BROKE - T_MOON + 0.1, { trail: false, dustSize: 26, dustOp: 0.5 }));
-BW.rout("g5", T_BROKE + 0.15, { dir: [1, -0.4], n: 4, seed: 51 }); BW.rout("g1", T_BROKE + 0.3, { dir: [0.6, -1], n: 4, seed: 52 });
-["g2", "g3", "g4"].forEach((id, i) => { BW.hit(id, T_BROKE + 0.05 + i * 0.08, { from: FIN.c1, at: G[id], loss: 0.06, marks: 1, until: END + 1 }); BW.captured(id, T_TOOK + 0.1 + i * 0.15); });
+BW.rout("g1", T_BROKE + 0.15, { dir: [1, -0.4], n: 4, seed: 51 }); BW.rout("g8", T_BROKE + 0.3, { dir: [0.6, -1], n: 4, seed: 52 });
+["g2", "g3", "g4", "g5", "g6", "g7"].forEach((id, i) => { BW.hit(id, T_BROKE + 0.05 + i * 0.08, { from: FIN.c1, at: G[id], loss: 0.06, marks: 1, until: END + 1 }); BW.captured(id, T_TOOK + 0.1 + i * 0.1); });
 SFX("hit", T_TOOK + 0.3);
 // "took the guns, nearly a thousand prisoners": the card, the second part on its words (THE ARMIES steps out)
-{ const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:64px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">~25 GUNS<span class="wp" style="color:#c9b48a"> &#183; ~1,000 PRISONERS</span></div>`, "", 380, T_TOOK + 0.35, END - 0.6);   // audit: fully gone before the cut (m3c opens without it)
+{ const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:56px;letter-spacing:0.05em;color:#f7f3ea;white-space:nowrap">ABOUT 25 GUNS<span class="wp" style="color:#c9b48a"> &#183; NEARLY 1,000 PRISONERS</span></div>`, "", 380, T_TOOK + 0.35, END - 0.6);   // audit: fully gone before the cut (m3c opens without it)
   GC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)";
   const w = GC.querySelector(".wp"); gsap.set(w, { autoAlpha: 0 }); tl.to(w, { autoAlpha: 1, duration: 0.35 }, T_1000 + 0.05); SFX("tick", T_1000 + 0.1); }
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32, 38, 44, 50], { show: true });
 // ---------------------------------------------------------------------------------------------------------------------------------
-BW.gl({ mpu: 16, volley: BW.smoke("cannon", { K: 1 / 1.6, cwind: [12, -12],
+// fix r1 (critic A R6): mpu 8 for this z14 map (hook-c's value on gettys z14; 16 drew the cloud ~2x); K = 1 / the camera scale at TS1 / TS2
+// (1.59 / 1.63); the cloud drifts to the muzzle (south-west) side
+BW.gl({ mpu: 8, volley: BW.smoke("cannon", { K: 1 / 1.61, cwind: [-12, 12],
   capBoxes: [BW.capBox("target", [1180, 990, 1360, 1090], TS1 + 0.4, TS2 + 4.0)] }) });
 }

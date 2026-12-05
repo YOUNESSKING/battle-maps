@@ -69,3 +69,6 @@ overrule any of them.
     ending) + archive fixes (Custer's face framed in the Brady photo, caption without Libbie's name (she is first named in move 3); the Waud
     sketch captioned as Falling Waters). Cards say "ABOUT" instead of "~" (the tilde reads as a minus on a phone). The m1b "battery duel" is
     shown as visible guns + an exchange pulse, not fired (m1b carries the musket preset; one smoke preset per scene).
+23. **Cannon cloud size in m1d / m3b kept at the lock's K = 1 / camera scale.** A fix agent set m1d's K to 1/4.4 to shrink the clouds to hook-c's
+    size; that is tuning the look (forbidden), so it was reverted. The clouds are bigger than hook-c's because they live 6-10 s on screen (hook-c
+    cuts at ~3 s), which is the locked cloud's growth. Owner backlog if the owner wants shorter-lived cannon clouds in a film.
