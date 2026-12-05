@@ -60,3 +60,7 @@ overrule any of them.
     ~0.3 s). The dive is rendered locally with frames18.mjs (SwiftShader, as r22's own dive frames), ~6 min for 276 frames.
 20. Body scenes (14) rendered on RunPod (WORKERS=1, A4000/A5000), dark-frame scan: the only hits are the kit's dark card panels (method,
     guns, ledger cards), checked by eye.
+21. **Pilot round 2: critic A 7.5 / 6.5 YES, critic B 8 / 8 YES** (`critics/pilot2_critic*.md`). Full render go. Remaining content fixes go into
+    one hook polish pass (hook-a/c/d + the dive film's ride pins), re-rendered before final assembly without a third pilot (critic A's advice).
+    Frame 0 is the locked dive's dark fade-in frame: r22's frame 0 is the same (mean 23 vs ours 26), so it is the reference, not a defect.
+    Owner backlog (critic A): LOCK section 3 could tell films to cut the wide map so the dive K stays at 2-3 (a low K enlarges anchor houses).
