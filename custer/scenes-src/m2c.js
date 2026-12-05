@@ -49,7 +49,7 @@ const T_FOUR = at(P4, "four in the afternoon"), T_WHOLE = at(P4, "the whole Unio
   T_STAMP = at(P4, "stampede"), T_FORDED = at(P4, "forded Cedar Creek"), T_CHASED = at(P4, "chased the fugitives"), T_PIKE = at(P4, "up the pike"),
   T_STRAS = at(P4, "toward Strasburg");
 const T_NEAR = at(P5, "Near dark"), T_BRIDGE = at(P5, "a small bridge"), T_BROKE = at(P5, "broke down"), T_GW = at(P5, "the guns and wagons"),
-  T_TRAP = at(P5, "were trapped"), T_UL = at(P5, "The Union lost"), T_5700 = at(P5, "five thousand seven hundred"), T_CL = at(P5, "the Confederates about"),
+  T_TRAP = at(P5, "were trapped"), T_TRAPW = at(P5, "trapped"), T_UL = at(P5, "The Union lost"), T_5700 = at(P5, "five thousand seven hundred"), T_CL = at(P5, "the Confederates about"),
   T_3000 = at(P5, "three thousand"), T_BUT = at(P5, "But Early also lost"), T_40 = at(P5, "forty guns"), T_300 = at(P5, "three hundred wagons"),
   T_ONE = at(P5, "One of his generals"), T_RAM = at(P5, "Stephen Ramseur"), T_MORT = at(P5, "mortally wounded"), T_CAPT = at(P5, "captured by"),
   T_VT = at(P5, "Vermont troopers"), T_BROKEN = at(P5, "Early's army was broken"), T_SECOND = at(P5, "That was the second part"), T_HIT = at(P5, "hit him from behind"),
@@ -58,7 +58,8 @@ const T_NEAR = at(P5, "Near dark"), T_BRIDGE = at(P5, "a small bridge"), T_BROKE
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.25 });
 const _CK = [[0, 1240, 930, 1.65], [T_LEFT3, 1236, 934, 1.65], [T_THEN + 1.4, 1150, 975, 1.6, "power2.inOut"], [T_CRUMB, 1170, 985, 1.62],
   [T_STAMP + 1.0, 1180, 1030, 1.66, "sine.inOut"], [T_FORDED + 0.4, 1130, 1100, 1.72, "power2.inOut"], [T_PIKE + 0.6, 950, 1220, 2.0, "power2.inOut"],
-  [T_BRIDGE + 0.4, 846, 1270, 2.65, "power2.inOut"], [T_TRAP + 0.4, 852, 1268, 2.62], [T_BUT, 872, 1258, 2.3], [T_RAM + 0.2, 876, 1258, 2.3],
+  [T_BRIDGE + 0.4, 832, 1274, 3.2, "power2.inOut"], [T_TRAP + 0.4, 840, 1272, 3.15],   // fix r2 (critic B R4): closer on the break (was 2.65)
+  [T_BUT, 872, 1258, 2.3], [T_RAM + 0.2, 876, 1258, 2.3],
   [T_SECOND, 880, 1255, 2.25], [T_SPRING + 2.6, 1120, 1080, 1.4, "power2.inOut"], [END, 1124, 1076, 1.42]];
 camera([_CK[0]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -173,6 +174,8 @@ focus([903, 1268], 46, T_STRAS + 0.1, T_NEAR + 0.8);
 // m2-5 "Near dark": night (start value set: no black snap)
 gsap.set(["pins", "overlay"].map((i) => document.getElementById(i)), { filter: "brightness(1) saturate(1)" });
 LIGHT("night", T_NEAR + 0.05, 2.0, 0.7);
+// fix r2 (critics A 6 / B R3): the watch rolls on to dusk on "Near dark" (no clock time is spoken: the hands move on, the plaque reads DUSK)
+BW.time(T_NEAR + 0.1, { hands: "17:30", header: "19 OCTOBER 1864", label: "Dusk" }); SFX("tick", T_NEAR + 0.2);
 // the jam: a lead wagon, a gun and a wagon come out of Strasburg onto the pike toward the bridge
 const BR = [789, 1288];
 const JAM = { w1: [[872, 1270], [832, 1280], [796, 1286]], ga: [[878, 1276], [832, 1280]], w2: [[884, 1272], [864, 1272]] };
@@ -184,17 +187,18 @@ march("ga", JAM.ga, T_NEAR + 0.6, 2.4, { trail: false, dustSize: 12, dustOp: 0.3
 march("w2", JAM.w2, T_NEAR + 0.9, 2.0, { trail: false, dustSize: 12, dustOp: 0.3 });
 // "a small bridge south of Strasburg": the bridge (ink, across the stream on the pike) + focus; "broke down": the lead wagon goes down with it
 // fix r1 (critic B F6): a bigger bridge; on "broke down" it snaps (two bent stubs), a big ink cross, the lead wagon goes down with it
-{ const a = -27.67 * Math.PI / 180, d = [Math.cos(a), Math.sin(a)], n = [-d[1], d[0]], L = 20;
-  inkTrace([[BR[0] - d[0] * L, BR[1] - d[1] * L], [BR[0] + d[0] * L, BR[1] + d[1] * L]], T_BRIDGE + 0.05, T_BROKE + 0.1, 5).setAttribute("stroke", "#efe3c8");
-  [-1, 1].forEach((k) => inkTrace([[BR[0] + k * d[0] * L, BR[1] + k * d[1] * L], [BR[0] + k * d[0] * 6 + n[0] * 7, BR[1] + k * d[1] * 6 + n[1] * 7]], T_BROKE + 0.1, T_UL, 5).setAttribute("stroke", "#efe3c8")); }
+// fix r2 (critic B R4): a longer bridge, a wider break (gap ~20 map px = ~64 screen px at the closer camera), a bigger cross
+{ const a = -27.67 * Math.PI / 180, d = [Math.cos(a), Math.sin(a)], n = [-d[1], d[0]], L = 26;
+  inkTrace([[BR[0] - d[0] * L, BR[1] - d[1] * L], [BR[0] + d[0] * L, BR[1] + d[1] * L]], T_BRIDGE + 0.05, T_BROKE + 0.1, 6).setAttribute("stroke", "#efe3c8");
+  [-1, 1].forEach((k) => inkTrace([[BR[0] + k * d[0] * L, BR[1] + k * d[1] * L], [BR[0] + k * d[0] * 10 + n[0] * 11, BR[1] + k * d[1] * 10 + n[1] * 11]], T_BROKE + 0.1, T_UL, 6).setAttribute("stroke", "#efe3c8")); }
 focus(BR, 34, T_BRIDGE + 0.05, T_GW + 0.6);
 BW.wipe("w1", T_BROKE + 0.05, { from: [820, 1270], at: [796, 1286], marks: 2, until: T_UL });
-pinS(GG.pin(`<svg width="46" height="46" viewBox="-23 -23 46 46" style="display:block;overflow:visible"><path d="M-15 -15 L15 15 M15 -15 L-15 15" stroke="#1a1410" stroke-width="10" stroke-linecap="round"/>
-  <path d="M-15 -15 L15 15 M15 -15 L-15 15" stroke="#d3242b" stroke-width="6" stroke-linecap="round"/></svg>`, BR[0], BR[1], { t: T_BROKE + 0.15, until: T_UL - 0.2 }));   // the m3a "not there" X
+pinS(GG.pin(`<svg width="72" height="72" viewBox="-36 -36 72 72" style="display:block;overflow:visible"><path d="M-25 -25 L25 25 M25 -25 L-25 25" stroke="#1a1410" stroke-width="15" stroke-linecap="round"/>
+  <path d="M-25 -25 L25 25 M25 -25 L-25 25" stroke="#d3242b" stroke-width="9" stroke-linecap="round"/></svg>`, BR[0], BR[1], { t: T_BROKE + 0.15, until: T_UL - 0.2 }));   // the m3a "not there" X
 SFX("hit", T_BROKE + 0.1);
 // "the guns and wagons behind it were trapped": they pulse, Custer's boxes ride up, the jam goes grey (captured)
 ["ga", "w2"].forEach((id, i) => PULSE(BLK(id), T_GW + 0.1 + i * 0.1, 1.15));
-["ga", "w2"].forEach((id, i) => BW.captured(id, T_TRAP + 0.05 + i * 0.12));
+["ga", "w2"].forEach((id, i) => BW.captured(id, T_TRAPW + 0.05 + i * 0.1));   // fix r2 (critic B R4): grey on the word "trapped"
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the ledger (THE ARMIES steps out), each number on its words
 BW.O.ledger.show(T_UL - 0.05, { title: "CEDAR CREEK", sub: "killed, wounded and missing" });
@@ -202,7 +206,7 @@ BW.rowParts("blue", [["Union: ", T_UL + 0.1], ["about 5,700", T_5700 + 0.05]]);
 BW.rowParts("red", [["Confederates: ", T_CL + 0.1], ["about 3,000", T_3000 + 0.05]]);
 BW.O.ledger.hide(T_BUT - 0.15);
 // "forty guns ... three hundred wagons": one card, the second part on its words
-{ const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:58px;letter-spacing:0.05em;color:#f7f3ea;white-space:nowrap">ABOUT 40 GUNS<span class="w300" style="color:#c9b48a"> &#183; ABOUT 300 WAGONS</span></div>`, "", 380, T_40 + 0.05, T_RAM - 0.1);
+{ const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:58px;letter-spacing:0.05em;color:#f7f3ea;white-space:nowrap">ABOUT 40 GUNS<span class="w300" style="color:#c9b48a"> &#183; ABOUT 300 WAGONS</span></div>`, "", 850, T_40 + 0.05, T_RAM - 0.1);   // fix r2 (critic A 4): lower third, clear of the banner and the jam
   GC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)";
   const w = GC.querySelector(".w300"); gsap.set(w, { autoAlpha: 0 }); tl.to(w, { autoAlpha: 1, duration: 0.35 }, T_300 + 0.05); SFX("tick", T_300 + 0.1); }
 ["ga", "w2"].forEach((id, i) => PULSE(BLK(id), T_40 + 0.4 + i * 0.12, 1.15));
@@ -221,9 +225,9 @@ PULSE(CUS.firstElementChild, T_LEE + 0.05, 1.15);
 // fix r1 (critic B F4, A R5): the cliffhanger rolls the plaque to APRIL 1865 on "spring"; on "running" a small red retreat arrow runs off
 // south-west down the pike from Strasburg (the beaten army's road) and pulses (no new place names)
 BW.date("APRIL 1865", T_SPRING + 0.45); SFX("tick", T_SPRING + 0.55);
-{ const SWP = PIKE.filter((q) => q[0] > 560 && q[0] < 880).sort((a, b) => b[0] - a[0]).filter((q, i, A) => i % 6 === 0 || i === A.length - 1);
-  const RA = arw({ pts: SWP, side: "rome", t: T_RUN + 0.05, dur: 1.0, width: AW(1.42, 10) });
-  if (RA && RA.nodeType) tl.fromTo(RA, { opacity: 1 }, { opacity: 0.45, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, T_RUN + 1.1); }
+{ const SWP = PIKE.filter((q) => q[0] > 735 && q[0] < 880).sort((a, b) => b[0] - a[0]).filter((q, i, A) => i % 6 === 0 || i === A.length - 1);
+  const RA = arw({ pts: SWP, side: "rome", t: T_RUN - 0.4, dur: 0.8, width: AW(1.42, 10) });   // fix r2 (critic B R5): drawn on "running", its head ~90 px clear of THE ARMIES
+  if (RA && RA.nodeType) tl.fromTo(RA, { opacity: 1 }, { opacity: 0.45, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, T_RUN + 0.5); }
 ["c4", "c5", "c6", "s1", "s2", "u1", "u2"].forEach((id, i) => PULSE(BLK(id), T_SPRING + 0.4 + i * 0.08, 1.12));
 // ---------------------------------------------------------------------------------------------------------------------------------
 const ARMIES = [{ name: "Union", sub: "Sheridan's army", color: "#2c57b7" }, { name: "Confederates", sub: "Early's army", color: "#bc2528" }];

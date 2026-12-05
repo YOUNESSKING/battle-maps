@@ -133,11 +133,14 @@ const GRB = BANNER("grant", "Ulysses Grant", "us", [1530, 612], T_GRANT + 0.05, 
 // "About twenty-eight thousand of Lee's men laid down their arms": the ledger (THE ARMIES steps out); the red boxes go grey
 BW.O.ledger.show(T_28 - 0.05, { title: "APPOMATTOX", sub: "9 April 1865" });
 BW.rowParts("red", [["ABOUT 28,000 OF LEE'S MEN", T_28 + 0.1], [" LAID DOWN THEIR ARMS", T_LAID + 0.05]]);
-BW.O.ledger.hide(T_THIRD - 0.2);
+// fix r2 (critic B note): the archive insert covers the map until ~45.6 s, so the ledger stays alone >= 4 s (to T_THIRD + 1.85) before the
+// method card takes the screen (the card comes ~2 s after "That was the third part", never before it)
+const T_MC = T_THIRD + 2.05;
+BW.O.ledger.hide(T_MC - 0.2);
 Object.keys(RD).forEach((id, i) => BW.captured(id, T_LAID + 0.2 + i * 0.1));
 // "That was the third part of Custer's method": method card 3, line 3 on "Get there first"; "stand across the enemy's road": the line pulses + light
 GG.METHOD = ["STRIKE TOGETHER", "HIT THE REAR", "GET THERE FIRST"]; GG.METHOD_TITLE = "THE CUSTER METHOD";
-const MC = GG.method(3, T_THIRD + 0.25, null, [T_THIRD + 0.7, T_THIRD + 0.9, T_GET + 0.05]); MC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; MC.style.top = "150px";
+const MC = GG.method(3, T_MC, null, [T_MC + 0.2, T_MC + 0.35, Math.max(T_GET + 0.05, T_MC + 0.55)]); MC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; MC.style.top = "150px";
 Object.keys(INF).forEach((id, i) => PULSE(BLK(id), T_STAND + 0.2 + i * 0.08, 1.18));
 focus([1470, 684], 90, T_STAND + 0.1, END);
 BW.legend(T_GET + 0.6, END + 1, ARMIES);

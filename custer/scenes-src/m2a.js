@@ -25,8 +25,8 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 //   frame 0: title card MOVE 2 / THE SWEEP alone on the opening words. "ninth of October": plaque 9 OCTOBER 1864 (from SEPTEMBER 1864, sub).
 //   "Tom's Brook": label at the bottom-left edge, the blue and red cavalry lines drop in; "Custer had faced": his banner; "Thomas Rosser": Rosser's
 //   banner (portrait); "Rosser had boasted": the red line presses north, Rosser's banner pulses; pause after "got.": a blue carbine volley;
-//   "Instead, Custer chased his men": the blue line charges south, Rosser's middle box routs, the others run off the bottom edge, a thin blue arrow
-//   off the edge; "Woodstock Races": caption. "Ten days later": plaque 19 OCTOBER 1864 (implied by the words), camera up to Cedar Creek;
+//   "Instead, Custer chased his men": a chase (full r2): the four red boxes run SW along the bottom edge, Custer's three boxes + banner gallop
+//   after them, one red box breaks apart, a thin blue arrow, the camera follows west; "Woodstock Races": caption. "Ten days later": plaque 19 OCTOBER 1864 (implied by the words), camera up to Cedar Creek;
 //   "Sheridan's army lay in camp": the blue camps drop in; "Cedar Creek": carved river name; "Sheridan himself": his banner at Belle Grove;
 //   "away in Winchester": his HQ box rides north up the pike and fades, a thin arrow + WINCHESTER at the frame top.
 //   "The Confederate plan": the red boxes at Fisher's Hill (no label: the place is not spoken); "Early's smaller army": Early's banner;
@@ -45,7 +45,8 @@ const T_9 = at(P, "ninth of October"), T_TOMS = at(P, "Tom's Brook"), T_CUS = at
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.2 });
 // fix r1 (critic A R4): the map ends at y 1620, so Tom's Brook is staged ~110 px north of the edge and the camera sits on the bottom edge
 // (cy 1336 = 1620 - 540 / 1.9): the running red boxes stay on screen; the card shows while they run; the move to 19 October after it
-const _CK = [[0, 520, 1300, 1.9], [T_INST, 516, 1334, 1.9], [T_TEN + 0.35, 518, 1336, 1.9], [T_SARMY + 1.6, 1180, 1060, 1.8, "power2.inOut"],
+// full r2 (critic A fix 3): the frame starts ~90 px east and FOLLOWS the chase south-west along the bottom edge (cy 1336 = the edge limit)
+const _CK = [[0, 592, 1306, 1.9], [T_INST + 0.3, 592, 1322, 1.9], [T_WR + 0.6, 512, 1336, 1.9, "sine.inOut"], [T_TEN + 0.35, 510, 1336, 1.9], [T_SARMY + 1.6, 1180, 1060, 1.8, "power2.inOut"],
   [T_SHIM, 1195, 1050, 1.8], [T_AWAY + 0.6, 1300, 1000, 1.7, "power2.inOut"], [T_PLAN, 1300, 1000, 1.7], [T_EARLY + 0.3, 950, 1210, 1.55, "power2.inOut"],
   [T_OW, 980, 1205, 1.6], [T_OW + 2.2, 1220, 1110, 2.1, "power2.inOut"], [END, 1214, 1112, 2.12]];
 camera([_CK[0]]);
@@ -77,7 +78,7 @@ BW.legend(T_ROSSER + 0.9, T_TEN + 0.3, [{ name: "Union", sub: "Custer's division
 BW.legend(T_EARLY + 0.6, END + 1, [{ name: "Union", sub: "Sheridan's army", color: "#2c57b7" }, { name: "Confederates", sub: "Early's army", color: "#bc2528" }]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // TOM'S BROOK (bottom-left edge): the blue line (north) faces Rosser's red line (south); both drop in on "Tom's Brook"
-const TB = { b1: [400, 1360], b2: [470, 1352], b3: [540, 1345] }, TR = { r1: [390, 1452], r2: [465, 1446], r3: [540, 1440] };
+const TB = { b1: [400, 1360], b2: [470, 1352], b3: [540, 1345] }, TR = { r1: [380, 1454], r2: [445, 1450], r3: [510, 1446], r4: [575, 1442] };   // full r2: four red boxes
 Object.entries(TB).forEach(([id, p], i) => UNIT(id, "allies", p, "cavalry", { ech: "", t: T_TOMS + 0.1 + i * 0.12 }));
 Object.entries(TR).forEach(([id, p], i) => UNIT(id, "british", p, "cavalry", { ech: "", t: T_TOMS + 0.3 + i * 0.12 }));
 PLACE_LABEL("Tom's Brook", [650, 1400], T_TOMS + 0.05, { dx: 0, dy: 0, size: 28 });
@@ -89,17 +90,21 @@ Object.keys(TR).forEach((id, i) => march(id, [TR[id], TR2[id]], T_BOAST + 0.3 + 
 PULSE(ROS0.firstElementChild, T_GIVE + 0.05);
 // pause after "got.": the blue carbine volley (auto-aim at the red line)
 const V1 = 11.52;
-VFRONT(Object.values(TB), [465, 1422], V1, { seed: 211, shake: ["r1", "r2", "r3"] });
-["r1", "r2", "r3"].forEach((id, i) => BW.hit(id, V1 + 0.35 + i * 0.07, { from: TB.b2, at: TR2[id], loss: 0.1, marks: 1, until: T_TEN }));
-// "Instead, Custer chased his men so far": the blue line charges south; Rosser's middle box routs, the others run off the bottom edge
-BW.rout("r2", T_INST + 0.25, { dir: [-0.2, 1], n: 4 });
-march("r1", [TR2.r1, [364, 1470], [326, 1516]], T_INST + 0.15, 4.6, { trail: false, dustSize: 20, dustOp: 0.45 });
-march("r3", [TR2.r3, [570, 1466], [612, 1500]], T_INST + 0.3, 4.6, { trail: false, dustSize: 20, dustOp: 0.45 });
-tl.to(ROS0, { autoAlpha: 0, duration: 0.6 }, T_INST + 1.4);
-Object.entries(TB).forEach(([id, p], i) => march(id, [p, [p[0] - 6, p[1] + 50], [p[0] - 10, p[1] + 88]], T_INST + 0.5 + i * 0.12, 3.9, { trail: false, dustSize: 22, dustOp: 0.5 }));
-arw({ pts: [[470, 1432], [463, 1474], [456, 1508]], side: "carth", t: T_FAR + 0.05, dur: 1.0, width: AW(1.95, 10) });
+VFRONT(Object.values(TB), [478, 1420], V1, { seed: 211, shake: ["r1", "r2", "r3", "r4"] });
+["r1", "r2", "r3", "r4"].forEach((id, i) => BW.hit(id, V1 + 0.35 + i * 0.07, { from: TB.b2, at: TR2[id], loss: 0.1, marks: 1, until: T_TEN }));
+// "Instead, Custer chased his men so far" (full r2, critic A fix 3: a real chase): the four red boxes break and run SOUTH-WEST down the valley
+//   toward the bottom-left edge (dust), Custer's three boxes + his banner gallop after them on the same line ~0.5 s behind (never closer, never
+//   crossing), r2 breaks apart mid-run, a thin blue arrow points the chase on; the camera follows them west along the bottom edge
+const RUN = [-176, 150];   // ~230 map px = ~440 screen px SW (the last red box stops at y ~1550, inside the map's 1620 edge)
+Object.keys(TR).forEach((id, i) => march(id, [TR2[id], [TR2[id][0] + RUN[0] * 0.5, TR2[id][1] + RUN[1] * 0.5 + 6], [TR2[id][0] + RUN[0], TR2[id][1] + RUN[1]]],
+  T_INST + 0.1 + [0.1, 0, 0.15, 0.05][i], 4.6, { trail: false, dustSize: 22, dustOp: 0.5 }));
+BW.rout("r2", T_FAR + 0.35, { dir: [-0.76, 0.65], n: 4 });
+tl.to(ROS0, { autoAlpha: 0, duration: 0.6 }, T_WR + 0.2);
+Object.entries(TB).forEach(([id, p], i) => march(id, [p, [p[0] + RUN[0] * 0.5 + 4, p[1] + RUN[1] * 0.5], [p[0] + RUN[0] + 6, p[1] + RUN[1] - 4]],
+  T_INST + 0.6 + i * 0.1, 4.6, { trail: false, dustSize: 24, dustOp: 0.55 }));
+arw({ pts: [[438, 1440], [380, 1490], [318, 1543]], side: "carth", t: T_FAR + 0.05, dur: 1.0, width: AW(1.95, 10) });
 B.caption("THE WOODSTOCK RACES", T_WR - 0.15, T_TEN + 0.3);   // fix r1: on while the red boxes run, off before the move to 19 October
-tl.to(["b1", "b2", "b3", "r1", "r3"].map((id) => B.units[id].el), { autoAlpha: 0, duration: 0.5 }, T_TEN + 1.2);
+tl.to(["b1", "b2", "b3", "r1", "r3", "r4"].map((id) => B.units[id].el), { autoAlpha: 0, duration: 0.5 }, T_TEN + 1.2);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // CEDAR CREEK: "Sheridan's army lay in camp": VIII Corps east of the pike (the left), XIX at Belle Grove, VI north-west of Middletown,
 // Custer's cavalry division on the far right (west). Same positions open m2b.

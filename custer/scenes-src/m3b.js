@@ -85,10 +85,12 @@ Object.entries(AT).forEach(([id, p], i) => march(id, [[DV[id][0], DV[id][1] - 24
 // "Troopers who had worked on railroads ... climbed into the engines and drove them off": the boxes pulse, the three trains roll east
 ["c1", "c2", "c4"].forEach((id, i) => PULSE(BLK(id), T_ENG + 0.1 + i * 0.12, 1.15));
 { const E = (x0, x1) => RAIL.filter((p) => p[0] > x0 && p[0] < x1);
-  march("t1", [TR.t1, ...E(1196, 1420), [1421.7, 1118.7]], T_DROVE - 1.3, 3.0, { trail: false, dust: false });
-  march("t2", [TR.t2, ...E(1152, 1380), [1388.4, 1080.1]], T_DROVE - 1.15, 3.0, { trail: false, dust: false });
-  march("t3", [TR.t3, ...E(1116, 1360), [1352, 1061]], T_DROVE - 1.0, 3.0, { trail: false, dust: false }); }
-hideU(["t1", "t2", "t3"], T_SURP + 2.0);
+  // fix r2 (critic A 5): the three trains roll on east along the rail and out of the bottom of the frame (y > ~1300 at this camera) before
+  // they are hidden, so "drove them off" is shown to its end (no pop); the hide is a 0.6 s fade once they are off screen
+  march("t1", [TR.t1, ...E(1196, 1570)], T_DROVE - 1.3, 5.0, { trail: false, dust: false, n: 40 });
+  march("t2", [TR.t2, ...E(1152, 1570)], T_DROVE - 1.15, 5.0, { trail: false, dust: false, n: 40 });
+  march("t3", [TR.t3, ...E(1116, 1570)], T_DROVE - 1.0, 5.0, { trail: false, dust: false, n: 40 }); }
+["t1", "t2", "t3"].forEach((id) => tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_DROVE + 4.1));
 // ---------------------------------------------------------------------------------------------------------------------------------
 // m3-3 "But there was a surprise": Walker's guns (a semicircle NE of the station by the station road, facing it)
 // fix r1 (critics A R6 / B F7): 8 gun boxes (the script's "about twenty-five guns") in an arc (centre 1440,790, r 130) facing south-west to the
@@ -125,7 +127,7 @@ BW.rout("g1", T_BROKE + 0.15, { dir: [1, -0.4], n: 4, seed: 51 }); BW.rout("g8",
 ["g2", "g3", "g4", "g5", "g6", "g7"].forEach((id, i) => { BW.hit(id, T_BROKE + 0.05 + i * 0.08, { from: FIN.c1, at: G[id], loss: 0.06, marks: 1, until: END + 1 }); BW.captured(id, T_TOOK + 0.1 + i * 0.1); });
 SFX("hit", T_TOOK + 0.3);
 // "took the guns, nearly a thousand prisoners": the card, the second part on its words (THE ARMIES steps out)
-{ const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:56px;letter-spacing:0.05em;color:#f7f3ea;white-space:nowrap">ABOUT 25 GUNS<span class="wp" style="color:#c9b48a"> &#183; NEARLY 1,000 PRISONERS</span></div>`, "", 380, T_TOOK + 0.35, END - 0.6);   // audit: fully gone before the cut (m3c opens without it)
+{ const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:56px;letter-spacing:0.05em;color:#f7f3ea;white-space:nowrap">ABOUT 25 GUNS<span class="wp" style="color:#c9b48a"> &#183; NEARLY 1,000 PRISONERS</span></div>`, "", 850, T_TOOK + 0.35, END - 0.6);   // fix r2 (critic A 4): lower third, clear of the park and the banner   // audit: fully gone before the cut (m3c opens without it)
   GC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)";
   const w = GC.querySelector(".wp"); gsap.set(w, { autoAlpha: 0 }); tl.to(w, { autoAlpha: 1, duration: 0.35 }, T_1000 + 0.05); SFX("tick", T_1000 + 0.1); }
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32, 38, 44, 50], { show: true });

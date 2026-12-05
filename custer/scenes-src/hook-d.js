@@ -20,10 +20,11 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 // Beats: frame 0 = hook-c's LAST frame exactly (camera 1865,590 x2.5: the gun bottom right, Cress Ridge top third with Stuart's box + banner and the
 //   8-box column of twos, the Michigan line, Gregg's boxes; the gun's cloud from hook-c is not carried over, as before); "came off the ridge in
 //   one great column": the column comes down SSE at the gun / the fresh regiment (dust, 175 px = ~385 screen px), halting for each volley;
-//   Stuart's box + banner STAY on Cress Ridge; Michigan + Gregg's six boxes step up outside both flanks; VOLLEY 1 (west flank) in the pause
-//   3.59-4.10, the lunge on "straight at the Union guns", VOLLEY 2 (east flank) in the pause 5.81-6.38, VOLLEY 3 (west, then east 0.3 s later)
-//   in the pause 9.56-10.17, auto-aimed into the column's sides; "Only one fresh Union regiment": one blue box marches up from the south (dust)
-//   into the column's path beside the gun, a gold ring pulse on arrival; "rode a general": the "?" banner on it; "four days": the tag 4 DAYS.
+//   Stuart's box + banner STAY on Cress Ridge; Michigan + Gregg's six boxes HOLD the Hanover Road line (the centre steps up ~40 px); VOLLEY 1
+//   (the Michigan line, head-on into the column's head) in the pause 3.59-4.10; on "straight at the Union guns" the column lunges and the blue
+//   line splits out of its path to both sides of its FRONT HALF; VOLLEY 2 (east flank) in the pause 5.81-6.38, VOLLEY 3 (west, then east 0.3 s
+//   later) in the pause 9.56-10.17, auto-aimed into the column's sides; "Only one fresh Union regiment": one blue box marches straight up the
+//   column's axis from the south (dust), square in front of its path, a gold ring pulse on arrival; "rode a general": the "?" banner on it; "four days": the tag 4 DAYS.
 // fix-1 (critics A5 / A F9 / B4): frame-0 continuity, column of twos moving all scene, Stuart's banner off the charge, f0 marches in, banner on "rode a general".
 // full-r1 (critic A R2 + flash gate 974/1057): ONE great column, 2 wide x 4 deep (hook-c's slots), comes down from Cress Ridge SSE at the gun and
 //   the fresh regiment; Stuart's box + banner stay on the ridge; the six blue carbine boxes stand OUTSIDE its flanks (three a side, muzzles ~35 map
@@ -74,31 +75,46 @@ const sAt = (t) => { let v = 0; for (const [t0, t1, s0, s1] of SEGM) { if (t >= 
 const POS = (c, sv) => { const q = SLOT(c.k, c.j); return [q[0] + CU[0] * sv, q[1] + CU[1] * sv]; };
 const DUST = { dustSize: 30, dustOp: 0.45, trail: false };
 COL.forEach((c, i) => SEGM.forEach(([t0, t1, s0, s1], g) => march(c.id, [POS(c, s0), POS(c, s1)], t0 + 0.02 * i, t1 - t0 - 0.02 * i, { ...DUST, dustOp: g === 1 ? 0.55 : 0.45 })));
-// the flank lines: Michigan + Gregg's boxes step up OUTSIDE both flanks (three a side, parallel to the column's path, ~75 px off its axis)
-const WL = [[1761, 505], [1777, 565], [1792, 625]], EL = [[1911, 505], [1927, 565], [1942, 625]];
-const STEP = { m0: WL[0], m1: WL[1], g0: WL[2], m2: EL[0], m3: EL[1], g1: EL[2] };
-Object.entries(STEP).forEach(([id, q], i) => B.move(id, 0.1 + 0.05 * i + (id[0] === "g" ? 0.15 : 0), 1.7, ...q));
-// VOLLEYS into the column's sides (muzzles 16 px toward the column; auto-aim); each opens with ONE shot (the wrapper), the column standing
-const MW = WL.map((q) => [q[0] + 16, q[1]]), ME = EL.map((q) => [q[0] - 16, q[1]]);
+// full-r2 (critic A fix 1): NO pocket before "straight at the Union guns". Until T_GUNS the six blue boxes HOLD the Hanover Road line (the
+//   Michigan centre m1-m3 steps up ~40 px to face the column), so the frame is a red column descending on a thin blue line and the gun; VOLLEY 1
+//   (3.62, pause) is the Michigan line firing HEAD-ON into the column's head. On "straight at the Union guns" the line SPLITS out of the column's
+//   path and the boxes step up beside its FRONT HALF only (west m0/m1/m2 + g0 ahead-left, east m3/g1; ~75 map px = ~165 screen px off its axis,
+//   the rear stays open); every move ends >= 0.3 s before its volley.
+const AX = (sv, d) => [H0[0] + CU[0] * (sv + d), H0[1] + CU[1] * (sv + d)];             // column axis point, d px ahead of the head centre
+const WP = (sv, d, l = 75) => { const a = AX(sv, d); return [a[0] - CN[0] * l, a[1] - CN[1] * l]; };   // west of the axis
+const EP = (sv, d, l = 75) => { const a = AX(sv, d); return [a[0] + CN[0] * l, a[1] + CN[1] * l]; };   // east of the axis
+const UP = { m1: [1770, 652], m2: [1834, 650], m3: [1897, 664] };                        // the Michigan centre steps up ~40 px (still on its line)
+Object.entries(UP).forEach(([id, q], i) => B.move(id, 0.6 + 0.12 * i, 1.6, ...q));
+const FL = { g0: WP(120, 75), m2: WP(120, 30), m1: WP(120, -15), m0: WP(120, -60), g1: EP(120, 30), m3: EP(120, -30) };
+const T_SP = T_L0 + 0.05, MV = { ...DUST, dustSize: 22, dustOp: 0.35 };
+march("m2", [UP.m2, FL.m2], T_SP, 0.9, MV);                                              // out of the path first (west file)
+march("m3", [UP.m3, [1925, 640], FL.m3], T_SP, 1.1, MV);                                 // east file
+march("m1", [UP.m1, FL.m1], T_SP + 0.15, 1.1, MV);
+march("m0", [MB[0], [1752, 640], FL.m0], T_SP + 0.1, 1.25, MV);
+march("g0", [GB[0], [1790, 770], FL.g0], T_SP + 0.05, 1.25, MV);
+march("g1", [GB[1], [1912, 762], FL.g1], T_SP, 1.3, MV);                                 // ends T_SP + 1.3 = 5.45 (<= V2 - 0.3)
+// VOLLEYS (muzzles 16 px toward the target; auto-aim); each opens with ONE shot (the wrapper), shooters + column standing
+const TOW = (q, dir) => [q[0] + dir[0] * 16, q[1] + dir[1] * 16];
 const ID = (k, j) => `q${k}${j < 0 ? "w" : "e"}`;
-BW.musketVolley([MW[0], MW[1]], V1, 0.55, 20, { seed: 13, shake: [ID(2, -1), ID(1, -1)] });
-BW.musketVolley([ME[0], ME[1], ME[2]], V2, 0.55, 22, { seed: 17, shake: [ID(2, 1), ID(1, 1)] });
-BW.musketVolley([MW[2], MW[1]], V3, 0.5, 18, { seed: 29, shake: [ID(2, -1), ID(3, -1)] });
-BW.musketVolley([ME[2], ME[1]], V3B, 0.5, 18, { seed: 31, shake: [ID(1, 1), ID(2, 1)] });
+BW.musketVolley([TOW(UP.m2, [0, -1]), TOW(UP.m3, [-0.3, -0.95]), TOW(UP.m1, [0.5, -0.87])], V1, 0.55, 20, { seed: 13, shake: [ID(0, -1), ID(0, 1)] });
+BW.musketVolley([TOW(FL.m3, [-CN[0], -CN[1]]), TOW(FL.g1, [-CN[0], -CN[1]])], V2, 0.55, 22, { seed: 17, shake: [ID(1, 1), ID(0, 1)] });
+BW.musketVolley([TOW(FL.m1, CN), TOW(FL.m2, CN), TOW(FL.g0, CN)], V3, 0.5, 18, { seed: 29, shake: [ID(0, -1), ID(1, -1)] });
+BW.musketVolley([TOW(FL.g1, [-CN[0], -CN[1]]), TOW(FL.m3, [-CN[0], -CN[1]])], V3B, 0.5, 18, { seed: 31, shake: [ID(0, 1), ID(1, 1)] });
 const HC = (k, j) => COL.find((c) => c.id === ID(k, j));
-BW.hit(ID(2, -1), V1 + 0.4, { from: WL[0], at: POS(HC(2, -1), sAt(V1 + 0.4)), loss: 0.06 });
-BW.hit(ID(1, 1), V2 + 0.4, { from: EL[1], at: POS(HC(1, 1), sAt(V2 + 0.4)), loss: 0.06 });
-// "Only one fresh Union regiment": it marches up from the south (dust) into the column's path, beside the gun; a gold ring on arrival
-const FR = [1880, 768];
-UNIT("f0", "allies", [1800, 915], "cavalry", { ech: "", t: T_ONLY + 0.02 });
-march("f0", [[1800, 915], [1812, 832], FR], T_ONLY + 0.1, 1.5, { dustSize: 26, dustOp: 0.45, trail: false });
+BW.hit(ID(0, -1), V1 + 0.4, { from: UP.m2, at: POS(HC(0, -1), sAt(V1 + 0.4)), loss: 0.06 });
+BW.hit(ID(1, 1), V2 + 0.4, { from: FL.m3, at: POS(HC(1, 1), sAt(V2 + 0.4)), loss: 0.06 });
+// "Only one fresh Union regiment": it marches straight up the column's axis from the south (dust), square IN FRONT of the column's path
+//   (full-r2 critic A fix 1: not from the flank), ~90 px ahead of the column's final head; a gold ring on arrival
+const FR = AX(0, 255), F_IN = AX(0, 385);
+UNIT("f0", "allies", F_IN, "cavalry", { ech: "", t: T_ONLY + 0.02 });
+march("f0", [F_IN, AX(0, 320), FR], T_ONLY + 0.1, 1.5, { dustSize: 26, dustOp: 0.45, trail: false });
 { const blk = B.units.f0.el.querySelector(".blk"), d = document.createElement("div");   // (as hook-a's Michigan ring; polish critic B3: twice the width + halo, held ~0.8 s)
   d.style.cssText = `position:absolute;left:${blk.offsetLeft - 9}px;top:${blk.offsetTop - 9}px;width:${blk.offsetWidth + 18}px;height:${blk.offsetHeight + 18}px;box-sizing:border-box;border:6px solid #f3cf5a;border-radius:4px;box-shadow:0 0 22px 9px rgba(255,212,90,.85),inset 0 0 8px rgba(255,220,120,.6);pointer-events:none;opacity:0`;
   blk.parentElement.appendChild(d); tl.fromTo(d, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "sine.out", immediateRender: false }, T_ONLY + 1.6); tl.to(d, { opacity: 0, duration: 0.4, ease: "sine.in" }, T_ONLY + 2.65); }
 // "rode a general": the "?" banner on it (critic B4: not on "And at its head")
 const QB = BANNER("custer", "George Armstrong Custer", "us", "f0", T_RODE, { myst: END + 60, mystName: "?", side: "sw", pop: 1.3, bright: 1.12 });   // full-r1: staked south-west, off the column's head
 // "four days": the small tag beside it (east, clear of the gun)
-wstampL("4 DAYS", 1962, 800, T_4D + 0.05, END + 1, null, 26);
+wstampL("4 DAYS", FR[0] + 78, FR[1] + 26, T_4D + 0.05, END + 1, null, 26);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // camera: frame 0 = hook-c's last framing (gun + Cress Ridge, x2.5); a gentle widen to x2.2 so the whole column, both flank lines and the gun
 //   share one HELD frame while the column advances; then down onto the fresh box, its banner and the tag (holds at every volley via _camH)
