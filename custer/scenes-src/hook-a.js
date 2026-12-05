@@ -120,7 +120,7 @@ BW.musketVolley([MUZ[1], MUZ[0]], V2, 0.55, 30, { seed: 47, shake: ["r0", "r1", 
 // "threw back": the red boxes recoil north onto Cress Ridge (dust, no trail)
 RF.forEach((p, i) => march("r" + i, [PP(...p), PP(...RB[i])], T_THREW + 0.05 + 0.08 * i, 1.4, { ...DUST, trail: false }));
 // "Jeb Stuart's": his banner over the centre red box
-BANNER("stuart", "Jeb Stuart", "gb", "r1", T_JEB + 0.05, { side: "nw", pop: 1.3, bright: 1.1 });
+BANNER("stuart", "Jeb Stuart", "gb", "r0", T_JEB + 0.05, { side: "west", pop: 1.3, bright: 1.1 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "three and a half thousand": the number plaque (Longstreet card style), count-up with ticks; HORSEMEN on its word
 // ---------------------------------------------------------------------------------------------------------------------------------
