@@ -96,8 +96,9 @@ focus([1356, 856], 90, T_BESIDE + 0.1, T_OPEN - 0.2);
 const BF = { c1: [1250, 1060], c2: [1196, 1046], c3: [1310, 1040], c4: [1150, 1016] };
 Object.entries(BF).forEach(([id, p], i) => B.move(id, T_SURP + 0.5 + i * 0.1, 1.2, ...p));
 // "and they opened fire": two shots in the voice pauses, impacts at the blue boxes
+// audit: imp = false drops the impact boom when it would land on a spoken word
 const SHOT = (gun, tw, tgtId, off, imp = true) => { const g = G[gun], t = Math.ceil(tw * 30 - 1e-6) / 30, tgt = BF[tgtId], m = [g[0] - 8, g[1] + 6];
-  SFX("fire", t); if (imp) SFX("impact", t + 0.5);   // audit: no impact boom on a spoken word BW.cannon(m, t, tgt, { unit: gun, impact: 0.5, target: tgt, impactOff: off });
+  SFX("fire", t); if (imp) SFX("impact", t + 0.5); BW.cannon(m, t, tgt, { unit: gun, impact: 0.5, target: tgt, impactOff: off });
   BW.hit(tgtId, t + 0.5, { from: g, at: tgt, loss: 0.08, marks: 2, until: T_TOOK }); return t; };
 const TS1 = SHOT("g3", 35.66, "c3", [26, 18]);
 const TS2 = SHOT("g2", 38.36, "c1", [-28, 16], false);   // impact 38.87 would land on "Instead" (pause 38.32-38.71): no impact SFX

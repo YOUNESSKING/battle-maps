@@ -64,13 +64,13 @@ BANNER("stuart", "Jeb Stuart", "gb", "r3", 0, { side: "se", until: 0.9 });
 BANNER("gregg", "David Gregg", "us", "g1", 0, { side: "ne", until: 0.9 });
 BANNER("custer", "George A. Custer", "us", "b2", 0, { side: "nw", until: 0.9 });
 const BPOS = Object.fromEntries(BL.map(([id, p]) => [id, [p[0], p[1] - 4]])), RPOS = Object.fromEntries(RB.map(([id, p]) => [id, [p[0], p[1] + 4]]));
-UNIT("gb", "allies", [1896, 734], "artillery", { ech: "", t: 1.2 });
+UNIT("gb", "allies", [1912, 768], "artillery", { ech: "", t: 1.2 });
 UNIT("gr", "british", [1846, 530], "artillery", { ech: "", t: 1.3 });
 PLACE_LABEL("Rummel farm", [1785, 594], T_RUM + 0.05, { dx: 0, dy: -62, size: 24 });
 // "Custer put his men on foot": his banner beside the line (east, off the action)
-const CUS = BANNER("custer", "George A. Custer", "us", "b3", T_CPUT + 0.05, { side: "se" });
+const CUS = BANNER("custer", "George A. Custer", "us", "b3", T_CPUT + 0.05, { side: "se" });   // audit: the gun box (gb) moved SE so the banner no longer hides it after the fall-back
 // "behind the fences": the fence line (ink), then the first volley in the pause after it
-{ const pts = []; for (let x = 1716; x <= 1866; x += 10) pts.push([x, 629 + (x - 1716) * 0.01]); inkTrace(pts, T_FENCE + 0.1, T_FENCE + 3.2, 2.4).setAttribute("stroke", "#efe3c8"); }
+{ const pts = []; for (let x = 1716; x <= 1866; x += 10) pts.push([x, 627.5]); inkTrace(pts, T_FENCE + 0.1, T_FENCE + 3.2, 2.4).setAttribute("stroke", "#efe3c8"); }
 const BF = () => BL.map(([id]) => BPOS[id]), RF = () => RB.map(([id]) => RPOS[id]);
 const V1 = 6.45, V2 = 12.65, VR = 13.0, V3 = 15.40, VR2 = 19.92;   // audit: onsets inside the measured pauses 12.62-13.32, 15.36-15.81
 VFRONT(BF(), [1788, 610], V1, { seed: 131, shake: ["r1", "r2", "r3"] });

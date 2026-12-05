@@ -17,63 +17,73 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 // Voice (voice.wav, scene s = film s - 28.81): "His best brigades came off the ridge in one great column," 0.05-3.59 | pause 3.59-4.10 |
 //   "straight at the Union guns." 4.10-5.81 | pause 5.81-6.38 | "Only one fresh Union regiment was left to meet them." 6.38-9.56 | pause 9.56-10.17 |
 //   "And at its head rode a general who had worn his star for four days." 10.17-13.90 | 13.90-14.85 silence.
-// Beats: frame 0 = hook-c's end (the red column on Cress Ridge under Stuart's banner, the Michigan line, the Union gun, Gregg's boxes);
-//   "came off the ridge in one great column": the column comes south at the trot (dust) straight at the gun; the four dismounted Michigan boxes
-//   step out to both sides of its path (fences); VOLLEY 1 (west flank) in the pause 3.59-4.10, VOLLEY 2 (east flank) in the pause 5.81-6.38,
-//   VOLLEY 3 (both flanks) in the pause 9.56-10.17, auto-aimed into the column's sides; "Only one fresh Union regiment": one blue box drops in
-//   beside the gun, facing the column's head, the "?" banner on it; "four days": the tag 4 DAYS under the banner.
+// Beats: frame 0 = hook-c's LAST frame exactly (camera 1840,470 x2.6 on the red column on Cress Ridge; the same 7 red boxes, Michigan line, Gregg's
+//   boxes, flags, Stuart's banner; the gun + its cloud are out of frame at the cut); "came off the ridge in one great column": the column (a
+//   staggered column of twos, not a block) trots SSE at the Union gun the whole scene (dust, ~210 px), Stuart's banner STAYS on Cress Ridge
+//   (Hampton + Fitz Lee led the charge); the four dismounted Michigan boxes step out to both sides of its path; VOLLEY 1 (west flank) in the
+//   pause 3.59-4.10, VOLLEY 2 (east flank) in the pause 5.81-6.38, VOLLEY 3 (both flanks) in the pause 9.56-10.17, auto-aimed into the
+//   column's sides; "Only one fresh Union regiment": one blue box marches up from the south (dust) to the gun's side, a gold ring pulse on arrival;
+//   "rode a general": the "?" banner on it; "four days": the tag 4 DAYS beside it.
+// fix-1 (critics A5 / A F9 / B4): frame-0 continuity, column of twos moving all scene, Stuart's banner off the charge, f0 marches in, banner on "rode a general".
 // ONE smoke preset (musket.day). No hero name, no Custer banner (the "?" only).
 {
 const H = "hook-3b";
 const T_OFF = at(H, "came off the ridge"), T_GUNS = at(H, "straight at the Union guns"), T_ONLY = Math.max(at(H, "Only one fresh Union regiment"), 6.38),
-  T_HEAD = Math.max(at(H, "And at its head"), 10.17), T_GEN = at(H, "a general who had worn his star"), T_4D = (at(H, "four days"), 13.35);   // measured: "four" ~13.35 (S3 10.17-13.90)
+  T_RODE = Math.max(at(H, "rode a general"), 10.79), T_4D = (at(H, "four days"), 13.35);   // measured: "rode a general" ~10.79, "four" ~13.35 (critic B word anchors)
 const V1 = 3.62, V2 = 5.84, V3 = 9.6;
 LIVING({ clouds: 0.1 });
 // ---------------------------------------------------------------------------------------------------------------------------------
-// units = hook-c's end state (gettys px)
+// units = hook-c's end state (gettys px), exactly
 // ---------------------------------------------------------------------------------------------------------------------------------
 const C0 = [[1735, 492], [1812, 480], [1890, 495], [1772, 438], [1850, 430], [1772, 384], [1850, 376]];
-const DV = [20, 175];                                     // the column's drive south (it stops short of the gun, ~60 px off its head)
 C0.forEach((p, i) => UNIT("r" + i, "british", p, "cavalry", { ech: "X" }));
 const MB = [[1700, 700], [1765, 692], [1830, 696], [1895, 706]];
 MB.forEach((p, i) => UNIT("m" + i, "allies", p, "cavalry", { ech: "" }));
 const GB = [[1738, 800], [1868, 832]];
 GB.forEach((p, i) => UNIT("g" + i, "allies", p, "cavalry", { ech: "X" }));
-const GUN = [1862, 752];
+const GUN = [1960, 735];                                  // = hook-c's gun (open ground, east end of the Michigan line)
 UNIT("gun", "allies", GUN, "artillery", { ech: "" });
-SIDEFLAG("us", [1990, 880]); SIDEFLAG("gb", [1975, 430]);
-BANNER("stuart", "Jeb Stuart", "gb", "r0", 0, { side: "west", pop: 1.3, bright: 1.1 });
-// "came off the ridge": the column trots south (dust, no trail)
+SIDEFLAG("us", [1990, 880]);   // (no "gb" side flag: Stuart's banner is the side's flag, as at the end of hook-c)
+BANNER("stuart", "Jeb Stuart", "gb", [C0[0][0], C0[0][1] - 7], 0, { side: "west", pop: 1.3, bright: 1.1 });   // pinned to Cress Ridge (r0's frame-0 spot): it does not ride in the charge
+// "came off the ridge": one great column of twos (staggered), aimed SSE at the gun, trots the whole scene and halts ~90 px short of it
+const DV = [56, 120];
+const FORM = [[1811, 501], [1867, 539], [1884, 478], [1785, 454], [1862, 429], [1766, 401], [1839, 378]];   // r1 = the lead box
 const DUST = { dustSize: 30, dustOp: 0.45, trail: false };
-const FORM = [[1790, 490], [1825, 548], [1862, 490], [1790, 432], [1862, 432], [1790, 374], [1862, 374]];   // one great column: 2 wide, the lead box ahead
-C0.forEach((p, i) => B.move("r" + i, 0.05, Math.max(0.6, T_OFF - 0.15), ...FORM[i]));
-FORM.forEach((p, i) => march("r" + i, [p, [p[0] + DV[0], p[1] + DV[1]]], T_OFF + 0.03 * i, 9.2 - T_OFF, DUST));
+const T_MV = 12.0;                                        // the drive ends as the general is named
+C0.forEach((p, i) => B.move("r" + i, 0.25, Math.max(0.6, T_OFF - 0.3), ...FORM[i]));
+FORM.forEach((p, i) => march("r" + i, [p, [p[0] + DV[0], p[1] + DV[1]]], T_OFF + 0.03 * i, T_MV - T_OFF, DUST));
+const RAT = (i, t) => { const u = Math.min(1, Math.max(0, (t - T_OFF) / (T_MV - T_OFF))); return [FORM[i][0] + DV[0] * u, FORM[i][1] + DV[1] * u]; };
 // the dismounted Michigan boxes step out to the column's flanks (behind fences) and halt >= 0.5 s before their volleys
 const MF = [[1630, 560], [1640, 640], [2010, 575], [2020, 655]];
 MB.forEach((p, i) => B.move("m" + i, 0.2 + 0.1 * i, 2.4, ...MF[i]));
 // VOLLEYS into the column's sides (muzzles ~22 px toward the column, the whole flank front; auto-aim)
 const MZW = [[MF[0][0] + 22, MF[0][1] - 10], [MF[1][0] + 22, MF[1][1] + 10]], MZE = [[MF[2][0] - 22, MF[2][1] - 10], [MF[3][0] - 22, MF[3][1] + 10]];
-BW.musketVolley(MZW, V1, 0.55, 22, { seed: 13, shake: ["r0", "r3"] });
+BW.musketVolley(MZW, V1, 0.55, 22, { seed: 13, shake: ["r3", "r5"] });
 BW.musketVolley(MZE, V2, 0.55, 22, { seed: 17, shake: ["r2", "r4"] });
-BW.musketVolley([MZW[1], MZW[0]], V3, 0.5, 18, { seed: 29, shake: ["r0", "r1"] });
+BW.musketVolley([MZW[1], MZW[0]], V3, 0.5, 18, { seed: 29, shake: ["r0", "r3"] });
 BW.musketVolley([MZE[0], MZE[1]], V3 + 0.3, 0.5, 18, { seed: 31, shake: ["r2"] });
-BW.hit("r0", V1 + 0.4, { from: MF[0], at: [FORM[0][0] + DV[0] * 0.3, FORM[0][1] + DV[1] * 0.3], loss: 0.06 });
-BW.hit("r2", V2 + 0.4, { from: MF[2], at: [FORM[2][0] + DV[0] * 0.6, FORM[2][1] + DV[1] * 0.6], loss: 0.06 });
-// "Only one fresh Union regiment": it drops in beside the gun, facing the column's head; the "?" banner on it
-const FR = [1808, 792];
-UNIT("f0", "allies", FR, "cavalry", { ech: "", t: T_ONLY + 0.05 });
-const QB = BANNER("custer", "George Armstrong Custer", "us", "f0", T_HEAD + 0.1, { myst: END + 60, mystName: "?", side: "west", pop: 1.3, bright: 1.12 });
-// "four days": the small tag under the banner
-wstampL("4 DAYS", FR[0] - 95, FR[1] + 48, T_4D + 0.05, END + 1, null, 26);
+BW.hit("r3", V1 + 0.4, { from: MF[0], at: RAT(3, V1 + 0.4), loss: 0.06 });
+BW.hit("r2", V2 + 0.4, { from: MF[2], at: RAT(2, V2 + 0.4), loss: 0.06 });
+// "Only one fresh Union regiment": it marches up from the south (dust) to the gun's west side, facing the column's head; a gold ring pulse on arrival
+const FR = [1880, 768];
+UNIT("f0", "allies", [1800, 915], "cavalry", { ech: "", t: T_ONLY + 0.02 });
+march("f0", [[1800, 915], [1812, 832], FR], T_ONLY + 0.1, 1.5, { dustSize: 26, dustOp: 0.45, trail: false });
+{ const blk = B.units.f0.el.querySelector(".blk"), d = document.createElement("div");   // a gold ring pulse on arrival (as hook-a's Michigan ring: a child of the box's container)
+  d.style.cssText = `position:absolute;left:${blk.offsetLeft - 5}px;top:${blk.offsetTop - 5}px;width:${blk.offsetWidth + 10}px;height:${blk.offsetHeight + 10}px;box-sizing:border-box;border:3px solid #f3cf5a;border-radius:3px;box-shadow:0 0 12px 4px rgba(255,212,90,.85),inset 0 0 6px rgba(255,220,120,.6);pointer-events:none;opacity:0`;
+  blk.parentElement.appendChild(d); tl.fromTo(d, { opacity: 0 }, { opacity: 1, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, T_ONLY + 1.6); }
+// "rode a general": the "?" banner on it (critic B4: not on "And at its head")
+const QB = BANNER("custer", "George Armstrong Custer", "us", "f0", T_RODE, { myst: END + 60, mystName: "?", side: "west", pop: 1.3, bright: 1.12 });
+// "four days": the small tag beside it (east, clear of Gregg's boxes and the gun)
+wstampL("4 DAYS", 1962, 800, T_4D + 0.05, END + 1, null, 26);
 // ---------------------------------------------------------------------------------------------------------------------------------
-// camera (always moving, scale 2.0-2.25): follow the column south, then onto the fresh box, its banner and the tag
+// camera: frame 0 = hook-c's last framing; it pulls back with the column, then settles on the fresh box, its banner and the tag
 // ---------------------------------------------------------------------------------------------------------------------------------
-camera(_camH([[0, 1808, 586, 2.11], [V1 - 0.3, 1815, 620, 2.05, "sine.inOut"], [V2 - 0.4, 1825, 650, 2.0, "sine.inOut"],
-  [T_HEAD + 1.0, 1790, 700, 2.1, "sine.inOut"], [END, 1770, 720, 2.25, "sine.inOut"]]));
+camera(_camH([[0, 1840, 470, 2.6], [2.6, 1838, 560, 2.2, "sine.inOut"], [V1 - 0.3, 1838, 590, 2.1, "sine.inOut"], [V2 - 0.4, 1840, 640, 2.05, "sine.inOut"],
+  [T_ONLY + 1.6, 1845, 690, 2.05, "sine.inOut"], [T_RODE + 0.5, 1850, 715, 2.15, "sine.inOut"], [END, 1855, 730, 2.25, "sine.inOut"]]));
 { const PQ = BW.date("AFTERNOON 1863", 0, null, false, { month: "1863", day: "Afternoon", note: "x" });   // = hook-c's last plaque
   tl.getTweensOf(PQ).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(PQ, { autoAlpha: 1, y: 0 }); }
 BW.legend(0, END + 1, [{ name: "Union", sub: "cavalry", color: "#2c57b7" }, { name: "Confederates", sub: "Stuart's cavalry", color: "#bc2528" }]);
 { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }
-// gun smoke: ONE preset (musket day); K = 1 / the camera scale at the volleys (~2.05); the wind direction only (north-east, away from the banner)
-BW.gl({ mpu: 8, volley: BW.smoke("musket.day", { K: 1 / 2.05, wind: [30, -30] }) });
+// gun smoke: ONE preset (musket day); K = 1 / the camera scale at the volleys (~2.05-2.1); the wind direction only (north-east, away from the banner)
+BW.gl({ mpu: 8, volley: BW.smoke("musket.day", { K: 1 / 2.07, wind: [30, -30] }) });
 }

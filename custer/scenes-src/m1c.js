@@ -34,11 +34,11 @@ BW.legend(0, T_COME - 0.3, ARMIES);
 // frame 0 (m1b's end): the barn boxes, the 1st Virginia coming on, the pulled-back blue line, the batteries
 [["r1", [1744, 608]], ["r2", [1788, 620]], ["r3", [1832, 610]]].forEach(([id, p], i) => { UNIT(id, "british", p, "cavalry", { ech: "II" }); B.move(id, 0.5 + i * 0.4, 4, p[0] + 3, p[1] - 4); });
 [["b1", [1756, 718]], ["b2", [1804, 726]], ["b3", [1852, 736]]].forEach(([id, p], i) => { UNIT(id, "allies", p, "cavalry", { ech: "II" }); B.move(id, 0.4 + i * 0.3, 4, p[0] - 2, p[1] + 3); });
-UNIT("gb", "allies", [1896, 734], "artillery", { ech: "" });
+UNIT("gb", "allies", [1912, 768], "artillery", { ech: "" });
 // m1b ends with Custer's banner on b3 (cut continuity): it stays until he rides to the 7th Michigan
 const CUS0 = BANNER("custer", "George A. Custer", "us", "b3", 0, { side: "se", until: T_CUS + 0.1 });
 UNIT("gr", "british", [1846, 530], "artillery", { ech: "" });
-const VA0 = [1840, 662], VAF = [1834, 676], M70 = [1842, 806], M7F = [1830, 704];
+const VA0 = [1840, 662], VAF = [1866, 670], M70 = [1842, 806], M7F = [1862, 702];   // audit: the clash east of the blue line (banner + tags no longer pile up on b2 / the Virginians)
 UNIT("va", "british", VA0, "cavalry", { ech: "II", name: "1ST VIRGINIA", nameAt: 0 });
 march("va", [VA0, VAF], 0.1, T_CRASH - 0.1, { dustSize: 22, dustOp: 0.4, trail: false });
 // "Custer rode to the front of the 7th Michigan": the box drops in south of the line, his banner on it; "drew his sword": it pulses
@@ -47,21 +47,21 @@ const CUS = BANNER("custer", "George A. Custer", "us", "m7", T_CUS + 0.15, { sid
 PULSE(CUS.firstElementChild, T_SWORD + 0.15, 1.22);
 // "Come on, you Wolverines!": the quote card on the words (THE ARMIES steps out), the 7th charges north with dust
 quote("&ldquo;COME ON, YOU WOLVERINES!&rdquo;", "CUSTER, AT THE HEAD OF THE 7TH MICHIGAN", T_COME + 0.25, T_CRASH + 1.9, { col: "#1f4fc4", size: 52, top: 800, mw: 1200 });
-march("m7", [M70, [1832, 770], [1828, 734], M7F], T_COME + 0.2, T_CRASH - T_COME + 0.1, { dustSize: 26, dustOp: 0.5, trail: false });
+march("m7", [M70, [1832, 770], [1828, 736], M7F], T_COME + 0.2, T_CRASH - T_COME + 0.1, { dustSize: 26, dustOp: 0.5, trail: false });
 // "crashed into the Virginians at a fence line": both boxes hit; the fence line between them (ink)
 const TC = T_CRASH + 0.35;   // the boxes meet as "crashed" is spoken
 BW.hit("va", TC, { from: M7F, at: VAF, loss: 0.1, marks: 2, until: END });
 BW.hit("m7", TC + 0.08, { from: VAF, at: M7F, loss: 0.08, marks: 1, until: END });
 K.shake(TC, 3, 0.25);
-{ const pts = []; for (let x = 1800; x <= 1896; x += 8) pts.push([x, 686 + (x - 1800) * 0.1]); inkTrace(pts, T_FENCE + 0.1, T_FENCE + 3.3, 2.4).setAttribute("stroke", "#efe3c8"); }
+{ const pts = []; for (let x = 1826; x <= 1910; x += 8) pts.push([x, 684 + (x - 1826) * 0.05]); inkTrace(pts, T_FENCE + 0.1, T_FENCE + 3.3, 2.4).setAttribute("stroke", "#efe3c8"); }
 // "sabres and pistols": single pistol flashes along the contact, in the voice pauses only (each on its own frame, >= 3 frames apart)
-const PS = [[1812, 694, 10.83], [1850, 700, 11.03], [1830, 682, 14.47], [1806, 700, 14.67], [1854, 686, 14.87]];
+const PS = [[1842, 692, 10.83], [1880, 696, 11.03], [1860, 682, 14.47], [1840, 698, 14.67], [1884, 686, 14.87]];
 PS.forEach(([x, y, t], i) => BW.musketShot([x, y], Math.round(t * 30) / 30 + 0.001, { aim: i % 2 ? [x - 6, y + 18] : [x + 4, y - 18] }));
 // "Both sides were driven back": the 7th recoils south, the Virginians north toward the barn
-march("m7", [M7F, [1828, 740], [1830, 778]], T_BOTH + 0.2, 2.4, { dustSize: 22, dustOp: 0.4, trail: false });
-march("va", [VAF, [1856, 640], [1874, 606]], T_BOTH + 0.35, 2.4, { dustSize: 22, dustOp: 0.4, trail: false });
+march("m7", [M7F, [1834, 722], [1826, 742], [1830, 778]], T_BOTH + 0.2, 2.4, { dustSize: 22, dustOp: 0.4, trail: false });
+march("va", [VAF, [1872, 640], [1874, 606]], T_BOTH + 0.35, 2.4, { dustSize: 22, dustOp: 0.4, trail: false });
 // "empty again": the light on the empty field between them
-focus([1846, 688], 80, T_EMPTY + 0.05, END + 0.5);
+focus([1866, 686], 80, T_EMPTY + 0.05, END + 0.5);
 if (GD.var.audit) LABEL_AUDIT([2, 6, 10, 14, 18], { show: true });
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 3.2, wind: [30, -30] }) });

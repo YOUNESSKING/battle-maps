@@ -43,7 +43,7 @@ const camKeys = () => { const ts = new Set(); for (let t = 0; t <= END + 1e-6; t
   SEGS.forEach((g) => { ts.add(g.t0); if (g.t0 > 0.003) ts.add(+(g.t0 - 0.002).toFixed(4)); ts.add(Math.min(END, g.t1)); });
   return [...ts].filter((t) => t >= 0 && t <= END).sort((a, b) => a - b).map((t) => [t, ...camAt(t), "none"]); };
 const T1 = T_STOP - 0.04, T2 = T_TURN - 0.04, T3 = T_APPO - 0.04, T4 = T_THESE;   // snap-cut times
-const CN0 = [1800, 640, 1.75], CN1 = [1792, 700, 2.0], CB1 = [1780, 730, 2.15];   // night field -> slow push onto the "?" banner
+const CN0 = [1840, 630, 1.75], CN1 = [1855, 690, 2.0], CB1 = [1860, 715, 2.15];   // night field -> slow push onto the "?" banner (fix-1: f0 now at 1880,768)
 const C1 = [1800, 640, 1.8], C2 = [1220, 960, 1.55], C3 = [1330, 900, 1.5];       // gettys / cedar / appo px
 seg(0, T_GAC - 0.2, CN0, CN1);
 seg(T_GAC - 0.2, T1 - 0.05, CN1, CB1);
@@ -78,14 +78,17 @@ gsap.set(CUTB, { autoAlpha: 1 }); tl.to(CUTB, { autoAlpha: 0, duration: 0.35 }, 
 LIGHT("night", 0, 0.01, 0.85);
 const VIG = scr0(`<div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 62% at 50% 55%, rgba(6,8,16,0) 0%, rgba(6,8,16,.22) 50%, rgba(4,5,10,.66) 100%)"></div>`, "inset:0;");
 gsap.set(VIG, { autoAlpha: 1 }); tl.to(VIG, { autoAlpha: 0, duration: 0.4 }, T_GAC - 0.05);
-const DV = [20, 175], FORM = [[1790, 490], [1825, 548], [1862, 490], [1790, 432], [1862, 432], [1790, 374], [1862, 374]];
-const RC = FORM.map((p) => [p[0] + DV[0], p[1] + DV[1]]);
-RC.forEach((p, i) => UNITF("r" + i, "british", p, "cavalry", { ech: "X", t: 0, until: T2 - 0.01 }));
+// fix-1: = hook-d's end layout (its staggered column of twos driven SSE at the gun, the gun at the east end of the line, f0 beside it)
+const DV = [56, 120], FORM = [[1811, 501], [1867, 539], [1884, 478], [1785, 454], [1862, 429], [1766, 401], [1839, 378]];
+const RN = FORM.map((p) => [p[0] + DV[0], p[1] + DV[1]]);
+RN.forEach((p, i) => UNITF("r" + i, "british", p, "cavalry", { ech: "X", t: 0, until: T2 - 0.01 }));
+// cut 1 keeps its approved choreography: behind its black frame the column and the gun step to the pilot's cut-1 layout (RC)
+const RC = [[1790, 490], [1825, 548], [1862, 490], [1790, 432], [1862, 432], [1790, 374], [1862, 374]].map((p) => [p[0] + 20, p[1] + 175]);
 const MF = [[1630, 560], [1640, 640], [2010, 575], [2020, 655]];
 MF.forEach((p, i) => UNITF("m" + i, "allies", p, "cavalry", { ech: "", t: 0, until: T2 - 0.01 }));
 [[1738, 800], [1868, 832]].forEach((p, i) => UNITF("g" + i, "allies", p, "cavalry", { ech: "X", t: 0, until: T2 - 0.01 }));
-UNITF("gun", "allies", [1862, 752], "artillery", { ech: "", t: 0, until: T2 - 0.01 });
-const FR = [1808, 792];
+UNITF("gun", "allies", [1960, 735], "artillery", { ech: "", t: 0, until: T2 - 0.01 });
+const FR = [1880, 768];
 UNITF("f0", "allies", FR, "cavalry", { ech: "", t: 0, until: T2 - 0.01 });
 // "last in his class": the stamp LAST (cream on dark, hit), centre screen
 { const st = scr0(stampHTML("LAST", "#f0e6c8", 72, -6), "left:0;right:0;top:420px;display:flex;justify-content:center;");
@@ -105,7 +108,8 @@ BW.goldSlam("GEORGE A. CUSTER", T_GAC, TG1, { y: 850, w: 1240, tGrow: T_GAC + 0.
 cut(T1);
 BANNER("stuart", "Jeb Stuart", "gb", "r2", T_JEB, { side: "ne", pop: 1.3, bright: 1.1, until: T2 - 0.02 });
 const CH = [[1808, 792], [1740, 760], [1880, 790]], CHE = [[1830, 690], [1772, 668], [1890, 690]];
-["f0", "m1", "m2"].forEach((id, i) => { if (id !== "f0") B.move(id, T1 - 0.02, 0.01, ...CH[i]);
+RC.forEach((p, i) => B.move("r" + i, T1 - 0.02, 0.01, ...p)); B.move("gun", T1 - 0.02, 0.01, 1862, 752);
+["f0", "m1", "m2"].forEach((id, i) => { B.move(id, T1 - 0.02, 0.01, ...CH[i]);
   march(id, [CH[i], CHE[i]], T1 + 0.25 + 0.05 * i, 1.1, { trail: false, dustSize: 26, dustOp: 0.45 }); });
 ["m0", "m3"].forEach((id) => tl.set(B.units[id].el, { autoAlpha: 0 }, T1 - 0.02));   // the cut: only the charge and the column
 RC.forEach((p, i) => { if (i > 2) return; BW.hit("r" + i, T1 + 1.3 + 0.1 * i, { from: CHE[i], at: p, loss: 0.08 }); });

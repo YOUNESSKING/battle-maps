@@ -68,7 +68,7 @@ const TITLE = scr0(`<div style="text-align:center;font-family:Oswald;font-weight
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">MOVE 2</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">THE SWEEP</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
 slam(TITLE, 0.15, { from: 1.6, shake: 4, until: T_TOMS - 0.1 });
-BW.dateNow("SEPTEMBER 1864");
+BW.dateNow("SEPT. 1864");   // audit: "SEPTEMBER 1864" overflowed the plaque; = sub's last plaque
 BW.date("9 OCTOBER 1864", T_9 + 0.05); SFX("tick", T_9 + 0.15);
 BW.date("19 OCTOBER 1864", T_TEN + 0.05); SFX("tick", T_TEN + 0.15);
 BW.legend(T_ROSSER + 0.9, T_TEN - 0.2, [{ name: "Union", sub: "Custer's division", color: "#2c57b7" }, { name: "Confederates", sub: "Rosser's cavalry", color: "#bc2528" }]);
@@ -117,7 +117,7 @@ PLACE_LABEL("&#9650; Winchester", [1600, 762], T_WIN + 0.1, { dx: 150, dy: -30, 
 // THE PLAN: Early's army at Fisher's Hill (south-west of Strasburg); Gordon's column creeps east under the mountain, over the North Fork,
 // round the Union left (east); Kershaw along the pike to Hupp's Hill
 const GP = [[690, 1350], [760, 1400], [850, 1430], [980, 1450], [1100, 1420], [1170, 1350], [1240, 1290], [1290, 1250], [1330, 1205]];
-const G0 = { g1: [690, 1350], g2: [655, 1318], g3: [620, 1286] }, KER = { k1: [720, 1232], k2: [758, 1252] };
+const G0 = { g1: [690, 1350], g2: [655, 1318], g3: [620, 1286] }, KER = { k1: [720, 1232], k2: [780, 1264] };
 Object.entries(G0).forEach(([id, p], i) => UNIT(id, "british", p, "infantry", { ech: "XX", t: T_PLAN + 0.2 + i * 0.12 }));
 Object.entries(KER).forEach(([id, p], i) => UNIT(id, "british", p, "infantry", { ech: "XX", t: T_PLAN + 0.6 + i * 0.12 }));
 UNIT("e1", "british", [592, 1240], "cavalry", { ech: "", t: T_PLAN + 0.9 });
@@ -125,7 +125,7 @@ const EAR = BANNER("early", "Jubal Early", "gb", "e1", T_EARLY + 0.05, { side: "
 { const gp = { g1: GP, g2: [G0.g2, ...GP.slice(0, 8)], g3: [G0.g3, G0.g2, ...GP.slice(0, 7)] }, v = LEN(GP) / 5.6, t0 = T_CREEP - 0.1;
   Object.entries(gp).forEach(([id, pts]) => march(id, pts, t0, LEN(pts) / v, { trail: false, dustSize: 14, dustOp: 0.25, n: 40 }));
   arw({ pts: GP.slice(1, 7), side: "rome", t: T_CREEP + 0.1, dur: 3.6, width: AW(1.55, 8), until: T_HIT + 1.2 }); }
-march("k1", [KER.k1, [790, 1220], [860, 1188], [930, 1168], [1000, 1170]], T_CREEP + 0.3, 4.4, { trail: false, dustSize: 14, dustOp: 0.25 });
+march("k1", [KER.k1, [790, 1206], [860, 1168], [930, 1150], [1000, 1170]], T_CREEP + 0.3, 4.4, { trail: false, dustSize: 14, dustOp: 0.25 });
 march("k2", [KER.k2, [830, 1236], [900, 1204], [975, 1196], [1030, 1218]], T_CREEP + 0.5, 4.4, { trail: false, dustSize: 14, dustOp: 0.25 });
 // "in the dark": night (start value set: no black snap)
 gsap.set(["pins", "overlay"].map((i) => document.getElementById(i)), { filter: "brightness(1) saturate(1)" });

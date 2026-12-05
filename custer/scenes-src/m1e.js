@@ -49,11 +49,11 @@ const STU = BANNER("stuart", "Jeb Stuart", "gb", [1768, 512], 0, { side: "west" 
 { const tg = B.units.m1.el.querySelector(".tag"); if (tg) tl.to(tg, { autoAlpha: 0, duration: 0.5 }, 0.5);
   const hd = HATCH_LAYER([[[1748, 570], [1880, 566], [1912, 640], [1900, 702], [1760, 700], [1730, 640]]], "#2c57b7", 2, 9, 0.75);
   tl.fromTo(hd, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.8, ease: "sine.inOut" }, 0.5); }
-UNIT("p1", "allies", [1896, 742], "artillery", { ech: "" });
+UNIT("p1", "allies", [1916, 758], "artillery", { ech: "" });
 const CUS = BANNER("custer", "George A. Custer", "us", "m1", 0, { side: "se" });
 // tidy for the wide shot (boxes keep >= ~60 screen px at s 1.42): the rear red boxes close up onto the ridge, two Michigan boxes step back
 B.move("k31", 1.0, 2.0, 1762, 500); B.move("k30", 1.1, 2.0, 1874, 506); // cut continuity (audit): m1d ends with its second gun and the two flank squadrons (fe / fw) on the field: on screen at frame 0, they step out with b7
-UNIT("p2", "allies", [1932, 712], "artillery", { ech: "" }); UNIT("fe0", "allies", [1871, 603], "cavalry", { ech: "II" }); UNIT("fw0", "allies", [1779, 610], "cavalry", { ech: "II" });
+UNIT("p2", "allies", [1958, 732], "artillery", { ech: "" }); UNIT("fe0", "allies", [1871, 603], "cavalry", { ech: "II" }); UNIT("fw0", "allies", [1779, 610], "cavalry", { ech: "II" });
 hideU(["b7", "p2", "fe0", "fw0"], 2.4); B.move("b5", 1.0, 2.0, 1748, 712);
 // Cemetery Ridge: the Union line, the red mass at the wall (Pickett's Charge going in)
 const UL = [["u1", [1094, 770]], ["u2", [1052, 838]], ["u3", [1040, 902]], ["u4", [1036, 964]]];

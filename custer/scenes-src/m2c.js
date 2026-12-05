@@ -146,10 +146,10 @@ Object.keys(BL2).forEach((id, i) => march(id, [BL1[id], BL2[id]], T_RETREAT + 0.
 // "stampede": the looters and two more fugitive boxes stream south down the pike over the Cedar Creek bridge toward Strasburg; Rosser pulls out
 const PS = PIKE.filter((q) => q[1] > 1000 && q[0] > 900 && q[0] < 1320).reverse();   // north-east -> south-west, Middletown side -> Strasburg
 const PSN = (x) => PS.filter((q) => q[0] <= x);
-const FUG = { f1: [1300, 1036], f2: [1340, 1012] };
+const FUG = { f1: [1350, 1050] };   // audit: one fugitive box, clear of Custer's boxes (f2 spawned on c6)
 Object.entries(FUG).forEach(([id, p], i) => UNIT(id, "british", p, "infantry", { ech: "", t: T_STAMP - 0.3 + i * 0.15 }));
 const LENP = (pts) => pts.reduce((a, q, i) => (i ? a + Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) : 0), 0);
-[["l1", LO.l1, 0.0], ["k2", LO.k2, 0.4], ["f1", FUG.f1, 0.8], ["l2", LO.l2, 1.2], ["f2", FUG.f2, 1.6]].forEach(([id, p, dt]) => {
+[["l1", LO.l1, 0.0], ["k2", LO.k2, 0.4], ["f1", FUG.f1, 0.8], ["l2", LO.l2, 1.2]].forEach(([id, p, dt]) => {
   const pts = [p, ...PSN(p[0] - 10)]; pts.splice(pts.findIndex((q) => q[0] < 1080) + 1);   // audit: they clear the bridge (and fade) before Custer's boxes ford behind them
   march(id, pts, T_STAMP - 0.2 + dt, LENP(pts) / 150, { trail: false, dustSize: 18, dustOp: 0.45, n: 40 });
   tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_STAMP - 0.8 + dt + LENP(pts) / 150); });   // they run on out of the shot (the jam is shown at the bridge)
@@ -161,9 +161,9 @@ const RF = [[1236, 1166], [1170, 1190], [1110, 1205], [1040, 1222], [960, 1222],
 const CH = { c6: [SWE.c6, [1340, 1060], [1290, 1120], ...RF],
   c5: [SWE.c5, [1250, 1060], [1262, 1120], ...RF.slice(0, 4), [934, 1212]],
   c4: [SWE.c4, [1248, 1080], ...RF.slice(0, 3)] };
-march("c6", CH.c6, T_FORDED + 0.5, 7.2, { trail: false, dustSize: 22, dustOp: 0.5, n: 40 });
-march("c5", CH.c5, T_FORDED + 1.7, 7.2, { trail: false, dustSize: 22, dustOp: 0.5, n: 40 });
-march("c4", CH.c4, T_FORDED + 2.6, 4.8, { trail: false, dustSize: 22, dustOp: 0.5, n: 30 });
+march("c6", CH.c6, T_FORDED + 0.9, 7.2, { trail: false, dustSize: 22, dustOp: 0.5, n: 40 });
+march("c5", CH.c5, T_FORDED + 2.1, 7.2, { trail: false, dustSize: 22, dustOp: 0.5, n: 40 });
+march("c4", CH.c4, T_FORDED + 3.0, 4.8, { trail: false, dustSize: 22, dustOp: 0.5, n: 30 });
 focus([903, 1268], 46, T_STRAS + 0.1, T_NEAR + 0.8);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // m2-5 "Near dark": night (start value set: no black snap)

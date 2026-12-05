@@ -43,3 +43,8 @@ overrule any of them.
 15. **Volley level gate (first ripple +2.9 vs +4.7 +-1.5; later ripple +2.0 vs -0.2 +-1.5):** our volleys fire in voice pauses, so the locked
     voice-duck does not act; the mix is locked and unchanged. Critic B by ear: right level, no word masked. Shot counts per volley come down
     (content), which moves both numbers toward r22.
+16. **Body-scene audit after pilot round 1 (11 scenes changed):** muzzle-to-target ~65-85 px (was 117-154), K = 1/scale at each volley,
+    same-map cuts now continue frame to frame, m1d column widened into twos, impact booms that landed on words dropped (fire cues stay in pauses).
+17. **Lock limit, owner backlog:** the locked engine's burst ray-march stops a burst only at RED boxes, so a Confederate (red) volley at blue
+    boxes always throws the full 60-90 px burst however close the target is (m1b, m2b, m2c, m3c red volleys). r22 only had blue firing at red.
+    Fixing it changes a locked file, so it is NOT done (backlog for the owner); the red volleys are kept short.

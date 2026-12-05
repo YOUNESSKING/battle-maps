@@ -37,7 +37,8 @@ B.caption("PICKETT'S CHARGE IS GOING IN", T_PC + 0.05, T_PC + 2.6);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the red column: 2 wide x 4 deep on Cress Ridge (head = row 0, south end), moving SSE toward the Michigan line
 const DIR = [0.17, 0.985], NRM = [-0.985, 0.17], HEAD0 = [1808, 548], HEADF = [1830, 636];
-const SLOT = (h, r, c) => [h[0] - DIR[0] * 30 * r + NRM[0] * 20 * (c ? 1 : -1), h[1] - DIR[1] * 30 * r + NRM[1] * 20 * (c ? 1 : -1)];   // audit: boxes >= ~60 px apart (was 25 / 14: 15-20 px gaps)
+const SLOT = (h, r, c) => { const lat = 20 * (c ? 1 : -1) + (r % 2 ? 7 : -5), lon = 30 * r + (c ? 9 : 0);   // audit: a staggered column of twos, not a 2 x 4 block (STYLE_LOCK 2f)
+  return [h[0] - DIR[0] * lon + NRM[0] * lat, h[1] - DIR[1] * lon + NRM[1] * lat]; };   // audit: boxes >= ~60 px apart (was 25 / 14: 15-20 px gaps)
 // cut continuity (audit): frame 0 = m1c's last frame (camera, units, Custer's banner, the light on the empty field); over "At about three" the
 // camera pulls back to the ridge, m1c's four red boxes ride up into the head of the column and the rest of the column comes over the ridge
 const KS = { k00: [1835, 606], k01: [1791, 616], k11: [1747, 604], k10: [1874, 606] };
@@ -49,14 +50,14 @@ const CIDS = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) { const
 UNIT("gr", "british", [1846, 530], "artillery", { ech: "" }); hideU(["gr"], 0.4);
 UNIT("m7", "allies", [1830, 778], "cavalry", { ech: "II", name: "7TH MICHIGAN", nameAt: 0 }); hideU(["m7"], 0.7);
 BANNER("custer", "George A. Custer", "us", "m7", 0, { side: "nw", until: 0.6 });
-{ gsap.set(FS, { x: 1846, y: 688, r: 80, k: 1 }); focApply(); tl.fromTo(FS, { k: 1 }, { k: 0, duration: 0.8, onUpdate: focApply, immediateRender: false }, 0.2); }
+{ gsap.set(FS, { x: 1866, y: 686, r: 80, k: 1 }); focApply(); tl.fromTo(FS, { k: 1 }, { k: 0, duration: 0.8, onUpdate: focApply, immediateRender: false }, 0.2); }
 // Union: the Michigan boxes south of the fields, the 1st Michigan at the monument, the guns, McIntosh's squadrons on the flanks (waiting in the woods' lee)
 UNIT("b5", "allies", [1754, 721], "cavalry", { ech: "II" }); UNIT("b7", "allies", [1802, 729], "cavalry", { ech: "II" });
 march("b5", [[1754, 721], [1750, 708]], 0.3, 1.2, { dust: false, trail: false }); march("b7", [[1802, 729], [1800, 730]], 0.3, 1.2, { dust: false, trail: false });
 const M1 = [1846, 704];
 UNIT("m1", "allies", [1850, 739], "cavalry", { ech: "II", name: "1ST MICHIGAN", nameAt: T_1MI + 0.05 }); march("m1", [[1850, 739], M1], 0.4, 1.4, { dust: false, trail: false });
-const G1 = [1896, 742], G2 = [1932, 712];
-UNIT("p1", "allies", [1896, 734], "artillery", { ech: "" }); march("p1", [[1896, 734], G1], 0.4, 1.0, { dust: false, trail: false }); UNIT("p2", "allies", G2, "artillery", { ech: "", t: 1.0 });
+const G1 = [1916, 758], G2 = [1958, 732];   // audit: the guns a little SE, clear of Custer's banner on the 1st Michigan
+UNIT("p1", "allies", [1912, 768], "artillery", { ech: "" }); march("p1", [[1912, 768], G1], 0.4, 1.2, { dust: false, trail: false }); UNIT("p2", "allies", G2, "artillery", { ech: "", t: 1.0 });
 UNIT("fe", "allies", [1940, 600], "cavalry", { ech: "II", t: T_OTHER - 0.4 }); UNIT("fw", "allies", [1700, 596], "cavalry", { ech: "II", t: T_OTHER - 0.25 });
 ["b5", "b7"].forEach((id, i) => B.move(id, 2.2 + i * 0.4, 5, ...(i ? [1804, 724] : [1754, 702])));
 // "Stuart threw in his best brigades": his banner on the ridge behind the column; it comes off the ridge (two legs: walk, then the charge)
