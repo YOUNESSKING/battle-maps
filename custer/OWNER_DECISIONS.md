@@ -64,3 +64,8 @@ overrule any of them.
     one hook polish pass (hook-a/c/d + the dive film's ride pins), re-rendered before final assembly without a third pilot (critic A's advice).
     Frame 0 is the locked dive's dark fade-in frame: r22's frame 0 is the same (mean 23 vs ours 26), so it is the reference, not a defect.
     Owner backlog (critic A): LOCK section 3 could tell films to cut the wide map so the dive K stays at 2-3 (a low K enlarges anchor houses).
+22. **Full film round 1: critic A 7.8 / 7.3 NO, critic B 8.0 / 8.0 NO** (`critics/full_r1_critic*.md`, drift sheet `build/drift_full_r1.jpg`).
+    Gate: LOOK LOCK OK, flash 217/224, dark hits = card panels / intended night. Round-1 fixes in three agents (hook-c/d/b; move 1; moves 2-3 +
+    ending) + archive fixes (Custer's face framed in the Brady photo, caption without Libbie's name (she is first named in move 3); the Waud
+    sketch captioned as Falling Waters). Cards say "ABOUT" instead of "~" (the tilde reads as a minus on a phone). The m1b "battery duel" is
+    shown as visible guns + an exchange pulse, not fired (m1b carries the musket preset; one smoke preset per scene).
