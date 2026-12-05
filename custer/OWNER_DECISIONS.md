@@ -72,3 +72,8 @@ overrule any of them.
 23. **Cannon cloud size in m1d / m3b kept at the lock's K = 1 / camera scale.** A fix agent set m1d's K to 1/4.4 to shrink the clouds to hook-c's
     size; that is tuning the look (forbidden), so it was reverted. The clouds are bigger than hook-c's because they live 6-10 s on screen (hook-c
     cuts at ~3 s), which is the locked cloud's growth. Owner backlog if the owner wants shorter-lived cannon clouds in a film.
+24. **Full film round 2 build:** all 17 changed scenes re-rendered on RunPod (WORKERS=1; two A4000/A5000 pods in parallel for moves 2-3,
+    terminated, pod list empty; balance $2.74, ~$1.16 spent so far). Gate: LOOK LOCK OK, **flash sync 225 / 225** (round 1: 217 / 224), SOUND LOCK
+    OK, -14.2 LUFS, TP -2.6 dBTP. The dark-frame detector's 16 hits are the kit's card panels and hook-b's intended dark "died / won" hold
+    (checked by eye), so the gate's MP4 FAIL line is that known false positive (as Longstreet). Drift sheet `build/drift_full_r2.jpg`.
+    The m3b ledger reads "NEARLY 1,000 PRISONERS" (the spoken word) instead of "ABOUT". hook-c keeps mpu 8 (pilot-approved).
