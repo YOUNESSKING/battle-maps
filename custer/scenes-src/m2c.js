@@ -144,11 +144,11 @@ const PS = PIKE.filter((q) => q[1] > 1000 && q[0] > 900 && q[0] < 1320).reverse(
 const PSN = (x) => PS.filter((q) => q[0] <= x);
 const FUG = { f1: [1300, 1036], f2: [1340, 1012] };
 Object.entries(FUG).forEach(([id, p], i) => UNIT(id, "british", p, "infantry", { ech: "", t: T_STAMP - 0.3 + i * 0.15 }));
-const FEND = { f1: [850, 1306], f2: [820, 1312] };
-[["l2", LO.l2, 0.0], ["k2", LO.k2, 0.25], ["l1", LO.l1, 0.5], ["f1", FUG.f1, 0.8], ["f2", FUG.f2, 1.05]].forEach(([id, p, dt]) => {
-  const pts = [p, ...PSN(p[0] - 10)]; if (id in FEND) pts.push(FEND[id]); else pts.splice(pts.findIndex((q) => q[0] < 1000) + 1);
-  march(id, pts, T_STAMP - 0.2 + dt, id in FEND ? 9.0 : 5.2, { trail: false, dustSize: 18, dustOp: 0.45, n: 40 });
-  if (!(id in FEND)) tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_STAMP + dt + 4.6); });
+const LENP = (pts) => pts.reduce((a, q, i) => (i ? a + Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) : 0), 0);
+[["l1", LO.l1, 0.0], ["k2", LO.k2, 0.4], ["f1", FUG.f1, 0.8], ["l2", LO.l2, 1.2], ["f2", FUG.f2, 1.6]].forEach(([id, p, dt]) => {
+  const pts = [p, ...PSN(p[0] - 10)]; pts.splice(pts.findIndex((q) => q[0] < 1010) + 1);
+  march(id, pts, T_STAMP - 0.2 + dt, LENP(pts) / 85, { trail: false, dustSize: 18, dustOp: 0.45, n: 40 });
+  tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_STAMP - 0.8 + dt + LENP(pts) / 85); });   // they run on out of the shot (the jam is shown at the bridge)
 arw({ pts: [[1290, 1050], ...PSN(1250).filter((q) => q[0] > 1080)], side: "rome", t: T_STAMP + 0.1, dur: 1.6, width: AW(1.66, 9) });
 Object.entries(RO).forEach(([id, p], i) => { march(id, [p, [p[0] - 90, p[1] + 70]], T_STAMP + 0.3 + i * 0.12, 2.0, { trail: false, dustSize: 16, dustOp: 0.4 });
   tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_STAMP + 1.8 + i * 0.12); });
@@ -166,7 +166,7 @@ gsap.set(["pins", "overlay"].map((i) => document.getElementById(i)), { filter: "
 LIGHT("night", T_NEAR + 0.05, 2.0, 0.7);
 // the jam: a lead wagon, a gun and a wagon come out of Strasburg onto the pike toward the bridge
 const BR = [789, 1288];
-const JAM = { w1: [[872, 1270], [832, 1280], [796, 1286]], ga: [[880, 1290], [838, 1282]], w2: [[884, 1296], [866, 1300]] };
+const JAM = { w1: [[872, 1270], [832, 1280], [796, 1286]], ga: [[878, 1276], [832, 1280]], w2: [[884, 1272], [864, 1272]] };
 UNIT("w1", "british", JAM.w1[0], "supply", { ech: "", t: T_NEAR + 0.2 });
 UNIT("ga", "british", JAM.ga[0], "artillery", { ech: "", t: T_NEAR + 0.4 });
 UNIT("w2", "british", JAM.w2[0], "supply", { ech: "", t: T_NEAR + 0.6 });
@@ -181,8 +181,8 @@ BW.wipe("w1", T_BROKE + 0.05, { from: [820, 1270], at: [796, 1286], marks: 2, un
 crosses([BR], T_BROKE + 0.2, T_UL - 0.2, 14);
 SFX("hit", T_BROKE + 0.1);
 // "the guns and wagons behind it were trapped": they pulse, Custer's boxes ride up, the jam goes grey (captured)
-["ga", "w2", "f1", "f2"].forEach((id, i) => PULSE(BLK(id), T_GW + 0.1 + i * 0.1, 1.15));
-["ga", "w2", "f2", "f1"].forEach((id, i) => BW.captured(id, T_TRAP + 0.05 + i * 0.12));
+["ga", "w2"].forEach((id, i) => PULSE(BLK(id), T_GW + 0.1 + i * 0.1, 1.15));
+["ga", "w2"].forEach((id, i) => BW.captured(id, T_TRAP + 0.05 + i * 0.12));
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the ledger (THE ARMIES steps out), each number on its words
 BW.O.ledger.show(T_UL - 0.05, { title: "CEDAR CREEK", sub: "killed, wounded and missing" });
@@ -190,7 +190,7 @@ BW.rowParts("blue", [["Union: ", T_UL + 0.1], ["~5,700", T_5700 + 0.05]]);
 BW.rowParts("red", [["Confederates: ", T_CL + 0.1], ["~3,000", T_3000 + 0.05]]);
 BW.O.ledger.hide(T_BUT - 0.15);
 // "forty guns ... three hundred wagons": one card, the second part on its words
-{ const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:64px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">~40 GUNS<span class="w300" style="color:#c9b48a"> &#183; ~300 WAGONS</span></div>`, "", 380, T_40 + 0.05, T_ONE - 0.2);
+{ const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:64px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">~40 GUNS<span class="w300" style="color:#c9b48a"> &#183; ~300 WAGONS</span></div>`, "", 380, T_40 + 0.05, T_RAM - 0.1);
   GC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)";
   const w = GC.querySelector(".w300"); gsap.set(w, { autoAlpha: 0 }); tl.to(w, { autoAlpha: 1, duration: 0.35 }, T_300 + 0.05); SFX("tick", T_300 + 0.1); }
 ["ga", "w2"].forEach((id, i) => PULSE(BLK(id), T_40 + 0.4 + i * 0.12, 1.15));
@@ -198,6 +198,7 @@ BW.O.ledger.hide(T_BUT - 0.15);
 UNIT("ra", "british", [834, 1240], "infantry", { ech: "", t: T_RAM - 0.15, name: "RAMSEUR", nameAt: T_RAM + 0.05 });
 BW.hit("ra", T_MORT + 0.15, { from: [880, 1224], at: [834, 1240], loss: 0.12, marks: 2, until: T_SECOND });
 BW.captured("ra", T_CAPT + 0.1);
+{ const tg = [B.units.ra.el.querySelector(".tag"), B.units.c6.el.querySelector(".tag")].filter(Boolean); tl.to(tg, { autoAlpha: 0, duration: 0.5 }, T_BROKEN - 0.3); }
 PULSE(BLK("c6"), T_VT + 0.1, 1.2);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the method card, line 2 on "hit him from behind" (after the archive insert); Custer's banner pulses

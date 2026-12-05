@@ -11,7 +11,7 @@
 {
 const H3 = "hook-3";
 const T_MID = at(H3, "the middle of the afternoon"), T_WON = at(H3, "it looked like Stuart had already won");
-const T_SHOT = 3.97;                                     // the pause after "already won" (3.92-4.76)
+const T_SHOT = 1.65;                                     // the pause after "afternoon," (1.61-2.05): the cloud lives ~3 s (r22 cannon_1s / cannon_3s; Longstreet lesson)
 LIVING({ clouds: 0.1 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // units = hook-a's end state (gettys px)
@@ -43,7 +43,7 @@ BW.time(T_MID + 0.3, { header: "1863", label: "Afternoon" }); SFX("tick", T_MID 
 BW.legend(0, END + 1, [{ name: "Union", sub: "cavalry", color: "#2c57b7" }, { name: "Confederates", sub: "Stuart's cavalry", color: "#bc2528" }]);
 { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }
 // ---------------------------------------------------------------------------------------------------------------------------------
-// the ONE Union cannon shot, in the pause after "already won"
+// the ONE Union cannon shot, in the pause after "afternoon,"
 // ---------------------------------------------------------------------------------------------------------------------------------
 const TGF = Math.ceil(T_SHOT * 30 - 1e-6) / 30;
 SFX("fire", TGF);
