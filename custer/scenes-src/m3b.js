@@ -63,7 +63,7 @@ const DV = { c1: [1236, 1110], c2: [1172, 1120], c3: [1300, 1124], c4: [1236, 11
 Object.entries(DV).forEach(([id, p], i) => UNIT(id, "allies", p, "cavalry", { ech: "", t: T_25 - 0.3 + i * 0.1 }));
 hideU(["sc"], T_25 - 0.1);
 const CUS = BANNER("custer", "George A. Custer", "us", "c1", T_25 + 0.05, { side: "sw" });
-wstampL("AGE 25", 1150, 1166, T_25 + 0.5, null, null, 24);
+wstampL("AGE 25", 1352, 1100, T_25 + 0.5, null, null, 24);
 // "If Lee got there first, his army would eat": a red column on the stage road far to the east (by the Court House) marches west
 const STAGE = GD.bake.roads.find((r) => r.id === "stage").paths[0];
 const RC = { r1: [[1720, 540], [1652, 612], [1560, 670], [1500, 700]], r2: [[1756, 500], [1700, 562], [1636, 630], [1560, 670]], r3: [[1786, 460], [1736, 520], [1690, 572], [1640, 625]] };

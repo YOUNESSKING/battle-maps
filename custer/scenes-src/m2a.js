@@ -125,8 +125,8 @@ const EAR = BANNER("early", "Jubal Early", "gb", "e1", T_EARLY + 0.05, { side: "
 { const gp = { g1: GP, g2: [G0.g2, ...GP.slice(0, 8)], g3: [G0.g3, G0.g2, ...GP.slice(0, 7)] }, v = LEN(GP) / 5.6, t0 = T_CREEP - 0.1;
   Object.entries(gp).forEach(([id, pts]) => march(id, pts, t0, LEN(pts) / v, { trail: false, dustSize: 14, dustOp: 0.25, n: 40 }));
   arw({ pts: GP.slice(1, 7), side: "rome", t: T_CREEP + 0.1, dur: 3.6, width: AW(1.55, 8), until: T_HIT + 1.2 }); }
-march("k1", [KER.k1, [790, 1284], [870, 1302], [940, 1302], [985, 1250], [1000, 1170]], T_CREEP + 0.3, 4.4, { trail: false, dustSize: 14, dustOp: 0.25 });
-march("k2", [KER.k2, [830, 1296], [910, 1318], [975, 1290], [1030, 1218]], T_CREEP + 0.5, 4.4, { trail: false, dustSize: 14, dustOp: 0.25 });
+march("k1", [KER.k1, [800, 1252], [870, 1218], [940, 1198], [1000, 1170]], T_CREEP + 0.3, 4.4, { trail: false, dustSize: 14, dustOp: 0.25 });
+march("k2", [KER.k2, [835, 1244], [902, 1212], [975, 1204], [1030, 1218]], T_CREEP + 0.5, 4.4, { trail: false, dustSize: 14, dustOp: 0.25 });
 // "in the dark": night (start value set: no black snap)
 gsap.set(["pins", "overlay"].map((i) => document.getElementById(i)), { filter: "brightness(1) saturate(1)" });
 LIGHT("night", T_DARK, 2.0, 0.7);

@@ -82,7 +82,7 @@ march("bA", [BL.bA, [1690, 1300]], T_RF + 0.1, 1.4, { trail: false, dustSize: 18
 HATCH([[[1592, 1196], [1690, 1186], [1728, 1260], [1718, 1400], [1700, 1480], [1640, 1500], [1596, 1470], [1600, 1420], [1640, 1330], [1600, 1300]]], "allies", T_RF + 0.15);
 SFX("hit", T_RF + 0.3);
 // "Lee's plan was to march west": his banner on the column head; the column marches west on the retreat road; a thin red arrow west
-const LEE = BANNER("lee", "Robert E. Lee", "gb", "rB", T_PLAN + 0.05, { side: [-110, 150] });
+const LEE = BANNER("lee", "Robert E. Lee", "gb", "rB", T_PLAN + 0.05, { side: [-230, 70] });
 UNIT("k3", "british", PT(D1 - 2 * GAP + 14), "infantry", { ech: "XX", t: T_PLAN + 0.3 });
 const TA = T_AMELIA + 0.6;   // the head reaches Amelia on its words
 march("rB", SUB(D1, DAM), T_WEST + 0.2, TA - T_WEST - 0.2, { trail: false, dustSize: 18, dustOp: 0.35, n: 40 });
@@ -102,11 +102,11 @@ PLACE_LABEL("&#9660; North Carolina", [1150, 1580], T_NC + 0.1, { dx: 120, dy: -
 focus([1176, 1398], 70, T_OW + 0.1, T_AMELIA - 0.2);
 ["t1", "t2"].forEach((id, i) => { PULSE(BLK(id), T_SUPP + 0.6 + i * 0.12, 1.25); PULSE(BLK(id), T_GOON + 0.2 + i * 0.12, 1.2); });
 // "At Amelia Court House": label; "the food Lee expected was not there": an empty supply mark on the rail + a red X
-PLACE_LABEL("Amelia Court House", [1411, 1368], T_AMELIA + 0.05, { dx: 0, dy: -44, size: 24 });
-UNIT("ea", "british", [1384, 1396], "supply", { ech: "", t: T_AMELIA + 0.9 });
+PLACE_LABEL("Amelia Court House", [1411, 1368], T_AMELIA + 0.05, { dx: 40, dy: 40, size: 24 });
+UNIT("ea", "british", [1390, 1420], "supply", { ech: "", t: T_AMELIA + 0.9 });
 gsap.set(BLK("ea"), { opacity: 0.55, filter: "saturate(0.3)" });
 pinS(GG.pin(`<svg width="46" height="46" viewBox="-23 -23 46 46" style="display:block;overflow:visible"><path d="M-15 -15 L15 15 M15 -15 L-15 15" stroke="#1a1410" stroke-width="10" stroke-linecap="round"/>
-  <path d="M-15 -15 L15 15 M15 -15 L-15 15" stroke="#d3242b" stroke-width="6" stroke-linecap="round"/></svg>`, 1384, 1396, { t: T_NOT + 0.1, until: T_SHER - 0.3 }));
+  <path d="M-15 -15 L15 15 M15 -15 L-15 15" stroke="#d3242b" stroke-width="6" stroke-linecap="round"/></svg>`, 1390, 1420, { t: T_NOT + 0.1, until: T_SHER - 0.3 }));
 SFX("hit", T_NOT + 0.25);
 hideU(["ea"], T_SHER - 0.3);
 // "lost a whole day searching for something to eat": the column halts at Amelia and spreads out (foraging), then closes up again
@@ -131,7 +131,7 @@ march("rC", SUB(DAM - GAP, DSC + 60), T_SHER + 0.3, T_CUT - T_SHER, { trail: fal
 march("k3", SUB(DAM - 2 * GAP, DSC + 4), T_SHER + 0.5, T_SC - T_SHER + 0.6, { trail: false, dustSize: 18, dustOp: 0.35, n: 40 });
 march("rA", [[1478, 1360], [1440, 1370], PT(DAM - 20), PT(DSC + 50 - 92)], T_SHER + 0.8, T_SC - T_SHER + 0.4, { trail: false, dustSize: 18, dustOp: 0.35, n: 40 });
 // "at Sailor's Creek": label; "was cut off": the blue boxes ride north into the rear boxes (hit); "most of it captured": grey
-PLACE_LABEL("Sailor's Creek", [1319, 1386], T_SC + 0.05, { dx: 0, dy: -48, size: 24 });
+PLACE_LABEL("Sailor's Creek", [1319, 1386], T_SC + 0.05, { dx: 0, dy: -76, size: 24 });
 const KC = PT(DSC + 4), RC = PT(DSC - 42);
 march("u1", [CEND.u1, [KC[0] + 6, KC[1] + 40]], T_CUT - 0.5, 1.2, { trail: false, dustSize: 22, dustOp: 0.5 });
 march("u2", [CEND.u2, [RC[0] + 4, RC[1] + 40]], T_CUT - 0.4, 1.2, { trail: false, dustSize: 22, dustOp: 0.5 });

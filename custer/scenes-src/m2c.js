@@ -147,8 +147,8 @@ Object.entries(FUG).forEach(([id, p], i) => UNIT(id, "british", p, "infantry", {
 const LENP = (pts) => pts.reduce((a, q, i) => (i ? a + Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) : 0), 0);
 [["l1", LO.l1, 0.0], ["k2", LO.k2, 0.4], ["f1", FUG.f1, 0.8], ["l2", LO.l2, 1.2], ["f2", FUG.f2, 1.6]].forEach(([id, p, dt]) => {
   const pts = [p, ...PSN(p[0] - 10)]; pts.splice(pts.findIndex((q) => q[0] < 1010) + 1);
-  march(id, pts, T_STAMP - 0.2 + dt, LENP(pts) / 85, { trail: false, dustSize: 18, dustOp: 0.45, n: 40 });
-  tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_STAMP - 0.8 + dt + LENP(pts) / 85); });   // they run on out of the shot (the jam is shown at the bridge)
+  march(id, pts, T_STAMP - 0.2 + dt, LENP(pts) / 120, { trail: false, dustSize: 18, dustOp: 0.45, n: 40 });
+  tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_STAMP - 0.8 + dt + LENP(pts) / 120); });   // they run on out of the shot (the jam is shown at the bridge)
 arw({ pts: [[1290, 1050], ...PSN(1250).filter((q) => q[0] > 1080)], side: "rome", t: T_STAMP + 0.1, dur: 1.6, width: AW(1.66, 9) });
 Object.entries(RO).forEach(([id, p], i) => { march(id, [p, [p[0] - 90, p[1] + 70]], T_STAMP + 0.3 + i * 0.12, 2.0, { trail: false, dustSize: 16, dustOp: 0.4 });
   tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_STAMP + 1.8 + i * 0.12); });
