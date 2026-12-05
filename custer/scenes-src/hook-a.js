@@ -116,8 +116,7 @@ MB.forEach((p, i) => tl.fromTo(B.units["m" + i].el, { filter: "drop-shadow(0 0 0
 const MUZ = [PP(MB[0][0], MB[0][1] - 16), PP(MB[3][0], MB[3][1] - 16)];
 BW.musketVolley([MUZ[0], MUZ[1]], V1, 0.55, 30, { seed: 31, shake: ["r0", "r1", "r2"] });
 BW.musketVolley([MUZ[1], MUZ[0]], V2, 0.55, 30, { seed: 47, shake: ["r0", "r1", "r2"] });
-RF.forEach((p, i) => BW.hit("r" + i, V1 + 0.35 + 0.1 * i, { from: PP(...MB[i + 1]), at: PP(...p), loss: 0.1, marks: 1 }));
-RF.forEach((p, i) => BW.hit("r" + i, V2 + 0.35 + 0.1 * i, { from: PP(...MB[i]), at: PP(...p), loss: 0.1, marks: 0, shaken: i === 1 }));
+// (no BW.hit here: at the gwide x15.6 camera its pieces drew as big dark ovals in the local snapshot (tested 2026-12-05); the volleys shake the red boxes instead)
 // "threw back": the red boxes recoil north onto Cress Ridge (dust, no trail)
 RF.forEach((p, i) => march("r" + i, [PP(...p), PP(...RB[i])], T_THREW + 0.05 + 0.08 * i, 1.4, { ...DUST, trail: false }));
 // "Jeb Stuart's": his banner over the centre red box
