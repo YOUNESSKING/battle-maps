@@ -54,3 +54,9 @@ overrule any of them.
     into hook-c/hook-d), red boxes halt ~80 screen px from the Michigan line, 22 + 18 shots; the volley ripple is the locked 4-clump ripple
     with the per-shot spread scaled to this map's camera (a scene-side wrapper of BW.musketShot calls, content positions only; lint OK).
     hook-c: no impact boom; gun on open ground east of the line. hook-d continues hook-c's last frame; Stuart's banner stays on Cress Ridge.
+19. **Dive close ground = the gettys close-look art** (`marion/assets/gettys_m2.jpg` = a copy of `custer/assets/gettys_m_close.jpg`; the locked
+    make_assets.py takes the highest map version): the 2D hook-a lands on the close look, and with the ink art underneath the seam's ECC fit
+    drifted ~50-75 px and the plaque doubled. With matching art the plaque reads once through the seam (a faint sliver at the top edge for
+    ~0.3 s). The dive is rendered locally with frames18.mjs (SwiftShader, as r22's own dive frames), ~6 min for 276 frames.
+20. Body scenes (14) rendered on RunPod (WORKERS=1, A4000/A5000), dark-frame scan: the only hits are the kit's dark card panels (method,
+    guns, ledger cards), checked by eye.
