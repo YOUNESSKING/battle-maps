@@ -35,15 +35,15 @@
   },
   {
    "photo": "assets/media/arch_libbie.jpg",
-   "move": "left",
+   "move": "in",
    "focus": [
-    0.68,
-    0.3
+    0.77,
+    0.2
    ],
    "dur": 8.63,
    "depth": true,
    "frame": true,
-   "label": "CUSTER \u00b7 BRADY STUDIO, NEW YORK, 1864"
+   "label": "CUSTER IN UNIFORM \u00b7 BRADY, NEW YORK, 1864"
   }
  ]
 }
