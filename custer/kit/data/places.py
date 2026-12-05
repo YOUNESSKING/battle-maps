@@ -1,8 +1,8 @@
-"""Longstreet #22 map kit (copy of the Marion kit's places.py format): every baked place, road, railroad and river, in lat/lon.
+"""Custer #23 map kit (copy of the Longstreet #22 kit) (copy of the Marion kit's places.py format): every baked place, road, railroad and river, in lat/lon.
 Sources: research/FACTCHECK_A/B/C.md + research/GEO.json (OSM / Nominatim / Wikipedia, verified points); rivers = NHD by name (kit/fetch_rivers.py).
 Keys per map as in the Marion kit (marion/kit/data/places.py docstring), plus NEW `rails`: (id, [(lat, lon), ...], kind) with kind
 "rail" (a working line: iron + ties) or "grade" (an UNFINISHED railroad: a pale graded bank, no track) -> baked by our kit/make_m.py.
-Map names: nva (z10 wide), manassas (z13), fredsburg (z14), wilderness (z14), chicka (z13), southeast (z8). No swamps (swamp=None).
+Map names: gwide (z11 wide), gettys (z14), east (z9), cedar (z13), appo (z14), lbh (z14). No swamps (swamp=None).
 """
 import json as _json, os as _os
 _G = {}
@@ -16,199 +16,182 @@ def GL(key, default):
     l = _G.get("lines", {}).get(key)
     return [tuple(p) for p in l["ll"]] if l else default
 
-# ---------------------------------------------------------------- wide Virginia (towns, lat/lon)
-DC = (38.8951, -77.0364); ALX = (38.8048, -77.0469); FXB = (38.3032, -77.4605); RICH = (37.5407, -77.4360)
-CULP = (38.4732, -77.9966); GORD = (38.1368, -78.1894); ORANGE = (38.2459, -78.1122); WARR = (38.7135, -77.7954)
-TGAP = G("manassas/thoroughfare_gap", (38.8246, -77.7158)); GAINES = G("manassas/gainesville", (38.7961, -77.6126)); HAYM = G("manassas/haymarket", (38.8121, -77.6368))
-CENT = G("manassas/centreville", (38.8388, -77.4316)); MJCT = G("manassas/manassas_junction", (38.7509, -77.4753)); FAIRFAX = (38.8462, -77.3064)
-GERMANNA = G("wilderness/germanna_ford", (38.3790, -77.7840)); ELYS = G("wilderness/elys_ford", (38.3620, -77.6740)); WTAV = G("wilderness/wilderness_tavern", (38.3220, -77.7220))
-SPOTS = (38.2014, -77.5896); CHANC = G("wilderness/chancellorsville_crossroads", (38.3110, -77.6340)); DUMF = (38.5676, -77.3281); OCCO = (38.6837, -77.2600)
-RAPSTA = (38.5530, -77.7800)   # Rappahannock Station (the O&A bridge)
 
-ROAD_PIKE_WIDE = [WARR, (38.745, -77.740), (38.775, -77.660), GAINES, (38.8126, -77.5483), (38.8245, -77.5035), CENT, FAIRFAX, (38.835, -77.200), (38.815, -77.100), ALX]
-ROAD_TGAP = [WARR, (38.790, -77.840), (38.865, -77.830), TGAP, HAYM, GAINES]
-ROAD_FXB_DC = [FXB, (38.380, -77.420), (38.480, -77.380), DUMF, (38.620, -77.290), OCCO, (38.740, -77.180), ALX]
-ROAD_FXB_ORANGE = [FXB, (38.300, -77.540), CHANC, (38.300, -77.700), (38.300, -77.760), (38.300, -77.880), (38.270, -78.000), ORANGE]   # Orange Plank Road / Turnpike (one painted route on the wide map)
-ROAD_ORANGE_GORD = [ORANGE, (38.190, -78.150), GORD]
-ROAD_FXB_RICH = [FXB, (38.200, -77.450), (38.050, -77.430), (37.900, -77.450), (37.750, -77.450), RICH]
-ROAD_CULP_WARR = [CULP, (38.560, -77.900), RAPSTA, (38.650, -77.800), WARR]
-ROAD_CULP_ORANGE = [CULP, (38.400, -78.020), (38.330, -78.060), ORANGE]
-ROAD_GERMANNA = [CULP, (38.430, -77.900), (38.400, -77.830), GERMANNA, WTAV, CHANC]
-RAIL_OA = [ALX, (38.800, -77.200), FAIRFAX, (38.780, -77.380), MJCT, (38.700, -77.550), (38.650, -77.650), (38.600, -77.730), RAPSTA, (38.500, -77.930), CULP, (38.350, -78.050), ORANGE, GORD]
-RAIL_MGAP = [MJCT, (38.780, -77.540), GAINES, HAYM, (38.826, -77.700), TGAP, (38.880, -77.900)]
-RAIL_RFP = [(38.770, -77.100), (38.600, -77.300), (38.420, -77.420), FXB, (38.150, -77.450), (37.900, -77.470), RICH]
+def L(k, d=None): return GL(k, d or [])
+# ---------------------------------------------------------------- Gettysburg region (gwide z11) + the field (gettys z14)
+GBURG = G("ecf/gettysburg_town_centre", (39.8308, -77.2313)); HANOVER = G("ecf/hanover_pa", (39.8005, -76.9833)); YORK = G("east/york_pa", (39.9625, -76.7277))
+WESTM = (39.5754, -76.9958); BALT = G("east/baltimore", (39.2909, -76.6108)); FRED = G("east/frederick_md", (39.4158, -77.4128)); HAGER = G("east/hagerstown", (39.6431, -77.7191))
+CHAMB = G("east/chambersburg", (39.9375, -77.6613)); EMMITS = (39.7045, -77.3272); TANEY = (39.6579, -77.1742); LITTLES = (39.7448, -77.0880); HUNTERS = G("ecf/hunterstown", (39.8823, -77.1603))
+G_BALTPIKE = [GBURG, (39.8000, -77.2000), (39.7750, -77.1630), LITTLES, (39.6600, -77.0300), WESTM, (39.4500, -76.8100), BALT]
+G_HANOVER = [GBURG, (39.8170, -77.1650), (39.8050, -77.0700), HANOVER, (39.8800, -76.8600), YORK]
+G_YORK = [GBURG, (39.8700, -77.1000), (39.9200, -76.9000), YORK]
+G_CHAMB = [GBURG, (39.8800, -77.4500), CHAMB]
+G_EMMITS = [GBURG, EMMITS, (39.5500, -77.3800), FRED]
+G_TANEY = [GBURG, TANEY, (39.5700, -77.1000), WESTM]
+G_FREDBALT = [FRED, (39.3600, -77.1000), BALT]
+G_FAIRFIELD = [GBURG, (39.7900, -77.3700), (39.7000, -77.5500), HAGER, (39.5000, -77.6000), FRED]
+G_RR_WM = [BALT, (39.4500, -76.8000), WESTM, (39.5600, -77.1200)]
+G_RR_GBURG = [GBURG, (39.8100, -77.1200), HANOVER, (39.8600, -76.7300)]
+G_RR_NC = [BALT, (39.6000, -76.6800), (39.8600, -76.7300), YORK]
 
-# ---------------------------------------------------------------- Second Manassas field
-GROV = G("manassas/groveton", (38.8126, -77.5483)); BRAWN = G("manassas/brawner_farm", (38.8160, -77.5655)); DEEP = G("manassas/deep_cut", (38.8255, -77.5530))
-SUDLEY = G("manassas/sudley_church", (38.8407, -77.5380)); CHINN = G("manassas/chinn_ridge", (38.8095, -77.5327)); HENRY = G("manassas/henry_hill", (38.8132, -77.5213))
-STONEH = G("manassas/stone_house", (38.8124, -77.5278)); STONEB = G("manassas/stone_bridge", (38.8245, -77.5035)); STUART = G("manassas/stuarts_hill", (38.8112, -77.5610))
-DAWK = G("manassas/dawkins_branch_crossing", (38.7990, -77.5680))
-M_PIKE = GL("manassas/warrenton_pike", [GAINES, (38.8000, -77.5950), (38.8055, -77.5790), (38.8100, -77.5650), GROV, STONEH, STONEB, (38.8330, -77.4700), CENT])
-M_SUDLEY = GL("manassas/sudley_road", [MJCT, (38.7900, -77.5150), STONEH, (38.8252, -77.5321), SUDLEY, (38.8600, -77.5450), (38.9300, -77.5600)])
-M_TGAP = GL("manassas/thoroughfare_road", [(38.8400, -77.8300), (38.8300, -77.7450), TGAP, HAYM, GAINES])
-M_MANGAINES = GL("manassas/manassas_gainesville_road", [GAINES, (38.7870, -77.5850), DAWK, (38.7800, -77.5300), (38.7650, -77.5000), MJCT])
-M_RR_UNF = GL("manassas/unfinished_railroad", [(38.8395, -77.5405), (38.8350, -77.5440), (38.8300, -77.5490), DEEP, (38.8225, -77.5580), (38.8190, -77.5640), (38.8165, -77.5700), (38.8120, -77.5810), (38.8060, -77.5950)])
-M_RR_MGAP = GL("manassas/manassas_gap_railroad", [MJCT, (38.7700, -77.5150), (38.7800, -77.5500), (38.7900, -77.5900), GAINES, HAYM, (38.8240, -77.7000), TGAP, (38.8300, -77.7700)])
+# the field: OSM lines (GEO.json), extended to the map edges / junctions (no dead ends)
+E_HANOVER = L("ecf/hanover_road", [(39.8144, -77.1497), (39.8310, -77.2268)])
+E_HANOVER[:] = [(39.8000, -77.0700)] + E_HANOVER if E_HANOVER[0][1] > E_HANOVER[-1][1] else E_HANOVER + [(39.8000, -77.0700)]
+E_LOWDUTCH = L("ecf/low_dutch_road", [(39.8169, -77.1657), (39.8468, -77.1460)]) + [(39.8700, -77.1200)]
+E_LANE = L("ecf/gregg_avenue") + L("ecf/confederate_cavalry_avenue")[1:] + [(39.8500, -77.1650), (39.8650, -77.1500)]          # the farm lane: Low Dutch Road -> the Rummel farm -> Cress Ridge
+E_BALTPIKE = [GBURG] + list(reversed(L("ecf/baltimore_pike"))) + [(39.7860, -77.1800), (39.7750, -77.1630), (39.7550, -77.1100)]
+E_YORK = L("ecf/york_pike") + [(39.8650, -77.1500), (39.8800, -77.1100)]
+E_EMMITS = [GBURG, (39.8150, -77.2420), (39.8000, -77.2520), (39.7800, -77.2650), (39.7600, -77.2800)]
+E_CHAMB = [GBURG, (39.8340, -77.2500), (39.8400, -77.2800), (39.8480, -77.3200)]
+E_TANEY = [GBURG, (39.8100, -77.2320), (39.7900, -77.2330), (39.7600, -77.2250)]
+E_HARRIS = [GBURG, (39.8500, -77.2220), (39.8750, -77.2100), (39.8800, -77.1950)]
+E_RR = [GBURG, (39.8260, -77.2050), (39.8200, -77.1750), (39.8130, -77.1400), (39.8050, -77.1000)]
+RUMMEL = G("ecf/rummel_farm", (39.8327, -77.1705)); CRESS = G("ecf/cress_ridge", (39.8390, -77.1688)); LOTT = G("ecf/lott_farm", (39.8240, -77.1643))
+SPANG = G("ecf/spangler_farm_hanover_rd", (39.8167, -77.1666)); LITTLE = G("ecf/little_farm", (39.8187, -77.1710)); REEVER = G("ecf/reever_farm_barn", (39.8177, -77.1696))
+JCT = G("ecf/hanover_lowdutch_junction", (39.8169, -77.1657)); MICH = G("ecf/custer_monument_michigan", (39.8262, -77.1653))
+CEMR = G("ecf/cemetery_ridge", (39.8112, -77.2350)); COPSE = G("ecf/copse_of_trees", (39.8124, -77.2359)); SEMR = G("ecf/seminary_ridge", (39.8215, -77.2473))
+CEMH = G("ecf/cemetery_hill", (39.8218, -77.2295)); CULPS = G("ecf/culps_hill", (39.8198, -77.2212)); LRT = G("ecf/little_round_top", (39.7911, -77.2357))
 
-# ---------------------------------------------------------------- Fredericksburg
-MARYE = G("fredericksburg/maryes_heights_gnis", (38.2985, -77.4720)); WALL = G("fredericksburg/stone_wall_center", (38.2975, -77.4685))
-F_SUNKEN = GL("fredericksburg/sunken_road", [(38.3010, -77.4690), (38.2990, -77.4688), (38.2970, -77.4685), (38.2950, -77.4680)])
-F_TELEGRAPH = GL("fredericksburg/telegraph_road", [(38.3010, -77.4690), (38.2950, -77.4680), (38.2850, -77.4700), (38.2700, -77.4750), (38.2500, -77.4800)])
-F_PLANK = GL("fredericksburg/plank_road", [FXB, (38.3020, -77.4700), (38.3010, -77.4800), (38.2990, -77.5000), (38.2980, -77.5300)])
-F_TOWN_ROAD = [(38.3010, -77.4690), (38.3015, -77.4640), FXB]
+# ---------------------------------------------------------------- overview (east z9)
+DC = G("east/washington", (38.8951, -77.0364)); RICH = G("east/richmond", (37.5385, -77.4343)); PETE = G("east/petersburg", (37.2279, -77.4019))
+WINCH = G("east/winchester", (39.1852, -78.1652)); STRAS = G("cedar/strasburg", (38.9887, -78.3623)); MIDDLE = G("cedar/middletown", (39.0276, -78.2806))
+LYNCH = G("east/lynchburg", (37.4138, -79.1423)); FARMV = G("east/farmville", (37.3025, -78.3924)); APPOT = G("east/appomattox", (37.3536, -78.8273))
+BURKE = G("east/burkeville", (37.1877, -78.2014)); AMELIA = (37.3426, -77.9806); SAILOR = (37.3045, -78.2350); FXB = G("east/fredericksburg", (38.3001, -77.4572))
+HARRIS = G("east/harrisburg", (40.2663, -76.8861)); CHARLOT = G("east/charlottesville", (38.0293, -78.4767)); STAUN = G("east/staunton", (38.1496, -79.0726))
+MARTINS = G("east/martinsburg", (39.4563, -77.9640)); NEWMKT = (38.6479, -78.6714); DANV = G("east/danville", (36.5880, -79.3917)); PAMPLIN = G("appo/pamplin_city", (37.2635, -78.6825))
+X_VALLEY = [HAGER, MARTINS, WINCH, (39.0830, -78.2180), MIDDLE, STRAS, NEWMKT, (38.4500, -78.8700), STAUN]
+X_RETREAT = [PETE, (37.3000, -77.7500), AMELIA, (37.3000, -78.1000), SAILOR, FARMV, (37.3600, -78.6000), APPOT, LYNCH]
+X_DCRICH = [DC, (38.6000, -77.3000), FXB, (37.9000, -77.4500), RICH]
+X_GBDC = [GBURG, FRED, (39.1000, -77.2000), DC]
+X_BALTDC = [BALT, (39.0500, -76.8500), DC]
+X_WINDC = [WINCH, (39.1000, -77.7500), (39.0000, -77.4000), DC]
+X_RICHPETE = [RICH, PETE]
+X_CHARLYN = [STAUN, CHARLOT, (37.7000, -78.8000), LYNCH]
+X_CHARRICH = [CHARLOT, (37.9000, -78.0000), RICH]
+X_HARRGB = [HARRIS, (40.0500, -77.1000), GBURG]
+X_RR_SS = [PETE, (37.1500, -77.8500), BURKE, (37.2500, -78.3000), FARMV, PAMPLIN, APPOT, LYNCH]
+X_RR_RD = [RICH, AMELIA, BURKE, (36.8000, -79.0000), DANV]
+X_RR_RFP = [(38.7700, -77.1000), (38.6000, -77.3000), FXB, (37.9000, -77.4700), RICH]
 
-# ---------------------------------------------------------------- the Wilderness
-TAPP = G("wilderness/tapp_field_on_road", (38.2830, -77.7430)); BROCKJ = G("wilderness/brock_plank_junction", (38.2857, -77.7137)); PARKERS = G("wilderness/parkers_store", (38.2750, -77.7790))
-WOUND = G("wilderness/longstreet_wounded", (38.2850, -77.7330)); SAUND = G("wilderness/saunders_field", (38.3190, -77.7470))
-W_PLANK = GL("wilderness/orange_plank_road", [PARKERS, (38.2770, -77.7650), TAPP, (38.2845, -77.7300), BROCKJ, (38.2880, -77.6950)])
-W_BROCK = GL("wilderness/brock_road", [(38.2370, -77.6820), (38.2600, -77.7000), BROCKJ, (38.3050, -77.7200), (38.3220, -77.7220)])
-W_PIKE = GL("wilderness/orange_turnpike", [(38.3350, -77.8100), (38.3250, -77.7700), SAUND, WTAV])
-W_GERMANNA = GL("wilderness/germanna_plank_road", [(38.3790, -77.7840), (38.3500, -77.7500), WTAV])
-W_RR_UNF = GL("wilderness/unfinished_railroad", [(38.2740, -77.7600), (38.2770, -77.7450), (38.2790, -77.7300), (38.2805, -77.7200), (38.2810, -77.7100)])
+# ---------------------------------------------------------------- Cedar Creek (cedar z13)
+BELLE = G("cedar/belle_grove", (39.0208, -78.3037)); HUPP = G("cedar/hupps_hill", (38.9994, -78.3475)); FISHER = G("cedar/fishers_hill", (38.9896, -78.4148))
+NEWTOWN = G("cedar/stephens_city_newtown", (39.0832, -78.2183)); CCBRIDGE = G("cedar/cedar_creek_valley_pike_bridge", (39.0063, -78.3190)); SIGNAL = G("cedar/signal_knob", (38.9612, -78.3310))
+FRONTROYAL = (38.9179, -78.1918)
+C_PIKE = L("cedar/valley_pike", [STRAS, MIDDLE, NEWTOWN])
+C_PIKE[:] = [(38.9500, -78.4600)] + C_PIKE + [(39.1600, -78.1800)] if C_PIKE[0][0] < C_PIKE[-1][0] else C_PIKE
+C_BACK = L("cedar/back_road", [(39.0100, -78.4190), (39.0370, -78.3830)]) + [(39.0700, -78.3600), (39.1100, -78.3300), (39.1500, -78.3000)]
+C_BACK[:] = [(38.9950, -78.4400)] + C_BACK
+C_MIDDLE = [MIDDLE, BELLE, (39.0300, -78.3300), (39.0370, -78.3830)]
+C_FRONTROYAL = [STRAS, (38.9800, -78.3100), (38.9600, -78.2400), FRONTROYAL]
+C_RR_MGAP = [(38.9967, -78.3785), STRAS, (38.9850, -78.3200), (38.9650, -78.2500), FRONTROYAL]
 
-# ---------------------------------------------------------------- Chickamauga
-BROTH = G("chickamauga/brotherton_cabin", (34.9205, -85.2555)); DYER = G("chickamauga/dyer_house", (34.9180, -85.2650)); KELLY = G("chickamauga/kelly_field", (34.9345, -85.2560))
-SNOD = G("chickamauga/snodgrass_hill", (34.9300, -85.2730)); GLENN = G("chickamauga/widow_glenn_house", (34.9020, -85.2640)); LEEG = G("chickamauga/lee_gordons_mill", (34.8820, -85.2650))
-MCFAR = G("chickamauga/mcfarlands_gap", (34.9450, -85.3100)); ROSSV = G("chickamauga/rossville_gap", (34.9800, -85.2900)); VIN = G("chickamauga/viniard_field", (34.9060, -85.2530))
-C_LAF = GL("chickamauga/lafayette_road", [LEEG, VIN, BROTH, (34.9280, -85.2550), KELLY, (34.9500, -85.2580), (34.9650, -85.2650), ROSSV])
-C_DRY = GL("chickamauga/dry_valley_road", [GLENN, (34.9150, -85.2750), (34.9300, -85.2900), MCFAR, (34.9650, -85.3000), ROSSV])
-C_GLENNKELLY = GL("chickamauga/glenn_kelly_road", [GLENN, DYER, (34.9260, -85.2650), KELLY])
+# ---------------------------------------------------------------- Appomattox (appo z14)
+MCLEAN = G("appo/mclean_house", (37.3772, -78.7974)); COURT = G("appo/courthouse_1846", (37.3776, -78.7961)); STATION = G("appo/appomattox_station_depot", (37.3532, -78.8273))
+WALKER = G("appo/walker_artillery_park_approx", (37.3525, -78.8365)); NEWHOPE = G("appo/new_hope_church", (37.4178, -78.7617))
+A_STAGE = [(37.3950, -78.9400), (37.3800, -78.8800), (37.3730, -78.8450), (37.3720, -78.8200), (37.3755, -78.8050), COURT, (37.3800, -78.7930), (37.3950, -78.7750), NEWHOPE, (37.4300, -78.7300)]
+A_STATIONRD = [STATION, (37.3600, -78.8230), (37.3720, -78.8200)]
+A_LEGRAND = [STATION, (37.3400, -78.8100), (37.3200, -78.7900), (37.3100, -78.7700)]
+A_RR = L("appo/south_side_railroad", [(37.3578, -78.8993), (37.2939, -78.7431)])
 
-# ---------------------------------------------------------------- the rail journey (Sep 1863)
-PETE = (37.2279, -77.4019); WELD = (36.4199, -77.5958); WILM = (34.2257, -77.9447); FLOR = (34.1954, -79.7626); KINGS = (33.8000, -80.7400)
-COLA = (34.0007, -81.0348); AUG = (33.4735, -82.0105); ATL = (33.7490, -84.3880); DALT = (34.7698, -84.9702); RING = (34.9159, -85.1091)
-CHATT = (35.0456, -85.3097); KNOX = (35.9606, -83.9207); BRIS = (36.5951, -82.1887); LYNCH = (37.4138, -79.1422); CHAR = (32.7765, -79.9311)
-RAIL_JOURNEY = [ORANGE, (37.900, -77.800), RICH, PETE, WELD, (35.600, -77.800), WILM, FLOR, KINGS, COLA, AUG, ATL, DALT, RING]
-RAIL_KNOX = [LYNCH, (37.000, -80.400), BRIS, KNOX, CHATT]
-RAIL_RICH_LYNCH = [RICH, (37.400, -78.300), LYNCH]
-RAIL_ATL_CHATT = [ATL, DALT, RING, CHATT]
+# ---------------------------------------------------------------- Little Bighorn (lbh z14; no roads in 1876)
+LSH = G("lbh/last_stand_hill", (45.5703, -107.4271)); RENOH = G("lbh/reno_hill", (45.5206, -107.3770)); FORDA = G("lbh/ford_a_reno_crossing", (45.5016, -107.3803))
+WEIR = G("lbh/weir_point", (45.5341, -107.3929)); FORDB = G("lbh/ford_b_medicine_tail", (45.5475, -107.4165)); CALHOUN = G("lbh/calhoun_hill", (45.5639, -107.4174))
+VSOUTH = G("lbh/village_south_hunkpapa_approx", (45.5096, -107.3839)); VCENT = G("lbh/village_centre_approx", (45.5236, -107.4031)); VNORTH = G("lbh/village_north_cheyenne_approx", (45.5454, -107.4140))
 
+W2 = lambda f, p: dict(forest=f, patches=p)
 MAPS = {
-    "nva": dict(
+    "gwide": dict(
         s=0.8, ferry_scale=1.5, roads_k=1.4, label_k=1.1, meander_k=0.3,
         water=dict(blur=3.0, pier=2, chan=3, island=1500, lake=20000),
-        nhd=["Potomac River", "Rappahannock River", "Rapidan River", "Bull Run", "Occoquan River", "North Anna River", "Hazel River",
-             "Mattaponi River", "Pamunkey River", "Shenandoah River", "Robinson River"],
-        rivers=[("Potomac River", 3.6, (37.5, 39.6, -79.6, -75.5)), ("Rappahannock River", 3.0, (37.5, 39.6, -79.6, -75.5)),
-                ("Rapidan River", 2.4, (37.5, 39.6, -79.6, -75.5)), ("Bull Run", 1.8, (38.6, 39.0, -77.8, -77.2)),
-                ("Occoquan River", 2.0, (38.5, 38.8, -77.6, -77.2)), ("North Anna River", 2.0, (37.5, 38.4, -78.4, -77.0)),
-                ("Hazel River", 1.6, (38.4, 38.8, -78.3, -77.8)), ("Mattaponi River", 2.0, (37.5, 38.3, -77.8, -76.5)),
-                ("Pamunkey River", 2.2, (37.5, 38.0, -77.6, -76.5)), ("Shenandoah River", 2.4, (38.6, 39.4, -78.4, -77.6)),
-                ("Robinson River", 1.6, (38.2, 38.6, -78.4, -78.0))],
+        nhd=["Potomac River", "Monocacy River", "Susquehanna River", "Conococheague Creek", "Antietam Creek", "Patapsco River", "Codorus Creek", "Conewago Creek", "Marsh Creek"],
+        rivers=[("Potomac River", 3.4, (38.9, 40.3, -78.3, -75.8)), ("Susquehanna River", 4.0, (38.9, 40.3, -78.3, -75.8)), ("Monocacy River", 2.2, (39.1, 40.0, -77.6, -76.9)),
+                ("Conococheague Creek", 1.6, (39.5, 40.1, -78.0, -77.5)), ("Antietam Creek", 1.5, (39.4, 39.9, -77.8, -77.5)), ("Patapsco River", 1.8, (39.1, 39.5, -77.1, -76.4)),
+                ("Codorus Creek", 1.4, (39.7, 40.1, -77.0, -76.6)), ("Conewago Creek", 1.6, (39.7, 40.1, -77.3, -76.6)), ("Marsh Creek", 1.3, (39.7, 39.95, -77.35, -77.2))],
         creeks=0, swamp=None,
-        towns={"washington": ("Washington", *DC, 56, True, "N", 1790, [(20, -62), (100, -74), (190, -74), (275, -62)]), "fredericksburg": ("Fredericksburg", *FXB, 30, True, "SE", 1728),
-               "alexandria": ("Alexandria", *ALX, 22, False, "", 1749), "culpeper": ("Culpeper", *CULP, 18, False, "", 1759),
-               "warrenton": ("Warrenton", *WARR, 14, False, "", 1810), "gordonsville": ("Gordonsville", *GORD, 14, False, "", 1813),
-               "orange": ("Orange", *ORANGE, 12, False, "", 1749), "centreville": ("Centreville", *CENT, 10, False, "", 1792),
-               "manassas_jct": ("Manassas Junction", *MJCT, 10, False, "", 1851)},
-        roads=[("pike", ROAD_PIKE_WIDE), ("tgap", ROAD_TGAP), ("fxb_dc", ROAD_FXB_DC), ("fxb_orange", ROAD_FXB_ORANGE), ("orange_gord", ROAD_ORANGE_GORD),
-               ("fxb_rich", ROAD_FXB_RICH), ("culp_warr", ROAD_CULP_WARR), ("culp_orange", ROAD_CULP_ORANGE), ("germanna", ROAD_GERMANNA)],
-        rails=[("oa", RAIL_OA, "rail"), ("mgap", RAIL_MGAP, "rail"), ("rfp", RAIL_RFP, "rail")],
-        ferries=[], relief=[], mounds=[], keep=[], w_args=dict(forest=0.10, patches=14),
+        towns={"gettysburg": ("Gettysburg", *GBURG, 18, True, "N", 1786), "baltimore": ("Baltimore", *BALT, 40, True, "E", 1729), "frederick": ("Frederick", *FRED, 18, True, "W", 1745),
+               "hanover": ("Hanover", *HANOVER, 12, False, "", 1763), "westminster": ("Westminster", *WESTM, 12, False, "", 1764), "york": ("York", *YORK, 16, False, "", 1741),
+               "hagerstown": ("Hagerstown", *HAGER, 14, False, "", 1762), "chambersburg": ("Chambersburg", *CHAMB, 14, False, "", 1764), "emmitsburg": ("Emmitsburg", *EMMITS, 8, False, "", 1785),
+               "taneytown": ("Taneytown", *TANEY, 8, False, "", 1754), "littlestown": ("Littlestown", *LITTLES, 8, False, "", 1760)},
+        roads=[("baltpike", G_BALTPIKE), ("hanover", G_HANOVER), ("york", G_YORK), ("chamb", G_CHAMB), ("emmits", G_EMMITS), ("taney", G_TANEY), ("fredbalt", G_FREDBALT), ("fairfield", G_FAIRFIELD)],
+        rails=[("wm", G_RR_WM, "rail"), ("gburg", G_RR_GBURG, "rail"), ("nc", G_RR_NC, "rail")],
+        ferries=[], relief=[], mounds=[], keep=[], w_args=W2(0.10, 14),
     ),
-    "manassas": dict(
+    "gettys": dict(
         s=1.6, ferry_scale=2.2, label_k=1.0, relief_ex=4.0,
         water=dict(blur=6.0, pier=4, chan=4, island=3000, lake=40000, nosea=True),
-        nhd=["Bull Run", "Young's Branch", "Youngs Branch", "Catharpin Run", "Little Bull Run", "Broad Run", "Holkums Branch", "Chinn Branch"],
-        rivers=[("Bull Run", 4.2, (38.70, 38.95, -77.85, -77.30)), ("Catharpin Run", 2.6, (38.80, 38.95, -77.75, -77.50)),
-                ("Little Bull Run", 2.4, (38.78, 38.92, -77.75, -77.50)), ("Broad Run", 3.2, (38.70, 38.92, -77.85, -77.40)),
-                ("Young's Branch", 2.2, (38.79, 38.84, -77.60, -77.50)), ("Youngs Branch", 2.2, (38.79, 38.84, -77.60, -77.50))],
+        nhd=["Rock Creek", "Marsh Creek", "Willoughby Run", "Plum Run", "White Run", "Cress Run"],
+        rivers=[("Rock Creek", 3.0, (39.70, 39.95, -77.35, -77.05)), ("Marsh Creek", 3.0, (39.70, 39.95, -77.35, -77.05)), ("Willoughby Run", 2.0, (39.70, 39.95, -77.35, -77.05)),
+                ("Plum Run", 1.6, (39.70, 39.95, -77.35, -77.05)), ("White Run", 1.6, (39.70, 39.95, -77.35, -77.05)), ("Cress Run", 1.6, (39.70, 39.95, -77.35, -77.05))],
         creeks=0, swamp=None,
-        towns={"centreville": ("Centreville", *CENT, 18, True, "N", 1792), "gainesville": ("Gainesville", *GAINES, 10, False, "", 1830),
-               "haymarket": ("Haymarket", *HAYM, 10, False, "", 1799), "groveton": ("Groveton", *GROV, 6, False, "", 1850),
-               "manassas_jct": ("Manassas Junction", *MJCT, 16, False, "", 1851), "henry": ("Henry House", *HENRY, 5, False, "", 1825),
-               "stonehouse": ("Stone House", *STONEH, 5, False, "", 1848), "brawner": ("Brawner farm", *BRAWN, 5, False, "", 1840)},
-        roads=[("pike", M_PIKE), ("sudley", M_SUDLEY), ("tgap", M_TGAP), ("man_gaines", M_MANGAINES)],
-        rails=[("unfinished", M_RR_UNF, "grade"), ("mgap", M_RR_MGAP, "rail")],
-        ferries=[], relief=[], mounds=[], keep=[(*BRAWN, 500), (*GROV, 400), (*CHINN, 600), (*HENRY, 600), (*DEEP, 400)],
-        w_args=dict(forest=0.16, patches=20),
+        towns={"gettysburg": ("Gettysburg", *GBURG, 30, True, "N", 1786), "rummel": ("Rummel farm", *RUMMEL, 5, False, "", 1840), "lott": ("Lott farm", *LOTT, 5, False, "", 1841),
+               "spangler": ("Spangler farm", *SPANG, 5, False, "", 1842), "reever": ("Reever farm", *REEVER, 5, False, "", 1843), "hunterstown": ("Hunterstown", *HUNTERS, 8, False, "", 1844)},
+        roads=[("hanover", E_HANOVER), ("lowdutch", E_LOWDUTCH), ("lane", E_LANE), ("baltpike", E_BALTPIKE), ("york", E_YORK), ("emmits", E_EMMITS), ("chamb", E_CHAMB), ("taney", E_TANEY), ("harris", E_HARRIS)],
+        rails=[("gburg", E_RR, "rail")],
+        ferries=[], relief=[], mounds=[], keep=[(*RUMMEL, 700), (*JCT, 500), (*LOTT, 500), (39.8170, -77.2410, 900), (*CEMR, 500), (*GBURG, 600)],
+        w_args=W2(0.14, 18),
     ),
-    "fredsburg": dict(
-        s=1.6, ferry_scale=2.2, label_k=1.0, relief_ex=4.0,
-        water=dict(blur=6.0, pier=4, chan=4, island=3000, lake=40000, nosea=True),
-        nhd=["Rappahannock River", "Hazel Run", "Deep Run"],
-        rivers=[("Rappahannock River", 9.0, (38.20, 38.40, -77.65, -77.30)), ("Hazel Run", 2.4, (38.26, 38.33, -77.60, -77.44)), ("Deep Run", 2.2, (38.24, 38.30, -77.50, -77.40))],
-        creeks=0, swamp=None,
-        towns={"fredericksburg": ("Fredericksburg", *FXB, 30, True, "E", 1728)},
-        roads=[("sunken", F_SUNKEN), ("telegraph", F_TELEGRAPH), ("plank", F_PLANK), ("town", F_TOWN_ROAD)],
-        rails=[("rfp", [(38.350, -77.440), (38.315, -77.452), FXB, (38.280, -77.455), (38.230, -77.455)], "rail")],
-        ferries=[], relief=[], mounds=[], keep=[(*MARYE, 500), (38.3000, -77.4640, 600)], w_args=dict(forest=0.10, patches=14),
-    ),
-    "wilderness": dict(
-        s=1.6, ferry_scale=2.2, label_k=1.0, relief_ex=3.0,
-        water=dict(blur=6.0, pier=4, chan=4, island=3000, lake=40000, nosea=True),
-        nhd=["Wilderness Run", "Po River", "Ni River", "Russells Run"],
-        rivers=[("Wilderness Run", 2.6, (38.22, 38.37, -77.85, -77.60)), ("Po River", 2.6, (38.22, 38.37, -77.85, -77.60)),
-                ("Ni River", 2.4, (38.22, 38.37, -77.85, -77.60))],
-        creeks=0, swamp=None,
-        towns={"tapp": ("Widow Tapp farm", *TAPP, 5, False, "", 1810), "wtav": ("Wilderness Tavern", *WTAV, 5, False, "", 1810)},
-        roads=[("plank", W_PLANK), ("brock", W_BROCK), ("pike", W_PIKE), ("germanna", W_GERMANNA)],
-        rails=[("unfinished", W_RR_UNF, "grade")],
-        ferries=[], relief=[], mounds=[], keep=[(*TAPP, 380), (*SAUND, 350), (*WTAV, 250)], w_args=dict(forest=0.62, patches=10),
-    ),
-    "chicka": dict(
-        s=1.6, ferry_scale=2.2, label_k=1.0, relief_ex=3.5,
-        water=dict(blur=6.0, pier=4, chan=4, island=3000, lake=40000, nosea=True),
-        nhd=["West Chickamauga Creek", "Chickamauga Creek"],
-        rivers=[("West Chickamauga Creek", 5.0, (34.80, 35.02, -85.40, -85.10)), ("Chickamauga Creek", 5.0, (34.80, 35.05, -85.40, -85.10))],
-        creeks=0, swamp=None,
-        towns={"brotherton": ("Brotherton", *BROTH, 5, False, "", 1850), "snodgrass": ("Snodgrass", *SNOD, 5, False, "", 1851),
-               "glenn": ("Widow Glenn", *GLENN, 5, False, "", 1852), "kelly": ("Kelly", *KELLY, 5, False, "", 1853), "dyer": ("Dyer", *DYER, 5, False, "", 1854)},
-        roads=[("lafayette", C_LAF), ("dry_valley", C_DRY), ("glenn_kelly", C_GLENNKELLY)],
-        rails=[], ferries=[], relief=[], mounds=[],
-        keep=[(*BROTH, 450), (*DYER, 500), (*KELLY, 500), (*VIN, 400)], w_args=dict(forest=0.42, patches=14),
-    ),
-    "southeast": dict(
+    "east": dict(
         s=0.8, ferry_scale=1.5, roads_k=1.4, label_k=1.1, meander_k=0.3,
         water=dict(blur=2.0, pier=1, chan=2, island=800, lake=8000),
         nhd=[], rivers=[], creeks=0, swamp=None,
-        towns={"richmond": ("Richmond", *RICH, 36, True, "E", 1737), "wilmington": ("Wilmington", *WILM, 24, False, "", 1739),
-               "augusta": ("Augusta", *AUG, 22, False, "", 1736), "atlanta": ("Atlanta", *ATL, 26, False, "", 1847),
-               "chattanooga": ("Chattanooga", *CHATT, 22, False, "", 1839), "knoxville": ("Knoxville", *KNOX, 20, False, "", 1791),
-               "charleston": ("Charleston", *CHAR, 22, False, "", 1670), "columbia": ("Columbia", *COLA, 18, False, "", 1786),
-               "petersburg": ("Petersburg", *PETE, 14, False, "", 1748)},
-        roads=[],
-        rails=[("journey", RAIL_JOURNEY, "rail"), ("knox", RAIL_KNOX, "rail"), ("rich_lynch", RAIL_RICH_LYNCH, "rail"), ("atl_chatt", RAIL_ATL_CHATT, "rail")],
-        ferries=[], relief=[], mounds=[], keep=[], w_args=dict(forest=0.08, patches=10),
+        towns={"washington": ("Washington", *DC, 40, True, "N", 1790), "richmond": ("Richmond", *RICH, 32, True, "E", 1737), "baltimore": ("Baltimore", *BALT, 26, False, "", 1729),
+               "gettysburg": ("Gettysburg", *GBURG, 12, False, "", 1786), "winchester": ("Winchester", *WINCH, 14, False, "", 1744), "petersburg": ("Petersburg", *PETE, 16, False, "", 1748),
+               "lynchburg": ("Lynchburg", *LYNCH, 16, False, "", 1786), "fredericksburg": ("Fredericksburg", *FXB, 14, False, "", 1728), "harrisburg": ("Harrisburg", *HARRIS, 18, False, "", 1791),
+               "charlottesville": ("Charlottesville", *CHARLOT, 12, False, "", 1762), "farmville": ("Farmville", *FARMV, 8, False, "", 1798), "appomattox": ("Appomattox", *APPOT, 6, False, "", 1845),
+               "staunton": ("Staunton", *STAUN, 12, False, "", 1747), "frederick": ("Frederick", *FRED, 12, False, "", 1745)},
+        roads=[("valley", X_VALLEY), ("retreat", X_RETREAT), ("dcrich", X_DCRICH), ("gbdc", X_GBDC), ("baltdc", X_BALTDC), ("windc", X_WINDC), ("richpete", X_RICHPETE),
+               ("charlyn", X_CHARLYN), ("charrich", X_CHARRICH), ("harrgb", X_HARRGB)],
+        rails=[("southside", X_RR_SS, "rail"), ("danville", X_RR_RD, "rail"), ("rfp", X_RR_RFP, "rail")],
+        ferries=[], relief=[], mounds=[], keep=[], w_args=W2(0.08, 10),
+    ),
+    "cedar": dict(
+        s=1.6, ferry_scale=2.2, label_k=1.0, relief_ex=3.0,
+        water=dict(blur=6.0, pier=4, chan=4, island=3000, lake=40000, nosea=True),
+        nhd=["Cedar Creek", "North Fork Shenandoah River", "Meadow Brook", "Passage Creek", "Opequon Creek", "Crooked Run"],
+        rivers=[("North Fork Shenandoah River", 5.0, (38.85, 39.20, -78.60, -78.00)), ("Cedar Creek", 3.6, (38.85, 39.20, -78.60, -78.00)), ("Meadow Brook", 2.0, (38.85, 39.20, -78.60, -78.00)),
+                ("Passage Creek", 2.2, (38.85, 39.20, -78.60, -78.00)), ("Opequon Creek", 2.2, (38.85, 39.20, -78.60, -78.00)), ("Crooked Run", 1.8, (38.85, 39.20, -78.60, -78.00))],
+        creeks=0, swamp=None,
+        towns={"strasburg": ("Strasburg", *STRAS, 16, True, "S", 1761), "middletown": ("Middletown", *MIDDLE, 12, True, "E", 1796), "newtown": ("Newtown", *NEWTOWN, 10, False, "", 1758),
+               "belle_grove": ("Belle Grove", *BELLE, 6, False, "", 1797)},
+        roads=[("pike", C_PIKE), ("back", C_BACK), ("middle", C_MIDDLE), ("frontroyal", C_FRONTROYAL)],
+        rails=[("mgap", C_RR_MGAP, "rail")],
+        ferries=[], relief=[], mounds=[], keep=[(*BELLE, 700), (*MIDDLE, 700), (39.0400, -78.2900, 900), (*CCBRIDGE, 400)], w_args=W2(0.16, 18),
+    ),
+    "appo": dict(
+        s=1.6, ferry_scale=2.2, label_k=1.0, relief_ex=3.0,
+        water=dict(blur=6.0, pier=4, chan=4, island=3000, lake=40000, nosea=True),
+        nhd=["Appomattox River", "Rocky Run", "Wolf Creek"],
+        rivers=[("Appomattox River", 2.6, (37.25, 37.50, -79.00, -78.60)), ("Rocky Run", 1.6, (37.25, 37.50, -79.00, -78.60)), ("Wolf Creek", 1.6, (37.25, 37.50, -79.00, -78.60))],
+        creeks=0, swamp=None,
+        towns={"courthouse": ("Appomattox Court House", *COURT, 10, False, "", 1846), "station": ("Appomattox Station", *STATION, 7, False, "", 1855)},
+        roads=[("stage", A_STAGE), ("stationrd", A_STATIONRD), ("legrand", A_LEGRAND)],
+        rails=[("southside", A_RR, "rail")],
+        ferries=[], relief=[], mounds=[], keep=[(*STATION, 600), (*WALKER, 500), (*COURT, 500), (37.3650, -78.8150, 700)], w_args=W2(0.30, 14),
+    ),
+    "lbh": dict(
+        s=1.6, ferry_scale=2.2, label_k=1.0, relief_ex=4.0,
+        water=dict(blur=6.0, pier=4, chan=4, island=3000, lake=40000, nosea=True),
+        nhd=["Little Bighorn River", "Reno Creek", "Medicine Tail Coulee"],
+        rivers=[("Little Bighorn River", 4.0, (45.40, 45.70, -107.60, -107.20)), ("Reno Creek", 1.8, (45.40, 45.70, -107.60, -107.20)),
+                ("Medicine Tail Coulee", 1.4, (45.40, 45.70, -107.60, -107.20))],
+        creeks=0, swamp=None, towns={}, roads=[], rails=[],
+        ferries=[], relief=[], mounds=[], keep=[(*LSH, 1500), (*CALHOUN, 1200), (*WEIR, 1200), (*RENOH, 1000)], w_args=W2(0.03, 6),
     ),
 }
 
-# ---------------------------------------------------------------- named story points (lat, lon) for PLACE("...") in the scenes
 PLACES = {
-    "washington": DC, "alexandria": ALX, "fredericksburg": FXB, "richmond": RICH, "culpeper": CULP, "gordonsville": GORD, "orange": ORANGE,
-    "warrenton": WARR, "thoroughfare_gap": TGAP, "gainesville": GAINES, "haymarket": HAYM, "centreville": CENT, "manassas_junction": MJCT,
-    "germanna_ford": GERMANNA, "elys_ford": ELYS, "wilderness_tavern": WTAV, "chancellorsville": CHANC, "spotsylvania": SPOTS,
-    "groveton": GROV, "brawner_farm": BRAWN, "deep_cut": DEEP, "sudley_church": SUDLEY, "chinn_ridge": CHINN, "henry_hill": HENRY,
-    "stone_house": STONEH, "stone_bridge": STONEB, "stuarts_hill": STUART, "dawkins_branch": DAWK,
-    "maryes_heights": MARYE, "stone_wall": WALL,
-    "tapp_field": TAPP, "brock_plank_junction": BROCKJ, "parkers_store": PARKERS, "longstreet_wounded": WOUND, "saunders_field": SAUND,
-    "jackson_wounded": G("wilderness/jackson_wounded", (38.3040, -77.6830)),
-    "brotherton": BROTH, "dyer_field": DYER, "kelly_field": KELLY, "snodgrass_hill": SNOD, "widow_glenn": GLENN, "lee_gordons_mill": LEEG,
-    "mcfarlands_gap": MCFAR, "rossville_gap": ROSSV, "viniard_field": VIN,
-    "petersburg": PETE, "weldon": WELD, "wilmington": WILM, "florence": FLOR, "kingsville": KINGS, "columbia": COLA, "augusta": AUG,
-    "atlanta": ATL, "dalton": DALT, "ringgold": RING, "chattanooga": CHATT, "knoxville": KNOX, "bristol": BRIS, "lynchburg": LYNCH, "charleston": CHAR,
+    "gettysburg": GBURG, "hanover": HANOVER, "york": YORK, "westminster": WESTM, "baltimore": BALT, "frederick": FRED, "hagerstown": HAGER, "chambersburg": CHAMB,
+    "emmitsburg": EMMITS, "taneytown": TANEY, "littlestown": LITTLES, "hunterstown": HUNTERS,
+    "rummel_farm": RUMMEL, "cress_ridge": CRESS, "lott_farm": LOTT, "spangler_farm": SPANG, "little_farm": LITTLE, "reever_farm": REEVER, "hanover_lowdutch": JCT,
+    "michigan_monument": MICH, "cemetery_ridge": CEMR, "copse_of_trees": COPSE, "seminary_ridge": SEMR, "cemetery_hill": CEMH, "culps_hill": CULPS, "little_round_top": LRT,
+    "washington": DC, "richmond": RICH, "petersburg": PETE, "winchester": WINCH, "strasburg": STRAS, "middletown": MIDDLE, "lynchburg": LYNCH, "farmville": FARMV,
+    "appomattox_town": APPOT, "burkeville": BURKE, "amelia": AMELIA, "sailors_creek": SAILOR, "fredericksburg": FXB, "harrisburg": HARRIS, "charlottesville": CHARLOT,
+    "staunton": STAUN, "martinsburg": MARTINS, "new_market": NEWMKT, "front_royal": FRONTROYAL,
+    "belle_grove": BELLE, "hupps_hill": HUPP, "fishers_hill": FISHER, "newtown": NEWTOWN, "cedar_creek_bridge": CCBRIDGE, "signal_knob": SIGNAL,
+    "mclean_house": MCLEAN, "courthouse": COURT, "appomattox_station": STATION, "walker_park": WALKER, "new_hope": NEWHOPE,
+    "last_stand_hill": LSH, "reno_hill": RENOH, "ford_a": FORDA, "weir_point": WEIR, "ford_b": FORDB, "calhoun_hill": CALHOUN,
+    "village_south": VSOUTH, "village_centre": VCENT, "village_north": VNORTH,
 }
 _rl = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "river_lines.json")
 RIVER_LINES = {k: [tuple(p) for p in v] for k, v in _json.load(open(_rl)).items()} if _os.path.exists(_rl) else {}
 
-# ---------------------------------------------------------------- OSM lines end where the modern way ends: extend them to the map edge / a junction (no dead ends)
-M_SUDLEY[:] = M_SUDLEY + [(38.8600, -77.5450), (38.9300, -77.5600)]
-M_TGAP[:] = [(38.8500, -77.8600), (38.8400, -77.8300)] + M_TGAP
-W_PLANK[:] = [(38.2550, -77.8700)] + W_PLANK + [(38.3150, -77.6000)]
-W_BROCK[:] = [(38.2200, -77.6900), (38.2370, -77.6820)] + W_BROCK
-W_PIKE[:] = [(38.2900, -77.8700)] + W_PIKE + [(38.3260, -77.7000), (38.3300, -77.6000)]
-C_LAF[:] = [(34.8000, -85.2800)] + C_LAF + [(35.0300, -85.2900)]
-C_DRY[:] = [(34.8800, -85.3600)] + C_DRY + [MCFAR, (34.9650, -85.3000), ROSSV]
-MAPS["chicka"]["roads"].append(("glenn_dry", [GLENN, (34.9100, -85.2850), (34.9150, -85.3100), C_DRY[1]]))
-M_MANGAINES[:] = M_MANGAINES + [(38.7650, -77.5000), MJCT]
-# r2 (dead ends after the first bake): edges / junctions
-C_LAF[0] = (34.7700, -85.2800)
-C_DRY[:] = [(34.8600, -85.5000)] + C_DRY[1:] + [(34.9833, -85.2860)]
-_tel_near = min(F_TELEGRAPH, key=lambda q: (q[0] - F_SUNKEN[0][0]) ** 2 + (q[1] - F_SUNKEN[0][1]) ** 2)
-F_TELEGRAPH[:] = [FXB] + F_TELEGRAPH + [(38.2000, -77.5100)]
-F_PLANK[:] = [FXB] + F_PLANK + [(38.2800, -77.6100)]
-F_TOWN_ROAD[:] = [F_SUNKEN[-1], (38.3021, -77.4636)]
-MAPS["fredsburg"]["roads"].append(("sunken_tel", [F_SUNKEN[0], _tel_near]))
-W_BROCK[:] = W_BROCK + [(38.3260, -77.7000)]
-C_GLENNKELLY[:] = C_GLENNKELLY + [min(C_LAF, key=lambda q: (q[0] - C_GLENNKELLY[-1][0]) ** 2 + (q[1] - C_GLENNKELLY[-1][1]) ** 2)]
-MAPS["chicka"]["roads"] = [r if r[0] != "glenn_dry" else ("glenn_dry", [C_GLENNKELLY[0]] + r[1][1:]) for r in MAPS["chicka"]["roads"]]

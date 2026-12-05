@@ -11,6 +11,6 @@ for m in "$@"; do
     east)   bake east 38.55 -77.90 9 2.0 ;;       # overview: Pennsylvania - Maryland - Virginia (Gettysburg .. Winchester .. Appomattox)
     cedar)  bake cedar 39.05 -78.27 13 2.0 ;;     # Cedar Creek: Strasburg, Fisher's Hill, Belle Grove, Middletown (Winchester just off the top)
     appo)   bake appo 37.367 -78.810 14 2.0 ;;    # Appomattox Station + Appomattox Court House
-    lbh)    bake lbh 45.560 -107.430 14 2.0 ;;    # Little Bighorn
+    lbh)    bake lbh 45.535 -107.405 14 2.0 ;;    # Little Bighorn
   esac
 done
