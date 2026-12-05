@@ -109,6 +109,7 @@ pinS(GG.pin(`<svg width="46" height="46" viewBox="-23 -23 46 46" style="display:
   <path d="M-15 -15 L15 15 M15 -15 L-15 15" stroke="#d3242b" stroke-width="6" stroke-linecap="round"/></svg>`, 1390, 1420, { t: T_NOT + 0.1, until: T_SHER - 0.3 }));
 SFX("hit", T_NOT + 0.25);
 hideU(["ea"], T_SHER - 0.3);
+hideU(["t1", "t2"], T_SHER - 0.3);   // audit: the railroad trains step out once Amelia is passed (Lee's banner rides over their spot at ~40 s)
 // "lost a whole day searching for something to eat": the column halts at Amelia and spreads out (foraging), then closes up again
 const AM = { rB: PT(DAM), rC: PT(DAM - GAP), k3: PT(DAM - 2 * GAP) };
 B.move("rC", T_LOST + 0.1, 1.4, AM.rC[0] + 6, AM.rC[1] + 34); B.move("k3", T_LOST + 0.3, 1.4, AM.k3[0] + 10, AM.k3[1] + 36);

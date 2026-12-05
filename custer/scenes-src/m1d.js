@@ -27,13 +27,17 @@ camera([[0, 1824, 600, 2.55], [T_STU, 1824, 604, 2.6], [T_BUT, 1830, 626, 2.7, "
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 BW.dateNow("JULY 1863");
+BW.time(0, { hands: "13:00", header: "JULY 1863" });
+{ const pc = BW.O.root.querySelector(".pclock"); let w = BW.O.root.querySelector(".hh"); while (w.parentElement !== pc.parentElement) w = w.parentElement;
+  [pc, w].forEach((el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, y: 0 }); }); }   // cut continuity (audit): the watch is up at frame 0
 BW.time(T_3 + 0.05, { hands: "15:00", header: "JULY 1863" }); SFX("tick", T_3 + 0.15);
-BW.legend(0.6, END + 1, [{ name: "Union", sub: "Gregg + Custer", color: "#2c57b7" }, { name: "Confederates", sub: "Hampton + Fitz Lee", color: "#bc2528" }]);
+BW.legend(0, END + 1, [{ name: "Union", sub: "Gregg + Custer", color: "#2c57b7" }, { name: "Confederates", sub: "Stuart's cavalry", color: "#bc2528" }]);
+{ const lg = BW.O.root.querySelector(".legend"); tl.getTweensOf(lg).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(lg, { autoAlpha: 1, y: 0 }); }   // cut continuity (audit): THE ARMIES up at frame 0
 B.caption("PICKETT'S CHARGE IS GOING IN", T_PC + 0.05, T_PC + 2.6);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the red column: 2 wide x 4 deep on Cress Ridge (head = row 0, south end), moving SSE toward the Michigan line
 const DIR = [0.17, 0.985], NRM = [-0.985, 0.17], HEAD0 = [1808, 548], HEADF = [1830, 636];
-const SLOT = (h, r, c) => [h[0] - DIR[0] * 25 * r + NRM[0] * 14 * (c ? 1 : -1), h[1] - DIR[1] * 25 * r + NRM[1] * 14 * (c ? 1 : -1)];
+const SLOT = (h, r, c) => [h[0] - DIR[0] * 30 * r + NRM[0] * 20 * (c ? 1 : -1), h[1] - DIR[1] * 30 * r + NRM[1] * 20 * (c ? 1 : -1)];   // audit: boxes >= ~60 px apart (was 25 / 14: 15-20 px gaps)
 const CIDS = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) { const id = `k${r}${c}`; CIDS.push([id, r, c]); UNIT(id, "british", SLOT(HEAD0, r, c), "cavalry", { ech: "II" }); }
 // Union: the Michigan boxes south of the fields, the 1st Michigan at the monument, the guns, McIntosh's squadrons on the flanks (waiting in the woods' lee)
 UNIT("b5", "allies", [1750, 708], "cavalry", { ech: "II" }); UNIT("b7", "allies", [1800, 730], "cavalry", { ech: "II" });
@@ -54,7 +58,7 @@ const SHOT = (gun, g, tw, id, r, c, off) => { const t = Math.ceil(tw * 30 - 1e-6
   SFX("fire", t); SFX("impact", t + 0.5); BW.cannon(m, t, tgt, { unit: gun, impact: 0.5, target: tgt, impactOff: off });
   BW.hit(id, t + 0.5, { from: g, at: tgt, loss: 0.18, marks: 2, shaken: true, until: END }); return t; };
 const TS1 = SHOT("p1", G1, 7.75, "k11", 1, 1, [16, -6]);
-const TS2 = SHOT("p2", G2, 11.78, "k21", 2, 1, [18, 4]);
+const TS2 = SHOT("p2", G2, 11.75, "k21", 2, 1, [18, 4]);   // audit: fire 11.767, impact 12.267 (pause 11.74-12.31)
 // "But Custer did not wait": his banner on the 1st Michigan; "Instead": it charges straight at the head of the column
 const CUS = BANNER("custer", "George A. Custer", "us", "m1", T_BUT + 0.05, { side: "se" });
 const M1F = [1836, 664];
@@ -73,7 +77,7 @@ BW.hit("k11", 29.36, { from: [FW[0] - 26, FW[1]], at: FW, loss: 0.12, marks: 2, 
 // "It broke": the head and the hit middle rout; the rear streams back to the ridge
 ["k00", "k01", "k10", "k11"].forEach((id, i) => BW.rout(id, T_BROKE + 0.1 + i * 0.12, { dir: [-0.15, -1], n: 4, seed: 40 + i }));
 ["k20", "k21", "k30", "k31"].forEach((id, i) => { const [, r, c] = CIDS.find((q) => q[0] === id);
-  march(id, [SLOT(HEADF, r, c), [1790 + c * 34, 520 + (r - 2) * 22]], T_BROKE + 0.3 + i * 0.1, 2.6, { dustSize: 22, dustOp: 0.4, trail: false }); });
+  march(id, [SLOT(HEADF, r, c), [1846 - c * 56, 524 - c * 4 + (r - 2) * 42]], T_BROKE + 0.3 + i * 0.1, 2.6, { dustSize: 22, dustOp: 0.4, trail: false }); });
 march("m1", [M1F, [1834, 640]], T_BROKE + 0.6, 1.6, { dust: false, trail: false });
 // "back to Cress Ridge": FORM 1 blue hatching on the field held (the ground between the ridge and the Hanover Road side)
 HATCH([[[1748, 570], [1880, 566], [1912, 640], [1900, 702], [1760, 700], [1730, 640]]], "allies", T_CR + 0.2);

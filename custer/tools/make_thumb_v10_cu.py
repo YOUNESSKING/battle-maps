@@ -105,17 +105,21 @@ def gm(word, sub, key):
     fs = ImageFont.truetype(SER, 42); s = "   ".join(" ".join(w) for w in sub.split()); sy_ = gy + glyph.height + 24
     tm = Image.new("L", (W, H), 0); tm.paste(glyph, (gx, gy)); ImageDraw.Draw(tm).text((840, sy_), s, font=fs, fill=255, anchor="ma")
     rv = v8["branch_rivers"](seed=9); rv.putalpha(ImageChops.subtract(rv.split()[3].point(lambda v: int(v * 0.45)), tm.filter(ImageFilter.MaxFilter(31)))); im = Image.alpha_composite(im, rv)
-    sx, sy = 575, 535; ix, iy = 1105, 505
-    ic = Image.open("youtube/thumb/icon_table_raw.png").convert("RGBA")   # vidIQ painted parlor with the table, vignetted to a soft-edged icon
-    ic.thumbnail((400, 400), Image.LANCZOS); px, py = int(ix - ic.width / 2), int(iy - ic.height * 0.58)
-    lx, ly = px + ic.width * 0.31, py + ic.height * 0.2                   # lamp flame in the icon
-    bloom = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(bloom).ellipse([lx - 150, ly - 150, lx + 150, ly + 150], fill=(255, 138, 42, 150)); im = Image.alpha_composite(im, bloom.filter(ImageFilter.GaussianBlur(60)))
+    sx, sy = 590, 520; ix, iy = 1090, 570
+    ic = Image.open("youtube/thumb/icon_table_raw.png").convert("RGB").crop((130, 0, 960, 600))   # vidIQ painted parlor: lamp, papers and the table, brightened and feathered into the navy (no box edge)
+    ic = ImageEnhance.Brightness(ImageEnhance.Contrast(ic).enhance(1.12)).enhance(1.35).convert("RGBA")
+    ic.thumbnail((400, 400), Image.LANCZOS); fm = Image.new("L", ic.size, 0); ImageDraw.Draw(fm).ellipse([ic.width * 0.06, ic.height * 0.08, ic.width * 0.94, ic.height * 0.96], fill=255)
+    ic.putalpha(fm.filter(ImageFilter.GaussianBlur(26))); px, py = int(ix - ic.width / 2), int(iy - ic.height / 2)
+    lx, ly = px + ic.width * 0.27, py + ic.height * 0.3                   # lamp flame in the icon
+    bloom = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(bloom).ellipse([lx - 110, ly - 110, lx + 110, ly + 110], fill=(255, 138, 42, 130)); im = Image.alpha_composite(im, bloom.filter(ImageFilter.GaussianBlur(40)))
     im.alpha_composite(ic, (px, py))
-    hot = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(hot).ellipse([lx - 90, ly - 90, lx + 90, ly + 90], fill=(255, 160, 60, 120)); im = Image.alpha_composite(im, hot.filter(ImageFilter.GaussianBlur(30)))
-    im = glossy_seal(im, (sx, sy), 92)
-    im = v5["taper_arrow"](im, [(sx + 102, sy - 10), (760, sy - 105), (ix - 215, sy - 20)], 40, 20, (110, 178, 255, 255), glow=(70, 150, 240, 200))
-    fl = ImageFont.truetype(SER, 30)
-    for t, (x, y), anc in [("APPOMATTOX STATION", (590, 640), "ms"), ("McLEAN HOUSE", (1105, 640), "ms")]:
+    im = glossy_seal(im, (sx, sy), 88)
+    S3 = 3; lay3 = Image.new("RGBA", (W * S3, H * S3), (0, 0, 0, 0))   # arrow drawn at 3x and downsampled = smooth edges; starts clear of the seal
+    ax0, ay0, ax1, ay1 = sx + 125, sy - 25, ix - 200, sy - 30
+    lay3 = v5["taper_arrow"](lay3, [(ax0 * S3, ay0 * S3), ((ax0 + ax1) / 2 * S3, (sy - 140) * S3), (ax1 * S3, ay1 * S3)], 46 * S3, 26 * S3, (120, 184, 255, 255), glow=(70, 150, 240, 200))
+    im = Image.alpha_composite(im, lay3.resize((W, H), Image.LANCZOS))
+    fl = ImageFont.truetype(SER, 38)
+    for t, (x, y), anc in [("APPOMATTOX STATION", (590, 645), "ms"), ("McLEAN HOUSE", (1090, 690), "ms")]:
         g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).text((x, y), t, font=fl, fill=(255, 210, 140, 160), anchor=anc); im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(6)))
         im = v5["text_shadow"](im, (x, y), t, fl, (246, 232, 196), anc, off=(2, 3), blur=3, op=220, stroke_width=1, stroke_fill=(246, 232, 196))
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); shg = Image.new("RGBA", glyph.size, (0, 0, 0, 255)); shg.putalpha(glyph.point(lambda v: int(v * 0.5))); sh.alpha_composite(shg, (gx, gy + 8))

@@ -24,20 +24,26 @@ const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, durati
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 BW.dateNow("JULY 1863");
 BW.time(0, { hands: "13:00", header: "JULY 1863" });
-const ARMIES = [{ name: "Union", sub: "Custer's Michigan brigade", color: "#2c57b7" }, { name: "Confederates", sub: "Stuart's cavalry", color: "#bc2528" }];
-BW.legend(0.6, T_COME - 0.3, ARMIES); BW.legend(T_CRASH + 2.3, END + 1, ARMIES);
+{ const pc = BW.O.root.querySelector(".pclock"); let w = BW.O.root.querySelector(".hh"); while (w.parentElement !== pc.parentElement) w = w.parentElement;
+  [pc, w].forEach((el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, y: 0 }); }); }   // cut continuity (audit): the watch is up at frame 0
+const ARMIES = [{ name: "Union", sub: "Gregg + Custer", color: "#2c57b7" }, { name: "Confederates", sub: "Stuart's cavalry", color: "#bc2528" }];
+BW.legend(0, T_COME - 0.3, ARMIES);
+{ const lg = BW.O.root.querySelector(".legend"); tl.getTweensOf(lg).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(lg, { autoAlpha: 1, y: 0 }); }   // cut continuity (audit): THE ARMIES up at frame 0
+ BW.legend(T_CRASH + 2.3, END + 1, ARMIES);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 (m1b's end): the barn boxes, the 1st Virginia coming on, the pulled-back blue line, the batteries
 [["r1", [1744, 608]], ["r2", [1788, 620]], ["r3", [1832, 610]]].forEach(([id, p], i) => { UNIT(id, "british", p, "cavalry", { ech: "II" }); B.move(id, 0.5 + i * 0.4, 4, p[0] + 3, p[1] - 4); });
 [["b1", [1756, 718]], ["b2", [1804, 726]], ["b3", [1852, 736]]].forEach(([id, p], i) => { UNIT(id, "allies", p, "cavalry", { ech: "II" }); B.move(id, 0.4 + i * 0.3, 4, p[0] - 2, p[1] + 3); });
 UNIT("gb", "allies", [1896, 734], "artillery", { ech: "" });
+// m1b ends with Custer's banner on b3 (cut continuity): it stays until he rides to the 7th Michigan
+const CUS0 = BANNER("custer", "George A. Custer", "us", "b3", 0, { side: "se", until: T_CUS + 0.1 });
 UNIT("gr", "british", [1846, 530], "artillery", { ech: "" });
 const VA0 = [1840, 662], VAF = [1834, 676], M70 = [1842, 806], M7F = [1830, 704];
 UNIT("va", "british", VA0, "cavalry", { ech: "II", name: "1ST VIRGINIA", nameAt: 0 });
 march("va", [VA0, VAF], 0.1, T_CRASH - 0.1, { dustSize: 22, dustOp: 0.4, trail: false });
 // "Custer rode to the front of the 7th Michigan": the box drops in south of the line, his banner on it; "drew his sword": it pulses
 UNIT("m7", "allies", M70, "cavalry", { ech: "II", t: T_CUS + 0.1, name: "7TH MICHIGAN", nameAt: T_7TH + 0.05 });
-const CUS = BANNER("custer", "George A. Custer", "us", "m7", T_CUS + 0.15, { side: "sw" });
+const CUS = BANNER("custer", "George A. Custer", "us", "m7", T_CUS + 0.15, { side: "nw" });   // audit: "sw" put the banner over the 5th line box (b2) during the charge
 PULSE(CUS.firstElementChild, T_SWORD + 0.15, 1.22);
 // "Come on, you Wolverines!": the quote card on the words (THE ARMIES steps out), the 7th charges north with dust
 quote("&ldquo;COME ON, YOU WOLVERINES!&rdquo;", "CUSTER, AT THE HEAD OF THE 7TH MICHIGAN", T_COME + 0.25, T_CRASH + 1.9, { col: "#1f4fc4", size: 52, top: 800, mw: 1200 });

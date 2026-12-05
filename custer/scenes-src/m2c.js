@@ -106,6 +106,9 @@ Object.keys(RL).forEach((id, i) => BW.hit(id, V1 + 0.4 + i * 0.07, { from: BL1.s
 // "Custer left three regiments to hold off Rosser": his three west boxes pulse (they stay); the red line answers in the next pause (6.56-7.10)
 ["c1", "c2", "c3"].forEach((id, i) => PULSE(BLK(id), T_LEFT3 + 0.4 + i * 0.1));
 ["ro1", "ro2", "ro3"].forEach((id, i) => PULSE(BLK(id), T_HOLDOFF + 0.2 + i * 0.1, 1.12));
+// audit: Rosser presses in to ~90 screen px of the three regiments before their volley (r22 volley geometry)
+const RO2 = Object.fromEntries(Object.entries(RO).map(([id, p]) => [id, [p[0] + 40, p[1] - 30]]));
+Object.keys(RO).forEach((id, i) => march(id, [RO[id], RO2[id]], T_HOLDOFF + 0.5 + i * 0.12, 2.0, { trail: false, dustSize: 16, dustOp: 0.4 }));
 VFRONT(Object.values(RL), [1340, 874], VR, { seed: 412, shake: ["s1", "s2", "u1", "u2"] });
 ["s2", "u1"].forEach((id, i) => BW.hit(id, VR + 0.4 + i * 0.1, { from: RL.g2, at: BL1[id], loss: 0.06, marks: 1, until: T_STAMP + 3 }));
 // "Then he took the rest of his division sweeping around, beyond the Confederate left": a wide ride round the WEST end of the red line, over the
@@ -125,8 +128,8 @@ BW.O.engage.decide({ sub: "CEDAR CREEK · 19 OCTOBER 1864", a: "CHARGE THE ENEMY
   tl.fromTo(DM, { autoAlpha: 0 }, { autoAlpha: 0.45, duration: 0.3, immediateRender: false }, T_BEYOND - 0.05); }
 SFX("tick", T_BEYOND + 0.3);
 // the three regiments keep Rosser busy (pause 9.58-9.88)
-VFRONT([CAV.c1, CAV.c2, CAV.c3], RO.ro2, VC, { seed: 413, shake: ["ro1", "ro2", "ro3"] });
-["ro1", "ro2", "ro3"].forEach((id, i) => BW.hit(id, VC + 0.4 + i * 0.07, { from: CAV.c2, at: RO[id], loss: 0.08, marks: 1, until: T_FORDED + 2 }));
+VFRONT([CAV.c1, CAV.c2, CAV.c3], RO2.ro2, VC, { seed: 413, shake: ["ro1", "ro2", "ro3"] });
+["ro1", "ro2", "ro3"].forEach((id, i) => BW.hit(id, VC + 0.4 + i * 0.07, { from: CAV.c2, at: RO2[id], loss: 0.08, marks: 1, until: T_FORDED + 2 }));
 // "came riding in behind them": they fire into the red rear in the pause after "them," (14.44-14.73)
 VFRONT([SWE.c4, SWE.c5, SWE.c6], [1300, 940], V3, { seed: 414, shake: ["k1", "g3", "g2"] });
 // "the Confederate left crumbled, and the retreat became a stampede": the red line routs from its left (west) to its right
@@ -146,19 +149,20 @@ const FUG = { f1: [1300, 1036], f2: [1340, 1012] };
 Object.entries(FUG).forEach(([id, p], i) => UNIT(id, "british", p, "infantry", { ech: "", t: T_STAMP - 0.3 + i * 0.15 }));
 const LENP = (pts) => pts.reduce((a, q, i) => (i ? a + Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) : 0), 0);
 [["l1", LO.l1, 0.0], ["k2", LO.k2, 0.4], ["f1", FUG.f1, 0.8], ["l2", LO.l2, 1.2], ["f2", FUG.f2, 1.6]].forEach(([id, p, dt]) => {
-  const pts = [p, ...PSN(p[0] - 10)]; pts.splice(pts.findIndex((q) => q[0] < 1010) + 1);
-  march(id, pts, T_STAMP - 0.2 + dt, LENP(pts) / 120, { trail: false, dustSize: 18, dustOp: 0.45, n: 40 });
-  tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_STAMP - 0.8 + dt + LENP(pts) / 120); });   // they run on out of the shot (the jam is shown at the bridge)
+  const pts = [p, ...PSN(p[0] - 10)]; pts.splice(pts.findIndex((q) => q[0] < 1080) + 1);   // audit: they clear the bridge (and fade) before Custer's boxes ford behind them
+  march(id, pts, T_STAMP - 0.2 + dt, LENP(pts) / 150, { trail: false, dustSize: 18, dustOp: 0.45, n: 40 });
+  tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_STAMP - 0.8 + dt + LENP(pts) / 150); });   // they run on out of the shot (the jam is shown at the bridge)
 arw({ pts: [[1290, 1050], ...PSN(1250).filter((q) => q[0] > 1080)], side: "rome", t: T_STAMP + 0.1, dur: 1.6, width: AW(1.66, 9) });
-Object.entries(RO).forEach(([id, p], i) => { march(id, [p, [p[0] - 90, p[1] + 70]], T_STAMP + 0.3 + i * 0.12, 2.0, { trail: false, dustSize: 16, dustOp: 0.4 });
+Object.entries(RO2).forEach(([id, p], i) => { march(id, [p, [p[0] - 130, p[1] + 100]], T_STAMP + 0.3 + i * 0.12, 2.0, { trail: false, dustSize: 16, dustOp: 0.4 });
   tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_STAMP + 1.8 + i * 0.12); });
 // "Custer's men forded Cedar Creek and chased the fugitives south, up the pike toward Strasburg": they ford south of the bridge (Devin had the bridge)
-const CH = { c6: [SWE.c6, [1240, 1082], [1170, 1160], [1110, 1192], [1040, 1220], [960, 1222], [880, 1224]],
-  c5: [SWE.c5, [1215, 1080], [1150, 1170], [1085, 1205], [1010, 1224], [934, 1212]],
-  c4: [SWE.c4, [1215, 1080], [1150, 1170], [1085, 1205]] };
+const RF = [[1236, 1166], [1170, 1190], [1110, 1205], [1040, 1222], [960, 1222], [880, 1224]];   // audit: one ford route clear of the captured guns and the pike fugitives
+const CH = { c6: [SWE.c6, [1340, 1060], [1290, 1120], ...RF],
+  c5: [SWE.c5, [1250, 1060], [1262, 1120], ...RF.slice(0, 4), [934, 1212]],
+  c4: [SWE.c4, [1248, 1080], ...RF.slice(0, 3)] };
 march("c6", CH.c6, T_FORDED + 0.5, 7.2, { trail: false, dustSize: 22, dustOp: 0.5, n: 40 });
-march("c5", CH.c5, T_FORDED + 0.7, 7.2, { trail: false, dustSize: 22, dustOp: 0.5, n: 40 });
-march("c4", CH.c4, T_FORDED + 1.3, 4.8, { trail: false, dustSize: 22, dustOp: 0.5, n: 30 });
+march("c5", CH.c5, T_FORDED + 1.7, 7.2, { trail: false, dustSize: 22, dustOp: 0.5, n: 40 });
+march("c4", CH.c4, T_FORDED + 2.6, 4.8, { trail: false, dustSize: 22, dustOp: 0.5, n: 30 });
 focus([903, 1268], 46, T_STRAS + 0.1, T_NEAR + 0.8);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // m2-5 "Near dark": night (start value set: no black snap)

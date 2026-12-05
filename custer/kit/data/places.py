@@ -108,7 +108,7 @@ MAPS = {
                 ("Conococheague Creek", 1.6, (39.5, 40.1, -78.0, -77.5)), ("Antietam Creek", 1.5, (39.4, 39.9, -77.8, -77.5)), ("Patapsco River", 1.8, (39.1, 39.5, -77.1, -76.4)),
                 ("Codorus Creek", 1.4, (39.7, 40.1, -77.0, -76.6)), ("Conewago Creek", 1.6, (39.7, 40.1, -77.3, -76.6)), ("Marsh Creek", 1.3, (39.7, 39.95, -77.35, -77.2))],
         creeks=0, swamp=None,
-        towns={"gettysburg": ("Gettysburg", *GBURG, 18, True, "N", 1786), "baltimore": ("Baltimore", *BALT, 40, True, "E", 1729), "frederick": ("Frederick", *FRED, 18, True, "W", 1745),
+        towns={"gettysburg": ("Gettysburg", *GBURG, 18, True, "W", 1786), "frederick": ("Frederick", *FRED, 18, True, "W", 1745),
                "hanover": ("Hanover", *HANOVER, 12, False, "", 1763), "westminster": ("Westminster", *WESTM, 12, False, "", 1764), "york": ("York", *YORK, 16, False, "", 1741),
                "hagerstown": ("Hagerstown", *HAGER, 14, False, "", 1762), "chambersburg": ("Chambersburg", *CHAMB, 14, False, "", 1764), "emmitsburg": ("Emmitsburg", *EMMITS, 8, False, "", 1785),
                "taneytown": ("Taneytown", *TANEY, 8, False, "", 1754), "littlestown": ("Littlestown", *LITTLES, 8, False, "", 1760)},

@@ -22,3 +22,8 @@ Inputs: `THUMB_CRITIC1.md`, `THUMB_CRITIC2.md`. Code: `tools/make_thumb_backdoor
 
 ## Re-check
 Sheet rebuilt with the 168x94 and 360x202 rows next to the Grant and Marion references and four competitors. Spelling: HE CORNERED LEE. / THEN LEE SURRENDERED / APPOMATTOX STATION / McLEAN HOUSE / LEE'S TRAINS / THE ROAD WEST (apostrophe present). No flags, no stray insignia, whole face in frame on both. Not re-reviewed by two separate critic agents (the coordinator may send `thumb_sheet.jpg` to two).
+
+## Round 2 (EXT1 fixes + EXT2 competitor check, 2026-12-05)
+A: (1) portrait scale 0.50, x0 410, so the whole strap with TWO stars (brevet major general) is in frame; (2) one long grungy sweep from the end of the blue line over the field, past the wagons, tip across the stage road (clear of wagons and the nose); (3) 5 blue/red formations bigger (38x22 blocks), crimson with light outline vs clay, blue with dark outline, dense blue column on the road; background crop shifted so the road shows left of the portrait; (4) tags +30 % (34 px), LEE'S TRAINS + reworded LEE'S ROAD WEST (top row, off the portrait; THE ROAD WEST was on the station scene).
+B: (1) payoff icon = brighter, elliptically feathered lamp-and-table parlor (no box edge), lamp bloom reduced; (2) arrow rendered at 3x and downsampled, bigger head, starts clear of the seal; (3) place labels 30 -> 38 px; (4) sub-line unchanged in wording (THEN LEE SURRENDERED is true) but no longer over the lamp glow.
+New competitor thumbs saved in youtube/thumb/competitors/. Critic: THUMB_CRITIC_EXT2.md (A 8.5, B 8.7). Rank facts added to research/FACT_NOTES.md.

@@ -35,17 +35,22 @@ const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.
   BW.musketVolley(pts, t0, span, n, oo); };
 BW.dateNow("JULY 1863");
 BW.time(0, { hands: "15:00", header: "JULY 1863" });
+{ const pc = BW.O.root.querySelector(".pclock"); let w = BW.O.root.querySelector(".hh"); while (w.parentElement !== pc.parentElement) w = w.parentElement;
+  [pc, w].forEach((el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, y: 0 }); }); }   // cut continuity (audit): the watch is up at frame 0
 const ARMIES = [{ name: "Union", sub: "the army + Gregg + Custer", color: "#2c57b7" }, { name: "Confederates", sub: "Lee's army + Stuart", color: "#bc2528" }];
-BW.legend(0.6, T_UL - 0.4, [{ name: "Union", sub: "Gregg + Custer", color: "#2c57b7" }, { name: "Confederates", sub: "Stuart's cavalry", color: "#bc2528" }]);
+BW.legend(0, T_UL - 0.4, [{ name: "Union", sub: "Gregg + Custer", color: "#2c57b7" }, { name: "Confederates", sub: "Stuart's cavalry", color: "#bc2528" }]);
+{ const lg = BW.O.root.querySelector(".legend"); tl.getTweensOf(lg).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(lg, { autoAlpha: 1, y: 0 }); }   // cut continuity (audit): THE ARMIES up at frame 0
 // ---------------------------------------------------------------------------------------------------------------------------------
 // East Cavalry Field (m1d's end): the red column back on Cress Ridge, Stuart's banner; the Michigan boxes on the field held, Custer's banner
-[["k20", [1790, 520]], ["k21", [1846, 524]], ["k30", [1790, 562]], ["k31", [1846, 566]]].forEach(([id, p]) => UNIT(id, "british", p, "cavalry", { ech: "II" }));
-BANNER("stuart", "Jeb Stuart", "gb", [1768, 512], 0, { side: "west" });
+[["k20", [1846, 524]], ["k21", [1790, 520]], ["k30", [1846, 566]], ["k31", [1790, 562]]].forEach(([id, p]) => UNIT(id, "british", p, "cavalry", { ech: "II" }));
+const STU = BANNER("stuart", "Jeb Stuart", "gb", [1768, 512], 0, { side: "west" });
 [["m1", [1834, 640]], ["b5", [1754, 702]], ["b7", [1804, 724]]].forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech: "II" }));
 UNIT("p1", "allies", [1896, 742], "artillery", { ech: "" });
 const CUS = BANNER("custer", "George A. Custer", "us", "m1", 0, { side: "se" });
 // tidy for the wide shot (boxes keep >= ~60 screen px at s 1.42): the rear red boxes close up onto the ridge, two Michigan boxes step back
-B.move("k30", 1.0, 2.0, 1762, 500); B.move("k31", 1.1, 2.0, 1874, 506); hideU(["b7"], 2.4); B.move("b5", 1.0, 2.0, 1748, 712);
+B.move("k31", 1.0, 2.0, 1762, 500); B.move("k30", 1.1, 2.0, 1874, 506); // cut continuity (audit): m1d ends with its second gun and the two flank squadrons (fe / fw) on the field: on screen at frame 0, they step out with b7
+UNIT("p2", "allies", [1932, 712], "artillery", { ech: "" }); UNIT("fe0", "allies", [1871, 603], "cavalry", { ech: "II" }); UNIT("fw0", "allies", [1779, 610], "cavalry", { ech: "II" });
+hideU(["b7", "p2", "fe0", "fw0"], 2.4); B.move("b5", 1.0, 2.0, 1748, 712);
 // Cemetery Ridge: the Union line, the red mass at the wall (Pickett's Charge going in)
 const UL = [["u1", [1094, 770]], ["u2", [1052, 838]], ["u3", [1040, 902]], ["u4", [1036, 964]]];
 UL.forEach(([id, p]) => UNIT(id, "allies", p, "infantry", { ech: "XX" }));
@@ -65,6 +70,8 @@ BW.O.ledger.show(T_UL - 0.05, { title: "EAST CAVALRY FIELD", sub: "killed, wound
 BW.rowParts("blue", [["Union: 254", T_254 + 0.05], [" (219 Michigan)", T_219 + 0.25]]);
 BW.rowParts("red", [["Confederates: 181", T_181 + 0.05]]);
 BW.O.ledger.hide(T_WROTE - 0.3);
+// audit: the ledger (top right) sits over Stuart's banner on the wide shot: the banner steps out under it and back after
+tl.to(STU, { autoAlpha: 0, duration: 0.35 }, T_UL - 0.4); tl.to(STU, { autoAlpha: 1, duration: 0.4 }, T_WROTE);
 PULSE(CUS.firstElementChild, T_HORSE + 0.3); PULSE(CUS.firstElementChild, T_HORSE + 1.1);
 BW.legend(T_HORSE + 0.4, T_ANN - 0.2, ARMIES);
 // "challenged the annals of warfare": the quote card on its words (stays through the archive insert, gone before the method card)

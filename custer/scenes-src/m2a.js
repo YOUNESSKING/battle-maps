@@ -82,7 +82,7 @@ PLACE_LABEL("Tom's Brook", [640, 1512], T_TOMS + 0.05, { dx: 0, dy: -20, size: 2
 const CUS0 = BANNER("custer", "George A. Custer", "us", "b1", T_CUS + 0.05, { side: "nw", until: T_TEN + 0.6 });
 const ROS0 = BANNER("rosser", "Thomas Rosser", "gb", "r3", T_ROSSER + 0.05, { side: "se" });
 // "Rosser had boasted ... the best whipping he ever got": the red line presses north (dust), the banner pulses
-const TR2 = Object.fromEntries(Object.entries(TR).map(([id, p]) => [id, [p[0], p[1] - 24]]));
+const TR2 = Object.fromEntries(Object.entries(TR).map(([id, p]) => [id, [p[0], p[1] - 46]]));   // audit: halts ~85 screen px from the blue line (r22 volley geometry)
 Object.keys(TR).forEach((id, i) => march(id, [TR[id], TR2[id]], T_BOAST + 0.3 + i * 0.15, 2.2, { trail: false, dustSize: 16, dustOp: 0.35 }));
 PULSE(ROS0.firstElementChild, T_GIVE + 0.05);
 // pause after "got.": the blue carbine volley (auto-aim at the red line)
@@ -125,8 +125,8 @@ const EAR = BANNER("early", "Jubal Early", "gb", "e1", T_EARLY + 0.05, { side: "
 { const gp = { g1: GP, g2: [G0.g2, ...GP.slice(0, 8)], g3: [G0.g3, G0.g2, ...GP.slice(0, 7)] }, v = LEN(GP) / 5.6, t0 = T_CREEP - 0.1;
   Object.entries(gp).forEach(([id, pts]) => march(id, pts, t0, LEN(pts) / v, { trail: false, dustSize: 14, dustOp: 0.25, n: 40 }));
   arw({ pts: GP.slice(1, 7), side: "rome", t: T_CREEP + 0.1, dur: 3.6, width: AW(1.55, 8), until: T_HIT + 1.2 }); }
-march("k1", [KER.k1, [800, 1252], [870, 1218], [940, 1198], [1000, 1170]], T_CREEP + 0.3, 4.4, { trail: false, dustSize: 14, dustOp: 0.25 });
-march("k2", [KER.k2, [835, 1244], [902, 1212], [975, 1204], [1030, 1218]], T_CREEP + 0.5, 4.4, { trail: false, dustSize: 14, dustOp: 0.25 });
+march("k1", [KER.k1, [790, 1220], [860, 1188], [930, 1168], [1000, 1170]], T_CREEP + 0.3, 4.4, { trail: false, dustSize: 14, dustOp: 0.25 });
+march("k2", [KER.k2, [830, 1236], [900, 1204], [975, 1196], [1030, 1218]], T_CREEP + 0.5, 4.4, { trail: false, dustSize: 14, dustOp: 0.25 });
 // "in the dark": night (start value set: no black snap)
 gsap.set(["pins", "overlay"].map((i) => document.getElementById(i)), { filter: "brightness(1) saturate(1)" });
 LIGHT("night", T_DARK, 2.0, 0.7);

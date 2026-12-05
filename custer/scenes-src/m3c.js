@@ -97,17 +97,17 @@ const RD = { r1: [1662, 604], r2: [1670, 662], r3: [1652, 716], r4: [1728, 612],
 Object.entries(RD).forEach(([id, p], i) => UNIT(id, "british", p, "infantry", { ech: "XX", t: T_CH + 0.3 + i * 0.1 }));
 focus([1540, 680], 120, T_LAST + 0.2, T_DAWN - 0.1);
 // "Lee's men attacked to break through": the red front marches west; red volley in the pause after "through."
-const RA = { r1: [1566, 606], r2: [1562, 660], r3: [1556, 716] };
+const RA = { r1: [1536, 606], r2: [1532, 660], r3: [1528, 716] };   // audit: the red front halts ~85-115 screen px from the blue line (r22 volley geometry)
 Object.entries(RA).forEach(([id, p], i) => march(id, [RD[id], p], T_ATT + 0.1 + i * 0.1, 11.1 - T_ATT - 0.3, { trail: false, dustSize: 22, dustOp: 0.45 }));
 VFRONT(Object.values(RA), [1480, 680], 11.15, { seed: 341, shake: ["c2", "c1"] });
 ["c2", "c1"].forEach((id, i) => BW.hit(id, 11.5 + i * 0.07, { from: [1560, 660], at: LINE[id], loss: 0.06, marks: 1, until: T_MORN }));
 // "The cavalry gave way": the cavalry pulls aside north and south; "the Union infantry": four infantry boxes march in across the road
 const ASIDE = { c4: [1446, 548], c2: [1488, 560], c1: [1470, 806], c3: [1512, 790] };
 Object.entries(ASIDE).forEach(([id, p], i) => march(id, [LINE[id], p], T_GAVE + 0.1 + i * 0.1, 1.6, { trail: false, dustSize: 20, dustOp: 0.45 }));
-const INF = { i1: [1460, 612], i2: [1466, 660], i3: [1472, 708], i4: [1478, 756] };
+const INF = { i1: [1474, 612], i2: [1478, 660], i3: [1482, 708], i4: [1488, 756] };
 Object.entries(INF).forEach(([id, p], i) => { const p0 = [p[0] - 70, p[1] + 6]; UNIT(id, "allies", p0, "infantry", { ech: "XX", t: T_INF - 0.6 + i * 0.08 });
   march(id, [p0, p], T_INF - 0.3 + i * 0.08, 1.4, { trail: false, dustSize: 24, dustOp: 0.5 }); });
-VFRONT(Object.values(INF), [1560, 660], 15.03, { seed: 342, shake: ["r1", "r2", "r3"] });
+VFRONT(Object.values(INF), [1532, 660], 15.03, { seed: 342, shake: ["r1", "r2", "r3"] });
 ["r1", "r2", "r3"].forEach((id, i) => BW.hit(id, 15.4 + i * 0.07, { from: INF.i2, at: RA[id], loss: 0.12, marks: 2, shaken: true, until: T_LAID }));
 // "There was no way out": the red front falls back to the Court House; the blue line pulses
 Object.entries(RA).forEach(([id, p], i) => march(id, [p, [RD[id][0] - 14, RD[id][1]]], T_NOWAY + 0.1 + i * 0.1, 1.8, { trail: false, dustSize: 18, dustOp: 0.35 }));

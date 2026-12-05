@@ -8,10 +8,10 @@ W, H = 1280, 720; AN = "tools/Anton-Regular.ttf"; SERB = "/usr/share/fonts/truet
 word = sys.argv[1] if len(sys.argv) > 1 else "HE CORNERED LEE."
 rng = np.random.default_rng(8)
 # ---------- background: painted aerial (vidIQ): Appomattox Station depot, rail, stage road, wagons; no people ----------
-im = ImageOps.mirror(Image.open("youtube/thumb/bg_vidiq_appo.jpg").convert("RGB")).crop((40, 200, 1480, 1010)).resize((W, H), Image.LANCZOS)
+im = ImageOps.mirror(Image.open("youtube/thumb/bg_vidiq_appo.jpg").convert("RGB")).crop((180, 200, 1620, 1010)).resize((W, H), Image.LANCZOS)
 im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(0.85)).enhance(1.08).convert("RGBA")
 BGL = np.array(ImageOps.grayscale(im.convert("RGB"))).astype(np.float32) / 255.0
-def formation(im, c, col, cols, rows, cw=20, ch=12, gap=4, ang=-0.42):
+def formation(im, c, col, cols, rows, cw=38, ch=22, gap=6, ang=-0.42, ol=None):
     """matte block formation, rotated, perspective-scaled (far rows ~55 %, near ~125 %), soft ground shadow, terrain texture multiplied in"""
     x0, y0 = c; k = 0.55 + 0.7 * min(1, max(0, (y0 - 230) / 230)); cw, ch, gap = cw * k, ch * k, gap * k
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); d, ds = ImageDraw.Draw(lay), ImageDraw.Draw(sh)
@@ -21,19 +21,19 @@ def formation(im, c, col, cols, rows, cw=20, ch=12, gap=4, ang=-0.42):
             u, v = i * (cw + gap), j * (ch + gap); x = x0 + u * ca - v * sa; y = y0 + u * sa + v * ca
             pts = [(x + px * ca - py * sa, y + px * sa + py * ca) for px, py in [(0, 0), (cw, 0), (cw, ch), (0, ch)]]
             ds.polygon([(p[0] + 3 * k, p[1] + 4 * k) for p in pts], fill=(0, 0, 0, 130))
-            shade = tuple(int(v_ * rng.uniform(0.9, 1.04)) for v_ in col); d.polygon(pts, fill=shade + (255,), outline=tuple(int(v_ * 0.6) for v_ in col) + (255,))
+            shade = tuple(int(v_ * rng.uniform(0.9, 1.04)) for v_ in col); d.polygon(pts, fill=shade + (255,), outline=(ol if ol else tuple(int(v_ * 0.6) for v_ in col)) + (255,), width=2)
     arr = np.array(lay).astype(np.float32); f = 0.82 + 0.36 * BGL; arr[..., :3] = np.clip(arr[..., :3] * f[..., None], 0, 255); lay = Image.fromarray(arr.astype(np.uint8))
     im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(3 * k))); return Image.alpha_composite(im, lay)
-RED, BLUE = (168, 52, 42), (72, 102, 156)
-# Union (BLUE = Custer's cavalry) on the stage road below the station and on the field west of the trains
-for (x, y, c, r) in [(330, 498, 4, 2), (470, 486, 4, 2), (610, 474, 4, 2), (750, 460, 4, 2), (40, 418, 4, 2), (190, 396, 4, 2)]:
-    im = formation(im, (x, y), BLUE, c, r, ang=-0.12)
-# Confederate (RED) Lee's train guard + artillery park around the trains and depot
-for (x, y, c, r) in [(60, 262, 5, 3), (190, 290, 5, 3), (230, 345, 5, 3), (385, 352, 4, 3), (640, 352, 5, 3), (600, 285, 4, 2), (720, 255, 4, 3)]:
-    im = formation(im, (x, y), RED, c, r, ang=-0.12)
+RED, BLUE = (150, 18, 32), (46, 86, 170); RED_OL, BLUE_OL = (246, 214, 204), (16, 26, 60)
+# Union (BLUE = Custer's cavalry): two lines in the field on the left + a dense column on the stage road
+for (x, y, c, r, an) in [(20, 432, 4, 2, -0.1), (425, 484, 4, 2, -0.2)]:
+    im = formation(im, (x, y), BLUE, c, r, ang=an, ol=BLUE_OL)
+# Confederate (RED) Lee's train guard along the rail and around the trains and depot
+for (x, y, c, r, an) in [(20, 262, 3, 2, 0.0), (490, 298, 4, 2, 0.33), (690, 322, 3, 2, 0.35)]:
+    im = formation(im, (x, y), RED, c, r, ang=an, ol=RED_OL)
 # battle smoke where the arrow meets the trains
 sm = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd_ = ImageDraw.Draw(sm)
-for (x, y, r_) in [(560, 372, 46), (470, 345, 40), (620, 330, 36), (360, 395, 36)]:
+for (x, y, r_) in [(600, 400, 40), (500, 392, 34), (420, 395, 30)]:
     sd_.ellipse([x - r_ * 1.5, y - r_ * 0.8, x + r_ * 1.5, y + r_ * 0.8], fill=(205, 198, 186, 85))
 im = Image.alpha_composite(im, sm.filter(ImageFilter.GaussianBlur(14)))
 # ---------- wide grungy white sweep arrow (from behind the band, up and into the swamp) ----------
@@ -57,7 +57,7 @@ def grunge_arrow(im, pts, w0, w1):
     col = Image.composite(Image.new("RGBA", im.size, (214, 206, 190, 255)), Image.new("RGBA", im.size, (246, 242, 232, 255)), tex.point(lambda v: 255 if v < 70 else 0))
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.paste(Image.new("RGBA", im.size, (0, 0, 0, 140)), (5, 8), m); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(6)))
     out = im.copy(); out.paste(col, (0, 0), m.filter(ImageFilter.GaussianBlur(0.8))); return out
-im = grunge_arrow(im, [(180, 575), (250, 450), (420, 470), (560, 330)], 30, 66)
+im = grunge_arrow(im, [(205, 455), (300, 340), (540, 330), (860, 540)], 26, 52)
 # ---------- torn parchment place tags ----------
 def parchment(im, xy, lines, size=30):
     f = ImageFont.truetype(SERB, size); d0 = ImageDraw.Draw(im); w = max(d0.textlength(l, font=f) for l in lines); h = len(lines) * (size + 6)
@@ -70,11 +70,11 @@ def parchment(im, xy, lines, size=30):
     out = im.copy(); out.paste(paper, (0, 0), m); d = ImageDraw.Draw(out)
     for i, l in enumerate(lines): d.text((x + pw / 2, y + 11 + i * (size + 6)), l, font=f, fill=(40, 28, 16), anchor="ma")
     return out
-im = parchment(im, (200, 70), ["LEE'S TRAINS"], 26); im = parchment(im, (665, 392), ["THE ROAD WEST"], 24)
+im = parchment(im, (60, 52), ["LEE'S TRAINS"], 34); im = parchment(im, (470, 52), ["LEE'S ROAD WEST"], 34)
 # ---------- big sepia portrait right, on dark ----------
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 nz = np.array(Image.effect_noise((W, H), 80).convert("L").filter(ImageFilter.GaussianBlur(40))).astype(np.float32)
-xb = 900 - 90 * yy / H + (nz - 128) * 1.4            # diagonal, smoke-textured boundary (900 at the top, 810 at the bottom)
+xb = 835 - 90 * yy / H + (nz - 128) * 1.4            # diagonal, smoke-textured boundary (900 at the top, 810 at the bottom)
 t = np.clip((xx - xb) / 300.0, 0, 1); t = t * t * (3 - 2 * t)
 pan = np.zeros((H, W, 4), np.uint8); pan[..., 0], pan[..., 1], pan[..., 2] = 18, 14, 10; pan[..., 3] = (235 * t).astype(np.uint8)
 im = Image.alpha_composite(im, Image.fromarray(pan))
@@ -84,8 +84,8 @@ a = np.array(src.split()[3]); a = cv2.erode(a, np.ones((15, 15), np.uint8), 1); 
 g = ImageEnhance.Contrast(ImageOps.grayscale(src.convert("RGB"))).enhance(1.25)
 sep = ImageOps.colorize(g, black=(26, 18, 12), mid=(140, 108, 78), white=(244, 230, 204)).convert("RGBA"); sep.putalpha(Image.fromarray(a))
 sep = sep.transpose(Image.FLIP_LEFT_RIGHT)   # the photo faces right; here he faces the action on the left
-s_ = 0.55; sep = sep.resize((int(sep.width * s_), int(sep.height * s_)), Image.LANCZOS)
-x0, y0 = 440, 95
+s_ = 0.50; sep = sep.resize((int(sep.width * s_), int(sep.height * s_)), Image.LANCZOS)
+x0, y0 = 410, 148
 shd = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sb = Image.new("RGBA", sep.size, (0, 0, 0, 255)); sb.putalpha(sep.split()[3].point(lambda v: int(v * 0.7))); shd.alpha_composite(sb, (x0 - 14, y0 + 8))
 im = Image.alpha_composite(im, shd.filter(ImageFilter.GaussianBlur(14)))
 im.alpha_composite(sep, (x0, y0))

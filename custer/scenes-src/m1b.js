@@ -23,7 +23,7 @@ const T_ONE = at(P, "one o'clock"), T_RUM = at(P, "the Rummel farm"), T_CPUT = a
   T_FELL = at(P, "they fell back"), T_VA = at(P, "Stuart's mounted Virginians");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.2 });
-camera([[0, 1796, 632, 2.9], [T_FENCE, 1794, 636, 3.0], [T_HELD, 1798, 636, 3.05, "power2.inOut"], [T_BATT - 0.2, 1805, 628, 2.75, "power2.inOut"],
+camera([[0, 1792, 600, 2.32], [1.7, 1796, 632, 2.9, "power2.inOut"], [T_FENCE, 1794, 636, 3.0], [T_HELD, 1798, 636, 3.05, "power2.inOut"], [T_BATT - 0.2, 1805, 628, 2.75, "power2.inOut"],
   [T_LOW, 1800, 632, 2.8], [END, 1796, 640, 2.95, "power2.inOut"]]);
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");
@@ -38,24 +38,41 @@ const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.
   BW.musketVolley(pts, t0, span, n, oo); };
 // plaque, the watch, THE ARMIES
 BW.dateNow("JULY 1863");
+// cut continuity (audit): the watch (11:00) and THE ARMIES are on screen at frame 0, as m1a ends
+BW.time(0, { hands: "11:00", header: "JULY 1863" });
+{ const pc = BW.O.root.querySelector(".pclock"); let w = BW.O.root.querySelector(".hh"); while (w.parentElement !== pc.parentElement) w = w.parentElement;
+  [pc, w].forEach((el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, y: 0 }); }); }
 BW.time(T_ONE + 0.05, { hands: "13:00", header: "JULY 1863" }); SFX("tick", T_ONE + 0.15);
-BW.legend(0.8, END + 1, [{ name: "Union", sub: "Custer's Michigan brigade", color: "#2c57b7" }, { name: "Confederates", sub: "Stuart's cavalry", color: "#bc2528" }]);
+BW.legend(0, END + 1, [{ name: "Union", sub: "Gregg + Custer", color: "#2c57b7" }, { name: "Confederates", sub: "Stuart's cavalry", color: "#bc2528" }]);
+{ const lg = BW.O.root.querySelector(".legend"); tl.getTweensOf(lg).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(lg, { autoAlpha: 1, y: 0 }); }
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0: red dismounted boxes at the barn, the blue dismounted line south of it, the two batteries
 const RB = [["r1", [1744, 604]], ["r2", [1788, 616]], ["r3", [1832, 606]]];
-RB.forEach(([id, p], i) => { UNIT(id, "british", p, "cavalry", { ech: "II" }); B.move(id, 0.3 + i * 0.3, 3, p[0], p[1] + 4); });
-const BL = [["b1", [1742, 668]], ["b2", [1790, 676]], ["b3", [1838, 686]]];
-BL.forEach(([id, p], i) => { UNIT(id, "allies", p, "cavalry", { ech: "II", name: i === 1 ? "5TH MICHIGAN" : "", nameAt: T_5TH + 0.05 }); B.move(id, 0.5 + i * 0.3, 3, p[0], p[1] - 4); });
+// cut continuity (audit): frame 0 = m1a's last frame (Stuart's four boxes on Cress Ridge, dimmed in the woods; Custer's four + Gregg's two by
+// the Hanover Road; the three banners); over "At about one o'clock" the camera comes in and the boxes move to the Rummel fight
+const R0 = { r3: [1838, 500], r2: [1784, 488], r1: [1730, 478] }, B0 = { b3: [1812, 758], b2: [1758, 748], b1: [1704, 738] };
+RB.forEach(([id, p], i) => { UNIT(id, "british", R0[id], "cavalry", { ech: "II" }); gsap.set(BLK(id), { filter: "brightness(.72) saturate(.7)" });
+  tl.to(BLK(id), { filter: "brightness(1) saturate(1)", duration: 1.0 }, 0.3 + i * 0.1);
+  march(id, [R0[id], [(R0[id][0] + p[0]) / 2, (R0[id][1] + p[1]) / 2 + 10], p], 0.15 + i * 0.12, 1.7, { dustSize: 18, dustOp: 0.3, trail: false });
+  B.move(id, 2.2 + i * 0.3, 3, p[0], p[1] + 4); });
+UNIT("s4", "british", [1676, 466], "cavalry", { ech: "X" }); gsap.set(BLK("s4"), { filter: "brightness(.72) saturate(.7)" }); hideU(["s4"], 0.5);
+[["c4", [1650, 726]], ["g1", [1882, 772]], ["g2", [1898, 836]]].forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech: "X" })); hideU(["c4", "g1", "g2"], 0.5);
+const BL = [["b1", [1742, 640]], ["b2", [1790, 650]], ["b3", [1838, 644]]];   // audit: ~80-90 screen px from the barn boxes (r22 volley geometry: short burst band)
+BL.forEach(([id, p], i) => { UNIT(id, "allies", B0[id], "cavalry", { ech: "II", name: i === 1 ? "5TH MICHIGAN" : "", nameAt: T_5TH + 0.05 });
+  march(id, [B0[id], p], 0.2 + i * 0.12, 1.6, { dustSize: 16, dustOp: 0.3, trail: false }); B.move(id, 2.2 + i * 0.3, 3, p[0], p[1] - 4); });
+BANNER("stuart", "Jeb Stuart", "gb", "r3", 0, { side: "se", until: 0.9 });
+BANNER("gregg", "David Gregg", "us", "g1", 0, { side: "ne", until: 0.9 });
+BANNER("custer", "George A. Custer", "us", "b2", 0, { side: "nw", until: 0.9 });
 const BPOS = Object.fromEntries(BL.map(([id, p]) => [id, [p[0], p[1] - 4]])), RPOS = Object.fromEntries(RB.map(([id, p]) => [id, [p[0], p[1] + 4]]));
-UNIT("gb", "allies", [1896, 734], "artillery", { ech: "" });
-UNIT("gr", "british", [1846, 530], "artillery", { ech: "" });
+UNIT("gb", "allies", [1896, 734], "artillery", { ech: "", t: 1.2 });
+UNIT("gr", "british", [1846, 530], "artillery", { ech: "", t: 1.3 });
 PLACE_LABEL("Rummel farm", [1785, 594], T_RUM + 0.05, { dx: 0, dy: -62, size: 24 });
 // "Custer put his men on foot": his banner beside the line (east, off the action)
 const CUS = BANNER("custer", "George A. Custer", "us", "b3", T_CPUT + 0.05, { side: "se" });
 // "behind the fences": the fence line (ink), then the first volley in the pause after it
-{ const pts = []; for (let x = 1716; x <= 1866; x += 10) pts.push([x, 656 + (x - 1716) * 0.12]); inkTrace(pts, T_FENCE + 0.1, T_FENCE + 3.2, 2.4).setAttribute("stroke", "#efe3c8"); }
+{ const pts = []; for (let x = 1716; x <= 1866; x += 10) pts.push([x, 629 + (x - 1716) * 0.01]); inkTrace(pts, T_FENCE + 0.1, T_FENCE + 3.2, 2.4).setAttribute("stroke", "#efe3c8"); }
 const BF = () => BL.map(([id]) => BPOS[id]), RF = () => RB.map(([id]) => RPOS[id]);
-const V1 = 6.45, V2 = 12.62, VR = 13.0, V3 = 15.32, VR2 = 19.92;
+const V1 = 6.45, V2 = 12.65, VR = 13.0, V3 = 15.40, VR2 = 19.92;   // audit: onsets inside the measured pauses 12.62-13.32, 15.36-15.81
 VFRONT(BF(), [1788, 610], V1, { seed: 131, shake: ["r1", "r2", "r3"] });
 B.caption("SPENCER REPEATERS · 7 SHOTS WITHOUT RELOADING", T_SPEN + 0.05, T_SPEN + 3.4);
 VFRONT(BF(), [1788, 610], V2, { seed: 132, shake: ["r1", "r2", "r3"], span: 0.22 });
@@ -72,11 +89,12 @@ PULSE(BLK("gr"), T_SG + 0.1); PULSE(BLK("gr"), T_SG + 0.8);
 VFRONT(RF(), [1790, 676], VR2, { seed: 232, span: 0.22 });
 BL.forEach(([id], i) => BW.hit(id, VR2 + 0.35 + i * 0.08, { from: RPOS.r2, at: BPOS[id], loss: 0.06, marks: 1, until: END }));
 // "ammunition ran low, they fell back": the blue line pulls back south toward the guns
-BL.forEach(([id], i) => march(id, [BPOS[id], [BPOS[id][0] + 14, BPOS[id][1] + 54]], T_LOW + 0.5 + i * 0.12, 2.2, { dustSize: 14, dustOp: 0.25, trail: false }));
+const BBACK = { b1: [1756, 718], b2: [1804, 726], b3: [1852, 736] };   // = m1c frame 0
+BL.forEach(([id], i) => march(id, [BPOS[id], BBACK[id]], T_LOW + 0.5 + i * 0.12, 2.2, { dustSize: 14, dustOp: 0.25, trail: false }));
 // "Stuart's mounted Virginians charged after them": the red mounted box comes down off the ridge east of the barn (dust)
 UNIT("va", "british", [1800, 530], "cavalry", { ech: "II", t: T_FELL + 0.2, name: "1ST VIRGINIA", nameAt: T_VA + 0.4 });
 march("va", [[1800, 530], [1850, 560], [1868, 612], [1856, 640], [1840, 662]], T_VA + 0.15, END - T_VA - 0.1, { dustSize: 24, dustOp: 0.45, trail: false });
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26], { show: true });
 // ---------------------------------------------------------------------------------------------------------------------------------
-BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 3.0, wind: [30, -30] }) });
+BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 2.92, wind: [30, -30] }) });
 }

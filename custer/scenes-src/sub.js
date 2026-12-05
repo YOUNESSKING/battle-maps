@@ -24,7 +24,8 @@ camera([[0, 1540, 420, 1.02], [T_SEPT - 0.4, 1470, 450, 1.1], [T_WIN + 0.6, 1385
   [T_SHER - 0.2, 1392, 512, 1.82], [T_VALLEY + 1.4, 1270, 620, 1.3, "power2.inOut"], [T_LOST + 0.6, 1290, 600, 1.42, "power2.inOut"], [END, 1294, 596, 1.45]]);
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 BW.dateNow("JULY 1863");
-B.date("SEPT. 1864", T_SEPT + 0.05)   // "SEPTEMBER 1864" overflows the year-only plaque field; SFX("tick", T_SEPT + 0.15);
+B.date("SEPT. 1864", T_SEPT + 0.05);   // "SEPTEMBER 1864" overflows the year-only plaque field
+SFX("tick", T_SEPT + 0.15);   // audit: the tick was commented out by the line above
 BW.legend(T_SHER + 1.0, END + 1, [{ name: "Union", sub: "Sheridan + Custer", color: "#2c57b7" }, { name: "Confederates", sub: "Early's army", color: "#bc2528" }]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "After Gettysburg": label; the Michigan box rides south (frame 0: on screen at Gettysburg)
