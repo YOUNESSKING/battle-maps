@@ -1,14 +1,12 @@
 """River centre-lines for the carved river names (RIVER(...) in the kit): chains the fetched segments of each story river into one ordered
 polyline (longest chain), resampled to ~60 points -> kit/data/river_lines.json (read by places.py RIVER_LINES).
-usage (from marion/): python3 kit/river_lines.py   (after kit/fetch_rivers.py for the maps below)"""
+usage (from custer/): python3 kit/river_lines.py   (after kit/fetch_rivers.py for the maps below)"""
 import json, math
-SRC = {   # key: (rivers_<map>.json, name, keep box lat0, lat1, lon0, lon1)
-    "santee": ("lowcountry", "Santee 1780", 33.0, 33.9, -80.75, -79.30), "congaree": ("congaree", "Congaree 1780", 33.6, 34.1, -81.2, -80.55),
-    "wateree": ("congaree", "Wateree 1780", 33.7, 34.3, -81.0, -80.5), "pee_dee": ("lowcountry", "Great Pee Dee River", 33.3, 34.6, -80.2, -79.0),
-    "black_river": ("blackriver", "Black River", 33.40, 34.0, -80.40, -79.50), "lynches_creek": ("lowcountry", "Lynches River", 33.8, 34.6, -80.6, -79.3),
-    "black_mingo": ("blackmingo", "Black Mingo Creek", 33.5, 33.8, -79.8, -79.3), "edisto": ("edisto", "Edisto River", 32.6, 33.1, -80.7, -80.2),
-    "wateree_low": ("lowcountry", "Wateree 1780", 33.7, 34.7, -81.0, -80.5), "cooper": ("lowcountry", "Cooper River", 32.75, 33.25, -80.05, -79.85),
-    "ashley": ("lowcountry", "Ashley River", 32.75, 33.1, -80.3, -79.9), "pocotaligo": ("blackriver", "Pocotaligo River", 33.6, 33.95, -80.4, -79.9),
+SRC = {   # key: (rivers_<map>.json, name, keep box lat0, lat1, lon0, lon1)   (Custer #23)
+    "cedar_creek": ("cedar", "Cedar Creek", 38.97, 39.10, -78.45, -78.25), "north_fork": ("cedar", "North Fork Shenandoah River", 38.90, 39.05, -78.50, -78.15),
+    "little_bighorn": ("lbh", "Little Bighorn River", 45.45, 45.62, -107.50, -107.30), "rock_creek": ("gettys", "Rock Creek", 39.75, 39.88, -77.25, -77.17),
+    "appomattox": ("appo", "Appomattox River", 37.33, 37.42, -78.90, -78.70), "potomac": ("east", "Potomac River", 38.2, 39.7, -78.5, -76.9),
+    "shenandoah": ("east", "North Fork Shenandoah River", 38.5, 39.1, -78.9, -78.1), "james": ("east", "James River", 37.3, 37.8, -79.2, -77.2),
 }
 D = lambda a, b: math.hypot(a[0] - b[0], (a[1] - b[1]) * 0.83)
 out = {}

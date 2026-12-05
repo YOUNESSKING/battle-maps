@@ -1,0 +1,82 @@
+// coordinator (pilot v2 gate): every volley opens with ONE shot on a frame start, the ripple follows 2 frames later. The locked engine draws a
+// priming-pan spark 2 frames before each shot; with a dense ripple the 2nd shot's pan lit the frame before the 1st flash (flash-sync gate).
+{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001;
+    BW.musketShot(pts[0], f0, o.aim ? { aim: o.aim(pts[0][0], pts[0][1]) } : {}); return _mv(pts, f0 + 2 / 30, span, Math.max(1, n - 1), o); }; }
+// M1B (m1-3), Custer #23, MOVE 1 THE COUNTERCHARGE: the dismounted fight at the Rummel farm, ~1 PM 3 July 1863. Style W borrow look (lock v2 = r22).
+// Build (from custer/): python3 kit/build_scene.py m1b gettys m1-3 m1-3 --borrow
+// FACTS (FACT_NOTES): ~1 PM fight at the Rummel farm, dismounted Michigan men behind fences; Spencer repeaters (5th Michigan + two companies of
+//   the 6th -> "most of the 5th Michigan"), 7 shots; Jenkins's dismounted men at the barn; Pennington's battery vs Stuart's guns (Breathed on
+//   Cress Ridge, GEO ecf/breathed_battery 1812,523); ammunition ran low, they fell back, the 1st Virginia charged mounted.
+// gettys map px: Rummel barn 1785,594; Cress Ridge 1805,493; 1st NJ (west end of the Union line) 1791,647; Michigan monument 1845,687.
+// m1-3 (close, s 3.0): frame 0 = red dismounted boxes at the barn, the blue line (dismounted) south of it, the two batteries quiet.
+//   "one o'clock": the watch 1:00; "the Rummel farm": label; "Custer put his men on foot": his banner; "behind the fences": an ink trace along the
+//   fence line, the first carbine volley (in the pause after "fences,"); "5th Michigan": tag; "Spencer repeating rifles": caption; volley 2 + the
+//   red answer in the pause after "reloading."; "held off the Confederates at the barn": volley 3, the red boxes hit; "Custer's own battery
+//   duelled": the blue gun box pulses (no firing: one smoke preset per scene = musket), "Stuart's guns up on the ridge": the red gun pulses;
+//   "ammunition ran low": the blue line pulls back south; "Stuart's mounted Virginians charged": the red mounted box comes down off the ridge (dust).
+// Volley onsets in the voice pauses (silencedetect on voice.wav, scene s): 3.36-4.08, 6.40-6.80, 12.59-13.32, 15.28-15.81, 19.87-20.44.
+{
+const P = "m1-3";
+const T_ONE = at(P, "one o'clock"), T_RUM = at(P, "the Rummel farm"), T_CPUT = at(P, "Custer put his men"), T_FENCE = at(P, "behind the fences"),
+  T_5TH = at(P, "5th Michigan"), T_SPEN = at(P, "Spencer repeating rifles"), T_SEVEN = at(P, "seven shots"), T_HELD = at(P, "They held off"),
+  T_BARN = at(P, "at the barn"), T_BATT = at(P, "Custer's own battery"), T_SG = at(P, "Stuart's guns"), T_LOW = at(P, "ammunition ran low"),
+  T_FELL = at(P, "they fell back"), T_VA = at(P, "Stuart's mounted Virginians");
+// ---------------------------------------------------------------------------------------------------------------------------------
+LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.2 });
+camera([[0, 1796, 632, 2.9], [T_FENCE, 1794, 636, 3.0], [T_HELD, 1798, 636, 3.05, "power2.inOut"], [T_BATT - 0.2, 1805, 628, 2.75, "power2.inOut"],
+  [T_LOW, 1800, 632, 2.8], [END, 1796, 640, 2.95, "power2.inOut"]]);
+const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
+const BLK = (id) => B.units[id].el.querySelector(".blk");
+// VOLLEY FRONT (Longstreet pattern): the shots run along the WHOLE front of the firing boxes (muzzle edges, out to the outer box edges)
+const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.length, c = boxes.reduce((a, p) => [a[0] + p[0] / m, a[1] + p[1] / m], [0, 0]);
+  const l = Math.hypot(foe[0] - c[0], foe[1] - c[1]) || 1, d = [(foe[0] - c[0]) / l, (foe[1] - c[1]) / l], q = [-d[1], d[0]], e = 26 / s;
+  const pts = boxes.slice().sort((a, b) => a[0] * q[0] + a[1] * q[1] - b[0] * q[0] - b[1] * q[1]).map((p) => [p[0] + d[0] * 22 / s, p[1] + d[1] * 22 / s]);
+  const a = pts[0], b = pts[pts.length - 1]; pts.splice(0, 1, [a[0] - q[0] * e, a[1] - q[1] * e]);
+  if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
+  let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const n = Math.max(8, Math.min(22, Math.round(18 * L * s / 320))), span = o.span ?? Math.max(0.2, n / 70); const { span: _sp, ...oo } = o;
+  BW.musketVolley(pts, t0, span, n, oo); };
+// plaque, the watch, THE ARMIES
+BW.dateNow("JULY 1863");
+BW.time(T_ONE + 0.05, { hands: "13:00", header: "JULY 1863" }); SFX("tick", T_ONE + 0.15);
+BW.legend(0.8, END + 1, [{ name: "Union", sub: "Custer's Michigan brigade", color: "#2c57b7" }, { name: "Confederates", sub: "Stuart's cavalry", color: "#bc2528" }]);
+// ---------------------------------------------------------------------------------------------------------------------------------
+// frame 0: red dismounted boxes at the barn, the blue dismounted line south of it, the two batteries
+const RB = [["r1", [1744, 604]], ["r2", [1788, 616]], ["r3", [1832, 606]]];
+RB.forEach(([id, p], i) => { UNIT(id, "british", p, "cavalry", { ech: "II" }); B.move(id, 0.3 + i * 0.3, 3, p[0], p[1] + 4); });
+const BL = [["b1", [1742, 668]], ["b2", [1790, 676]], ["b3", [1838, 686]]];
+BL.forEach(([id, p], i) => { UNIT(id, "allies", p, "cavalry", { ech: "II", name: i === 1 ? "5TH MICHIGAN" : "", nameAt: T_5TH + 0.05 }); B.move(id, 0.5 + i * 0.3, 3, p[0], p[1] - 4); });
+const BPOS = Object.fromEntries(BL.map(([id, p]) => [id, [p[0], p[1] - 4]])), RPOS = Object.fromEntries(RB.map(([id, p]) => [id, [p[0], p[1] + 4]]));
+UNIT("gb", "allies", [1896, 734], "artillery", { ech: "" });
+UNIT("gr", "british", [1846, 530], "artillery", { ech: "" });
+PLACE_LABEL("Rummel farm", [1785, 594], T_RUM + 0.05, { dx: 0, dy: -62, size: 24 });
+// "Custer put his men on foot": his banner beside the line (east, off the action)
+const CUS = BANNER("custer", "George A. Custer", "us", "b3", T_CPUT + 0.05, { side: "se" });
+// "behind the fences": the fence line (ink), then the first volley in the pause after it
+{ const pts = []; for (let x = 1716; x <= 1866; x += 10) pts.push([x, 656 + (x - 1716) * 0.12]); inkTrace(pts, T_FENCE + 0.1, T_FENCE + 3.2, 2.4).setAttribute("stroke", "#efe3c8"); }
+const BF = () => BL.map(([id]) => BPOS[id]), RF = () => RB.map(([id]) => RPOS[id]);
+const V1 = 6.45, V2 = 12.62, VR = 13.0, V3 = 15.32, VR2 = 19.92;
+VFRONT(BF(), [1788, 610], V1, { seed: 131, shake: ["r1", "r2", "r3"] });
+B.caption("SPENCER REPEATERS · 7 SHOTS WITHOUT RELOADING", T_SPEN + 0.05, T_SPEN + 3.4);
+VFRONT(BF(), [1788, 610], V2, { seed: 132, shake: ["r1", "r2", "r3"], span: 0.22 });
+VFRONT(RF(), [1790, 676], VR, { seed: 231, span: 0.2 });
+RB.forEach(([id], i) => BW.hit(id, V2 + 0.35 + i * 0.08, { from: BPOS.b2, at: RPOS[id], loss: 0.1, marks: 2, until: END }));
+// "They held off the Confederates at the barn": volley 3, the red boxes are hit again and hold at the barn
+VFRONT(BF(), [1788, 610], V3, { seed: 133, shake: ["r1", "r2", "r3"] });
+RB.forEach(([id], i) => BW.hit(id, V3 + 0.35 + i * 0.08, { from: BPOS.b2, at: RPOS[id], loss: 0.12, marks: 2, shaken: i === 1, until: END }));
+focus([1788, 612], 80, T_BARN + 0.05, T_BATT - 0.2);
+// the gun duel (named, not fired: one smoke preset per scene = musket)
+PULSE(BLK("gb"), T_BATT + 0.2); PULSE(BLK("gb"), T_BATT + 0.9);
+PULSE(BLK("gr"), T_SG + 0.1); PULSE(BLK("gr"), T_SG + 0.8);
+// the red boxes answer once more as the blue fire slackens
+VFRONT(RF(), [1790, 676], VR2, { seed: 232, span: 0.22 });
+BL.forEach(([id], i) => BW.hit(id, VR2 + 0.35 + i * 0.08, { from: RPOS.r2, at: BPOS[id], loss: 0.06, marks: 1, until: END }));
+// "ammunition ran low, they fell back": the blue line pulls back south toward the guns
+BL.forEach(([id], i) => march(id, [BPOS[id], [BPOS[id][0] + 14, BPOS[id][1] + 54]], T_LOW + 0.5 + i * 0.12, 2.2, { dustSize: 14, dustOp: 0.25, trail: false }));
+// "Stuart's mounted Virginians charged after them": the red mounted box comes down off the ridge east of the barn (dust)
+UNIT("va", "british", [1800, 530], "cavalry", { ech: "II", t: T_FELL + 0.2, name: "1ST VIRGINIA", nameAt: T_VA + 0.4 });
+march("va", [[1800, 530], [1850, 560], [1868, 612], [1856, 640], [1840, 662]], T_VA + 0.15, END - T_VA - 0.1, { dustSize: 24, dustOp: 0.45, trail: false });
+if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26], { show: true });
+// ---------------------------------------------------------------------------------------------------------------------------------
+BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 3.0, wind: [30, -30] }) });
+}

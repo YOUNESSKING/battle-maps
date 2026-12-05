@@ -4,8 +4,8 @@ gb_flag_1606.png (= the Confederate battle flag). For later scenes this swaps th
 file is never touched). Run after every build_scene.py of these scenes.
 usage (from custer/): python3 tools/flag_dates.py [scene ...]   (default: every 1864-76 scene)"""
 import os, shutil, sys
-LATE = ["sub", "m2a", "m2b", "m2b2", "m2c", "m3a", "m3b", "m3c", "end-a"]
-F37 = {"end", "end-b"}
+LATE = ["sub", "m2a", "m2b", "m2b2", "m2c", "m3a", "m3b", "m3c"]
+F37 = {"end"}
 for s in (sys.argv[1:] or LATE + sorted(F37)):
     f = f"scenes/{s}/assets/media/us_flag_13star.png"
     if not os.path.exists(f): print("missing", f); continue

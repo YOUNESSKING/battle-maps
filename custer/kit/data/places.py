@@ -37,12 +37,12 @@ G_RR_NC = [BALT, (39.6000, -76.6800), (39.8600, -76.7300), YORK]
 # the field: OSM lines (GEO.json), extended to the map edges / junctions (no dead ends)
 E_HANOVER = L("ecf/hanover_road", [(39.8144, -77.1497), (39.8310, -77.2268)])
 E_HANOVER[:] = [(39.8000, -77.0700)] + E_HANOVER if E_HANOVER[0][1] > E_HANOVER[-1][1] else E_HANOVER + [(39.8000, -77.0700)]
-E_LOWDUTCH = L("ecf/low_dutch_road", [(39.8169, -77.1657), (39.8468, -77.1460)]) + [(39.8700, -77.1200)]
+E_LOWDUTCH = [(39.7860, -77.1800), (39.8000, -77.1720)] + L("ecf/low_dutch_road", [(39.8169, -77.1657), (39.8468, -77.1460)]) + [(39.8700, -77.1200), (39.8950, -77.0950)]
 E_LANE = L("ecf/gregg_avenue") + L("ecf/confederate_cavalry_avenue")[1:] + [(39.8500, -77.1650), (39.8650, -77.1500)]          # the farm lane: Low Dutch Road -> the Rummel farm -> Cress Ridge
 E_BALTPIKE = [GBURG] + list(reversed(L("ecf/baltimore_pike"))) + [(39.7860, -77.1800), (39.7750, -77.1630), (39.7550, -77.1100)]
 E_YORK = L("ecf/york_pike") + [(39.8650, -77.1500), (39.8800, -77.1100)]
 E_EMMITS = [GBURG, (39.8150, -77.2420), (39.8000, -77.2520), (39.7800, -77.2650), (39.7600, -77.2800)]
-E_CHAMB = [GBURG, (39.8340, -77.2500), (39.8400, -77.2800), (39.8480, -77.3200)]
+E_CHAMB = [GBURG, (39.8340, -77.2500), (39.8400, -77.2800), (39.8480, -77.3200), (39.8560, -77.3600)]
 E_TANEY = [GBURG, (39.8100, -77.2320), (39.7900, -77.2330), (39.7600, -77.2250)]
 E_HARRIS = [GBURG, (39.8500, -77.2220), (39.8750, -77.2100), (39.8800, -77.1950)]
 E_RR = [GBURG, (39.8260, -77.2050), (39.8200, -77.1750), (39.8130, -77.1400), (39.8050, -77.1000)]
@@ -124,7 +124,7 @@ MAPS = {
                 ("Plum Run", 1.6, (39.70, 39.95, -77.35, -77.05)), ("White Run", 1.6, (39.70, 39.95, -77.35, -77.05)), ("Cress Run", 1.6, (39.70, 39.95, -77.35, -77.05))],
         creeks=0, swamp=None,
         towns={"gettysburg": ("Gettysburg", *GBURG, 30, True, "N", 1786), "rummel": ("Rummel farm", *RUMMEL, 5, False, "", 1840), "lott": ("Lott farm", *LOTT, 5, False, "", 1841),
-               "spangler": ("Spangler farm", *SPANG, 5, False, "", 1842), "reever": ("Reever farm", *REEVER, 5, False, "", 1843), "hunterstown": ("Hunterstown", *HUNTERS, 8, False, "", 1844)},
+               "spangler": ("Spangler farm", *SPANG, 5, False, "", 1842), "reever": ("Reever farm", *REEVER, 5, False, "", 1843)},
         roads=[("hanover", E_HANOVER), ("lowdutch", E_LOWDUTCH), ("lane", E_LANE), ("baltpike", E_BALTPIKE), ("york", E_YORK), ("emmits", E_EMMITS), ("chamb", E_CHAMB), ("taney", E_TANEY), ("harris", E_HARRIS)],
         rails=[("gburg", E_RR, "rail")],
         ferries=[], relief=[], mounds=[], keep=[(*RUMMEL, 700), (*JCT, 500), (*LOTT, 500), (39.8170, -77.2410, 900), (*CEMR, 500), (*GBURG, 600)],
@@ -133,7 +133,12 @@ MAPS = {
     "east": dict(
         s=0.8, ferry_scale=1.5, roads_k=1.4, label_k=1.1, meander_k=0.3,
         water=dict(blur=2.0, pier=1, chan=2, island=800, lake=8000),
-        nhd=[], rivers=[], creeks=0, swamp=None,
+        nhd=["Potomac River", "James River", "Rappahannock River", "Shenandoah River", "North Fork Shenandoah River", "South Fork Shenandoah River", "Appomattox River", "Susquehanna River", "Rapidan River", "Pamunkey River", "Mattaponi River", "York River"],
+        rivers=[("Potomac River", 3.0, (36.5, 40.6, -82.0, -73.5)), ("James River", 3.0, (36.5, 40.6, -82.0, -73.5)), ("Rappahannock River", 2.2, (36.5, 40.6, -82.0, -73.5)),
+                ("Shenandoah River", 2.0, (36.5, 40.6, -82.0, -73.5)), ("North Fork Shenandoah River", 1.6, (36.5, 40.6, -82.0, -73.5)), ("South Fork Shenandoah River", 1.6, (36.5, 40.6, -82.0, -73.5)),
+                ("Appomattox River", 1.8, (36.5, 40.6, -82.0, -73.5)), ("Susquehanna River", 3.0, (36.5, 40.6, -82.0, -73.5)), ("Rapidan River", 1.5, (36.5, 40.6, -82.0, -73.5)),
+                ("Pamunkey River", 1.6, (36.5, 40.6, -82.0, -73.5)), ("Mattaponi River", 1.5, (36.5, 40.6, -82.0, -73.5)), ("York River", 3.0, (36.5, 40.6, -82.0, -73.5))],
+        creeks=0, swamp=None,
         towns={"washington": ("Washington", *DC, 40, True, "N", 1790), "richmond": ("Richmond", *RICH, 32, True, "E", 1737), "baltimore": ("Baltimore", *BALT, 26, False, "", 1729),
                "gettysburg": ("Gettysburg", *GBURG, 12, False, "", 1786), "winchester": ("Winchester", *WINCH, 14, False, "", 1744), "petersburg": ("Petersburg", *PETE, 16, False, "", 1748),
                "lynchburg": ("Lynchburg", *LYNCH, 16, False, "", 1786), "fredericksburg": ("Fredericksburg", *FXB, 14, False, "", 1728), "harrisburg": ("Harrisburg", *HARRIS, 18, False, "", 1791),

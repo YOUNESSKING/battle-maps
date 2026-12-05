@@ -1,10 +1,10 @@
 {
- "m1-5": {
-  "from": "Within two weeks",
-  "to": "removed from command.",
+ "m1-6": {
+  "from": "He wrote that",
+  "to": "successful charge of cavalry.",
   "shots": [
    {
-    "photo": "assets/media/arch_pope_retreat.jpg",
+    "photo": "assets/media/arch_michigan_cav.jpg",
     "move": "left",
     "focus": [
      0.5,
@@ -12,16 +12,16 @@
     ],
     "depth": true,
     "frame": true,
-    "label": "POPE'S ARMY IN RETREAT \u00b7 SKETCHED BY A. WAUD, 1862"
+    "label": "6TH MICHIGAN CAVALRY CHARGING \u00b7 SKETCHED BY A. WAUD, JULY 1863"
    }
   ]
  },
  "m2-5": {
-  "from": "and the South's greatest victory",
-  "to": "victory there.",
+  "from": "Early's army was broken",
+  "to": "in the Valley.",
   "shots": [
    {
-    "photo": "assets/media/arch_lee_gordon_mill.jpg",
+    "photo": "assets/media/arch_cedar_creek.jpg",
     "move": "in",
     "focus": [
      0.5,
@@ -29,24 +29,24 @@
     ],
     "depth": true,
     "frame": true,
-    "label": "CHICKAMAUGA BATTLEFIELD \u00b7 1863"
+    "label": "SHERIDAN'S RIDE \u00b7 CEDAR CREEK, 19 OCTOBER 1864 \u00b7 A. WAUD"
    }
   ]
  },
- "m3-6": {
-  "from": "Longstreet survived.",
-  "to": "writing with his left hand,",
+ "m3-5": {
+  "from": "Sheridan later paid",
+  "to": "Custer's wife, Libbie.",
   "shots": [
    {
-    "photo": "assets/media/arch_longstreet_war.jpg",
+    "photo": "assets/media/arch_surrender_table.jpg",
     "move": "in",
     "focus": [
-     0.5,
-     0.42
+     0.62,
+     0.6
     ],
     "depth": true,
     "frame": true,
-    "label": "JAMES LONGSTREET"
+    "label": "THE McLEAN PARLOUR \u00b7 LEE SURRENDERS TO GRANT \u00b7 PERIOD PRINT"
    }
   ]
  }

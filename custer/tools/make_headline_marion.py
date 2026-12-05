@@ -1,11 +1,10 @@
-"""Designed newspaper / letter headline cards for the Longstreet video (no real masthead). -> assets/media/headline_<id>.jpg"""
+"""Designed newspaper / letter headline cards for the Custer video (no real masthead). -> assets/media/headline_<id>.jpg"""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy import ndimage
 SB = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"; SR = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
 CARDS = {
-    "split": ("VIRGINIA  \u00b7  AUGUST 1862", ["LEE SPLITS", "HIS ARMY IN TWO"], "Half of it marches around the enemy, to Manassas"),
-    "getty": ("GETTYSBURG, PENNSYLVANIA  \u00b7  JULY 1863", ["LEE CHOOSES", "TO ATTACK"], ""),
+    "boygeneral": ("GETTYSBURG, PENNSYLVANIA  \u00b7  JULY 1863", ["A GENERAL", "AT TWENTY-THREE"], "Four days in command of the Michigan cavalry"),
 }
 PW, PH = 2400, 1350
 for key, (top, lines, sub) in CARDS.items():

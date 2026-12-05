@@ -3,7 +3,7 @@
 field is the real map name, which is the GD.maps key the kit uses). No locked file changes. Run after bake (any time).
 usage (from custer/): python3 tools/map_slots.py"""
 import json, os
-SLOTS = {"lowcountry": "nva", "santee": "manassas", "blackriver": "wilderness", "blackmingo": "fredsburg", "congaree": "chicka", "edisto": "southeast"}
+SLOTS = {"lowcountry": "gwide", "santee": "gettys", "blackriver": "cedar", "blackmingo": "appo", "congaree": "lbh", "edisto": "east"}
 for slot, real in SLOTS.items():
     f = f"assets/{real}.json"
     if not os.path.exists(f): print("missing", real); continue

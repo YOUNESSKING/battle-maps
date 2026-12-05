@@ -1,0 +1,19 @@
+{
+ "name": "gwide",
+ "center": [
+  39.62,
+  -77.05
+ ],
+ "zoom": 11,
+ "origin_world_px": [
+  148491,
+  198394
+ ],
+ "size": [
+  2880,
+  1620
+ ],
+ "meters_per_px": 58.88,
+ "sea_below": 0.5,
+ "credit": "Terrain: Mapzen / AWS Terrain Tiles (open data)"
+}
