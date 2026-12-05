@@ -91,7 +91,8 @@ const RO = { ro1: [846, 942], ro2: [880, 992], ro3: [914, 1040] };
 Object.entries(RO).forEach(([id, p]) => UNIT(id, "british", p, "cavalry", { ech: "" }));
 const ROS = BANNER("rosser", "Thomas Rosser", "gb", "ro2", 0, { side: "sw", until: T_STAMP + 1.6 });
 const GUN = { gA: [1292, 1058], gB: [1200, 1112] };
-Object.entries(GUN).forEach(([id, p]) => { UNIT(id, "allies", p, "artillery", { ech: "" }); BW.captured(id, 0, 0.01); });
+const CAP0 = (id) => { BW.captured(id, 0, 0.01); [...B.units[id].el.querySelector(".blk").parentElement.children].slice(-2).forEach((d) => gsap.set(d, { opacity: 1 })); };   // audit: grey AT frame 0 (a 0-time tween renders its start value on frame 0)
+Object.entries(GUN).forEach(([id, p]) => { UNIT(id, "allies", p, "artillery", { ech: "" }); CAP0(id); });
 const RL = { k1: [1218, 952], g3: [1284, 936], g2: [1348, 924], g1: [1412, 912] };   // west (the Confederate left) -> east
 Object.entries(RL).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: "XX" }));
 const LO = { l1: [1232, 1120], l2: [1322, 1098], k2: [1266, 1094] };

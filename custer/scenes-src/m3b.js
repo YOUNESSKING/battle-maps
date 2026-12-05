@@ -119,7 +119,7 @@ BW.rout("g5", T_BROKE + 0.15, { dir: [1, -0.4], n: 4, seed: 51 }); BW.rout("g1",
 ["g2", "g3", "g4"].forEach((id, i) => { BW.hit(id, T_BROKE + 0.05 + i * 0.08, { from: FIN.c1, at: G[id], loss: 0.06, marks: 1, until: END + 1 }); BW.captured(id, T_TOOK + 0.1 + i * 0.15); });
 SFX("hit", T_TOOK + 0.3);
 // "took the guns, nearly a thousand prisoners": the card, the second part on its words (THE ARMIES steps out)
-{ const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:64px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">~25 GUNS<span class="wp" style="color:#c9b48a"> &#183; ~1,000 PRISONERS</span></div>`, "", 380, T_TOOK + 0.35, END - 0.2);
+{ const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:64px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">~25 GUNS<span class="wp" style="color:#c9b48a"> &#183; ~1,000 PRISONERS</span></div>`, "", 380, T_TOOK + 0.35, END - 0.6);   // audit: fully gone before the cut (m3c opens without it)
   GC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)";
   const w = GC.querySelector(".wp"); gsap.set(w, { autoAlpha: 0 }); tl.to(w, { autoAlpha: 1, duration: 0.35 }, T_1000 + 0.05); SFX("tick", T_1000 + 0.1); }
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32, 38, 44, 50], { show: true });

@@ -81,7 +81,8 @@ LIGHT("morning", T_DAWN + 0.05, 3.0, 0.4);
 const F0 = { c3: [1372, 940], c1: [1330, 924], c2: [1286, 866], c4: [1278, 806] };
 Object.entries(F0).forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech: "" }));
 const GG0 = { g2: [1314, 846], g3: [1334, 888], g4: [1376, 902] };
-Object.entries(GG0).forEach(([id, p]) => { UNIT(id, "british", p, "artillery", { ech: "" }); BW.captured(id, 0.001, 0.01); });
+const CAP0 = (id) => { BW.captured(id, 0, 0.01); [...B.units[id].el.querySelector(".blk").parentElement.children].slice(-2).forEach((d) => gsap.set(d, { opacity: 1 })); };   // audit: grey AT frame 0 (a 0-time tween renders its start value on frame 0)
+Object.entries(GG0).forEach(([id, p]) => { UNIT(id, "british", p, "artillery", { ech: "", ...(id === "g3" ? { name: "WALKER'S ARTILLERY", nameAt: 0 } : {}) }); CAP0(id); });
 hideU(Object.keys(GG0), T_PUSH + 1.2);
 const CUS = BANNER("custer", "George A. Custer", "us", "c1", 0, { side: "sw" });
 // "Then Custer pushed on, and stood his cavalry right across the stage road": up the station road, east along the stage road, a line across it

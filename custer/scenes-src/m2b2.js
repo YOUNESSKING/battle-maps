@@ -49,7 +49,8 @@ const RO = { ro1: [832, 952], ro2: [866, 1002], ro3: [900, 1050] };
 Object.entries(RO).forEach(([id, p]) => UNIT(id, "british", p, "cavalry", { ech: "" }));
 const ROS = BANNER("rosser", "Thomas Rosser", "gb", "ro2", 0, { side: "sw" });
 const GUN = { gA: [1292, 1058], gB: [1200, 1112] };
-Object.entries(GUN).forEach(([id, p]) => { UNIT(id, "allies", p, "artillery", { ech: "" }); BW.captured(id, 0, 0.01); });
+const CAP0 = (id) => { BW.captured(id, 0, 0.01); [...B.units[id].el.querySelector(".blk").parentElement.children].slice(-2).forEach((d) => gsap.set(d, { opacity: 1 })); };   // audit: grey AT frame 0 (a 0-time tween renders its start value on frame 0)
+Object.entries(GUN).forEach(([id, p]) => { UNIT(id, "allies", p, "artillery", { ech: "" }); CAP0(id); });
 const RL0 = { g1: [1402, 1032], g2: [1350, 1022], g3: [1310, 1008], k2: [1250, 1078], k1: [1196, 1062] };
 Object.entries(RL0).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: "XX" }));
 // ---------------------------------------------------------------------------------------------------------------------------------

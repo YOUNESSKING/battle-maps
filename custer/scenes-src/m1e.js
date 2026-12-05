@@ -44,7 +44,11 @@ BW.legend(0, T_UL - 0.4, [{ name: "Union", sub: "Gregg + Custer", color: "#2c57b
 // East Cavalry Field (m1d's end): the red column back on Cress Ridge, Stuart's banner; the Michigan boxes on the field held, Custer's banner
 [["k20", [1846, 524]], ["k21", [1790, 520]], ["k30", [1846, 566]], ["k31", [1790, 562]]].forEach(([id, p]) => UNIT(id, "british", p, "cavalry", { ech: "II" }));
 const STU = BANNER("stuart", "Jeb Stuart", "gb", [1768, 512], 0, { side: "west" });
-[["m1", [1834, 640]], ["b5", [1754, 702]], ["b7", [1804, 724]]].forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech: "II" }));
+[["m1", [1834, 640]], ["b5", [1754, 702]], ["b7", [1804, 724]]].forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech: "II", ...(id === "m1" ? { name: "1ST MICHIGAN", nameAt: 0 } : {}) }));
+// cut continuity (audit): m1d ends with the 1st Michigan tag and the blue hatching on the field held: both on at frame 0, they fade out
+{ const tg = B.units.m1.el.querySelector(".tag"); if (tg) tl.to(tg, { autoAlpha: 0, duration: 0.5 }, 0.5);
+  const hd = HATCH_LAYER([[[1748, 570], [1880, 566], [1912, 640], [1900, 702], [1760, 700], [1730, 640]]], "#2c57b7", 2, 9, 0.75);
+  tl.fromTo(hd, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.8, ease: "sine.inOut" }, 0.5); }
 UNIT("p1", "allies", [1896, 742], "artillery", { ech: "" });
 const CUS = BANNER("custer", "George A. Custer", "us", "m1", 0, { side: "se" });
 // tidy for the wide shot (boxes keep >= ~60 screen px at s 1.42): the rear red boxes close up onto the ridge, two Michigan boxes step back
