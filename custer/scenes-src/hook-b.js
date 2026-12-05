@@ -21,6 +21,8 @@
 //   3 "And at Appomattox, he would close the last road out for Robert E. Lee" (appo layer): blue cavalry rides up the LeGrand road into Appomattox
 //     Station, the red trains are captured, then the blue boxes line up across the stage road; stamp APPOMATTOX on its word; Lee's banner on his name
 //   gold title GEORGE ARMSTRONG CUSTER / THREE GREATEST TACTICAL MOVES on "These are George Armstrong Custer's three greatest tactical moves".
+// full-r1: the night field = hook-d's full-r1 end layout (2 x 4 column, flank lines outside it, Stuart's box on the ridge); the dark hold pushes in
+//   onto the "?" banner with a pulse on "died" and on "won" (critic B F4).
 // polish (pilot-2): the night field = hook-d's new end layout (column DV 30,90; three-box flank lines incl. Gregg's two boxes; Michigan boxes with
 //   the X); cut 1 also hides Gregg's boxes (only the charge and the column).
 {
@@ -45,9 +47,12 @@ const camKeys = () => { const ts = new Set(); for (let t = 0; t <= END + 1e-6; t
   SEGS.forEach((g) => { ts.add(g.t0); if (g.t0 > 0.003) ts.add(+(g.t0 - 0.002).toFixed(4)); ts.add(Math.min(END, g.t1)); });
   return [...ts].filter((t) => t >= 0 && t <= END).sort((a, b) => a - b).map((t) => [t, ...camAt(t), "none"]); };
 const T1 = T_STOP - 0.04, T2 = T_TURN - 0.04, T3 = T_APPO - 0.04, T4 = T_THESE;   // snap-cut times
-const CN0 = [1840, 630, 1.75], CN1 = [1855, 690, 2.0], CB1 = [1860, 715, 2.15];   // night field -> slow push onto the "?" banner (fix-1: f0 now at 1880,768)
+// full-r1 (critic B F4, 48.0-54.8 film s): the dark hold now MOVES: a gentle drift to the pause, then from "Everyone remembers" a slow push-in onto
+//   the "?" banner (1.85 -> 2.4) through "died" and "won" (each with a pulse of the banner, below), continuing into the name slam
+const CN0 = [1840, 630, 1.75], CNA = [1846, 655, 1.85], CN1 = [1858, 772, 2.4], CB1 = [1858, 776, 2.5];   // night field -> push onto the "?" banner (f0 at 1880,768, banner staked sw)
 const C1 = [1800, 640, 1.8], C2 = [1220, 960, 1.55], C3 = [1330, 900, 1.5];       // gettys / cedar / appo px
-seg(0, T_GAC - 0.2, CN0, CN1);
+seg(0, T_EVERY - 0.2, CN0, CNA);
+seg(T_EVERY - 0.18, T_GAC - 0.2, CNA, CN1, "sine.inOut");
 seg(T_GAC - 0.2, T1 - 0.05, CN1, CB1);
 const cseg = (t, c, until, d) => seg(t, until, c, [c[0] + d[0], c[1] + d[1], c[2] * d[2]], "sine.out");
 cseg(T1, C1, T2 - 0.05, [0, -30, 1.05]); cseg(T2, C2, T3 - 0.05, [-30, 10, 1.05]); cseg(T3, C3, END + 1, [-20, -30, 1.06]);
@@ -80,16 +85,18 @@ gsap.set(CUTB, { autoAlpha: 1 }); tl.to(CUTB, { autoAlpha: 0, duration: 0.35 }, 
 LIGHT("night", 0, 0.01, 0.85);
 const VIG = scr0(`<div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 62% at 50% 55%, rgba(6,8,16,0) 0%, rgba(6,8,16,.22) 50%, rgba(4,5,10,.66) 100%)"></div>`, "inset:0;");
 gsap.set(VIG, { autoAlpha: 1 }); tl.to(VIG, { autoAlpha: 0, duration: 0.4 }, T_GAC - 0.05);
-// fix-1: = hook-d's end layout (its staggered column of twos driven SSE at the gun, the gun at the east end of the line, f0 beside it)
-const DV = [30, 90], FORM = [[1811, 501], [1867, 539], [1884, 478], [1785, 454], [1862, 429], [1766, 401], [1839, 378]];
-const RN = FORM.map((p) => [p[0] + DV[0], p[1] + DV[1]]);
+// full-r1: = hook-d's NEW end layout: Stuart's box on Cress Ridge (r0) + the 2 x 4 column (r1..r8) advanced 175 px SSE along its axis, the six
+//   flank boxes outside both flanks, the gun, f0 in the column's path
+const H0 = [1840, 520], CU = [0.25, 0.97], CNV = [0.97, -0.25], SADV = 175;
+const SLOT = (k, j) => [H0[0] - k * 38 * CU[0] + j * 23 * CNV[0] + CU[0] * SADV, H0[1] - k * 38 * CU[1] + j * 23 * CNV[1] + CU[1] * SADV];
+const RN = [[1720, 470]]; for (let k = 0; k < 4; k++) for (const j of [-1, 1]) RN.push(SLOT(k, j));
 RN.forEach((p, i) => UNITF("r" + i, "british", p, "cavalry", { ech: "X", t: 0, until: T2 - 0.01 }));
 // cut 1 keeps its approved choreography: behind its black frame the column and the gun step to the pilot's cut-1 layout (RC)
 const RC = [[1790, 490], [1825, 548], [1862, 490], [1790, 432], [1862, 432], [1790, 374], [1862, 374]].map((p) => [p[0] + 20, p[1] + 175]);
 // polish (pilot-2): = hook-d's new end: the flank lines (Michigan boxes with the X, as every hook scene; Gregg's two boxes beside them)
-const MF = [[1750, 555], [1755, 500], [1950, 500], [1955, 555]];
+const MF = [[1761, 505], [1777, 565], [1911, 505], [1927, 565]];   // = hook-d's WL / EL (Michigan), Gregg's two below them
 MF.forEach((p, i) => UNITF("m" + i, "allies", p, "cavalry", { ech: "X", t: 0, until: T2 - 0.01 }));
-[[1757, 610], [1960, 612]].forEach((p, i) => UNITF("g" + i, "allies", p, "cavalry", { ech: "X", t: 0, until: T2 - 0.01 }));
+[[1792, 625], [1942, 625]].forEach((p, i) => UNITF("g" + i, "allies", p, "cavalry", { ech: "X", t: 0, until: T2 - 0.01 }));
 UNITF("gun", "allies", [1960, 735], "artillery", { ech: "", t: 0, until: T2 - 0.01 });
 const FR = [1880, 768];
 UNITF("f0", "allies", FR, "cavalry", { ech: "", t: 0, until: T2 - 0.01 });
@@ -97,7 +104,11 @@ UNITF("f0", "allies", FR, "cavalry", { ech: "", t: 0, until: T2 - 0.01 });
 { const st = scr0(stampHTML("LAST", "#f0e6c8", 72, -6), "left:0;right:0;top:420px;display:flex;justify-content:center;");
   slam(st, T_LAST - 0.03, { from: 2.2, shake: 3, until: T_FWD - 0.1 }); }
 // the "?" banner returns in the pause; "George Armstrong Custer": the reveal (BN.reveal) + the gold name slam; the field comes up to day
-const BAN = BANNER("custer", "George Armstrong Custer", "us", "f0", T_FWD + 0.25, { myst: T_GAC, mystName: "?", side: "west", pop: 1.4, bright: 1.18, until: T2 - 0.02 });
+const BAN = BANNER("custer", "George Armstrong Custer", "us", "f0", T_FWD + 0.25, { myst: T_GAC, mystName: "?", side: "sw", pop: 1.4, bright: 1.18, until: T2 - 0.02 });   // (sw = hook-d)
+// full-r1 (critic B F4): a pulse of the "?" banner on "died" and again on "won" (scale only; nothing new named, nothing of the Little Bighorn)
+const T_DIED = 6.42, T_WON = 9.12;   // voice.wav: "...how this man died." 4.77-6.83, "...how he won." 7.47-9.59 (critic B: ~50.2 / ~52.7 film s)
+[T_DIED, T_WON].forEach((tp) => { tl.to(BAN.firstElementChild, { scale: 1.16, duration: 0.22, ease: "power2.out" }, tp);
+  tl.to(BAN.firstElementChild, { scale: 1, duration: 0.6, ease: "sine.inOut" }, tp + 0.24); });
 LIGHT("day", T_GAC - 0.05, 0.6);
 SFX("hit", T_GAC + 0.05);
 const TG1 = T_GAC + 1.45;
@@ -112,6 +123,7 @@ cut(T1);
 BANNER("stuart", "Jeb Stuart", "gb", "r2", T_JEB, { side: "ne", pop: 1.3, bright: 1.1, until: T2 - 0.02 });
 const CH = [[1808, 792], [1740, 760], [1880, 790]], CHE = [[1830, 690], [1772, 668], [1890, 690]];
 RC.forEach((p, i) => B.move("r" + i, T1 - 0.02, 0.01, ...p)); B.move("gun", T1 - 0.02, 0.01, 1862, 752);
+["r7", "r8"].forEach((id) => tl.set(B.units[id].el, { autoAlpha: 0 }, T1 - 0.02));   // full-r1: the cut keeps its approved 7-box column
 ["f0", "m1", "m2"].forEach((id, i) => { B.move(id, T1 - 0.02, 0.01, ...CH[i]);
   march(id, [CH[i], CHE[i]], T1 + 0.25 + 0.05 * i, 1.1, { trail: false, dustSize: 26, dustOp: 0.45 }); });
 ["m0", "m3", "g0", "g1"].forEach((id) => tl.set(B.units[id].el, { autoAlpha: 0 }, T1 - 0.02));   // the cut: only the charge and the column

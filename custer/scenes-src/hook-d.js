@@ -44,14 +44,23 @@ LIVING({ clouds: 0.1 });
 const H0 = [1840, 520], CU = [0.25, 0.97], CN = [0.97, -0.25];          // = hook-c: head slot centre, column axis (SSE at the gun), file axis
 const SLOT = (k, j) => [H0[0] - k * 38 * CU[0] + j * 23 * CN[0], H0[1] - k * 38 * CU[1] + j * 23 * CN[1]];
 const R0E = [1720, 470];
-UNIT("r0", "british", R0E, "cavalry", { ech: "X" });
-BANNER("stuart", "Jeb Stuart", "gb", "r0", 0, { side: "west", pop: 1.3, bright: 1.1 });   // Stuart stays on Cress Ridge (Hampton + Fitz Lee led the charge)
+// full-r1 cut continuity: hook-c placed r0 / r1 / r2 at hook-a's cut-off spots and MOVED them (transform) onto R0E / their slots; the same three
+//   boxes here start on those spots + the same transform, so they rasterise on the same sub-pixels as hook-c's last frame
+const PRE = { r0: [1739.1, 493.6], q1w: [1812, 477.5], q0e: [1894.1, 494.5], m0: [1704.1, 697.5], m1: [1768, 689.5], m2: [1832, 697.6], m3: [1896.1, 705.3],
+  g0: [1744.4, 801.1], g1: [1871.9, 833.4] };   // (= hook-c's U0 cut-off spots: CUTOFF + the canonical spots)
+const UNITP = (id, p, o, side = "british") => { if (!PRE[id]) return UNIT(id, side, p, "cavalry", o); UNIT(id, side, PRE[id], "cavalry", o);
+  gsap.set(B.units[id].el, { x: p[0] - B.units[id].x, y: p[1] - B.units[id].y }); };
+UNITP("r0", R0E, { ech: "X" });
+{ const SB = BANNER("stuart", "Jeb Stuart", "gb", "r0", 0, { side: "west", pop: 1.3, bright: 1.1 });   // Stuart stays on Cress Ridge (Hampton + Fitz Lee led the charge)
+  // full-r1 cut continuity: the cloth sway carries on from hook-c's last frame (its banner was up from hook-c 0: --bn-sw = 4.7667 s here)
+  const cd = SB.firstElementChild, SW0 = 4.7667; tl.getTweensOf(cd).filter((tw) => tw.vars && "--bn-sw" in tw.vars).forEach((tw) => tw.kill());
+  gsap.set(cd, { "--bn-sw": SW0 }); tl.fromTo(cd, { "--bn-sw": SW0 }, { "--bn-sw": SW0 + END + 1, duration: END + 1, ease: "none", immediateRender: false }, 0); }
 const COL = []; for (let k = 0; k < 4; k++) for (const j of [-1, 1]) COL.push({ id: `q${k}${j < 0 ? "w" : "e"}`, k, j });
-COL.forEach((c) => UNIT(c.id, "british", SLOT(c.k, c.j), "cavalry", { ech: "X" }));
+COL.forEach((c) => UNITP(c.id, SLOT(c.k, c.j), { ech: "X" }));
 const MB = [[1700, 700], [1765, 692], [1830, 696], [1895, 706]];
-MB.forEach((p, i) => UNIT("m" + i, "allies", p, "cavalry", { ech: "X" }));   // polish (critic A R5): the brigade mark, as every hook scene
+MB.forEach((p, i) => UNITP("m" + i, p, { ech: "X" }, "allies"));   // polish (critic A R5): the brigade mark, as every hook scene
 const GB = [[1738, 800], [1868, 832]];
-GB.forEach((p, i) => UNIT("g" + i, "allies", p, "cavalry", { ech: "X" }));
+GB.forEach((p, i) => UNITP("g" + i, p, { ech: "X" }, "allies"));
 const GUN = [1960, 735];                                  // = hook-c's gun (open ground, east end of the Michigan line)
 UNIT("gun", "allies", GUN, "artillery", { ech: "" });
 // polish (critic A R4): no US side flag (hook-c has none either)
