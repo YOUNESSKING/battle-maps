@@ -78,7 +78,7 @@ const D1 = 124, GAP = 44;
 march("rB", [RL.rB, [1572, 1440], PT(D1)], T_BROKE + 1.6, 2.0, { trail: false, dustSize: 18, dustOp: 0.35 });
 march("rC", [RL.rC, [1606, 1436], PT(D1 - GAP)], T_BROKE + 1.8, 2.0, { trail: false, dustSize: 18, dustOp: 0.35 });
 // fix r1 (critic A 9): PETERSBURG carved on its word, between the baked "Richmond" (y <= 1308) and the Petersburg boxes (y >= 1450)
-PLACE_LABEL("Petersburg", [1622, 1420], T_PETE + 0.05, { dx: 0, dy: -24, size: 30 });
+PLACE_LABEL("Petersburg", [1622, 1420], T_PETE + 0.05, { dx: 0, dy: -36, size: 30 });
 // "Richmond fell": the Richmond box leaves south-west along the Danville railroad (to join at Amelia); blue hatching over both cities
 march("rA", [RL.rA, [1640, 1326], [1580, 1344], [1510, 1352], [1452, 1352]], T_RF + 0.2, 3.2, { trail: false, dustSize: 16, dustOp: 0.3 });
 march("bA", [BL.bA, [1690, 1300]], T_RF + 0.1, 1.4, { trail: false, dustSize: 18, dustOp: 0.4 });

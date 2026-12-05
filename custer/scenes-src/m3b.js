@@ -95,7 +95,7 @@ hideU(["t1", "t2", "t3"], T_SURP + 2.0);
 // station; the label reads the spoken words, LEE'S RESERVE ARTILLERY, on "reserve artillery", below the arc, clear of every box
 const G = Object.fromEntries([60, 80, 100, 120, 140, 160, 180, 200].map((a, i) => ["g" + (i + 1), [Math.round(1440 + 130 * Math.cos(a * Math.PI / 180)), Math.round(790 + 130 * Math.sin(a * Math.PI / 180))]]));
 Object.entries(G).forEach(([id, p], i) => UNIT(id, "british", p, "artillery", { ech: "", t: T_SURP + 0.15 + i * 0.09 }));
-PLACE_LABEL("Lee's Reserve Artillery", [1440, 962], T_RES + 0.05, { dx: 0, dy: 0, size: 26 });
+PLACE_LABEL("LEE'S RESERVE ARTILLERY", [1440, 964], T_RES + 0.05, { dx: 0, dy: 0, size: 30 });
 focus([1400, 868], 110, T_BESIDE + 0.1, T_OPEN - 0.2);
 // the blue boxes regroup north of the station, facing the guns
 const BF = { c1: [1250, 1060], c2: [1196, 1046], c3: [1310, 1040], c4: [1150, 1016] };
