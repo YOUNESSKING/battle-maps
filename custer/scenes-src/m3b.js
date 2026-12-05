@@ -42,7 +42,7 @@ camera([[0, 1220, 1010, 1.6], [T_25, 1224, 1020, 1.6], [T_LEE + 0.9, 1420, 860, 
   [T_LATE + 1.2, 1210, 1010, 1.75, "power2.inOut"], [T_TROOP, 1220, 1012, 1.78],
   // fix r1 (critic A 11): one slow continuous move from the trains to the park across the m3-2 / m3-3 join (was a 2 s swing at 27.6 s)
   [T_SURP + 1.8, 1300, 946, 1.56, "sine.inOut"],
-  [T_OPEN, 1302, 944, 1.58], [T_KEPT, 1306, 940, 1.64], [T_NINE, 1300, 940, 1.72], [T_TOOK, 1320, 920, 1.72], [END, 1324, 916, 1.74]]);
+  [T_OPEN, 1302, 944, 1.6], [T_KEPT, 1306, 940, 1.6], [T_NINE, 1300, 940, 1.72], [T_TOOK, 1320, 920, 1.72], [END, 1324, 916, 1.74]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");
@@ -130,8 +130,8 @@ SFX("hit", T_TOOK + 0.3);
   const w = GC.querySelector(".wp"); gsap.set(w, { autoAlpha: 0 }); tl.to(w, { autoAlpha: 1, duration: 0.35 }, T_1000 + 0.05); SFX("tick", T_1000 + 0.1); }
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32, 38, 44, 50], { show: true });
 // ---------------------------------------------------------------------------------------------------------------------------------
-// fix r1 (critic A R6): mpu 8 for this z14 map (hook-c's value on gettys z14; 16 drew the cloud ~2x); K = 1 / the camera scale at TS1 / TS2
-// (1.59 / 1.63); the cloud drifts to the muzzle (south-west) side
-BW.gl({ mpu: 8, volley: BW.smoke("cannon", { K: 1 / 1.61, cwind: [-12, 12],
+// fix r1 (critic A R6, coordinator): the lock rule, K = 1 / the camera scale at the shots (the camera holds 1.6 from "opened fire" through
+// both shots); no size tuning; the cloud drifts to the muzzle (south-west) side
+BW.gl({ mpu: 16, volley: BW.smoke("cannon", { K: 1 / 1.6, cwind: [-12, 12],
   capBoxes: [BW.capBox("target", [1180, 990, 1360, 1090], TS1 + 0.4, TS2 + 4.0)] }) });
 }

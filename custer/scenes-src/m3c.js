@@ -80,9 +80,10 @@ LIGHT("morning", T_DAWN + 0.05, 3.0, 0.4);
 // frame 0 (m3b's end): Custer's boxes by the taken guns (grey), his banner
 const F0 = { c3: [1372, 940], c1: [1330, 924], c2: [1286, 866], c4: [1278, 806] };
 Object.entries(F0).forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech: "" }));
-const GG0 = { g2: [1314, 846], g3: [1334, 888], g4: [1376, 902] };
+// fix r1: the six taken guns of m3b's new arc (g1 + g8 ran), grey, no tag (m3b's label is gone by its end)
+const GG0 = { g2: [1463, 918], g3: [1417, 918], g4: [1375, 903], g5: [1340, 874], g6: [1318, 834], g7: [1310, 790] };
 const CAP0 = (id) => { BW.captured(id, 0, 0.01); [...B.units[id].el.querySelector(".blk").parentElement.children].slice(-2).forEach((d) => gsap.set(d, { opacity: 1 })); };   // audit: grey AT frame 0 (a 0-time tween renders its start value on frame 0)
-Object.entries(GG0).forEach(([id, p]) => { UNIT(id, "british", p, "artillery", { ech: "", ...(id === "g3" ? { name: "WALKER'S ARTILLERY", nameAt: 0 } : {}) }); CAP0(id); });
+Object.entries(GG0).forEach(([id, p]) => { UNIT(id, "british", p, "artillery", { ech: "" }); CAP0(id); });
 hideU(Object.keys(GG0), T_PUSH + 1.2);
 const CUS = BANNER("custer", "George A. Custer", "us", "c1", 0, { side: "sw" });
 // "Then Custer pushed on, and stood his cavalry right across the stage road": up the station road, east along the stage road, a line across it
@@ -131,7 +132,7 @@ focus([1588, 661], 46, T_MCL + 0.1, T_SHER - 0.2);
 const GRB = BANNER("grant", "Ulysses Grant", "us", [1530, 612], T_GRANT + 0.05, { side: "nw" });
 // "About twenty-eight thousand of Lee's men laid down their arms": the ledger (THE ARMIES steps out); the red boxes go grey
 BW.O.ledger.show(T_28 - 0.05, { title: "APPOMATTOX", sub: "9 April 1865" });
-BW.rowParts("red", [["~28,000 OF LEE'S MEN", T_28 + 0.1], [" LAID DOWN THEIR ARMS", T_LAID + 0.05]]);
+BW.rowParts("red", [["ABOUT 28,000 OF LEE'S MEN", T_28 + 0.1], [" LAID DOWN THEIR ARMS", T_LAID + 0.05]]);
 BW.O.ledger.hide(T_THIRD - 0.2);
 Object.keys(RD).forEach((id, i) => BW.captured(id, T_LAID + 0.2 + i * 0.1));
 // "That was the third part of Custer's method": method card 3, line 3 on "Get there first"; "stand across the enemy's road": the line pulses + light

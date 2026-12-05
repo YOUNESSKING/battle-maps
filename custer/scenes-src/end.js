@@ -43,7 +43,8 @@ camera([[0, 1600, 900, 1.0], [T_LBH, 1610, 910, 1.02], [T_OPP + 0.4, 1700, 1050,
 // ---------------------------------------------------------------------------------------------------------------------------------
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const LEN = (pts) => pts.reduce((a, p, i) => (i ? a + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0);
-BW.dateNow("9 APRIL 1865");
+// fix r1 (critic A R5): 1876 from frame 0 (the year of "Eleven years later"); the day on "twenty-fifth of June, eighteen seventy-six"
+BW.dateNow("1876");
 BW.date("25 JUNE 1876", T_1876 + 0.05); SFX("tick", T_1876 + 0.15);
 BW.date("1877", T_YEAR + 0.05); SFX("tick", T_YEAR + 0.15);
 BW.legend(T_FAM + 1.0, T_SO - 0.4, [{ name: "7th Cavalry", sub: "Custer", color: "#2c57b7" }, { name: "Lakota · Cheyenne · Arapaho", sub: "the village", color: "#bc2528" }]);
@@ -97,12 +98,14 @@ const W = RING.map((p, i) => { const id = "w" + i, f = FROM[i]; UNIT(id, "britis
 ["cu3", "cu2", "cu1"].forEach((id, i) => BW.wipe(id, T_KILLED + 0.1 + i * 0.25, { at: BLUFF[BLUFF.length - 3 + i], marks: 0 }));
 tl.to(CUS, { autoAlpha: 0, duration: 1.4 }, T_KILLED + 0.4);
 // "about two hundred and ten of them": the card
-{ const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:72px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">~210</div>`, "", 380, T_210 + 0.05, T_36 + 0.2);
+{ const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:68px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">ABOUT 210 KILLED</div>`, "", 380, T_210 + 0.05, T_36 + 0.2);
   GC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; }
 // "Within a year": the camera pulls back; the ring and the other columns leave; "took the Black Hills": the caption on its words
 hideU([...W, "rn1", "rn2", "bt1"], T_YEAR + 0.2);
 B.caption("THE BLACK HILLS TAKEN", T_BH + 0.05, T_BH + 3.3);
 // ---------------------------------------------------------------------------------------------------------------------------------
+// fix r1 (critic B F8): the plaque fades out on "Strike together": the recap and the end-screen tail are clean
+tl.to(BW.O.root.querySelector(".pdate"), { autoAlpha: 0, duration: 0.6 }, T_STRIKE - 0.1);
 // end-2: the method card lights 1-2-3 on the spoken lines
 GG.METHOD = ["STRIKE TOGETHER", "HIT THE REAR", "GET THERE FIRST"]; GG.METHOD_TITLE = "THE CUSTER METHOD";
 { const MC = GG.method(3, T_STRIKE - 0.2, T_SO - 0.2, [T_STRIKE - 0.05, T_HIT - 0.05, T_GET - 0.05]); MC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; MC.style.top = "210px"; }
