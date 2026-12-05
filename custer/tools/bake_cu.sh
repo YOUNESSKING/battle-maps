@@ -6,7 +6,7 @@ bake() { n=$1; [ -f logs/$n.done ] && return; python3 tools/bake.py $n $2 $3 $4 
 mkdir -p assets/src logs
 for m in "$@"; do
   case $m in
-    gwide)  bake gwide 39.62 -77.05 11 2.0 ;;     # Gettysburg region wide (the dive start): Gettysburg, Hanover, Westminster, Frederick, Baltimore
+    gwide)  bake gwide 39.78 -77.10 11 2.0 ;;     # Gettysburg region wide (the dive start): Gettysburg, Hanover, Westminster, Frederick, Baltimore
     gettys) bake gettys 39.818 -77.200 14 2.0 ;;  # Gettysburg: the town, Cemetery Ridge, East Cavalry Field (the dive landing, 8x inside gwide)
     east)   bake east 38.55 -77.90 9 2.0 ;;       # overview: Pennsylvania - Maryland - Virginia (Gettysburg .. Winchester .. Appomattox)
     cedar)  bake cedar 39.05 -78.27 13 2.0 ;;     # Cedar Creek: Strasburg, Fisher's Hill, Belle Grove, Middletown (Winchester just off the top)

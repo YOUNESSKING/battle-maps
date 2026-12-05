@@ -35,3 +35,11 @@ overrule any of them.
 11. **hook-c cannon moved to the pause after "afternoon,"** so its cloud lives ~3 s on screen (the r22 golden compares +1 / +3 s).
 12. **Walker's artillery park drawn NE of the station by the station road** (GEO point unverified; script "right beside the station").
 13. Pilot = hook-a (dive + seam) + hook-c (cannon) + hook-d (volleys), 0-43.66 s. RunPod: one A5000 community pod ($0.16/h), terminated.
+14. **Pilot round 1: critic A 6.5 / 5.5 NO, critic B 7 / 7 YES-with-fixes** (`critics/pilot_critic*.md`). Fixes for pilot 2: gwide re-baked with
+    its centre moved north (39.78,-77.10) so the dive's K goes back to ~2.9 (no giant "Gettysburg"); plate track re-made smooth; hook volleys
+    with the target ~70-90 px from the line + 18-22 shots (smoke at r22 size); one basemap look across hook-a -> hook-c -> hook-d; hook-c with
+    NO impact boom (it landed on "it looked"; Longstreet's hook-c had none); the gun on open ground; the fresh regiment marches in, the "?" banner
+    on "a general"; plaque on "eighteen sixty-three". The same volley-distance / cut-continuity audit on every body scene.
+15. **Volley level gate (first ripple +2.9 vs +4.7 +-1.5; later ripple +2.0 vs -0.2 +-1.5):** our volleys fire in voice pauses, so the locked
+    voice-duck does not act; the mix is locked and unchanged. Critic B by ear: right level, no word masked. Shot counts per volley come down
+    (content), which moves both numbers toward r22.
