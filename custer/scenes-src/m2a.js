@@ -74,7 +74,8 @@ slam(TITLE, 0.15, { from: 1.6, shake: 4, until: T_TOMS - 0.1 });
 BW.dateNow("SEPT. 1864");   // audit: "SEPTEMBER 1864" overflowed the plaque; = sub's last plaque
 BW.date("9 OCTOBER 1864", T_9 + 0.05); SFX("tick", T_9 + 0.15);
 BW.date("19 OCTOBER 1864", T_TEN + 0.45); SFX("tick", T_TEN + 0.55);
-BW.legend(T_ROSSER + 0.9, T_TEN + 0.3, [{ name: "Union", sub: "Custer's division", color: "#2c57b7" }, { name: "Confederates", sub: "Rosser's cavalry", color: "#bc2528" }]);
+BW.legend(T_ROSSER + 0.9, T_INST + 0.2, [   // full r2: steps out before the chase runs into its corner
+  { name: "Union", sub: "Custer's division", color: "#2c57b7" }, { name: "Confederates", sub: "Rosser's cavalry", color: "#bc2528" }]);
 BW.legend(T_EARLY + 0.6, END + 1, [{ name: "Union", sub: "Sheridan's army", color: "#2c57b7" }, { name: "Confederates", sub: "Early's army", color: "#bc2528" }]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // TOM'S BROOK (bottom-left edge): the blue line (north) faces Rosser's red line (south); both drop in on "Tom's Brook"
@@ -83,7 +84,7 @@ Object.entries(TB).forEach(([id, p], i) => UNIT(id, "allies", p, "cavalry", { ec
 Object.entries(TR).forEach(([id, p], i) => UNIT(id, "british", p, "cavalry", { ech: "", t: T_TOMS + 0.3 + i * 0.12 }));
 PLACE_LABEL("Tom's Brook", [650, 1400], T_TOMS + 0.05, { dx: 0, dy: 0, size: 28 });
 const CUS0 = BANNER("custer", "George A. Custer", "us", "b1", T_CUS + 0.05, { side: "nw", until: T_TEN + 0.6 });
-const ROS0 = BANNER("rosser", "Thomas Rosser", "gb", "r3", T_ROSSER + 0.05, { side: "se" });
+const ROS0 = BANNER("rosser", "Thomas Rosser", "gb", "r4", T_ROSSER + 0.05, { side: "se" });
 // "Rosser had boasted ... the best whipping he ever got": the red line presses north (dust), the banner pulses
 const TR2 = Object.fromEntries(Object.entries(TR).map(([id, p]) => [id, [p[0], p[1] - 46]]));   // audit: halts ~85 screen px from the blue line (r22 volley geometry)
 Object.keys(TR).forEach((id, i) => march(id, [TR[id], TR2[id]], T_BOAST + 0.3 + i * 0.15, 2.2, { trail: false, dustSize: 16, dustOp: 0.35 }));
@@ -95,14 +96,14 @@ VFRONT(Object.values(TB), [478, 1420], V1, { seed: 211, shake: ["r1", "r2", "r3"
 // "Instead, Custer chased his men so far" (full r2, critic A fix 3: a real chase): the four red boxes break and run SOUTH-WEST down the valley
 //   toward the bottom-left edge (dust), Custer's three boxes + his banner gallop after them on the same line ~0.5 s behind (never closer, never
 //   crossing), r2 breaks apart mid-run, a thin blue arrow points the chase on; the camera follows them west along the bottom edge
-const RUN = [-176, 150];   // ~230 map px = ~440 screen px SW (the last red box stops at y ~1550, inside the map's 1620 edge)
+const RUN = [-210, 100];   // ~230 map px = ~440 screen px SW, kept above the lower-third caption (the map ends at y 1620)
 Object.keys(TR).forEach((id, i) => march(id, [TR2[id], [TR2[id][0] + RUN[0] * 0.5, TR2[id][1] + RUN[1] * 0.5 + 6], [TR2[id][0] + RUN[0], TR2[id][1] + RUN[1]]],
   T_INST + 0.1 + [0.1, 0, 0.15, 0.05][i], 4.6, { trail: false, dustSize: 22, dustOp: 0.5 }));
 BW.rout("r2", T_FAR + 0.35, { dir: [-0.76, 0.65], n: 4 });
-tl.to(ROS0, { autoAlpha: 0, duration: 0.6 }, T_WR + 0.2);
+tl.to(ROS0, { autoAlpha: 0, duration: 0.6 }, T_FAR + 1.1);   // off before the caption (it would sit on it)
 Object.entries(TB).forEach(([id, p], i) => march(id, [p, [p[0] + RUN[0] * 0.5 + 4, p[1] + RUN[1] * 0.5], [p[0] + RUN[0] + 6, p[1] + RUN[1] - 4]],
   T_INST + 0.6 + i * 0.1, 4.6, { trail: false, dustSize: 24, dustOp: 0.55 }));
-arw({ pts: [[438, 1440], [380, 1490], [318, 1543]], side: "carth", t: T_FAR + 0.05, dur: 1.0, width: AW(1.95, 10) });
+arw({ pts: [[420, 1410], [350, 1445], [280, 1478]], side: "carth", t: T_FAR + 0.05, dur: 1.0, width: AW(1.95, 10) });
 B.caption("THE WOODSTOCK RACES", T_WR - 0.15, T_TEN + 0.3);   // fix r1: on while the red boxes run, off before the move to 19 October
 tl.to(["b1", "b2", "b3", "r1", "r3", "r4"].map((id) => B.units[id].el), { autoAlpha: 0, duration: 0.5 }, T_TEN + 1.2);
 // ---------------------------------------------------------------------------------------------------------------------------------

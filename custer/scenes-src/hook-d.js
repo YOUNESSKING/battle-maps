@@ -85,21 +85,26 @@ const WP = (sv, d, l = 75) => { const a = AX(sv, d); return [a[0] - CN[0] * l, a
 const EP = (sv, d, l = 75) => { const a = AX(sv, d); return [a[0] + CN[0] * l, a[1] + CN[1] * l]; };   // east of the axis
 const UP = { m1: [1770, 652], m2: [1834, 650], m3: [1897, 664] };                        // the Michigan centre steps up ~40 px (still on its line)
 Object.entries(UP).forEach(([id, q], i) => B.move(id, 0.6 + 0.12 * i, 1.6, ...q));
-const FL = { g0: WP(120, 75), m2: WP(120, 30), m1: WP(120, -15), m0: WP(120, -60), g1: EP(120, 30), m3: EP(120, -30) };
+// front rank (75 px off the axis) beside the column's FRONT HALF only: west m2 / m1, east g1 / m3; second rank (135 px, supports) m0 / g0 west;
+//   then the whole flank keeps pace with the column (same SEGM steps), so the column's rear stays open: a charge, not a pocket
+const FL = { m2: WP(120, 15), m1: WP(120, -40), m0: WP(120, -15, 135), g0: WP(120, 40, 135), g1: EP(120, 0), m3: EP(120, -55) };
 const T_SP = T_L0 + 0.05, MV = { ...DUST, dustSize: 22, dustOp: 0.35 };
 march("m2", [UP.m2, FL.m2], T_SP, 0.9, MV);                                              // out of the path first (west file)
-march("m3", [UP.m3, [1925, 640], FL.m3], T_SP, 1.1, MV);                                 // east file
-march("m1", [UP.m1, FL.m1], T_SP + 0.15, 1.1, MV);
-march("m0", [MB[0], [1752, 640], FL.m0], T_SP + 0.1, 1.25, MV);
-march("g0", [GB[0], [1790, 770], FL.g0], T_SP + 0.05, 1.25, MV);
-march("g1", [GB[1], [1912, 762], FL.g1], T_SP, 1.3, MV);                                 // ends T_SP + 1.3 = 5.45 (<= V2 - 0.3)
+march("m3", [UP.m3, [1925, 615], FL.m3], T_SP, 1.1, MV);                                 // east file
+march("m1", [UP.m1, FL.m1], T_SP + 0.15, 1.0, MV);
+march("m0", [MB[0], FL.m0], T_SP + 0.1, 1.2, MV);
+march("g0", [GB[0], FL.g0], T_SP + 0.05, 1.2, MV);
+march("g1", [GB[1], [1915, 740], FL.g1], T_SP, 1.3, MV);                                 // ends T_SP + 1.3 = 5.45 (<= V2 - 0.3)
+const FLS = (id, sv) => [FL[id][0] + CU[0] * (sv - 120), FL[id][1] + CU[1] * (sv - 120)];
+Object.keys(FL).forEach((id, i) => [[6.3, 9.3, 120, 160], [10.3, 12.6, 160, 175]].forEach(([t0, t1, s0, s1]) =>
+  march(id, [FLS(id, s0), FLS(id, s1)], t0 + 0.03 * i, t1 - t0 - 0.03 * i, { ...MV, dustOp: 0.25 })));
 // VOLLEYS (muzzles 16 px toward the target; auto-aim); each opens with ONE shot (the wrapper), shooters + column standing
 const TOW = (q, dir) => [q[0] + dir[0] * 16, q[1] + dir[1] * 16];
 const ID = (k, j) => `q${k}${j < 0 ? "w" : "e"}`;
 BW.musketVolley([TOW(UP.m2, [0, -1]), TOW(UP.m3, [-0.3, -0.95]), TOW(UP.m1, [0.5, -0.87])], V1, 0.55, 20, { seed: 13, shake: [ID(0, -1), ID(0, 1)] });
 BW.musketVolley([TOW(FL.m3, [-CN[0], -CN[1]]), TOW(FL.g1, [-CN[0], -CN[1]])], V2, 0.55, 22, { seed: 17, shake: [ID(1, 1), ID(0, 1)] });
-BW.musketVolley([TOW(FL.m1, CN), TOW(FL.m2, CN), TOW(FL.g0, CN)], V3, 0.5, 18, { seed: 29, shake: [ID(0, -1), ID(1, -1)] });
-BW.musketVolley([TOW(FL.g1, [-CN[0], -CN[1]]), TOW(FL.m3, [-CN[0], -CN[1]])], V3B, 0.5, 18, { seed: 31, shake: [ID(0, 1), ID(1, 1)] });
+BW.musketVolley([TOW(FLS("m1", 160), CN), TOW(FLS("m2", 160), CN)], V3, 0.5, 18, { seed: 29, shake: [ID(0, -1), ID(1, -1)] });
+BW.musketVolley([TOW(FLS("g1", 160), [-CN[0], -CN[1]]), TOW(FLS("m3", 160), [-CN[0], -CN[1]])], V3B, 0.5, 18, { seed: 31, shake: [ID(0, 1), ID(1, 1)] });
 const HC = (k, j) => COL.find((c) => c.id === ID(k, j));
 BW.hit(ID(0, -1), V1 + 0.4, { from: UP.m2, at: POS(HC(0, -1), sAt(V1 + 0.4)), loss: 0.06 });
 BW.hit(ID(1, 1), V2 + 0.4, { from: FL.m3, at: POS(HC(1, 1), sAt(V2 + 0.4)), loss: 0.06 });
