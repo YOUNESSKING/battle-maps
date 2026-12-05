@@ -34,16 +34,16 @@
    "label": "CUSTER IN UNIFORM \u00b7 BRADY STUDIO, 1864"
   },
   {
-   "photo": "assets/media/arch_libbie.jpg",
-   "move": "in",
+   "photo": "assets/media/arch_custer_ny.jpg",
+   "move": "out",
    "focus": [
-    0.77,
+    0.5,
     0.2
    ],
    "dur": 8.63,
    "depth": true,
    "frame": true,
-   "label": "CUSTER IN UNIFORM \u00b7 BRADY, NEW YORK, 1864"
+   "label": "CUSTER IN NEW YORK \u00b7 1864"
   }
  ]
 }

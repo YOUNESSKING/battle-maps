@@ -108,7 +108,7 @@ PLACE_LABEL("Hanover &rarr;", [2160, 894], T_HAN + 0.15, { dx: 0, dy: -54, size:
 // "Around eleven, Stuart's men reached Cress Ridge": the red column comes down from the north onto the ridge, into the woods (dims)
 const CR = { s1: [1838, 500], s2: [1784, 488], s3: [1730, 478], s4: [1676, 466] };
 COL.forEach(([id, k]) => march(id, [HOLD[id], CR[id]], T_ELEVEN + 0.2 + k * 0.15, 2.6, { dustSize: 22, dustOp: 0.35, trail: false }));
-COL.forEach(([id, k]) => tl.to(BLK(id), { filter: "brightness(.72) saturate(.7)", duration: 0.6 }, T_GUNS - 0.6 + k * 0.05));
+COL.forEach(([id, k]) => tl.fromTo(BLK(id), { filter: "brightness(1) saturate(1)" }, { filter: "brightness(.72) saturate(.7)", duration: 0.6, immediateRender: false }, T_GUNS - 0.6 + k * 0.05));  // explicit start (README lesson 5; full r2 B R2: no black flash)
 PLACE_LABEL("Cress Ridge", [1790, 484], T_CRESS + 0.05, { dx: 0, dy: -64, size: 24 });
 // "four signal guns": four small flashes and puffs along the ridge front, one after another (no sound, no smoke preset)
 const FLASH = (p, t) => { const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div class="fx0" style="position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,214,1) 0%,rgba(255,196,96,.85) 30%,rgba(230,110,30,.35) 60%,rgba(200,80,20,0) 75%)"></div>
