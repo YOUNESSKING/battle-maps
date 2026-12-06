@@ -1,7 +1,12 @@
 # Longstreet #22: "James Longstreet's Top 3 Legendary Tactical Moves"
 
 Finished 2026-12-02 (brief: `research/START_BATTLE_22_LONGSTREET.md`). Style W borrow look lock v2 (r22), voice A, 11:08 (10:52 narration +
-16 s clean end-screen tail), 1080p30, -14.1 LUFS. **v2 SHARP (2026-12-02, owner: "the maps are low quality"): the 3D tilt is off in every scene.** Master + 720p + PDF + thumbnails A/B:
+16 s clean end-screen tail), 1080p30, -14.1 LUFS. **v3 STAKES HOOK (2026-12-06, owner: the hook had no stakes; STYLE_LOCK 1a STAKES TEST): new hook-1 line "... had to beat one Union
+army before another joined it. So he split his army ..." (voice A, 0-10.98 s), McClellan's column drops in at 4.6 s, no SPLIT IN TWO stamp,
+THE ARMIES "Pope's army"; tilt off. https://gofile.io/d/Oq1zjsbN (1080p md5 9151c84338d367423ff5d6f987ecf9a4). Gate: LOOK LOCK OK, 430/432
+flash, SOUND LOCK OK, -14.0 LUFS; critic B on the opening: SHIP 8.5/8.5 (`critics/v3_opening_criticB.md`). Opening render <= $0.13.**
+
+**v2 SHARP (2026-12-02, owner: "the maps are low quality"): the 3D tilt is off in every scene.** Master + 720p + PDF + thumbnails A/B:
 https://gofile.io/d/RftUOY2d (1080p md5 6cef16a9208f11fc51686bb7e477025f). v1 (tilt on, soft): https://gofile.io/d/DSzW0wfo.
 
 ## Moves
