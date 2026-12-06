@@ -104,9 +104,12 @@ Wilderness, wounding, life), GEO.json (OSM / NPS-tagged coordinates). ABT = Amer
 - (critic B round 2) "in these woods nobody can see more than a few yards" (m3-2b): the Wilderness second-growth thicket, visibility a few yards (Rhea; NPS; FACTCHECK_C script-ready fact 1) [S].
 
 ## Hook stakes line (proposed 2026-12-06, research/HOOK_STAKES_AUDIT.md; not voiced yet)
-Proposed hook-1: "In August eighteen sixty-two, Robert E. Lee had to destroy one Union army before another joined it. So he split his army,
-and sent half of it around the enemy, to Manassas."
-- "had to destroy one Union army before another joined it": WP "Northern Virginia campaign" [V]: "Lee saw an opportunity to destroy Pope
+Proposed hook-1: "In August eighteen sixty-two, Robert E. Lee had to beat one Union army before another joined it. So he split his army,
+and sent half of it around the enemy, to Manassas." (alternative "had to destroy": stronger, but WP says only that Lee "saw an opportunity to
+destroy Pope"; "had to beat ... before" matches the "defeat Pope before McClellan's army could arrive" sentence, so "beat" is the main line.)
+- The line states Lee's AIM, not the outcome: parts of McClellan's army (Porter's V Corps, Heintzelman's III Corps, Reno) had already reached
+  Pope by 29-30 Aug (FACTCHECK_A: ~62,000 on the field). "before another joined it" = before the whole Army of the Potomac joined [S].
+- "had to beat one Union army before another joined it": WP "Northern Virginia campaign" [V]: "Lee saw an opportunity to destroy Pope
   before returning his attention to McClellan"; Lee "planned a turning movement to defeat Pope before McClellan's army could arrive to
   reinforce it". McClellan's Army of the Potomac was being shipped from the Peninsula to Aquia / Alexandria to join Pope (FACTCHECK_A
   "Why Lee had to act fast"; waiting meant being outnumbered about 2:1). Do NOT voice the WP "130,000 / more than twice the size" figure:
