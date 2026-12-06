@@ -69,3 +69,5 @@ flash sync (moving pink X edges = warm px): end marches >= 0.3 s before a volley
 photo to the subject; cards that announce captures go in the lower third. Open polish: OWNER_DECISIONS 25.
 
 Gofile (uploaded 2026-12-06): https://gofile.io/d/Qy8Hb5Aj (1080p master custer.mp4 703 MB, md5 7050ec6c2fbc98db3c8849d139749ad1; 720p preview; publishing guide PDF; thumbnails A/B).
+
+v2 (stakes opening, 2026-12-06): https://gofile.io/d/C5vDm3bd (custer-v2.mp4 1080p md5 3c1d2c1c786e36bcb835dd665c28b6fa, 720p, PDF guide, thumbnails A/B). Critic B v2 opening: stakes PASS, 8 / 8.5, SHIP (`critics/v2_opening_criticB.md`).
