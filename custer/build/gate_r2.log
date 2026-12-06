@@ -1,0 +1,7 @@
+not locked (superseded / open): superseded: SUPERSEDED in v2 (not for films): the r13g dive / r13 engine + sprite clouds, --paint (r16), --cloud3d (r17), the r15-only smoke (--smoke-r15); kept in unhashed 'pending' regions for the reference test scenes; soldiers_vs_boxes: open owner decision for the 3D films (v14 soldiers vs the professional boxes); Style W uses unit boxes, not affected
+LOOK LOCK OK (v2: r22, owner 2026-11-30 (clouds + opening dive approved))
+dark-frame detector: 16 / 21351 frames with > 15 % of the centre at (26,20,16): [(1313, 0.153), (1874, 0.173), (7972, 0.153), (7973, 0.221), (7974, 0.163), (13400, 0.211), (13609, 0.194), (14096, 0.275), (17073, 0.174), (17074, 0.163), (17221, 0.178), (18693, 0.276)]
+flash sync: 225 / 225 shot frames with their flash on the frame (30 isolated / ripple-first checked for no early flash)
+MP4 FAIL: 16 dark (compositor) frames, first [(1313, 0.153), (1874, 0.173), (7972, 0.153), (7973, 0.221), (7974, 0.163)]: re-render those windows (fewer workers)
+render checks: FAIL
+rc=1

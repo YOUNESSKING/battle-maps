@@ -1,0 +1,3968 @@
+{
+ "points": {
+  "ecf/rummel_farm": {
+   "ll": [
+    39.83265,
+    -77.17046
+   ],
+   "src": "osm node 7514214513 (locality) + house buildings 779730559-61 (~60 m)",
+   "acc_m": 120,
+   "note": "Rummel farm, Stuart/Confederate cavalry position on the north end of the field; the barn stood by the house cluster at 39.8323,-77.1705."
+  },
+  "ecf/rummel_barn": {
+   "ll": [
+    39.83228,
+    -77.1705
+   ],
+   "src": "osm house building 779730561 at the Rummel farmstead",
+   "acc_m": 120,
+   "note": "Barn/farmhouse cluster; the dismounted Confederate skirmishers (Jenkins) fought from here. Treat as the farmstead centre."
+  },
+  "ecf/cress_ridge": {
+   "ll": [
+    39.83895,
+    -77.16878
+   ],
+   "src": "osm node 7514213610 (locality)",
+   "acc_m": 250,
+   "note": "Ridge crest of the Confederate cavalry line (Stuart, Hampton, Chambliss, Fitz Lee monuments along 39.835-39.838N, -77.168 to -77.173W)."
+  },
+  "ecf/stuart_position_monument": {
+   "ll": [
+    39.83499,
+    -77.17024
+   ],
+   "src": "osm node 7281197243 (NPS monument, CS Cavalry Division Stuart)",
+   "acc_m": 40
+  },
+  "ecf/hampton_monument": {
+   "ll": [
+    39.83649,
+    -77.16888
+   ],
+   "src": "osm node 7281197242 (monument)",
+   "acc_m": 40
+  },
+  "ecf/fitz_lee_monument": {
+   "ll": [
+    39.83837,
+    -77.16697
+   ],
+   "src": "osm node 7281197236 (monument)",
+   "acc_m": 40
+  },
+  "ecf/breathed_battery": {
+   "ll": [
+    39.83695,
+    -77.16817
+   ],
+   "src": "osm node 7281197238 (monument)",
+   "acc_m": 40,
+   "note": "Breathed battery on Cress Ridge, opened fire ~1 pm."
+  },
+  "ecf/lott_farm": {
+   "ll": [
+    39.82396,
+    -77.1643
+   ],
+   "src": "osm node 7514340249 (locality) + landuse way 780245241 at 39.8240,-77.1647",
+   "acc_m": 120,
+   "note": "Lott house on the Low Dutch Road; Gregg Avenue starts at the Low Dutch junction 1 km from here. The Lott woods (timber N and E of the house) are not tagged in OSM."
+  },
+  "ecf/custer_monument_michigan": {
+   "ll": [
+    39.82615,
+    -77.16529
+   ],
+   "src": "osm node 7281190047 (NPS, 1st/5th/6th/7th MI Cavalry, Custer)",
+   "acc_m": 30,
+   "note": "Michigan Cavalry Brigade monument on Custer Avenue, ~1.0 km N of the Hanover Road; the Michigan charges (1st MI, 7th MI) rode N from the Lott farm toward Rummel's."
+  },
+  "ecf/custer_hq_monument": {
+   "ll": [
+    39.82669,
+    -77.16524
+   ],
+   "src": "osm node 7496863381 (US HQ Cavalry Corps 3rd Div 2nd Brig, Custer)",
+   "acc_m": 30
+  },
+  "ecf/gregg_monument": {
+   "ll": [
+    39.82641,
+    -77.163
+   ],
+   "src": "osm node 7281190049 (Gregg Cavalry Shaft)",
+   "acc_m": 30,
+   "note": "The Gregg Cavalry Shaft, centre of the Union line at ECF."
+  },
+  "ecf/mcintosh_monument": {
+   "ll": [
+    39.82589,
+    -77.16307
+   ],
+   "src": "osm node 7281732512 (1st Brig, 2nd Div, McIntosh)",
+   "acc_m": 30
+  },
+  "ecf/beaumont_1nj": {
+   "ll": [
+    39.82876,
+    -77.16997
+   ],
+   "src": "osm node 7281190045 (1st NJ Cavalry monument, Beaumont)",
+   "acc_m": 40,
+   "note": "West end of the Union line near Cress Run; 1st NJ and Rummel fight."
+  },
+  "ecf/east_cavalry_field_locality": {
+   "ll": [
+    39.83294,
+    -77.16611
+   ],
+   "src": "osm node 7444883897 (locality)",
+   "acc_m": 400
+  },
+  "ecf/spangler_farm_hanover_rd": {
+   "ll": [
+    39.81673,
+    -77.16655
+   ],
+   "src": "osm node 7514367088 (locality) + Spangler Barn way 803312844 (39.8171,-77.1666)",
+   "acc_m": 100,
+   "note": "Spangler farm and barn on the Hanover Road at the SE end of the field (not the Culp's Hill Spangler farm). Union line / Little's-Spangler woods are on this side of the field; woods are not tagged in OSM."
+  },
+  "ecf/little_farm": {
+   "ll": [
+    39.8187,
+    -77.17101
+   ],
+   "src": "osm node 7514379020 (locality)",
+   "acc_m": 100,
+   "note": "Little's farm on the Hanover Road side. (OSM 'Littles Run' is a modern river line far S/E, not the 1863 run of this name.)"
+  },
+  "ecf/reever_farm_barn": {
+   "ll": [
+    39.81766,
+    -77.16963
+   ],
+   "src": "osm Reever Barn way 779831116",
+   "acc_m": 60,
+   "note": "Reever farm on Hanover Road."
+  },
+  "ecf/tidball_battery_monument": {
+   "ll": [
+    39.82035,
+    -77.16631
+   ],
+   "src": "osm node 7324728842 (US Horse Artillery Tidball)",
+   "acc_m": 40
+  },
+  "ecf/hanover_lowdutch_junction": {
+   "ll": [
+    39.81694,
+    -77.16569
+   ],
+   "src": "osm: end node of Hanover Road way 11810094 = start of Low Dutch Road ways 1018390140/1018390141",
+   "acc_m": 30,
+   "note": "Hanover Road (PA 116) x Low Dutch Road. The Low Dutch Road runs N from here past Lott farm to Gregg Avenue / the Michigan monuments."
+  },
+  "ecf/low_dutch_gregg_junction": {
+   "ll": [
+    39.82402,
+    -77.16054
+   ],
+   "src": "osm: start of Low Dutch Road way 11813169 = start of Gregg Avenue way 11804517",
+   "acc_m": 30
+  },
+  "ecf/wolfs_hill": {
+   "ll": [
+    39.81602,
+    -77.20796
+   ],
+   "src": "osm node 7276091728 (GNIS peak)",
+   "acc_m": 200,
+   "note": "West end of the Union cavalry line approach; Wolf Hill, near Rock Creek."
+  },
+  "ecf/hunterstown": {
+   "ll": [
+    39.88232,
+    -77.16026
+   ],
+   "src": "nominatim Hunterstown, Straban Township",
+   "acc_m": 500,
+   "note": "Custer's fight of 2 July (Hunterstown), not required for 3 July."
+  },
+  "ecf/gettysburg_town_centre": {
+   "ll": [
+    39.83079,
+    -77.23125
+   ],
+   "src": "nominatim Lincoln Square (Diamond)",
+   "acc_m": 50,
+   "note": "Road hub: Hanover Rd / York Pike / Baltimore Pike / Chambersburg Pike meet here."
+  },
+  "ecf/seminary_schmucker_hall": {
+   "ll": [
+    39.83153,
+    -77.24383
+   ],
+   "src": "osm node 711547741 (Schmucker Hall \"the Old Dorm\", GNIS)",
+   "acc_m": 40,
+   "note": "Lutheran Seminary cupola, Buford's and Lee's observation post on Seminary Ridge."
+  },
+  "ecf/seminary_ridge": {
+   "ll": [
+    39.82151,
+    -77.24727
+   ],
+   "src": "osm node 7513197993 (locality)",
+   "acc_m": 250
+  },
+  "ecf/cemetery_ridge": {
+   "ll": [
+    39.81124,
+    -77.235
+   ],
+   "src": "osm node 4497323194 (locality)",
+   "acc_m": 250
+  },
+  "ecf/copse_of_trees": {
+   "ll": [
+    39.81242,
+    -77.2359
+   ],
+   "src": "osm node 2902183223 (tree)",
+   "acc_m": 20
+  },
+  "ecf/high_water_mark": {
+   "ll": [
+    39.81286,
+    -77.23603
+   ],
+   "src": "osm node 6689570923 (locality)",
+   "acc_m": 30,
+   "note": "Pickett-Pettigrew assault high water mark, ~100 m from the Copse of Trees."
+  },
+  "ecf/cemetery_hill": {
+   "ll": [
+    39.82176,
+    -77.2295
+   ],
+   "src": "osm node 7246028638 (peak)",
+   "acc_m": 120
+  },
+  "ecf/culps_hill": {
+   "ll": [
+    39.81981,
+    -77.22115
+   ],
+   "src": "osm node 7244933702 (peak)",
+   "acc_m": 120
+  },
+  "ecf/little_round_top": {
+   "ll": [
+    39.79109,
+    -77.23574
+   ],
+   "src": "osm node 6683539569",
+   "acc_m": 100
+  },
+  "ecf/hanover_pa": {
+   "ll": [
+    39.80053,
+    -76.98326
+   ],
+   "src": "nominatim Hanover, York County PA",
+   "acc_m": 600,
+   "note": "Kilpatrick's 30 Jun fight; Hanover Road runs here via PA 116."
+  },
+  "ecf/baltimore_pike_cemetery_hill_end": {
+   "ll": [
+    39.82087,
+    -77.22919
+   ],
+   "src": "osm Baltimore Pike way 340633700 end (at Cemetery Hill, near Evergreen Cemetery)",
+   "acc_m": 30
+  },
+  "cedar/belle_grove": {
+   "ll": [
+    39.02076,
+    -78.3037
+   ],
+   "src": "osm node 367979971 (manor, Belle Grove Plantation)",
+   "acc_m": 60,
+   "note": "Sheridan's headquarters house; Union 19th Corps left flank and Emory/Thoburn camps stood W/N of it. Valley Pike passes ~0.65 km to the E."
+  },
+  "cedar/middletown": {
+   "ll": [
+    39.02761,
+    -78.28056
+   ],
+   "src": "osm node 158525427 (village centre)",
+   "acc_m": 150
+  },
+  "cedar/middletown_pike_crossroads": {
+   "ll": [
+    39.02734,
+    -78.2807
+   ],
+   "src": "osm: Valley Pike nearest to village centre (route)",
+   "acc_m": 60
+  },
+  "cedar/strasburg": {
+   "ll": [
+    38.98873,
+    -78.36228
+   ],
+   "src": "osm node 6701073862 (town)",
+   "acc_m": 300
+  },
+  "cedar/strasburg_king_massanutten": {
+   "ll": [
+    38.98847,
+    -78.35889
+   ],
+   "src": "osm: East King St / N Massanutten St junction (US 11 x VA 55)",
+   "acc_m": 40,
+   "note": "Main crossroads of Strasburg."
+  },
+  "cedar/strasburg_junction_depot": {
+   "ll": [
+    38.99667,
+    -78.37851
+   ],
+   "src": "osm rail: start of Shenandoah Subdivision way 20484125 (Strasburg Junction)",
+   "acc_m": 100,
+   "note": "Junction of the Manassas Gap RR with the Winchester & Strasburg RR; the modern NS line follows the old bed."
+  },
+  "cedar/stephens_city_newtown": {
+   "ll": [
+    39.08322,
+    -78.21829
+   ],
+   "src": "nominatim Stephens City (Newtown in 1864)",
+   "acc_m": 500,
+   "note": "Valley Pike passes 0.5 km W of this centre point (US 11 at ~39.0833,-78.2252)."
+  },
+  "cedar/winchester": {
+   "ll": [
+    39.18522,
+    -78.16524
+   ],
+   "src": "nominatim Winchester",
+   "acc_m": 300
+  },
+  "cedar/kernstown_memorial": {
+   "ll": [
+    39.14006,
+    -78.19475
+   ],
+   "src": "osm node 3992988014",
+   "acc_m": 60,
+   "note": "Kernstown, between Newtown and Winchester on the Valley Pike."
+  },
+  "cedar/hupps_hill": {
+   "ll": [
+    38.9994,
+    -78.34754
+   ],
+   "src": "osm node 356586770 (GNIS peak Hupp Hill)",
+   "acc_m": 200,
+   "note": "N of Strasburg; Confederate guns/skirmishes on 13 Oct; Union cavalry crossing area. Hupp's Hill Museum node 39.00079,-78.34916."
+  },
+  "cedar/fishers_hill": {
+   "ll": [
+    38.98962,
+    -78.41476
+   ],
+   "src": "nominatim \"Ramseur's Hill - Fisher's Hill Battlefield\" (historic battlefield point)",
+   "acc_m": 500,
+   "note": "Fisher's Hill ridge between Strasburg and Tom's Brook; Early's 22 Sep position. Battlefield centroid, ridge runs N-S along ~-78.41."
+  },
+  "cedar/signal_knob": {
+   "ll": [
+    38.96121,
+    -78.33102
+   ],
+   "src": "osm node 356587012 (peak)",
+   "acc_m": 60,
+   "note": "Massanutten Mountain N end (Confederate signal station). Gordon's flank march passed under it."
+  },
+  "cedar/cedar_creek_battlefield_marker": {
+   "ll": [
+    39.02181,
+    -78.29261
+   ],
+   "src": "osm node 3126182647 (battlefield)",
+   "acc_m": 200
+  },
+  "cedar/cedar_creek_museum": {
+   "ll": [
+    39.01678,
+    -78.2971
+   ],
+   "src": "osm way 1555335806 (Cedar Creek Battlefield Foundation Museum)",
+   "acc_m": 60
+  },
+  "cedar/meadow_mills": {
+   "ll": [
+    39.02316,
+    -78.30584
+   ],
+   "src": "osm node 158412924 (hamlet)",
+   "acc_m": 200,
+   "note": "Hamlet at Cedar Creek / Meadow Brook, W of Belle Grove."
+  },
+  "cedar/cedar_creek_valley_pike_bridge": {
+   "ll": [
+    39.00627,
+    -78.31903
+   ],
+   "src": "derived: nearest point of US 11 line to Cedar Creek mainstem (osm way 456918956), 18 m",
+   "acc_m": 60,
+   "note": "Valley Pike crossing of Cedar Creek (the stone bridge; Union 8th Corps/Thoburn camps lay N/NW of it; Kershaw pressed Union left from the S). Pike runs in a bend here; OSM shows two parallel alignments."
+  },
+  "cedar/cedar_creek_mouth": {
+   "ll": [
+    38.98335,
+    -78.3162
+   ],
+   "src": "osm Cedar Creek way 456918956 end = N Fork Shenandoah way 203183801",
+   "acc_m": 60,
+   "note": "Confluence with the North Fork of the Shenandoah. The night march of 18 Oct crossed the North Fork near here (McInturff's / Bowman's fords; positions not tagged in OSM, see bowmans_ford_approx)."
+  },
+  "cedar/bowmans_ford_approx": {
+   "ll": [
+    38.9885,
+    -78.3178
+   ],
+   "src": "derived: Cedar Creek mainstem ~0.6 km above the mouth; NOT found in OSM",
+   "acc_m": 1500,
+   "note": "UNVERIFIED, not in OSM. Bowman's (Mill) ford lies on the North Fork / lower Cedar Creek near the confluence; use only as a loose arrow origin."
+  },
+  "cedar/spangler_mill_approx": {
+   "ll": [
+    39.0078,
+    -78.323
+   ],
+   "src": "derived: Cedar Creek next to the Valley Pike",
+   "acc_m": 1500,
+   "note": "UNVERIFIED. Not in OSM; the mill/ford site just upstream of the Valley Pike bridge. Use the pike bridge point instead for the map."
+  },
+  "cedar/hites_chapel": {
+   "ll": [
+    39.07233,
+    -78.32223
+   ],
+   "src": "osm node 356562351",
+   "acc_m": 100,
+   "note": "Landmark on the Buffalo Marsh Road, N of the field."
+  },
+  "cedar/ridings_mill": {
+   "ll": [
+    39.02953,
+    -78.24141
+   ],
+   "src": "osm node 158436134 (hamlet)",
+   "acc_m": 200
+  },
+  "cedar/cedarville_locality": {
+   "ll": [
+    38.97792,
+    -78.18401
+   ],
+   "src": "osm node 157544385",
+   "acc_m": 200,
+   "note": "S of the North Fork near Front Royal; not on the field."
+  },
+  "cedar/front_royal_pike_back_road_junction": {
+   "ll": [
+    39.037,
+    -78.3832
+   ],
+   "src": "osm Back Road way 20482543 end",
+   "acc_m": 100,
+   "note": "North end of Back Road in the downloaded tile."
+  },
+  "appo/mclean_house": {
+   "ll": [
+    37.37715,
+    -78.79736
+   ],
+   "src": "osm McLean House building way 187340010 (+ nominatim McLean House 37.3771,-78.7973)",
+   "acc_m": 25,
+   "note": "Surrender parlour, 9 Apr 1865 (reconstructed on the original site)."
+  },
+  "appo/courthouse_1846": {
+   "ll": [
+    37.37759,
+    -78.79613
+   ],
+   "src": "osm way 187340003 (Appomattox County Courthouse 1846)",
+   "acc_m": 25
+  },
+  "appo/clover_hill_tavern": {
+   "ll": [
+    37.37804,
+    -78.79612
+   ],
+   "src": "osm way 187340006",
+   "acc_m": 25,
+   "note": "Lee's staff and the paroling of the army (the tavern and the village crossroads)."
+  },
+  "appo/peers_house": {
+   "ll": [
+    37.37803,
+    -78.7929
+   ],
+   "src": "osm way 498408611 (Peers House)",
+   "acc_m": 30,
+   "note": "Edge of village on the Lynchburg road side NE of the courthouse; Chamberlain's line formed near here for the 12 Apr surrender parade nearby."
+  },
+  "appo/kelly_house": {
+   "ll": [
+    37.37735,
+    -78.79381
+   ],
+   "src": "osm node 367990182 (Kelly House)",
+   "acc_m": 30
+  },
+  "appo/battlefield_gordon_attack": {
+   "ll": [
+    37.37609,
+    -78.80314
+   ],
+   "src": "osm node 1980554408 (Appomattox Court House Battlefield)",
+   "acc_m": 250,
+   "note": "W of the village; Gordon's dawn attack, 9 Apr, ran roughly along the stage road from here toward the W/SW."
+  },
+  "appo/confederate_cemetery": {
+   "ll": [
+    37.37589,
+    -78.80292
+   ],
+   "src": "osm node 11758787173",
+   "acc_m": 40
+  },
+  "appo/appomattox_monument": {
+   "ll": [
+    37.37608,
+    -78.80308
+   ],
+   "src": "osm node 11758787138",
+   "acc_m": 40
+  },
+  "appo/appomattox_station_depot": {
+   "ll": [
+    37.35319,
+    -78.82727
+   ],
+   "src": "derived: Norfolk Southern rail (osm way 374697811) 35 m from Main Street at the town of Appomattox; the 1865 depot stood on the South Side RR in this spot (accuracy limited: the exact depot site is not mapped)",
+   "acc_m": 350,
+   "note": "Appomattox Station: Custer's 8 April capture of 4 supply trains and Walker's artillery park. The 1865 village was called Appomattox Station; the court-house village lies ~4 km NE."
+  },
+  "appo/appomattox_town": {
+   "ll": [
+    37.35355,
+    -78.82727
+   ],
+   "src": "osm node 157563917 (town)",
+   "acc_m": 300
+  },
+  "appo/walker_artillery_park_approx": {
+   "ll": [
+    37.3525,
+    -78.8365
+   ],
+   "src": "derived: ~0.9 km W/WSW of the depot along the railway; NOT mapped",
+   "acc_m": 900,
+   "note": "UNVERIFIED. Lindsay Walker's 20+ guns and wagon park, captured by Custer 8 Apr evening, were W of the station. Treat as a loose area."
+  },
+  "appo/new_hope_church": {
+   "ll": [
+    37.4178,
+    -78.76172
+   ],
+   "src": "nominatim New Hope Baptist Church, Old Courthouse Road, Vera",
+   "acc_m": 500,
+   "note": "Modern church on VA 24 NE of the village; the 1865 New Hope Church (Union cavalry/Humphreys approach) was in this area but is not tagged."
+  },
+  "appo/farmville": {
+   "ll": [
+    37.30247,
+    -78.39238
+   ],
+   "src": "nominatim Farmville",
+   "acc_m": 400,
+   "note": "Lee's 7 April crossing of the Appomattox River; Sheridan kept ahead of him along the S side."
+  },
+  "appo/high_bridge": {
+   "ll": [
+    37.30747,
+    -78.45248
+   ],
+   "src": "nominatim High Bridge Trail State Park (middle point)",
+   "acc_m": 1500,
+   "note": "The High Bridge is E of Farmville toward Rice's; this node is the park mid-point, not the bridge."
+  },
+  "appo/lynchburg": {
+   "ll": [
+    37.41375,
+    -79.14225
+   ],
+   "src": "nominatim Lynchburg",
+   "acc_m": 500,
+   "note": "Lee's goal direction; ~32 km W-SW of the Appomattox court-house village (stage road line)."
+  },
+  "appo/burkeville": {
+   "ll": [
+    37.18765,
+    -78.20139
+   ],
+   "src": "nominatim Burkeville",
+   "acc_m": 500,
+   "note": "The junction of the Southside and Richmond & Danville RRs (Lee's planned route)."
+  },
+  "appo/pamplin_city": {
+   "ll": [
+    37.26348,
+    -78.68251
+   ],
+   "src": "nominatim Pamplin City",
+   "acc_m": 500,
+   "note": "On the S Side RR E of Appomattox; the corridor of the Union 24th/25th Corps."
+  },
+  "appo/sweeney_prizery": {
+   "ll": [
+    37.38594,
+    -78.78091
+   ],
+   "src": "osm way 752846475",
+   "acc_m": 60
+  },
+  "appo/conner_sweeney_cabin": {
+   "ll": [
+    37.39043,
+    -78.78963
+   ],
+   "src": "osm node 9289280500",
+   "acc_m": 40
+  },
+  "lbh/last_stand_hill": {
+   "ll": [
+    45.57027,
+    -107.42712
+   ],
+   "src": "osm node 11367655387 (hill, NPS)",
+   "acc_m": 40,
+   "note": "Custer's Last Stand Hill with the 7th Cavalry Memorial (way 1217666271 at 45.57037,-107.42742)."
+  },
+  "lbh/seventh_cavalry_memorial": {
+   "ll": [
+    45.57037,
+    -107.42742
+   ],
+   "src": "osm way 1217666271 (Seventh Cavalry Memorial)",
+   "acc_m": 30
+  },
+  "lbh/calhoun_hill": {
+   "ll": [
+    45.56393,
+    -107.41744
+   ],
+   "src": "osm node 11282592430 (peak)",
+   "acc_m": 60,
+   "note": "Lt Calhoun's company line; Gall's attack from the south."
+  },
+  "lbh/keogh_crazy_horse_fight": {
+   "ll": [
+    45.56696,
+    -107.42144
+   ],
+   "src": "osm node 11282592407 (NPS locality)",
+   "acc_m": 60,
+   "note": "Keogh's position on the ridge; Crazy Horse crossed here."
+  },
+  "lbh/battle_ridge": {
+   "ll": [
+    45.56759,
+    -107.42314
+   ],
+   "src": "osm node 357986694 (peak)",
+   "acc_m": 150,
+   "note": "Ridge N of Last Stand Hill, line of Custer's final approach."
+  },
+  "lbh/deep_ravine": {
+   "ll": [
+    45.56517,
+    -107.4306
+   ],
+   "src": "osm node 11282579304 (NPS locality)",
+   "acc_m": 100,
+   "note": "Deep Ravine where ~28 troopers were found; stream way 1217667313 runs 45.5673,-107.4263 -> 45.5604,-107.4338."
+  },
+  "lbh/greasy_grass_ridge": {
+   "ll": [
+    45.55915,
+    -107.42344
+   ],
+   "src": "osm node 5484721211 (saddle)",
+   "acc_m": 150
+  },
+  "lbh/wooden_leg_hill": {
+   "ll": [
+    45.57286,
+    -107.42864
+   ],
+   "src": "osm node 6847406285 (peak)",
+   "acc_m": 150,
+   "note": "Hill N of the Custer ridge; Indian vantage."
+  },
+  "lbh/nye_cartwright_ridge": {
+   "ll": [
+    45.55627,
+    -107.39674
+   ],
+   "src": "osm node 5484710380 (peak)",
+   "acc_m": 150,
+   "note": "Ridge on Custer's approach, S/E of Calhoun Hill, above the Medicine Tail drainage."
+  },
+  "lbh/luce_ridge": {
+   "ll": [
+    45.55616,
+    -107.38196
+   ],
+   "src": "osm node 6847310944 (peak)",
+   "acc_m": 150,
+   "note": "Ridge on Custer's approach from the Reno Creek side."
+  },
+  "lbh/weir_point": {
+   "ll": [
+    45.53414,
+    -107.39286
+   ],
+   "src": "osm node 357932098 (viewpoint) + Weir Hill peak 45.53471,-107.39288",
+   "acc_m": 60,
+   "note": "Capt Weir's advance to see Custer's fight; 20 m from OSM peak node."
+  },
+  "lbh/sharpshooter_ridge": {
+   "ll": [
+    45.52697,
+    -107.38173
+   ],
+   "src": "osm node 5484699940 (peak)",
+   "acc_m": 150
+  },
+  "lbh/reno_hill": {
+   "ll": [
+    45.52062,
+    -107.37699
+   ],
+   "src": "osm node 5483328463 (peak)",
+   "acc_m": 100,
+   "note": "Reno-Benteen defense site (hilltop entrenchments, 25-27 June)."
+  },
+  "lbh/reno_benteen_defense_site": {
+   "ll": [
+    45.52058,
+    -107.37704
+   ],
+   "src": "osm Reno Hill peak (centre of the perimeter)",
+   "acc_m": 150,
+   "note": "Perimeter ~250 m across; Water Carrier Ravine (stream way 731056767) runs 45.5197,-107.3777 -> 45.5180,-107.3831."
+  },
+  "lbh/timber_reno_retreat": {
+   "ll": [
+    45.5216,
+    -107.38803
+   ],
+   "src": "osm node 5489280934 (NPS wood \"Timber\")",
+   "acc_m": 150,
+   "note": "Reno's timber on the river, where his valley line withdrew."
+  },
+  "lbh/retread_ford": {
+   "ll": [
+    45.52081,
+    -107.38552
+   ],
+   "src": "osm node 5489287274 (NPS \"Retread Ford\")",
+   "acc_m": 100,
+   "note": "Reno's retreat crossing back across the river (E bank, near the foot of Reno Hill)."
+  },
+  "lbh/ford_a_reno_crossing": {
+   "ll": [
+    45.5016,
+    -107.38029
+   ],
+   "src": "osm node 5489258535 (NPS \"Ford A\")",
+   "acc_m": 100,
+   "note": "Reno crossed the Little Bighorn at Ford A (S end of the valley) to attack the village from the south."
+  },
+  "lbh/ford_b_medicine_tail": {
+   "ll": [
+    45.54748,
+    -107.41649
+   ],
+   "src": "osm node 6847428016 (NPS \"Ford B (Medicine Tail Ford)\")",
+   "acc_m": 60,
+   "note": "Custer/Yates' wing reached the river here; the Medicine Tail Coulee ends at the ford (coulee way 571061396 end node 45.5471,-107.4164)."
+  },
+  "lbh/ford_c_deep_coulee": {
+   "ll": [
+    45.54868,
+    -107.41999
+   ],
+   "src": "osm node 8954395607 (NPS \"Ford C (Deep Coulee Ford)\")",
+   "acc_m": 60,
+   "note": "Deep Coulee runs from NE to here; Custer's other wing could approach the river here."
+  },
+  "lbh/garryowen": {
+   "ll": [
+    45.52679,
+    -107.4166
+   ],
+   "src": "osm node 151455755 (hamlet)",
+   "acc_m": 250,
+   "note": "Garryowen post office at 45.52683,-107.41694. Named for the 7th Cavalry's tune; modern hamlet, not a battle feature."
+  },
+  "lbh/crow_agency": {
+   "ll": [
+    45.60148,
+    -107.46114
+   ],
+   "src": "nominatim Crow Agency",
+   "acc_m": 500,
+   "note": "Modern town N of the field."
+  },
+  "lbh/crows_nest_approx": {
+   "ll": [
+    45.472,
+    -107.275
+   ],
+   "src": "UNVERIFIED approximation: Wolf Mountains divide E of Reno Creek; NPS \"Ridge A/B/C\" peaks at 45.4813,-107.2847 / 45.4825,-107.2803 / 45.4842,-107.2744 in OSM are on the same divide",
+   "acc_m": 5000,
+   "note": "Crow's Nest is not tagged in OSM and no Nominatim hit; ~13-14 km ESE of Ford A on the divide between Rosebud and Little Bighorn drainages. Only use as a loose \"far horizon\" marker; do not map to the pixel."
+  },
+  "lbh/village_south_hunkpapa_approx": {
+   "ll": [
+    45.50955,
+    -107.38391
+   ],
+   "src": "derived: river centreline at ~150th vertex of osm way 49286979, ~1.3 km N of Ford A",
+   "acc_m": 700,
+   "note": "APPROXIMATE. The Hunkpapa circle at the S end of the camp stood on the W-bank flat here, within ~300 m of the water."
+  },
+  "lbh/village_centre_approx": {
+   "ll": [
+    45.52362,
+    -107.40309
+   ],
+   "src": "derived: river centreline vertex 250 of way 49286979",
+   "acc_m": 800,
+   "note": "APPROXIMATE. Mid village (Oglala/Minneconjou area); camps stood on the left (W) bank flats along ~4 km of the river."
+  },
+  "lbh/village_north_cheyenne_approx": {
+   "ll": [
+    45.54535,
+    -107.41403
+   ],
+   "src": "derived: river centreline vertex 375 of way 49286979, just S of Ford B",
+   "acc_m": 800,
+   "note": "APPROXIMATE. The Cheyenne circle at the N end of the camp, near Medicine Tail ford (W bank)."
+  },
+  "east/washington": {
+   "ll": [
+    38.8951,
+    -77.03638
+   ],
+   "src": "nominatim \"Washington, D.C.\"",
+   "acc_m": 600,
+   "note": "Washington DC (city point)"
+  },
+  "east/richmond": {
+   "ll": [
+    37.53851,
+    -77.43428
+   ],
+   "src": "nominatim \"Richmond, Virginia\"",
+   "acc_m": 600
+  },
+  "east/petersburg": {
+   "ll": [
+    37.22793,
+    -77.40193
+   ],
+   "src": "nominatim \"Petersburg, Virginia\"",
+   "acc_m": 600
+  },
+  "east/harrisburg": {
+   "ll": [
+    40.26631,
+    -76.88611
+   ],
+   "src": "nominatim \"Harrisburg, Pennsylvania\"",
+   "acc_m": 600
+  },
+  "east/baltimore": {
+   "ll": [
+    39.29088,
+    -76.61076
+   ],
+   "src": "nominatim \"Baltimore, Maryland\"",
+   "acc_m": 600
+  },
+  "east/winchester": {
+   "ll": [
+    39.18522,
+    -78.16524
+   ],
+   "src": "nominatim \"Winchester, Virginia\"",
+   "acc_m": 600
+  },
+  "east/culpeper": {
+   "ll": [
+    38.47338,
+    -77.99613
+   ],
+   "src": "nominatim \"Culpeper, Virginia\"",
+   "acc_m": 600
+  },
+  "east/fredericksburg": {
+   "ll": [
+    38.30012,
+    -77.45715
+   ],
+   "src": "nominatim \"Fredericksburg, Virginia\"",
+   "acc_m": 600
+  },
+  "east/manassas": {
+   "ll": [
+    38.75095,
+    -77.47527
+   ],
+   "src": "nominatim \"Manassas, Virginia\"",
+   "acc_m": 600
+  },
+  "east/frederick_md": {
+   "ll": [
+    39.41578,
+    -77.41276
+   ],
+   "src": "nominatim \"Frederick, Maryland\"",
+   "acc_m": 600
+  },
+  "east/hagerstown": {
+   "ll": [
+    39.64305,
+    -77.71911
+   ],
+   "src": "nominatim \"Hagerstown, Maryland\"",
+   "acc_m": 600
+  },
+  "east/charlottesville": {
+   "ll": [
+    38.02931,
+    -78.47668
+   ],
+   "src": "nominatim \"Charlottesville, Virginia\"",
+   "acc_m": 600
+  },
+  "east/staunton": {
+   "ll": [
+    38.14959,
+    -79.07256
+   ],
+   "src": "nominatim \"Staunton, Virginia\"",
+   "acc_m": 600
+  },
+  "east/front_royal": {
+   "ll": [
+    38.91791,
+    -78.19181
+   ],
+   "src": "nominatim \"Front Royal, Virginia\"",
+   "acc_m": 600
+  },
+  "east/martinsburg": {
+   "ll": [
+    39.45625,
+    -77.96396
+   ],
+   "src": "nominatim \"Martinsburg, West Virginia\"",
+   "acc_m": 600
+  },
+  "east/harpers_ferry": {
+   "ll": [
+    39.32342,
+    -77.73198
+   ],
+   "src": "nominatim \"Harpers Ferry, West Virginia\"",
+   "acc_m": 600
+  },
+  "east/lynchburg": {
+   "ll": [
+    37.41375,
+    -79.14225
+   ],
+   "src": "nominatim \"Lynchburg, Virginia\"",
+   "acc_m": 600
+  },
+  "east/farmville": {
+   "ll": [
+    37.30247,
+    -78.39238
+   ],
+   "src": "nominatim \"Farmville, Virginia\"",
+   "acc_m": 600
+  },
+  "east/appomattox": {
+   "ll": [
+    37.35355,
+    -78.82727
+   ],
+   "src": "nominatim \"Appomattox, Virginia\"",
+   "acc_m": 600,
+   "note": "Modern town = the 1865 Appomattox Station"
+  },
+  "east/gettysburg": {
+   "ll": [
+    39.8309,
+    -77.23101
+   ],
+   "src": "nominatim \"Gettysburg, Pennsylvania\"",
+   "acc_m": 600
+  },
+  "east/carlisle": {
+   "ll": [
+    40.2015,
+    -77.18908
+   ],
+   "src": "nominatim \"Carlisle, Pennsylvania\"",
+   "acc_m": 600
+  },
+  "east/york_pa": {
+   "ll": [
+    39.96249,
+    -76.7277
+   ],
+   "src": "nominatim \"York, Pennsylvania\"",
+   "acc_m": 600
+  },
+  "east/chambersburg": {
+   "ll": [
+    39.93751,
+    -77.66126
+   ],
+   "src": "nominatim \"Chambersburg, Pennsylvania\"",
+   "acc_m": 600
+  },
+  "east/burkeville": {
+   "ll": [
+    37.18765,
+    -78.20139
+   ],
+   "src": "nominatim \"Burkeville, Virginia\"",
+   "acc_m": 600
+  },
+  "east/danville": {
+   "ll": [
+    36.58799,
+    -79.39167
+   ],
+   "src": "nominatim \"Danville, Virginia\"",
+   "acc_m": 600
+  },
+  "east/williamsburg": {
+   "ll": [
+    37.27125,
+    -76.70003
+   ],
+   "src": "nominatim \"Williamsburg, Virginia\"",
+   "acc_m": 600
+  },
+  "east/annapolis": {
+   "ll": [
+    38.97864,
+    -76.49279
+   ],
+   "src": "nominatim \"Annapolis, Maryland\"",
+   "acc_m": 600
+  },
+  "east/yellow_tavern": {
+   "ll": [
+    37.6347,
+    -77.45966
+   ],
+   "src": "nominatim \"Yellow Tavern Virginia\"",
+   "acc_m": 600,
+   "note": "Stuart mortally wounded 11 May 1864; Custer's Michigan Brigade fought here"
+  },
+  "east/strasburg": {
+   "ll": [
+    38.98873,
+    -78.36228
+   ],
+   "src": "nominatim \"Strasburg, Virginia\"",
+   "acc_m": 600
+  },
+  "east/middletown_va": {
+   "ll": [
+    39.02761,
+    -78.28056
+   ],
+   "src": "nominatim \"Middletown, Frederick County, Virginia\"",
+   "acc_m": 600
+  },
+  "east/stephens_city": {
+   "ll": [
+    39.08322,
+    -78.21829
+   ],
+   "src": "nominatim \"Stephens City, Virginia\"",
+   "acc_m": 600
+  },
+  "east/sharpsburg_antietam": {
+   "ll": [
+    39.46776,
+    -77.73132
+   ],
+   "src": "nominatim \"Antietam National Battlefield\"",
+   "acc_m": 1500,
+   "note": "Park centre"
+  },
+  "east/boonsboro": {
+   "ll": [
+    39.50693,
+    -77.65222
+   ],
+   "src": "nominatim \"Boonsboro, Maryland\"",
+   "acc_m": 600
+  },
+  "east/williamsport": {
+   "ll": [
+    39.59936,
+    -77.82153
+   ],
+   "src": "nominatim \"Williamsport, Maryland\"",
+   "acc_m": 600,
+   "note": "Lee's 1863 retreat crossing"
+  },
+  "east/falling_waters": {
+   "ll": [
+    39.56533,
+    -77.88648
+   ],
+   "src": "nominatim \"Falling Waters, West Virginia\"",
+   "acc_m": 600,
+   "note": "Kilpatrick/Custer fight 14 Jul 1863"
+  },
+  "east/funkstown": {
+   "ll": [
+    39.60924,
+    -77.70667
+   ],
+   "src": "nominatim \"Funkstown, Maryland\"",
+   "acc_m": 600,
+   "note": "Cavalry fight 10 Jul 1863"
+  },
+  "east/high_bridge": {
+   "ll": [
+    37.30747,
+    -78.45248
+   ],
+   "src": "nominatim \"High Bridge Farmville Virginia\"",
+   "acc_m": 1500,
+   "note": "Park mid-point, not the bridge"
+  },
+  "east/monroe_mi": {
+   "ll": [
+    41.91534,
+    -83.51357
+   ],
+   "src": "nominatim \"Monroe, Michigan\"",
+   "acc_m": 600
+  }
+ },
+ "lines": {
+  "ecf/hanover_road": {
+   "ll": [
+    [
+     39.81443,
+     -77.14974
+    ],
+    [
+     39.81485,
+     -77.15173
+    ],
+    [
+     39.81551,
+     -77.15628
+    ],
+    [
+     39.81625,
+     -77.16297
+    ],
+    [
+     39.81778,
+     -77.16899
+    ],
+    [
+     39.81878,
+     -77.17317
+    ],
+    [
+     39.82006,
+     -77.18141
+    ],
+    [
+     39.82028,
+     -77.1825
+    ],
+    [
+     39.82145,
+     -77.18692
+    ],
+    [
+     39.82332,
+     -77.19366
+    ],
+    [
+     39.82602,
+     -77.20281
+    ],
+    [
+     39.82765,
+     -77.20776
+    ],
+    [
+     39.83071,
+     -77.21659
+    ],
+    [
+     39.83087,
+     -77.21717
+    ],
+    [
+     39.83094,
+     -77.2177
+    ],
+    [
+     39.83102,
+     -77.21976
+    ],
+    [
+     39.83095,
+     -77.22675
+    ]
+   ],
+   "src": "osm ways PA 116 (Hanover Street -> Hanover Road), chained",
+   "note": "Gettysburg Lincoln Square (west end) east via Hanover Road to -77.150; passes Low Dutch junction at 39.8169,-77.1657. Chain order is W->E."
+  },
+  "ecf/low_dutch_road": {
+   "ll": [
+    [
+     39.81694,
+     -77.16569
+    ],
+    [
+     39.82049,
+     -77.16275
+    ],
+    [
+     39.82402,
+     -77.16054
+    ],
+    [
+     39.82697,
+     -77.15912
+    ],
+    [
+     39.82896,
+     -77.1579
+    ],
+    [
+     39.83284,
+     -77.15491
+    ],
+    [
+     39.83515,
+     -77.15472
+    ],
+    [
+     39.84115,
+     -77.15063
+    ],
+    [
+     39.84291,
+     -77.14866
+    ],
+    [
+     39.84438,
+     -77.14718
+    ],
+    [
+     39.84471,
+     -77.14692
+    ],
+    [
+     39.84676,
+     -77.14604
+    ]
+   ],
+   "src": "osm ways Low Dutch Road 1018390140 + 11813169 (N part only)",
+   "note": "From Hanover Road junction N past the Lott farm; cut at 39.847N. The S continuation (way 11813149) is not included."
+  },
+  "ecf/gregg_avenue": {
+   "ll": [
+    [
+     39.82402,
+     -77.16054
+    ],
+    [
+     39.82512,
+     -77.16284
+    ],
+    [
+     39.82521,
+     -77.16293
+    ],
+    [
+     39.82529,
+     -77.16293
+    ],
+    [
+     39.82568,
+     -77.1627
+    ],
+    [
+     39.82584,
+     -77.16273
+    ],
+    [
+     39.82827,
+     -77.1694
+    ],
+    [
+     39.82887,
+     -77.17032
+    ],
+    [
+     39.83035,
+     -77.17422
+    ],
+    [
+     39.8305,
+     -77.17431
+    ]
+   ],
+   "src": "osm way 11804517 Gregg Avenue",
+   "note": "NPS tour road through East Cavalry Field from the Low Dutch Road at Lott farm WNW to Confederate Cavalry Avenue; follows the Union line (modern park road, 1863 farm lanes in part)."
+  },
+  "ecf/confederate_cavalry_avenue": {
+   "ll": [
+    [
+     39.8305,
+     -77.17431
+    ],
+    [
+     39.83274,
+     -77.17367
+    ],
+    [
+     39.83424,
+     -77.17074
+    ],
+    [
+     39.8384,
+     -77.16706
+    ],
+    [
+     39.83852,
+     -77.16709
+    ],
+    [
+     39.8397,
+     -77.1696
+    ]
+   ],
+   "src": "osm way 779831117",
+   "note": "Park road (way 779831117) on the N side of the field near the Rummel farm / Cress Ridge line."
+  },
+  "ecf/baltimore_pike": {
+   "ll": [
+    [
+     39.79876,
+     -77.20013
+    ],
+    [
+     39.79884,
+     -77.20027
+    ],
+    [
+     39.79893,
+     -77.20031
+    ],
+    [
+     39.80046,
+     -77.20286
+    ],
+    [
+     39.80373,
+     -77.2084
+    ],
+    [
+     39.80421,
+     -77.20931
+    ],
+    [
+     39.80467,
+     -77.21036
+    ],
+    [
+     39.80656,
+     -77.21561
+    ],
+    [
+     39.80689,
+     -77.21628
+    ],
+    [
+     39.80745,
+     -77.21712
+    ],
+    [
+     39.80788,
+     -77.21763
+    ],
+    [
+     39.80874,
+     -77.21841
+    ],
+    [
+     39.82087,
+     -77.22919
+    ]
+   ],
+   "src": "osm ways Baltimore Pike (PA 97)",
+   "note": "From Cemetery Hill (39.8209,-77.2292) SE; chain ends at ~39.7989,-77.2003 (Powers Hill area)."
+  },
+  "ecf/york_pike": {
+   "ll": [
+    [
+     39.83092,
+     -77.23061
+    ],
+    [
+     39.83095,
+     -77.22675
+    ],
+    [
+     39.83171,
+     -77.22535
+    ],
+    [
+     39.83763,
+     -77.21359
+    ],
+    [
+     39.84442,
+     -77.20036
+    ]
+   ],
+   "src": "osm ways York Street / York Road (US 30)",
+   "note": "From Lincoln Square NE to ~39.844,-77.2004 (US 15 interchange). Only to the edge of Gettysburg; the pike continues E."
+  },
+  "ecf/cress_run": {
+   "ll": [
+    [
+     39.83157,
+     -77.16996
+    ],
+    [
+     39.83132,
+     -77.17035
+    ],
+    [
+     39.8312,
+     -77.17044
+    ],
+    [
+     39.831,
+     -77.17104
+    ],
+    [
+     39.83038,
+     -77.17135
+    ],
+    [
+     39.83025,
+     -77.17163
+    ],
+    [
+     39.82949,
+     -77.17136
+    ],
+    [
+     39.82855,
+     -77.17111
+    ],
+    [
+     39.82787,
+     -77.1715
+    ],
+    [
+     39.82768,
+     -77.17147
+    ],
+    [
+     39.82618,
+     -77.17241
+    ],
+    [
+     39.8255,
+     -77.17276
+    ],
+    [
+     39.82472,
+     -77.17305
+    ],
+    [
+     39.82297,
+     -77.17405
+    ],
+    [
+     39.82191,
+     -77.17457
+    ],
+    [
+     39.82102,
+     -77.17489
+    ],
+    [
+     39.82093,
+     -77.17487
+    ],
+    [
+     39.82039,
+     -77.17443
+    ],
+    [
+     39.82019,
+     -77.17441
+    ],
+    [
+     39.82001,
+     -77.17453
+    ],
+    [
+     39.81976,
+     -77.17484
+    ],
+    [
+     39.81957,
+     -77.17499
+    ],
+    [
+     39.81934,
+     -77.17541
+    ],
+    [
+     39.81923,
+     -77.17551
+    ]
+   ],
+   "src": "osm Cress Run ways 803320596 + 803320603",
+   "note": "Cress Run from N of the Rummel farm S through the field (ways 803320596 + 803320603); the S continuation (ways 803320597/599/601, ~39.8191,-77.1756 -> 39.8178,-77.179) has small gaps and is not included."
+  },
+  "ecf/rock_creek": {
+   "ll": [
+    [
+     39.86467,
+     -77.21847
+    ],
+    [
+     39.86293,
+     -77.21998
+    ],
+    [
+     39.86283,
+     -77.22197
+    ],
+    [
+     39.86221,
+     -77.2226
+    ],
+    [
+     39.86155,
+     -77.22283
+    ],
+    [
+     39.86033,
+     -77.22224
+    ],
+    [
+     39.85892,
+     -77.223
+    ],
+    [
+     39.85769,
+     -77.2227
+    ],
+    [
+     39.8558,
+     -77.22407
+    ],
+    [
+     39.85335,
+     -77.22439
+    ],
+    [
+     39.8522,
+     -77.22534
+    ],
+    [
+     39.85134,
+     -77.22699
+    ],
+    [
+     39.84994,
+     -77.22717
+    ],
+    [
+     39.84823,
+     -77.22625
+    ],
+    [
+     39.84746,
+     -77.22476
+    ],
+    [
+     39.84645,
+     -77.22439
+    ],
+    [
+     39.84463,
+     -77.22255
+    ],
+    [
+     39.84308,
+     -77.22301
+    ],
+    [
+     39.84152,
+     -77.22178
+    ],
+    [
+     39.83846,
+     -77.22122
+    ],
+    [
+     39.83686,
+     -77.22147
+    ],
+    [
+     39.83652,
+     -77.2213
+    ],
+    [
+     39.8364,
+     -77.22031
+    ],
+    [
+     39.83596,
+     -77.21994
+    ],
+    [
+     39.8318,
+     -77.21889
+    ],
+    [
+     39.83055,
+     -77.21764
+    ],
+    [
+     39.82724,
+     -77.21801
+    ],
+    [
+     39.82591,
+     -77.21745
+    ],
+    [
+     39.82507,
+     -77.2186
+    ],
+    [
+     39.82459,
+     -77.21873
+    ],
+    [
+     39.82351,
+     -77.21821
+    ],
+    [
+     39.82328,
+     -77.21771
+    ],
+    [
+     39.82188,
+     -77.21731
+    ],
+    [
+     39.82137,
+     -77.21593
+    ],
+    [
+     39.82076,
+     -77.21548
+    ],
+    [
+     39.81986,
+     -77.21405
+    ],
+    [
+     39.81936,
+     -77.21388
+    ],
+    [
+     39.81874,
+     -77.21448
+    ],
+    [
+     39.81748,
+     -77.21443
+    ]
+   ],
+   "src": "osm Rock Creek ways 1212412879-80, 1212421486",
+   "note": "Rock Creek from N of Gettysburg (39.8647,-77.2185) past Hanover Road and Wolf Hill to 39.8175,-77.2144 near Culp's Hill (ways 1212412879/80, 1212421486); continues S as way 108735260."
+  },
+  "cedar/valley_pike": {
+   "ll": [
+    [
+     38.98876,
+     -78.37675
+    ],
+    [
+     38.98932,
+     -78.37043
+    ],
+    [
+     38.99038,
+     -78.36714
+    ],
+    [
+     38.99046,
+     -78.36634
+    ],
+    [
+     38.98847,
+     -78.35889
+    ],
+    [
+     38.99434,
+     -78.35611
+    ],
+    [
+     38.99735,
+     -78.35171
+    ],
+    [
+     39.00065,
+     -78.34574
+    ],
+    [
+     39.00512,
+     -78.33881
+    ],
+    [
+     39.00919,
+     -78.3316
+    ],
+    [
+     39.00931,
+     -78.32983
+    ],
+    [
+     39.00854,
+     -78.32421
+    ],
+    [
+     39.00792,
+     -78.32233
+    ],
+    [
+     39.00662,
+     -78.31991
+    ],
+    [
+     39.00602,
+     -78.31819
+    ],
+    [
+     39.00591,
+     -78.31637
+    ],
+    [
+     39.00637,
+     -78.31418
+    ],
+    [
+     39.00865,
+     -78.30959
+    ],
+    [
+     39.0121,
+     -78.30553
+    ],
+    [
+     39.01377,
+     -78.30308
+    ],
+    [
+     39.02203,
+     -78.28784
+    ],
+    [
+     39.03269,
+     -78.27357
+    ],
+    [
+     39.0489,
+     -78.25648
+    ],
+    [
+     39.0584,
+     -78.24708
+    ],
+    [
+     39.06202,
+     -78.24168
+    ],
+    [
+     39.06774,
+     -78.23453
+    ],
+    [
+     39.07646,
+     -78.22445
+    ],
+    [
+     39.09038,
+     -78.21169
+    ],
+    [
+     39.09195,
+     -78.21064
+    ],
+    [
+     39.09282,
+     -78.21051
+    ],
+    [
+     39.09405,
+     -78.21064
+    ],
+    [
+     39.09495,
+     -78.21042
+    ],
+    [
+     39.10085,
+     -78.20857
+    ],
+    [
+     39.10739,
+     -78.2059
+    ],
+    [
+     39.12358,
+     -78.19459
+    ],
+    [
+     39.13613,
+     -78.19084
+    ],
+    [
+     39.14026,
+     -78.19063
+    ]
+   ],
+   "src": "osm US 11 (Old Valley Pike / Valley Pike) route Strasburg W end -> Kernstown",
+   "note": "Valley Pike: Strasburg (W end 38.9888,-78.3768) -> Hupp's Hill -> Cedar Creek bridge -> Middletown -> Newtown (Stephens City) -> Kernstown (39.1402,-78.1906). The last 5 km into Winchester (39.1402 -> 39.185) were not downloaded (OSM tile over the node limit); extend straight NNE to Winchester."
+  },
+  "cedar/winchester_strasburg_rail": {
+   "ll": [
+    [
+     38.99667,
+     -78.37851
+    ],
+    [
+     39.00035,
+     -78.37389
+    ],
+    [
+     39.0035,
+     -78.37176
+    ],
+    [
+     39.00473,
+     -78.37057
+    ],
+    [
+     39.00724,
+     -78.36759
+    ],
+    [
+     39.00915,
+     -78.36402
+    ],
+    [
+     39.01038,
+     -78.36015
+    ],
+    [
+     39.01457,
+     -78.34414
+    ],
+    [
+     39.01539,
+     -78.34236
+    ],
+    [
+     39.01798,
+     -78.33855
+    ],
+    [
+     39.01863,
+     -78.33649
+    ],
+    [
+     39.01869,
+     -78.3337
+    ],
+    [
+     39.01734,
+     -78.32791
+    ],
+    [
+     39.01723,
+     -78.32532
+    ],
+    [
+     39.01809,
+     -78.32284
+    ],
+    [
+     39.02026,
+     -78.32008
+    ],
+    [
+     39.02072,
+     -78.31886
+    ],
+    [
+     39.0211,
+     -78.31596
+    ],
+    [
+     39.02239,
+     -78.31232
+    ],
+    [
+     39.02276,
+     -78.30895
+    ],
+    [
+     39.02379,
+     -78.30549
+    ],
+    [
+     39.0239,
+     -78.30373
+    ],
+    [
+     39.02369,
+     -78.30127
+    ],
+    [
+     39.0241,
+     -78.29863
+    ],
+    [
+     39.02883,
+     -78.29006
+    ],
+    [
+     39.03142,
+     -78.28412
+    ],
+    [
+     39.03874,
+     -78.2717
+    ],
+    [
+     39.05431,
+     -78.253
+    ],
+    [
+     39.05636,
+     -78.25095
+    ],
+    [
+     39.072,
+     -78.23936
+    ],
+    [
+     39.07984,
+     -78.23598
+    ],
+    [
+     39.08196,
+     -78.23457
+    ],
+    [
+     39.08466,
+     -78.23185
+    ],
+    [
+     39.08694,
+     -78.22903
+    ],
+    [
+     39.0895,
+     -78.22672
+    ],
+    [
+     39.1101,
+     -78.21399
+    ],
+    [
+     39.11204,
+     -78.21221
+    ],
+    [
+     39.12219,
+     -78.20054
+    ],
+    [
+     39.13164,
+     -78.19255
+    ]
+   ],
+   "src": "osm railway \"Shenandoah Subdivision\" (follows the Winchester & Strasburg RR bed)",
+   "note": "From Strasburg Junction NE to Kernstown area (39.1316,-78.1925). The Strasburg -> Cedar Creek section (to 39.0216,-78.3144) and the Middletown section are the old W&S bed."
+  },
+  "cedar/cedar_creek": {
+   "ll": [
+    [
+     39.07867,
+     -78.32695
+    ],
+    [
+     39.07546,
+     -78.32479
+    ],
+    [
+     39.07372,
+     -78.33603
+    ],
+    [
+     39.06991,
+     -78.33342
+    ],
+    [
+     39.06951,
+     -78.34171
+    ],
+    [
+     39.06384,
+     -78.34121
+    ],
+    [
+     39.06062,
+     -78.33525
+    ],
+    [
+     39.05983,
+     -78.33788
+    ],
+    [
+     39.06179,
+     -78.34594
+    ],
+    [
+     39.06014,
+     -78.34759
+    ],
+    [
+     39.05867,
+     -78.34391
+    ],
+    [
+     39.04777,
+     -78.33403
+    ],
+    [
+     39.05067,
+     -78.33229
+    ],
+    [
+     39.05025,
+     -78.33036
+    ],
+    [
+     39.04121,
+     -78.33204
+    ],
+    [
+     39.04139,
+     -78.32875
+    ],
+    [
+     39.04493,
+     -78.32556
+    ],
+    [
+     39.04121,
+     -78.32066
+    ],
+    [
+     39.03611,
+     -78.31889
+    ],
+    [
+     39.03406,
+     -78.30966
+    ],
+    [
+     39.03091,
+     -78.31662
+    ],
+    [
+     39.03254,
+     -78.31973
+    ],
+    [
+     39.03113,
+     -78.32121
+    ],
+    [
+     39.02517,
+     -78.31401
+    ],
+    [
+     39.02256,
+     -78.31578
+    ],
+    [
+     39.02108,
+     -78.31385
+    ],
+    [
+     39.01912,
+     -78.31972
+    ],
+    [
+     39.01776,
+     -78.31761
+    ],
+    [
+     39.01446,
+     -78.31867
+    ],
+    [
+     39.00935,
+     -78.31201
+    ],
+    [
+     39.00567,
+     -78.32014
+    ],
+    [
+     39.00002,
+     -78.32511
+    ],
+    [
+     39.00152,
+     -78.3314
+    ],
+    [
+     38.99989,
+     -78.3335
+    ],
+    [
+     38.9948,
+     -78.32833
+    ],
+    [
+     38.99347,
+     -78.32989
+    ],
+    [
+     38.99161,
+     -78.32876
+    ],
+    [
+     38.98335,
+     -78.3162
+    ]
+   ],
+   "src": "osm Cedar Creek way 456918956",
+   "note": "Cedar Creek mainstem from NNW (39.0787,-78.3269) to the North Fork confluence (38.9833,-78.3162); flows N->S. Fords & bridge: see points."
+  },
+  "cedar/north_fork_shenandoah": {
+   "ll": [
+    [
+     38.91348,
+     -78.41975
+    ],
+    [
+     38.91889,
+     -78.42393
+    ],
+    [
+     38.91348,
+     -78.41277
+    ],
+    [
+     38.91623,
+     -78.40823
+    ],
+    [
+     38.92409,
+     -78.41872
+    ],
+    [
+     38.92731,
+     -78.41775
+    ],
+    [
+     38.92618,
+     -78.40839
+    ],
+    [
+     38.93194,
+     -78.40515
+    ],
+    [
+     38.92702,
+     -78.3944
+    ],
+    [
+     38.93074,
+     -78.39109
+    ],
+    [
+     38.93791,
+     -78.39663
+    ],
+    [
+     38.93592,
+     -78.38356
+    ],
+    [
+     38.9493,
+     -78.39261
+    ],
+    [
+     38.94359,
+     -78.37482
+    ],
+    [
+     38.95694,
+     -78.38313
+    ],
+    [
+     38.95114,
+     -78.37079
+    ],
+    [
+     38.95276,
+     -78.36684
+    ],
+    [
+     38.96259,
+     -78.37744
+    ],
+    [
+     38.97194,
+     -78.3721
+    ],
+    [
+     38.97993,
+     -78.38355
+    ],
+    [
+     38.98714,
+     -78.37739
+    ],
+    [
+     38.98626,
+     -78.36996
+    ],
+    [
+     38.96852,
+     -78.34212
+    ],
+    [
+     38.97247,
+     -78.33577
+    ],
+    [
+     38.98183,
+     -78.33619
+    ],
+    [
+     38.97391,
+     -78.32262
+    ],
+    [
+     38.98351,
+     -78.31541
+    ],
+    [
+     38.98063,
+     -78.30492
+    ],
+    [
+     38.98255,
+     -78.29349
+    ],
+    [
+     38.97505,
+     -78.27581
+    ],
+    [
+     38.97974,
+     -78.26184
+    ],
+    [
+     38.97364,
+     -78.25486
+    ],
+    [
+     38.94432,
+     -78.18791
+    ]
+   ],
+   "src": "osm North Fork Shenandoah River way 203183801 (clipped)",
+   "note": "North Fork wraps S of Strasburg and E past the Cedar Creek mouth; flows from W (38.913,-78.4197) around Massanutten toes toward Front Royal (38.944,-78.188)."
+  },
+  "cedar/meadow_brook": {
+   "ll": [
+    [
+     39.05082,
+     -78.26432
+    ],
+    [
+     39.05025,
+     -78.2647
+    ],
+    [
+     39.04988,
+     -78.26457
+    ],
+    [
+     39.04962,
+     -78.26413
+    ],
+    [
+     39.04649,
+     -78.2625
+    ],
+    [
+     39.04523,
+     -78.26479
+    ],
+    [
+     39.04449,
+     -78.26543
+    ],
+    [
+     39.04341,
+     -78.2653
+    ],
+    [
+     39.03945,
+     -78.26924
+    ],
+    [
+     39.03744,
+     -78.27322
+    ],
+    [
+     39.03614,
+     -78.27403
+    ],
+    [
+     39.03536,
+     -78.27493
+    ],
+    [
+     39.03286,
+     -78.27997
+    ],
+    [
+     39.03187,
+     -78.28114
+    ],
+    [
+     39.03222,
+     -78.28229
+    ],
+    [
+     39.03084,
+     -78.28436
+    ],
+    [
+     39.02853,
+     -78.29038
+    ],
+    [
+     39.02687,
+     -78.29265
+    ],
+    [
+     39.02676,
+     -78.29341
+    ],
+    [
+     39.02571,
+     -78.29517
+    ],
+    [
+     39.02447,
+     -78.29642
+    ],
+    [
+     39.02396,
+     -78.29797
+    ],
+    [
+     39.02278,
+     -78.29859
+    ],
+    [
+     39.02244,
+     -78.30124
+    ],
+    [
+     39.02395,
+     -78.30236
+    ],
+    [
+     39.02427,
+     -78.30355
+    ],
+    [
+     39.02382,
+     -78.30658
+    ],
+    [
+     39.02349,
+     -78.30689
+    ],
+    [
+     39.02242,
+     -78.30682
+    ],
+    [
+     39.02216,
+     -78.30715
+    ],
+    [
+     39.02217,
+     -78.30918
+    ],
+    [
+     39.02284,
+     -78.31071
+    ],
+    [
+     39.02314,
+     -78.31288
+    ],
+    [
+     39.02252,
+     -78.31407
+    ],
+    [
+     39.02187,
+     -78.31428
+    ]
+   ],
+   "src": "osm Meadow Brook ways 1279360375/386/385/402/401",
+   "note": "Joins Cedar Creek at 39.0219,-78.3143 just E of Belle Grove / Meadow Mills; the flat creek flows N->S toward Cedar Creek (shown on the maps of the 19 Oct Confederate attack)."
+  },
+  "cedar/back_road": {
+   "ll": [
+    [
+     39.01024,
+     -78.41932
+    ],
+    [
+     39.01332,
+     -78.41577
+    ],
+    [
+     39.01895,
+     -78.4098
+    ],
+    [
+     39.01961,
+     -78.40905
+    ],
+    [
+     39.02415,
+     -78.40434
+    ],
+    [
+     39.02747,
+     -78.39989
+    ],
+    [
+     39.02884,
+     -78.39832
+    ],
+    [
+     39.0291,
+     -78.39792
+    ],
+    [
+     39.02942,
+     -78.39727
+    ],
+    [
+     39.03078,
+     -78.39292
+    ],
+    [
+     39.03118,
+     -78.39195
+    ],
+    [
+     39.03652,
+     -78.38427
+    ],
+    [
+     39.03686,
+     -78.38375
+    ],
+    [
+     39.03693,
+     -78.38358
+    ],
+    [
+     39.03699,
+     -78.38322
+    ]
+   ],
+   "src": "osm Back Road (SR 623) way 20482543, clipped W of -78.42",
+   "note": "Modern Back Road, parallel to and W of the Valley Pike from Strasburg area to Back Road/Marsh Brook area N of Middletown. The 1864 Back Road is the same alignment per the NPS map; unverified detail."
+  },
+  "appo/stage_road_village": {
+   "ll": [
+    [
+     37.3775,
+     -78.7964
+    ],
+    [
+     37.37747,
+     -78.79884
+    ],
+    [
+     37.37703,
+     -78.80013
+    ],
+    [
+     37.37623,
+     -78.80337
+    ],
+    [
+     37.3762,
+     -78.80414
+    ],
+    [
+     37.37602,
+     -78.80502
+    ],
+    [
+     37.37609,
+     -78.8052
+    ],
+    [
+     37.37753,
+     -78.79558
+    ],
+    [
+     37.37731,
+     -78.7958
+    ],
+    [
+     37.37724,
+     -78.79596
+    ],
+    [
+     37.37727,
+     -78.79613
+    ],
+    [
+     37.3775,
+     -78.7964
+    ],
+    [
+     37.37776,
+     -78.79612
+    ],
+    [
+     37.37775,
+     -78.79595
+    ],
+    [
+     37.37751,
+     -78.7955
+    ],
+    [
+     37.37753,
+     -78.79429
+    ],
+    [
+     37.3776,
+     -78.79409
+    ],
+    [
+     37.37806,
+     -78.79331
+    ]
+   ],
+   "src": "osm paths \"Old Richmond-Lynchburg Stage Road\" ways 19835463 + 19805343",
+   "note": "Historic Richmond-Lynchburg stage road through the village (NPS foot path): from W of the village (37.3761,-78.8052) through the Clover Hill Tavern / courthouse crossroads (37.3778,-78.7960) E to 37.3781,-78.7933. 1865 road, the original alignment."
+  },
+  "appo/va24_town_to_courthouse_newhope": {
+   "ll": [
+    [
+     37.36404,
+     -78.84552
+    ],
+    [
+     37.36399,
+     -78.83967
+    ],
+    [
+     37.36432,
+     -78.83777
+    ],
+    [
+     37.36467,
+     -78.83683
+    ],
+    [
+     37.36528,
+     -78.83576
+    ],
+    [
+     37.3679,
+     -78.8327
+    ],
+    [
+     37.36887,
+     -78.83103
+    ],
+    [
+     37.369,
+     -78.83012
+    ],
+    [
+     37.36886,
+     -78.82789
+    ],
+    [
+     37.36949,
+     -78.82674
+    ],
+    [
+     37.37263,
+     -78.81914
+    ],
+    [
+     37.37328,
+     -78.81736
+    ],
+    [
+     37.37359,
+     -78.8161
+    ],
+    [
+     37.37581,
+     -78.80464
+    ],
+    [
+     37.37572,
+     -78.80311
+    ],
+    [
+     37.37422,
+     -78.79542
+    ],
+    [
+     37.37438,
+     -78.79354
+    ],
+    [
+     37.37508,
+     -78.79188
+    ],
+    [
+     37.37594,
+     -78.7909
+    ],
+    [
+     37.37715,
+     -78.79021
+    ],
+    [
+     37.37825,
+     -78.78994
+    ],
+    [
+     37.3809,
+     -78.7898
+    ],
+    [
+     37.38189,
+     -78.78957
+    ],
+    [
+     37.38641,
+     -78.78795
+    ],
+    [
+     37.38974,
+     -78.78606
+    ],
+    [
+     37.39081,
+     -78.78497
+    ],
+    [
+     37.39762,
+     -78.7751
+    ],
+    [
+     37.39813,
+     -78.77454
+    ],
+    [
+     37.39908,
+     -78.77388
+    ],
+    [
+     37.40336,
+     -78.77203
+    ],
+    [
+     37.40475,
+     -78.77128
+    ],
+    [
+     37.40566,
+     -78.77042
+    ],
+    [
+     37.4106,
+     -78.76441
+    ],
+    [
+     37.41141,
+     -78.76392
+    ],
+    [
+     37.41368,
+     -78.76352
+    ],
+    [
+     37.41439,
+     -78.76326
+    ],
+    [
+     37.41512,
+     -78.76269
+    ],
+    [
+     37.41702,
+     -78.76064
+    ]
+   ],
+   "src": "osm VA 24 route (Old Courthouse Road): modern Appomattox (Richmond Hwy interchange) -> Court House village -> New Hope",
+   "note": "Modern VA 24 follows the 1865 road between the town/station and the court house village and NE beyond (stage road to Richmond). Courthouse village is bypassed by ~0.3 km on VA 24 N side."
+  },
+  "appo/south_side_railroad": {
+   "ll": [
+    [
+     37.35784,
+     -78.89932
+    ],
+    [
+     37.35827,
+     -78.89743
+    ],
+    [
+     37.35849,
+     -78.89552
+    ],
+    [
+     37.35851,
+     -78.87425
+    ],
+    [
+     37.35885,
+     -78.87096
+    ],
+    [
+     37.36207,
+     -78.84708
+    ],
+    [
+     37.36212,
+     -78.84488
+    ],
+    [
+     37.3616,
+     -78.84283
+    ],
+    [
+     37.36073,
+     -78.84129
+    ],
+    [
+     37.35569,
+     -78.83578
+    ],
+    [
+     37.35489,
+     -78.83452
+    ],
+    [
+     37.3544,
+     -78.83308
+    ],
+    [
+     37.35359,
+     -78.82892
+    ],
+    [
+     37.35307,
+     -78.82688
+    ],
+    [
+     37.34942,
+     -78.8163
+    ],
+    [
+     37.34859,
+     -78.81451
+    ],
+    [
+     37.34755,
+     -78.81305
+    ],
+    [
+     37.34596,
+     -78.81165
+    ],
+    [
+     37.33801,
+     -78.80741
+    ],
+    [
+     37.32847,
+     -78.80114
+    ],
+    [
+     37.32576,
+     -78.79927
+    ],
+    [
+     37.32462,
+     -78.7983
+    ],
+    [
+     37.32385,
+     -78.79728
+    ],
+    [
+     37.32298,
+     -78.79503
+    ],
+    [
+     37.32281,
+     -78.79353
+    ],
+    [
+     37.32288,
+     -78.79221
+    ],
+    [
+     37.3232,
+     -78.79082
+    ],
+    [
+     37.32451,
+     -78.78704
+    ],
+    [
+     37.32477,
+     -78.78552
+    ],
+    [
+     37.32456,
+     -78.78225
+    ],
+    [
+     37.32416,
+     -78.78063
+    ],
+    [
+     37.32363,
+     -78.77929
+    ],
+    [
+     37.3227,
+     -78.77769
+    ],
+    [
+     37.32174,
+     -78.7764
+    ],
+    [
+     37.32064,
+     -78.77556
+    ],
+    [
+     37.31317,
+     -78.77203
+    ],
+    [
+     37.312,
+     -78.77123
+    ],
+    [
+     37.31087,
+     -78.77007
+    ],
+    [
+     37.30973,
+     -78.76844
+    ],
+    [
+     37.29387,
+     -78.74309
+    ]
+   ],
+   "src": "osm Norfolk Southern Blue Ridge District way 374697811, clipped to lon -78.90..-78.74",
+   "note": "South Side RR line (N&W/NS) through Appomattox Station; trending ENE-WSW. Lynchburg to the W, Farmville/Petersburg to the E. Same corridor as 1865."
+  },
+  "appo/appomattox_river": {
+   "ll": [
+    [
+     37.38996,
+     -78.82756
+    ],
+    [
+     37.38912,
+     -78.82494
+    ],
+    [
+     37.38955,
+     -78.82084
+    ],
+    [
+     37.39111,
+     -78.81543
+    ],
+    [
+     37.39342,
+     -78.81236
+    ],
+    [
+     37.39039,
+     -78.80811
+    ],
+    [
+     37.38874,
+     -78.80734
+    ],
+    [
+     37.38862,
+     -78.8055
+    ],
+    [
+     37.38604,
+     -78.80271
+    ],
+    [
+     37.38542,
+     -78.79847
+    ],
+    [
+     37.38446,
+     -78.797
+    ],
+    [
+     37.38499,
+     -78.79601
+    ],
+    [
+     37.38196,
+     -78.78938
+    ],
+    [
+     37.38274,
+     -78.78668
+    ],
+    [
+     37.38421,
+     -78.78563
+    ],
+    [
+     37.38444,
+     -78.78276
+    ],
+    [
+     37.38353,
+     -78.78161
+    ],
+    [
+     37.38444,
+     -78.779
+    ],
+    [
+     37.38243,
+     -78.77647
+    ],
+    [
+     37.38085,
+     -78.77039
+    ],
+    [
+     37.38202,
+     -78.76825
+    ],
+    [
+     37.38531,
+     -78.76638
+    ],
+    [
+     37.38514,
+     -78.76491
+    ],
+    [
+     37.38412,
+     -78.76479
+    ],
+    [
+     37.38288,
+     -78.76075
+    ],
+    [
+     37.38109,
+     -78.76073
+    ],
+    [
+     37.37985,
+     -78.76246
+    ],
+    [
+     37.37792,
+     -78.75998
+    ],
+    [
+     37.37507,
+     -78.75884
+    ],
+    [
+     37.37264,
+     -78.7526
+    ],
+    [
+     37.37462,
+     -78.75121
+    ],
+    [
+     37.37508,
+     -78.74934
+    ],
+    [
+     37.372,
+     -78.74644
+    ],
+    [
+     37.37039,
+     -78.74652
+    ],
+    [
+     37.369,
+     -78.74957
+    ],
+    [
+     37.36609,
+     -78.74789
+    ],
+    [
+     37.36301,
+     -78.74163
+    ],
+    [
+     37.36358,
+     -78.7401
+    ]
+   ],
+   "src": "osm Appomattox River ways 1484286850/51/52/49/48 + 659429018 + 659440076 clipped E of -78.74",
+   "note": "Headwaters N of the court house village (37.39,-78.83) E past the village N edge (37.382,-78.788) and SE; the river is a small stream here (a few metres wide). 1865 courthouse village sat on the S bank slope."
+  },
+  "lbh/little_bighorn_river": {
+   "ll": [
+    [
+     45.49417,
+     -107.39376
+    ],
+    [
+     45.49572,
+     -107.38026
+    ],
+    [
+     45.49879,
+     -107.38299
+    ],
+    [
+     45.49978,
+     -107.37889
+    ],
+    [
+     45.50258,
+     -107.37941
+    ],
+    [
+     45.50877,
+     -107.38406
+    ],
+    [
+     45.51175,
+     -107.37904
+    ],
+    [
+     45.51622,
+     -107.38872
+    ],
+    [
+     45.51829,
+     -107.38314
+    ],
+    [
+     45.52522,
+     -107.39268
+    ],
+    [
+     45.52434,
+     -107.40468
+    ],
+    [
+     45.52954,
+     -107.40777
+    ],
+    [
+     45.53304,
+     -107.40504
+    ],
+    [
+     45.53393,
+     -107.4148
+    ],
+    [
+     45.53599,
+     -107.40829
+    ],
+    [
+     45.54456,
+     -107.41229
+    ],
+    [
+     45.54855,
+     -107.4213
+    ],
+    [
+     45.55847,
+     -107.42996
+    ],
+    [
+     45.55589,
+     -107.43396
+    ],
+    [
+     45.56039,
+     -107.43361
+    ],
+    [
+     45.55753,
+     -107.43636
+    ],
+    [
+     45.5582,
+     -107.44104
+    ],
+    [
+     45.56317,
+     -107.43951
+    ],
+    [
+     45.56191,
+     -107.43461
+    ],
+    [
+     45.56472,
+     -107.43757
+    ],
+    [
+     45.56359,
+     -107.44292
+    ],
+    [
+     45.56958,
+     -107.44685
+    ],
+    [
+     45.56828,
+     -107.45226
+    ]
+   ],
+   "src": "osm Little Bighorn River way 49286979 (S, to Crow Agency) clipped",
+   "note": "River S -> N from 45.494,-107.394 to Crow Agency; NOTE the river is only 15-30 m wide, meanders between low bluffs; the village lay on the W (left) bank flats between Ford A and Ford B."
+  },
+  "lbh/reno_creek": {
+   "ll": [
+    [
+     45.49519,
+     -107.32906
+    ],
+    [
+     45.49759,
+     -107.32908
+    ],
+    [
+     45.49844,
+     -107.33086
+    ],
+    [
+     45.49641,
+     -107.33045
+    ],
+    [
+     45.49699,
+     -107.3365
+    ],
+    [
+     45.4992,
+     -107.33575
+    ],
+    [
+     45.49687,
+     -107.33777
+    ],
+    [
+     45.49505,
+     -107.33601
+    ],
+    [
+     45.49508,
+     -107.33813
+    ],
+    [
+     45.49744,
+     -107.34051
+    ],
+    [
+     45.49672,
+     -107.34307
+    ],
+    [
+     45.4975,
+     -107.34345
+    ],
+    [
+     45.49647,
+     -107.34455
+    ],
+    [
+     45.49477,
+     -107.34363
+    ],
+    [
+     45.49511,
+     -107.34603
+    ],
+    [
+     45.49686,
+     -107.34719
+    ],
+    [
+     45.49636,
+     -107.35004
+    ],
+    [
+     45.49824,
+     -107.35202
+    ],
+    [
+     45.49809,
+     -107.35401
+    ],
+    [
+     45.49871,
+     -107.35444
+    ],
+    [
+     45.49887,
+     -107.3521
+    ],
+    [
+     45.50128,
+     -107.35734
+    ],
+    [
+     45.50059,
+     -107.3603
+    ],
+    [
+     45.49959,
+     -107.35933
+    ],
+    [
+     45.50072,
+     -107.36079
+    ],
+    [
+     45.50026,
+     -107.36272
+    ],
+    [
+     45.50247,
+     -107.36386
+    ],
+    [
+     45.50253,
+     -107.36553
+    ],
+    [
+     45.5052,
+     -107.3654
+    ],
+    [
+     45.50191,
+     -107.3703
+    ],
+    [
+     45.50331,
+     -107.37224
+    ],
+    [
+     45.5018,
+     -107.37296
+    ],
+    [
+     45.5016,
+     -107.38029
+    ]
+   ],
+   "src": "osm Reno Creek ways 570493498 + 570469877",
+   "note": "Reno Creek valley (the 25 Jun approach of Custer and Reno from the E); end node 45.5016,-107.3803 on the river at Ford A. Flows W."
+  },
+  "lbh/medicine_tail_coulee": {
+   "ll": [
+    [
+     45.53658,
+     -107.33749
+    ],
+    [
+     45.53584,
+     -107.34023
+    ],
+    [
+     45.53398,
+     -107.34178
+    ],
+    [
+     45.53346,
+     -107.34515
+    ],
+    [
+     45.53426,
+     -107.34708
+    ],
+    [
+     45.53468,
+     -107.3536
+    ],
+    [
+     45.53718,
+     -107.35755
+    ],
+    [
+     45.53782,
+     -107.36163
+    ],
+    [
+     45.53752,
+     -107.36555
+    ],
+    [
+     45.53817,
+     -107.3692
+    ],
+    [
+     45.54017,
+     -107.37253
+    ],
+    [
+     45.54075,
+     -107.38124
+    ],
+    [
+     45.54141,
+     -107.38163
+    ],
+    [
+     45.5418,
+     -107.38331
+    ],
+    [
+     45.54355,
+     -107.3835
+    ],
+    [
+     45.54338,
+     -107.38473
+    ],
+    [
+     45.54397,
+     -107.38509
+    ],
+    [
+     45.54352,
+     -107.38767
+    ],
+    [
+     45.54447,
+     -107.39037
+    ],
+    [
+     45.54379,
+     -107.39183
+    ],
+    [
+     45.54529,
+     -107.39176
+    ],
+    [
+     45.54678,
+     -107.39503
+    ],
+    [
+     45.54621,
+     -107.39539
+    ],
+    [
+     45.54678,
+     -107.39591
+    ],
+    [
+     45.54606,
+     -107.39668
+    ],
+    [
+     45.54637,
+     -107.39732
+    ],
+    [
+     45.54559,
+     -107.40022
+    ],
+    [
+     45.54686,
+     -107.3996
+    ],
+    [
+     45.54693,
+     -107.40159
+    ],
+    [
+     45.54807,
+     -107.40316
+    ],
+    [
+     45.54701,
+     -107.40558
+    ],
+    [
+     45.54774,
+     -107.40558
+    ],
+    [
+     45.54719,
+     -107.40809
+    ],
+    [
+     45.5475,
+     -107.40927
+    ],
+    [
+     45.54813,
+     -107.40852
+    ],
+    [
+     45.54878,
+     -107.41303
+    ],
+    [
+     45.54863,
+     -107.41399
+    ],
+    [
+     45.54725,
+     -107.41382
+    ],
+    [
+     45.54768,
+     -107.41478
+    ],
+    [
+     45.54706,
+     -107.41643
+    ]
+   ],
+   "src": "osm way 571061396 (stream, flows W)",
+   "note": "Medicine Tail Coulee from Medicine Tail Hollow (45.5366,-107.3375) to the ford (45.5471,-107.4164)."
+  },
+  "lbh/deep_coulee": {
+   "ll": [
+    [
+     45.56639,
+     -107.39257
+    ],
+    [
+     45.56624,
+     -107.39343
+    ],
+    [
+     45.56678,
+     -107.39534
+    ],
+    [
+     45.56689,
+     -107.39831
+    ],
+    [
+     45.5676,
+     -107.39966
+    ],
+    [
+     45.56797,
+     -107.40151
+    ],
+    [
+     45.56831,
+     -107.40239
+    ],
+    [
+     45.56844,
+     -107.40441
+    ],
+    [
+     45.56828,
+     -107.40556
+    ],
+    [
+     45.5679,
+     -107.4061
+    ],
+    [
+     45.56745,
+     -107.40872
+    ],
+    [
+     45.5667,
+     -107.40984
+    ],
+    [
+     45.56601,
+     -107.41057
+    ],
+    [
+     45.56533,
+     -107.41103
+    ],
+    [
+     45.564,
+     -107.4113
+    ],
+    [
+     45.56231,
+     -107.4114
+    ],
+    [
+     45.56211,
+     -107.41101
+    ],
+    [
+     45.56173,
+     -107.41119
+    ],
+    [
+     45.56105,
+     -107.41111
+    ],
+    [
+     45.56014,
+     -107.41166
+    ],
+    [
+     45.55925,
+     -107.41252
+    ],
+    [
+     45.55869,
+     -107.41374
+    ],
+    [
+     45.55778,
+     -107.41491
+    ],
+    [
+     45.55705,
+     -107.41457
+    ],
+    [
+     45.55544,
+     -107.41534
+    ],
+    [
+     45.55527,
+     -107.41532
+    ],
+    [
+     45.55539,
+     -107.41491
+    ],
+    [
+     45.55511,
+     -107.41493
+    ],
+    [
+     45.55511,
+     -107.41545
+    ],
+    [
+     45.55426,
+     -107.41586
+    ],
+    [
+     45.55344,
+     -107.41557
+    ],
+    [
+     45.55198,
+     -107.41591
+    ],
+    [
+     45.55071,
+     -107.41646
+    ],
+    [
+     45.54934,
+     -107.41657
+    ],
+    [
+     45.54899,
+     -107.41715
+    ],
+    [
+     45.54917,
+     -107.41888
+    ],
+    [
+     45.54899,
+     -107.41939
+    ],
+    [
+     45.54881,
+     -107.41941
+    ]
+   ],
+   "src": "osm Deep Coulee ways 731062591-93",
+   "note": "Deep Coulee from NE (45.5664,-107.3926) to Ford C (45.5488,-107.4194)."
+  },
+  "lbh/deep_ravine_stream": {
+   "ll": [
+    [
+     45.56726,
+     -107.42633
+    ],
+    [
+     45.56719,
+     -107.42673
+    ],
+    [
+     45.56647,
+     -107.42785
+    ],
+    [
+     45.56576,
+     -107.42829
+    ],
+    [
+     45.56532,
+     -107.42902
+    ],
+    [
+     45.56522,
+     -107.42942
+    ],
+    [
+     45.56511,
+     -107.43052
+    ],
+    [
+     45.56498,
+     -107.43105
+    ],
+    [
+     45.5649,
+     -107.43118
+    ],
+    [
+     45.56403,
+     -107.43156
+    ],
+    [
+     45.56324,
+     -107.4313
+    ],
+    [
+     45.56306,
+     -107.43179
+    ],
+    [
+     45.56241,
+     -107.43252
+    ],
+    [
+     45.56201,
+     -107.43286
+    ],
+    [
+     45.56115,
+     -107.43326
+    ],
+    [
+     45.56061,
+     -107.43359
+    ],
+    [
+     45.56041,
+     -107.43383
+    ]
+   ],
+   "src": "osm way 1217667313 \"Deep Ravine\"",
+   "note": "S of the monument, drains W to the river."
+  },
+  "lbh/calhoun_coulee": {
+   "ll": [
+    [
+     45.56334,
+     -107.41972
+    ],
+    [
+     45.56328,
+     -107.42061
+    ],
+    [
+     45.56289,
+     -107.42138
+    ],
+    [
+     45.56256,
+     -107.42219
+    ],
+    [
+     45.56256,
+     -107.42299
+    ],
+    [
+     45.56247,
+     -107.42408
+    ],
+    [
+     45.56212,
+     -107.425
+    ],
+    [
+     45.56173,
+     -107.42549
+    ],
+    [
+     45.5624,
+     -107.42798
+    ],
+    [
+     45.56263,
+     -107.42854
+    ],
+    [
+     45.56273,
+     -107.42964
+    ],
+    [
+     45.56298,
+     -107.43035
+    ],
+    [
+     45.56319,
+     -107.43136
+    ]
+   ],
+   "src": "osm way 731069472 \"Calhoun Coulee\"",
+   "note": "At the S end of the Custer ridge (from Calhoun Hill W)."
+  },
+  "lbh/custer_ridge_approx": {
+   "ll": [
+    [
+     45.55627,
+     -107.39674
+    ],
+    [
+     45.56,
+     -107.408
+    ],
+    [
+     45.56393,
+     -107.41744
+    ],
+    [
+     45.56696,
+     -107.42144
+    ],
+    [
+     45.57027,
+     -107.42712
+    ]
+   ],
+   "src": "derived waypoints through NPS peaks/localities (Nye-Cartwright Ridge, Calhoun Hill, Keogh, Last Stand Hill); NOT OSM geometry",
+   "note": "Approximate line of the Custer battalion's last march along the ridge. Only 5 waypoints (the 2nd is interpolated); road/trail geometry on the ridge is not in OSM."
+  },
+  "lbh/water_carrier_ravine": {
+   "ll": [
+    [
+     45.51966,
+     -107.37766
+    ],
+    [
+     45.51978,
+     -107.37815
+    ],
+    [
+     45.51971,
+     -107.37838
+    ],
+    [
+     45.51938,
+     -107.3788
+    ],
+    [
+     45.51902,
+     -107.37996
+    ],
+    [
+     45.51876,
+     -107.38036
+    ],
+    [
+     45.51868,
+     -107.38077
+    ],
+    [
+     45.51873,
+     -107.38111
+    ],
+    [
+     45.51869,
+     -107.38142
+    ],
+    [
+     45.51797,
+     -107.38307
+    ]
+   ],
+   "src": "osm way 731056767",
+   "note": "Below Reno Hill to the river; the water carriers' route on 26 Jun."
+  }
+ },
+ "bbox": {
+  "ecf": {
+   "lat": [
+    39.809,
+    39.846
+   ],
+   "lon": [
+    -77.195,
+    -77.141
+   ],
+   "note": "~4.1 km N-S x ~4.6 km E-W. Rummel farm / Cress Ridge N edge (39.8326-39.839), Hanover Road + Low Dutch junction and Spangler/Reever/Little farms S edge (39.8167), Custer/Gregg monuments (39.826, -77.165) centre. Wider variant for 5x4 km at 16:9: lat [39.808,39.846], lon [-77.197,-77.139]."
+  },
+  "cedar": {
+   "lat": [
+    38.975,
+    39.062
+   ],
+   "lon": [
+    -78.39,
+    -78.25
+   ],
+   "note": "~9.7 km N-S x ~12 km E-W (14x10 km area asked): Strasburg SW (38.989,-78.362), Hupp's Hill, Cedar Creek mouth (38.983,-78.316), Belle Grove (39.021,-78.304), Middletown NE (39.028,-78.281). Fisher's Hill (-78.415) is outside; use lon min -78.43 if wanted."
+  },
+  "appo": {
+   "lat": [
+    37.338,
+    37.402
+   ],
+   "lon": [
+    -78.865,
+    -78.775
+   ],
+   "note": "~7.1 km N-S x ~8.0 km E-W. Station/town SW (37.353,-78.827), Court House village NE (37.377,-78.797), Gordon's battlefield (37.376,-78.803) in between, Peers House E edge. Add 0.01 N if New Hope Church (37.418) is needed: use lat [37.338,37.425], lon [-78.865,-78.755]."
+  },
+  "lbh": {
+   "lat": [
+    45.498,
+    45.578
+   ],
+   "lon": [
+    -107.465,
+    -107.365
+   ],
+   "note": "~8.9 km N-S x ~7.8 km E-W. Ford A (45.5016) / Reno Hill S, Last Stand Hill & Battle Ridge N (45.567-45.573), Weir Point & Medicine Tail E, river W. Needs 45.495 if Ford A must be fully inside."
+  },
+  "east": {
+   "lat": [
+    36.9,
+    40.5
+   ],
+   "lon": [
+    -80.0,
+    -75.8
+   ],
+   "note": "~400 km N-S x ~365 km E-W (z7-z8). Harrisburg N edge, Lynchburg W edge, Petersburg/Richmond S, Baltimore E. Danville (36.59) and Monroe MI are outside."
+  }
+ },
+ "meta": {
+  "sources": "OpenStreetMap API 0.6 /map?bbox= tiles (way/node geometry, NPS-tagged nodes), Nominatim; Overpass unreachable from this sandbox; no Wikipedia API",
+  "lat_lon_order": "[lat, lon]",
+  "generated": "2026-12-05"
+ }
+}

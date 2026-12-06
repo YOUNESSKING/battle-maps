@@ -1,0 +1,20 @@
+{
+ "name": "east_hd_lift",
+ "center": [
+  38.55,
+  -77.9
+ ],
+ "zoom": 9,
+ "origin_world_px": [
+  35733,
+  49493
+ ],
+ "size": [
+  2880,
+  1620
+ ],
+ "meters_per_px": 239.11,
+ "sea_below": 0.5,
+ "credit": "Terrain: Mapzen / AWS Terrain Tiles (open data)",
+ "hd_scale": 2
+}
