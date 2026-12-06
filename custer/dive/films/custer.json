@@ -1,6 +1,6 @@
 {
  "name": "Custer #23 hook (dive onto East Cavalry Field, Gettysburg)",
- "_content": "map / target / times / overlays of ONE film (map px of the wide map; times in the film's own seconds). Everything else in index.html is the locked v6 dive (lock v2).",
+ "_content": "map / target / times / overlays of ONE film (map px of the wide map; times in the film's own seconds). Everything else in index.html is the locked v6 dive (lock v2). | v2 stakes (2026-12-06): the red cavalry pins + RIDE trace (5.4-6.45 s) dropped: they came ~1.5 s before 'Lee's cavalry rode for its back' (7.18 s, after the swap); hook-a shows the ride after the landing.",
  "maps": {
   "wide": "gwide",
   "wideSize": [
@@ -459,53 +459,12 @@
     1235,
     848
    ]
-  },
-  {
-   "kind": "box",
-   "sym": "X",
-   "ech": "XX",
-   "p": [
-    1278,
-    626
-   ],
-   "t0": 5.4,
-   "t1": 6.0,
-   "region": "wide",
-   "fade": 0.3
-  },
-  {
-   "kind": "box",
-   "sym": "X",
-   "ech": "XX",
-   "p": [
-    1314,
-    620
-   ],
-   "t0": 5.65,
-   "t1": 6.25,
-   "region": "wide",
-   "fade": 0.3
-  },
-  {
-   "kind": "box",
-   "sym": "X",
-   "ech": "XX",
-   "p": [
-    1345,
-    668
-   ],
-   "t0": 5.9,
-   "t1": 6.45,
-   "region": "wide",
-   "fade": 0.3
   }
  ],
+ "flagsOffBeforeSwap": 0.2,
  "trace": {
-  "roads": [
-   "RIDE"
-  ],
+  "roads": [],
   "t0": 5.4,
   "t1": 5.85
- },
- "flagsOffBeforeSwap": 0.2
+ }
 }
