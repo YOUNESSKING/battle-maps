@@ -87,3 +87,14 @@ overrule any of them.
     2:10, 8:40, 10:30 (A2/B N4); the archive close crop is soft (894 px source, A3/B N5); APRIL 1865 plaque ~5 s over the Cedar Creek map before
     Move 3 (A4); the Appomattox artillery park reads as an L, not an arc (A5); the Cedar Creek Confederate casualty line ~1.2 s (B N1); the
     19 October roll ~1 s over the Tom's Brook boxes (B N2); the baked "Washington" label beside the Valley banners (B N3).
+26. **v2 opening (owner 2026-12-06: the hook had NO STAKES; STYLE_LOCK 1a STAKES TEST, research/HOOK_STAKES_AUDIT.md).** hook-1 re-voiced in
+    voice A: "In July eighteen sixty-three, the Union army could be broken at Gettysburg: Pickett's Charge hit its front, Lee's cavalry rode for
+    its back, three miles east of the town." (Kokoro am_michael, atempo 1.06 -> 11.05 s, converted to voice A, spliced into 0-11.63 s; hook-2
+    unchanged). Stakes test (self-check): PASS: the main clause of the first sentence names what could be lost (the Union army at Gettysburg);
+    swap test: only this story has Pickett's front + the cavalry at the back. Dive (films/custer.json): the PICKETT'S CHARGE drop + stamp on its
+    words (5.32 s, stamp to 7.0); the red cavalry pins + RIDE trace (5.4-6.45 s) DROPPED (they came ~1.5 s before "Lee's cavalry rode for its
+    back" at 7.18 s, after the swap); the ride is shown by hook-a's red arrow after the landing. The optional blue-box pulse on "could be broken"
+    is not done (the dive pins have no pulse; the Union boxes are on screen from frame 0). Plate track reused (camera and landing unchanged);
+    the seam matches v1 frame for frame. hook-a re-rendered on one pod (A4000, WORKERS=1, ~$0.05, terminated); dive rendered locally.
+    Audio: the full film mix rebuilt (same loudness gain +8.2 dB as v1; only 0-20 s differs, the voice-keyed ducking around the new line).
+    Gate v2: LOOK LOCK OK, flash 225 / 225, SOUND LOCK OK, -14.2 LUFS, TP -2.5 dBTP; dark = the same card panels as v1.
