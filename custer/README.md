@@ -67,3 +67,5 @@ Gate: LOOK LOCK OK, flash 225/225, SOUND LOCK OK, -14.2 LUFS, TP -2.5 dBTP. Drif
 Lessons: run two pods in parallel (separate CTL_TOKEN_FILEs) when capacity allows; a marching box on the frame before a ripple-first shot fails
 flash sync (moving pink X edges = warm px): end marches >= 0.3 s before a volley; archive.json focus works on the crop box, so pre-crop a tall
 photo to the subject; cards that announce captures go in the lower third. Open polish: OWNER_DECISIONS 25.
+
+Gofile (uploaded 2026-12-06): https://gofile.io/d/Qy8Hb5Aj (1080p master custer.mp4 703 MB, md5 7050ec6c2fbc98db3c8849d139749ad1; 720p preview; publishing guide PDF; thumbnails A/B).
