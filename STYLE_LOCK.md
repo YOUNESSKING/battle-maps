@@ -133,6 +133,12 @@ Reference for the opening: `reference/hook-reference-meade-v3.mp4` (0:00-1:03) +
   - Greene: "In the summer of seventeen eighty, the American Revolution was dying in the South." (stake: the cause itself)
   - Possible others: "If Moscow fell, the Soviet Union fell with it." / "One more defeat, and there would be no army left to lose." /
     "The war was supposed to be over by Christmas. Then..."
+- **STAKES TEST (owner 2026-12-06: the Custer, Longstreet and Jackson hooks opened on a date + an event, "NO STAKES"): the FIRST spoken
+  sentence must name what is about to be lost or won** (an army, a battle, a capital, a cause, a deadline). A date lead-in is fine when the
+  main clause is the stake ("In the summer of seventeen eighty, the American Revolution was dying in the South."). **A sentence that only
+  gives a date, an event or a number FAILS** ("In July 1863, while Pickett's Charge hit the Union front, Lee's cavalry rode around..." =
+  an event: fail). Fixed examples + sources: `research/HOOK_STAKES_AUDIT.md`. Critic B quotes this sentence and passes or fails it; a
+  failing stakes line blocks a YES.
 - **NEVER reuse another video's stakes sentence with the names swapped** (owner 2026-10-28: a session copied "had beaten ... again and again.
   And now he marches into..." onto another general). Check before voicing: *"Could this line open a different video if I swapped the names?
   If yes, rewrite it from this video's research."* The stakes come from the Gemini brief's "stakes" section and FACT_NOTES.

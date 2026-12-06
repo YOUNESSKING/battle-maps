@@ -19,7 +19,7 @@ Critic A (LOOK + TROOP MOTION): composition, camera, readability at 720p, clutte
 and the Vicksburg film. PLUS a strict 5-fps troop-motion check of every troop shot (owner rules: wide rectangles that move long side first only, never
 lengthwise / no columns; stop -> turn in place -> walk straight; retreats = about-face then walk back; no stretching, no collisions, no pops, no
 sliding sideways; crossings: break rank gradually, stream, continue). Also run `node vicksburg/tools/check_troops_motion.mjs ajackson/scenes/SNN 0 D <region>`.
-Critic B (STORY + SYNC + SOUND): hook rules (stakes -> zoom -> number + result by ~15 s, a beat every 2-4 s, name slam ~1:00, move 1 by ~2:00),
+Critic B (STORY + SYNC + SOUND): FIRST quote the hook's first spoken sentence and PASS / FAIL it on the STAKES TEST (STYLE_LOCK 1a: it must name what is about to be lost or won; a date, an event or a number alone fails; a FAIL blocks "fit to publish: yes"); then hook rules (stakes -> zoom -> number + result by ~15 s, a beat every 2-4 s, name slam ~1:00, move 1 by ~2:00),
 every on-screen word/card/banner on or after its spoken word, the right picture under each line, the method cards, engagement beats, the ending
 (~19 s clean map for the end screen), historical accuracy vs FACT_NOTES, respect (Horseshoe Bend, removal), sound: every musket/cannon sound
 has a visible flash and vice versa, levels (voice clear, music quiet), no sound over cards without a visible cause.
