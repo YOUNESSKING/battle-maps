@@ -1,6 +1,6 @@
 {
  "name": "Longstreet #22 hook (dive onto Second Manassas)",
- "_content": "map / target / times / overlays of ONE film (map px of the wide map; times in the film's own seconds). Everything else in index.html is the locked v6 dive (lock v2).",
+ "_content": "map / target / times / overlays of ONE film (map px of the wide map; times in the film's own seconds). Everything else in index.html is the locked v6 dive (lock v2). | v3 (2026-12-06, stakes hook): McClellan's column (3 red boxes) drops in at Alexandria on \"before another joined it\" (4.6-4.9 s)",
  "maps": {
   "wide": "nva",
   "wideSize": [
@@ -489,6 +489,45 @@
    "t0": 0,
    "t1": 6.45,
    "region": "wide"
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XX",
+   "p": [
+    1640,
+    935
+   ],
+   "t0": 4.6,
+   "t1": 6.45,
+   "region": "wide",
+   "drop": true
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XX",
+   "p": [
+    1598,
+    952
+   ],
+   "t0": 4.75,
+   "t1": 6.45,
+   "region": "wide",
+   "drop": true
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XX",
+   "p": [
+    1556,
+    968
+   ],
+   "t0": 4.9,
+   "t1": 6.45,
+   "region": "wide",
+   "drop": true
   },
   {
    "kind": "flag",
