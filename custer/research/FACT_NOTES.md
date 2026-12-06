@@ -100,3 +100,13 @@ Competitor note: History In Doses uses "LEE'S LAST ROAD" (Custer + Lee faces) an
 | `thumb_A.jpg` (MAIN) | Back Door (published Grant look) | vidIQ painted aerial of the station, rail line, stage road and supply wagons in spring (mirrored; no people), our BLUE (Union, Custer) cavalry blocks on the road and field, RED (Confederate) guard blocks around the trains and depot, ONE grungy sweep arrow from the road to the trains, tags LEE'S TRAINS + THE ROAD WEST, big sepia Custer right facing the action, red brush band HE CORNERED LEE. | A, C (B ok) |
 - Custer's rank in April 1865 (thumbnail A shows a two-star strap): brevet major general of U.S. Volunteers awarded 19 Oct 1864 (Third Winchester / Fisher's Hill; Cedar Creek date) and he was MUSTERED IN at that rank because he commanded a division, so he wore the two stars and drew major general's pay from then on [V Wikipedia "George Armstrong Custer", Wert 1996 p.225]; promoted (substantive) major general of Volunteers 15 Apr 1865 (six days AFTER Appomattox, so "major general" is true for the thumbnail's strap, but say "brevet" if a rank is ever spoken for 9 Apr 1865). Never "youngest general".
 - Tag "LEE'S ROAD WEST" (thumbnail A): the road Lee's army was marching west toward Lynchburg; the cavalry blocked it (the stage road was at Appomattox Court House, ~3 miles from the station, so the tag sits at the top of the image, not on the station road). OK.
+
+## Hook stakes line (proposed 2026-12-06, research/HOOK_STAKES_AUDIT.md; not voiced yet)
+Proposed hook-1: "In July eighteen sixty-three, the Union army could be broken at Gettysburg: Pickett's Charge hit its front, Lee's cavalry
+rode for its back, three miles east of the town."
+- "the Union army could be broken": the THREAT, not a claim of what Lee would surely have achieved. Lee judged an all-out assault on the Union
+  centre (Pickett's Charge) his best chance of winning the battle [V ABT "Pickett's Charge", battlefields.org/learn/articles/picketts-charge];
+  Stuart was to get around the Union right into its rear, reach the Baltimore Pike and capitalise on the confusion from the assault on the
+  centre [V WP "East Cavalry Field"]; NPS: "threaten Meade's rear" [V]. [H] historians debate how closely Lee meant the two to be timed:
+  the line says only that both blows came that day ("could", never "would"), as the old hook already did.
+- "Pickett's Charge hit its front" / "rode for its back" / "three miles east of the town": unchanged facts of the old line (see Hook above).

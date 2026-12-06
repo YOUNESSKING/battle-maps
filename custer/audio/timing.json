@@ -5,10 +5,10 @@
  "paragraphs": [
   {
    "section": "HOOK (0:00 \u2013 ~0:58)",
-   "tag": "MAP: hook-1 | THE DIVE BLOCK (dive_v6copy/films/custer.json): `gwide` wide, frame 0 = red Confederate boxes around Gettysburg facing blue Union boxes on the ridge south of the town; plaque 1863 on \"eighteen sixty-three\"; on \"Pickett's Charge hit the Union front\" a red mass pulses at the ridge; on \"rode around\" a red cavalry column moves east round the town; dive (clouds, white-out) onto `gettys`, landing east of the town on the Hanover Road on \"three miles east of the town\"",
+   "tag": "MAP: hook-1 | THE DIVE BLOCK (dive_v6copy/films/custer.json): `gwide` wide, frame 0 = red Confederate boxes around Gettysburg facing blue Union boxes on the ridge south of the town; plaque 1863 on \"eighteen sixty-three\"; on \"Pickett's Charge hit its front\" Pickett's box drops toward the ridge + stamp PICKETT'S CHARGE (to the swap); a red cavalry column moves east round the town under the fall (v2 stakes line, 2026-12-06); dive (clouds, white-out) onto `gettys`, landing east of the town on the Hanover Road on \"three miles east of the town\"",
    "start": 0.0,
-   "end": 11.03,
-   "text": "In July eighteen sixty-three, while Pickett's Charge hit the Union front at Gettysburg, Lee's cavalry rode around to strike its back, three miles east of the town."
+   "end": 11.05,
+   "text": "In July eighteen sixty-three, the Union army could be broken at Gettysburg: Pickett's Charge hit its front, Lee's cavalry rode for its back, three miles east of the town."
   },
   {
    "section": "HOOK (0:00 \u2013 ~0:58)",

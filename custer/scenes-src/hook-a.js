@@ -17,7 +17,12 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 // Model: scenes-src-longstreet-ref/hook-a.js. The film's first ~8.4 s are the DIVE BLOCK (custer/dive, films/custer.json: the v6 3D world + clouds +
 // dive over `gwide`, landing on `gettys` east of the town), composited over this scene; the seam hands off to THIS scene at SW + 1.0 .. + 1.6 s, so
 // this scene's camera is the r22 path (wide -> fall -> land) and HOLDS the landed framing CEND from SW + 0.75 to SW + 1.8 (= the dive's landKey).
-// Voice (voice.wav pauses, scene s = film s): "In July" 0-0.64 | "eighteen sixty-three," 0.73-1.90 | "while Pickett's Charge hit the Union front at
+// v2 STAKES re-voice (2026-12-06, research/HOOK_STAKES_AUDIT.md; UNBUILT, UNRENDERED): hook-1 is now "In July eighteen sixty-three, the Union army
+//   could be broken at Gettysburg: Pickett's Charge hit its front, Lee's cavalry rode for its back, three miles east of the town." (atempo 1.06,
+//   0-11.05 s); voice.wav pauses: "In July eighteen sixty-three," 0-1.92 | "the Union army could be broken at Gettysburg:" 2.26-4.73 |
+//   "Pickett's Charge hit its front," 5.29-6.86 | "Lee's cavalry rode for its back," 7.18-8.98 | "three miles east of the town." 9.33-10.87. hook-2 unchanged.
+//   Everything before the hand-off (SW + 1.0) is covered by the dive: the visible re-timing is in dive/films/custer.json.
+// v1 Voice (voice.wav pauses, scene s = film s): "In July" 0-0.64 | "eighteen sixty-three," 0.73-1.90 | "while Pickett's Charge hit the Union front at
 //   Gettysburg," 2.43-5.50 | "Lee's cavalry rode around to strike its back," 6.07-8.56 | "three miles east of the town." 9.13-10.77 ||
 //   hook-2: "It never got there." 11.67-12.48 | "In one afternoon," 13.17-14.25 | "about three thousand Union troopers," 14.38-16.66 | pause 16.66-17.06 |
 //   "the biggest part of them one brigade from Michigan," 17.06-19.57 | pause 19.57-20.09 | "threw back Jeb Stuart's three and a half thousand
@@ -41,7 +46,7 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 //   "threw back": the red boxes recoil north to Cress Ridge (dust); "Jeb Stuart's": Stuart's banner (red); "three and a half thousand": the
 //   3,500 card (count-up, ticks), HORSEMEN on its word. No hero name, no Custer banner before the name slam (hook-b).
 const H1 = "hook-1", H2 = "hook-2";
-const T_DATE = at(H1, "eighteen sixty-three"), T_PICK = at(H1, "Pickett's Charge"), T_CAV = at(H1, "Lee's cavalry rode around"), T_EAST = Math.max(at(H1, "three miles east of the town"), 9.13);
+const T_DATE = at(H1, "eighteen sixty-three"), T_PICK = at(H1, "Pickett's Charge"), T_CAV = at(H1, "Lee's cavalry rode for its back"), T_EAST = Math.max(at(H1, "three miles east of the town"), 9.13);
 const _p = [at(H2, "It never got there"), at(H2, "In one afternoon"), at(H2, "about three thousand Union troopers"), at(H2, "one brigade from Michigan"),
   at(H2, "threw back"), at(H2, "Jeb Stuart's"), at(H2, "three and a half thousand"), at(H2, "horsemen")];   // (the phrases, checked to exist)
 // at() runs early on the long second sentence: the word onsets measured in voice.wav (pauses + syllable timing) win where they differ

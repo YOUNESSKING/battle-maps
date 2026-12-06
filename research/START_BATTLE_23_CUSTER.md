@@ -90,6 +90,8 @@ Where this file conflicts with older rules, THIS FILE WINS.
   - Verify every number: Michigan Brigade strength and losses at East Cavalry Field, the Cedar Creek counterattack, the trains captured at Appomattox Station, and the Little Bighorn figures (about 268 US dead is commonly cited; verify).
 - **Agents:** max 3 at once. Haiku for file jobs, Sonnet for search/checks/packaging drafts, Opus for scenes and critics.
 - **Critics:** two critics on everything, A (look/drift vs r22 + realism) and B (story/sync/sound/readability). Target 8.5 or higher from both.
+  - **Critic B quotes the first spoken sentence and passes or fails it on the STAKES TEST** (STYLE_LOCK 1a, owner 2026-12-06: it must name what is
+    about to be lost or won; a date, an event or a number alone fails). A failing stakes line blocks a YES.
 - **RunPod:**
   - Check the balance first, and never print the key.
   - The balance is about $3.9. **Budget: $2.5 or less for this film.** If the balance would drop below about $1, stop and render locally instead, and say so in the report.

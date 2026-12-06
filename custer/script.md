@@ -21,8 +21,8 @@ Little Bighorn: short, factual, respectful; the Lakota, Cheyenne and Arapaho won
 
 ## HOOK (0:00 – ~0:58)
 
-[MAP: hook-1 | THE DIVE BLOCK (dive_v6copy/films/custer.json): `gwide` wide, frame 0 = red Confederate boxes around Gettysburg facing blue Union boxes on the ridge south of the town; plaque 1863 on "eighteen sixty-three"; on "Pickett's Charge hit the Union front" a red mass pulses at the ridge; on "rode around" a red cavalry column moves east round the town; dive (clouds, white-out) onto `gettys`, landing east of the town on the Hanover Road on "three miles east of the town"]
-In July eighteen sixty-three, while Pickett's Charge hit the Union front at Gettysburg, Lee's cavalry rode around to strike its back, three miles east of the town.
+[MAP: hook-1 | THE DIVE BLOCK (dive_v6copy/films/custer.json): `gwide` wide, frame 0 = red Confederate boxes around Gettysburg facing blue Union boxes on the ridge south of the town; plaque 1863 on "eighteen sixty-three"; on "Pickett's Charge hit its front" Pickett's box drops toward the ridge + stamp PICKETT'S CHARGE (to the swap); a red cavalry column moves east round the town under the fall (v2 stakes line, 2026-12-06); dive (clouds, white-out) onto `gettys`, landing east of the town on the Hanover Road on "three miles east of the town"]
+In July eighteen sixty-three, the Union army could be broken at Gettysburg: Pickett's Charge hit its front, Lee's cavalry rode for its back, three miles east of the town.
 
 [MAP: hook-2 | `gettys` close: Stuart's red cavalry boxes on Cress Ridge coming south; on "It never got there" the red arrow toward the Baltimore Pike stops and fades with a cross; two blue cavalry boxes across the Hanover Road + four Michigan boxes glow on "one brigade from Michigan"; card 3,500 on "three and a half thousand" (gold plaque, hit); on "threw back" the red boxes recoil north to the ridge]
 It never got there. In one afternoon, about three thousand Union troopers, the biggest part of them one brigade from Michigan, threw back Jeb Stuart's three and a half thousand horsemen.
