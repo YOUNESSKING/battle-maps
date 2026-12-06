@@ -60,3 +60,10 @@ kit's own dark card panels only (name slam, method card, MOVE title, checked by 
 - The locked dive shows the two blue flag pins east of Pope from frame 0 (no start time on flag pins).
 - Hook line "But on the twenty-ninth of August" after the 30 Aug payoff: "the day before" needs a hook re-voice + re-render.
 - Runtime 10:52 of narration (brief: ~12-14 min).
+
+## Custer #23 result (2026-12-06)
+Full film after 3 critic rounds: A 7.8/7.3 -> 8.3/8.1 -> **8.6/8.5 YES**; B 8.0/8.0 -> 8.7/8.4 -> **8.8/8.7 YES** (`critics/full_r*_critic*.md`).
+Gate: LOOK LOCK OK, flash 225/225, SOUND LOCK OK, -14.2 LUFS, TP -2.5 dBTP. Drift sheets `build/drift_full_r1..r3.jpg`. RunPod ~$1.32.
+Lessons: run two pods in parallel (separate CTL_TOKEN_FILEs) when capacity allows; a marching box on the frame before a ripple-first shot fails
+flash sync (moving pink X edges = warm px): end marches >= 0.3 s before a volley; archive.json focus works on the crop box, so pre-crop a tall
+photo to the subject; cards that announce captures go in the lower third. Open polish: OWNER_DECISIONS 25.

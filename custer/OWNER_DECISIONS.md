@@ -77,3 +77,13 @@ overrule any of them.
     OK, -14.2 LUFS, TP -2.6 dBTP. The dark-frame detector's 16 hits are the kit's card panels and hook-b's intended dark "died / won" hold
     (checked by eye), so the gate's MP4 FAIL line is that known false positive (as Longstreet). Drift sheet `build/drift_full_r2.jpg`.
     The m3b ledger reads "NEARLY 1,000 PRISONERS" (the spoken word) instead of "ABOUT". hook-c keeps mpu 8 (pilot-approved).
+25. **Round-2 fixes and round 3 (the last critic round): critic A 8.6 / 8.5 YES, critic B 8.8 / 8.7 YES.** Fixes: archive shot 4 = a
+    Custer-only crop of the New York 1864 portrait (pull-out from his face, label "CUSTER IN NEW YORK · 1864", Libbie not shown before move 3);
+    hook-d flank holds the Hanover Road line until "straight at the Union guns"; m1a no black flash; m2a Tom's Brook chase; m2c Dusk watch, bigger
+    bridge break, trapped wagons grey, "running" arrow on its word, lower-third cards; m3b lower-third card, trains roll out; m3c ledger alone ~4 s.
+    Gate: LOOK LOCK OK, flash 225 / 225, SOUND LOCK OK, -14.2 LUFS, TP -2.5 dBTP; dark hits = card panels + hook-b dark hold. Drift sheet
+    `build/drift_full_r3.jpg`. RunPod total about $1.32 (balance $2.58), pod list empty.
+    **Open polish (not blocking, owner's call for a v2):** Tom's Brook still reads as two columns side by side (A1); near-empty scene openings at
+    2:10, 8:40, 10:30 (A2/B N4); the archive close crop is soft (894 px source, A3/B N5); APRIL 1865 plaque ~5 s over the Cedar Creek map before
+    Move 3 (A4); the Appomattox artillery park reads as an L, not an arc (A5); the Cedar Creek Confederate casualty line ~1.2 s (B N1); the
+    19 October roll ~1 s over the Tom's Brook boxes (B N2); the baked "Washington" label beside the Valley banners (B N3).
