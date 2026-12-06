@@ -22,7 +22,13 @@
 const H1 = "hook-1", H2 = "hook-2";
 // at() offsets: the proportional estimate runs early on these phrases (checked against the pauses in voice.wav: "Robert E. Lee split ..." 2.30-4.82 s,
 // "right in front of ..." 5.34-7.44, "and sent half ..." 7.76-9.61, "they smashed the Union army" 17.93-19.53, "and sent it running back ..." 19.86-22.14)
-const T_DATE = at(H1, "eighteen sixty-two"), T_SPLIT = at(H1, "split his army in two", 0.8), T_FRONT = at(H1, "right in front of", 1.0),
+// v2 STAKES re-voice (2026-12-06, research/HOOK_STAKES_AUDIT.md; UNBUILT, UNRENDERED): hook-1 is now "In August eighteen sixty-two, Robert E. Lee
+//   had to beat one Union army before another joined it. So he split his army, and sent half of it around the enemy, to Manassas." (atempo 1.06,
+//   0-10.98 s); voice.wav pauses: "In August eighteen sixty-two," 0-1.74 | "Robert E. Lee had to beat one Union army before another joined it."
+//   2.13-6.06 | "So he split his army," 6.70-7.83 | "and sent half of it around the enemy," 7.95-9.72 | "to Manassas." 10.03-10.92.
+//   Owner (a): no split stamp; the split is motion in the fall, from the pause before "So he split" (6.10). The whoosh keeps its old time
+//   (4.89 s: the dive camera did not move). Everything before the hand-off is covered by the dive (dive/films/longstreet.json carries the look).
+const T_DATE = at(H1, "eighteen sixty-two"), T_SPLIT = 6.10, T_FRONT = 5.34,
   T_SENT = at(H1, "sent half of it around", 0.45), T_ENEMY = at(H1, "the enemy", 0.15), T_MAN = at(H1, "to Manassas", 0.25);
 // hook-2 (new take): "Then the other half," 11.55-12.53 | "twenty-five thousand men," 12.88-14.40 | "slipped in beside them and hid in the woods for more
 // than a day." 14.77-18.24 | "When they finally moved," 18.97-20.29 | "they smashed the Union army in a few hours," 20.58-23.20 | "and sent it running back
@@ -91,8 +97,8 @@ LEEW.forEach((p, i) => UNIT("l" + i, "allies", NUDGE(p, { s: 1.1 }), "infantry",
 SIDEFLAG("gb", LYT(38.60, -77.55), 0, SW - 0.3); SIDEFLAG("sc", LYT(38.74, -78.10), 0, SW - 0.3);
 // "split his army in two": the northern wing (Jackson) swings round the red line: Amissville - Salem - Thoroughfare Gap - Gainesville - Manassas
 const JROUTE = LLYT([[38.66, -77.98], [38.75, -77.98], [38.86, -77.88], [38.8246, -77.7158], [38.8121, -77.6368], [38.7961, -77.6126], [38.7509, -77.4753]]);
-TRACE(JROUTE, T_SPLIT - 0.1, SW - 1.2, 4, 1.1);
-march("l0", JROUTE.slice(0, 4), T_SPLIT + 0.2, SW - T_SPLIT - 0.8, { trail: false, dustSize: 70, dustOp: 0.45 });
+TRACE(JROUTE, T_SPLIT, SW - 0.2, 4, 0.8);
+march("l0", JROUTE.slice(0, 4), T_SPLIT + 0.1, SW - T_SPLIT - 0.5, { trail: false, dustSize: 70, dustOp: 0.45 });
 hideU(["p0", "p1", "p2", "p3", "l0", "l1"], SW - 0.8);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // landed on the Manassas field (inset): Jackson's column arrives at the unfinished railroad; the Union on the east side; MANASSAS
@@ -122,7 +128,7 @@ PLACE_LABEL("Manassas", PP(1735, 905), Math.min(T_MAN, 10.07), { dy: 26, size: 4
 // hook-2: the hidden 25,000 and the smash
 // ---------------------------------------------------------------------------------------------------------------------------------
 // THE ARMIES enters after the landing; steps out 0.15 s before the number card, back after it
-const ENT = [{ name: "Confederates", sub: "Lee's army", color: "#2c57b7" }, { name: "Union", sub: "the bigger army", color: "#bc2528" }];
+const ENT = [{ name: "Confederates", sub: "Lee's army", color: "#2c57b7" }, { name: "Union", sub: "Pope's army", color: "#bc2528" }];   // v2 (owner 2026-12-06): "Pope's army" (the words no longer say "bigger")
 const T25C = T_25 + 0.02;
 BW.legend(THOLD - 0.3, T25C - 0.15, ENT);
 // "twenty-five thousand men": the number plaque (r22 card style), count-up with ticks, slam + hit; "hid in the woods" subline on its words

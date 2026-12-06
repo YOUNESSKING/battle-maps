@@ -507,17 +507,6 @@
    ]
   },
   {
-   "kind": "stamp",
-   "text": "SPLIT IN TWO",
-   "p": [
-    880,
-    1250
-   ],
-   "t0": 3.3899999999999997,
-   "t1": 5.3567,
-   "fade": 0.25
-  },
-  {
    "kind": "flag",
    "src": "assets/blue_box.png",
    "p": [
@@ -562,8 +551,8 @@
   "roads": [
    "JR"
   ],
-  "t0": 3.29,
-  "t1": 5.4567
+  "t0": 6.1,
+  "t1": 6.8
  },
  "flagsOffBeforeSwap": 0.2
 }

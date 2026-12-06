@@ -78,3 +78,31 @@ leave by the fall (~5.6): about 0.7 s on screen, or it ends at the swap (owner's
   (`narrate.py am_michael 1.0 S01`, convert, `splice_section.py S01`), re-time the S01 word cues (WASHINGTON BURNED, the Mississippi glow,
   the NEW ORLEANS label, now at the end), and re-render S01 (~60 s, 3D Vicksburg engine) on RunPod. About **$0.15-0.25** and 2-3 h.
 - Washington: no change.
+
+## Phase 2 status (2026-12-06, after the coordinator's go)
+
+Owner decisions: Longstreet "beat"; split = (a) motion in the fall, no stamp; THE ARMIES Union sub = "Pope's army"; Custer keeps "three
+miles east of the town", the PICKETT'S CHARGE stamp may end at the swap; Jackson left as an optional offer.
+
+Done (committed, UNBUILT and UNRENDERED): script.md + audio/timing.json (new hook-1 text, cue tags, ends 11.05 / 10.98 s), hook-a.js
+(phrases renamed so no `at()` goes stale; Longstreet's split anchored on the pause, whoosh kept at its old time, THE ARMIES "Pope's army"),
+the dive film files (Custer: Pickett pin + stamp at 5.32 s, stamp to the swap; Longstreet: SPLIT IN TWO removed, JR trace 6.10-6.8 s);
+lint-dive ok. Voice: Kokoro + voice A made and checked (same length as the slot; regenerated in minutes, `*.wav` is git-ignored).
+
+MEASURED onsets of the new voice (voice.wav pauses; worse than the estimates above):
+- Custer: "In July eighteen sixty-three," 0-1.92 | "the Union army could be broken at Gettysburg:" 2.26-4.73 | "Pickett's Charge hit its
+  front," 5.29-6.86 | "Lee's cavalry rode for its back," 7.18-8.98 | "three miles east of the town." 9.33-10.87. "Lee's cavalry" now
+  starts AFTER the swap (7.0): the dive's red cavalry pins 14-16 + RIDE trace (5.4-6.45 s) show the ride ~1.5 s before its words.
+- Longstreet: "In August eighteen sixty-two," 0-1.74 | "Robert E. Lee had to beat one Union army before another joined it." 2.13-6.06 |
+  "So he split his army," 6.70-7.83 | "and sent half of it around the enemy," 7.95-9.72 | "to Manassas." 10.03-10.92. Only ~0.3 s of the
+  fall is left after "So he split": the split motion was moved into the pause (6.10 s) before it.
+
+BLOCKED (no RunPod spent):
+1. The 1080p masters (Gofile Qy8Hb5Aj, RftUOY2d) could not be downloaded: the session's permission classifier denied it. Without them
+   there is nothing to splice the new opening into (and no audio to patch: the films' stems are not in this container).
+2. The 2D hook-a scene cannot be built: its baked inputs are git-ignored and not in this container (Custer: custer/assets gwide/gettys
+   `_m*` jpgs incl. gettys_m2_close, and the `_water/_land/_swamp` masks; Longstreet: the nva + manassas masks). A re-bake from DEM / OSM
+   is not guaranteed to match the shipped maps. The dive renders themselves are not blocked (make_assets reads marion/assets).
+3. The Gofile upload will also need the user's explicit OK in this mode (HANDOVER).
+TO DO before render: Longstreet's second red column on "before another joined it" (~4.6 s, dive pins); Custer's blue-box pulse on "the
+Union army could be broken" (optional).

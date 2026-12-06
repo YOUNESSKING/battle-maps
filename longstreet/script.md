@@ -19,8 +19,8 @@ No politics: one human line after the war (shunned), no Lost Cause framing, Gett
 
 ## HOOK (0:00 – ~0:58)
 
-[MAP: hook-1 | THE DIVE BLOCK (dive_v6copy/films/longstreet.json): `nva` wide, frame 0 = red Union columns (Pope) on the roads between Culpeper and Manassas, a blue column (Jackson) swinging north-east round them through Thoroughfare Gap, a second blue column behind; plaque AUGUST 1862 on "eighteen sixty-two"; on "split his army in two" the two blue columns pull apart; dive (clouds, white-out) onto the `manassas` field, landing on MANASSAS (carved label on the word)]
-In August eighteen sixty-two, Robert E. Lee split his army in two, right in front of a bigger Union army, and sent half of it around the enemy, to Manassas.
+[MAP: hook-1 | THE DIVE BLOCK (dive_v6copy/films/longstreet.json): `nva` wide, frame 0 = red Union columns (Pope) on the roads between Culpeper and Manassas, a blue column (Jackson) swinging north-east round them through Thoroughfare Gap, a second blue column behind; plaque AUGUST 1862 on "eighteen sixty-two"; on "before another joined it" a second red column (McClellan) slides toward Pope (TO DO); the split as motion in the fall from the pause before "So he split" (no stamp; v2 stakes line, 2026-12-06); dive (clouds, white-out) onto the `manassas` field, landing on MANASSAS (carved label on the word)]
+In August eighteen sixty-two, Robert E. Lee had to beat one Union army before another joined it. So he split his army, and sent half of it around the enemy, to Manassas.
 
 [MAP: hook-2 | `manassas` close: the blue Jackson boxes behind the unfinished railroad (grade line), the hidden blue boxes in the woods on its right (dimmed); card 25,000 on "twenty-five thousand" (gold plaque, hit); on "smashed" the hidden boxes surge east across the field; red boxes rout toward the Stone Bridge; on "running back toward Washington" a thin red retreat trail east]
 Then the other half, twenty-five thousand men, slipped in beside them and hid in the woods for more than a day. When they finally moved, they smashed the Union army in a few hours, and sent it running back toward Washington.

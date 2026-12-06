@@ -1,8 +1,5 @@
 # LOOK LOCK: the Style W "borrow" look — lock v2 = test r22 (owner 2026-11-30: "Ok lets do it")
 
-**STAKES TEST (owner 2026-12-06):** the hook's first spoken sentence must name what is about to be lost or won (STYLE_LOCK 1a); a date, an
-event or a number alone fails, and critic B blocks a YES on it. Examples: `research/HOOK_STAKES_AUDIT.md`.
-
 **What this is.** The owner approved test r22 as THE reference for Style W films that borrow elements from our 3D films:
 `research/style_tests/stylew_borrow/stylew_borrow_test_r22_share.mp4` (76.7 s). Both critics scored it 9: critic A on realism and cool,
 critic B on sync. Lock v2 replaces lock v1 (= r15, owner 2026-11-28; still in git history: commit `be7eb30b`). Every round r1-r22,
