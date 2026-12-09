@@ -1,0 +1,915 @@
+{
+ "points": {
+  "stony/fort_summit": {
+   "ll": [
+    41.2414,
+    -73.9725
+   ],
+   "src": "derived: summit knoll of the OSM park relation 6520908 (centroid 41.24154,-73.97309) next to Stony Point Lighthouse (osm way 505422612, 41.24135,-73.97176)",
+   "acc_m": 100,
+   "note": "British works on the rocky summit (the lighthouse knoll); the tip of the point is ~250 m E."
+  },
+  "stony/park_centroid": {
+   "ll": [
+    41.24154,
+    -73.97309
+   ],
+   "src": "osm relation 6520908 (Stony Point Battlefield State Historic Site, Nominatim)",
+   "acc_m": 50
+  },
+  "stony/lighthouse": {
+   "ll": [
+    41.24135,
+    -73.97176
+   ],
+   "src": "osm way 505422612 (Stony Point Lighthouse, 1826)",
+   "acc_m": 20
+  },
+  "stony/stony_point_cape": {
+   "ll": [
+    41.24096,
+    -73.97
+   ],
+   "src": "osm node 7527800350 (natural=cape 'Stony Point')",
+   "acc_m": 50,
+   "note": "the tip of the peninsula"
+  },
+  "stony/abatis_outer_mid": {
+   "ll": [
+    41.241,
+    -73.9768
+   ],
+   "src": "derived: across the neck ~350 m W of the summit, E of the marsh (Johnston 1900 plan, by eye)",
+   "acc_m": 150,
+   "note": "APPROX: the outer abatis line ran N-S across the peninsula below the works; LOW accuracy"
+  },
+  "stony/abatis_inner_mid": {
+   "ll": [
+    41.2413,
+    -73.9742
+   ],
+   "src": "derived: ~150 m W of the summit (second abatis below the upper works)",
+   "acc_m": 150,
+   "note": "APPROX"
+  },
+  "stony/south_beach_wade": {
+   "ll": [
+    41.2388,
+    -73.9755
+   ],
+   "src": "derived: south shore of the peninsula where the TIGER Hudson polygon meets the south cove",
+   "acc_m": 200,
+   "note": "Wayne's right column (with Wayne) waded the shallow water round the south end of the abatis; APPROX"
+  },
+  "stony/north_side_butler": {
+   "ll": [
+    41.2447,
+    -73.9762
+   ],
+   "src": "derived: north shore cove (TIGER shoreline)",
+   "acc_m": 200,
+   "note": "Butler's left column came in on the north side; APPROX"
+  },
+  "stony/marsh_causeway": {
+   "ll": [
+    41.2405,
+    -73.9805
+   ],
+   "src": "derived: Battlefield Road (osm way 24172599) between the OSM marsh pond (way 106134085) and the wetland (way 239126528)",
+   "acc_m": 150,
+   "note": "the causeway/bridge over the marsh west of the works where Murfree's two companies made the noisy centre feint"
+  },
+  "stony/marsh_pond_osm": {
+   "ll": [
+    41.2403,
+    -73.9808
+   ],
+   "src": "osm way 106134085 natural=water + way 239126528 wetland=marsh",
+   "acc_m": 60,
+   "note": "surviving remnant of the tidal marsh that nearly made the point an island at high tide"
+  },
+  "stony/springsteel_farm": {
+   "ll": [
+    41.241,
+    -74.001
+   ],
+   "src": "derived: 1.5 miles (2.4 km) W of the works on the road west (Wikipedia Battle of Stony Point: 'the Springsteel farm, a mile and a half west'); on today's Wayne Avenue (osm way 24172303)",
+   "acc_m": 600,
+   "note": "LOW: exact farm site not found in OSM or markers"
+  },
+  "stony/kings_ferry_west": {
+   "ll": [
+    41.2428,
+    -73.9716
+   ],
+   "src": "derived: north shore of Stony Point below the works (TIGER shoreline)",
+   "acc_m": 300,
+   "note": "King's Ferry landing, Stony Point side; APPROX"
+  },
+  "stony/kings_ferry_east": {
+   "ll": [
+    41.2503,
+    -73.9645
+   ],
+   "src": "derived: S shore of Verplanck's Point at the end of Kings Ferry Road (osm way 23536204)",
+   "acc_m": 300,
+   "note": "King's Ferry landing, Verplanck side; APPROX"
+  },
+  "stony/verplanck_point": {
+   "ll": [
+    41.24963,
+    -73.96541
+   ],
+   "src": "osm node 7527098162 (natural=cape 'Verplanck Point')",
+   "acc_m": 50
+  },
+  "stony/verplanck_village": {
+   "ll": [
+    41.25287,
+    -73.95986
+   ],
+   "src": "osm node 158807550 (place=village)",
+   "acc_m": 100
+  },
+  "stony/fort_lafayette": {
+   "ll": [
+    41.2497,
+    -73.964
+   ],
+   "src": "derived: on Verplanck's Point by the cape node (the fort covered the point; no surviving site in OSM)",
+   "acc_m": 250,
+   "note": "Fort Lafayette (American, 1779), taken by the British 1 June 1779; APPROX"
+  },
+  "stony/vulture_anchorage": {
+   "ll": [
+    41.237,
+    -73.965
+   ],
+   "src": "derived: mid-river SE of the point (UNSOURCED for July 1779; HMS Vulture is documented off Teller's Point in Sept 1780)",
+   "acc_m": 1500,
+   "note": "UNVERIFIED: do not caption"
+  },
+  "stony/grassy_point": {
+   "ll": [
+    41.22441,
+    -73.96331
+   ],
+   "src": "osm node 7527800349 (cape)",
+   "acc_m": 50
+  },
+  "stony/tomkins_cove": {
+   "ll": [
+    41.25702,
+    -73.98361
+   ],
+   "src": "osm node 158863433 (village; modern name, not baked)",
+   "acc_m": 100
+  },
+  "hwide/west_point": {
+   "ll": [
+    41.3951,
+    -73.95501
+   ],
+   "src": "osm node 13349218713 (military=base 'West Point')",
+   "acc_m": 200,
+   "note": "Fortress West Point (Fort Clinton/Arnold on the Plain)"
+  },
+  "hwide/usma": {
+   "ll": [
+    41.39127,
+    -73.96588
+   ],
+   "src": "osm relation 20826449 (Nominatim)",
+   "acc_m": 300
+  },
+  "hwide/fort_montgomery": {
+   "ll": [
+    41.32368,
+    -73.98732
+   ],
+   "src": "osm relation 7092901 (Fort Montgomery State Historic Site, Nominatim)",
+   "acc_m": 100,
+   "note": "Wayne's column assembled at Sandy Beach just north of here on 15 July 1779 (Sandy Beach not located)"
+  },
+  "hwide/peekskill": {
+   "ll": [
+    41.28981,
+    -73.92049
+   ],
+   "src": "osm relation 174879 (City of Peekskill, Nominatim centre)",
+   "acc_m": 400
+  },
+  "hwide/haverstraw": {
+   "ll": [
+    41.19765,
+    -73.96405
+   ],
+   "src": "osm relation 175559 (Village of Haverstraw, Nominatim centre)",
+   "acc_m": 400
+  },
+  "hwide/tarrytown": {
+   "ll": [
+    41.07621,
+    -73.85875
+   ],
+   "src": "osm relation 174498 (Village of Tarrytown, Nominatim centre)",
+   "acc_m": 400
+  },
+  "hwide/doodletown": {
+   "ll": [
+    41.29596,
+    -73.9916
+   ],
+   "src": "osm node 158854327",
+   "acc_m": 200
+  },
+  "paoli/battlefield_park": {
+   "ll": [
+    40.03048,
+    -75.51491
+   ],
+   "src": "osm relation 4769332 (Paoli Battlefield park, Nominatim)",
+   "acc_m": 100
+  },
+  "paoli/paoli_monument": {
+   "ll": [
+    40.02967,
+    -75.51849
+   ],
+   "src": "osm node 9196569259 (historic=monument 'Paoli Massacre Monument') ; Paoli Memorial Grounds osm node 357303279 (40.02957,-75.51917)",
+   "acc_m": 30
+  },
+  "paoli/wayne_camp": {
+   "ll": [
+    40.0303,
+    -75.5165
+   ],
+   "src": "derived: between the monument and the park centroid",
+   "acc_m": 250,
+   "note": "Wayne's camp night of 20-21 Sep 1777 (the 1500 men lay in a wooded hollow; HMdb: 2 mi SW of the Paoli tavern, 1 mi S of the Admiral Warren)"
+  },
+  "paoli/admiral_warren_tavern": {
+   "ll": [
+    40.04281,
+    -75.52448
+   ],
+   "src": "osm way 75820217 (restaurant building, 9 Old Lancaster Road = the General Warren Inne)",
+   "acc_m": 60,
+   "note": "the Admiral Warren tavern on the Lancaster Road; Grey's column took the blacksmith guide here"
+  },
+  "paoli/general_warren_village": {
+   "ll": [
+    40.04177,
+    -75.52326
+   ],
+   "src": "osm node 158633360 (GNIS hamlet)",
+   "acc_m": 100
+  },
+  "paoli/paoli_tavern": {
+   "ll": [
+    40.0421,
+    -75.4855
+   ],
+   "src": "derived: Paoli village node osm 158639353 (40.04178,-75.48387) on the Lancaster Road",
+   "acc_m": 400,
+   "note": "the General Paoli tavern (the place gave the battle its name); exact building site not in OSM"
+  },
+  "paoli/waynesborough": {
+   "ll": [
+    40.03224,
+    -75.47318
+   ],
+   "src": "osm way 774694866 (Historic Waynesborough, Gen. Anthony Wayne House)",
+   "acc_m": 30,
+   "note": "Wayne's home, ~3 km E of the camp"
+  },
+  "paoli/howe_camp_tredyffrin": {
+   "ll": [
+    40.05967,
+    -75.46948
+   ],
+   "src": "osm node 158648731 (Howellville) ; Howe's army camped around Tredyffrin/Howell's tavern",
+   "acc_m": 1500,
+   "note": "British camp at Tredyffrin (APPROX)"
+  },
+  "paoli/swedesford_longford_turn": {
+   "ll": [
+    40.0549,
+    -75.5199
+   ],
+   "src": "derived: on the OSM Swedesford Road line where Grey's column turned south for the Warren tavern ('Longford Road' of the accounts, not identified in OSM)",
+   "acc_m": 800,
+   "note": "LOW"
+  },
+  "green/green_spring_house": {
+   "ll": [
+    37.2575,
+    -76.8031
+   ],
+   "src": "Wikipedia Green Spring Plantation infobox 37 15 27 N 76 48 11 W (NPS: junction Va. 5 and 614, 3.5 mi N of Jamestown)",
+   "acc_m": 150,
+   "note": "Sir William Berkeley's Green Spring (the Ludwell house in 1781); Lafayette's base on 6 Jul 1781"
+  },
+  "green/causeway_south_end": {
+   "ll": [
+    37.2278,
+    -76.7827
+   ],
+   "src": "osm Greensprings Road meets Jamestown Road",
+   "acc_m": 40,
+   "note": "VA marker: Wayne advanced along 'the causeway', today's Greensprings Road"
+  },
+  "green/williamsburg": {
+   "ll": [
+    37.2708,
+    -76.7005
+   ],
+   "src": "derived: colonial Williamsburg (Duke of Gloucester St) ; Nominatim city centre 37.27125,-76.70004",
+   "acc_m": 300
+  },
+  "green/jamestown": {
+   "ll": [
+    37.2097,
+    -76.779
+   ],
+   "src": "derived: James Fort / church site; Historic Jamestowne visitor centre osm node 4365992695 (37.21122,-76.77707)",
+   "acc_m": 250
+  },
+  "green/jamestown_island": {
+   "ll": [
+    37.20445,
+    -76.76484
+   ],
+   "src": "osm relation 16513926 (Jamestown Island)",
+   "acc_m": 500
+  },
+  "green/jamestown_neck": {
+   "ll": [
+    37.216,
+    -76.787
+   ],
+   "src": "derived: the narrow neck/isthmus between the mainland and the island's NW end (the 'Jamestown ford' of the battle's other name)",
+   "acc_m": 500,
+   "note": "APPROX"
+  },
+  "green/glasshouse_point": {
+   "ll": [
+    37.22047,
+    -76.79114
+   ],
+   "src": "osm node 4894691732 (Jamestown-Scotland ferry terminal, mainland) at Glasshouse Point",
+   "acc_m": 100,
+   "note": "modern ferry; the 1781 British baggage crossed from Jamestown"
+  },
+  "green/cobham_landing": {
+   "ll": [
+    37.183,
+    -76.804
+   ],
+   "src": "derived: mouth of Grays Creek (osm way 20523665 Grays Creek Point road end 37.1818,-76.8028); Wikipedia Cobham, Surry County: 'at the mouth of Gray's Creek across from Jamestown'",
+   "acc_m": 500,
+   "note": "LOW-MEDIUM"
+  },
+  "green/scotland_ferry": {
+   "ll": [
+    37.18495,
+    -76.78488
+   ],
+   "src": "osm node 11335645918 (Jamestown-Scotland ferry, Surry side)",
+   "acc_m": 50
+  },
+  "green/ferry_landing_mainland": {
+   "ll": [
+    37.2256,
+    -76.7876
+   ],
+   "src": "derived: Glasshouse Point (modern ferry terminal osm node 4894691732) set 250 m inland",
+   "acc_m": 300,
+   "note": "the James ferry landing on the mainland: the baked ferry runs from here to Cobham (the 1781 isthmus to the island is drowned in the modern DEM)"
+  },
+  "green/british_line_approx": {
+   "ll": [
+    37.2245,
+    -76.7865
+   ],
+   "src": "derived: Cornwallis's main body hidden in the woods on the mainland N of the ferry, across the S end of the causeway (accounts; no surveyed line)",
+   "acc_m": 600,
+   "note": "APPROX"
+  },
+  "green/wayne_line_approx": {
+   "ll": [
+    37.232,
+    -76.7835
+   ],
+   "src": "derived: where Wayne's 800 formed after crossing the causeway",
+   "acc_m": 500,
+   "note": "APPROX"
+  },
+  "green/chickahominy_church": {
+   "ll": [
+    37.3546,
+    -76.8172
+   ],
+   "src": "osm way 370466123 (Chickahominy Church, Toano)",
+   "acc_m": 300,
+   "note": "where the Americans fell back overnight; off the green map"
+  },
+  "maumee/fallen_timbers_nps": {
+   "ll": [
+    41.55205,
+    -83.69424
+   ],
+   "src": "osm way 297682792 (Fallen Timbers Battlefield park, Nominatim)",
+   "acc_m": 300,
+   "note": "the 1794 fighting ground located by G. M. Pratt (1995 survey) on the upland above the flood plain, ~0.25 mi N of the old memorial"
+  },
+  "maumee/fallen_timbers_memorial": {
+   "ll": [
+    41.54381,
+    -83.69731
+   ],
+   "src": "osm way 297471195 (Fallen Timbers State Memorial, Nominatim)",
+   "acc_m": 100
+  },
+  "maumee/turkey_foot_rock": {
+   "ll": [
+    41.5436,
+    -83.6968
+   ],
+   "src": "derived: at the State Memorial (the rock was moved there from the foot of Presque Isle Hill, Wikipedia)",
+   "acc_m": 200
+  },
+  "maumee/presque_isle_hill": {
+   "ll": [
+    41.545,
+    -83.693
+   ],
+   "src": "derived: the bluff on the river at the memorial (accounts: Presque Isle Hill, the Legion's right on the river)",
+   "acc_m": 400,
+   "note": "APPROX"
+  },
+  "maumee/fort_miamis": {
+   "ll": [
+    41.5735,
+    -83.6275
+   ],
+   "src": "derived: osm node 4259507678 (Fort Miamis, 41.57232,-83.62582) nudged ~150 m NW off the TIGER river polygon onto the north bank",
+   "acc_m": 150,
+   "note": "British Fort Miamis (1794)"
+  },
+  "maumee/fort_deposit": {
+   "ll": [
+    41.48834,
+    -83.73058
+   ],
+   "src": "FortWiki Fort Deposit (Ohio) 41.488342,-83.730581 ; marker HM1R77 N41 29.282 W83 43.882 (marker now missing, HMdb)",
+   "acc_m": 200,
+   "note": "Wayne's supply depot, built 19-20 Aug 1794"
+  },
+  "maumee/roche_de_boeuf": {
+   "ll": [
+    41.48674,
+    -83.72835
+   ],
+   "src": "osm way 569472731 (place=islet 'Roche de Boeuf')",
+   "acc_m": 50,
+   "note": "the rock in the river at Waterville"
+  },
+  "maumee/legion_line_mid": {
+   "ll": [
+    41.548,
+    -83.703
+   ],
+   "src": "derived: the Legion's front line facing NE across the upland W of the NPS site (accounts; ~2 mi front)",
+   "acc_m": 600,
+   "note": "APPROX"
+  },
+  "maumee/timber_belt_mid": {
+   "ll": [
+    41.551,
+    -83.6975
+   ],
+   "src": "derived: the storm-felled timber belt where the warriors waited (NPS site)",
+   "acc_m": 500,
+   "note": "APPROX"
+  },
+  "east/new_york": {
+   "ll": [
+    40.7075,
+    -74.011
+   ],
+   "src": "derived: lower Manhattan (1777 city); Nominatim NYC 40.71273,-74.00602",
+   "acc_m": 500
+  },
+  "east/philadelphia": {
+   "ll": [
+    39.95,
+    -75.145
+   ],
+   "src": "derived: old city by the Delaware; Nominatim 39.95272,-75.16353",
+   "acc_m": 500
+  },
+  "east/fort_pitt": {
+   "ll": [
+    40.44069,
+    -80.00968
+   ],
+   "src": "osm way 109499955 (Fort Pitt Museum at the Point)",
+   "acc_m": 100
+  },
+  "east/yorktown": {
+   "ll": [
+    37.23789,
+    -76.50806
+   ],
+   "src": "osm node 158555944",
+   "acc_m": 200
+  },
+  "east/richmond": {
+   "ll": [
+    37.53851,
+    -77.43428
+   ],
+   "src": "Nominatim (osm relation 3864712)",
+   "acc_m": 500
+  },
+  "east/detroit": {
+   "ll": [
+    42.329,
+    -83.045
+   ],
+   "src": "derived: the riverfront (Fort Lernoult stood at Fort & Shelby St); Nominatim Detroit 42.33155,-83.04664",
+   "acc_m": 400
+  },
+  "east/fort_washington": {
+   "ll": [
+    39.0995,
+    -84.507
+   ],
+   "src": "derived: Fort Washington site (3rd St & Broadway, Cincinnati; Fort Washington Way osm 39.0985,-84.5104)",
+   "acc_m": 200
+  },
+  "east/fort_recovery": {
+   "ll": [
+    40.4132,
+    -84.7796
+   ],
+   "src": "Nominatim Fort Recovery village (osm relation 182551); the stockade (rebuilt) stands in the village on St. Clair's 1791 field",
+   "acc_m": 300,
+   "note": "= St. Clair's defeat (4 Nov 1791) + Fort Recovery (1793-94)"
+  },
+  "east/fort_greene_ville": {
+   "ll": [
+    40.1024,
+    -84.6333
+   ],
+   "src": "Nominatim Greenville OH (osm relation 183347); Fort Greene Ville covered the town site",
+   "acc_m": 500
+  },
+  "east/fort_defiance": {
+   "ll": [
+    41.289,
+    -84.359
+   ],
+   "src": "derived: the point at the Auglaize-Maumee confluence in Defiance (Nominatim Defiance 41.28677,-84.36207)",
+   "acc_m": 300
+  },
+  "east/fort_jefferson": {
+   "ll": [
+    40.02644,
+    -84.65523
+   ],
+   "src": "osm node 153909244 (Fort Jefferson hamlet)",
+   "acc_m": 300
+  },
+  "east/fort_hamilton": {
+   "ll": [
+    39.4,
+    -84.562
+   ],
+   "src": "derived: Hamilton OH on the Great Miami (fort site by High St bridge)",
+   "acc_m": 600
+  },
+  "east/kekionga": {
+   "ll": [
+    41.08169,
+    -85.13039
+   ],
+   "src": "osm node 9651887009 (historic=memorial 'Kekionga')",
+   "acc_m": 300
+  },
+  "east/legionville": {
+   "ll": [
+    40.623,
+    -80.224
+   ],
+   "src": "derived: mouth of Legionville Run on the Ohio (osm way 1299579637 Legionville Run 40.62147,-80.22545), Harmony Twp, Beaver County",
+   "acc_m": 800,
+   "note": "Legion winter camp 1792-93; APPROX"
+  },
+  "east/presque_isle_erie": {
+   "ll": [
+    42.14008,
+    -80.07437
+   ],
+   "src": "osm way 823145925 (General Anthony Wayne Blockhouse, Erie)",
+   "acc_m": 50,
+   "note": "Wayne died at Fort Presque Isle, 15 Dec 1796"
+  },
+  "east/monmouth": {
+   "ll": [
+    40.27018,
+    -74.31754
+   ],
+   "src": "osm relation 8479993 (Monmouth Battlefield State Park)",
+   "acc_m": 500
+  },
+  "east/valley_forge": {
+   "ll": [
+    40.10064,
+    -75.44444
+   ],
+   "src": "osm relation 285846 (Valley Forge NHP)",
+   "acc_m": 800
+  },
+  "east/erie_town": {
+   "ll": [
+    42.12947,
+    -80.08527
+   ],
+   "src": "Nominatim (osm relation 187550)",
+   "acc_m": 500
+  }
+ },
+ "lines": {
+  "green/causeway_greensprings_road": {
+   "ll": [
+    [
+     37.2281,
+     -76.7823
+    ],
+    [
+     37.2297,
+     -76.7811
+    ],
+    [
+     37.2327,
+     -76.7839
+    ],
+    [
+     37.2375,
+     -76.7865
+    ],
+    [
+     37.2407,
+     -76.7901
+    ],
+    [
+     37.2429,
+     -76.7941
+    ],
+    [
+     37.2458,
+     -76.7961
+    ],
+    [
+     37.25,
+     -76.7986
+    ],
+    [
+     37.2532,
+     -76.8004
+    ]
+   ],
+   "src": "osm Greensprings Road (simplified)",
+   "note": "the 1781 causeway (VA marker)"
+  },
+  "stony/battlefield_road": {
+   "ll": [
+    [
+     41.24059,
+     -73.98276
+    ],
+    [
+     41.24138,
+     -73.98233
+    ],
+    [
+     41.24169,
+     -73.98168
+    ],
+    [
+     41.24099,
+     -73.98087
+    ],
+    [
+     41.24028,
+     -73.98006
+    ],
+    [
+     41.24064,
+     -73.97898
+    ],
+    [
+     41.24097,
+     -73.97826
+    ],
+    [
+     41.24104,
+     -73.9768
+    ],
+    [
+     41.2411,
+     -73.97524
+    ],
+    [
+     41.24157,
+     -73.97405
+    ]
+   ],
+   "src": "osm ways 24172599 + 52435254 (Battlefield Road, simplified)",
+   "note": "modern park road along the 1779 approach over the marsh"
+  },
+  "paoli/swedesford_road": {
+   "ll": [
+    [
+     40.0707,
+     -75.444
+    ],
+    [
+     40.0658,
+     -75.4571
+    ],
+    [
+     40.0606,
+     -75.4687
+    ],
+    [
+     40.0632,
+     -75.4755
+    ],
+    [
+     40.0637,
+     -75.4857
+    ],
+    [
+     40.0623,
+     -75.4964
+    ],
+    [
+     40.0596,
+     -75.5045
+    ],
+    [
+     40.0576,
+     -75.5118
+    ],
+    [
+     40.0549,
+     -75.5199
+    ],
+    [
+     40.0521,
+     -75.5281
+    ],
+    [
+     40.0467,
+     -75.5385
+    ],
+    [
+     40.0461,
+     -75.5516
+    ],
+    [
+     40.0425,
+     -75.5626
+    ],
+    [
+     40.0432,
+     -75.5704
+    ]
+   ],
+   "src": "osm Swedesford Road (chained, simplified)",
+   "note": "Grey's route west from the Tredyffrin camp"
+  },
+  "paoli/lancaster_road": {
+   "ll": [
+    [
+     40.0357,
+     -75.5694
+    ],
+    [
+     40.0395,
+     -75.5471
+    ],
+    [
+     40.043,
+     -75.5293
+    ],
+    [
+     40.0428,
+     -75.5245
+    ],
+    [
+     40.0438,
+     -75.519
+    ],
+    [
+     40.0432,
+     -75.5122
+    ],
+    [
+     40.0425,
+     -75.495
+    ],
+    [
+     40.0418,
+     -75.484
+    ],
+    [
+     40.044,
+     -75.461
+    ],
+    [
+     40.047,
+     -75.4457
+    ]
+   ],
+   "src": "osm Lancaster Avenue / Old Lancaster Road (chained, simplified)",
+   "note": "the 1777 Lancaster Road ran close to US 30 / Old Lancaster Road here"
+  }
+ },
+ "bbox": {
+  "stony": {
+   "lat": [
+    41.234,
+    41.252
+   ],
+   "lon": [
+    -74.005,
+    -73.955
+   ],
+   "note": "fort, marsh, King's Ferry, Verplanck's Point, Springsteel's farm W edge"
+  },
+  "hudson": {
+   "lat": [
+    41.06,
+    41.41
+   ],
+   "lon": [
+    -74.05,
+    -73.84
+   ],
+   "note": "Tarrytown .. West Point (z12 frame is 46 km tall: Newburgh Bay does not fit with Tarrytown)"
+  },
+  "green": {
+   "lat": [
+    37.18,
+    37.275
+   ],
+   "lon": [
+    -76.81,
+    -76.695
+   ],
+   "note": "Cobham .. Green Spring .. Williamsburg"
+  },
+  "maumee": {
+   "lat": [
+    41.485,
+    41.575
+   ],
+   "lon": [
+    -83.735,
+    -83.62
+   ],
+   "note": "Roche de Boeuf/Fort Deposit .. Fort Miamis"
+  },
+  "paoli": {
+   "lat": [
+    40.025,
+    40.065
+   ],
+   "lon": [
+    -75.53,
+    -75.465
+   ],
+   "note": "camp, Warren, Paoli tavern, Waynesborough, Tredyffrin"
+  },
+  "east": {
+   "lat": [
+    37.0,
+    42.6
+   ],
+   "lon": [
+    -85.2,
+    -73.7
+   ],
+   "note": "z8 overview"
+  }
+ },
+ "meta": {
+  "made": "2026-12-09",
+  "by": "map agent (wayne #24)",
+  "schema": "custer/research/GEO.json"
+ }
+}

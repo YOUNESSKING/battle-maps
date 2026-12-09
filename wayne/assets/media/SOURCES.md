@@ -24,3 +24,20 @@ Raw masters in `src/` (.tif/.jpg). Downloaded from tile.loc.gov (LoC item pages:
 ## NOT FOUND (Wikimedia Commons returned HTTP 429 for the whole session, retry-after 600 s)
 - arch_custer_cadet.jpg (West Point cadet ambrotype). Candidate on Commons: "George Armstrong Custer in West Point Cadet Uniform. Graduation photograph." (NARA).
 - arch_ecf_sketch.jpg (cavalry fight at Gettysburg 3 Jul 1863 sketch). No suitable item on LoC found (Waud "Gettysburg" sketches are generic).
+
+## Wayne #24
+(Wikimedia Commons returned HTTP 429 with Retry-After 600 for the whole session from this IP, so most items come from Library of Congress and Cleveland Museum of Art open access instead. Wanted from Commons but NOT fetched: Peale colour oil of Wayne `File:Anthony Wayne Portrait.jpg` (Peale 1783, PD), Peale St. Clair `File:Arthur St. Clair MET ap32.110.jpg` (CC0), Zogbaum `File:Fallen timbers.jpg` (1895 PD), `File:Treaty of Greenville.jpg` (1795 PD), medal `File:Bataille de Stony Point, 15 juillet 1779, ND4739.jpg` (CC0), Henry Knox `File:Henry Knox by Gilbert Stuart 1806.jpeg`.)
+- wayne_head_flat.png / wayne_head.png - "Anthony Wayne, 1745-1796", engraving after Charles Willson Peale, c1902 reprint, Pennsylvania Publishing Association; https://www.loc.gov/pictures/item/2004681882/ ; no known restrictions (PD; black-and-white engraving).
+- arch_wayne_peale.jpg - same engraving (1221x1536, source of the banner); LoC 2004681882. (A colour Peale oil is still wanted for thumb_wayne_oil.jpg.)
+- grey_head_flat.png / grey_head.png - Henry Bone, "Portrait of General Sir Charles Grey, later 1st Earl Grey", 1794, enamel miniature; Cleveland Museum of Art 1949.550; https://clevelandart.org/art/1949.550 ; CC0 (Open Access).
+- stclair_head_flat.png / stclair_head.png - "Maj. Gen. Arthur St. Clair", 19th-c. engraving after C. W. Peale; https://www.loc.gov/pictures/item/2021791046/ ; LoC rights "not evaluated", 19th-c. print, PD in practice (darkened background; cut-out is rough, prefer the Peale oil from Commons if it becomes reachable).
+- arch_stony_point_assault.jpg - "Battle of Stony Point" (wounded Wayne carried up the works), wood engraving, published 1885, unknown author; https://commons.wikimedia.org/wiki/File:Battle_of_Stony_Point.jpg ; PD.
+- arch_stony_point_assault_chappel.jpg - "Storming of Stony Point", steel engraving c1857; https://www.loc.gov/item/2005689547/ ; no known restrictions (948x1536 portrait).
+- arch_stony_point_view_1780.jpg - "View of the British fortress at Stoney-Point, stormed and carried by a party of the Light Corps ... under Gen. Wayne, 16th of July last", period broadside print, 1780; https://www.loc.gov/pictures/item/2004670081/ ; no known restrictions (852x1536).
+- arch_stony_point_plan.jpg - "Sketch of Stoney & Verplank's Points upon the North River, as taken possession of, and fortified by His Excellency Sir H: Clinton in June 1779", British manuscript plan, 1779; https://www.loc.gov/item/gm71002307/ ; PD (2102x1726). (Also seen: gm71002308, a rougher sketch.)
+- arch_fallen_timbers.jpg - "Battle of Miami" (Fallen Timbers / Maumee), steel engraving c1859; https://www.loc.gov/pictures/item/2004677287/ ; LoC rights not evaluated, 19th-c. print, PD in practice (1536x1138). Wanted instead: Zogbaum 1895 (Commons, blocked).
+- arch_fallen_timbers_lossing.jpg - "Wayne's defeat of the Indians", Lossing-Barritt wood engraving, 1850s; https://www.loc.gov/item/94502645/ ; no known restrictions (2000x2484 portrait).
+- arch_st_clair_defeat.jpg - "St. Clair's Defeat", engraving [1842]; https://www.loc.gov/pictures/item/2022646939/ ; no known restrictions (1536x1217).
+- arch_paoli_map.jpg - "British camp at Trudruffrin ... with the attack made by Major General Grey against the rebels near White Horse Tavern", W. Faden, 1778; https://www.loc.gov/item/gm71000676/ ; PD (2400x1649). Stand-in for arch_paoli.jpg (della Gatta painting not fetched).
+
+NOT FOUND / NOT FETCHED (Commons blocked): thumb_wayne_oil.jpg, thumb_bg_stony_point.jpg, arch_wayne_medal.jpg, arch_greenville_treaty.jpg, arch_paoli.jpg (painting), arch_green_spring.jpg, knox_head*.png.

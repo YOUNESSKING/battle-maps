@@ -1,61 +1,69 @@
-## Maps (tools/bake_marion.sh; 2880 x 1620 map px, basemap image 5760 x 3240)
+## Maps (Wayne #24; `tools/bake_wy.sh`; 2880 x 1620 map px, basemap image 5760 x 3240)
 
-| map | zoom | centre | m / map px | lat .. lat, lon .. lon | baked for camera s |
-|---|---|---|---|---|---|
-| `lowcountry` | 10 | 33.55, -80.15 | 127.4 | 32.62 .. 34.45, -82.13 .. -78.17 | 0.8 (the opening framing Charleston - Camden needs s ~0.77) |
-| `santee` | 13 | 33.47, -80.35 | 15.9 | 33.354 .. 33.586, -80.597 .. -80.103 | 1.6 |
-| `blackriver` | 12 | **33.72, -80.12** (brief 33.70, -79.85) | 31.8 | 33.49 .. 33.95, -80.61 .. -79.63 | 1.3 |
-| `blackmingo` | 13 | 33.63, -79.47 (**NEW map**) | 15.9 | 33.515 .. 33.745, -79.72 .. -79.22 | 1.6 |
-| `congaree` | 13 | 33.75, -80.66 | 15.9 | 33.635 .. 33.865, -80.907 .. -80.413 | 1.6 |
-| `edisto` | 13 | 32.86, -80.40 | 16.0 | 32.745 .. 32.975, -80.647 .. -80.153 | 1.6 |
+| map | slot | zoom | centre | m / map px | covers | baked for camera s |
+|---|---|---|---|---|---|---|
+| `hwide` | lowcountry | 12 | 41.232, -73.950 | 28.7 | Tarrytown / Tappan Zee .. Haverstraw Bay .. Stony Point .. Peekskill .. West Point .. Storm King (top edge) | 0.8 |
+| `stony` | santee | 15 | 41.238, -73.982 | 3.6 | the fort, the marsh + causeway, King's Ferry, Verplanck's Point / Fort Lafayette, Springsteel's farm, Haverstraw Bay (N part) | 1.6 |
+| `green` | blackriver | 14 | 37.227, -76.755 | 7.6 | Green Spring, the causeway, Jamestown, the James + Cobham, Williamsburg (NE) | 1.6 |
+| `maumee` | blackmingo | 14 | 41.5295, -83.678 | 7.2 | Fort Deposit / Roche de Boeuf (SW) .. Fallen Timbers .. Fort Miamis (NE) | 1.6 |
+| `paoli` | congaree | 14 | 40.035, -75.515 | 7.3 | Wayne's camp, the Admiral Warren + Paoli taverns, Waynesborough, Tredyffrin (Howe's camp), Swedesford + Lancaster roads | 1.6 |
+| `east` | edisto | 8 | 39.95, -78.80 | 469 | New York .. Philadelphia .. Williamsburg .. Pittsburgh .. Cincinnati .. Detroit / Lake Erie | 0.8 |
 
-- **blackriver moved west / blackmingo added:** a z12 map is 0.99 deg wide; Richardson's plantation (Rimini, -80.47; ~25 mi west of Ox Swamp, James) and
-  Black Mingo (-79.43) are 1.04 deg apart, so one z12 map cannot hold both. `blackriver` now covers move 2 (Richardson's, Jack's Creek, Woodyard, Ox Swamp,
-  Tearcoat, Benbow's Ferry, Kingstree); the new `blackmingo` z13 map covers m1-7 (Black Mingo Creek, Shepherd's Ferry, the plank bridge, Dollard's).
-  Scene m1d must therefore be split: m1-7 on `blackmingo`, m1-8 / m1-9 on `blackriver` (or the lowcountry inset).
-- `lowcountry` keeps the brief centre (Winnsborough 34.38,-81.09 is inside near the NW corner; Ninety Six 34.175,-82.02 at the west edge).
+- `stony` is exactly 8x inside `hwide` (z15 vs z12): the dive starts on hwide and lands on stony (Custer's gwide -> gettys pattern). The stony frame is
+  hwide map px ~1167..1527 x 686..888 (centre 1347, 787).
+- The z12 frame is 46.5 km tall; Tarrytown - Newburgh is 47.6 km, so Newburgh Bay is OFF (top edge ~41.44 = Storm King / Pollepel). West Point is 177 px
+  inside the top, Tarrytown 206 px inside the bottom.
+- `maumee` is tight N-S: Fort Miamis ~140 px inside the top, Roche de Boeuf ~140 px inside the bottom (the 9.5 km between them fills the frame).
+- `green`: Williamsburg ~170 px inside the top, Cobham ~165 px inside the bottom.
+- `east`: Lake Ontario's south shore (~43.25 N) is at the very top edge (a sliver of water); a z8 frame centred far enough north to show Ontario loses
+  Williamsburg. Lake Erie, Lake St. Clair, the west end of Ontario, Lake Huron/Michigan corners are water (Natural Earth polygons as `ponds`).
 
-## THE 1780 SANTEE (how the pre-reservoir river was drawn)
+## Water (why three sources)
+- **The tidal Hudson is broken in the Terrarium DEM** (rectangular z15 tiles of "land" at +1..13 m inside the river, quarry pits below 0 m at Tomkins
+  Cove), and NHD has no area polygon for it (and timed out for hours). hwide + stony set `water.nosea` and take the river from the **Census TIGERweb
+  Areal Hydrography** polygons (`kit/fetch_areas.py` -> `kit/data/areas_<map>.json`, fed in as `ponds`; reservoirs H2040 and named reservoirs dropped:
+  New Croton, Croton Falls, Candlewood, Playland...). maumee: the same (the river with the rapids; nosea).
+- **Creeks**: TIGERweb Linear Hydrography by name (`kit/fetch_rivers_tiger.py`, the `kit/fetch_rivers.py` output format). TIGER has no named line for a
+  river drawn as an area (Hudson, Maumee): their carved-name lines are hand centre-lines in `kit/river_lines.py` HAND (row mid-points of the polygons).
+- **green** keeps the DEM water (the James, the Powhatan / Back River marshes read correctly at z14) + TIGER creeks.
+- **east (z8)**: DEM sea (Atlantic, Chesapeake, Delaware Bay); big rivers from Natural Earth 10m (`rivers_east_ne.json`); James from a hand `wet` line
+  (Lynchburg - Richmond - Hampton Roads: TIGER had only fragments, NE none); Auglaize + Little Miami from TIGER; Great Lakes from the Natural Earth 10m
+  lake polygons (`lakes_east.json`; the DEM puts them at 75-175 m, so they are NEVER water by default).
+- **The 1779 Stony Point marsh** (`MARSH_N`, `MARSH_S`): two tidal-marsh lobes from the north and south coves to the surviving marsh pond (OSM way
+  106134085) west of the summit, leaving the causeway (today's Battlefield Road line) dry between them: the point reads as "nearly an island".
 
-- **Source = the TIGER county lines** (`kit/data/tiger_counties.json`, Census TIGERweb). South Carolina's county boundaries were fixed on the river
-  channel long before the 1941-42 Santee-Cooper dams and still follow the OLD channel under Lake Marion. `kit/fetch_rivers.py` extracts the shared
-  boundary runs: Santee = Sumter|Calhoun + Clarendon|Calhoun + Clarendon|Orangeburg + Clarendon|Berkeley + Williamsburg|Berkeley + Georgetown|Berkeley
-  (then NHD North / South Santee in the delta); Congaree = Calhoun|Richland + Lexington|Richland; Wateree = Sumter|Richland (+ NHD Wateree above 33.98 N
-  on `lowcountry`; Kershaw|Richland is a straight survey line, not used).
-- **Checked against the pre-dam USGS quads** (topoView / TNM, GeoTIFF warped to web mercator): 1:48,000 Eutawville, Chicora, Manning, Mayesville,
-  Bowman (all 1920), 1:62,500 Elloree (1946: the old channel is printed inside the new lake), Eastover (1943), Summerton (1971). The county line lies on
-  the 1920 river channel to within the line width everywhere (proof: `build/santee_1780_proof.jpg`). NHD "Santee River" is never used (its artificial
-  path runs through the reservoir).
-- **Lake Marion, Lake Moultrie, Lake Wateree, Lake Murray are not water**: the land mask is elevation > 0.5 m (all four lakes are 20-110 m up); only
-  the sea + the named rivers are water. No diversion / rediversion / tailrace canal is drawn (none is fetched), no dam, no I-95, no modern town.
-- **Creeks under the lake**: Horse Creek traced from the 1920 Eutawville quad (`wet` in places.py, smooth curve). Scott's Lake (the oxbow at Fort Watson)
-  is a hand polygon between the mound and the river channel, shape LOW (drowned since 1942; drawn as a narrow crescent like the oxbows on the 1920 quads).
-- **Cypress swamp** (`kit/swamp.py`): floodplain from the DEM (height above the nearest story river <= 3-4 m, within 2.2-5.2 km) along the story rivers;
-  under Lake Marion the flat lake surface comes back as swamp, then trimmed to the 1920 reality: the north (upland) edge of the Santee swamp traced
-  on the 1920 Eutawville / Chicora / Manning quads (`SANTEE_N_EDGE`; the lake drowned ~1.5 km of upland beyond it) and no swamp on the bluff side south
-  of the channel from Fort Watson to the coast road (`dry_south`; the 1920 river runs under the Eutaw / Vance bluffs). The Santee dam embankment strip
-  (a modern ridge in the DEM) is forced to swamp (`SWAMP_DAM`). Scenes get the mask as `assets/<map>_m_swamp.png` (alpha) for "the swamps glow".
+## Roads (1777-1794 only; no railways anywhere: every `rails` list is empty)
+- hwide: the west-shore road (Nyack - Haverstraw - the King's Ferry turn - Doodletown - Fort Montgomery - West Point), the Albany Post Road on the east
+  shore (Tarrytown - Croton - Peekskill - the Highlands), the King's Ferry roads on both sides + the ferry (Stony Point - Verplanck's Point).
+- stony: the west-shore road (N-S), the road west past Springsteel's farm, the road out over the marsh causeway to the works and the ferry landing,
+  Kings Ferry Road east from Verplanck. Ferry landings set ~150 m inland so `snap_bank` finds the shore.
+- green: Williamsburg - Jamestown road (OSM Jamestown Road, then over the neck to the island), the causeway = Greensprings Road (Virginia marker) from
+  the Jamestown road to Green Spring, Green Spring - Williamsburg (Rt 5 line), north (Centerville Rd), west, Williamsburg - Yorktown / - Richmond exits,
+  the Jamestown - Cobham ferry, the Surry road from Cobham.
+- maumee: ONE trace, the Legion's line of march down the north-west bank (Fort Deposit - the Fallen Timbers bluff - Fort Miamis - on toward Detroit),
+  0.4-1.1 km off the river centre-line. No other roads in 1794.
+- paoli: the Lancaster Road (OSM US 30 / Old Lancaster Road line), the Swedesford Road (OSM) from Howe's camp at Tredyffrin, the lane from the Swedesford
+  Road to the Admiral Warren (Grey's turn, LOW), the camp lane (Lancaster Road - the camp - the Sugartown road), the Sugartown road, Paoli -
+  Waynesborough road south.
+- east: New York - Philadelphia (Trenton), Philadelphia - Paoli - Lancaster - Carlisle - Bedford - Pittsburgh (Forbes Road), the King's Highway
+  Philadelphia - Baltimore - Alexandria - Fredericksburg - Richmond - Williamsburg - Yorktown, the Albany Post Road. No Ohio military roads baked (Wayne's
+  1792-94 road is story: draw it live as a march).
 
-## Corrections against the relief, the river and the 1920 quads (2026-11-14)
+## Towns (baked = permanent names true for the whole period)
+- hwide: Peekskill, Haverstraw (small), Tarrytown (small), all labelled. West Point is a fortress, not a town: PLACE "west_point" (live label).
+- stony, maumee, paoli: no baked towns (1794 Maumee had none; Paoli was a tavern; no farms baked, STYLE 2f).
+- green: Williamsburg (labelled). Jamestown (a few houses in 1781) = PLACE.
+- east: New York, Philadelphia, Pittsburgh, Detroit labelled; Williamsburg, Richmond, Baltimore, Lancaster, Albany unlabelled. Cincinnati (founded 1788)
+  is NOT baked: PLACE "cincinnati" / "fort_washington" (live), like every fort of the 1790s.
 
-- **Great Savannah (Sumter's house)**: brief 33.47,-80.25 (LOW) falls inside the 1920 Santee swamp. Moved to **33.4897,-80.3312**: the upland edge by
-  "Savanna Branch" / Goodwill Church on the 1920 Eutawville quad, on the road ~6.8 km (~4 mi straight, ~6 mi by the road) above the ferry. Horse Creek
-  runs through the swamp just south-east of it (PLACE `horse_creek_pass` 33.488,-80.305, LOW).
-- **Nelson's Ferry**: 33.4307,-80.3256 confirmed (1920 quad "Nelson Ferry", where the Eutaw road meets the river); landings 33.4282 / 33.4352.
-- **Eutaw Springs**: 33.408,-80.304 (1920 quad label "Eutaw Springs"; brief 33.407,-80.299).
-- **Fort Watson**: 33.5391,-80.4376 confirmed on the north-bank swamp edge (Summerton 1971 "FORT WATSON"); Indian mound baked as a small relief bump.
-- **Richardson's plantation**: brief ~33.70,-80.20 (LOW) contradicts its own "Rimini area" and James's distances (Tarleton chased ~25 mi from Jack's
-  Creek to Ox Swamp). Placed at **33.672,-80.470** (Rimini, on the Nelson's Ferry - Camden road); Jack's Creek = the NHD Jacks Creek in Clarendon Co.
-  (-80.44 .. -80.38; Richbourg's mill dam PLACE `jacks_creek_mill` 33.660,-80.420, LOW); Woodyard swamp not located (PLACE `woodyard_swamp` between, UNV).
-- **Ox Swamp**: 33.716,-80.198 (HMdb marker), at the head of the NHD Ox Swamp creek; the Benbow's - Richardson's road runs past it through the swamp woods.
-- **Benbow's Ferry**: brief ~33.75,-79.95 lies on Pudding Swamp, not the Black River. Snapped to the NHD Black River just below the Pocotaligo mouth, **33.6995,-80.0115** (~10.5 mi straight above Kingstree; the river runs W-E here): Marion's camp = the south (Kingstree) landing.
-- **Shepherd's Ferry / plank bridge**: Shepherd's on the NHD Black Mingo Creek at 33.6225,-79.4350 (LOW); the creek runs N-S above it, so the plank
-  (Willtown) bridge one mile upstream is at **33.6316,-79.4449** (1.6 km along the creek). Dollard's tavern (the Red House) 33.615,-79.440 on the south side.
-- **Parker's Ferry**: 32.8595,-80.4015 on the NHD Edisto; landings 32.8605,-80.3985 / 32.8585,-80.4045; the road east of it runs on a causeway through
-  the swamp (baked: pale raised bank under the ruts); ambush point PLACE `parkers_ambush` ~1 mile before the ferry, LOW.
-- **Fort Motte**: the Motte house on the Buckhead bluff above the Congaree, **33.762,-80.6685** (1946 Elloree quad: the 200 ft hill over the river
-  just west of Buckhead Creek; brief 33.761,-80.670). The old farmhouse "on the hill opposite" = across Buckhead Creek, 33.7549,-80.6565 (LOW).
-- **McCord's Ferry** (Congaree, Fort Motte - Camden road) 33.758 / 33.776, -80.723 (LOW). **Murray's Ferry** (Santee, Kingstree - Monck's Corner road)
-  33.462 / 33.446, -79.895 (LOW).
-- Towns baked (1780 only): Charleston (city), Camden, Georgetown (towns), Kingstree, Jacksonborough, Monck's Corner (villages); plantation houses as single
-  house sprites: Great Savannah, Eutaw Springs (santee), Richardson's (blackriver), Dollard's (blackmingo), the Motte house + farmhouse (congaree).
+## Relief + woods
+- Painted relief only where named: hwide = the Hudson Highlands block; stony = the Stony Point knoll + Buckberg / the Highland foothills to the W;
+  maumee = Presque Isle Hill (the bluff at the memorial). green, paoli, east: none (flat / overview).
+- ONE woods style (make_w, the Custer look) on every map; density only differs (`w_args` forest: hwide 0.14, stony 0.16, green 0.20, maumee 0.34, paoli
+  0.18, east 0.08). Woods kept off: the fort summit, Fort Lafayette, the causeway (stony); Green Spring, Williamsburg, Jamestown; Fort Miamis; the
+  two taverns + Waynesborough.
+
+## Uncertain places (see research/GEO_NOTES.md)
+Springsteel's farm (+-600 m), the abatis lines, the wading point, Butler's route, the King's Ferry landings, Fort Lafayette (150-300 m), the Vulture
+(placeholder, do not caption), Grey's turn at Paoli (800 m), the Paoli tavern (400 m), Green Spring battle lines (500-600 m), Cobham (500 m), the
+Fallen Timbers lines (500-600 m), Legionville (800 m), Fort Hamilton (600 m), Fort Greene Ville (500 m).
