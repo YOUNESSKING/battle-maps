@@ -26,3 +26,8 @@ are logged so he can overrule any of them.
    insert (Wayne's portrait on his own words "prudent, tho' daring") so move 2 also ends with an archive beat.
 8. Pilot = hook-a (dive + seam) + hook-c (cannon) + hook-d (volleys), 0-50.85 s, rendered on one A5000 community pod ($0.16/h, WORKERS=1).
 
+9. **Pilot gate:** LOOK LOCK OK; 0 dark frames; flash sync 19/19; PASS. Audio: cannon +9.3 dB (r22 +9.7), first ripple +3.6 (+4.7), later ripple
+   +3.0 (r22 -0.2, gate FAIL by number: our volleys fire in voice pauses, so the locked voice-duck does not act, = Custer decision 15; mix unchanged),
+   -14.0 LUFS, TP -1.8 dBTP. gradeMatch kept at Custer's values: the landed dive frame already matches hook-a within 1.5 levels in mean per channel
+   (3D 88/103/85 vs 2D 90/102/86). Locked sounds copied from goosegreen (git-ignored); SOUND LOCK OK. RunPod pilot $0.05 (balance $2.398).
+
