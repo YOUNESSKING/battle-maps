@@ -16,3 +16,13 @@ are logged so he can overrule any of them.
 4. **Move 2 = Green Spring** (the brief's default) unless the fact research shows Monmouth is cleaner: at Green Spring Wayne himself made the
    decision (charge the whole army instead of running), which is the "move".
 5. RunPod balance at start: $2.447 (budget $1.6, floor ~$0.6). Pod list empty at start.
+
+6. **Hook scenes (agent A):** SW = 7.4 (landing 8.8 s, 0.55 s before "to a British fort"); dive K 2.2 (2.3+ shows void above hwide). The dive's flag pins
+   (the two flags + blue unit images) are on screen from frame 0 in the locked format (no start time); kept: the opening frame must show both sides'
+   units and flags (STYLE_LOCK 1a frame 0), and none of them stands for a word not yet spoken. hwide_m / stony_m / stony_m2 (= stony_m_close) copied
+   into marion/assets for the locked make_assets.py (Custer decision 19 pattern).
+7. **Archive:** Commons rate-limited the session (HTTP 429), so the banner + background portrait of Wayne is the LoC engraving after Peale; no
+   Greenville painting could be fetched, so the m3-6 insert is the Zogbaum Fallen Timbers illustration (label matches the picture). m2-5 gets an
+   insert (Wayne's portrait on his own words "prudent, tho' daring") so move 2 also ends with an archive beat.
+8. Pilot = hook-a (dive + seam) + hook-c (cannon) + hook-d (volleys), 0-50.85 s, rendered on one A5000 community pod ($0.16/h, WORKERS=1).
+
