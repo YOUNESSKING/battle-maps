@@ -1,7 +1,7 @@
 {
  "voice": "am_michael",
  "speed": 1.0,
- "duration": 733.0,
+ "duration": 730.59,
  "paragraphs": [
   {
    "section": "HOOK (0:00 \u2013 ~0:58)",
@@ -26,177 +26,177 @@
   },
   {
    "section": "HOOK (0:00 \u2013 ~0:58)",
-   "tag": "MAP: hook-3b | `stony` close, night: a small blue party on the causeway (centre) fires musket volleys at the works (auto-aim) on \"opened fire on purpose\"; the red works answer (volley down at the causeway); the two blue columns move in silence (no flashes) round both ends; the \"?\" mystery banner at the head of the southern column on \"a general\"",
+   "tag": "MAP: hook-3b | `stony` close, night: a small blue party on the causeway (centre) fires musket volleys at the works (auto-aim) in the pause after \"opened fire on purpose\"; the red works answer (volley down at the causeway); the two blue columns move in silence (no flashes) round both ends; the \"?\" mystery banner at the head of the southern column on \"a general\"",
    "start": 37.17,
-   "end": 52.47,
-   "text": "On the causeway in the middle, a small party opened fire on purpose, to pull every British eye toward them. The real attack came in silence, from both ends, with the bayonet. And at the head of the southern column waded a general."
+   "end": 50.85,
+   "text": "In the centre, a small party opened fire on purpose, to draw every British eye. The real attack came in silence, from both ends, with the bayonet. And at the head of the southern column waded a general."
   },
   {
    "section": "HOOK (0:00 \u2013 ~0:58)",
    "tag": "MAP: hook-4 | twist as action, hard cut to dark: plaque rolls back to SEPTEMBER 1777 with ticks; `stony` dimmed; stamp PAOLI? NO (not spoken): stamp \"EXACTLY THIS\" is not a spoken noun either -> stamp TWO YEARS EARLIER on \"Two years earlier\" (cream on dark, hit); red bayonet arrows into a blue camp silhouette (small, on the dimmed map); then the plaque rolls forward to JULY 1779 and the ? banner returns",
-   "start": 53.07,
-   "end": 56.61,
+   "start": 51.45,
+   "end": 54.99,
    "text": "Two years earlier, the British had done exactly this to him."
   },
   {
    "section": "HOOK (0:00 \u2013 ~0:58)",
    "tag": "MAP: hook-5 | Name slam: on \"His name was Anthony Wayne\" the \"?\" banner reveals Wayne (BN.reveal, hit + shake; gold name slam BW.goldSlam \"ANTHONY WAYNE\"); three snap cuts (~3 s each, whoosh + hit): THE NIGHT ASSAULT (blue columns round both ends of Stony Point), THE CHARGE (a thin blue line charging a big red army at the Green Spring causeway), THE FALLEN TIMBERS (the blue Legion line pushing into the tangle by the Maumee); gold title ANTHONY WAYNE \u00b7 THREE GREATEST TACTICAL MOVES",
-   "start": 57.21,
-   "end": 79.16,
-   "text": "Men called him mad. But he planned everything. His name was Anthony Wayne. He would storm Stony Point in the dark. He would charge the main British army at Green Spring, and get away. And at Fallen Timbers, he would beat the confederacy that had destroyed an American army. These are Anthony Wayne's three greatest tactical moves."
+   "start": 55.59,
+   "end": 76.75,
+   "text": "Men called him mad. But he planned everything. His name was Anthony Wayne. He would storm Stony Point in the dark. He would charge the main British army at Green Spring, and get away. And at Fallen Timbers, he would beat the confederacy that had destroyed an American army. These are his three greatest tactical moves."
   },
   {
    "section": "BACKGROUND (~0:58 \u2013 ~1:18)",
    "tag": "ARCHIVE: ~18 s: headline card \"JULY 1779 / THE LIGHT INFANTRY\"; Wayne's portrait (3D depth, projector frame), label ANTHONY WAYNE \u00b7 PORTRAIT AFTER C. W. PEALE; the period plan of the Stony Point works (label on its words); cuts every ~4 s",
-   "start": 80.56,
-   "end": 99.67,
+   "start": 78.15,
+   "end": 97.26,
    "text": "He was thirty-four, a Pennsylvanian who had worked in his family's tannery and trained as a surveyor. He had fought at Brandywine and at Germantown. That summer, Washington gave him a new corps of light infantry: about twelve hundred picked men, drawn from the best companies of the whole army."
   },
   {
    "section": "MOVE 1 \u2014 THE NIGHT ASSAULT (~1:18 \u2013 ~5:00)",
    "tag": "MAP: m1-1 | `hwide` wide: title card MOVE 1 \u00b7 THE NIGHT ASSAULT; plaque JUNE 1779 on \"first of June\"; Clinton banner (red) on \"Henry Clinton\"; red boxes land at both ends of King's Ferry (Stony Point + Verplanck's Point), the ferry trace cut; Washington banner (blue) on \"Washington\" in the Highlands by West Point (WEST POINT label on its word); on \"In other words\" the focus circle on the ferry, the blue road from New England (east bank) stops at the river",
-   "start": 101.07,
-   "end": 122.24,
+   "start": 98.66,
+   "end": 119.83,
    "text": "The British plan was simple. At the start of June, seventeen seventy-nine, General Henry Clinton seized both ends of King's Ferry, and dared Washington to come down out of the Highlands at West Point and fight for it. In other words, Washington could risk his army in a battle in the open, or watch the British sit on his road."
   },
   {
    "section": "MOVE 1 \u2014 THE NIGHT ASSAULT (~1:18 \u2013 ~5:00)",
    "tag": "MAP: m1-2 | `paoli` close: plaque rolls back to 20 SEPTEMBER 1777 on \"twentieth of September\"; night light (start value!); Wayne's blue camp boxes (infantry) in the fields near PAOLI (label on the word); Grey banner (red) on \"Charles Grey\"; red columns march in at night with dust and NO flashes, into the camp; on \"killed\" BW.hit on the blue boxes, two blue boxes rout west; card on \"court-martial\" small lower-third tag CLEARED on \"cleared\"",
-   "start": 122.84,
-   "end": 156.15,
+   "start": 120.43,
+   "end": 153.74,
    "text": "Washington's answer was a night attack, and he gave it to the one general who knew exactly what a night attack felt like. On the twentieth of September, seventeen seventy-seven, near Paoli, British troops under General Charles Grey had attacked Wayne's camp at night, mostly with the bayonet, many with the flints taken out of their muskets, so that no shot could give them away. About fifty of Wayne's men were killed, and more than a hundred wounded. Wayne demanded a court-martial, and was cleared. He did not forget the lesson."
   },
   {
    "section": "MOVE 1 \u2014 THE NIGHT ASSAULT (~1:18 \u2013 ~5:00)",
    "tag": "MAP: m1-3 | `stony` close, day (plaque JULY 1779): the hill, STONY POINT label; HUDSON carved river name on \"Hudson\"; the red boxes in the works; the two rows of abatis drawn on \"sharpened trees, called abatis\" (ink tree lines across the hill, one then the other); 15 guns = kit gun boxes on \"fifteen guns\"; a red sloop (ship unit) on \"a warship\"; the marsh west of the hill highlighted (focus) on \"a marsh\"; Wayne banner (blue) on \"Wayne scouted it himself\" on the hills west of the marsh",
-   "start": 156.75,
-   "end": 181.18,
+   "start": 154.34,
+   "end": 178.77,
    "text": "Stony Point was a rocky hill a hundred and fifty feet above the Hudson, with water on three sides and a marsh on the fourth. More than six hundred British soldiers held it with fifteen guns, behind two lines of sharpened trees, called abatis, with a warship anchored in the river. Wayne scouted it himself, and at first he wrote that he did not think an assault was possible. Then he made a plan."
   },
   {
    "section": "MOVE 1 \u2014 THE NIGHT ASSAULT (~1:18 \u2013 ~5:00)",
    "tag": "MAP: m1-4 | `stony` close: the plan drawn as thin solid ink arrows on their words: the right column (blue) through the marsh round the SOUTH end; the left column (blue) along the NORTH shore; on \"Twenty men with axes\" two small lead boxes at the head of each column + an axe-cut gap in the abatis line; on \"in the centre\" a small blue box on the causeway with a dashed-free arrow + three musket-flash marks drawn as a stamp-free pulse (no fire yet)",
-   "start": 181.78,
-   "end": 209.79,
+   "start": 179.37,
+   "end": 207.38,
    "text": "But instead of one attack, he would make three. Two columns would go around the ends of the hill: the right one wading through the marsh on the south side, the left one along the north shore. Their muskets would stay unloaded, bayonets fixed, so that no nervous man could fire and give them away. Twenty men with axes would lead each column, to cut through the abatis. And in the centre, one small party would do the opposite: march up the causeway, and fire as loudly as they could."
   },
   {
    "section": "MOVE 1 \u2014 THE NIGHT ASSAULT (~1:18 \u2013 ~5:00)",
    "tag": "MAP: m1-5 | `stony` close: on \"white paper\" a small white square on each blue box (or a white tick mark tag); quote card (parchment, lower third) THE FORT'S OUR OWN on \"The fort's our own\"; card $500 on \"five hundred dollars\"; on \"Paoli in reverse\" the night light comes down over the hill (start value) and the blue columns step off; red boxes unaware",
-   "start": 210.39,
-   "end": 229.02,
+   "start": 207.98,
+   "end": 226.6,
    "text": "Every man pinned a piece of white paper to his hat, so that they could tell friend from enemy in the dark. The watchword was \"The fort's our own.\" The first man inside the works was promised five hundred dollars. It was Paoli in reverse: this time, the bayonets in the dark were his."
   },
   {
    "section": "MOVE 1 \u2014 THE NIGHT ASSAULT (~1:18 \u2013 ~5:00)",
    "tag": "MAP: m1-6 | `stony` close, night: plaque 15 JULY 1779 on \"fifteenth of July\"; the blue columns march in from SPRINGSTEEL'S farm (label on \"a farm\") west of the hill, ~1.5 miles; on \"about midnight\" plaque time MIDNIGHT; the southern column wades (slow, water ripples), red volleys from the works into the marsh (auto-aim, shots spread along the front of the firing works) in the pause after \"opened fire\"; on \"hit on the head\" BW.hit on Wayne's banner unit, the banner tilts, then on \"carry him forward\" the column moves on; the centre party fires (blue musket volley) on the causeway",
-   "start": 229.62,
-   "end": 262.42,
+   "start": 227.2,
+   "end": 260.01,
    "text": "On the fifteenth of July, the light infantry marched about fourteen miles over mountain roads, and after dark they reached a farm a mile and a half from the fort. At about midnight, the columns went in. The southern column found the marsh deeper than anyone expected, and the British opened fire. Wayne was hit on the head by a musket ball, and fell. It only grazed him. By the usual account, he told his men to carry him forward, so that if the wound was mortal, he would die at the head of his column."
   },
   {
    "section": "MOVE 1 \u2014 THE NIGHT ASSAULT (~1:18 \u2013 ~5:00)",
    "tag": "MAP: m1-7 | `stony` close, night: on \"first man into the fort\" a blue box (FLEURY tag) reaches the summit, the red flag pin in the works falls; both columns meet on the summit; red boxes captured (BW.captured, grey); blue hatching of the hill on \"In about thirty minutes, it was over\"; ledger (BW.O.ledger) on the loss numbers: AMERICANS 15 KILLED \u00b7 83 WOUNDED / BRITISH 20 KILLED \u00b7 74 WOUNDED \u00b7 470+ PRISONERS; quote card (parchment) on \"determined to be free\"; method card THE WAYNE METHOD 1. PLAN EVERY STEP on \"Plan every step\"; cliffhanger: the plaque stays",
-   "start": 263.02,
-   "end": 304.98,
+   "start": 260.61,
+   "end": 302.57,
    "text": "A French volunteer, Lieutenant Colonel Fran\u00e7ois de Fleury, was the first man into the fort, and tore down the British flag. In about thirty minutes, it was over. Fifteen Americans were killed and eighty-three wounded. The British lost twenty killed, seventy-four wounded, and more than four hundred and seventy prisoners. And though Wayne's men had not forgotten Paoli, the garrison was given quarter when it surrendered. Before dawn, Wayne wrote to Washington: \"Our officers and men behaved like men who are determined to be free.\" That was the first part of Wayne's method. Plan every step, so that in the dark, every man knows exactly where to go."
   },
   {
    "section": "BRIDGE (~5:00 \u2013 ~5:30)",
    "tag": "MAP: sub | `east` wide, calm: plaque 1779 -> 1781; Congress gold medal mention without a card (archive later); E.subscribe on the subscribing clause; then NEXT: GREEN SPRING label; a red arrow of Cornwallis's army through Virginia toward the James (on \"Two years later\" in m2-1, not here)",
-   "start": 306.38,
-   "end": 327.11,
+   "start": 303.97,
+   "end": 324.7,
    "text": "Congress gave him a gold medal, one of the few it struck in the whole war. But Stony Point was only the beginning. So what does a general do when he walks into a trap, and the whole enemy army is already in front of him? That's the kind of question we answer here, and subscribing is how you catch the next one. Here's how Wayne did it."
   },
   {
    "section": "MOVE 2 \u2014 THE CHARGE (~5:30 \u2013 ~8:30)",
    "tag": "MAP: m2-1 | `east` -> `green`: title card MOVE 2 \u00b7 THE CHARGE; plaque JULY 1781 on \"July seventeen eighty-one\"; Cornwallis banner (red) on \"Lord Cornwallis\"; the red army column marches down to the JAMES (carved river name on \"James River\") at JAMESTOWN (label on the word); Lafayette banner (blue) on \"Lafayette\" behind it (small blue army following); on \"baggage across\" red supply wagons cross the river (ferry); on \"hidden in the woods\" most red boxes fade to 35 % in the woods by the crossing, ONE small red box (rear guard) stays bright on the shore; on \"pretending to be deserters\" two tiny red figures walk to the blue lines; on \"In other words\" focus circle on the crossing",
-   "start": 328.51,
-   "end": 366.59,
+   "start": 326.1,
+   "end": 364.18,
    "text": "In July seventeen eighty-one, Lord Cornwallis was marching his British army toward the Virginia coast. He had to cross the James River at Jamestown, and he knew that Lafayette's smaller American army was following him. So he set a trap. He sent his baggage across first, kept most of his army hidden in the woods by the crossing, and let a few men go over to the Americans, pretending to be deserters, saying that only a rear guard was left. In other words, he wanted the Americans to attack what looked like the last few men on the shore, and walk straight into his whole army."
   },
   {
    "section": "MOVE 2 \u2014 THE CHARGE (~5:30 \u2013 ~8:30)",
    "tag": "MAP: m2-2 | `green` close: plaque 6 JULY 1781 on \"sixth of July\"; Wayne banner (blue) on \"sent Wayne ahead\"; GREEN SPRING (label on the word) plantation; the CAUSEWAY through the marsh (focus + label on \"causeway\"); blue advance boxes cross the causeway and skirmish (small musket shots, auto-aim) at the red picket; on \"eight hundred men\" card 800 (hit); blue riflemen, infantry and 3 kit gun boxes come up; on \"Late in the afternoon\" light to \"afternoon\"/dusk; on \"It was not a rear guard\" the hidden red boxes come out of the woods to full strength (a long red line overlapping the blue front, 5-7 boxes); on \"most of Cornwallis's army\" card / stamp? no stamp: the red line just keeps coming",
-   "start": 367.19,
-   "end": 395.99,
+   "start": 364.78,
+   "end": 393.58,
    "text": "Lafayette sent Wayne ahead. On the sixth of July, Wayne's advance guard skirmished all afternoon across a narrow causeway, about four hundred yards long, through the marsh near the Green Spring plantation. By late afternoon he had about eight hundred men up: riflemen, the Pennsylvania Line, and three guns. Late in the afternoon, the British came out of the woods. It was not a rear guard. It was the main body of Cornwallis's army, with the rest close behind."
   },
   {
    "section": "MOVE 2 \u2014 THE CHARGE (~5:30 \u2013 ~8:30)",
    "tag": "MAP: m2-3 | `green` close, dimmed: E.decide WHAT WOULD YOU DO? (sub: GREEN SPRING \u00b7 6 JULY 1781 \u00b7 800 MEN, A MARSH BEHIND YOU), A = FALL BACK ACROSS THE CAUSEWAY, B = ATTACK; ticks on \"Tell us in the comments\"; reveal on \"And then\" -> in m2-4 \"he attacked\" lights B",
-   "start": 396.59,
-   "end": 414.38,
+   "start": 394.18,
+   "end": 411.97,
    "text": "Now stop for a moment, and put yourself in Wayne's place. You have eight hundred men, a marsh behind you, and one narrow causeway to get out. If you run, they catch you on it. Do you fall back across the causeway, or do you attack? Tell us in the comments what you would have done. And then..."
   },
   {
    "section": "MOVE 2 \u2014 THE CHARGE (~5:30 \u2013 ~8:30)",
    "tag": "MAP: m2-4 | `green` close: decide reveal B lights blue on \"he attacked\"; ONE blue cannon shot (grapeshot, BW.cannon, kit gun box) in the pause after \"grapeshot\"; the blue line charges (march + dust, no muzzle flashes) toward the red line, halts ~70 yards (\u2248 80 screen px) off; red volleys into the blue line (auto-aim, shots spread along the whole red front) in the pause after \"stood there in the fire\"; on \"stopped to meet the charge\" the red line halts (its march ends)",
-   "start": 414.98,
-   "end": 435.78,
+   "start": 412.57,
+   "end": 433.37,
    "text": "But Wayne did not retreat. Instead, he attacked. He fired one blast of grapeshot, and charged straight at the British line with the bayonet. His men got within about seventy yards, and stood there in the fire for about fifteen minutes. The charge stopped the British advance in its tracks. And that bought Wayne the time he needed."
   },
   {
    "section": "MOVE 2 \u2014 THE CHARGE (~5:30 \u2013 ~8:30)",
    "tag": "MAP: m2-5 | `green` close: the blue boxes pull back across the causeway (march east), light infantry boxes (blue, Lafayette's) hold the far end (\"covered them\"); dusk -> darker; red line halts at the marsh; two blue gun boxes left behind turn grey on \"two guns\"; ledger: AMERICANS ABOUT 140 KILLED, WOUNDED, MISSING \u00b7 2 GUNS / BRITISH ABOUT 75; quote card \"PRUDENT, THO' DARING\" on its words; on \"trapped at Yorktown\" a small inset arrow? -> the camera pulls out (wide on green) + YORKTOWN label at the east edge if on the map, else a tag; method card 2. ATTACK THE TRAP on \"attack the trap\"; cliffhanger line ends the scene",
-   "start": 436.38,
-   "end": 480.06,
+   "start": 433.97,
+   "end": 477.65,
    "text": "Then he pulled his men back over the causeway, while Lafayette's light infantry covered them. The sun was going down, and Cornwallis did not follow. The Americans lost about a hundred and forty men killed, wounded and missing, and two guns whose horses had been shot. The British lost about seventy-five. Wayne called it a \"prudent, tho' daring\" manoeuvre. Another general blamed his impetuosity. But his men were alive, and a few months later that same British army was trapped at Yorktown. That was the second part of Wayne's method. When you walk into a trap, attack the trap. His hardest fight was still ten years ahead, against a confederacy that would destroy an American army."
   },
   {
    "section": "MOVE 3 \u2014 THE FALLEN TIMBERS (~8:30 \u2013 ~12:20)",
    "tag": "MAP: m3-1 | `east` wide: title card MOVE 3 \u00b7 THE FALLEN TIMBERS; plaque 4 NOVEMBER 1791 on \"fourth of November\"; the OHIO (carved river) on \"Ohio country\"; St. Clair banner (blue) on \"Arthur St. Clair\" at the head of a blue column moving north from Fort Washington (Cincinnati); on \"a confederacy of Native nations\" red boxes appear around it (no flag), THE ARMIES: Americans / Western Confederacy; tag BLUE JACKET + LITTLE TURTLE on their names (name tags, no portraits); on \"were killed\" BW.wipe / rout on the blue column; card \"600+\" on \"More than six hundred\"; card / tag A QUARTER OF THE U.S. ARMY on \"a quarter\"",
-   "start": 481.46,
-   "end": 515.06,
+   "start": 479.05,
+   "end": 512.65,
    "text": "On the fourth of November, seventeen ninety-one, in the Ohio country, an American army under General Arthur St. Clair was attacked at dawn by a confederacy of Native nations, among them the Shawnee, Miami and Lenape, led by Blue Jacket and Little Turtle. They were defending their lands north of the Ohio River. More than six hundred American soldiers were killed in one morning, about a quarter of the whole United States Army. It was the worst defeat the army ever suffered at Native hands."
   },
   {
    "section": "MOVE 3 \u2014 THE FALLEN TIMBERS (~8:30 \u2013 ~12:20)",
    "tag": "MAP: m3-2 | `east` wide: the Confederacy's plan: the OHIO RIVER line highlighted (focus) as the border on \"the Ohio River\"; British fort pins (gb flag pins) at DETROIT and on the MAUMEE on \"British forts\"; red boxes north of the river; on \"In other words\" the blue settlement line south of the river stops; Washington banner (blue) on \"Washington called Wayne back\"",
-   "start": 515.66,
-   "end": 536.88,
+   "start": 513.25,
+   "end": 534.47,
    "text": "The Confederacy's plan was to hold the Ohio River as the border, with arms and supplies from the British, who still kept forts on American soil in the Northwest. In other words, the young United States could not move west at all, unless it beat the warriors who had just destroyed its army. Washington called Wayne back."
   },
   {
    "section": "MOVE 3 \u2014 THE FALLEN TIMBERS (~8:30 \u2013 ~12:20)",
    "tag": "MAP: m3-3 | `east` wide: Wayne banner (blue) at LEGIONVILLE (label on the word, on the Ohio below Pittsburgh); plaque 1792 -> 1793 -> 1794 rolling on the years as they are said; the blue LEGION boxes (infantry, riflemen = infantry, dragoons = cavalry, artillery = gun box) appear and grow in four groups on \"the Legion of the United States\"; on \"a fort at every stage\" blue fort pins appear one by one north of Fort Washington (FORT GREENVILLE, FORT RECOVERY labels on their words); on \"more than a thousand warriors attacked it\" red boxes close on Fort Recovery and fall back (BW.rout); quote tag \"A CHIEF WHO NEVER SLEEPS\" (lower third, parchment) on its words",
-   "start": 537.48,
-   "end": 574.77,
+   "start": 535.07,
+   "end": 572.36,
    "text": "But instead of marching at once, Wayne spent two years building a new army, the Legion of the United States. At a camp on the Ohio called Legionville, he drilled his men in marksmanship and the bayonet, through a whole winter. Then he moved north slowly, and built a fort at every stage, one of them on the very field of St. Clair's defeat, called Fort Recovery. In the summer of seventeen ninety-four, more than a thousand warriors attacked it, and were driven off. Little Turtle is said to have warned his people that the Americans were now led by a chief who never sleeps."
   },
   {
    "section": "MOVE 3 \u2014 THE FALLEN TIMBERS (~8:30 \u2013 ~12:20)",
    "tag": "MAP: m3-4 | `maumee` close: plaque AUGUST 1794; MAUMEE (carved river) on \"Maumee River\"; FORT MIAMIS (label + gb flag pin, a marked neutral fort, no boxes of its own firing) on \"Fort Miamis\"; the FALLEN TIMBERS tangle shown as a live hatch/drawn band of fallen trunks ~ a mile long across the bluff on \"torn down a whole forest\" (ink strokes, no new art style: thin dark lines); red boxes (6-8, no flag) in the tangle on \"between eleven hundred and fifteen hundred warriors\", tags BLUE JACKET; one red box with the tag CANADIAN MILITIA on \"Canadian militia\"",
-   "start": 575.37,
-   "end": 602.5,
+   "start": 572.96,
+   "end": 600.09,
    "text": "By August, Little Turtle had stepped back, and Blue Jacket led. The Confederacy chose its ground beside the Maumee River, a few miles from a British post called Fort Miamis, where a storm had once torn down a whole stretch of forest. The fallen trees lay in a tangle nearly a mile long, a natural wall that was hard for horses to cross. There, between eleven hundred and fifteen hundred warriors, with Canadian militia, waited for him."
   },
   {
    "section": "MOVE 3 \u2014 THE FALLEN TIMBERS (~8:30 \u2013 ~12:20)",
    "tag": "MAP: m3-5 | `maumee` close: plaque 20 AUGUST 1794 on \"twentieth of August\"; the blue Legion (two lines of infantry boxes, cavalry boxes = dragoons by the river, a mounted-volunteer group = cavalry boxes at the front then on the far left flank) marches down the river (march + dust); red volleys from the timber into the mounted men at the front (auto-aim, spread along the red front) in the pause after \"at the front\"; the mounted front recoils; on \"charge with the bayonet\" the blue front line charges (march + dust, no flashes) into the tangle; dragoons ride the river bank on \"along the river bank\"; the mounted volunteers swing round the far flank; red boxes rout north-east toward Fort Miamis on \"the line in the timber broke\"; blue hatching over the timber ground",
-   "start": 603.1,
-   "end": 637.19,
+   "start": 600.69,
+   "end": 634.78,
    "text": "On the morning of the twentieth of August, Wayne's Legion of about two thousand men, with about a thousand mounted volunteers from Kentucky, came down the river. Fire from the timber drove back the mounted men at the front. But instead of a firefight in the trees, where the warriors were at home, Wayne ordered his front line to charge with the bayonet, and drive them out of cover. His dragoons rode along the river bank, and the mounted volunteers swung around the far flank. In about an hour, the line in the timber broke."
   },
   {
    "section": "MOVE 3 \u2014 THE FALLEN TIMBERS (~8:30 \u2013 ~12:20)",
    "tag": "MAP: m3-6 | `maumee` close: the red boxes reach Fort Miamis; on \"kept the gates shut\" a gate-shut mark (the fort's outline flashes, the red boxes stop outside and turn away north); CAMPBELL tag on the fort on \"William Campbell\"; ledger: LEGION 33 KILLED \u00b7 ABOUT 100 WOUNDED / CONFEDERACY 20-40 DEAD (words \"somewhere between twenty and forty\"); plaque AUGUST 1795 on \"A year later\"; FORT GREENVILLE tag (if off map: cut to `east` is not needed: a parchment treaty card lower third on \"signed a treaty\"); quote card \"THE LAST TO BREAK IT\" on its words; method card 3. TRAIN FIRST on \"Train first\"",
-   "start": 637.79,
-   "end": 684.7,
+   "start": 635.38,
+   "end": 682.28,
    "text": "The warriors fell back to Fort Miamis, expecting their British allies to take them in. The British commander, Major William Campbell, kept the gates shut. Britain did not want a war with the United States. Wayne had lost thirty-three killed and about a hundred wounded; the Confederacy lost somewhere between twenty and forty dead. Wayne's men burned the villages and cornfields around the fort, in sight of the British. But the closed gate did more than the battle. A year later, at Fort Greenville, the nations of the Confederacy signed a treaty that gave up most of what is now Ohio. Little Turtle said he was the last to sign, and would be the last to break it. That was the third part of Wayne's method. Train first, and fight only when the army is ready."
   },
   {
    "section": "ENDING (~12:20 \u2013 ~13:05)",
    "tag": "MAP: end-1 | `east` wide, calm, winter light: plaque DECEMBER 1796 on \"December seventeen ninety-six\"; PRESQUE ISLE (label on the word) on Lake Erie; the blue Wayne banner there; on \"the forts the British had finally given up\" the gb flag pins at Detroit and on the Maumee fade out; no hatching, no slam",
-   "start": 686.1,
-   "end": 710.69,
+   "start": 683.68,
+   "end": 708.28,
    "text": "Anthony Wayne died in December seventeen ninety-six, at Presque Isle on Lake Erie, on his way home from the forts the British had finally handed over. He was fifty-one. They called him Mad Anthony. But at Stony Point, he planned every step in the dark. At Green Spring, he attacked only because running was worse. And at Fallen Timbers, he spent two years getting ready for one hour."
   },
   {
    "section": "ENDING (~12:20 \u2013 ~13:05)",
    "tag": "MAP: end-2 | E.final: three numbered cards THE NIGHT ASSAULT \u00b7 1779 / THE CHARGE \u00b7 1781 / THE FALLEN TIMBERS \u00b7 1794 popping in on \"One\", \"Two\", \"three\"; 1, 2 OR 3? gold; the corner subscribe button on \"Subscribe\"",
-   "start": 711.29,
-   "end": 731.6,
+   "start": 708.88,
+   "end": 729.19,
    "text": "Plan every step. Attack the trap. Train first. So which was Wayne's greatest move? One, the night assault at Stony Point. Two, the charge at Green Spring. Or three, the bayonets at Fallen Timbers? Tell us in the comments, and tell us which commander we should cover next. Subscribe, so you don't miss the next one."
   }
  ]
