@@ -43,9 +43,29 @@ const ABATIS = (pts) => { const g = document.createElementNS(NSs, "g"); let d = 
   g.innerHTML = `<path d="${d}" fill="none" stroke="#2a2114" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round"/><path d="${sp}" fill="none" stroke="#3b2e1b" stroke-width="0.72" stroke-linecap="round"/>`;
   g.style.opacity = 0.9; OVL.appendChild(g); return g; };
 ABATIS([[1566, 636], [1560, 668], [1561, 702], [1565, 736], [1572, 764]]); ABATIS([[1618, 646], [1613, 676], [1615, 708], [1622, 738], [1630, 754]]);
+// THE WORKS (pilot critic A F5; the same outline in hook-a/-b/-c/-d, m1c/d/e): the British upper works on the Stony Point summit as an earthwork
+//   outline in the r22 Fort Motte ink style (ditch + parapet, a thin side-coloured rim inside; REDOUBT_TAKEN flips the rim blue), round the
+//   batteries, east of the inner abatis (stony px; PLACE stony_fort 1662,706). o.tf / o.k: map transform + width scale (hook-a's inset), o.draw: ink draw-on
+const FORT_PTS = [[1640, 656], [1668, 646], [1704, 650], [1730, 672], [1740, 706], [1730, 740], [1706, 758], [1668, 762], [1642, 752], [1634, 724], [1636, 684]];
+const FORT = (t = 0, o = {}) => { const tf = o.tf || ((x, y) => [x, y]), k = o.k || 1, n = FORT_PTS.length;
+  const c = FORT_PTS.reduce((a, q) => [a[0] + q[0] / n, a[1] + q[1] / n], [0, 0]);
+  const ring = (d) => "M" + FORT_PTS.map(([x, y]) => { const dx = x - c[0], dy = y - c[1], L = Math.hypot(dx, dy); return tf(x + dx / L * d, y + dy / L * d).map((v) => v.toFixed(2)).join(" "); }).join(" L") + " Z";
+  const col = SIDECOL("british", t), g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "rd-svg");
+  g.innerHTML = `<path d="${ring(0)}" fill="rgba(186,164,110,.18)" stroke="none"/>
+    <path class="fw" pathLength="100" d="${ring(3.6)}" fill="none" stroke="#2c2412" stroke-width="${(1.3 * k).toFixed(3)}" stroke-linejoin="round" opacity=".85"/>
+    <path class="fw" pathLength="100" d="${ring(0)}" fill="none" stroke="#5e4a26" stroke-width="${(2.2 * k).toFixed(3)}" stroke-linejoin="round"/>
+    <path class="fw" pathLength="100" d="${ring(0)}" fill="none" stroke="#b39a62" stroke-width="${(1.1 * k).toFixed(3)}" stroke-linejoin="round" transform="translate(0,${(-0.6 * k).toFixed(3)})"/>
+    <path class="rd-edge fw" pathLength="100" d="${ring(-2.0)}" fill="${col}" fill-opacity="0" stroke="${col}" stroke-width="${(0.75 * k).toFixed(3)}" stroke-linejoin="round" opacity=".9"/>`;
+  OVL.appendChild(g);
+  if (t > 0) { gsap.set(g, { opacity: 0 }); tl.to(g, { opacity: 1, duration: 0.25 }, t);
+    if (o.draw) { const ps = g.querySelectorAll(".fw"); gsap.set(ps, { strokeDasharray: "100 101", strokeDashoffset: 100 }); tl.to(ps, { strokeDashoffset: 0, duration: o.draw, ease: "power1.inOut", immediateRender: false }, t); } }
+  if (o.until != null) tl.set(g, { opacity: 0 }, o.until);
+  return g; };
+const WORKS = FORT(0);   // = hook-c
+SIDEFLAG("gb", "r0", 0);   // the British pole flag on the works (= hook-a / hook-c)
 const RW = { r0: [1662, 690], r1: [1700, 712], r2: [1640, 730], p0: [1588, 700], p1: [1592, 738] };
 Object.entries(RW).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: "X" }));
-Object.entries({ g0: [1632, 668], g1: [1688, 742], g2: [1716, 686] }).forEach(([id, p]) => UNIT(id, "british", p, "artillery", { ech: "" }));
+Object.entries({ g0: [1646, 664], g1: [1688, 742], g2: [1716, 686] }).forEach(([id, p]) => UNIT(id, "british", p, "artillery", { ech: "" }));
 const SE = [[1568, 776], [1542, 774], [1516, 772]], NC = [[1478, 640], [1450, 628]], CP = [1430, 730];
 SE.forEach((p, i) => UNIT("s" + i, "allies", p, "infantry", { ech: "" }));
 NC.forEach((p, i) => UNIT("n" + i, "allies", p, "infantry", { ech: "" }));
@@ -58,7 +78,7 @@ UNIT("c1", "allies", [1414, 744], "infantry", { ech: "", t: 0.25 });
 const DUST = { dustSize: 22, dustOp: 0.4, trail: false };
 march("c0", [CP, [1490, 724], CF[0]], 0.35, 2.6, DUST);
 march("c1", [[1414, 744], [1480, 740], CF[1]], 0.5, 2.5, DUST);              // ends 3.0 (>= 0.4 s before V1)
-BW.musketVolley([[CF[0][0] + 20, CF[0][1] - 4], [CF[0][0] + 22, CF[0][1] + 10], [CF[1][0] + 20, CF[1][1] - 6], [CF[1][0] + 22, CF[1][1] + 8]], V1, 0.3, 13, { seed: 11, shake: ["p0", "p1"] });
+BW.musketVolley([[CF[0][0] + 20, CF[0][1] - 4], [CF[0][0] + 22, CF[0][1] + 10], [CF[1][0] + 20, CF[1][1] - 6], [CF[1][0] + 22, CF[1][1] + 8]], V1, 0.19, 13, { seed: 11, shake: ["p0", "p1"] });
 // "to draw every British eye": the pickets and the works shift a little west, toward the noise (halted >= 0.4 s before V2)
 [["p0", [1582, 704]], ["p1", [1584, 740]], ["r2", [1632, 732]], ["r0", [1654, 694]]].forEach(([id, q], i) => B.move(id, 4.0 + 0.08 * i, 0.7, ...q));
 // VOLLEY 2: the British answer from the outer works, down at the causeway
@@ -66,16 +86,28 @@ BW.musketVolley([[1566, 700], [1568, 712], [1570, 734], [1570, 746]], V2, 0.3, 1
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "The real attack came in silence, from both ends, with the bayonet": both columns round both ends (dust, no flashes)
 // ---------------------------------------------------------------------------------------------------------------------------------
-const TS = 6.15, DUSTC = { dustSize: 22, dustOp: 0.45, trail: false };
+const TS = 6.15, DUSTC = { dust: false, trail: false };   // wading the coves: no dust off water (critic A F4), water rings instead
 const SM = [[1600, 774], [1574, 774], [1548, 774]], NM = [[1532, 632], [1506, 624]];
 SE.forEach((p, i) => march("s" + i, [p, SM[i]], TS + 0.08 * i, T_BAY - TS - 0.2, DUSTC));
 NC.forEach((p, i) => march("n" + i, [p, NM[i]], TS + 0.1 + 0.08 * i, T_BAY - TS - 0.2, DUSTC));
 const SL = [[1622, 764], [1598, 776], [1572, 776]], NL = [[1578, 640], [1552, 632]];   // the lunge (stops short of the works: the storm itself is move 1)
-SM.forEach((p, i) => march("s" + i, [p, SL[i]], T_BAY + 0.05 + 0.08 * i, 1.4, { ...DUSTC, dustOp: 0.55 }));
-NM.forEach((p, i) => march("n" + i, [p, NL[i]], T_BAY + 0.1 + 0.08 * i, 1.4, { ...DUSTC, dustOp: 0.55 }));
-wstampL("IN SILENCE", 1500, 812, T_SIL + 0.05, T_BAY + 1.6, null, 30);
+SM.forEach((p, i) => march("s" + i, [p, SL[i]], T_BAY + 0.05 + 0.08 * i, 1.4, DUSTC));
+NM.forEach((p, i) => march("n" + i, [p, NL[i]], T_BAY + 0.1 + 0.08 * i, 1.4, DUSTC));
+// water rings round each wading box while it is in a cove (south cove x 1447-1602, north cove x 1437-1572), one every ~0.45 s
+{ const COVE = (q, south) => south ? q[0] < 1602 && q[1] > 738 : q[0] < 1572 && q[1] < 698;
+  const RING = (q, t) => { const e = document.createElementNS(NSs, "ellipse");
+    Object.entries({ cx: q[0].toFixed(1), cy: (q[1] + 4).toFixed(1), rx: 3, ry: 1.3, fill: "none", stroke: "#cfe0e8", "stroke-width": 0.6, opacity: 0 }).forEach(([k, v]) => e.setAttribute(k, v));
+    OVL.insertBefore(e, OVL.firstChild);
+    tl.fromTo(e, { attr: { rx: 3, ry: 1.3 }, opacity: 0.55 }, { attr: { rx: 13, ry: 5 }, opacity: 0, duration: 1.3, ease: "sine.out", immediateRender: false }, t); tl.set(e, { opacity: 0 }, 0); };
+  const POS = (a, b, c, t0, d0, t1, d1, t) => { if (t < t0) return a; if (t < t0 + d0) { const u = (t - t0) / d0; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; }
+    if (t < t1) return b; const u = Math.min(1, (t - t1) / d1); return [b[0] + (c[0] - b[0]) * u, b[1] + (c[1] - b[1]) * u]; };
+  const DW = T_BAY - TS - 0.2;
+  SE.forEach((p, i) => { for (let t = 0.2 + 0.13 * i; t < END - 0.4; t += 0.45) { const q = POS(p, SM[i], SL[i], TS + 0.08 * i, DW, T_BAY + 0.05 + 0.08 * i, 1.4, t); if (COVE(q, true)) RING(q, t); } });
+  NC.forEach((p, i) => { for (let t = 0.3 + 0.13 * i; t < END - 0.4; t += 0.45) { const q = POS(p, NM[i], NL[i], TS + 0.1 + 0.08 * i, DW, T_BAY + 0.1 + 0.08 * i, 1.4, t); if (COVE(q, false)) RING(q, t); } }); }
+const T_SILW = 6.45;   // "in silence" measured onset (scene s; film 43.62): the stamp on its words (critic B fix 3)
+wstampL("IN SILENCE", 1500, 812, T_SILW, T_SILW + 2.5, null, 50);
 // "a general": the "?" banner at the head of the southern column
-BANNER("wayne", "Anthony Wayne", "us", "s0", T_GEN, { myst: END + 60, mystName: "?", side: "se", pop: 1.4, bright: 1.18 });
+BANNER("wayne", "Anthony Wayne", "us", "s0", T_GEN, { myst: END + 60, mystName: "?", side: "up", pop: 1.4, bright: 1.18 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // camera: frame 0 = hook-c's held frame; widen onto the neck for the feint (held at both volleys); push onto the head of the southern column
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -86,6 +118,8 @@ camera(_camH([[0, 1600, 762, 3.1], [2.6, 1565, 726, 2.6, "sine.inOut"], [T_SIL, 
   tl.getTweensOf(PQ).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(PQ, { autoAlpha: 1, y: 0 }); }
 BW.legend(0, END + 1, [{ name: "Americans", sub: "the light infantry", color: "#2c57b7" }, { name: "British", sub: "the Stony Point garrison", color: "#bc2528" }]);
 { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }
+// the cannon cloud of hook-c carried over the cut (critic A F3): soot at the gun from frame 0, fading out (content: position, times, wind)
+BW.soot([1688 - 10, 742 + 4], -2.0, 1.2, { wind: [15, -6] });
 // gun smoke: ONE preset (musket night); K = 1 / the camera scale at the volleys (2.6); the wind direction only (north-east, off the columns)
 BW.gl({ mpu: 8, volley: BW.smoke("musket.night", { K: 1 / 2.6, wind: [36, -22] }) });
 }

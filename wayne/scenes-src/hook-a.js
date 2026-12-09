@@ -89,10 +89,29 @@ const ABATIS = (pts, t, o = {}) => { const g = document.createElementNS(NSs, "g"
 const AB_OUT = [[1566, 636], [1560, 668], [1561, 702], [1565, 736], [1572, 764]], AB_IN = [[1618, 646], [1613, 676], [1615, 708], [1622, 738], [1630, 754]];
 ABATIS(AB_OUT, SW + 0.3); ABATIS(AB_IN, SW + 0.3);
 const RW = { r0: [1662, 690], r1: [1700, 712], r2: [1640, 730], p0: [1588, 700], p1: [1592, 738] };   // p0 / p1: the pickets in the outer works          // the garrison in the upper works (summit)
-Object.entries(RW).forEach(([id, p], i) => UNITF(id, "british", PP(...p), "infantry", { ech: "X", t: SW + 0.3 + 0.05 * i, fade: 0.3 }));
-const GW = { g0: [1632, 668], g1: [1688, 742], g2: [1716, 686] };          // "fifteen cannon": three kit gun boxes in the works
+Object.entries(RW).forEach(([id, p], i) => UNITF(id, "british", PP(...p), "infantry", { ech: "X", t: SW + 1.6 + 0.05 * i, fade: 0.3 }));   // after the seam (critic A F7)
+const GW = { g0: [1646, 664], g1: [1688, 742], g2: [1716, 686] };          // "fifteen cannon": three kit gun boxes in the works
 Object.entries(GW).forEach(([id, p], i) => UNITF(id, "british", PP(...p), "artillery", { ech: "", t: W_.fifteen + 0.05 + 0.15 * i, fade: 0.3 }));
-// "a British fort": the British pole flag on the works (one flag per side)
+// THE WORKS (pilot critic A F5; the same outline in hook-a/-b/-c/-d, m1c/d/e): the British upper works on the Stony Point summit as an earthwork
+//   outline in the r22 Fort Motte ink style (ditch + parapet, a thin side-coloured rim inside; REDOUBT_TAKEN flips the rim blue), round the
+//   batteries, east of the inner abatis (stony px; PLACE stony_fort 1662,706). o.tf / o.k: map transform + width scale (hook-a's inset), o.draw: ink draw-on
+const FORT_PTS = [[1640, 656], [1668, 646], [1704, 650], [1730, 672], [1740, 706], [1730, 740], [1706, 758], [1668, 762], [1642, 752], [1634, 724], [1636, 684]];
+const FORT = (t = 0, o = {}) => { const tf = o.tf || ((x, y) => [x, y]), k = o.k || 1, n = FORT_PTS.length;
+  const c = FORT_PTS.reduce((a, q) => [a[0] + q[0] / n, a[1] + q[1] / n], [0, 0]);
+  const ring = (d) => "M" + FORT_PTS.map(([x, y]) => { const dx = x - c[0], dy = y - c[1], L = Math.hypot(dx, dy); return tf(x + dx / L * d, y + dy / L * d).map((v) => v.toFixed(2)).join(" "); }).join(" L") + " Z";
+  const col = SIDECOL("british", t), g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "rd-svg");
+  g.innerHTML = `<path d="${ring(0)}" fill="rgba(186,164,110,.18)" stroke="none"/>
+    <path class="fw" pathLength="100" d="${ring(3.6)}" fill="none" stroke="#2c2412" stroke-width="${(1.3 * k).toFixed(3)}" stroke-linejoin="round" opacity=".85"/>
+    <path class="fw" pathLength="100" d="${ring(0)}" fill="none" stroke="#5e4a26" stroke-width="${(2.2 * k).toFixed(3)}" stroke-linejoin="round"/>
+    <path class="fw" pathLength="100" d="${ring(0)}" fill="none" stroke="#b39a62" stroke-width="${(1.1 * k).toFixed(3)}" stroke-linejoin="round" transform="translate(0,${(-0.6 * k).toFixed(3)})"/>
+    <path class="rd-edge fw" pathLength="100" d="${ring(-2.0)}" fill="${col}" fill-opacity="0" stroke="${col}" stroke-width="${(0.75 * k).toFixed(3)}" stroke-linejoin="round" opacity=".9"/>`;
+  OVL.appendChild(g);
+  if (t > 0) { gsap.set(g, { opacity: 0 }); tl.to(g, { opacity: 1, duration: 0.25 }, t);
+    if (o.draw) { const ps = g.querySelectorAll(".fw"); gsap.set(ps, { strokeDasharray: "100 101", strokeDashoffset: 100 }); tl.to(ps, { strokeDashoffset: 0, duration: o.draw, ease: "power1.inOut", immediateRender: false }, t); } }
+  if (o.until != null) tl.set(g, { opacity: 0 }, o.until);
+  return g; };
+// "a British fort": the works are inked on its word (draw-on), the British pole flag on the works (one flag per side)
+const WORKS = FORT(W_.brit + 0.05, { tf: PP, k: ST.k, draw: 1.0 });
 const GBF = SIDEFLAG("gb", "r0", W_.brit + 0.05, W_.took + 0.3);
 // "Stony Point": the live place name, on the river east of the point
 PLACE_LABEL("Stony Point", PP(1790, 760), W_.stony + 0.02, { size: 30 });
@@ -121,8 +140,11 @@ UNITF("c0", "allies", PP(...CP), "infantry", { ech: "", t: W_.thirty + 0.6, fade
 const RS = [[[1440, 770], [1520, 772], [1592, 778], [1625, 766], [1655, 764]], [[1414, 774], [1500, 772], [1585, 780], [1620, 772]], [[1388, 780], [1480, 773], [1560, 779], [1598, 781]]];
 const RN = [[[1478, 640], [1530, 628], [1580, 640], [1640, 646], [1688, 662]], [[1450, 628], [1510, 622], [1565, 636], [1598, 646]]];
 const TM0 = W_.night + 0.3, TMD = W_.took + 0.15 - TM0;                    // they arrive on "took the fort"
-RS.forEach((r, i) => march("s" + i, r.map((q) => PP(...q)), TM0 + 0.08 * i, TMD - 0.08 * i, DUST));
-RN.forEach((r, i) => march("n" + i, r.map((q) => PP(...q)), TM0 + 0.1 + 0.08 * i, TMD - 0.1 - 0.08 * i, DUST));
+// the wading legs (the coves) without dust, the dry legs onto the works with it (critic A F4): each route split at the shore, same pace
+const MARCH2 = (id, r, k, t0, d) => { const P = r.map((q) => PP(...q)), L = (a) => a.slice(1).reduce((s, q, j) => s + Math.hypot(q[0] - a[j][0], q[1] - a[j][1]), 0);
+  const d0 = d * L(P.slice(0, k + 1)) / L(P); march(id, P.slice(0, k + 1), t0, d0, { dust: false, trail: false }); if (k < P.length - 1) march(id, P.slice(k), t0 + d0, d - d0, DUST); };
+RS.forEach((r, i) => MARCH2("s" + i, r, [2, 2, 3][i], TM0 + 0.08 * i, TMD - 0.08 * i));
+RN.forEach((r, i) => MARCH2("n" + i, r, 2, TM0 + 0.1 + 0.08 * i, TMD - 0.1 - 0.08 * i));
 march("c0", [PP(...CP), PP(1490, 727), PP(1540, 722)], TM0 + 0.2, TMD - 0.6, DUST);   // the centre party halts below the outer abatis
 // "in the middle of the night": night (explicit start values: no black snap, README lesson 5)
 gsap.set(["pins", "overlay"].map((i) => document.getElementById(i)), { filter: "brightness(1) saturate(1)" });
@@ -133,6 +155,7 @@ const HILL = [[1572, 632], [1640, 640], [1692, 660], [1742, 706], [1742, 726], [
 HATCH(HILL.map((q) => PP(...q)), "allies", W_.took + 0.1, { hold: 2.6 });
 ["p0", "p1", "r2", "r0", "r1", "g0", "g2", "g1"].forEach((id, i) => BW.captured(id, W_.every + 0.2 + 0.13 * i));
 SIDEFLAG("us", "s0", W_.took + 0.6);
+REDOUBT_TAKEN(WORKS, W_.took + 0.6);   // the works change hands with the flags
 // THE ARMIES (on "American light infantry": the first time both sides are named)
 BW.legend(W_.amer + 0.05, END + 1, [{ name: "Americans", sub: "the light infantry", color: "#2c57b7" }, { name: "British", sub: "the Stony Point garrison", color: "#bc2528" }]);
 // the dip to black into hook-c (the rewind to midnight)

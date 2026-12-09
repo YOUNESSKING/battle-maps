@@ -14,7 +14,7 @@
 {
 const H3 = "hook-3";
 const _p = [at(H3, "But at midnight"), at(H3, "die in the water"), at(H3, "The southern column"), at(H3, "flooded marsh"), at(H3, "waist-deep"), at(H3, "straight under the British guns")];
-const W_ = { mid: 0.3, water: 1.0, south: 4.02, wade: 5.1, waist: 7.38, guns: 9.01 };
+const W_ = { mid: 0.3, water: 1.0, south: 4.02, wade: 5.1, marsh: 5.6, waist: 7.38, guns: 9.01 };   // marsh = "flooded marsh" (~5.6, critic B)
 const T_SHOT = 8.72;                                     // the pause 8.69-9.01 after "worse,": the cloud lives ~2.6 s on screen
 LIVING({ clouds: 0.1, light: "night" });
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -27,8 +27,28 @@ const ABATIS = (pts) => { const g = document.createElementNS(NSs, "g"); let d = 
   g.innerHTML = `<path d="${d}" fill="none" stroke="#2a2114" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round"/><path d="${sp}" fill="none" stroke="#3b2e1b" stroke-width="0.72" stroke-linecap="round"/>`;
   g.style.opacity = 0.9; OVL.appendChild(g); return g; };
 ABATIS([[1566, 636], [1560, 668], [1561, 702], [1565, 736], [1572, 764]]); ABATIS([[1618, 646], [1613, 676], [1615, 708], [1622, 738], [1630, 754]]);
+// THE WORKS (pilot critic A F5; the same outline in hook-a/-b/-c/-d, m1c/d/e): the British upper works on the Stony Point summit as an earthwork
+//   outline in the r22 Fort Motte ink style (ditch + parapet, a thin side-coloured rim inside; REDOUBT_TAKEN flips the rim blue), round the
+//   batteries, east of the inner abatis (stony px; PLACE stony_fort 1662,706). o.tf / o.k: map transform + width scale (hook-a's inset), o.draw: ink draw-on
+const FORT_PTS = [[1640, 656], [1668, 646], [1704, 650], [1730, 672], [1740, 706], [1730, 740], [1706, 758], [1668, 762], [1642, 752], [1634, 724], [1636, 684]];
+const FORT = (t = 0, o = {}) => { const tf = o.tf || ((x, y) => [x, y]), k = o.k || 1, n = FORT_PTS.length;
+  const c = FORT_PTS.reduce((a, q) => [a[0] + q[0] / n, a[1] + q[1] / n], [0, 0]);
+  const ring = (d) => "M" + FORT_PTS.map(([x, y]) => { const dx = x - c[0], dy = y - c[1], L = Math.hypot(dx, dy); return tf(x + dx / L * d, y + dy / L * d).map((v) => v.toFixed(2)).join(" "); }).join(" L") + " Z";
+  const col = SIDECOL("british", t), g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "rd-svg");
+  g.innerHTML = `<path d="${ring(0)}" fill="rgba(186,164,110,.18)" stroke="none"/>
+    <path class="fw" pathLength="100" d="${ring(3.6)}" fill="none" stroke="#2c2412" stroke-width="${(1.3 * k).toFixed(3)}" stroke-linejoin="round" opacity=".85"/>
+    <path class="fw" pathLength="100" d="${ring(0)}" fill="none" stroke="#5e4a26" stroke-width="${(2.2 * k).toFixed(3)}" stroke-linejoin="round"/>
+    <path class="fw" pathLength="100" d="${ring(0)}" fill="none" stroke="#b39a62" stroke-width="${(1.1 * k).toFixed(3)}" stroke-linejoin="round" transform="translate(0,${(-0.6 * k).toFixed(3)})"/>
+    <path class="rd-edge fw" pathLength="100" d="${ring(-2.0)}" fill="${col}" fill-opacity="0" stroke="${col}" stroke-width="${(0.75 * k).toFixed(3)}" stroke-linejoin="round" opacity=".9"/>`;
+  OVL.appendChild(g);
+  if (t > 0) { gsap.set(g, { opacity: 0 }); tl.to(g, { opacity: 1, duration: 0.25 }, t);
+    if (o.draw) { const ps = g.querySelectorAll(".fw"); gsap.set(ps, { strokeDasharray: "100 101", strokeDashoffset: 100 }); tl.to(ps, { strokeDashoffset: 0, duration: o.draw, ease: "power1.inOut", immediateRender: false }, t); } }
+  if (o.until != null) tl.set(g, { opacity: 0 }, o.until);
+  return g; };
+const WORKS = FORT(0);   // = hook-a after the landing, hook-d, hook-b
 Object.entries({ r0: [1662, 690], r1: [1700, 712], r2: [1640, 730], p0: [1588, 700], p1: [1592, 738] }).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: "X" }));
-Object.entries({ g0: [1632, 668], g1: [1688, 742], g2: [1716, 686] }).forEach(([id, p]) => UNIT(id, "british", p, "artillery", { ech: "" }));
+Object.entries({ g0: [1646, 664], g1: [1688, 742], g2: [1716, 686] }).forEach(([id, p]) => UNIT(id, "british", p, "artillery", { ech: "" }));
+SIDEFLAG("gb", "r0", 0);   // the British pole flag on the works (= hook-a; critic A F8)
 // the attackers at their start: the southern column (west end of the south marsh), the northern column, the centre party
 const SC = [[1440, 770], [1414, 774], [1388, 780]], NC = [[1478, 640], [1450, 628]], CP = [1430, 730];
 SC.forEach((p, i) => UNIT("s" + i, "allies", p, "infantry", { ech: "" }));
@@ -44,12 +64,15 @@ SB.forEach((p, i) => march("s" + i, [p, SE[i]], 9.3 + 0.1 * i, 1.9, DUST));
 const POSAT = (legs, t) => { let q = legs[0][1][0]; for (const [t0, [a, b], d] of legs) { if (t < t0) break; const u = Math.min(1, (t - t0) / d); q = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; } return q; };
 SC.forEach((p, i) => { const legs = [[W_.water + 0.2 + 0.1 * i, [p, SA[i]], 3.0], [W_.south + 0.3 + 0.1 * i, [SA[i], SB[i]], 3.6], [9.3 + 0.1 * i, [SB[i], SE[i]], 1.9]];
   for (let t = W_.water + 0.3 + 0.13 * i; t < END - 0.4; t += 0.45) { if (t > 8.3 && t < 9.25) continue; const q = POSAT(legs, t), e = document.createElementNS(NSs, "ellipse");
-    Object.entries({ cx: q[0].toFixed(1), cy: (q[1] + 4).toFixed(1), rx: 3, ry: 1.3, fill: "none", stroke: "#cfe0e8", "stroke-width": 0.6, opacity: 0 }).forEach(([k, v]) => e.setAttribute(k, v));
+    const big = t >= W_.marsh && t < W_.marsh + 1.3;   // "flooded marsh": bigger, brighter rings for ~1 s (critic B fix 2)
+    Object.entries({ cx: q[0].toFixed(1), cy: (q[1] + 4).toFixed(1), rx: 3, ry: 1.3, fill: "none", stroke: big ? "#e4f0f4" : "#cfe0e8", "stroke-width": big ? 1.0 : 0.6, opacity: 0 }).forEach(([k, v]) => e.setAttribute(k, v));
     OVL.insertBefore(e, OVL.firstChild);
-    tl.fromTo(e, { attr: { rx: 3, ry: 1.3 }, opacity: 0.55 }, { attr: { rx: 13, ry: 5 }, opacity: 0, duration: 1.3, ease: "sine.out", immediateRender: false }, t);
+    tl.fromTo(e, { attr: { rx: 3, ry: 1.3 }, opacity: big ? 0.9 : 0.55 }, { attr: { rx: big ? 24 : 13, ry: big ? 9 : 5 }, opacity: 0, duration: big ? 1.6 : 1.3, ease: "sine.out", immediateRender: false }, t);
     tl.set(e, { opacity: 0 }, 0); } });
-// "waist-deep": the stamp beside the column (cream on dark)
-wstampL("WAIST-DEEP", 1480, 815, W_.waist + 0.05, T_SHOT - 0.15, null, 32);
+// "The southern column": a focus light on the three wading boxes (critic B fix 2: a beat in the 27.0-33.3 s gap)
+focus([1468, 772], 46, W_.south + 0.05, W_.marsh - 0.1);
+// "waist-deep": the stamp beside the column (cream on dark; ~50 px so it reads on a phone, critic B fix 4)
+wstampL("WAIST-DEEP", 1480, 815, W_.waist + 0.05, T_SHOT - 0.15, null, 50);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // camera: frame 0 (out of the black) on the neck + both coves; push onto the marsh; then the held frame: gun + cloud + column
 // ---------------------------------------------------------------------------------------------------------------------------------
