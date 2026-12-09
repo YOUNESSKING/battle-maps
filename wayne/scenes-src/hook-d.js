@@ -31,7 +31,7 @@ const H = "hook-3b";
 const _p = [at(H, "In the centre"), at(H, "opened fire on purpose"), at(H, "to draw every British eye"), at(H, "The real attack came in silence"),
   at(H, "from both ends"), at(H, "with the bayonet"), at(H, "And at the head of the southern column"), at(H, "waded a general")];
 const T_SIL = Math.max(at(H, "in silence"), 6.45), T_BAY = Math.max(at(H, "with the bayonet"), 8.75), T_HEAD = 10.7, T_GEN = 13.05;
-const V1 = 3.5, V2 = 5.3;                                // volley onsets, in the voice pauses 3.46-3.84 and 5.25-6.07
+const V1 = 3.5, V2 = 5.3;                                // volley onsets, in the voice pauses 3.46-3.84 and 5.25-6.07 (volley 1 span 0.16: last shot frame 3.733 = film 40.90, before "to draw" 3.84; critic B fix 1)
 LIVING({ clouds: 0.1, light: "night" });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // units = hook-c's end state (stony px)
@@ -78,7 +78,7 @@ UNIT("c1", "allies", [1414, 744], "infantry", { ech: "", t: 0.25 });
 const DUST = { dustSize: 22, dustOp: 0.4, trail: false };
 march("c0", [CP, [1490, 724], CF[0]], 0.35, 2.6, DUST);
 march("c1", [[1414, 744], [1480, 740], CF[1]], 0.5, 2.5, DUST);              // ends 3.0 (>= 0.4 s before V1)
-BW.musketVolley([[CF[0][0] + 20, CF[0][1] - 4], [CF[0][0] + 22, CF[0][1] + 10], [CF[1][0] + 20, CF[1][1] - 6], [CF[1][0] + 22, CF[1][1] + 8]], V1, 0.19, 13, { seed: 11, shake: ["p0", "p1"] });
+BW.musketVolley([[CF[0][0] + 20, CF[0][1] - 4], [CF[0][0] + 22, CF[0][1] + 10], [CF[1][0] + 20, CF[1][1] - 6], [CF[1][0] + 22, CF[1][1] + 8]], V1, 0.16, 13, { seed: 11, shake: ["p0", "p1"] });
 // "to draw every British eye": the pickets and the works shift a little west, toward the noise (halted >= 0.4 s before V2)
 [["p0", [1582, 704]], ["p1", [1584, 740]], ["r2", [1632, 732]], ["r0", [1654, 694]]].forEach(([id, q], i) => B.move(id, 4.0 + 0.08 * i, 0.7, ...q));
 // VOLLEY 2: the British answer from the outer works, down at the causeway
