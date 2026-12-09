@@ -31,14 +31,14 @@ More than six hundred British soldiers held it, with fifteen cannon. In about th
 [MAP: hook-3 | back into the danger: `stony` close at night, rewind (plaque 15 JULY 1779 on nothing new: keep 1779); the southern blue column in the marsh south of the hill, wading (slow march, water ripples); ONE British cannon shot from the works toward the marsh in the pause after "under the British guns"]
 But at midnight, it looked like the attack would die in the water. The southern column had to wade through a flooded marsh, waist-deep and worse, straight under the British guns.
 
-[MAP: hook-3b | `stony` close, night: a small blue party on the causeway (centre) fires musket volleys at the works (auto-aim) on "opened fire on purpose"; the red works answer (volley down at the causeway); the two blue columns move in silence (no flashes) round both ends; the "?" mystery banner at the head of the southern column on "a general"]
-On the causeway in the middle, a small party opened fire on purpose, to pull every British eye toward them. The real attack came in silence, from both ends, with the bayonet. And at the head of the southern column waded a general.
+[MAP: hook-3b | `stony` close, night: a small blue party on the causeway (centre) fires musket volleys at the works (auto-aim) in the pause after "opened fire on purpose"; the red works answer (volley down at the causeway); the two blue columns move in silence (no flashes) round both ends; the "?" mystery banner at the head of the southern column on "a general"]
+In the centre, a small party opened fire on purpose, to draw every British eye. The real attack came in silence, from both ends, with the bayonet. And at the head of the southern column waded a general.
 
 [MAP: hook-4 | twist as action, hard cut to dark: plaque rolls back to SEPTEMBER 1777 with ticks; `stony` dimmed; stamp PAOLI? NO (not spoken): stamp "EXACTLY THIS" is not a spoken noun either -> stamp TWO YEARS EARLIER on "Two years earlier" (cream on dark, hit); red bayonet arrows into a blue camp silhouette (small, on the dimmed map); then the plaque rolls forward to JULY 1779 and the ? banner returns]
 Two years earlier, the British had done exactly this to him.
 
 [MAP: hook-5 | Name slam: on "His name was Anthony Wayne" the "?" banner reveals Wayne (BN.reveal, hit + shake; gold name slam BW.goldSlam "ANTHONY WAYNE"); three snap cuts (~3 s each, whoosh + hit): THE NIGHT ASSAULT (blue columns round both ends of Stony Point), THE CHARGE (a thin blue line charging a big red army at the Green Spring causeway), THE FALLEN TIMBERS (the blue Legion line pushing into the tangle by the Maumee); gold title ANTHONY WAYNE · THREE GREATEST TACTICAL MOVES]
-Men called him mad. But he planned everything. His name was Anthony Wayne. He would storm Stony Point in the dark. He would charge the main British army at Green Spring, and get away. And at Fallen Timbers, he would beat the confederacy that had destroyed an American army. These are Anthony Wayne's three greatest tactical moves.
+Men called him mad. But he planned everything. His name was Anthony Wayne. He would storm Stony Point in the dark. He would charge the main British army at Green Spring, and get away. And at Fallen Timbers, he would beat the confederacy that had destroyed an American army. These are his three greatest tactical moves.
 
 ---
 
