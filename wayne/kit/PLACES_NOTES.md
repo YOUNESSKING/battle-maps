@@ -67,3 +67,20 @@
 Springsteel's farm (+-600 m), the abatis lines, the wading point, Butler's route, the King's Ferry landings, Fort Lafayette (150-300 m), the Vulture
 (placeholder, do not caption), Grey's turn at Paoli (800 m), the Paoli tavern (400 m), Green Spring battle lines (500-600 m), Cobham (500 m), the
 Fallen Timbers lines (500-600 m), Legionville (800 m), Fort Hamilton (600 m), Fort Greene Ville (500 m).
+
+## Camera scales (checked with the test scenes `scenes-src/test-<map>.js`, one UNIT on a PLACE, snapshot at 2 s)
+- hwide: s 0.7-1.4 (wide ink look; tested 0.9 on West Point). The 8x dive lands on stony.
+- stony: wide look s 1.2-2.0, close (canopy) look s 2.2-4 (tested 2.6 on the fort). **The fort hill** (land E of the inner abatis) is ~118 x 109 map px
+  (~430 x 390 m); the whole peninsula E of the marsh causeway ~253 x 160 map px. At s 2.6 the peninsula fills ~660 x 420 screen px of a 1920 frame.
+- green, maumee, paoli: wide look s 1.2-2.0, close look s 2.2-3.5 (tested 2.0 / 2.0 / 2.2).
+- east: s 0.7-1.3 (tested 0.9 on Pittsburgh).
+
+## Known compromises
+- **Jamestown neck**: the 1781 isthmus to Jamestown Island is drowned in the modern DEM (a ~1.5 km channel); a road ferry there looked wrong, so the
+  baked Jamestown road ends at the mainland landing (Glasshouse Point) and the baked ferry runs from there to Cobham. Jamestown Island is a PLACE only.
+  If a scene needs the British crossing from the island itself, draw it live.
+- Fallen Timbers: the NPS battle ground sits on open ground in the baked woods pattern (density is random); the 1794 forest + storm-felled timber belt
+  should be drawn live (or a keep/woods tweak and a re-bake if the owner wants baked timber).
+- `south_beach` and `north_side` (stony) sit in the shallow water at the shore (the wading/flank routes), `roche_de_boeuf` is in the river (an islet):
+  intended.
+- No `Powhatan Creek` caption on the Green Spring marsh (not named in the battle sources); the carved line `powhatan_creek` exists if the facts allow.

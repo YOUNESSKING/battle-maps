@@ -85,12 +85,12 @@
     257.0
    ],
    "label": {
-    "side": "W",
+    "side": "SW",
     "box": [
-     457.0,
-     208.0,
-     648.5,
-     245.5
+     461.5,
+     218.5,
+     653.0,
+     256.0
     ]
    }
   },
@@ -166,6 +166,21 @@
     128.5,
     2382.0,
     182.5
+   ],
+   "label": null
+  },
+  "2.5": {
+   "name": "Yorktown",
+   "c": [
+    1858.1,
+    1442.3
+   ],
+   "R": 10.0,
+   "box": [
+    1827.5,
+    1419.5,
+    1890.0,
+    1467.0
    ],
    "label": null
   }
@@ -1899,15 +1914,15 @@
      ],
      [
       1845.5,
-      1440.3
+      1440.4
      ],
      [
-      1850.7,
-      1440.9
+      1850.6,
+      1441.2
      ],
      [
       1854.9,
-      1441.5
+      1441.7
      ],
      [
       1858.1,
@@ -2476,7 +2491,7 @@
     1858,
     1442
    ],
-   "ok": null
+   "ok": "town yorktown"
   },
   {
    "road": "post",
@@ -2498,9 +2513,8 @@
   }
  ],
  "log": [
-  "DEAD END road kings[0] at map px (1858, 1442)",
   "label new_york: side E -> NW (water 0%, overlap 0%)",
   "label pittsburgh: side S -> W (water 0%, overlap 7%)",
-  "label detroit: side N -> W (water 0%, overlap 0%)"
+  "label detroit: side N -> SW (water 0%, overlap 0%)"
  ]
 }
