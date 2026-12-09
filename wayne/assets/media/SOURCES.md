@@ -43,3 +43,9 @@ Raw masters in `src/` (.tif/.jpg). Downloaded from tile.loc.gov (LoC item pages:
 NOT FOUND / NOT FETCHED (Commons blocked): thumb_wayne_oil.jpg, thumb_bg_stony_point.jpg, arch_wayne_medal.jpg, arch_greenville_treaty.jpg, arch_paoli.jpg (painting), arch_green_spring.jpg, knox_head*.png.
 - arch_wayne_medal.jpg - Stony Point medal (Comitia Americana), Commons "File:Bataille de Stony Point, 15 juillet 1779, ND4739.jpg" (1920 px thumb), CC0. (coordinator 2026-12-09)
 - arch_fallen_timbers_zogbaum.jpg - R. F. Zogbaum, Fallen Timbers illustration (1890s), Commons "File:Fallen timbers.jpg" (1920 px thumb), PD. (coordinator 2026-12-09)
+
+## Thumbnails (2026-12-09)
+- youtube/thumb/dl/wayne_oil.jpg - Charles Willson Peale, "Anthony Wayne", oil c.1783, PD; Commons File:Anthony_Wayne_Portrait.jpg (1280px thumb, fetched 2026-12-09). Cut-out youtube/thumb/wayne_oil_cut.png (tools/cut_wayne_oil_wy.py). Used in colour (thumb B) and sepia (thumb A). Not colourised.
+- youtube/thumb/bg_vidiq_stonypoint.jpg - AI-MADE (vidIQ image generation, gpt_image_2_6): painted aerial of Stony Point at night, no people. Thumbnail A background.
+- youtube/thumb/icon_fort_raw.jpg - AI-MADE (vidIQ image generation): fort on a rock at night; its post-1801 Union flag replaced with our 1606 flag (assets/media/gb_flag_1606.png) -> icon_fort_1606.jpg (tools/fix_flag_1606_wy.py). Thumbnail B payoff icon.
+- youtube/thumb/competitors/ - competitor thumbnails from i.ytimg.com (Timeline Archives V9OoJX2xNxg, Chronicles of America FQO1YKemZ9o), for the comparison sheet only.

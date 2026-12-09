@@ -31,3 +31,9 @@ are logged so he can overrule any of them.
    -14.0 LUFS, TP -1.8 dBTP. gradeMatch kept at Custer's values: the landed dive frame already matches hook-a within 1.5 levels in mean per channel
    (3D 88/103/85 vs 2D 90/102/86). Locked sounds copied from goosegreen (git-ignored); SOUND LOCK OK. RunPod pilot $0.05 (balance $2.398).
 
+10. **Thumbnails:** word HE PLANNED. A (Back Door: AI-painted moonlit Stony Point aerial, blue columns + sweep arrow into the red fort, sepia Wayne) 8.7 / 8.6,
+    vidIQ 92; B (Grand Maneuver: colour Peale c.1783 oil (Commons thumb, PD), THEN THE FORT FELL, seal -> arrow -> fort under the 1606 flag) 8.6 / 8.5,
+    vidIQ 82. AI-made images (A background, B fort icon) disclosed in SOURCES.md and the description.
+11. **Body render:** three RunPod pods (supply was short: SECURE A4000/A5000 used), WORKERS=1; dark scan clean except the kit's dark method-card
+    panels (m2d, m3d: checked by eye, known false positive).
+
