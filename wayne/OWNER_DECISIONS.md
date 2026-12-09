@@ -37,3 +37,8 @@ are logged so he can overrule any of them.
 11. **Body render:** three RunPod pods (supply was short: SECURE A4000/A5000 used), WORKERS=1; dark scan clean except the kit's dark method-card
     panels (m2d, m3d: checked by eye, known false positive).
 
+12. **Opening re-made** on the fixed hook-a (dive re-rendered with the KF trace to 6.6 s, new plate track, seam, splice: 192 dive + 78 seam + 505
+    scene frames). Remaining: the plaque text ghosts for ~0.3 s mid-dissolve (~frame 255): the dive's v6 plaque and the 2D plate set 'Summer 1779'
+    with different letter spacing; the plate BOX tracks exactly. Fixing it means a locked-code change: OWNER BACKLOG (LOCK.md 6 (a)-style seam polish).
+    RunPod so far $0.51 (balance $1.941), pod list empty.
+
