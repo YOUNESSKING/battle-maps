@@ -1,0 +1,37 @@
+{
+ "6": [
+  {
+   "photo": "assets/media/headline_lightinf.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 2.0
+  },
+  {
+   "photo": "assets/media/arch_wayne_peale.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "dur": 9.0,
+   "depth": true,
+   "frame": true,
+   "label": "ANTHONY WAYNE \u00b7 ENGRAVING AFTER C. W. PEALE"
+  },
+  {
+   "photo": "assets/media/arch_stony_point_plan.jpg",
+   "move": "left",
+   "focus": [
+    0.35,
+    0.5
+   ],
+   "dur": 9.51,
+   "depth": true,
+   "frame": true,
+   "label": "KING'S FERRY \u00b7 A BRITISH PLAN, 1779"
+  }
+ ]
+}

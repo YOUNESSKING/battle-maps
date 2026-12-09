@@ -1,0 +1,53 @@
+{
+ "m1-7": {
+  "from": "Before dawn, Wayne wrote",
+  "to": "determined to be free.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_stony_point_assault.jpg",
+    "move": "in",
+    "focus": [
+     0.45,
+     0.5
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "WAYNE CARRIED INTO STONY POINT \u00b7 ENGRAVING, 1885"
+   }
+  ]
+ },
+ "m2-5": {
+  "from": "Wayne called it",
+  "to": "blamed his impetuosity.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_wayne_peale.jpg",
+    "move": "out",
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "ANTHONY WAYNE \u00b7 ENGRAVING AFTER C. W. PEALE"
+   }
+  ]
+ },
+ "m3-6": {
+  "from": "A year later, at Fort Greenville",
+  "to": "the last to break it.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_fallen_timbers_zogbaum.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "FALLEN TIMBERS, 1794 \u00b7 R. F. ZOGBAUM, 1890s"
+   }
+  ]
+ }
+}

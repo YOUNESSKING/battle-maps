@@ -41,3 +41,5 @@ Raw masters in `src/` (.tif/.jpg). Downloaded from tile.loc.gov (LoC item pages:
 - arch_paoli_map.jpg - "British camp at Trudruffrin ... with the attack made by Major General Grey against the rebels near White Horse Tavern", W. Faden, 1778; https://www.loc.gov/item/gm71000676/ ; PD (2400x1649). Stand-in for arch_paoli.jpg (della Gatta painting not fetched).
 
 NOT FOUND / NOT FETCHED (Commons blocked): thumb_wayne_oil.jpg, thumb_bg_stony_point.jpg, arch_wayne_medal.jpg, arch_greenville_treaty.jpg, arch_paoli.jpg (painting), arch_green_spring.jpg, knox_head*.png.
+- arch_wayne_medal.jpg - Stony Point medal (Comitia Americana), Commons "File:Bataille de Stony Point, 15 juillet 1779, ND4739.jpg" (1920 px thumb), CC0. (coordinator 2026-12-09)
+- arch_fallen_timbers_zogbaum.jpg - R. F. Zogbaum, Fallen Timbers illustration (1890s), Commons "File:Fallen timbers.jpg" (1920 px thumb), PD. (coordinator 2026-12-09)

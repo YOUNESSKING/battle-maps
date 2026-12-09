@@ -23,13 +23,13 @@ key = lambda p: p["tag"].split("|")[0].replace("MAP:", "").replace("ARCHIVE:", "
 idx = {key(p): i for i, p in enumerate(paras)}
 SCENES = {  # scene name -> (first tag, last tag)
     "hook-a": ("hook-1", "hook-2"), "hook-c": ("hook-3", "hook-3"), "hook-d": ("hook-3b", "hook-3b"), "hook-b": ("hook-4", "hook-5"),
-    "m1a": ("m1-1", "m1-2"), "m1b": ("m1-3", "m1-3"), "m1c": ("m1-4", "m1-4"), "m1d": ("m1-5", "m1-5"), "m1e": ("m1-6", "m1-6"), "sub": ("sub", "sub"),
-    "m2a": ("m2-1", "m2-1"), "m2b": ("m2-2", "m2-2"), "m2b2": ("m2-3", "m2-3b"), "m2c": ("m2-4", "m2-5"),
-    "m3a": ("m3-1", "m3-1"), "m3b": ("m3-2", "m3-3"), "m3c": ("m3-4", "m3-5"), "end": ("end-1", "end-2"),
+    "m1a": ("m1-1", "m1-1"), "m1b": ("m1-2", "m1-2"), "m1c": ("m1-3", "m1-4"), "m1d": ("m1-5", "m1-6"), "m1e": ("m1-7", "m1-7"), "sub": ("sub", "sub"),
+    "m2a": ("m2-1", "m2-1"), "m2b": ("m2-2", "m2-3"), "m2c": ("m2-4", "m2-4"), "m2d": ("m2-5", "m2-5"),
+    "m3a": ("m3-1", "m3-2"), "m3b": ("m3-3", "m3-3"), "m3c": ("m3-4", "m3-5"), "m3d": ("m3-6", "m3-6"), "end": ("end-1", "end-2"),
 }
-CHAPTERS = [("hook-1", "Intro: Stuart's Ride for the Union Rear"), ("m1-1", "Move 1: The Countercharge (Gettysburg, Jul 1863)"),
-            ("sub", "From Gettysburg to the Shenandoah"), ("m2-1", "Move 2: The Sweep (Cedar Creek, Oct 1864)"),
-            ("m3-1", "Move 3: The Last Road (Appomattox, Apr 1865)"), ("end-1", "The Little Bighorn")]
+CHAPTERS = [("hook-1", "Intro: The Fort on the Hudson"), ("m1-1", "Move 1: The Night Assault (Stony Point, Jul 1779)"),
+            ("sub", "From Stony Point to Virginia"), ("m2-1", "Move 2: The Charge (Green Spring, Jul 1781)"),
+            ("m3-1", "Move 3: The Fallen Timbers (Ohio, Aug 1794)"), ("end-1", "Wayne's Method")]
 ARCH_FILE = os.environ.get("ARCHIVE", "archive.json")  # FRONTLINES test: build/frontlines/archive_frontlines.json
 ARCH = json.load(open(ARCH_FILE)) if os.path.exists(ARCH_FILE) else {}
 NAME = os.environ.get("NAME", "wayne")  # output name: build/<NAME>.mp4 (+ its own video-only track and segment folder)
