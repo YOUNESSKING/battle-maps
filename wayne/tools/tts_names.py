@@ -1,10 +1,9 @@
 """How the TTS says this video's names (tts/PRONUNCIATION.md). Used by narrate.py and narrate_changed.py.
-Custer #23, 2026-12-05 (copy of Longstreet #22). PHON = exact Kokoro phonemes."""
+Wayne #24, 2026-12-09 (copy of Custer #23). PHON = exact Kokoro phonemes."""
 import re
-PRON = {}
-PHON = {"Marye's": "məɹˈiːz", "Chapultepec": "tʃəpˈʊltəpˌɛk", "Rapidan": "ɹˌæpɪdˈæn", "LaFayette": "lɐfˈeɪət",
-        "Chickamauga": "tʃˌɪkəmˈɔːɡə", "Manassas": "mənˈæsəs", "Appomattox": "ˌæpəmˈæɾəks",
-        "Ramseur": "ɹˈæmsɪɹ", "Lakota": "ləkˈoʊɾə", "Shenandoah": "ʃˌɛnənˈdoʊə"}
+PRON = {"tho' daring": "though daring"}
+PHON = {"Maumee": "mɔːmˈiː", "Lenape": "lənˈɑːpi", "Presque Isle": "pɹˈɛsk ˈaɪl", "Paoli": "peɪˈoʊli",
+        "Cornwallis": "kɔːɹnwˈɑːlɪs", "abatis": "ˈæbətɪs"}
 
 
 def speak(k, text, voice, speed):

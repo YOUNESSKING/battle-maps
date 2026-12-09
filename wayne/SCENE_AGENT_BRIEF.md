@@ -1,8 +1,8 @@
-# Scene agent brief: Custer #23 (Style W borrow look, LOCK v2 = r22)
+# Scene agent brief: Wayne #24 (Style W borrow look, LOCK v2 = r22)
 
-You write map scenes for "George Armstrong Custer's Top 3 Legendary Tactical Moves". Work ONLY in `/home/user/battle-maps/custer/`
+You write map scenes for "Anthony Wayne's Top 3 Legendary Tactical Moves". Work ONLY in `/home/user/battle-maps/wayne/`
 (your scene sources in `scenes-src/`, your built scenes in `scenes/`, sheets in `build/`). Never edit anything under `marion/`, `research/`,
-`vicksburg/` or the symlinked kit (`custer/kit/build_scene.py`, `kit/yt_kit.js`, `kit/js/` are symlinks to marion's LOCKED files).
+`vicksburg/` or the symlinked kit (`wayne/kit/build_scene.py`, `kit/yt_kit.js`, `kit/js/` are symlinks to marion's LOCKED files).
 Do not commit or push (the coordinator does). Disk is tight: delete snapshot folders after making a sheet.
 
 ## Read first (in this order)
@@ -18,8 +18,8 @@ Do not commit or push (the coordinator does). Disk is tight: delete snapshot fol
    `marion/scenes-src/test-bw-hook-a.js` / `test-bw-hook-b.js` (opening, gold name slam, gold title, snap cuts).
    Watch `research/style_tests/stylew_borrow/stylew_borrow_test_r22_share.mp4` stills if you need the look (golden stills in
    `research/look_lock_stylew/golden/*_full.png`).
-4. `custer/script.md` (the words; your paragraphs' `[MAP: ...]` notes are the plan), `custer/audio/timing.json` (paragraph times),
-   `custer/research/FACT_NOTES.md` (+ FACTCHECK_A/B/C) + `custer/research/GEO.json` (facts, coordinates), `custer/OWNER_DECISIONS.md`.
+4. `wayne/script.md` (the words; your paragraphs' `[MAP: ...]` notes are the plan), `wayne/audio/timing.json` (paragraph times),
+   `wayne/research/FACT_NOTES.md` (+ FACTCHECK_A/B/C) + `wayne/research/GEO.json` (facts, coordinates), `wayne/OWNER_DECISIONS.md`.
 5. STYLE_LOCK rules that still apply (`STYLE_LOCK.md` 1c, 2d-2f): nothing on screen before it is said (every label/card/banner/tag on or
    after its word via `at(para, "exact phrase")`; the phrase MUST exist verbatim in the paragraph text); something new every 2-4 s; one big
    card at a time; generals as BANNERS on poles (only after their name is spoken); unit boxes with type symbols (infantry X, cavalry slash,
@@ -27,58 +27,58 @@ Do not commit or push (the coordinator does). Disk is tight: delete snapshot fol
    action shots; territory hatching (HATCH, FORM 1) only when ground changes hands; arrows solid and thin, never dashed; labels <= ~3.5 s.
 
 ## Our specifics
-- **Sides:** the Union (Custer's side) is BLUE = unit side `"allies"`, banner/flag nation `"us"` (its file holds the US 34-star; the
-  coordinator's `tools/flag_dates.py` swaps the scene copy to the 35-star for 1864-65 and the 37-star for 1876 after the build). Confederates
-  are RED = unit side `"british"`, nation `"gb"` (its file holds the Confederate battle flag). At the Little Bighorn (scene `end`): the 7th
-  Cavalry BLUE ("allies"/"us"), the Lakota / Cheyenne / Arapaho RED ("british") with NO flag (never SIDEFLAG("gb") there) and no banner.
-- **THE ARMIES** (BW.legend): `[{ name: "Union", sub: "<e.g. Gregg + Custer>", color: "#2c57b7" }, { name: "Confederates", sub: "<e.g. Stuart's cavalry>", color: "#bc2528" }]`;
-  in `end`: `[{ name: "7th Cavalry", sub: "Custer", ... blue }, { name: "Lakota · Cheyenne · Arapaho", sub: "the village", ... red }]`.
+- **Sides:** Americans (Wayne's side) BLUE = unit side `"allies"`, banner/flag nation `"us"` (assets/media/us_flag_13star.png = the real 13-star,
+  right for every scene 1777-1796). British RED = `"british"`, nation `"gb"` (gb_flag_1606.png = the period Union flag). At Fallen Timbers / St. Clair
+  (scenes m3a, m3b, m3c, m3d): the Legion / US army BLUE, the Western Confederacy RED (`"british"` side colour) with NO flag (never SIDEFLAG("gb")
+  for them) and no banner/portrait: name TAGS only (BLUE JACKET, LITTLE TURTLE). Fort Miamis is British: one `gb` flag pin on the fort (neutral,
+  it never fires), tag FORT MIAMIS / CAMPBELL. Respectful framing: no "savages", no glorification; red boxes of the Confederacy are drawn like any army.
+- **THE ARMIES** (BW.legend): Revolution scenes `[{ name: "Americans", sub: "<e.g. Wayne's light infantry>", color: "#2c57b7" }, { name: "British", sub: "<e.g. the Stony Point garrison>", color: "#bc2528" }]`;
+  1791-94 scenes `[{ name: "United States", sub: "<St. Clair's army / Wayne's Legion>", ... blue }, { name: "Western Confederacy", sub: "Shawnee · Miami · Lenape · allies", ... red }]`.
   The pocket-watch plaque replaces the date plate: `BW.dateNow(...)`, `B.date(text, t)` / `BW.date`, `BW.time`. Step THE ARMIES out around big cards / the ledger as test-bw-m3f does.
-- **Banners** (`BANNER(key, name, nation, unitIdOr[x,y], t, { side })`): portraits in assets/media/<key>_head.png for custer, lee, grant and
-  (being fetched now; check the folder) gregg, stuart, sheridan, early, rosser, pickett. Missing portraits show initials automatically: prefer a
-  name TAG on the unit (UNIT name/nameAt) for minor people (Rosser, Ramseur, Walker, Town). Custer's banner only on/after "Custer" is spoken
-  (hook: the "?" mystery banner with `o.myst` until the name slam in hook-b).
-- **Unit types:** cavalry boxes (slash) for every cavalry unit (almost all units in moves 1-3), infantry (X) for Pickett / the corps at Cedar
-  Creek / Ord's infantry, artillery = the kit gun box (Pennington's battery, Walker's park), supply = wagons / the trains (Appomattox Station).
-  Charges = boxes moving with dust (`march`); carbine and pistol fire = `BW.musketVolley` / `BW.musketShot` (auto-aim). Spread each volley's
-  shots along the WHOLE front of the firing boxes (~28 shots per ~300 screen px, as r22 m3f; Longstreet's pilot-1 bug was all shots from one
-  spot = a blob 4-5x r22's size). Volley onsets in voice pauses (never on a word); cannon shots in pauses (the limiter dips the voice).
-  Run `python3 tools/shot_risk.py SCENE` after each build (flash-sync gate pre-check: a ripple's first shot alone on its frame).
-- **Maps** (`kit/data/places.py`; build BASE): `gwide` (z11 wide Gettysburg region, s ~0.8; only the dive/hook-a), `gettys` (z14: Gettysburg town,
-  Cemetery Ridge AND East Cavalry Field 5 km east, s ~1.6-3), `east` (z9 PA-MD-VA overview, s ~0.8), `cedar` (z13, s ~1.6), `appo` (z14, s ~1.6),
-  `lbh` (z14, s ~1.6, open plains, no roads). `PLACE("<key>")` keys are in places.py PLACES (rummel_farm, cress_ridge, lott_farm, hanover_lowdutch,
-  cemetery_ridge, copse_of_trees, seminary_ridge, belle_grove, middletown, strasburg, cedar_creek_bridge, hupps_hill, fishers_hill, newtown,
-  appomattox_station, walker_park, courthouse, mclean_house, new_hope, petersburg, amelia, sailors_creek, farmville, lynchburg, last_stand_hill,
-  reno_hill, ford_a, ford_b, weir_point, calhoun_hill, village_south / village_centre / village_north ...); baked roads in `GD.bake.roads`
-  (ids per map in places.py: gettys hanover / lowdutch / lane / baltpike / york ...; cedar pike / back / middle / frontroyal; appo stage /
-  stationrd / legrand), rails in `GD.bake.rails` (appo `southside` = the South Side Railroad; east `southside`, `danville`). Baked towns/labels are
-  fixed art: keep units, banners and cards >= 20 px off them. Use `LYT(lat, lon)` for anything else (GEO.json has 138 checked points).
-- **NO TILT** (Longstreet lesson 8, owner "the maps are low quality"): never call `BW.tilt` in any scene (it blurs the whole frame). Check a
-  100 % crop of one close frame per scene.
+- **Banners** (`BANNER(key, name, nation, unitIdOr[x,y], t, { side })`): portraits in assets/media/<key>_head.png: wayne, washington, lafayette,
+  cornwallis, clinton, grey, stclair (check the folder; missing ones show initials). Wayne's banner only on/after "Wayne" is spoken (hook: the "?"
+  mystery banner with `o.myst` until the name slam in hook-b). Minor people as name TAGS on units (Fleury, Butler, Murfree, Johnson, Knox, Campbell).
+- **Unit types:** infantry boxes (X) for the light infantry, the Continentals, the British regiments, the Legion infantry and the Confederacy's
+  warriors; cavalry boxes (slash) for the Legion dragoons and Scott's mounted Kentucky volunteers; artillery = the kit gun box (Stony Point's 15 guns,
+  Wayne's 3 guns at Green Spring); ship = the sloop Vulture off Stony Point; supply = Cornwallis's baggage wagons.
+  **Bayonet charges = boxes moving with dust and NO muzzle flash.** At Stony Point the two columns NEVER fire (muskets unloaded): only the centre
+  feint party (Murfree, blue, on the causeway) and the British in the works fire. Musket fire = `BW.musketVolley` / `BW.musketShot` (auto-aim).
+  Spread each volley's shots along the WHOLE front of the firing boxes (~28 shots per ~300 screen px, as r22 m3f; Longstreet's pilot-1 bug was all
+  shots from one spot = a blob 4-5x r22's size). Muzzle-to-target ~65-85 screen px (Custer pilot fix). Volley onsets and cannon in voice pauses
+  (never on a word). End every march >= 0.3 s before a volley's first shot (a moving box on the frame before a ripple-first shot fails flash sync).
+  Run `python3 tools/shot_risk.py SCENE` after each build (flash-sync gate pre-check).
+- **Maps** (`kit/data/places.py`; build BASE): `hwide` (z12 Hudson Highlands wide: the dive + m1a), `stony` (Stony Point close), `paoli` (Paoli close),
+  `green` (Green Spring close), `maumee` (Fallen Timbers + Fort Miamis close), `east` (overview New York - Virginia - Ohio). PLACE keys and map notes:
+  `kit/PLACES.md` + `kit/PLACES_NOTES.md` + `research/GEO.json`. Baked towns/labels are fixed art: keep units, banners and cards >= 20 px off them.
+  Use `LYT(lat, lon)` for anything else. Live story labels (`PLACE_LABEL`) only on their spoken word.
+- **NO TILT** (Longstreet lesson 8): never call `BW.tilt` in any scene. Check a 100 % crop of one close frame per scene.
 - **Night LIGHT needs a start value** (Longstreet lesson 5): a LIGHT("night") tween of #pins/#overlay without a start value starts from
-  brightness(0) = a 1 s black snap.
-- **Weather/time** only where confirmed: fog over Cedar Creek before dawn 19 Oct 1864 (m2b), bright moonlight at Appomattox Station 8 Apr ~9 PM
-  (m3b), dusk/night where the script says dark. Nothing else.
-- **Build** (from `custer/`): `python3 kit/build_scene.py SCENE BASE FIRST_TAG LAST_TAG --borrow [--inset MAP]`. It must print
-  `LOOK LOCK OK` and no lint error. Then `python3 tools/flag_dates.py SCENE` for every 1864-76 scene. Snapshot: `cd scenes/SCENE && hyperframes snapshot . --at "t1,t2,..." --no-end`,
-  copy the frames to `scenes/SCENE/snapshots/` and make ONE contact sheet per scene (PIL) -> `build/sheet-SCENE.jpg`.
-  Look at every frame: overlapping labels, units on baked town names, empty frame edges (camera clamped inside 2880x1620), anything
-  appearing before its word, idle units in action shots, boxes crossing each other. Up to 3 rounds per scene. Delete `.hyperframes/` snapshot folders after.
+  brightness(0) = a 1 s black snap. Stony Point (hook-c, hook-d, m1d, m1e) and Paoli (m1b) are NIGHT scenes; check unit/label contrast at night.
+- **Weather/time** only where confirmed: night + the flooded marsh at Stony Point; late afternoon -> sunset at Green Spring; the storm-felled
+  timber at Fallen Timbers (draw the tangle as a band of thin dark fallen-trunk strokes ON the existing ground, no new art style). Nothing else (no rain, no fog).
+- **Build** (from `wayne/`): `python3 kit/build_scene.py SCENE BASE FIRST_TAG LAST_TAG --borrow [--inset MAP]`. It must print `LOOK LOCK OK`
+  and no lint error. Snapshot: `cd scenes/SCENE && hyperframes snapshot . --at "t1,t2,..." --no-end`, copy the frames to `scenes/SCENE/snapshots/`
+  and make ONE contact sheet per scene (PIL) -> `build/sheet-SCENE.jpg`. Look at every frame: overlapping labels, units on baked town names,
+  empty frame edges (camera clamped inside 2880x1620), anything appearing before its word, idle units in action shots, boxes crossing each other.
+  Up to 3 rounds per scene. Delete `.hyperframes/` snapshot folders after.
 - **Scene duration** = from FIRST_TAG start to the next paragraph start (automatic). Times in a scene are scene seconds.
-- **Models:** the Longstreet #22 scenes (the first full film in this look) are in `custer/scenes-src-longstreet-ref/` (built for longstreet's
-  maps; copy their PATTERNS: the musketVolley wrapper at the top of hook-a.js, camera(), the ledger + method card in m1c/m2c/m3d, E.decide in
-  m3b2, E.subscribe in sub, E.final in end, the name slam / snap cuts in hook-b, BW.cannon in hook-c / m1b).
-- **Do not repeat Longstreet's critic defects** (`longstreet/critics/full_r*_critic*.md`): no 8-16 s stretches with nothing new; labels on their
-  words, not before; archive labels must match what the picture shows; no static holds >4 s; one woods style per region.
+- **Models:** the Custer #23 scenes (the newest film in this look, after 3 critic rounds) are in `wayne/scenes-src-custer-ref/` (built for
+  custer's maps; copy their PATTERNS: the musketVolley wrapper at the top of hook-a.js / hook-d.js, camera(), the ledger + method card in m1e/m2c/m3c,
+  E.decide in m2b2, E.subscribe in sub, E.final in end, the name slam / snap cuts in hook-b, BW.cannon in hook-c / m1d).
+- **Do not repeat earlier critic defects** (`custer/critics/full_r*_critic*.md`, `longstreet/critics/full_r*_critic*.md`): no 8-16 s stretches
+  with nothing new; near-empty scene openings; labels on their words, not before; archive labels must match the picture; no static holds > 4 s;
+  one woods style per region; cards that announce captures in the lower third; method card + ledger each alone for ~4 s.
 
 ## Scenes (scene: tags, map)
-hook-a: hook-1..hook-2, gwide + `--inset gettys` (the dive; coordinator + agent A) · hook-c: hook-3, gettys (ONE cannon) · hook-d: hook-3b, gettys
-(musket volleys) · hook-b: hook-4..hook-5, gettys (night twist + gold name slam + 3 snap cuts + gold title) · m1a: m1-1..m1-2, gettys ·
-m1b: m1-3, gettys (carbine volleys) · m1c: m1-4, gettys (the 7th Michigan charge, pistols = musketShot) · m1d: m1-5, gettys (cannon preset:
-Union guns into the column; the head-on collision + flank charges, no volleys) · m1e: m1-6, gettys (ledger, quote, method card 1) ·
-sub: sub, east · m2a: m2-1, cedar · m2b: m2-2, cedar (fog, volleys) · m2b2: m2-3..m2-3b, cedar (Sheridan, E.decide) · m2c: m2-4..m2-5, cedar
-(volleys, the sweep, night bridge, ledger, method card 2) · m3a: m3-1, east · m3b: m3-2..m3-3, appo (cannon preset: Walker's park) ·
-m3c: m3-4..m3-5, appo (volleys at dawn, truce, ledger, method card 3) · end: end-1..end-2, lbh (37-star; respectful, no slam, no hatching; E.final).
+hook-a: hook-1..hook-2, hwide + `--inset stony` (the dive; coordinator + agent A) · hook-c: hook-3, stony (night, ONE British cannon into the marsh)
+· hook-d: hook-3b, stony (night; the centre feint fires, the works answer; columns silent; "?" banner) · hook-b: hook-4..hook-5, stony (twist
+dark + gold name slam + 3 snap cuts + gold title) · m1a: m1-1, hwide · m1b: m1-2, paoli (night, bayonets, no flashes) · m1c: m1-3..m1-4, stony
+(day: the fort, abatis, the plan as ink arrows; no fire) · m1d: m1-5..m1-6, stony (dusk -> night: white paper, watchword, march, the marsh, red
+volleys, the centre feint, Wayne hit) · m1e: m1-7, stony (night: Fleury, capture, ledger, quote, method card 1) · sub: sub, east ·
+m2a: m2-1, green (the trap set) · m2b: m2-2..m2-3, green (skirmish, 800, the British come out, E.decide) · m2c: m2-4, green ("musket.day" preset: the bayonet charge with dust and NO blue flashes, then red volleys into the halted blue line; the grapeshot = the 3 blue gun boxes' exchange pulse as Custer m1b did, NOT fired: one smoke preset per scene) · m2d: m2-5, green (withdrawal, ledger, quote, method card 2) · m3a: m3-1..m3-2,
+east (St. Clair 1791, the Confederacy's plan) · m3b: m3-3, east (the Legion, Legionville, forts, Fort Recovery) · m3c: m3-4..m3-5, maumee (the
+timber, the battle: red volleys, bayonet charge, dragoons, flank) · m3d: m3-6, maumee (Fort Miamis gates, ledger, the burned villages, Greenville
+card, method card 3) · end: end-1..end-2, east (Presque Isle, E.final).
 
 ## Deliver
 For each scene: `scenes-src/<scene>.js` (header comment: paragraphs, map, beats with their spoken words), a passing `--borrow` build, and
