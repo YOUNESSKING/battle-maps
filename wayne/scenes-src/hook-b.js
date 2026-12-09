@@ -76,6 +76,25 @@ const ABATIS = (pts, until) => { const g = document.createElementNS(NSs, "g"); l
   g.innerHTML = `<path d="${d}" fill="none" stroke="#2a2114" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round"/><path d="${sp}" fill="none" stroke="#3b2e1b" stroke-width="0.72" stroke-linecap="round"/>`;
   g.style.opacity = 0.9; OVL.appendChild(g); tl.set(g, { opacity: 0 }, until); return g; };
 ABATIS([[1566, 636], [1560, 668], [1561, 702], [1565, 736], [1572, 764]], T2 - 0.01); ABATIS([[1618, 646], [1613, 676], [1615, 708], [1622, 738], [1630, 754]], T2 - 0.01);
+// THE WORKS (pilot critic A F5; the same outline in hook-a/-b/-c/-d, m1c/d/e): the British upper works on the Stony Point summit as an earthwork
+//   outline in the r22 Fort Motte ink style (ditch + parapet, a thin side-coloured rim inside; REDOUBT_TAKEN flips the rim blue), round the
+//   batteries, east of the inner abatis (stony px; PLACE stony_fort 1662,706). o.tf / o.k: map transform + width scale (hook-a's inset), o.draw: ink draw-on
+const FORT_PTS = [[1634, 656], [1648, 664], [1660, 667], [1672, 665], [1684, 669], [1696, 675], [1708, 684], [1718, 693], [1728, 703], [1733, 712], [1728, 721], [1708, 725], [1696, 732], [1684, 737], [1672, 739], [1660, 743], [1648, 747], [1636, 750], [1632, 704]];   // the stony land mask eroded ~5 px (the knob east of the inner abatis)
+const FORT = (t = 0, o = {}) => { const tf = o.tf || ((x, y) => [x, y]), k = o.k || 1, n = FORT_PTS.length;
+  const c = FORT_PTS.reduce((a, q) => [a[0] + q[0] / n, a[1] + q[1] / n], [0, 0]);
+  const ring = (d) => "M" + FORT_PTS.map(([x, y]) => { const dx = x - c[0], dy = y - c[1], L = Math.hypot(dx, dy); return tf(x + dx / L * d, y + dy / L * d).map((v) => v.toFixed(2)).join(" "); }).join(" L") + " Z";
+  const col = SIDECOL("british", t), g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "rd-svg");
+  g.innerHTML = `<path d="${ring(0)}" fill="rgba(186,164,110,.18)" stroke="none"/>
+    <path class="fw" pathLength="100" d="${ring(3.6)}" fill="none" stroke="#2c2412" stroke-width="${(1.3 * k).toFixed(3)}" stroke-linejoin="round" opacity=".85"/>
+    <path class="fw" pathLength="100" d="${ring(0)}" fill="none" stroke="#5e4a26" stroke-width="${(2.2 * k).toFixed(3)}" stroke-linejoin="round"/>
+    <path class="fw" pathLength="100" d="${ring(0)}" fill="none" stroke="#b39a62" stroke-width="${(1.1 * k).toFixed(3)}" stroke-linejoin="round" transform="translate(0,${(-0.6 * k).toFixed(3)})"/>
+    <path class="rd-edge fw" pathLength="100" d="${ring(-2.0)}" fill="${col}" fill-opacity="0" stroke="${col}" stroke-width="${(0.75 * k).toFixed(3)}" stroke-linejoin="round" opacity=".9"/>`;
+  OVL.appendChild(g);
+  if (t > 0) { gsap.set(g, { opacity: 0 }); tl.to(g, { opacity: 1, duration: 0.25 }, t);
+    if (o.draw) { const ps = g.querySelectorAll(".fw"); gsap.set(ps, { strokeDasharray: "100 101", strokeDashoffset: 100 }); tl.to(ps, { strokeDashoffset: 0, duration: o.draw, ease: "power1.inOut", immediateRender: false }, t); } }
+  if (o.until != null) tl.set(g, { opacity: 0 }, o.until);
+  return g; };
+const WORKS = FORT(0, { until: T2 - 0.01 });   // = hook-c / hook-d (off screen during the 1777 flashback), gone with the stony shots
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the plaque: Midnight / 1779 (hook-d) -> "Two years earlier": back to September / 1777 (ticks) -> the pause: forward to July / 1779
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -109,13 +128,13 @@ BW.hit("k0", T_THIS + 1.4, { from: [1150, 860], at: CAMP, loss: 0.1 }); BW.rout(
 cut(T_FWD + 0.02, { whoosh: false });
 const RW = { r0: [1654, 694], r1: [1700, 712], r2: [1632, 732], p0: [1582, 704], p1: [1584, 740] };
 Object.entries(RW).forEach(([id, p]) => UNITF(id, "british", p, "infantry", { ech: "X", t: T_FWD, until: T2 - 0.01 }));
-const GW = { g0: [1632, 668], g1: [1688, 742], g2: [1716, 686] };
+const GW = { g0: [1646, 672], g1: [1688, 742], g2: [1716, 686] };
 Object.entries(GW).forEach(([id, p]) => UNITF(id, "british", p, "artillery", { ech: "", t: T_FWD, until: T2 - 0.01 }));
 const SL = [[1622, 764], [1598, 776], [1572, 776]], NL = [[1578, 640], [1552, 632]], CF = [[1540, 712], [1542, 744]];
 SL.forEach((p, i) => UNITF("s" + i, "allies", p, "infantry", { ech: "", t: T_FWD, until: T2 - 0.01 }));
 NL.forEach((p, i) => UNITF("n" + i, "allies", p, "infantry", { ech: "", t: T_FWD, until: T2 - 0.01 }));
 CF.forEach((p, i) => UNITF("c" + i, "allies", p, "infantry", { ech: "", t: T_FWD, until: T2 - 0.01 }));
-BANNER("wayne", "Anthony Wayne", "us", "s0", T_FWD + 0.25, { myst: T_NAME, mystName: "?", side: "se", pop: 1.4, bright: 1.18, until: T2 - 0.02 });   // (se = hook-d)
+BANNER("wayne", "Anthony Wayne", "us", "s0", T_FWD + 0.25, { myst: T_NAME, mystName: "?", side: [-46, 2], pop: 1.4, bright: 1.18, until: T2 - 0.02 });   // (= hook-d: the pole on land by the lead box)
 // "Men called him mad." / "But he planned everything."
 { const st = scr0(`<div style="position:relative">${stampHTML("MAD", "#f0e6c8", 84, -6)}<div class="strk" style="position:absolute;left:-12%;width:124%;top:44%;height:12px;background:#bc2528;box-shadow:0 2px 6px rgba(0,0,0,.6);transform-origin:0 50%;transform:rotate(-8deg) scaleX(0)"></div></div>`, "left:0;right:0;top:150px;display:flex;justify-content:center;");
   slam(st, T_MAD - 0.12, { from: 2.2, shake: 3, until: T_NAME - 0.5 });
@@ -139,6 +158,7 @@ SW1.forEach((p, i) => march("s" + i, [p, [p[0] + 50, p[1] + 2], SE1[i]], T1 + 0.
 NW1.forEach((p, i) => march("n" + i, [p, [p[0] + 60, p[1] + 14], NE1[i]], T1 + 0.25 + 0.08 * i, 1.5, { trail: false, dustSize: 24, dustOp: 0.5 }));
 ["p0", "p1", "r2", "r0", "r1", "g0", "g2", "g1"].forEach((id, i) => BW.captured(id, T1 + 1.75 + 0.09 * i));
 HATCH([[1572, 632], [1640, 640], [1692, 660], [1742, 706], [1742, 726], [1700, 748], [1650, 754], [1608, 784], [1575, 768], [1566, 700]], "allies", T1 + 1.7, { hold: 0.7 });
+REDOUBT_TAKEN(WORKS, T1 + 1.7);   // the works taken (rim blue)
 wstampL("STONY POINT", 1640, 840, T_SP + 0.1, T2 - 0.1, null, 40);
 // ---------- CUT 2 (green layer, day): "He would charge the main British army at Green Spring, and get away" ----------
 const LGS = layer("green"); tl.set(LGS, { autoAlpha: 1 }, T2 - 0.01); tl.set(LGS, { autoAlpha: 0 }, T3 - 0.01);

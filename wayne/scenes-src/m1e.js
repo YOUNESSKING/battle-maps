@@ -44,6 +44,25 @@ const ABATIS = (pts) => { const g = document.createElementNS(NS_, "g"); let sp =
       sp += `M${(x + 3).toFixed(1)} ${y.toFixed(1)} L${(x - 9).toFixed(1)} ${(y + (k % 2 ? 1.2 : -1.2)).toFixed(1)} M${(x + 2).toFixed(1)} ${y.toFixed(1)} l3 3 M${(x + 2).toFixed(1)} ${y.toFixed(1)} l3 -3 `; } }
   g.innerHTML = `<path d="${sp}" fill="none" stroke="#2a1f12" stroke-width="1.5" stroke-linecap="round"/>`; g.style.filter = "drop-shadow(0 0 1px rgba(240,230,200,.55))"; OVL.appendChild(g); return g; };
 ABATIS([[1556, 644], [1563, 705], [1570, 766]]); ABATIS([[1616, 650], [1622, 701], [1628, 752]]);
+// THE WORKS (pilot critic A F5; the same outline in hook-a/-b/-c/-d, m1c/d/e): the British upper works on the Stony Point summit as an earthwork
+//   outline in the r22 Fort Motte ink style (ditch + parapet, a thin side-coloured rim inside; REDOUBT_TAKEN flips the rim blue), round the
+//   batteries, east of the inner abatis (stony px; PLACE stony_fort 1662,706). o.tf / o.k: map transform + width scale (hook-a's inset), o.draw: ink draw-on
+const FORT_PTS = [[1634, 656], [1648, 664], [1660, 667], [1672, 665], [1684, 669], [1696, 675], [1708, 684], [1718, 693], [1728, 703], [1733, 712], [1728, 721], [1708, 725], [1696, 732], [1684, 737], [1672, 739], [1660, 743], [1648, 747], [1636, 750], [1632, 704]];   // the stony land mask eroded ~5 px (the knob east of the inner abatis)
+const FORT = (t = 0, o = {}) => { const tf = o.tf || ((x, y) => [x, y]), k = o.k || 1, n = FORT_PTS.length;
+  const c = FORT_PTS.reduce((a, q) => [a[0] + q[0] / n, a[1] + q[1] / n], [0, 0]);
+  const ring = (d) => "M" + FORT_PTS.map(([x, y]) => { const dx = x - c[0], dy = y - c[1], L = Math.hypot(dx, dy); return tf(x + dx / L * d, y + dy / L * d).map((v) => v.toFixed(2)).join(" "); }).join(" L") + " Z";
+  const col = SIDECOL("british", t), g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "rd-svg");
+  g.innerHTML = `<path d="${ring(0)}" fill="rgba(186,164,110,.18)" stroke="none"/>
+    <path class="fw" pathLength="100" d="${ring(3.6)}" fill="none" stroke="#2c2412" stroke-width="${(1.3 * k).toFixed(3)}" stroke-linejoin="round" opacity=".85"/>
+    <path class="fw" pathLength="100" d="${ring(0)}" fill="none" stroke="#5e4a26" stroke-width="${(2.2 * k).toFixed(3)}" stroke-linejoin="round"/>
+    <path class="fw" pathLength="100" d="${ring(0)}" fill="none" stroke="#b39a62" stroke-width="${(1.1 * k).toFixed(3)}" stroke-linejoin="round" transform="translate(0,${(-0.6 * k).toFixed(3)})"/>
+    <path class="rd-edge fw" pathLength="100" d="${ring(-2.0)}" fill="${col}" fill-opacity="0" stroke="${col}" stroke-width="${(0.75 * k).toFixed(3)}" stroke-linejoin="round" opacity=".9"/>`;
+  OVL.appendChild(g);
+  if (t > 0) { gsap.set(g, { opacity: 0 }); tl.to(g, { opacity: 1, duration: 0.25 }, t);
+    if (o.draw) { const ps = g.querySelectorAll(".fw"); gsap.set(ps, { strokeDasharray: "100 101", strokeDashoffset: 100 }); tl.to(ps, { strokeDashoffset: 0, duration: o.draw, ease: "power1.inOut", immediateRender: false }, t); } }
+  if (o.until != null) tl.set(g, { opacity: 0 }, o.until);
+  return g; };
+const WORKS = FORT(0);   // = m1c / m1d; taken on "it was over"
 const RD = { i1: [1651, 674], i2: [1705, 698], i3: [1646, 740], i4: [1604, 742], i5: [1722, 728], g1: [1676, 706], g2: [1690, 668], g3: [1682, 742] };
 Object.entries(RD).forEach(([id, p]) => UNIT(id, "british", p, id[0] === "g" ? "artillery" : "infantry", { ech: id[0] === "g" ? "" : "II" }));
 UNIT("ship", "british", [1806, 812], "ship", { ech: "", px: 64 });
@@ -67,6 +86,7 @@ PULSE(BLK("fl"), T_TORE + 0.3, 1.25);
 march("s0", [BL1.s0, [1640, 724]], T_OVER + 0.05, 1.0, { dustSize: 14, dustOp: 0.3, trail: false }); march("n0", [BL1.n0, [1628, 658]], T_OVER + 0.1, 1.0, { dustSize: 14, dustOp: 0.3, trail: false });
 Object.keys(RD).forEach((id, i) => BW.captured(id, T_OVER + 0.4 + i * 0.07));
 HATCH([[[1556, 644], [1600, 638], [1660, 662], [1700, 673], [1738, 716], [1720, 727], [1660, 748], [1602, 780], [1570, 766]]], "allies", T_OVER + 0.2);
+REDOUBT_TAKEN(WORKS, T_OVER + 0.2);   // the works taken: the rim turns blue
 B.move("ship", T_OVER + 0.6, 7, 1880, 900);   // the ship slips away down the river (no caption)
 // the ledger, each number on its words (THE ARMIES stepped out); alone ~10 s
 BW.O.ledger.show(T_15 - 0.05, { title: "STONY POINT", sub: "killed, wounded and prisoners" });

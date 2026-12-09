@@ -12,7 +12,7 @@
 //   "the one general who knew": the light on the camp; "twentieth of September": the plaque rolls back to 20 SEPTEMBER 1777 (ticks);
 //   "near Paoli": the camera pulls out, live label Paoli on the tavern; "British troops": a red column drops in on the Swedesford Road (from
 //   Howe's camp); "Charles Grey": his banner (red) on the head box; "attacked Wayne's camp": Wayne's banner (blue) on the camp + the red column
-//   marches (dust, no flashes) west, down the lane past the Admiral Warren and the camp lane; "flints taken out": tag FLINTS OUT by the column;
+//   marches (dust, no flashes) west, down the lane past the Admiral Warren and the camp lane; "flints taken out": tag FLINTS TAKEN OUT by the column;
 //   "give them away": the red boxes rush into the camp (bayonets: dust, no flash); "killed": BW.hit on three blue boxes, two rout west/south-west;
 //   "wounded": two more hits; "court-martial": Wayne's banner pulses; "cleared": lower-third tag COURT-MARTIAL: CLEARED; "did not forget the
 //   lesson": the red column withdraws north up the lane, the light on Wayne's banner.
@@ -64,7 +64,7 @@ BANNER("grey", "Charles Grey", "gb", "r1", T_GREY + 0.05, { side: "west", pop: 1
 // "attacked Wayne's camp": Wayne's banner on the camp
 const WAY = BANNER("wayne", "Anthony Wayne", "us", "b4", T_WCAMP + 0.05, { side: "east", pop: 1.4, bright: 1.18 });
 // "flints taken out of their muskets": the small tag by the column
-{ const p = AT(LEN * 0.62); wstampL("FLINTS OUT", p[0] + 70, p[1] - 10, T_FLINT + 0.05, T_AWAY + 0.2, null, 22); }
+{ const p = AT(LEN * 0.62); wstampL("FLINTS TAKEN OUT", p[0] + 70, p[1] - 10, T_FLINT + 0.05, T_AWAY + 0.2, null, 22); }
 // "killed": three blue boxes hit (bayonets: no flash), two rout west / south-west; "wounded": two more hits
 const HIT = (id, t, from) => BW.hit(id, t, { from, at: CAMP[id], loss: 0.16, marks: 2, shaken: true, until: END });
 HIT("b1", T_KILLED + 0.05, FIN.r1); HIT("b3", T_KILLED + 0.12, FIN.r3); HIT("b2", T_KILLED + 0.19, FIN.r2);

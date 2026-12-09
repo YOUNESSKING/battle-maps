@@ -30,7 +30,7 @@ ABATIS([[1566, 636], [1560, 668], [1561, 702], [1565, 736], [1572, 764]]); ABATI
 // THE WORKS (pilot critic A F5; the same outline in hook-a/-b/-c/-d, m1c/d/e): the British upper works on the Stony Point summit as an earthwork
 //   outline in the r22 Fort Motte ink style (ditch + parapet, a thin side-coloured rim inside; REDOUBT_TAKEN flips the rim blue), round the
 //   batteries, east of the inner abatis (stony px; PLACE stony_fort 1662,706). o.tf / o.k: map transform + width scale (hook-a's inset), o.draw: ink draw-on
-const FORT_PTS = [[1640, 656], [1668, 646], [1704, 650], [1730, 672], [1740, 706], [1730, 740], [1706, 758], [1668, 762], [1642, 752], [1634, 724], [1636, 684]];
+const FORT_PTS = [[1634, 656], [1648, 664], [1660, 667], [1672, 665], [1684, 669], [1696, 675], [1708, 684], [1718, 693], [1728, 703], [1733, 712], [1728, 721], [1708, 725], [1696, 732], [1684, 737], [1672, 739], [1660, 743], [1648, 747], [1636, 750], [1632, 704]];   // the stony land mask eroded ~5 px (the knob east of the inner abatis)
 const FORT = (t = 0, o = {}) => { const tf = o.tf || ((x, y) => [x, y]), k = o.k || 1, n = FORT_PTS.length;
   const c = FORT_PTS.reduce((a, q) => [a[0] + q[0] / n, a[1] + q[1] / n], [0, 0]);
   const ring = (d) => "M" + FORT_PTS.map(([x, y]) => { const dx = x - c[0], dy = y - c[1], L = Math.hypot(dx, dy); return tf(x + dx / L * d, y + dy / L * d).map((v) => v.toFixed(2)).join(" "); }).join(" L") + " Z";
@@ -47,7 +47,7 @@ const FORT = (t = 0, o = {}) => { const tf = o.tf || ((x, y) => [x, y]), k = o.k
   return g; };
 const WORKS = FORT(0);   // = hook-a after the landing, hook-d, hook-b
 Object.entries({ r0: [1662, 690], r1: [1700, 712], r2: [1640, 730], p0: [1588, 700], p1: [1592, 738] }).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: "X" }));
-Object.entries({ g0: [1646, 664], g1: [1688, 742], g2: [1716, 686] }).forEach(([id, p]) => UNIT(id, "british", p, "artillery", { ech: "" }));
+Object.entries({ g0: [1646, 672], g1: [1688, 742], g2: [1716, 686] }).forEach(([id, p]) => UNIT(id, "british", p, "artillery", { ech: "" }));
 SIDEFLAG("gb", "r0", 0);   // the British pole flag on the works (= hook-a; critic A F8)
 // the attackers at their start: the southern column (west end of the south marsh), the northern column, the centre party
 const SC = [[1440, 770], [1414, 774], [1388, 780]], NC = [[1478, 640], [1450, 628]], CP = [1430, 730];
