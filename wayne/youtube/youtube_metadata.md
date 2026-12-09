@@ -21,14 +21,14 @@ Claims to log in FACT_NOTES "Packaging claims": "Took Stony Point in the Dark" O
 See `description.txt` (no links; chapters, sources, music credit, disclosure).
 
 ## Chapters (from audio/timing.json paragraph starts, offset 0.0 s)
-0:00 Intro: The Night Assault on Stony Point
-1:20 Who Was Anthony Wayne
-1:41 Move 1: The Night Assault (Stony Point, Jul 1779)
-5:06 From Stony Point to Virginia
-5:28 Move 2: The Charge (Green Spring, Jul 1781)
-8:01 Move 3: The Fallen Timbers (Aug 1794)
-11:26 The Man They Called Mad
-(Re-check against the final render's build/chapters.txt if the voice is redone. Film length 12:13.)
+0:00 Intro: The Fort on the Hudson
+1:18 Who Was Anthony Wayne
+1:38 Move 1: The Night Assault (Stony Point, Jul 1779)
+5:03 From Stony Point to Virginia
+5:26 Move 2: The Charge (Green Spring, Jul 1781)
+7:59 Move 3: The Fallen Timbers (Ohio, Aug 1794)
+11:23 Wayne's Method
+(Re-check against the final render's build/chapters.txt if the voice is redone. Film length 12:27 (12:11 narration + 16 s end tail).)
 
 ## Tags
 See `tags.txt` (353 chars).
