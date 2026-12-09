@@ -42,3 +42,10 @@ are logged so he can overrule any of them.
     with different letter spacing; the plate BOX tracks exactly. Fixing it means a locked-code change: OWNER BACKLOG (LOCK.md 6 (a)-style seam polish).
     RunPod so far $0.51 (balance $1.941), pod list empty.
 
+13. **Full film round 1: critic A 8.0 / 7.6 NO, critic B 8.2 / 8.2 NO** (stakes PASS). Fixes in three agents (hook + move 1; move 2; move 3 + end).
+    FACT fix: St. Clair's defeat moved from west of Pittsburgh to the upper Wabash (later Fort Recovery). Archive: background now 4 shots
+    (headline, Wayne, the 1780 Stony Point print, the c.1857 light-infantry engraving; the King's Ferry plan dropped: words never mention it);
+    the Zogbaum plate moved from the Greenville words to "But instead of a firefight in the trees" (m3-5); Greenville = lower-third card + quote.
+    Ledger text size = locked kit size (owner backlog, as Longstreet). Owner backlog (critic A): plaque ghost; Maumee wide/close woods change; plaque
+    one-line vs two-line dates; night musket bursts fainter than r22's day volley.
+
