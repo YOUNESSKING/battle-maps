@@ -9,7 +9,7 @@ SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHA
   dropped kit gun cues: [('fire', 34.55)]
   3D-film sound: gun cand1_hit                    +2 dB at 34.55 (film s)
   3D-film sound: ambience cand5 distant-warfare   -27 dB at 33.55 (film s)
-hook-c             25.82-  40.17  kit cues   2  musket shots   0 in 0 ripples
+hook-c             25.82-  40.17  kit cues   3  musket shots   0 in 0 ripples
 SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHAKE, levels and music (see STYLE_LOCK.md)
   stems (100 ms max RMS, pre-mix): voice -16.8 dB | cannon -120.0 dB | muskets -27.5 dB
   stems (100 ms max RMS): voice -16.8 | cannon -120.0 | muskets -17.8 dB
@@ -53,9 +53,9 @@ SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHA
   stems (100 ms max RMS): voice -16.7 | cannon -120.0 | muskets -120.0 dB
 m2a               326.10- 367.78  kit cues   2  musket shots   0 in 0 ripples
 SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHAKE, levels and music (see STYLE_LOCK.md)
-  stems (100 ms max RMS, pre-mix): voice -17.7 dB | cannon -120.0 dB | muskets -28.0 dB
+  stems (100 ms max RMS, pre-mix): voice -17.7 dB | cannon -120.0 dB | muskets -27.1 dB
   stems (100 ms max RMS): voice -16.4 | cannon -120.0 | muskets -17.4 dB
-  3D-film sound: ambience cand5 distant-warfare   -27 dB at 371.58 (film s)
+  3D-film sound: ambience cand5 distant-warfare   -27 dB at 371.547 (film s)
 m2b               364.78- 415.57  kit cues   8  musket shots  16 in 2 ripples
 SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHAKE, levels and music (see STYLE_LOCK.md)
   stems (100 ms max RMS, pre-mix): voice -15.4 dB | cannon -120.0 dB | muskets -26.1 dB
@@ -75,14 +75,14 @@ SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHA
   stems (100 ms max RMS): voice -15.7 | cannon -120.0 | muskets -120.0 dB
 m3b               535.07- 575.96  kit cues   6  musket shots   0 in 0 ripples
 SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHAKE, levels and music (see STYLE_LOCK.md)
-  stems (100 ms max RMS, pre-mix): voice -16.3 dB | cannon -120.0 dB | muskets -27.5 dB
-  stems (100 ms max RMS): voice -15.7 | cannon -120.0 | muskets -17.1 dB
-  3D-film sound: ambience cand5 distant-warfare   -27 dB at 614.46 (film s)
-m3c               572.96- 638.38  kit cues   3  musket shots  12 in 1 ripples
+  stems (100 ms max RMS, pre-mix): voice -16.3 dB | cannon -120.0 dB | muskets -24.3 dB
+  stems (100 ms max RMS): voice -15.7 | cannon -120.0 | muskets -16.7 dB
+  3D-film sound: ambience cand5 distant-warfare   -27 dB at 610.293 (film s)
+m3c               572.96- 638.38  kit cues   4  musket shots  22 in 1 ripples
 SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHAKE, levels and music (see STYLE_LOCK.md)
   stems (100 ms max RMS, pre-mix): voice -16.3 dB | cannon -120.0 dB | muskets -120.0 dB
   stems (100 ms max RMS): voice -16.3 | cannon -120.0 | muskets -120.0 dB
-m3d               635.38- 686.68  kit cues   2  musket shots   0 in 0 ripples
+m3d               635.38- 686.68  kit cues   4  musket shots   0 in 0 ripples
 SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHAKE, levels and music (see STYLE_LOCK.md)
   stems (100 ms max RMS, pre-mix): voice -17.1 dB | cannon -120.0 dB | muskets -120.0 dB
   stems (100 ms max RMS): voice -17.1 | cannon -120.0 | muskets -120.0 dB

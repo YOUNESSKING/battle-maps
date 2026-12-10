@@ -49,3 +49,7 @@ are logged so he can overrule any of them.
     Ledger text size = locked kit size (owner backlog, as Longstreet). Owner backlog (critic A): plaque ghost; Maumee wide/close woods change; plaque
     one-line vs two-line dates; night musket bursts fainter than r22's day volley.
 
+14. **v2 (round-1 fixes):** 14 scenes re-rendered (3 pods). Gate: LOOK LOCK OK, flash 78/78, dark = card panels + hook-b's dark hold, SOUND
+    LOCK OK. True peak came out -1.4 dBTP (limit -1.5): a final true-peak limiter on the master's audio only (alimiter 0.76, video stream-copied):
+    -14.1 LUFS, TP -2.1 dBTP. RunPod total $0.87 (balance $1.581), pod list empty.
+
