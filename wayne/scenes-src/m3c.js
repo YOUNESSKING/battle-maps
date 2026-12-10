@@ -56,6 +56,9 @@ const T_20 = at(P5, "twentieth of August"), T_LEG = at(P5, "Wayne's Legion"), T_
 const V1 = 38.10;
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "morning", lightK: 0.25 });
+// polish r3 (critic B 1): m3b's quote card carries over the cut and holds 1.1 s, so "A CHIEF WHO NEVER SLEEPS" reads ~3 s in all (same card, same place)
+{ const q = quote("&ldquo;A CHIEF WHO NEVER SLEEPS&rdquo;", "LITTLE TURTLE, BY TRADITION", 0, 1.1, { col: "#bc2528", size: 46, top: 800, mw: 1100 });
+  tl.getTweensOf(q).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(q, { autoAlpha: 1, y: 0 }); }
 const _CK = [[0, 1250, 455, 2.2], [T_BJ, 1245, 455, 2.2], [T_FM - 0.5, 1240, 450, 2.2], [T_FM + 0.9, 1830, 250, 2.2, "power2.inOut"], [T_TORN - 0.3, 1834, 252, 2.2],
   [T_TORN + 1.3, 1225, 455, 2.25, "power2.inOut"], [T_HORSE, 1215, 462, 2.3], [T_20, 1195, 478, 2.25, "sine.inOut"], [T_LEG + 1.5, 1140, 498, 2.2, "sine.inOut"],
   [V1 - 1.0, 1145, 492, 2.25, "sine.inOut"], [T_CHG, 1145, 490, 2.25], [T_DRAG + 0.5, 1160, 480, 2.2, "sine.inOut"], [T_SWUNG + 0.2, 1155, 450, 2.2, "sine.inOut"], [T_FAR + 0.3, 1160, 405, 2.2],
@@ -143,12 +146,17 @@ VFRONT(["t1", "t2", "t3", "t4"].map((id) => RP[id]), BP(135, -55), V1, { seed: 6
 const VF = { v1: BP(-50, -160), v2: BP(-45, -95) };   // the far (NW, inland) flank, beyond the end of both lines
 march("v1", [LG.v1, BP(80, -76), BP(-30, -76), VF.v1], V1 + 0.7, 2.6, { trail: false, dustSize: 20, dustOp: 0.45 });
 march("v2", [LG.v2, BP(190, -76), BP(-30, -76), VF.v2], V1 + 0.7, 3.2, { trail: false, dustSize: 20, dustOp: 0.45 });
-Object.keys(RP).forEach((id, i) => PULSE(BLK(id), T_INST - 0.6 + i * 0.05, 1.12));
+// polish r3 (coordinator: the Zogbaum insert moved to "His dragoons" .. "far flank"; "But instead of a firefight" .. "at home," is map again):
+//   the Legion stands halted facing the timber (both lines pulse on "But instead"), the warriors in the tangle answer on "where the warriors were at home"
+["i1", "i2", "i3", "i4", "i5"].forEach((id, i) => PULSE(BLK(id), T_INST + 0.15 + i * 0.06, 1.15));
+["j1", "j2", "j3", "j4"].forEach((id, i) => PULSE(BLK(id), T_INST + 0.6 + i * 0.06, 1.1));
+Object.keys(RP).forEach((id, i) => PULSE(BLK(id), T_HOME + 0.1 + i * 0.06, 1.18));
 PULSE(WY.firstElementChild, T_ORD + 0.1, 1.15);
 // "charge with the bayonet, and drive them out of cover": ONLY the front line charges (dust, NO flashes) and stops ~70 px short; the second line steps up
-const CH = { i1: BP(30, -32), i2: BP(90, -32), i3: BP(150, -32), i4: BP(210, -32), i5: BP(270, -32) };
+// polish r3 (critic A 8): the front line stops at the tangle's edge, 48 map px (~105 screen px centre to centre, >= 40 px box to box) short of the red boxes
+const CH = { i1: BP(30, -44), i2: BP(90, -44), i3: BP(150, -44), i4: BP(210, -44), i5: BP(270, -44) };
 Object.keys(CH).forEach((id, i) => march(id, [LG[id], CH[id]], T_CHG + 0.05 + i * 0.06, 1.9, { trail: false, dustSize: 26, dustOp: 0.6 }));
-arw({ pts: [BP(150, -92), BP(150, -48)], side: "carth", t: T_CHG + 0.1, dur: 0.6, width: AW(2.2, 11), until: T_COVER + 1.4 });
+arw({ pts: [BP(150, -100), BP(150, -60)], side: "carth", t: T_CHG + 0.1, dur: 0.6, width: AW(2.2, 11), until: T_COVER + 1.4 });
 ["j1", "j2", "j3", "j4"].forEach((id, i) => march(id, [LG[id], BP([60, 120, 180, 240][i], -112)], T_CHG + 1.2 + i * 0.06, 2.0, { trail: false, dustSize: 16, dustOp: 0.35 }));
 ["t2", "t3", "t4"].forEach((id, i) => BW.hit(id, T_COVER + 0.1 + i * 0.1, { from: CH.i3, at: RP[id], loss: 0.1, marks: 1, shaken: true, until: END }));
 // "His dragoons rode along the river bank": the two dragoon boxes ride NE along the bank
@@ -163,7 +171,7 @@ BW.rout("t5", T_BROKE + 0.1, { dir: [0.93, -0.36], n: 4 });
 BW.rout("t1", T_BROKE + 0.3, { dir: [0.93, -0.36], n: 4 });
 const RUN = { t2: [1400, 330], t3: [1450, 360], t4: [1500, 400], cm: [1340, 285] };
 Object.entries(RUN).forEach(([id, p], i) => march(id, [RP[id], p], T_BROKE + 0.2 + i * 0.12, END - T_BROKE + 0.4, { trail: false, dustSize: 22, dustOp: 0.5 }));
-Object.keys(CH).forEach((id, i) => march(id, [CH[id], BP([30, 90, 150, 210, 270][i], -6)], T_BROKE + 1.4 + i * 0.05, 0.9, { trail: false, dustSize: 18, dustOp: 0.4 }));
+Object.keys(CH).forEach((id, i) => march(id, [CH[id], BP([30, 90, 150, 210, 270][i], -16)], T_BROKE + 1.4 + i * 0.05, 0.9, { trail: false, dustSize: 18, dustOp: 0.4 }));
 HATCH([BP(-10, -30), BP(BL + 10, -30), BP(BL + 10, 30), BP(-10, 30)], "allies", T_BROKE + 0.5, { hold: 1.6 });
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32, 38, 44, 50, 56, 61], { show: true });
 camera(_camH(_CK));

@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy import ndimage
 SB = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"; SR = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
 CARDS = {
-    "lightinf": ("THE HUDSON HIGHLANDS  \u00b7  JULY 1779", ["A GENERAL", "AT THIRTY-FOUR"], "Washington gives him a new corps of light infantry"),
+    "lightinf": ("THE HUDSON HIGHLANDS  \u00b7  JULY 1779", ["A GENERAL", "AT THIRTY-FOUR"], ""),
 }
 PW, PH = 2400, 1350
 for key, (top, lines, sub) in CARDS.items():

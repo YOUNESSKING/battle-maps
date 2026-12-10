@@ -1,14 +1,19 @@
 """The vidIQ fort icon painted the post-1801 Union flag (red St Patrick saltire). In 1779 the fort flew the 1606 Union flag:
 erase the painted flag (inpaint the sky) and lay our 1606 flag (assets/media/gb_flag_1606.png) back on the pole, waved, folded and
-torch-lit to match the painting.  usage (from wayne/): python3 tools/fix_flag_1606_wy.py  -> youtube/thumb/icon_fort_1606.jpg"""
-import numpy as np, cv2
+torch-lit to match the painting.  usage (from wayne/): python3 tools/fix_flag_1606_wy.py  -> youtube/thumb/icon_fort_1606.jpg
+EXT fix (2026-12-10): `python3 tools/fix_flag_1606_wy.py earthwork` puts the same flag on the bare pole of the new vidIQ earthwork-redoubt
+painting (icon_earthwork_raw.jpg: earthen parapet, two rows of abatis, rocky point, no flag drawn) -> youtube/thumb/icon_earthwork_1606.jpg"""
+import sys, numpy as np, cv2
 from PIL import Image, ImageFilter
-im = cv2.imread("youtube/thumb/icon_fort_raw.jpg"); H, W = im.shape[:2]
+EW = len(sys.argv) > 1 and sys.argv[1] == "earthwork"
+im = cv2.imread("youtube/thumb/icon_earthwork_raw.jpg" if EW else "youtube/thumb/icon_fort_raw.jpg"); H, W = im.shape[:2]
 quad = np.array([(884, 84), (1200, 160), (1222, 330), (888, 292)], np.int32)     # painted flag (hoist top, fly top, fly bottom, hoist bottom)
 m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [quad], 255); m = cv2.dilate(m, np.ones((15, 15), np.uint8))
 m[:, :878] = 0                                                                       # keep the pole
-clean = cv2.inpaint(im, m, 9, cv2.INPAINT_TELEA)
-sky = cv2.GaussianBlur(clean, (0, 0), 6); clean = np.where(m[..., None] > 0, (0.6 * sky + 0.4 * clean).astype(np.uint8), clean)
+if EW: clean = im.copy()   # the earthwork painting has a bare pole: nothing to erase
+else:
+    clean = cv2.inpaint(im, m, 9, cv2.INPAINT_TELEA)
+    sky = cv2.GaussianBlur(clean, (0, 0), 6); clean = np.where(m[..., None] > 0, (0.6 * sky + 0.4 * clean).astype(np.uint8), clean)
 # --- flag: 1606, waved (mesh), folds shaded, painterly
 fl = np.array(Image.open("assets/media/gb_flag_1606.png").convert("RGB").resize((600, 360))).astype(np.float32)
 fl = fl * 0.86 + np.array([12, 8, 4])                                                   # aged, warm
@@ -33,7 +38,7 @@ flag = np.array(fpil)[..., ::-1].copy()
 flag = cv2.edgePreservingFilter(flag, flags=1, sigma_s=20, sigma_r=0.3).astype(np.float32)   # soft paint look
 flag = flag * 0.86 + np.array([60, 30, 14], np.float32) * 0.14                      # night ambient (BGR navy) so it sits in the painting
 alpha = cv2.GaussianBlur(alpha, (3, 3), 0)
-px, py = 888, 88
+px, py = (1036, 70) if EW else (888, 88)
 roi = clean[py:py + fh, px:px + fw].astype(np.float32); a = alpha[..., None]
 clean[py:py + fh, px:px + fw] = np.clip(roi * (1 - a) + flag * a, 0, 255).astype(np.uint8)
-cv2.imwrite("youtube/thumb/icon_fort_1606.jpg", clean, [cv2.IMWRITE_JPEG_QUALITY, 95]); print("ok")
+cv2.imwrite("youtube/thumb/icon_earthwork_1606.jpg" if EW else "youtube/thumb/icon_fort_1606.jpg", clean, [cv2.IMWRITE_JPEG_QUALITY, 95]); print("ok")
