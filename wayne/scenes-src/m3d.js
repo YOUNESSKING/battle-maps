@@ -8,7 +8,7 @@
 // r1 (critics A #3/#6, B #1/#5; coordinator round 1): the whole scene at the close (painted) scale 2.0-2.2 like m3c (one woods style); Fort Miamis =
 //   a British bastioned earthwork (the Stony Point works ink style), its name on "Fort Miamis", the gb flag pin, CAMPBELL as a neutral tag on the fort
 //   (no red box: red = the Confederacy); the gate-shut beat = the fort outline + flag flash and a closed-gate bar on the west face; the warriors stop
-//   outside >= 60 screen px apart, then turn away west; big scorch patches (villages = round, cornfields = striped) on "burned the villages and
+//   outside >= 60 screen px apart, then turn away west; round ash patches (polish r3: no striped fields) on "burned the villages and
 //   cornfields"; NO archive insert at Greenville any more: the map stays, with a parchment lower third TREATY OF GREENVILLE · 1795 on "signed a
 //   treaty" and the parchment quote card THE LAST TO SIGN ... THE LAST TO BREAK IT on its words; the ledger rows short (no wrap); ledger and method
 //   card each alone.
@@ -61,7 +61,8 @@ const FORT = FMW();
 const FLAG = SIDEFLAG("gb", FM, 0);
 const RUN = { t2: [1400, 330], t3: [1450, 360], t4: [1500, 400], cm: [1340, 285] };
 Object.entries(RUN).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: "" }));
-const LG = { i1: BP(30, -6), i2: BP(90, -6), i3: BP(150, -6), i4: BP(210, -6), i5: BP(270, -6), j1: BP(60, -112), j2: BP(120, -112), j3: BP(180, -112), j4: BP(240, -112),
+const LG = { i1: BP(30, -16), i2: BP(90, -16), i3: BP(150, -16), i4: BP(210, -16), i5: BP(270, -16),   // polish r3: = m3c's new last frame (front line at -16)
+  j1: BP(60, -112), j2: BP(120, -112), j3: BP(180, -112), j4: BP(240, -112),
   d1: [1330, 560], d2: [1280, 590], v1: BP(-115, 60), v2: BP(-50, 95) };
 Object.entries(LG).forEach(([id, p]) => { const cav = id[0] === "v" || id[0] === "d"; UNIT(id, "allies", p, cav ? "cavalry" : "infantry", { ech: cav ? "" : "X" }); });
 const WY = BANNER("wayne", "Anthony Wayne", "us", BP(-10, -250), 0, { side: "east" });
@@ -92,14 +93,22 @@ BW.O.ledger.hide(T_BURN - 0.3);
 // "Wayne's men burned the villages and cornfields around the fort, in sight of the British": three blue boxes come up; scorch patches (sober, no glow)
 const UPB = { i2: [1660, 240], i3: [1630, 300], i4: [1700, 320] };
 Object.entries(UPB).forEach(([id, p], i) => march(id, [LG[id], p], T_LOST + 0.5 + i * 0.25, T_BURN - T_LOST - 0.8, { trail: false, dustSize: 18, dustOp: 0.35, n: 30 }));
-const SCORCH = (p, t, corn) => { const body = corn
-    ? `<div style="position:absolute;left:-58px;top:-36px;width:116px;height:72px;transform:rotate(-18deg);border-radius:6px;background:repeating-linear-gradient(90deg,rgba(26,20,14,.82) 0 7px,rgba(64,48,30,.62) 7px 13px);box-shadow:0 0 14px 6px rgba(30,24,16,.45)"></div>`
-    : `<div style="position:absolute;left:-60px;top:-40px;width:120px;height:80px;border-radius:50%;background:radial-gradient(ellipse,rgba(20,16,12,.9) 0%,rgba(34,26,18,.7) 45%,rgba(40,30,20,0) 74%)"></div>`;
-  const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0">${body}<div class="hz" style="position:absolute;left:-46px;top:-130px;width:92px;height:120px;border-radius:50%;background:radial-gradient(ellipse,rgba(132,128,120,.55) 0%,rgba(132,128,120,0) 70%)"></div></div>`, p[0], p[1], { t }));
-  const hz = el.querySelector(".hz"); tl.fromTo(hz, { y: 14, opacity: 0 }, { y: -20, opacity: 1, duration: 3.0, ease: "sine.out", immediateRender: false }, t);
+// polish r3 (critic A 4): NO striped rectangles (they read as farm fields, STYLE_LOCK 2f) and nothing cut by the top edge: every burn mark is an
+//   irregular round ash / scorch patch (3-4 overlapping charcoal blobs, a faint ember tint that dims), spreading on its word with a thin smoke haze,
+//   all on the fort's north bank inside the frame (camera 1960,252 x2.15 = map x 1513-2407, y 1-503), >= 120 screen px off the boxes and the fort
+const SCORCH = (p, t, k = 1, seed = 1) => { const R = (i) => { const h = Math.sin((seed * 31 + i) * 12.9898) * 43758.5453; return h - Math.floor(h); };
+  const blobs = [0, 1, 2, 3].map((i) => { const w = (62 + R(i) * 40) * k, h = w * (0.62 + R(i + 9) * 0.3), x = (R(i + 17) - 0.5) * 46 * k, y = (R(i + 23) - 0.5) * 30 * k;
+    return `<div style="position:absolute;left:${(x - w / 2).toFixed(1)}px;top:${(y - h / 2).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;border-radius:${(44 + R(i + 5) * 12).toFixed(0)}% ${(56 - R(i + 6) * 12).toFixed(0)}% ${(48 + R(i + 7) * 10).toFixed(0)}% ${(52 - R(i + 8) * 10).toFixed(0)}%;transform:rotate(${(R(i + 3) * 180).toFixed(0)}deg);background:radial-gradient(ellipse,rgba(22,18,14,.78) 0%,rgba(36,28,20,.55) 48%,rgba(44,34,24,0) 76%)"></div>`; }).join("");
+  const ember = `<div class="em" style="position:absolute;left:${-34 * k}px;top:${-22 * k}px;width:${68 * k}px;height:${44 * k}px;border-radius:50%;background:radial-gradient(ellipse,rgba(176,74,28,.38) 0%,rgba(150,58,22,.15) 45%,rgba(120,40,16,0) 72%)"></div>`;
+  const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div class="sc" style="position:absolute;left:0;top:0;width:0;height:0">${blobs}${ember}</div><div class="hz" style="position:absolute;left:-40px;top:-122px;width:80px;height:112px;border-radius:50%;background:radial-gradient(ellipse,rgba(132,128,120,.5) 0%,rgba(132,128,120,0) 70%)"></div></div>`, p[0], p[1], { t }));
+  const sc = el.querySelector(".sc"), em = el.querySelector(".em"), hz = el.querySelector(".hz");
+  tl.fromTo(sc, { scale: 0.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.3, ease: "power2.out", immediateRender: false }, t);
+  tl.fromTo(em, { opacity: 1 }, { opacity: 0.3, duration: 4.0, ease: "sine.inOut", immediateRender: false }, t + 0.6);   // the ember dims to a faint tint
+  tl.fromTo(hz, { y: 14, opacity: 0 }, { y: -20, opacity: 1, duration: 3.0, ease: "sine.out", immediateRender: false }, t);
   tl.to(hz, { y: -46, opacity: 0, duration: 3.5, ease: "sine.in" }, t + 3.0); return el; };
-[[1770, 185, 0], [1865, 45, 0], [2140, 50, 0]].forEach(([x, y], i) => SCORCH([x, y], T_BURN + 0.15 + i * 0.3, false));
-[[1745, 105], [1960, 25]].forEach((p, i) => SCORCH(p, T_CORN + 0.1 + i * 0.3, true));
+// "burned the villages": three patches (villages); "and cornfields": two wider, flatter ones (fields) -- all round, none ruled
+[[1774, 120], [1895, 96], [2128, 92]].forEach(([x, y], i) => SCORCH([x, y], T_BURN + 0.15 + i * 0.3, 1, i + 1));
+[[1655, 160], [1812, 205]].forEach((p, i) => SCORCH(p, T_CORN + 0.1 + i * 0.3, 1.3, i + 7));
 SFX("tick", T_BURN + 0.2);
 tl.to(RIM, { attr: { "stroke-width": 5, stroke: "#ffe7a0" }, duration: 0.2, yoyo: true, repeat: 1 }, T_SIGHT + 0.1); PULSE(FLAG, T_SIGHT + 0.1, 1.25);
 focus(FM, 80, T_GATE + 0.1, T_YEAR - 0.2);

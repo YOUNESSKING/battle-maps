@@ -33,7 +33,8 @@ LIVING({ clouds: 0.08, light: "day" });
 // r1 (critic A #5): the close shot is framed WEST of the baked "Pittsburgh" name (box 916-1192), so nothing reads as western Pennsylvania: the frame
 //   holds the Ohio at Fort Washington (Cincinnati) and the march north to St. Clair's field (Fort Recovery, 40.41 N -84.78 W, by the later Indiana
 //   line); the pull-back on "It was the worst defeat" shows the field far west of Pittsburgh, south-west of the west end of Lake Erie and Detroit.
-camera([[0, 450, 850, 2.1], [T_ARMY, 448, 845, 2.1], [T_CONF + 1.0, 440, 800, 2.15, "sine.inOut"], [T_KILL + 2.0, 440, 805, 2.15],
+// polish r3 (critic B 2): open ~60 map px further south so the Ohio and its carved name sit inside the frame on "Ohio country"
+camera([[0, 450, 910, 2.1], [T_ARMY + 0.6, 449, 900, 2.1], [T_CONF - 0.4, 446, 840, 2.12, "sine.inOut"], [T_CONF + 1.0, 440, 800, 2.15, "sine.inOut"], [T_KILL + 2.0, 440, 805, 2.15],
   [T_WORST + 1.5, 700, 700, 1.3, "sine.inOut"], [T_PLAN + 2.0, 1200, 700, 0.8, "power2.inOut"], [END, 1205, 705, 0.81]]);
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
@@ -48,7 +49,7 @@ BW.date("4 NOVEMBER 1791", T_NOV + 0.1); SFX("tick", T_NOV + 0.2);
 const ARMIES = [{ name: "United States", sub: "St. Clair's army", color: "#2c57b7" }, { name: "Western Confederacy", sub: "Shawnee · Miami · Lenape · allies", color: "#bc2528" }];
 BW.legend(T_SHAW - 0.2, T_600 - 0.2, ARMIES);
 BW.legend(T_WORST + 2.6, END + 1, ARMIES);   // steps out under the 600+ card
-RIVER("ohio", "Ohio", T_OHIO + 0.05, { near: [520, 1050], side: "below" });
+RIVER("ohio", "Ohio", T_OHIO + 0.05, { near: [520, 1050], side: "above", s: 1.4 });   // polish r3 (critic B 2): "below" was clipped at the bottom edge
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "an American army under General Arthur St. Clair": a column marching north from the Ohio toward the upper Wabash (St. Clair's field)
 // r1: the column starts on the north bank at Fort Washington (Cincinnati, 402,1011) and marches north up the Great Miami country to the field
@@ -70,8 +71,11 @@ W.forEach((id, i) => PULSE(BLK(id), T_DEF + 0.2 + i * 0.06, 1.15));
   GC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; SFX("hit", T_600 + 0.1);
   const q = GC.querySelector(".q4"); gsap.set(q, { autoAlpha: 0 }); tl.to(q, { autoAlpha: 1, duration: 0.35 }, T_QUART + 0.05); SFX("tick", T_QUART + 0.1); }
 ["s0", "s1", "s2"].forEach((id, i) => BW.wipe(id, T_KILL + 0.1 + i * 0.25, { from: RING[i % 3], at: COLF[i], marks: 0 }));
+// polish r3 (critic A 3): BW.wipe fades the box + tag but not the echelon mark: the "II" ticks leave with their boxes
+["s0", "s1", "s2"].forEach((id, i) => { const e = B.units[id].el.querySelector(".fxk-size"); if (e) tl.to(e, { autoAlpha: 0, duration: 0.8 }, T_KILL + 0.3 + i * 0.25); });
 tl.to(STC, { autoAlpha: 0, duration: 1.2 }, T_KILL + 0.5);
-["s3", "s4"].forEach((id, i) => { march(id, [COLF[3 + i], [COLF[3 + i][0] + 26, COLF[3 + i][1] + 150]], T_KILL + 0.6 + i * 0.2, 3.0, { trail: false, dustSize: 16, dustOp: 0.45 });
+["s3", "s4"].forEach((id, i) => { march(id, [COLF[3 + i], [COLF[3 + i][0] + 30, COLF[3 + i][1] + 18]], T_KILL + 0.6 + i * 0.2, 3.0,   // polish r3: a short break back south, above the 600+ card, inside the frame
+    { trail: false, dustSize: 16, dustOp: 0.45 });
   BW.hit(id, T_KILL + 0.3 + i * 0.15, { from: C, at: COLF[3 + i], loss: 0.12, marks: 1, until: T_PLAN }); });
 hideU(["s0", "s1", "s2"], T_WORST + 0.5); hideU(["s3", "s4"], T_PLAN + 0.6);
 // ---------------------------------------------------------------------------------------------------------------------------------

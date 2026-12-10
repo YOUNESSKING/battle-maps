@@ -25,8 +25,9 @@ const T_TWO = at(P, "two years"), T_LEG = at(P, "the Legion of the United States
   T_LT = at(P, "Little Turtle"), T_CHIEF = at(P, "a chief who never sleeps");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
+// polish r3 (critic A 7): the fort-line shot is framed ~40 map px further north so the Maumee flag pin (555,440) stays inside the top edge
 camera([[0, 1205, 705, 0.81], [0.4, 1205, 705, 0.81], [T_TWO + 1.2, 1135, 600, 1.4, "power2.inOut"], [T_NORTH, 1130, 605, 1.42],
-  [T_FORT + 0.6, 720, 820, 1.35, "power2.inOut"], [T_FIELD + 0.4, 712, 800, 1.38], [T_SUM + 1.0, 580, 750, 1.75, "power2.inOut"], [END, 575, 752, 1.78]]);
+  [T_FORT + 0.6, 720, 770, 1.35, "power2.inOut"], [T_FIELD + 0.4, 712, 770, 1.38], [T_SUM + 1.0, 580, 750, 1.75, "power2.inOut"], [END, 575, 752, 1.78]]);
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 BW.dateNow("4 NOVEMBER 1791");
@@ -43,7 +44,7 @@ const BORDER = [[300, 985], [455, 1010], [610, 1040], [760, 1050], [880, 985], [
 BORDER.forEach((p, i) => UNIT("w" + i, "british", p, "infantry", { ech: "" }));
 hideU(BORDER.map((p, i) => "w" + i), T_TWO);
 const DET = [545, 305], MAU = [555, 440];
-SIDEFLAG("gb", DET, 0); SIDEFLAG("gb", MAU, 0);
+SIDEFLAG("gb", DET, 0, T_FIELD + 0.2); SIDEFLAG("gb", MAU, 0, T_FIELD + 0.2);   // polish r3 (critic A 7): they leave before the close Fort Recovery shot (the Maumee pin would clip the top edge); m3c shows Fort Miamis again on its word
 const WAS = BANNER("washington", "George Washington", "us", [2106, 800], 0, { side: [-230, 0], until: 1.2 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // Wayne's banner on the HQ box north of Pittsburgh; "the Legion of the United States": four groups drop in around Legionville
@@ -82,7 +83,9 @@ PULSE(FP[3].firstElementChild, T_ATT + 0.1, 1.4); PULSE(FP[3].firstElementChild,
 tl.to(B.units.a1.el.querySelector(".tag"), { autoAlpha: 0, duration: 0.4 }, T_LT + 3.6);
 ["wy", "i1", "rf", "ar"].forEach((id, i) => PULSE(BLK(id), T_DRIV + 0.5 + i * 0.08, 1.15));
 // "a chief who never sleeps": the lower-third quote card (tradition: "is said to" is in the words)
-quote("&ldquo;A CHIEF WHO NEVER SLEEPS&rdquo;", "LITTLE TURTLE, BY TRADITION", T_CHIEF + 0.05, null, { col: "#bc2528", size: 46, top: 800, mw: 1100 });
+// polish r3 (critic B 1): the card lands ON its word (the measured word is ~0.17 s before the proportional at(): film 570.93 = scene 35.86) and
+//   holds to the cut; m3c opens on the same card for 1.1 s (scenes-src/m3c.js top), so it reads ~3 s in all
+quote("&ldquo;A CHIEF WHO NEVER SLEEPS&rdquo;", "LITTLE TURTLE, BY TRADITION", T_CHIEF - 0.15, null, { col: "#bc2528", size: 46, top: 800, mw: 1100 });
 PULSE(WY.firstElementChild, T_CHIEF + 0.3, 1.15);
 if (GD.var.audit) LABEL_AUDIT([2, 6, 10, 14, 18, 22, 26, 30, 34, 37], { show: true });
 }
