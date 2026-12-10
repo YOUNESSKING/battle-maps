@@ -25,3 +25,8 @@
 5. Either: consider a tiny moon or torch glint on A's fort to say "night" at feed size.
 
 Decision: ship A as MAIN, B as the Test & Compare variant after fixes 1-3.
+
+## Re-check (round 2)
+- **A: 8.6 / 10 - CLEARED.** Blue blocks now clear the band, tags bigger, arrow cleaner. Still no night cue at feed size (optional).
+- **B: 8.5 / 10 - CLEARED (borderline).** Fort is bigger and feathered, gold arrow is smooth, sub-line readable, word off the frame top. 
+- Must-fix left: none. Nice-to-have on B: the middle navy gap and reeds are faint at 168x94; enlarge the seal slightly.

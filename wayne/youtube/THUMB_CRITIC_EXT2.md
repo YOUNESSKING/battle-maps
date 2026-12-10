@@ -24,3 +24,8 @@
 3. B: arrow colour to gold/cream, long smooth curve.
 4. A: move the HUDSON RIVER tag onto the water; end the arrow tip at the western works (not the cliff).
 5. A: keep the blue column clear of the band.
+
+## Re-check (round 2)
+- **A: 8.5 / 10 - CLEARED.** Arrow now ends at the western works; blue column clear of band.
+- **B: 8.5 / 10 - CLEARED (borderline).** Musket-and-bayonet seal and earthwork redoubt with abatis are accurate; 1606 flag fine; arrow palette fits; marsh hint present.
+- Must-fix left: none blocking. A: the HUDSON RIVER tag still sits over hill/sky; the river is the pale band at far left, so move the tag there if easy. B: marsh reeds are tiny.
