@@ -48,3 +48,8 @@ can overrule any of them.
     m2-8 (it hid the reunion), the m3-6 insert moved to m3-7 "Richmond papers mocked" (it hid the climax), background shot lengths 2/8.5/6/3.73 s so
     the Harpers Ferry label lands on its words. Scene fixes in two agents (F1: m1d night snap + volley in the pause, e1, e2, end, hook-a;
     F2: Fleetwood Hill relief, H. B. McCLELLAN tag, Brandy cloud shadows halved, Hazel Grove clearing, m2c night, m3e method card). One pod batch.
+13. **v2 (round-1 fixes):** 15 scenes re-rendered: m3c, m3d, m2e, m3a on one RunPod pod (A4000 community, terminated, list empty; balance $0.508,
+    total spend $0.874), the other 11 LOCAL (SwiftShader, ~11x real time: hyperframes render --workers 2; the local look matched the pod render on a
+    side-by-side frame). A container restart stopped the local queue once; it was resumed from the last finished scene. hook-a's opening kept the
+    seam computed from the pod render (its first 9 s are unchanged; a re-fit on the local render drifted to -105 px). Gate: LOOK LOCK OK, flash
+    100/100, dark hits = name-slam dim + method-card panels, SOUND LOCK OK, -14.1 LUFS, TP -1.7 dBTP (final limiter).
