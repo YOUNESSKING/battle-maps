@@ -43,8 +43,9 @@ PLACE_LABEL("AGE 51", PI, T_51 + 0.05, { dx: 0, dy: 52, size: 22, hold: 2.0 });
 B.caption("&ldquo;MAD ANTHONY&rdquo;", T_MAD + 0.05, T_SP - 0.4);
 PULSE(WY.firstElementChild, T_MAD + 0.2, 1.12);
 // "at Stony Point" / "At Green Spring" / "at Fallen Timbers": a light + a label on each place, on its word
-[[T_SP, [2320, 501], "Stony Point", -44], [T_GS, [1804, 1438], "Green Spring", -44], [T_FT, [550, 425], "Fallen Timbers", 30]].forEach(([t, p, n, dy]) => {
-  focus(p, 60, t + 0.05, t + 3.0); PLACE_LABEL(n, p, t + 0.1, { dx: 0, dy, size: 26, hold: 3.0 }); });
+[[T_SP, [2320, 501], "Stony Point", -60], [T_GS, [1804, 1438], "Green Spring", -60], [T_FT, [550, 425], "Fallen Timbers", 40]].forEach(([t, p, n, dy]) => {
+  focus(p, 60, t + 0.05, t + 3.0); PLACE_LABEL(`<span style="color:#fff3c4;text-shadow:0 0 3px #120e08,0 0 8px rgba(18,14,8,.95),0 2px 4px rgba(0,0,0,.9),0 0 18px rgba(18,14,8,.7)">${n}</span>`, p, t + 0.05, { dx: 0, dy, size: 40, hold: 3.5 }); });
+// r1 (critic A #8): the three recap labels at place-label size (40 px on screen, ivory with a dark halo for contrast), on their words, 3.5 s each
 tl.to(WY, { autoAlpha: 0, duration: 0.8 }, T_PLAN - 0.3);
 // end-2: the method card lights 1-2-3 on the spoken lines
 GG.METHOD = ["PLAN EVERY STEP", "ATTACK THE TRAP", "TRAIN FIRST"]; GG.METHOD_TITLE = "THE WAYNE METHOD";
