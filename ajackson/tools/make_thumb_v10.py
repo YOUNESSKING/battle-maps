@@ -1,7 +1,9 @@
 """JACKSON copy of marion/tools/make_thumb_v10.py (Grand Maneuver recipe only; owner 2026-12-10). Changed inputs only:
 portrait = vidIQ oil repaint of the Jarvis c.1819 portrait (ajackson/assets/portraits/jackson_repaint_cutout.png, not mirrored),
 payoff icon = vidIQ painted mud rampart + cannon (ajackson/assets/thumb_bg_v2/icon_rampart.png), labels NEW ORLEANS -> THE MUD WALL.
-usage: python3 ajackson/tools/make_thumb_v10.py -> ajackson/youtube/new_thumbs/thumb_v4_B_gm_HE_DUG.jpg
+usage: python3 ajackson/tools/make_thumb_v10.py -> ajackson/youtube/new_thumbs/thumb_v5_B_gm_HE_DUG.jpg
+v5 (critics round 3): icon mirrored so the cannon fires outward (right, away from the seal arrow), painted texture + grain
+and a 12 px warm glow on the icon (matches Marion's painted island), NEW ORLEANS label 15 px right.
 --- original docstring ---
 Marion thumbnails v9 (owner 2026-11-17; harsh critics round 6): the portrait is now a TRUE cut-out (oil repaint of the lithograph,
 helmet in frame, top feathered, shoulders bleeding off the bottom, facing the action, warm rim light + drop shadow, overlapping the scene).
@@ -108,19 +110,31 @@ def gm(word, sub, key):
     fs = ImageFont.truetype(SER, 36); s = "   ".join(" ".join(w) for w in sub.split()); sy_ = gy + glyph.height + 24
     tm = Image.new("L", (W, H), 0); tm.paste(glyph, (gx, gy)); ImageDraw.Draw(tm).text((790, sy_), s, font=fs, fill=255, anchor="ma")
     rv = v8["branch_rivers"](seed=9); rv.putalpha(ImageChops.subtract(rv.split()[3].point(lambda v: int(v * 0.32)), tm.filter(ImageFilter.MaxFilter(31)))); im = Image.alpha_composite(im, rv)
-    sx, sy = 690, 575; ix, iy = 1095, 560
+    sx, sy = 690, 575; ix, iy = 1075, 560
     ic = Image.open(AJ + "assets/thumb_bg_v2/icon_rampart.png").convert("RGBA")
     ia = np.array(ic.split()[3]).astype(float); ia[ia < 40] = 0; ic.putalpha(Image.fromarray(ia.astype(np.uint8))); ic = ic.crop(ic.getbbox())   # drop the faint glow plate
-    ic.thumbnail((430, 430), Image.LANCZOS); px, py = int(ix - ic.width / 2), int(iy - ic.height * 0.62)
+    ic = ic.transpose(Image.FLIP_LEFT_RIGHT)   # v5: fire outward, away from the seal arrow
+    ic.thumbnail((400, 400), Image.LANCZOS)
+    rgb = cv2.cvtColor(np.array(ic.convert("RGB")), cv2.COLOR_RGB2BGR)   # v5: painted, not glossy clay
+    rgb = cv2.edgePreservingFilter(rgb, flags=1, sigma_s=18, sigma_r=0.3)
+    k_ = np.random.default_rng(4).normal(0, 1, rgb.shape[:2]).astype(np.float32); k_ = cv2.GaussianBlur(k_, (0, 0), 1.2)   # short diagonal brush strokes
+    k_ = cv2.filter2D(k_, -1, np.eye(9, dtype=np.float32)[::-1] / 9); rgb = np.clip(rgb.astype(np.float32) * (1 + k_[..., None] * 0.35), 0, 255).astype(np.uint8)
+    rgb = cv2.cvtColor(rgb, cv2.COLOR_BGR2RGB).astype(float); rng_ = np.random.default_rng(3)
+    gr = cv2.GaussianBlur(rng_.normal(0, 1, rgb.shape[:2]), (0, 0), 0.8)[..., None] * 7 + cv2.GaussianBlur(rng_.normal(0, 1, rgb.shape[:2]), (0, 0), 3)[..., None] * 10
+    rgb = np.clip(rgb * np.array([1.03, 0.99, 0.9]) + gr, 0, 255)
+    pic = Image.fromarray(rgb.astype(np.uint8)); pic = ImageEnhance.Color(pic).enhance(0.85).convert("RGBA"); pic.putalpha(ic.split()[3]); ic = pic
+    px, py = int(ix - ic.width / 2), int(iy - ic.height * 0.62)
     lum = np.array(ic.convert("L")).astype(float) * (np.array(ic.split()[3]) > 200); my, mx = np.unravel_index(np.argmax(cv2.GaussianBlur(lum, (31, 31), 0)), lum.shape)
     lx, ly = px + mx, py + my                  # muzzle flash position in the icon
     bloom = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(bloom).ellipse([lx - 150, ly - 150, lx + 150, ly + 150], fill=(255, 138, 42, 150)); im = Image.alpha_composite(im, bloom.filter(ImageFilter.GaussianBlur(60)))
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gm_ = Image.new("L", (W, H), 0); gm_.paste(ic.split()[3].point(lambda v: 255 if v > 60 else 0), (px, py))
+    glow.paste(Image.new("RGBA", (W, H), (255, 176, 90, 200)), (0, 0), gm_.filter(ImageFilter.MaxFilter(9))); im = Image.alpha_composite(im, glow.filter(ImageFilter.GaussianBlur(12)))   # v5: 12 px warm glow
     im.alpha_composite(ic, (px, py))
     hot = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(hot).ellipse([lx - 90, ly - 90, lx + 90, ly + 90], fill=(255, 160, 60, 120)); im = Image.alpha_composite(im, hot.filter(ImageFilter.GaussianBlur(30)))
     im = glossy_seal(im, (sx, sy), 66)
     im = v5["taper_arrow"](im, [(sx + 72, sy - 4), (840, sy - 38), (ix - 175, sy - 8)], 36, 16, (126, 195, 255, 255), glow=(70, 150, 240, 170))
     fl = ImageFont.truetype(SER, 40)
-    for t, (x, y), anc in [("NEW ORLEANS", (sx, sy + 82), "ma"), ("THE MUD WALL", (ix, 668), "ma")]:
+    for t, (x, y), anc in [("NEW ORLEANS", (sx + 15, sy + 82), "ma"), ("THE MUD WALL", (ix, 668), "ma")]:
         g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).text((x, y), t, font=fl, fill=(255, 210, 140, 160), anchor=anc); im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(6)))
         im = v5["text_shadow"](im, (x, y), t, fl, (246, 232, 196), anc, off=(2, 3), blur=3, op=220, stroke_width=1, stroke_fill=(246, 232, 196))
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); shg = Image.new("RGBA", glyph.size, (0, 0, 0, 255)); shg.putalpha(glyph.point(lambda v: int(v * 0.5))); sh.alpha_composite(shg, (gx, gy + 8))
@@ -128,5 +142,5 @@ def gm(word, sub, key):
     im = v5["text_shadow"](im, (790, sy_), s, fs, (232, 220, 192), "ma", off=(0, 3), blur=4, op=180)
     b, (fx, fy) = cutout(122, flip=False, grade="warm"); x0, y0 = int(178 - fx), int(478 - fy)
     im = place(im, b, x0, y0, (156, 196, 255), "right")
-    out = AJ + f"youtube/new_thumbs/thumb_v4_B_gm_{key}.jpg"; im.convert("RGB").save(out, quality=94); outs.append(out)
+    out = AJ + f"youtube/new_thumbs/thumb_v5_B_gm_{key}.jpg"; im.convert("RGB").save(out, quality=94); outs.append(out)
 gm("HE DUG.", "THEN THE BRITISH ATTACKED", "HE_DUG"); print(outs)
