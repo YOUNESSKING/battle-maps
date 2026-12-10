@@ -43,7 +43,7 @@ Upload with thumbnail A + title A as the main package. In Studio run Test & comp
 Which was Jeb Stuart's greatest move? 1) The ride around McClellan, 2) The guns of Hazel Grove, or 3) The fight for Fleetwood Hill? Vote with a number, and tell us which commander we should cover next.
 
 ## Recommended publish date
-RECOMMENDED DATE: see report
+RECOMMENDED DATE: Wednesday 2026-12-16, 14:00 UTC (3-4 days after Wayne #24, planned for Sat 2026-12-12), only if Wayne, Custer and Longstreet did not flop; otherwise hold until the channel is hot again (DATA_RULES 1)
 
 ## Packaging claims
 | Claim | Verdict | Source |

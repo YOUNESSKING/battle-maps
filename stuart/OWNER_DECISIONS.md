@@ -53,3 +53,12 @@ can overrule any of them.
     side-by-side frame). A container restart stopped the local queue once; it was resumed from the last finished scene. hook-a's opening kept the
     seam computed from the pod render (its first 9 s are unchanged; a re-fit on the local render drifted to -105 px). Gate: LOOK LOCK OK, flash
     100/100, dark hits = name-slam dim + method-card panels, SOUND LOCK OK, -14.1 LUFS, TP -1.7 dBTP (final limiter).
+14. **Full film round 2: critic A 8.6 / 8.4 NO (by 0.1), critic B 8.7 / 8.5 YES** (stakes PASS). Last fix round (10 scenes, rendered LOCAL to stay
+    under the $1.0 budget): end (1862 boxes out before the recap banners; the three method items together >= 2 s), Fleetwood Hill as a slim N-S
+    ridge (m3a-m3e), m3b volley out of "they stopped", e1 Harrisburg in frame, m2f dusk capped, sub labels, m2a push arrow + Sedgwick on its words.
+    Declined: B's m3-7 insert swap to the Forbes sketch (it is Rappahannock Station 1864, not Brandy Station). Milestone merged to main (PR #172).
+15. **Round 3 (last): critic A 8.7 / 8.6 YES, critic B 8.8 / 8.6 YES** (stakes PASS). Final: 12:51, flash 101/101, SOUND LOCK OK, -14.1 LUFS,
+    TP -1.7. Thumbnails after 3 rounds: A 8.2 / 8.5, B 8.2 / 8.6 (just under 8.5 vs the published references: the red blocks still read a little
+    like stickers next to Grant's painted army; owner backlog). Gofile https://gofile.io/d/X9UXrjrt (md5-verified). RunPod total $0.874 (balance
+    $0.508), pod list empty. Publish recommendation: Wednesday 2026-12-16, 14:00 UTC, 3-4 days after Wayne (planned Sat 12-12), IF Wayne / Custer /
+    Longstreet did not flop (CHANNEL_LOG has no numbers yet); otherwise hold until the channel is hot again.

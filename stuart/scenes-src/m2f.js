@@ -43,7 +43,7 @@ const MAPLAYER = (src, x, y, w, h, t = 0, until) => { const d = document.createE
   if (until != null) tl.to(d, { autoAlpha: 0, duration: 0.8 }, until); return d; };
 const CLEARING = (t = 0, until) => MAPLAYER("assets/media/hazel_grove_clearing.png", 992, 910, 300, 260, t, until);
 CLEARING(0);
-LIGHT("dusk", W_.died + 0.1, 3.0, 0.4);
+LIGHT("dusk", W_.died + 0.1, 3.0, 0.25);   // full r2 A5: capped at 0.25 (0.4 went brown and speckled)
 camera([[0, 1300, 970, 1.9], [W_.fell, 1305, 960, 1.9], [W_.met, 1350, 905, 1.6, "power2.inOut"], [W_.rule, 1355, 905, 1.6],
   [W_.high + 0.6, 1230, 960, 1.75, "power2.inOut"], [W_.died, 1225, 965, 1.75], [W_.another, 1250, 860, 1.2, "power2.inOut"],
   [W_.month, 1180, 780, 1.15, "sine.inOut"], [END, 1080, 680, 1.12, "sine.inOut"]]);

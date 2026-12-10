@@ -39,7 +39,7 @@ MASS = [(205, 345, -0.22, 2, 2), (300, 318, -0.14, 3, 2), (400, 292, -0.06, 2, 1
 for (x, y, an, c_, r_) in MASS:
     im = formation(im, (x, y), RED, c_, r_, cw=36, ch=24, gap=4, ang=an, ol=RED_OL, mark="inf")
 # Stuart's column (BLUE): a small cavalry column, lower left
-im = formation(im, (22, 478), BLUE, 4, 1, cw=50, ch=32, gap=8, ang=-0.40, ol=BLUE_OL, mark="cav")
+im = formation(im, (34, 484), BLUE, 4, 1, cw=60, ch=38, gap=8, ang=-0.40, ol=BLUE_OL, mark="cav")
 # ---------- wide grungy white sweep arrow (from behind the band, up and into the swamp) ----------
 def grunge_arrow(im, pts, w0, w1):
     N = 140; P = []

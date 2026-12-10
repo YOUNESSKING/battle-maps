@@ -30,7 +30,7 @@ const MAPLAYER = (src, x, y, w, h, t = 0, until) => { const d = document.createE
   const r2 = document.getElementById("relief2"); WORLD.insertBefore(d, r2 ? r2.nextSibling : OVL);
   if (t > 0.05) { gsap.set(d, { autoAlpha: 0 }); tl.to(d, { autoAlpha: 1, duration: 1.4, ease: "sine.inOut" }, t); }
   if (until != null) tl.to(d, { autoAlpha: 0, duration: 0.8 }, until); return d; };
-const RIDGE = (t = 0, until) => MAPLAYER("assets/media/fleetwood_ridge.png", 1020.5, 308.5, 679, 731, t, until);
+const RIDGE = (t = 0, until) => MAPLAYER("assets/media/fleetwood_ridge.png", 1230, 520, 240, 280, t, until);
 RIDGE(0);
 
 LIGHT("dusk", T_14 + 0.2, 6.0, 0.3);

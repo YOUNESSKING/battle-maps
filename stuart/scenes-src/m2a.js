@@ -83,11 +83,17 @@ PLACE_LABEL("The Wilderness", [1150, 760], T_WILD + 0.05, { dx: 0, dy: 0, size: 
 const LB = { l1: [1548, 1132], l2: [1624, 1110], l3: [1702, 1102], l4: [1780, 1112], l5: [1664, 1180] };
 Object.entries(LB).forEach(([id, p], i) => UNIT(id, "allies", p, "infantry", { ech: "XX", t: T_PLAN + 0.2 + i * 0.12 }));
 const LEE = BANNER("lee", "Robert E. Lee", "sc", "l2", T_LEE + 0.05, { side: "up" });
+// full r2 B2: "make Lee retreat": Hooker's push, a short red arrow from his corps down onto Lee's left (west of Lee's banner; stops ~45 px short)
+arw({ pts: [[1478, 986], [1500, 1040], [1522, 1092]], side: "rome", t: at(P, "make Lee retreat") + 0.15, dur: 1.0, width: AW(1.05, 9) });
 // "or fight on Hooker's ground": the red corps around the crossroads pulse (they dig in where they stand)
 ["ii", "xii", "iii", "v"].forEach((id, i) => PULSE(BLK(id), T_FIGHT + 0.1 + i * 0.08, 1.15));
 PULSE(HK.firstElementChild, T_FIGHT + 0.3, 1.12);
 // "with another Union force behind Lee at Fredericksburg": a red box at the east edge (Sedgwick), the label, a red arrow west behind Lee
-UNIT("sd", "british", [2440, 1092], "infantry", { ech: "XXX", t: T_ANOTHER + 0.1 });
+// full r2 B2: on the exact phrase; it rides in from the east edge (dust) and pulses on arrival, so the beat reads
+const T_SD = at(P, "another Union force behind Lee at Fredericksburg");
+UNIT("sd", "british", [2515, 1088], "infantry", { ech: "XXX", t: T_SD + 0.05 });
+march("sd", [[2515, 1088], [2478, 1090], [2440, 1092]], T_SD + 0.15, 1.3, { trail: false, dustSize: 20, dustOp: 0.45 });
+PULSE(BLK("sd"), T_SD + 1.5, 1.18);
 PLACE_LABEL("Fredericksburg &#9654;", [2440, 1092], T_FRED + 0.05, { dx: -120, dy: 36, size: 28 });
 arw({ pts: [[2405, 1098], [2200, 1112], [2020, 1118], [1860, 1120]], side: "rome", t: T_FRED + 0.2, dur: 1.4, width: AW(1.05, 9) });
 // "In other words": focus on the thin blue line, a red arrow from the crossroads; "outnumbered more than two to one": caption

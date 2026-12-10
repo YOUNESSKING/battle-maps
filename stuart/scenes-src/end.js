@@ -50,6 +50,7 @@ const T_MOST = at(P, "Most people remember"), T_LATE = at(P, "the battle he came
   T_BACK = at(P, "he got back to the hill"), T_KEEP = at(P, "Keep going."), T_MASS = at(P, "Mass the guns."), T_HOLD = at(P, "Hold the hill."),
   T_SO = at(P, "So which was"), T_ONE = at(P, "One, the ride"), T_TWO = at(P, "Two, the guns"), T_THREE = at(P, "Or three"), T_TELL = at(P, "Tell us in the comments"),
   T_WHICH = at(P, "which commander we should cover next"), T_SUB = at(P, "Subscribe, so you");
+const T_Q = at(P, "Stuart's greatest") + 0.35;   // full r2 A2: the question card comes on "Stuart's greatest move?", so all three method rows stand together >= 2 s first
 const T_CLEAN = T_TELL + 1.2;   // the final cards leave ~1 s after "1, 2 OR 3?": a clean map for the end screen
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "dusk", lightK: 0.35 });
@@ -85,14 +86,14 @@ const REC = (title, sub, t0, t1) => { const el = document.createElement("div"); 
 REC("CHANCELLORSVILLE", "THE GUNS &middot; 3 MAY 1863", T_GUNS - 0.1, T_BRANDY - 0.2);
 REC("BRANDY STATION", "THE HILL &middot; 9 JUNE 1863", T_BRANDY + 0.05, T_KEEP - 0.35);
 tl.to(GOLD, { opacity: 0.4, duration: 0.6 }, T_CHANC + 0.1);   // full r1 A6: the 1862 loop steps back while the move 2 / move 3 cards stand
-["mpor", "ms1", "ms2", "ms3", "ms4"].forEach((id, i) => B.move(id, T_CHANC + i * 0.2, 4.0, RED0[id.slice(1)][0] + 10, RED0[id.slice(1)][1] + 4));   // they shift (not idle)
+["mpor", "ms1", "ms2", "ms3", "ms4"].forEach((id, i) => B.move(id, T_KEPT + i * 0.2, 2.4, RED0[id.slice(1)][0] + 10, RED0[id.slice(1)][1] + 4));   // they shift (not idle)
+hideU(["mpor", "ms1", "ms2", "ms3", "ms4"], T_TURN - 0.3);   // full r2 A1: the 1862 army is gone (~726 film s) before the CHANCELLORSVILLE / BRANDY STATION banners
 // "Keep going. Mass the guns. Hold the hill.": the method card lights 1-2-3 on the spoken lines
 GG.METHOD = ["KEEP GOING", "MASS THE GUNS", "HOLD THE HILL"]; GG.METHOD_TITLE = "THE STUART METHOD";
-{ const MC = GG.method(3, T_KEEP - 0.2, T_SO - 0.2, [T_KEEP - 0.05, T_MASS - 0.05, T_HOLD - 0.05]); MC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; MC.style.top = "210px"; }
-hideU(["mpor", "ms1", "ms2", "ms3", "ms4"], T_SO - 0.3);
+{ const MC = GG.method(3, T_KEEP - 0.2, T_Q - 0.1, [T_KEEP - 0.05, T_MASS - 0.05, T_HOLD - 0.05]); MC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; MC.style.top = "210px"; }
 // the final question (locked overlay; silent, so the kit SFX here): numbered cards on the spoken numbers, "1, 2 OR 3?" on "Tell us", the
 // next-commander line on its words; the cards + dim leave at T_CLEAN; the corner subscribe on "Subscribe", cleared within ~2 s
-BW.O.engage.final({ moves: [["THE RIDE", "1862"], ["THE GUNS", "1863"], ["THE HILL", "1863"]], tShow: T_SO - 0.1, tNums: [T_ONE, T_TWO, T_THREE],
+BW.O.engage.final({ moves: [["THE RIDE", "1862"], ["THE GUNS", "1863"], ["THE HILL", "1863"]], tShow: T_Q, tNums: [T_ONE, T_TWO, T_THREE],
   q: "WHICH WAS HIS GREATEST MOVE?", ask: "1, 2 OR 3?", tAsk: T_TELL - 0.1, extra: "TELL US WHICH COMMANDER WE SHOULD COVER NEXT", tExtra: T_WHICH - 0.2,
   tSub: T_SUB - 0.3, subUntil: T_SUB + 2.2, until: T_CLEAN });
 { const EF = [...BW.O.root.querySelectorAll(".eng-fin")].pop(), hd = EF.querySelector(".sb");

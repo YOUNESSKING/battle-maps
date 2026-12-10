@@ -40,7 +40,7 @@ const MAPLAYER = (src, x, y, w, h, t = 0, until) => { const d = document.createE
   const r2 = document.getElementById("relief2"); WORLD.insertBefore(d, r2 ? r2.nextSibling : OVL);
   if (t > 0.05) { gsap.set(d, { autoAlpha: 0 }); tl.to(d, { autoAlpha: 1, duration: 1.4, ease: "sine.inOut" }, t); }
   if (until != null) tl.to(d, { autoAlpha: 0, duration: 0.8 }, until); return d; };
-const RIDGE = (t = 0, until) => MAPLAYER("assets/media/fleetwood_ridge.png", 1020.5, 308.5, 679, 731, t, until);
+const RIDGE = (t = 0, until) => MAPLAYER("assets/media/fleetwood_ridge.png", 1230, 520, 240, 280, t, until);
 RIDGE(0);
 
 const C0 = [1440, 590, 1.9];   // = m3b's last framing
@@ -90,7 +90,7 @@ const GRING = (p, t, until, r = 46) => { const el = pinS(GG.pin(`<div style="pos
   tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, t);
   tl.to(el, { autoAlpha: 0, duration: 0.5 }, until); return el; };
 const HILL = [1380, 704];
-PLACE_LABEL("Fleetwood Hill", [1365, 729], T_FW + 0.05, { dx: -150, dy: -30, size: 28, hold: END - T_FW + 1 });   // F2 r1: the name stays while the fight is about the hill
+PLACE_LABEL("Fleetwood Hill", [1335, 668], T_FW + 0.05, { dx: -150, dy: -30, size: 28, hold: END - T_FW + 1 });   // full r2 A3: on the ridge's W flank, clear of the red boxes below   // F2 r1: the name stays while the fight is about the hill
 const RG = GRING(HILL, T_FW + 0.15, T_SINGLE - 0.3, 92); SFX("hit", T_FW + 0.3);
 PULSE(RG.firstElementChild.firstElementChild, T_HQ + 0.2, 1.12);
 inkTrace([[1398, 738], [1392, 712], [1383, 684], [1364, 654], [1340, 628], [1320, 608]], T_ABOVE + 0.05, T_FW + 1.5, 3.2);
