@@ -1,0 +1,222 @@
+{
+ "mode": "close",
+ "zoom": 11,
+ "season": "winter",
+ "winter": {
+  "snow": 0.5,
+  "snow_alpha": 0.12,
+  "desat": 0.0,
+  "frost": {
+   "a": 0.17,
+   "edge": 0.6,
+   "north": 0.5,
+   "north_k": 4.0,
+   "woods": 0.2,
+   "col": "#d2dfec"
+  },
+  "ice": 0.25,
+  "conifers": 0.55,
+  "bare_mix": 0.35,
+  "road_col": "#84583f",
+  "snow_col": "#d2d0c2"
+ },
+ "note": "Princeton, 3 Jan 1777 (winter, frozen ground): the village on the post road + Nassau Hall, the post road to Trenton (SW) over the Stony Brook bridge (Worth's Mill), the Quaker Bridge / Saw Mill road from the south (the night march), the Thomas Clarke house and William Clarke's orchard (the clash point), the Olden house, Frog Hollow. Zoom-11 frame. Carnegie Lake (1906) and the D&R canal (1834) are modern: filled.",
+ "box": [
+  1426,
+  1798,
+  103,
+  100
+ ],
+ "focus": [
+  1483.74,
+  1855.6
+ ],
+ "stills": [
+  {
+   "at": [
+    1477.5,
+    1848.0
+   ],
+   "dist": 100,
+   "tilt": 34,
+   "yaw": 0
+  },
+  {
+   "at": [
+    1483.74,
+    1855.6
+   ],
+   "dist": 42,
+   "tilt": 48,
+   "yaw": -8
+  },
+  {
+   "at": [
+    1476.4,
+    1849.8
+   ],
+   "dist": 7,
+   "tilt": 58,
+   "yaw": 20
+  }
+ ],
+ "hm_ppu": 8,
+ "tex": 4096,
+ "exag": 3.8,
+ "cell": 1.85,
+ "gm_unit": 0.45,
+ "track_k": 0.5,
+ "seed": 1777,
+ "relief_noise": [
+  2.0,
+  0.6
+ ],
+ "dem_ppu": 8,
+ "dem_margin": 6,
+ "dem_edits": {
+  "fill_water": true,
+  "flat_sd": 0.15,
+  "flat_low": 0.5,
+  "spike_m": 25.0
+ },
+ "creek_km2": 0.4,
+ "creeks": {
+  "paint_km2": 0.8,
+  "ribbon_km2": 1000000000.0
+ },
+ "woods": 0.03,
+ "ravine_woods": 0.6,
+ "tree_spacing": 0.28,
+ "clear_blur": 0.8,
+ "clear_noise_u": 1.6,
+ "river_woods": {
+  "u": 1.8,
+  "k": 0.1
+ },
+ "tex_grade": {
+  "contrast": 1.06,
+  "sat": 1.25
+ },
+ "farm_scale": 1.8,
+ "bridge_deck": "ends",
+ "road_w_k": 0.4,
+ "bank_fill": {
+  "u": 0.15,
+  "a": 0.7
+ },
+ "rivers": [
+  {
+   "name": "Stony Brook",
+   "geo": "Stony Brook",
+   "w": 0.6,
+   "step": 0.12,
+   "snap": false,
+   "smooth": 200,
+   "valley": {
+    "depth_m": 7.0,
+    "half_u": 3.5
+   },
+   "look": {
+    "color": "#536f80",
+    "rough": 0.9,
+    "env": 0.08,
+    "ns": 0.04
+   }
+  }
+ ],
+ "roads": [
+  {
+   "name": "Post road (King's Highway)",
+   "geo": "New York post road",
+   "cls": "pike",
+   "meander": 0.12
+  },
+  {
+   "name": "Quaker Bridge road",
+   "geo": "Quaker Bridge road",
+   "cls": "pike",
+   "meander": 0.15
+  },
+  {
+   "name": "Saw Mill road",
+   "geo": "Saw Mill road",
+   "cls": "lane",
+   "meander": 0.15
+  },
+  {
+   "name": "Princeton - Morristown road",
+   "geo": "Princeton - Morristown road",
+   "cls": "pike",
+   "meander": 0.12
+  }
+ ],
+ "towns": [
+  {
+   "name": "Princeton",
+   "geo": "Princeton",
+   "kind": "street",
+   "halfL": 3.5,
+   "cross": 0,
+   "parallel": false,
+   "on_road": true,
+   "rad": 3.6,
+   "public": [
+    [
+     1509.52,
+     1819.88,
+     0.95,
+     0.3,
+     -37.2,
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Thomas Clarke house",
+   "geo": "Thomas Clarke house",
+   "kind": "farm"
+  },
+  {
+   "name": "_wclarke",
+   "at": [
+    1487.38,
+    1852.17
+   ],
+   "kind": "farm"
+  },
+  {
+   "name": "Olden house",
+   "geo": "Thomas Olden house",
+   "kind": "farm"
+  },
+  {
+   "name": "_worth",
+   "at": [
+    1457.52,
+    1871.85
+   ],
+   "kind": "farm"
+  }
+ ],
+ "farm_density": 0.8,
+ "plantation_density": 0.0,
+ "lane_p": 0.45,
+ "features": {
+  "works": [],
+  "bridges": [
+   {
+    "name": "Stony Brook bridge (Worth's Mill)",
+    "geo": "Stony Brook bridge",
+    "kind": "road"
+   }
+  ]
+ },
+ "labels": [
+  "Nassau Hall",
+  "Thomas Clarke house",
+  "William Clarke orchard",
+  "Stony Brook bridge",
+  "Frog Hollow",
+  "Thomas Olden house"
+ ]
+}

@@ -1,0 +1,1385 @@
+{
+ "name": "Style W borrow look",
+ "version": 2,
+ "approved_short": "r22, owner 2026-11-30 (clouds + opening dive approved)",
+ "approved": "owner 2026-11-30: \"Ok lets do it\" (approves the r22 look as the locked look: the copied v6 opening dive, the engine gun smoke, auto-aim; critics A 9 realism/cool, B 9 sync)",
+ "reference": "research/style_tests/stylew_borrow/stylew_borrow_test_r22_share.mp4",
+ "golden": "research/look_lock_stylew/golden/golden.json",
+ "rules": "research/look_lock_stylew/LOCK.md",
+ "history": [
+  {
+   "version": 1,
+   "approved": "owner 2026-11-28: approved r15 as THE reference (\"I like everything\"); correction the same day: \"The clouds and the opening, I don't like them\" -> clouds + dive NOT locked, being redone",
+   "reference": "research/style_tests/stylew_borrow/stylew_borrow_test_r15_share.mp4",
+   "commit": "be7eb30b"
+  }
+ ],
+ "locked_files": [
+  {
+   "path": "marion/kit/js/borrow.js",
+   "mode": "sections",
+   "what": "the BW module: BW.LOCK (v2), named blocks, auto-aim, plaque, key, ledger, gold title, shots, effect of fire, cannon (superseded CSS clouds unhashed)",
+   "sha256": "8616977cba566e5e4d0fb0500c6ef0abe1d0f24acb08c9236671dbb83f7b3011",
+   "pending": {
+    "clouds": "cea642b2695555ffe122b98dddfdea09ed94abc335bbe7490b96a5b1806d7399"
+   }
+  },
+  {
+   "path": "marion/kit/js/bwgl.mjs",
+   "mode": "sections",
+   "what": "the 3D layer: r22 engine gun smoke (smoke3d) + r15 flashes / white bursts, camera solve (superseded r13 clouds unhashed)",
+   "sha256": "0ac8c351c66b8791e1b03fd4ad210795e7c876460bb69efebe975bec3f6d5b9b",
+   "pending": {
+    "clouds": "8be0998b8653af30789dc2fc2d2490dfce688a6a5f0176151745c384c1921391",
+    "clouds-frame": "03fe6a5c7e761f880d332a315366dbd28c293a7e4adf29bee1124101655f0d42"
+   }
+  },
+  {
+   "path": "marion/kit/build_scene.py",
+   "mode": "sections",
+   "what": "the --borrow build: smoke3d default, stops tuning / superseded switches, runs the gate (superseded --paint/--cloud3d code unhashed)",
+   "sha256": "cbc0abbc253420b0b4d193606d17cb81ff81d06db9efece4649ca32fa414fa8f",
+   "pending": {
+    "clouds": "6fabfd155495c6dc164bae0e26851de1a841d1e591213d628a1a0e9914d7533c"
+   }
+  },
+  {
+   "path": "marion/kit/yt_kit.js",
+   "mode": "region",
+   "from": "const FOC = document.createElement",
+   "to": "// (2) re-ink the named ground",
+   "what": "the focus light circle (built kit)",
+   "sha256": "be8bd1c34e5abd57f63a4b8a603998ad6c6b0a97fd203e12b09230499f2fa136"
+  },
+  {
+   "path": "marion/kit/js/vx_bc_kit.src.js",
+   "mode": "region",
+   "from": "const FOC = document.createElement",
+   "to": "// (2) re-ink the named ground",
+   "what": "the focus light circle (kit source)",
+   "sha256": "be8bd1c34e5abd57f63a4b8a603998ad6c6b0a97fd203e12b09230499f2fa136"
+  },
+  {
+   "path": "vicksburg/engine/overlay.js",
+   "mode": "file",
+   "what": "GM overlay: pocket-watch plaque, THE ARMIES key, wax-seal timeline, ledger",
+   "sha256": "b66bc2d66d8558272f13cb66b26fd36494b0c3b90afefda4be438c2df05d1b92"
+  },
+  {
+   "path": "vicksburg/engine/fx.js",
+   "mode": "file",
+   "what": "engine fx: the cannon plume under the 2D fireball (its cloud code is patched at build time)",
+   "sha256": "4a44c7a1fa505ea360703bbb6e3a700ac0ca32a3639ac27e01943761dd944b74"
+  },
+  {
+   "path": "vicksburg/engine/vendor/three.module.min.js",
+   "mode": "file",
+   "what": "three r169",
+   "sha256": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cinzel-latin-600-normal.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "61efc27ceb7d08bb841652fa8979c0b6833b92548b7f9544c07968a6c02f28e4"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cinzel-latin-700-normal.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cinzel-latin-ext-600-normal.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "a5779eb98b5046090f99169b529743e356b452909295ad7db4cb70011e0425e0"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cinzel-latin-ext-700-normal.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "55b110958b9b614a410cf607c12b1ff2990fa3e5bd0bfacf17e5fd7dce681562"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cormorant-garamond-cyrillic-500-italic.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "05c0ceae1b682821281884a877ea9135bdeeb6e0d0eeebc79cf0a1211e494538"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cormorant-garamond-cyrillic-500-normal.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "30aec8d9cdb4ea84534ffcd7c58b0f06069f63dc177b5aafd7438627dfe10fb8"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cormorant-garamond-cyrillic-600-italic.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "cb92ea139b34821f3145ff5735ef3ffcfb3070125fa75c73fbd993c7e9a861cb"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cormorant-garamond-cyrillic-600-normal.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "012bad3c47fada69f033bab125a60357379d69080ecfd37282e636f8390c6bf9"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cormorant-garamond-cyrillic-700-normal.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "a767c1a110fa77514eda50ac2f962e92f99db4b8760c2bea2a6c04cbdf9b02aa"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cormorant-garamond-latin-500-italic.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "4fb55a7a6d564d428061fe12c82c896264bcc8b7f0b52840bf88e0db5b91256f"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cormorant-garamond-latin-500-normal.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "8197bf53615ddc8c423f444c7f0eec63b7fa0ba093fcfbec60dfdd28429b0fc8"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cormorant-garamond-latin-600-italic.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "0b6719b25266b8f7f0b48e84eb8094db8d243c5b089a5fa48d350bc93f57127b"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cormorant-garamond-latin-600-normal.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "ae062b6d5ae308e7edf61b28b07b9984bbb6e961b1f34d9b2c2f4389c33f21ea"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cormorant-garamond-latin-700-normal.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "21a0fc1c5c22708cf4aa0c147fd32982e25bf9e21efec0ca31a4495ba41753eb"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cormorant-garamond-latin-ext-500-italic.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "e4078de1cff9d0f515515d83cc4ecb8a1ddbaaa86b580bfbcee403d17980b1ed"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cormorant-garamond-latin-ext-500-normal.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "3de1b0f23516d8ff77cc1a5af88b6c19037a375ec52729a8a5633998f58aa609"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cormorant-garamond-latin-ext-600-italic.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "b367d9fced0c6964c5e7deeeb323e0d12ddc7ddc1b406e3c190724c0c71eacb4"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cormorant-garamond-latin-ext-600-normal.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "4993f7f4feb5e31d94f54e3b11428337a06f0c8c8d9ffef331aabd7e6a81b4c8"
+  },
+  {
+   "path": "vicksburg/engine/assets/fonts/cormorant-garamond-latin-ext-700-normal.woff2",
+   "mode": "file",
+   "what": "GM fonts (plaque, ledger, gold title)",
+   "sha256": "f6cf9ae2417875c056a91df3669b14099da0a004ed66460324208d3541e7fa86"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/tools/make_test_audio.py",
+   "mode": "file",
+   "what": "the approved r14j/r15 mix chain (gains, ducking, limiters, -14 LUFS)",
+   "sha256": "e96316ba89278cd6b79e9cc7825be49ed55a708d824e99517ac9a773e8d819e4"
+  },
+  {
+   "path": "vicksburg/tools/troop_sfx.py",
+   "mode": "file",
+   "what": "renders every musket ripple (flintlock set)",
+   "sha256": "a0eb692f1ca9c6164d35b3493d32a8cee2217128120bb00ca157aca0ce2bdcb1"
+  },
+  {
+   "path": "marion/tools/sfx_mix_lib.py",
+   "mode": "file",
+   "what": "kit cue renderer used by the mix",
+   "sha256": "dd07c0929f3255a27795f30f21586c3071fd8883921d795932c2e56fd9c5b30b"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/cheer_charge.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "44b2f6ea6ed1e1d9b247e8666c74b6c2e4f6c9c956bb922756b5c4f7b978b5f5"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf05_0.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "92b4c430fc6fd199921e899811e75ba01661e41556bcce762d08b4535d9e85d9"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf05_1.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "16af78367bc2da937c494258fd2e3141488c1c20ec388b0e4d38b5f88630ae9e"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf05_2.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "2252a03637a433b63c79b7001c2f855e76869d293c5492e254816ec1b5055426"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf05_3.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "19bac0b61da5fb76d46416f8ae89199c53a55f386b6d6aa435d711e66e24a23f"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf05_4.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "67f59df766cbfe877efdb4e6ec099ae5d688800545884f483c2db1fca63d313d"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf10_0.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "fb180f76eb1daf4eb4cdd299ae9ef2b52e38a88e1221742d2926fab976eaad60"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf10_1.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "3b906e3ac5e7cc90dac5bc1fb47dc66270dc28c147c67628776fd82b6a24b6e1"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf10_2.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "ff7bcd495cb2ca59368c8403127b5822bfc091bb40d921ec822922cd971ede0f"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf10_3.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "fbe7ae40dc393e17527ed602978788dfa657b0de5057fbe996ceabb38f17710c"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf10_4.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "dea02c470c1f6d5f688ae416891b12f36f07bb7015089c4c0a5cbcc0f15e2f3f"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf20_0.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "348a7bd3b5d3fc18f014aecd359f57d447a3ed8289a5178c4c5be39413f5b5c2"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf20_1.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "53990cf66682f45ac08fa5e0b6e32877daae5ff569ff356ceaf9ac5c157d1c3e"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf20_2.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "e8e6b63dba8205d6745c2751e0820feaeb7073d6965d4421099f73d18ebc54c0"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf20_3.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "01012b84281b2c62d0c8280d270c9bac869299a34eb44373a0f1ae617a6f7dd4"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf20_4.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "ea0f932c3649d47ca209d4833896c6ff215e7bfcf9bc49a84b0b68132f750e25"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf30a_0.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "2f59556d51e9825cd64781caa43dd1177ed0a234709b4ac67e5385c7098d0a9c"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf30a_1.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "ac8d06269f5d2dd68a467d20a353e78a628a4f710fa428097d03d366553b4bb6"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf30a_2.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "7b8aeb797e60fb2ff3298e8186d5cbef1734f7052b347e7d3436ff88f7091afc"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf30a_3.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "a3c26f48fb7f02c9d6ac50558fffcab9f8f0b63b8f9f83cb7b2c45cbcd44f4f7"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf30a_4.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "278748e405f80e17e7f3acfe3ee4f6f47c96f24f2cd0a70c8d94c92baae1c03b"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf30b_0.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "24a4f64608f765d8eeb0e739c485d5c4ea78c434cf78c5bc4793e99b16471f94"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf30b_1.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "06aaa4c7f4167078673d984637f32c784c85aac91e729bc8f5d646d419e0c651"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf30b_2.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "bbd8b4a83e7d571a55e929f51ea2faea633bad0db1217ab54f9886a00f740e50"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf30b_3.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "b3536948a20ae33fe4e1aa42f46bfc4fc07ffe591d3709197ec7745402ee10fb"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf30b_4.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "88172e84034edaf67b4b087b879530aa5d00b34acc97c0c6ebbcc05d7c94a1d4"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf60a_0.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "eca2d165d7bc7d0f8fe97a0b17a87443bcd75a250bfa27542e2d73679651c758"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf60a_1.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "b5420996a11e78f73a51ffb1014ced6a275c0b63142e9efca1271da1b2a62e1e"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf60a_2.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "ebf66d0023f2cf3ada18b1d1f0d288b4afac134fa98193bb4685fac6e0e66d1f"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf60a_3.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "6e6c420af705fc5517a475f30c25b613465085eadc94cef3500f8a6f2da3e38a"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf60a_4.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "0838d46cc3edaf68ab4c21e6d7b1e4dfe432116f523dd96fd1c9d463f2f02035"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf60b_0.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "bcf79cd41799930fe1e81dfee63355eb78b6b9b1c4fc26464e5ef89f73efb6f0"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf60b_1.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "b8893566272c5fddf2a6a450611aa11f509a86288fb3c6e3738b372056a1cfcd"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf60b_2.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "218fecbc4345fd15d1bd2ae88955c95fd2a19ccfb5084a11e56dcd7776775221"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf60b_3.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "310c32211dec682ac017a14ee088d5e4053f42e3e82df99c88a1f49df0cc2de3"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/enf60b_4.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "0aa8b313d17d4e1eb513f466a69aa1847d8f2bc71ce3e3f36b8f68fd76be13fa"
+  },
+  {
+   "path": "ajackson/sound/shots_flint/march_loop.flac",
+   "mode": "file",
+   "what": "flintlock shot set (Jackson)",
+   "sha256": "79e53c8c6553fc116e0707218d97b068fa19c67329d66c84488f5ee72f3992e1"
+  },
+  {
+   "path": "goosegreen/assets/media/sfx/candidates/cand1_hit.wav",
+   "mode": "file",
+   "what": "3D-film cannon shot (gun)",
+   "sha256": "5195b00fe184ff7b77ee8197bc3a254eece9add9716e7608360b4f0cc411ef64"
+  },
+  {
+   "path": "goosegreen/assets/media/sfx/candidates/cand2_hit.wav",
+   "mode": "file",
+   "what": "3D-film boom (impact)",
+   "sha256": "616c6fd405065fa13fd9dfd799ef57e91fd52454c7dd1f7eec2c7fc081be90ed"
+  },
+  {
+   "path": "grant/assets/media/sfx/candidates/bombs/bomb4_heavyexplosionreverbusc.mp3",
+   "mode": "file",
+   "what": "burning roof (lowpass 900)",
+   "sha256": "5553062b804d8c086f0689495e595e445057d0b0d698a8f01af6685d3d697b85"
+  },
+  {
+   "path": "grant/assets/media/sfx/candidates/cand5_distant-warfare.mp3",
+   "mode": "file",
+   "what": "battle ambience -27 dB",
+   "sha256": "47bc6e0a09115e65ff2e83b4d4e5434616e9147e3158ad30e7ab1da1189dd38f"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/index.html",
+   "mode": "file",
+   "what": "the dive block page (v6 camera, clouds, white-out, grade; film content from assets/film.js)",
+   "sha256": "71e3a222afe7f6e28adc20b75b2c10e57a3e47cef2605aca9ab3ce7b1b3f78a2"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/world.js",
+   "mode": "file",
+   "what": "v6 3D world",
+   "sha256": "c9d458fb179ce9b485fbf7940279226f593aa6a9247b3227d2434ccb1f12e4a9"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/fx.js",
+   "mode": "file",
+   "what": "v6 engine fx (clouds)",
+   "sha256": "6c07ad869b8b600081ec6abf29a3efc8b608035eee4feb9a48f86cd453d899ef"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/overlay.js",
+   "mode": "file",
+   "what": "GM overlay (dive plaque)",
+   "sha256": "b66bc2d66d8558272f13cb66b26fd36494b0c3b90afefda4be438c2df05d1b92"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/cloudtex/noise128.bin",
+   "mode": "file",
+   "what": "cloud noise",
+   "sha256": "8dfd1c47a7f6f55831f7e570bd85b04a7abfdbe7b618df160870b3a607b4c41d"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/tools/make_assets.py",
+   "mode": "file",
+   "what": "film file -> dive assets",
+   "sha256": "e52593b5100f129f6c91709505141e71fd41dfddee1a3b18fccf2b348bc1f37e"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/tools/frames18.mjs",
+   "mode": "file",
+   "what": "dive frame renderer (local, SwiftShader)",
+   "sha256": "c542787150c80da6122fef78eda6c5705980438b4a80028088cb57c3efe2d24e"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/tools/plate_track_r22.py",
+   "mode": "file",
+   "what": "dive plaque -> 2D plate track (seam)",
+   "sha256": "cb2f1f030e6050cc8e396fa281be948f1fcf9a841c90f455f5f31360c7941022"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/tools/opening_seam_r22.py",
+   "mode": "file",
+   "what": "the seam: warp onto the 2D framing, plate dissolve, crossfade",
+   "sha256": "9d0d14c333c758864bcd457a906639bee3b60678eefeebba56a543c86593be4a"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/tools/splice_r22.py",
+   "mode": "file",
+   "what": "r22 splice (the model for a film's opening splice)",
+   "sha256": "07b7098b1f5638023ebaee1cfc381a2d5afd73401c9c752e3c7325169745e147"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/vendor/gsap.min.js",
+   "mode": "file",
+   "what": "dive vendor",
+   "sha256": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/vendor/three.module.min.js",
+   "mode": "file",
+   "what": "dive vendor",
+   "sha256": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cinzel-latin-600-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "61efc27ceb7d08bb841652fa8979c0b6833b92548b7f9544c07968a6c02f28e4"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cinzel-latin-700-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cinzel-latin-ext-600-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "a5779eb98b5046090f99169b529743e356b452909295ad7db4cb70011e0425e0"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cinzel-latin-ext-700-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "55b110958b9b614a410cf607c12b1ff2990fa3e5bd0bfacf17e5fd7dce681562"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-cyrillic-500-italic.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "05c0ceae1b682821281884a877ea9135bdeeb6e0d0eeebc79cf0a1211e494538"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-cyrillic-500-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "30aec8d9cdb4ea84534ffcd7c58b0f06069f63dc177b5aafd7438627dfe10fb8"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-cyrillic-600-italic.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "cb92ea139b34821f3145ff5735ef3ffcfb3070125fa75c73fbd993c7e9a861cb"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-cyrillic-600-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "012bad3c47fada69f033bab125a60357379d69080ecfd37282e636f8390c6bf9"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-cyrillic-700-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "a767c1a110fa77514eda50ac2f962e92f99db4b8760c2bea2a6c04cbdf9b02aa"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-500-italic.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "4fb55a7a6d564d428061fe12c82c896264bcc8b7f0b52840bf88e0db5b91256f"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-500-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "8197bf53615ddc8c423f444c7f0eec63b7fa0ba093fcfbec60dfdd28429b0fc8"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-600-italic.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "0b6719b25266b8f7f0b48e84eb8094db8d243c5b089a5fa48d350bc93f57127b"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-600-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "ae062b6d5ae308e7edf61b28b07b9984bbb6e961b1f34d9b2c2f4389c33f21ea"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-700-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "21a0fc1c5c22708cf4aa0c147fd32982e25bf9e21efec0ca31a4495ba41753eb"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-ext-500-italic.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "e4078de1cff9d0f515515d83cc4ecb8a1ddbaaa86b580bfbcee403d17980b1ed"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-ext-500-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "3de1b0f23516d8ff77cc1a5af88b6c19037a375ec52729a8a5633998f58aa609"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-ext-600-italic.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "b367d9fced0c6964c5e7deeeb323e0d12ddc7ddc1b406e3c190724c0c71eacb4"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-ext-600-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "4993f7f4feb5e31d94f54e3b11428337a06f0c8c8d9ffef331aabd7e6a81b4c8"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/cormorant-garamond-latin-ext-700-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "f6cf9ae2417875c056a91df3669b14099da0a004ed66460324208d3541e7fa86"
+  },
+  {
+   "path": "research/style_tests/stylew_borrow/dive_v6copy/assets/fonts/oswald-latin-700-normal.woff2",
+   "mode": "file",
+   "what": "dive fonts",
+   "sha256": "aae665c75af89ea7cb7d8ccc8b0911ea72267442ebcd84f6e3efa041ad3b3c16"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/cannon_1s_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "bdf068adf1cefcd6d12acc1fbc971a96ed6517a80c81ee78693b4f113fc482e5"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/cannon_1s_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "75f6b1ee7fc22df2637ae0490a33c57dca1a667001d44cae7b3b9cfc57507c6c"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/cannon_3s_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "1d02b6e1ca08303a692d09b0143983c3a9eff4c6a91130dae1e49dda96905b8e"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/cannon_3s_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "d3838046a6f0bbfba5332149bceb2001bd460bf80c6b32eb5582eb745b4b0937"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/cannon_flash_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "ceed394488f9e76f71dbabefbd74dd8cae4cace3acfe1d3af9280200ae8a74f6"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/cannon_flash_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "cc41ee0d4c1c6ab15d3bbb4c11462aba4f77af44830b68dc644f3b1f211d2242"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_1s0_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "932cc4fc88e8e86f913e90347faa7a429d9801863bdb79c14c0a49c68054f87a"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_1s0_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "932cc4fc88e8e86f913e90347faa7a429d9801863bdb79c14c0a49c68054f87a"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_4s0_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "c1ae7cdc7e722e414aa9916262648390da054a84a2b300b2f4c0f81753911705"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_4s0_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "c1ae7cdc7e722e414aa9916262648390da054a84a2b300b2f4c0f81753911705"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_5s9_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "f48be607eeb7770fec2e2f5108a327e81fd36da55c743ee48c9f0b09eedfe3b8"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_5s9_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "f48be607eeb7770fec2e2f5108a327e81fd36da55c743ee48c9f0b09eedfe3b8"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_6s3_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "55de6cfa68469d9f6c853fe78f3053b9e3d10cb47976b7fe47b53528593bbd36"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_6s3_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "55de6cfa68469d9f6c853fe78f3053b9e3d10cb47976b7fe47b53528593bbd36"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_6s6_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "32e20a62fed834688cfd2158b1c54a6dc9edc3825aaa94aebf66124dd2e856d6"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_6s6_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "32e20a62fed834688cfd2158b1c54a6dc9edc3825aaa94aebf66124dd2e856d6"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_7s0_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "0809071a688fa0b4c6393c2b00a70f960eea64df44f5967e97406e3eb786ce31"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/dive_7s0_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "0809071a688fa0b4c6393c2b00a70f960eea64df44f5967e97406e3eb786ce31"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/focus_circle_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "0257b80b6b8dd969a5da53c21d0ef095cfddfbba9d653bc107c2987bf0b3a0db"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/focus_circle_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "0257b80b6b8dd969a5da53c21d0ef095cfddfbba9d653bc107c2987bf0b3a0db"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/gold_title_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "053b619955811cc32325a1bebdcfdf7edd187151a8771b5259eef1b6b0f12b11"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/gold_title_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "54a46c11403a36bd3c745acaaaeaed3c961b655a8c08b3c50eb3ed6b50030419"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/golden.json",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "75298a38a97c915563458ac56e5382e3750af4a8a6b1dd13c6de578668ea2c4d"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/guard_flash1_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "41a9060461e8f93e6d424b988a40ebf94d2346ea5976b1b2b241b988d161d0cc"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/guard_flash1_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "72dfe4456e2901be7b2702ee25f21fb6d28e78c92f4f437c927e363ae093f232"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/guard_flash2_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "4020709f754221191eccc7f08a86b4597d986cca6e42b70e88c668eb10d1f6e4"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/guard_flash2_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "467c104ea22894618a23b89e86c758f1e0285181f7e28ff866c33bec2c8e8e3c"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/haze_5s_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "13b1dce28d51905a10902650de685b9f8016e5e4a62997b44bd3adac64f58f5e"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/haze_5s_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "c46730d4cc058508cf405942419c48d6409e41f6ff015e3a533c8920ffcd9d84"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/ledger_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "4928a1d6a22e7a2e0e66ffb30951a5162db33a4824bceaf22d9af2c52b717a08"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/ledger_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "9891a36b1de05594adadf033b5ed257dbc6e96b2870809b7e114595c497dd997"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/cannon_1s.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "e542cdd009dc54a7c569cedfe3eca956aa9451f14bb36d38dead9c3e88e80308"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/cannon_3s.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "ddab797bcbd06a4b9ca48a0824f2d5a56ad214fff134eeb397aad69634358954"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/cannon_flash.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "a99b2573a2eef9cc26a54deb97eb443a235e712b522c32a05db3d32f3fa1024b"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/dive_1s0.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "a2f42c7975ffbe6a139188f7a2461a46a21e5225066de30273c69024f2532530"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/dive_4s0.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "a0a7c714811388635412cbe26e95c53998740c318a8d0004567cdde674c52757"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/dive_5s9.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "0dff1ac4a14d88528ca6d60163e1803e226d63132450abc1f6b151da56d8f8a0"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/dive_6s3.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "d4836c3b24ee9ab8d025ba69acc2ab884ed633f2b917204a2cefa95165323ead"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/dive_6s6.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "b1d1b282b52803838b96a3f50cb8f7d14eff73a8e28fef9aeaa022549537c2b0"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/dive_7s0.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "beba00c8966b0cf2b26ce646942d7964526e587dce8881ce7cbb02cd1afb385b"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/focus_circle.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "bf00be2eee6e2832e7a540923e7f91aa5340aa131bbf8bf105466c631e4b5ab4"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/guard_flash1.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "beef998f3ffe65f753d566fe4ab2ea1224eee762d4abb85d119aeb09f098852e"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/guard_flash2.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "b396dccfb0c9076651d6ebc39b929115c3824e1488f704b51cb4cb24b5c0ae88"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/haze_5s.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "e01b32a623a5d800d6d09ed1be7aa7ed887b27ce532078eaa7e00556ec448030"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/ledger.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "ec4ba51b3c95e693ac9b0cbcec5a0b9049e60a8c8759cb0a46fe0e7ec7bd96da"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/plaque_key_day.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "3d61e43e32ba02bc58db45a5c486d5d69fb5838ec4957a780e9388e19e9cf9ff"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/rout.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "100f4cafc5fa6bbd21baec77c42b7d3809ea95854b98e9ff7ab8077ffd3349ea"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/volley_0s1.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "88c3d15d8d312df1a81d06fa29aa035811b87a4992bb7931ebfd1a0cef501528"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/volley_0s5.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "fb7f014c1f64d5d5bd84f75a9d4e70732e998c53fe2e630c365f7d7ee6caecd0"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/volley_2s.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "8f6a6e4c687db1123082d74e314fd2ed402b8b45eddc101bb3f9fc6f9de5705a"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/local/wipe_out.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "0949a67ec4bf4650ebf86a2249a2f8b8c7d48b173f7134983f475426c3ec36ac"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/plaque_key_day_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "95ae3a148fe7fe4e4c4bec607099b7004effd88494a8787d9899cde0f21baeec"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/plaque_key_day_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "88ef505cc97ad9c4e64adfcc543058be96e6efdbf751a13e746a07788b7bed09"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/rout_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "ca694592043400f71a83418bf484e2b37d2babcd876aa90eea141812228e3ff1"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/rout_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "443af2259171f60d0e7f4ea27c17735aeaadf92da1c445e531b317a605c3d763"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/seam_7s6_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "9a60b7949e4a653b5004a3f723968c3c0997908500e97a13ec07fdd6949a6703"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/seam_7s6_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "9a60b7949e4a653b5004a3f723968c3c0997908500e97a13ec07fdd6949a6703"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/seam_8s2_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "c423932697a258675f11cf876e09af204ee9c951eb2ef2e83aaf1eebf9fe3f9e"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/seam_8s2_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "c423932697a258675f11cf876e09af204ee9c951eb2ef2e83aaf1eebf9fe3f9e"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/seam_8s6_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "c91be7fd299d4cd997aca54369d3a13afc83b3eb40a698ba13ee8a638358b469"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/seam_8s6_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "c91be7fd299d4cd997aca54369d3a13afc83b3eb40a698ba13ee8a638358b469"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/shots_r22.json",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "1bc0e6a7b3fa13eb805faa36e978d5b1271cd26052112270e6d41340220ed8e5"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/volley_0s1_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "d9d4c3673bd471f289abf1bf92e5b596ffcf2cf230c61d953c6125adc44a44a6"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/volley_0s1_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "89e8ccb39bef7e1fc4ea0a0f0c2c558ba6fb025b1eab51317ed183d3949ef2fc"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/volley_0s5_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "edd8dda8c4a3f04654a481166654f7f0731b5b9e02138aac28d9852977a26ca0"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/volley_0s5_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "a6a22e379505d38e03ab03ca0457585ddb44a26fcf9804e098d562d439a0eb97"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/volley_2s_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "dcc79bccd28d1f32c7ac843150261944a3d305054f4aa65745e3d4310592bb7d"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/volley_2s_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "5ffb8fd316b5d58a380fe43b1ac14a76ed8bed19ba8f7bb18d0aff5bcb9114c9"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/wipe_out_crop.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "e57e66c0376d31cd794a0a795cb728cc38e3cb311acbcb481b703f7b3c9492fd"
+  },
+  {
+   "path": "research/look_lock_stylew/golden/wipe_out_full.png",
+   "mode": "file",
+   "what": "golden reference (r22 / local)",
+   "sha256": "ceafc66048fc8b6a4f49b66bf32270c0b6eef2838f051d4fae5fcd702bde9752"
+  }
+ ],
+ "params": {
+  "blocks": {
+   "smoke": {
+    "musket.day": {
+     "jet": [
+      60,
+      80
+     ],
+     "front": 20,
+     "cap": 0.4,
+     "a0": 0.36,
+     "haze": 1,
+     "burstCap": 0.8,
+     "burstLen": [
+      60,
+      90
+     ],
+     "puffSpread": [
+      0.05,
+      0.5
+     ],
+     "puffR": [
+      16,
+      24
+     ],
+     "lumps": 0.45,
+     "life": 5.5,
+     "fade": 2.6,
+     "tau": 3,
+     "windAt": 0.8,
+     "shear": 0.8,
+     "stretch": 0.05,
+     "jetGrow": 1.3,
+     "jetWindAt": 0.8,
+     "greyAt": [
+      0.4,
+      0.9
+     ],
+     "burstWhite": [
+      235,
+      233,
+      228
+     ],
+     "burstGrey": [
+      175,
+      178,
+      182
+     ],
+     "hazeGrey": [
+      [
+       140,
+       143,
+       147
+      ],
+      [
+       175,
+       178,
+       182
+      ]
+     ],
+     "cardRot": 35,
+     "cardFeather": 30,
+     "jitterY": 12,
+     "capKnee": 0.6,
+     "latK": 0.35
+    },
+    "musket.night": {
+     "night": 1,
+     "jet": [
+      55,
+      75
+     ],
+     "billows": 8,
+     "cap": 0.4,
+     "a0": 0.36,
+     "haze": 1,
+     "burstCap": 0.8,
+     "life": 5,
+     "fade": 2.4,
+     "tau": 3,
+     "windAt": 0.5,
+     "shear": 0.8,
+     "stretch": 0.12
+    },
+    "cannon": {
+     "cap": 0.9,
+     "clife": 7.5
+    }
+   },
+   "content": [
+    "K",
+    "wind",
+    "cwind",
+    "gone",
+    "capBoxes"
+   ],
+   "windSpeed": {
+    "musket.day": 42.4,
+    "musket.night": 38.6,
+    "cannon": 16.8
+   },
+   "volleyCall": {
+    "k": 0.9,
+    "jy": 4,
+    "noPuff": true,
+    "groups": 4,
+    "groupW": 0.18
+   },
+   "shotCall": {
+    "k": 0.9,
+    "puff": false
+   },
+   "capBox": {
+    "target": [
+     0.6,
+     30
+    ],
+    "strike": [
+     0.3,
+     24,
+     0.08
+    ]
+   },
+   "soot": {
+    "rise": 80,
+    "r": 24
+   },
+   "gold": {
+    "slam": {
+     "exact": true,
+     "dim": 0.35
+    },
+    "title": {}
+   },
+   "focus": {
+    "DIM": 1.9,
+    "LIT": 0.15,
+    "CORE": 380,
+    "FEATHER": 200,
+    "OUT": 0.32
+   }
+  },
+  "audio": {
+   "env_defaults": {
+    "B0": 56.35,
+    "B1": 59.95,
+    "CANNON_DB": 7.0,
+    "MUSKET_DB": 12.0,
+    "CANNON_REL": 1.5,
+    "MUSKET_REL": -1.0,
+    "MUSKET_REL2": 0.0,
+    "FRONT_S": 0.35,
+    "MUSKET_EXTRA_DB": 0.0,
+    "TAIL_DB": -12.0,
+    "TAIL_DUCK": 0.75,
+    "LATER_FRONT_DUCK": 0.9,
+    "TAIL_END_DB": -12.0,
+    "TAIL_END_AT": 0.0,
+    "LATER_TAIL_DB": -10.0,
+    "GUN_EXTRA": 6.5,
+    "GUN_TAIL_DB": -12.0,
+    "GUN_TAIL_AT": 0.3,
+    "GUN_CRACK_DB": 2.0,
+    "FIRE_DB": -13.0,
+    "GUN_REL": 10.0,
+    "CRACK_DRIVE": 3.0,
+    "MUSKET_GRMAX": 1.5,
+    "FIRE_DUCK": 0.6,
+    "XF": 0.0,
+    "LIMIT_DB": -2.2
+   },
+   "fixed": {
+    "music_bed": 0.05,
+    "music_duck": "sidechaincompress threshold 0.03 ratio 6 attack 20 release 400 (voice key)",
+    "sfx_duck": "sidechaincompress threshold 0.03 ratio 2 attack 10 release 300 (voice key)",
+    "ambience_db": -27,
+    "ambience_duck": 0.35,
+    "cannon_stem_duck": 0.15,
+    "gun": "cand1_hit -15 +4 dB, onset 0.115 s on the flash frame",
+    "boom": "cand2_hit -19 +4 dB on the visible impact",
+    "musket_level": "a 16-shot volley 8 dB under the cannon impact (stem gain measured)",
+    "loudness": "static gain to -14.0 LUFS + one brick-wall limiter at LIMIT_DB"
+   },
+   "reference_r15": {
+    "cannon": -7.0,
+    "impact": -11.1,
+    "volley": -12.0,
+    "later": -16.9,
+    "voice_only": -16.7,
+    "offsets_vs_voice": {
+     "cannon": 9.7,
+     "impact": 5.6,
+     "volley": 4.7,
+     "later": -0.2
+    }
+   },
+   "buckshot_margins_r15": [
+    13.3,
+    5.6,
+    1.2,
+    6.9,
+    -2.2,
+    1.7,
+    -58.3
+   ],
+   "tolerance_db": 1.5,
+   "lufs": -14.0,
+   "lufs_tol": 0.3,
+   "true_peak_max": -1.5,
+   "reference_r22": "the r22 audio = r15's (stream-copied since r18): reference_r15 applies"
+  },
+  "smoke3d": {
+   "smoke3dcanalpha": 0.42,
+   "smoke3dcanlook": "billow",
+   "smoke3dcansize": 2.1,
+   "smoke3dcantint": 0.7,
+   "smoke3dimpoff": "0,0",
+   "smoke3dlobealpha": 0.75,
+   "smoke3dlobejet": 0.04,
+   "smoke3dlobes": "[[0,0,0,1],[34,-24,0.04,0.9],[30,26,0.07,0.95],[70,2,0.1,0.85],[-24,6,0.02,0.8]]",
+   "smoke3dlobesize": 1.2,
+   "smoke3dlobetint": 0.8,
+   "smoke3dppu": 60.0
+  },
+  "dive": {
+   "retime": "ours = TA * v6 + TB, TA = landDur / 3.35, TB = sw - TA * 16.4 (v6 SW 16.4 -> sw, v6 land 19.75 -> sw + landDur)",
+   "landDur": 1.4,
+   "flagsOffBeforeSwap": 0.2,
+   "seam_offsets_s": {
+    "edgeAfter": -1.0,
+    "cloudUntil": 0.5,
+    "wagonEnd": 0.6,
+    "handoff": [
+     1.0,
+     1.3
+    ],
+    "gradeIn": [
+     0.8,
+     1.4
+    ],
+    "warp_easeIn": [
+     0.0,
+     1.4
+    ],
+    "plate_track": [
+     0.3,
+     0.95
+    ],
+    "plate_dissolve": [
+     1.0,
+     1.3
+    ],
+    "crossfade": [
+     1.4,
+     1.6
+    ]
+   },
+   "render": "1280 x 720 (frames18.mjs), lanczos to 1920 x 1080",
+   "reference_film": "dive_v6copy/films/marion_r22.json (sw 7.0)"
+  }
+ },
+ "pending": {
+  "superseded": {
+   "status": "SUPERSEDED in v2 (not for films): the r13g dive / r13 engine + sprite clouds, --paint (r16), --cloud3d (r17), the r15-only smoke (--smoke-r15); kept in unhashed 'pending' regions for the reference test scenes"
+  },
+  "soldiers_vs_boxes": {
+   "status": "open owner decision for the 3D films (v14 soldiers vs the professional boxes); Style W uses unit boxes, not affected"
+  }
+ },
+ "frame_thresholds": {
+  "local": {
+   "ssim": 0.94,
+   "dmean": 5.0,
+   "dpct": 14.0,
+   "d40": 1.0,
+   "full": {
+    "ssim": 0.96,
+    "dmean": 4.5,
+    "dpct": 14.0,
+    "d40": 1.0
+   }
+  },
+  "mp4": {
+   "ssim": 0.94,
+   "dmean": 5.0,
+   "dpct": 14.0,
+   "d40": 1.0,
+   "full": {
+    "ssim": 0.96,
+    "dmean": 4.5,
+    "dpct": 14.0,
+    "d40": 1.0
+   }
+  },
+  "note": "v2 tier 1 (vs the r22 golden: GPU render re-encoded through the r19-r22 splices vs local SwiftShader): calibrated on lock v2, worst observed crop ssim 0.968, mean colour 4.0 (an even ~3.5-level offset on the m3f window), tones 9.7, >40 lv 0.04 %, full ssim 0.979, full colour 3.2; coarse: it proves the kit still LOOKS like r22. tier 2 (local_ref, --frames only): the local still vs golden/local/ (same renderer): a blurred difference > 6 levels on > 0.5 % of the crop, or p99.5 > 6, fails = the drift detector (v1 test: a smoke cap 0.4 -> 0.6 + haze -30 passes tier 1, fails tier 2). mp4 self-test on r22 = 1.0 / 0.",
+  "local_ref": {
+   "px3": 0.1,
+   "p995": 6.0,
+   "note": "v2: blurred (2 px) difference > 3 levels on > 0.1 % of the crop, or p99.5 > 6, fails. Baseline 0.0 on all 20 in two runs. v2 drift test: musket haze alpha 0.30 -> 0.40 = 2.4-2.8 %, cannon lobe alpha 0.75 -> 0.60 = 1.6 % (tier 1 passed both). A rare renderer flake on a flag image (once in eleven proof stills) can exceed it: re-run before calling it drift."
+  },
+  "local-dive": {
+   "ssim": 0.9,
+   "dmean": 5.0,
+   "dpct": 14.0,
+   "d40": 1.0,
+   "full": {
+    "ssim": 0.9,
+    "dmean": 5.0,
+    "dpct": 14.0,
+    "d40": 1.0
+   },
+   "note": "the dive rendered locally vs r22: worst observed ssim 0.929 (6.3 s), colour 3.9; r22's dive frames 0-179 are the r18 render re-encoded through every later splice (5 x264 generations), 180-209 eased +2-3 levels; tier 2 (golden/local) is the drift check"
+  }
+ }
+}

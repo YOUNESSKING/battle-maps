@@ -95,6 +95,47 @@ export function initWorld(canvas, opts = {}) {
     return lerp(lerp(h[j * W + i], h[j * W + i + 1], a), lerp(h[(j + 1) * W + i], h[(j + 1) * W + i + 1], a), b);
   }
 
+  function buildIce(R, d, ys, exag) {
+    // winter (Delaware, Dec 1776): a thin pale shore-ice rim on both banks + flat ice floes drifting downstream (pts are upstream first).
+    // d.winter.ice (0..1, default 1) scales the rim, d.winter.floes = floes per square unit of water (default 0.05 close / 0.004 wide); min river width 1.0 unit.
+    const W = d.winter || {}, wide = d.kind === "wide", dens = (W.floes ?? (wide ? 0.02 : 0.2)) * 0.6, ice = W.ice ?? 1;
+    // critic A r2: fewer floes (x0.6), 3 irregular outlines, wider size / squash range, toned toward the water, soft alpha edge
+    const ac = document.createElement("canvas"); ac.width = ac.height = 64; { const g = ac.getContext("2d"), gr = g.createRadialGradient(32, 32, 6, 32, 32, 32);
+      gr.addColorStop(0, "#fff"); gr.addColorStop(0.62, "#fff"); gr.addColorStop(1, "#000"); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
+    const imat = new THREE.MeshLambertMaterial({ color: 0xffffff, alphaMap: new THREE.CanvasTexture(ac), transparent: true, opacity: 0.9, depthWrite: false }); const fl = [];
+    const FG = [0, 1, 2].map((v) => { const g = new THREE.CircleGeometry(1, 12); g.rotateX(-Math.PI / 2); const pa = g.attributes.position;
+      for (let q = 1; q < pa.count; q++) { const k = 0.55 + 0.6 * hash(q + v * 31, 98 + v) * (v === 2 ? 0.8 + 0.4 * Math.sin(q * 1.7) : 1); pa.setX(q, pa.getX(q) * k); pa.setZ(q, pa.getZ(q) * k); } return g; });
+    for (const rv of d.rivers || []) {
+      const P = rv.pts, n = P.length, w = rv.w * 1.08; if (w < 1.0 || n < 3) continue;
+      const arc = [0]; for (let i = 1; i < n; i++) arc.push(arc[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+      const L = arc[n - 1], tan = (i) => { const a = P[Math.max(0, i - 3)], b = P[Math.min(n - 1, i + 3)]; const tx = b[0] - a[0], tz = b[1] - a[1], l = Math.hypot(tx, tz) || 1; return [tx / l, tz / l]; };
+      const rim = Math.min(0.06 * w, wide ? 0.3 : 0.4) * ice;
+      for (const side of [-1, 1]) if (rim > 0.01) {   // shore ice strip inside each bank, ragged inner edge
+        const vs = [], ix = [];
+        for (let i = 0; i < n; i++) { const [tx, tz] = tan(i), y = P[i][2] * ys + 0.004 * exag, o = w / 2 - 0.02, r2 = rim * (0.55 + 0.45 * Math.sin(arc[i] * 0.9 + side * 2.1) * Math.sin(arc[i] * 0.23 + side));
+          vs.push(P[i][0] - tz * side * o, y, P[i][1] + tx * side * o, P[i][0] - tz * side * (o - r2), y, P[i][1] + tx * side * (o - r2));
+          if (i) { const k = (i - 1) * 2; ix.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+        const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(vs, 3)); g.setIndex(ix); g.computeVertexNormals();
+        const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0x9da5a8, side: THREE.DoubleSide })); m.receiveShadow = true; R.scene.add(m);
+      }
+      const N = Math.min(4000, Math.round(L * w * dens)); if (!N) continue;
+      const F = []; for (let k = 0; k < N; k++) F.push({ s: hash(k, 91) * L, off: (hash(k, 92) - 0.5) * (w - 2 * rim) * 0.85, r: (wide ? 0.3 : 0.17) * (0.3 + 2.0 * Math.pow(hash(k, 93), 2.6)) * Math.min(1.6, Math.max(0.6, w / 6)),
+        rot: hash(k, 94) * 6.28, sq: 0.4 + 0.6 * hash(k, 95), v: (wide ? 0.6 : 0.12) * (0.8 + 0.4 * hash(k, 96)), c: 0.82 + 0.22 * hash(k, 97), g: Math.floor(hash(k, 99) * 3) });
+      for (let v = 0; v < 3; v++) { const Fv = F.filter((f) => f.g === v); if (!Fv.length) continue;
+        const im = new THREE.InstancedMesh(FG[v], imat, Fv.length); im.receiveShadow = true; im.renderOrder = 1; R.scene.add(im);
+        const c = new THREE.Color(); Fv.forEach((f, k) => { c.setHex(0x8d9a9f).multiplyScalar(f.c); im.setColorAt(k, c); });
+        fl.push({ im, F: Fv, P, arc, L, tan }); }
+    }
+    const dm = new THREE.Object3D();
+    const place = (t) => { for (const { im, F, P, arc, L, tan } of fl) { let j = 0;
+      F.forEach((f, k) => { const sa = (f.s + f.v * t) % L; while (j > 0 && arc[j] > sa) j--; while (j < arc.length - 2 && arc[j + 1] < sa) j++;
+        const a = (sa - arc[j]) / ((arc[j + 1] - arc[j]) || 1), x = P[j][0] + (P[j + 1][0] - P[j][0]) * a, z = P[j][1] + (P[j + 1][1] - P[j][1]) * a, [tx, tz] = tan(j);
+        const y = (P[j][2] + (P[j + 1][2] - P[j][2]) * a) * ys + 0.005 * exag;
+        dm.position.set(x - tz * f.off, y, z + tx * f.off); dm.rotation.set(0, f.rot + t * 0.02 * (f.c - 0.96), 0); dm.scale.set(f.r, 1, f.r * f.sq); dm.updateMatrix(); im.setMatrixAt(k, dm.matrix); });
+      im.instanceMatrix.needsUpdate = true; } };
+    if (fl.length) { place(0); hooks.push((w_, t) => place(t)); }
+  }
+
   async function buildRegion(name) {
     const d = REG[name], kind = kindOf(name), wideK = kind === "wide", F = featuresOf(d), FO = O.features[name] || {};
     const exag = d.exag ?? (wideK ? 14.0 : 6.0), ys = exag / MPU;
@@ -115,6 +156,18 @@ export function initWorld(canvas, opts = {}) {
     tmatG.onBeforeCompile = (sh) => { sh.uniforms.uNight = tmatG.userData.uNight;   // v6: at night the red roads go dark grey (no glowing veins); fx.patchGround chains after this
       sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uNight;").replace("#include <map_fragment>",
         "#include <map_fragment>\n{ float rd = clamp((diffuseColor.r - diffuseColor.g) * 7.0 - 0.25, 0.0, 1.0) * uNight; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.3, 0.45, 0.25)) * 0.6), rd); }"); };
+    if (d.detail) {   // opt-in (Battle 21, region.js "detail": {k, u, far}): procedural high-frequency ground detail near the camera (wide maps whose
+      // texture is too coarse at the scene distances); stronger on the dark wood canopy (speckle), faded out beyond `far`. Regions without it: unchanged.
+      const DK = (+d.detail.k || 0.1).toFixed(4), DU = (+d.detail.u || 0.3).toFixed(4), DF = (+d.detail.far || 300).toFixed(2), prevD = tmatG.onBeforeCompile;
+      tmatG.onBeforeCompile = (sh, r) => { prevD(sh, r);
+        sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vDetW;").replace("#include <project_vertex>", "#include <project_vertex>\nvDetW = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+        sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vDetW;\nfloat gdH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\n" +
+          "float gdN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(gdH(i), gdH(i + vec2(1.0, 0.0)), f.x), mix(gdH(i + vec2(0.0, 1.0)), gdH(i + vec2(1.0, 1.0)), f.x), f.y); }")
+          .replace("#include <map_fragment>", "#include <map_fragment>\n{ vec2 q = mod(vDetW.xz / " + DU + ", 251.0); float n = gdN(q) * 0.55 + gdN(q * 2.31 + 7.1) * 0.3 + gdN(q * 5.17 + 3.3) * 0.15;" +
+            " float lum = dot(diffuseColor.rgb, vec3(0.333)); float wood = clamp((0.075 - lum) * 25.0, 0.0, 1.0);" +
+            " float fade = 1.0 - smoothstep(" + DF + " * 0.6, " + DF + ", distance(vDetW, cameraPosition)); diffuseColor.rgb *= 1.0 + " + DK + " * (n - 0.5) * 2.0 * fade * mix(0.45, 1.8, wood); }"); };
+      tmatG.customProgramCacheKey = () => "gm3d-detail-" + DK + DU + DF;
+    }
     const terrain = new THREE.Mesh(geo, tmatG);
     terrain.receiveShadow = true; terrain.castShadow = !wideK; scene.add(terrain); R.terrain = terrain;
     // skirt: a dark ground plane far below so the box edge never shows a void
@@ -130,7 +183,8 @@ export function initWorld(canvas, opts = {}) {
     const wmat = new THREE.MeshStandardMaterial({ color: 0x2f4552, roughness: 0.4, metalness: 0.05, envMap, envMapIntensity: 0.22, side: THREE.DoubleSide, normalMap: wnorm, normalScale: new THREE.Vector2(0.35, 0.35) });
     R.water = [];
     for (const rv of d.rivers || []) {
-      const P = rv.pts, n = P.length, w = rv.w * 1.08, vs = [], uv = [], ix = []; let arc = 0;
+      const P = rv.pts, n = P.length, w = rv.w * 1.08, vs = [], uv = [], ix = [], cx = []; let arc = 0;
+      const LK = rv.look || {}, wv = +LK.wvar || 0, edgeK = +LK.edge || 0;   // project (Battle 21 v2 r5): opt-in width wobble + darker banks (absent = unchanged)
       // round 2 (critic A "silver foil" on the siege / vicksburg Mississippi): a broad river in a close world tiles the ripple normal map
       // every ~0.9 units instead of once per river width (fine faint ripples, not metre-sized scales); narrow rivers unchanged
       const broad = d.kind !== "wide" && (rv.w || rv.width || 0) >= 2.5, uvK = broad ? w / 0.9 : 1;
@@ -138,16 +192,32 @@ export function initWorld(canvas, opts = {}) {
         const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)]; let tx = b[0] - a[0], tz = b[1] - a[1]; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
         if (i) arc += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
         const y = P[i][2] * ys + 0.002 * exag;
-        vs.push(P[i][0] - tz * w / 2, y, P[i][1] + tx * w / 2, P[i][0] + tz * w / 2, y, P[i][1] - tx * w / 2);
-        uv.push(arc / w * uvK, 0, arc / w * uvK, uvK);
+        const wi = wv ? w * (1 + wv * (0.6 * Math.sin(arc * 0.9 + 1.3) + 0.4 * Math.sin(arc * 2.3 + 0.4))) : w;
+        vs.push(P[i][0] - tz * wi / 2, y, P[i][1] + tx * wi / 2, P[i][0] + tz * wi / 2, y, P[i][1] - tx * wi / 2);
+        uv.push(arc / w * uvK, 0, arc / w * uvK, uvK); cx.push(-1, 1);
         if (i) { const k = (i - 1) * 2; ix.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
       }
       const wg = new THREE.BufferGeometry(); wg.setAttribute("position", new THREE.Float32BufferAttribute(vs, 3)); wg.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); wg.setIndex(ix); wg.computeVertexNormals();
       const m = new THREE.Mesh(wg, wmat); m.receiveShadow = true; scene.add(m); R.water.push(m);
       m.userData.ns = broad ? 0.1 : d.kind === "wide" ? 0.2 : 0.35;   // critic A r2: calmer wide rivers
-      if (broad) { m.material = wmat.clone(); m.material.roughness = 0.78; m.userData.envK = 0.45; }   // + matte: the specular sheet read as foil   // own material: wmat is shared, its normalScale is set per mesh each frame   // critic A4: broad rivers in close worlds read as foil at 0.35
+      if (rv.look) {   // project (Battle 21 v2 r4): per-river water look from the bake (frozen / calm creeks: own colour, matte, almost no ripple tiling)
+        const L = rv.look; m.material = wmat.clone();
+        if (L.color) m.userData.lookCol = new THREE.Color(L.color);   // the day colour; follows night like the other water (see the per-frame update)
+        if (L.rough != null) m.material.roughness = L.rough;
+        if (L.env != null) { m.material.envMapIntensity = L.env; m.userData.envK = L.env / 0.22; }
+        if (L.ns != null) m.userData.ns = L.ns;
+        if (edgeK) {   // v8 carved-river shading: darker toward both banks, a touch lighter mid-stream (matte); per-vertex cross coordinate -1..1
+          wg.setAttribute("aCross", new THREE.Float32BufferAttribute(cx, 1)); const EK = edgeK.toFixed(3), ML = (+L.mid || 0.06).toFixed(3);
+          m.material.onBeforeCompile = (sh) => {
+            sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute float aCross;\nvarying float vCross;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvCross = aCross;");
+            sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vCross;").replace("#include <map_fragment>",
+              "#include <map_fragment>\n{ float e = abs(vCross); diffuseColor.rgb *= (1.0 + " + ML + " * (1.0 - e * e)) * (1.0 - " + EK + " * smoothstep(0.45, 1.0, e)); }"); };
+          m.material.customProgramCacheKey = () => "gm3d-river-edge-" + EK + ML;
+        }
+      } else if (broad) { m.material = wmat.clone(); m.material.roughness = 0.78; m.userData.envK = 0.45; }   // + matte: the specular sheet read as foil   // own material: wmat is shared, its normalScale is set per mesh each frame   // critic A4: broad rivers in close worlds read as foil at 0.35
     }
     R.wmat = wmat;
+    if (d.season === "winter") buildIce(R, d, ys, exag);   // winter regions only: shore ice + drifting floes on the broad rivers
     // forests (v4): close = massed canopy. The bake raises a ~3 m canopy blanket under every wood (dark crown-speckle texture), and
     // instanced crown CLUSTERS (2-4 merged, displaced lobes, 4 shape variants, log-normal sizes, colour/hue jitter) sit half sunk in it,
     // so a wood reads as one irregular dark mass with a shadowed edge and a broken outline. Hedgerows / lone / garden trees: smaller clusters
@@ -157,6 +227,9 @@ export function initWorld(canvas, opts = {}) {
     const tmat = new THREE.MeshLambertMaterial();
     const dummy = new THREE.Object3D(), col = new THREE.Color(), olive = new THREE.Color(0x5e6648), teal = new THREE.Color(0x345e64);
     const GREENS = [0x314f52, 0x355455, 0x385656, 0x2f4c50, 0x3a5657, 0x324f51, 0x3b5858, 0x2f5052];   // v6: teal (R -10 %, B +12 %)   // v5: renders GM's teal woods ~(51-58, 68-78, 64-72) (no upward normal bias any more)
+    const WINTER = d.season === "winter", WINTER_CON = 1 - ((d.winter && d.winter.conifers) ?? 0.16);
+    const BARE = [0x5a5753, 0x605b55, 0x55524e, 0x5d5953, 0x66625c, 0x514e4a];   // grey-brown twig masses (winter only)
+    const BMIX = d.winter && d.winter.bare_mix != null ? +d.winter.bare_mix : null, tmpC = new THREE.Color();   // Battle 21 v2: bare crowns = teal lerped toward the twig colour by bare_mix (absent = the full grey-brown)
     const NV = 4, variants = [];
     for (let v = 0; v < NV; v++) {   // one crown cluster geometry per variant
       const lobes = 2 + (v % 3), P = [], N = [];
@@ -187,6 +260,7 @@ export function initWorld(canvas, opts = {}) {
           dummy.scale.set(s * (0.9 + hash(j, 8) * 0.3), s * (wood ? 0.42 : 0.85 + hash(j, 11) * 0.3), s * (0.9 + hash(j, 9) * 0.3)); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix);
           col.setHex(GREENS[Math.floor(q[5] * GREENS.length) % GREENS.length]);
           const hv = hash(j, 12); if (hv < 0.12) col.lerp(olive, 0.2 + hv); else if (hv > 0.7) col.lerp(teal, 0.45);
+          if (WINTER && hash(j, 13) > WINTER_CON) { if (BMIX != null) col.lerp(tmpC.setHex(BARE[Math.floor(hash(j, 14) * BARE.length)]), BMIX); else col.setHex(BARE[Math.floor(hash(j, 14) * BARE.length)]); }   // winter (project regions with season "winter"): bare deciduous crowns, the conifers keep their green
           col.multiplyScalar((0.9 + hash(j, 10) * 0.16) * (wood ? 0.73 + 0.06 * e : 0.72)); im.setColorAt(i, col); });   // v7: x0.88
         R.scene.add(im); R.trees.push(im); });
     }
@@ -209,7 +283,7 @@ export function initWorld(canvas, opts = {}) {
       // critics A2/B (round 1): on the wide map red roofs read as Confederate units: muted brown-slate roofs, 0.65x footprint
       if (wideK) ROOF.splice(0, ROOF.length, 0x7a5c4c, 0x6e5446, 0x806a58, 0x5c5652, 0x6a6460, 0x74604e, 0x5e584e);
       else ROOF.splice(0, ROOF.length, 0x96705a, 0x8a6a58, 0x9c7a60, 0x76706a, 0x6c6a68, 0x8a7666, 0xa08068);   // critic A r2: close towns weathered brown/slate, red = Confederates only
-      const wh = wideK ? 0.34 : 0.055, rh = wideK ? 0.3 : 0.05, hk = wideK ? 0.65 : 1.0;   // v5: close houses smaller (plan x0.62 in the bake)
+      const wh = wideK ? 0.34 : 0.055, rh = wideK ? 0.3 : 0.05, hk = (wideK ? 0.65 : 1.0) * (FO.houseK ?? 1);   /* Battle 21: features[region].houseK scales the house footprints (wide jersey: long houses on crossed streets read as crosses) */   // v5: close houses smaller (plan x0.62 in the bake)
       hs.forEach((q, i) => { const [x, z, hm, w, dd, rot, rc] = q, kind = q[7] || 0; const y = heightAt(R, x, z) - 0.01;
         const hh = kind === 3 ? 0.028 : wh * (kind === 2 ? 4.2 : kind === 1 ? 1.7 : 0.85 + hash(i, 3) * 0.5);
         dummy.position.set(x, y, z); dummy.rotation.set(0, rot, 0); dummy.scale.set(w * hk, hh, dd * hk); dummy.updateMatrix(); walls.setMatrixAt(i, dummy.matrix);
@@ -317,7 +391,7 @@ export function initWorld(canvas, opts = {}) {
     R.sun.target.position.set(cs.at[0], ty, cs.at[1] - sd * 0.25); R.sun.position.copy(R.sun.target.position).addScaledVector(dir, sd * 2.5);
     const sc = R.sun.shadow.camera, half = sd * 0.95; sc.left = -half; sc.right = half; sc.top = half; sc.bottom = -half; sc.near = sd * 0.5; sc.far = sd * 5; sc.updateProjectionMatrix();
     const wk = R.kind === "wide" ? 1 : 0;   // clip critic: stronger relief on the wide map (more sun, less sky fill)
-    R.sun.color.copy(DAY.sun).lerp(NIGHT.sun, n); R.sun.intensity = lerp(DAY.sunI, NIGHT.sunI, n) * (1 + 0.35 * wk * (1 - n));
+    R.sun.color.copy(DAY.sun).lerp(NIGHT.sun, n); R.sun.intensity = lerp(DAY.sunI, NIGHT.sunI, n) * (1 + (R.data.wideSunK ?? 0.35) * wk * (1 - n));   // region.js wideSunK (project configs; default = the approved 0.35)
     R.hemi.color.copy(DAY.sky).lerp(NIGHT.sky, n); R.hemi.groundColor.copy(DAY.gnd).lerp(NIGHT.gnd, n); R.hemi.intensity = lerp(DAY.hemiI, NIGHT.hemiI, n) * (1 - 0.3 * wk * (1 - n));
     // v4 haze: on the oblique close camera the far ground fades into a pale sky-blue haze (GM 640-700 / 800 / 910-950 s):
     // smoothstep over view depth 0.78 d .. 2.3 d -> ~0 at the frame centre, ~0.45 at the top edge (tilt 52, fov 30)
@@ -329,7 +403,7 @@ export function initWorld(canvas, opts = {}) {
     // water motion: normal map drifts downstream
     wnorm.repeat.set(1, 1); wnorm.offset.set(-t * 0.12, Math.sin(t * 0.7) * 0.03);
     R.water.forEach((m) => { const s = m.userData.ns ?? 0.35; m.material.normalScale.set(s, s);
-      if (m.material !== R.wmat) { m.material.color.copy(R.wmat.color); m.material.envMapIntensity = R.wmat.envMapIntensity * (m.userData.envK ?? 1); } });   // clones follow day / night
+      if (m.material !== R.wmat) { if (m.userData.lookCol) m.material.color.copy(m.userData.lookCol).lerp(NIGHT.water, n); else m.material.color.copy(R.wmat.color); m.material.envMapIntensity = R.wmat.envMapIntensity * (m.userData.envK ?? 1); } });   // clones follow day / night
     // bridge burn: centre spans gone, the rest charred
     for (const B of R.bridges) { const burnt = B.burnT != null && t >= B.burnT, m0 = Math.floor((B.nSeg - 1) / 2), m1 = Math.ceil((B.nSeg - 1) / 2);   // the centre span(s) fall
       B.span.forEach((s, k) => { const mid = k >= m0 && k <= m1; s.visible = !(burnt && mid); (s.userData.rails || []).forEach((r) => (r.visible = s.visible)); });

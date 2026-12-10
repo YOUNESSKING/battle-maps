@@ -1,0 +1,53 @@
+{
+ "m1-6": {
+  "from": "He wrote that",
+  "to": "the annals of warfare",
+  "shots": [
+   {
+    "photo": "assets/media/arch_michigan_cav.jpg",
+    "move": "left",
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "6TH MICHIGAN AT FALLING WATERS \u00b7 A. WAUD, 14 JULY 1863"
+   }
+  ]
+ },
+ "m2-5": {
+  "from": "Early's army was broken",
+  "to": "in the Valley.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_cedar_creek.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "SHERIDAN'S RIDE \u00b7 CEDAR CREEK, 19 OCTOBER 1864 \u00b7 A. WAUD"
+   }
+  ]
+ },
+ "m3-5": {
+  "from": "Sheridan later paid",
+  "to": "Custer's wife, Libbie.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_surrender_table.jpg",
+    "move": "in",
+    "focus": [
+     0.62,
+     0.6
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "THE McLEAN PARLOUR \u00b7 LEE SURRENDERS TO GRANT \u00b7 PERIOD PRINT"
+   }
+  ]
+ }
+}

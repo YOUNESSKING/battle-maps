@@ -133,6 +133,12 @@ Reference for the opening: `reference/hook-reference-meade-v3.mp4` (0:00-1:03) +
   - Greene: "In the summer of seventeen eighty, the American Revolution was dying in the South." (stake: the cause itself)
   - Possible others: "If Moscow fell, the Soviet Union fell with it." / "One more defeat, and there would be no army left to lose." /
     "The war was supposed to be over by Christmas. Then..."
+- **STAKES TEST (owner 2026-12-06: the Custer, Longstreet and Jackson hooks opened on a date + an event, "NO STAKES"): the FIRST spoken
+  sentence must name what is about to be lost or won** (an army, a battle, a capital, a cause, a deadline). A date lead-in is fine when the
+  main clause is the stake ("In the summer of seventeen eighty, the American Revolution was dying in the South."). **A sentence that only
+  gives a date, an event or a number FAILS** ("In July 1863, while Pickett's Charge hit the Union front, Lee's cavalry rode around..." =
+  an event: fail). Fixed examples + sources: `research/HOOK_STAKES_AUDIT.md`. Critic B quotes this sentence and passes or fails it; a
+  failing stakes line blocks a YES.
 - **NEVER reuse another video's stakes sentence with the names swapped** (owner 2026-10-28: a session copied "had beaten ... again and again.
   And now he marches into..." onto another general). Check before voicing: *"Could this line open a different video if I swapped the names?
   If yes, rewrite it from this video's research."* The stakes come from the Gemini brief's "stakes" section and FACT_NOTES.
@@ -371,6 +377,23 @@ Adds to 2d/2e; where it conflicts, 2f wins. Backup before this: `research/rules_
 5. **Living map** (`research/style_tests/more_life/living/living.js`): subtle cloud shadows (~10 %), water streaks along the flow, dust behind marching columns, time-of-day light as a broad gradient (morning / afternoon / dusk / night, reusing the kit values), never a spotlight; deterministic when seeking.
 6. **Weather** (`research/style_tests/more_life/weather/weather.js`): rain / mud / snow / fog ONLY where FACT_NOTES confirm it (e.g. Fort Donelson snow; Fort Henry mud; Shiloh night rain; Fredericksburg morning fog); clear otherwise. Visual only, no new sounds; units and labels stay readable.
 7. **Dropped by the owner (do not use):** camps/wagon parks/depots (2026-11-11), farms and fields (2026-11-11), block-formation units (2026-11-10).
+
+## 2g. STYLE W BORROW LOOK LOCK (owner 2026-11-28; lock v2 = r22, owner 2026-11-30: "Ok lets do it")
+The approved test r22 (`research/style_tests/stylew_borrow/stylew_borrow_test_r22_share.mp4`) is THE reference for Style W films built
+with `--borrow`. Lock v2 includes the clouds and the opening, which are now approved. Locked, all as the `--borrow` default:
+- the opening dive: the gm3d v6 3D world, clouds and dive over the film's own map; the r22 seam with the plaque tracked onto the 2D plate;
+  the block is `dive_v6copy/`, and a film supplies only its maps, target, times and overlays;
+- the 3D films' engine gun smoke (muskets PPU 60, per-muzzle haze + r15 tongues / white bursts on the shot frames; cannon r15 fireball +
+  5-lobe cloud drifting away from the target + impact dust) and musket auto-aim;
+- hit / wipe-out / rout, the focus light circle, the wax-seal timeline, the parchment ledger, the 3D gold title;
+- the r14j/r15 mix.
+
+**HUD for borrow films:** the owner chose the pocket-watch date plaque and THE ARMIES key, as in r22. In these films they replace the black
+date plate and the top-right side-colour key, so they are not "missing". The r13g dive, the r16 painted (`--paint`) and r17 (`--cloud3d`)
+clouds and the r15-only smoke are superseded and not for films. Rules, golden frames, building blocks, the pilot-first rule and the
+backlog: `research/look_lock_stylew/LOCK.md`. Gate: `research/look_lock_stylew/tools/check_look_lock.py`. It must print LOOK LOCK OK and
+pass the lint (build_scene.py runs it on every `--borrow` build), and `--mp4` must pass on every render (dark frames, flash sync). Only
+the owner changes the lock: an approved test, then a new lock version.
 
 ## 3. Sound effects (locked files and levels)
 Rule: every visual beat has a sound, and **the boom is always on the impact** (launches are quiet). **Aircraft sounds only when an aircraft is on screen** (owner 2026-10-06): never a plane/jet/heli sound over parachutes or an empty sky; give `K.aircraft` the sound (its default) or show the planes. Levels are dB in `sfx_mix_lib.py`:

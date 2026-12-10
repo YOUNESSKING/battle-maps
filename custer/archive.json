@@ -1,0 +1,49 @@
+{
+ "6": [
+  {
+   "photo": "assets/media/headline_boygeneral.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 2.0
+  },
+  {
+   "photo": "assets/media/arch_custer_1863.jpg",
+   "move": "in",
+   "focus": [
+    0.55,
+    0.25
+   ],
+   "dur": 7.0,
+   "depth": true,
+   "frame": true,
+   "label": "GEORGE ARMSTRONG CUSTER \u00b7 HARPER'S WEEKLY, 1864"
+  },
+  {
+   "photo": "assets/media/arch_custer_1865.jpg",
+   "move": "in",
+   "focus": [
+    0.3,
+    0.33
+   ],
+   "dur": 9.0,
+   "depth": true,
+   "frame": true,
+   "label": "CUSTER IN UNIFORM \u00b7 BRADY STUDIO, 1864"
+  },
+  {
+   "photo": "assets/media/arch_custer_ny.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "dur": 8.63,
+   "depth": true,
+   "frame": true,
+   "label": "CUSTER IN NEW YORK \u00b7 1864"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "name": "cedar",
+ "center": [
+  39.05,
+  -78.27
+ ],
+ "zoom": 13,
+ "origin_world_px": [
+  591180,
+  800302
+ ],
+ "size": [
+  2880,
+  1620
+ ],
+ "meters_per_px": 14.84,
+ "sea_below": 0.5,
+ "credit": "Terrain: Mapzen / AWS Terrain Tiles (open data)"
+}

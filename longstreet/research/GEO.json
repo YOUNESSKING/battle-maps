@@ -1,0 +1,3121 @@
+{
+ "points": {
+  "wilderness/germanna_ford": {
+   "ll": [
+    38.37943,
+    -77.7852
+   ],
+   "src": "osm Rapidan River x VA 3 bridge",
+   "acc_m": 150,
+   "note": "Intersection of the Rapidan with the modern Germanna Highway; the Ford site itself lies within ~150 m."
+  },
+  "wilderness/elys_ford": {
+   "ll": [
+    38.3595,
+    -77.686
+   ],
+   "src": "osm Elys Ford Road (SR 610) end at Rapidan, node (38.3595,-77.686)",
+   "acc_m": 150
+  },
+  "wilderness/rapidan_rappahannock_confluence": {
+   "ll": [
+    38.3677,
+    -77.618
+   ],
+   "src": "osm: Rapidan River way 37941542 end meets Rappahannock River way 160832873 start (38.3679,-77.6183)",
+   "acc_m": 100,
+   "note": "FACTCHECK_A guess 38.347,-77.620 was 2.3 km south of the true confluence."
+  },
+  "wilderness/tapp_field": {
+   "ll": [
+    38.2943,
+    -77.7247
+   ],
+   "src": "osm node 3060352934 (NPS \"Tapp Field\")",
+   "acc_m": 150,
+   "note": "NPS node is on the north side of the Plank Road, ~360 m from the road centreline; the field and Widow Tapp farm straddled the road. Lee's guns/line stood on the road here."
+  },
+  "wilderness/tapp_field_on_road": {
+   "ll": [
+    38.29203,
+    -77.72172
+   ],
+   "src": "derived: nearest point of Orange Plank Road to the Tapp Field node",
+   "acc_m": 150
+  },
+  "wilderness/longstreet_wounded": {
+   "ll": [
+    38.298,
+    -77.7144
+   ],
+   "src": "osm node 3060351532 (NPS \"Longstreet's Wounding\")",
+   "acc_m": 60,
+   "note": "12 m from the Plank Road line."
+  },
+  "wilderness/brock_plank_junction": {
+   "ll": [
+    38.301,
+    -77.7094
+   ],
+   "src": "osm node 3060351529 (NPS \"Brock Road - Plank Road Intersection\")",
+   "acc_m": 40
+  },
+  "wilderness/saunders_field": {
+   "ll": [
+    38.3161,
+    -77.7592
+   ],
+   "src": "osm node 3060352933 (NPS)",
+   "acc_m": 150,
+   "note": "45 m from VA 20."
+  },
+  "wilderness/wilderness_tavern": {
+   "ll": [
+    38.3246,
+    -77.7228
+   ],
+   "src": "osm node 3060352935 (NPS \"Wilderness Tavern Site\")",
+   "acc_m": 60
+  },
+  "wilderness/grants_headquarters": {
+   "ll": [
+    38.3227,
+    -77.7341
+   ],
+   "src": "osm node 3060351531",
+   "acc_m": 100
+  },
+  "wilderness/todds_tavern": {
+   "ll": [
+    38.2477,
+    -77.6688
+   ],
+   "src": "nominatim \"Todd's Tavern\" board on Brock Road",
+   "acc_m": 150,
+   "note": "FACTCHECK_C had 38.2370,-77.6820 (1.7 km off)."
+  },
+  "wilderness/parkers_store": {
+   "ll": [
+    38.2751,
+    -77.7572
+   ],
+   "src": "osm place node \"Parker\" (hamlet) on the Orange Plank Road",
+   "acc_m": 300,
+   "note": "FACTCHECK_C had 38.3070,-77.7790 (4 km off)."
+  },
+  "wilderness/locust_grove": {
+   "ll": [
+    38.3052,
+    -77.8103
+   ],
+   "src": "nominatim village centre",
+   "acc_m": 500,
+   "note": "Robertson's Tavern was on the Turnpike at Locust Grove; ~38.3066,-77.8023 is the east end of VA 20 at the western edge of the tile."
+  },
+  "wilderness/chewning_farm": {
+   "ll": [
+    38.2932,
+    -77.7444
+   ],
+   "src": "osm node 3060351530 (NPS)",
+   "acc_m": 150
+  },
+  "wilderness/higgerson_farm": {
+   "ll": [
+    38.309,
+    -77.7527
+   ],
+   "src": "osm node 2166372336",
+   "acc_m": 100
+  },
+  "wilderness/jackson_wounded": {
+   "ll": [
+    38.3112,
+    -77.6502
+   ],
+   "src": "osm Jackson Wounding Trail / Jackson Monument nodes (NPS)",
+   "acc_m": 100,
+   "note": "Monument 38.3107,-77.6499 \"near location where Jackson was removed from his horse\"; ~100 m from VA 3 Plank Road."
+  },
+  "wilderness/chancellorsville_crossroads": {
+   "ll": [
+    38.308,
+    -77.6342
+   ],
+   "src": "osm: VA 3 x SR 610 junction",
+   "acc_m": 150,
+   "note": "Plank Road/Ely's Ford Road crossing, Chancellor House site area."
+  },
+  "wilderness/fairview": {
+   "ll": [
+    38.3072,
+    -77.6431
+   ],
+   "src": "osm node 3058253072",
+   "acc_m": 150
+  },
+  "wilderness/catharine_furnace": {
+   "ll": [
+    38.2887,
+    -77.6482
+   ],
+   "src": "osm node 3058253071",
+   "acc_m": 100
+  },
+  "wilderness/vermont_monument": {
+   "ll": [
+    38.2991,
+    -77.7103
+   ],
+   "src": "osm node 2166372337",
+   "acc_m": 50
+  },
+  "manassas/thoroughfare_gap": {
+   "ll": [
+    38.8246,
+    -77.7158
+   ],
+   "src": "osm node saddle \"Thoroughfare Gap\"",
+   "acc_m": 100
+  },
+  "manassas/haymarket": {
+   "ll": [
+    38.8121,
+    -77.6368
+   ],
+   "src": "nominatim place centre",
+   "acc_m": 400
+  },
+  "manassas/gainesville": {
+   "ll": [
+    38.7961,
+    -77.6126
+   ],
+   "src": "osm/nominatim town node (Gainesville)",
+   "acc_m": 300,
+   "note": "Pike/railroad junction area; town centre of 1862 Gainesville."
+  },
+  "manassas/groveton": {
+   "ll": [
+    38.8126,
+    -77.5483
+   ],
+   "src": "osm node \"Groveton\"",
+   "acc_m": 100
+  },
+  "manassas/dogan_house": {
+   "ll": [
+    38.8129,
+    -77.5493
+   ],
+   "src": "osm node \"Dogan House\"",
+   "acc_m": 60
+  },
+  "manassas/brawner_farm": {
+   "ll": [
+    38.8131,
+    -77.5647
+   ],
+   "src": "osm node 38.8131,-77.5647 (NPS battlefield node \"Brawner Farm\"); second node \"Brawner's Farm\" 38.8138,-77.5679",
+   "acc_m": 150,
+   "note": "Farm house ~100-200 m N of the pike per NPS trail loop start."
+  },
+  "manassas/deep_cut": {
+   "ll": [
+    38.82151,
+    -77.5535
+   ],
+   "src": "derived: unfinished-railroad bed point nearest the NPS \"Deep Cut Battlefield\" node (38.8206,-77.5525)",
+   "acc_m": 200,
+   "note": "FACTCHECK_A 38.8255,-77.5530 was ~500 m north of the bed."
+  },
+  "manassas/deep_cut_npd_node": {
+   "ll": [
+    38.8206,
+    -77.5525
+   ],
+   "src": "nominatim attraction \"Deep Cut Battlefield\"",
+   "acc_m": 150
+  },
+  "manassas/sudley_church": {
+   "ll": [
+    38.8407,
+    -77.538
+   ],
+   "src": "osm \"Sudley United Methodist Church\"",
+   "acc_m": 50
+  },
+  "manassas/sudley_ford": {
+   "ll": [
+    38.8423,
+    -77.537
+   ],
+   "src": "osm node \"Sudley Springs Ford\"",
+   "acc_m": 60
+  },
+  "manassas/stuarts_hill": {
+   "ll": [
+    38.799,
+    -77.5719
+   ],
+   "src": "GNIS peak via osm \"Stuarts Hill\"",
+   "acc_m": 400,
+   "note": "FACTCHECK_A estimate 38.8112,-77.5610 was ~1.5 km north. Lee's HQ site is near the peak/ridge crest."
+  },
+  "manassas/battery_heights": {
+   "ll": [
+    38.8119,
+    -77.5572
+   ],
+   "src": "osm peak \"Battery Heights\"",
+   "acc_m": 100
+  },
+  "manassas/chinn_ridge": {
+   "ll": [
+    38.8095,
+    -77.5327
+   ],
+   "src": "osm peak \"Chinn Ridge\"",
+   "acc_m": 100
+  },
+  "manassas/henry_hill": {
+   "ll": [
+    38.8132,
+    -77.5213
+   ],
+   "src": "osm peak \"Henry Hill\"",
+   "acc_m": 100
+  },
+  "manassas/henry_house": {
+   "ll": [
+    38.8148,
+    -77.5227
+   ],
+   "src": "osm/nominatim \"Henry House\"",
+   "acc_m": 40
+  },
+  "manassas/stone_house": {
+   "ll": [
+    38.8188,
+    -77.526
+   ],
+   "src": "osm way 148165634 \"Stone House\" (GNIS/Wikipedia-tagged)",
+   "acc_m": 30,
+   "note": "FACTCHECK_A 38.8124,-77.5278 was 700 m south."
+  },
+  "manassas/stone_bridge": {
+   "ll": [
+    38.825,
+    -77.5024
+   ],
+   "src": "osm node \"Stone Bridge\"",
+   "acc_m": 80
+  },
+  "manassas/matthews_hill": {
+   "ll": [
+    38.8252,
+    -77.5321
+   ],
+   "src": "osm peak \"Matthews Hill\"",
+   "acc_m": 100
+  },
+  "manassas/buck_hill": {
+   "ll": [
+    38.8251,
+    -77.5297
+   ],
+   "src": "osm peak \"Buck Hill\"",
+   "acc_m": 100
+  },
+  "manassas/pope_hq_29aug": {
+   "ll": [
+    38.8252,
+    -77.5296
+   ],
+   "src": "osm \"Second Bull Run - Union General John Pope's HQ\"",
+   "acc_m": 100
+  },
+  "manassas/robinson_house": {
+   "ll": [
+    38.8188,
+    -77.5191
+   ],
+   "src": "osm ruins \"Robinson House\"",
+   "acc_m": 60
+  },
+  "manassas/bald_hill": {
+   "ll": [
+    38.8079,
+    -77.5267
+   ],
+   "src": "osm peak \"Bald Hill\"",
+   "acc_m": 100
+  },
+  "manassas/blackburns_ford": {
+   "ll": [
+    38.8033,
+    -77.4495
+   ],
+   "src": "osm \"Battle of Blackburn's Ford (1861)\" battlefield node, 27 m from Bull Run line",
+   "acc_m": 300
+  },
+  "manassas/centreville": {
+   "ll": [
+    38.8388,
+    -77.4316
+   ],
+   "src": "nominatim town node",
+   "acc_m": 300
+  },
+  "manassas/manassas_junction": {
+   "ll": [
+    38.7504,
+    -77.474
+   ],
+   "src": "osm Manassas Visitor Center/depot nodes (38.7501,-77.4729; 38.7502,-77.4738)",
+   "acc_m": 150,
+   "note": "The 1862 junction of the Orange & Alexandria and Manassas Gap RR at the present Manassas depot."
+  },
+  "manassas/bristoe_station": {
+   "ll": [
+    38.7229,
+    -77.5416
+   ],
+   "src": "nominatim \"Bristoe Station Battlefield Heritage Park\"",
+   "acc_m": 500,
+   "note": "Station site on the NS line next to the park; not independently snapped (outside OSM tile)."
+  },
+  "manassas/dawkins_branch_crossing": {
+   "ll": [
+    38.7831,
+    -77.5434
+   ],
+   "src": "osm Dawkins Branch stream, northernmost (headwater) node",
+   "acc_m": 1500,
+   "note": "UNVERIFIED: the exact crossing of the Manassas-Gainesville Road with Dawkins Branch (Porter, 29 Aug) is not tagged in OSM. FACTCHECK_A had 38.7990,-77.5680 (2 km from the OSM stream). Check NPS map."
+  },
+  "manassas/brownsville": {
+   "ll": [
+    38.8005,
+    -77.5514
+   ],
+   "src": "osm NPS info node \"Brownsville\"",
+   "acc_m": 150
+  },
+  "manassas/meadowville": {
+   "ll": [
+    38.8048,
+    -77.5644
+   ],
+   "src": "osm NPS info node \"Meadowville\"",
+   "acc_m": 150
+  },
+  "manassas/youngs_branch": {
+   "ll": [
+    38.8062,
+    -77.5633
+   ],
+   "src": "osm stream Young's Branch",
+   "acc_m": 200
+  },
+  "manassas/warrenton": {
+   "ll": [
+    38.7135,
+    -77.7954
+   ],
+   "src": "nominatim",
+   "acc_m": 500
+  },
+  "chickamauga/lee_gordons_mill": {
+   "ll": [
+    34.8834,
+    -85.2668
+   ],
+   "src": "osm way 988913206 / node 11230246298 \"Lee & Gordon's Mills\"",
+   "acc_m": 40
+  },
+  "chickamauga/viniard_house": {
+   "ll": [
+    34.9029,
+    -85.2616
+   ],
+   "src": "osm node 367915265 \"Viniard House\"",
+   "acc_m": 50
+  },
+  "chickamauga/viniard_field": {
+   "ll": [
+    34.9029,
+    -85.2625
+   ],
+   "src": "derived from Viniard House node",
+   "acc_m": 300,
+   "note": "field surrounds the house on the west side of the road."
+  },
+  "chickamauga/widow_glenn_house": {
+   "ll": [
+    34.9107,
+    -85.2704
+   ],
+   "src": "derived: western start of Glenn-Kelly Road (OSM way 494954022)",
+   "acc_m": 350,
+   "note": "No OSM feature for the Glenn cabin; Rosecrans HQ site. FACTCHECK_B 34.8945,-85.2720 was 1.8 km south."
+  },
+  "chickamauga/brotherton_cabin": {
+   "ll": [
+    34.9177,
+    -85.261
+   ],
+   "src": "osm way 290253683 \"Brotherton House\" (tourism=attraction)",
+   "acc_m": 60,
+   "note": "FACTCHECK_B 34.9050,-85.2660 was 1.5 km south. 33 m from the LaFayette Road line. Brotherton field lies W of this cabin."
+  },
+  "chickamauga/brotherton_field": {
+   "ll": [
+    34.9177,
+    -85.264
+   ],
+   "src": "derived 200 m W of Brotherton House",
+   "acc_m": 300
+  },
+  "chickamauga/dyer_house": {
+   "ll": [
+    34.918,
+    -85.2701
+   ],
+   "src": "osm way 494954057 \"Dyer Cabin\"; Dyer Cemetery next to it",
+   "acc_m": 100,
+   "note": "Dyer Field around it; west of the LaFayette Road. FACTCHECK_B 34.8985,-85.2700 was 2.2 km south."
+  },
+  "chickamauga/poe_field": {
+   "ll": [
+    34.9243,
+    -85.263
+   ],
+   "src": "derived from Poe Road start (34.9243,-85.2605, osm way 9077233)",
+   "acc_m": 400
+  },
+  "chickamauga/kelly_house": {
+   "ll": [
+    34.9286,
+    -85.2594
+   ],
+   "src": "osm way 494870133 \"Kelly House\"",
+   "acc_m": 50,
+   "note": "Kelly field lies W/NW of the house along the road."
+  },
+  "chickamauga/kelly_field": {
+   "ll": [
+    34.9286,
+    -85.262
+   ],
+   "src": "derived from Kelly House",
+   "acc_m": 400,
+   "note": "FACTCHECK_B 34.9250,-85.2640 was ~400 m off but the right area."
+  },
+  "chickamauga/snodgrass_house": {
+   "ll": [
+    34.9292,
+    -85.2683
+   ],
+   "src": "osm way 290253685 \"Snodgrass House\"",
+   "acc_m": 50,
+   "note": "FACTCHECK_B 34.8985,-85.2800 was 3.6 km south."
+  },
+  "chickamauga/snodgrass_hill": {
+   "ll": [
+    34.9279,
+    -85.2705
+   ],
+   "src": "GNIS peak via osm node 358767297",
+   "acc_m": 150
+  },
+  "chickamauga/horseshoe_ridge": {
+   "ll": [
+    34.9268,
+    -85.2745
+   ],
+   "src": "derived: ~350 m W of Snodgrass Hill peak",
+   "acc_m": 500,
+   "note": "UNVERIFIED location; Horseshoe Ridge = west spur of the Snodgrass Hill ridge."
+  },
+  "chickamauga/bloody_pond": {
+   "ll": [
+    34.911,
+    -85.2748
+   ],
+   "src": "osm way 77084766",
+   "acc_m": 100
+  },
+  "chickamauga/wilder_monument": {
+   "ll": [
+    34.9074,
+    -85.2724
+   ],
+   "src": "osm way 495977276",
+   "acc_m": 40
+  },
+  "chickamauga/visitor_center": {
+   "ll": [
+    34.9406,
+    -85.2605
+   ],
+   "src": "osm way 290253687",
+   "acc_m": 60
+  },
+  "chickamauga/alexanders_bridge": {
+   "ll": [
+    34.9067,
+    -85.2296
+   ],
+   "src": "osm way 1334593012 \"Alexander's Bridge\"",
+   "acc_m": 60,
+   "note": "FACTCHECK_B 34.9330,-85.2420 was 3 km off."
+  },
+  "chickamauga/reeds_bridge": {
+   "ll": [
+    34.9298,
+    -85.2182
+   ],
+   "src": "osm Reeds Bridge Road bridge (way 495053022) over West Chickamauga Creek",
+   "acc_m": 100,
+   "note": "FACTCHECK_B 34.9550,-85.2330 was 3.3 km off."
+  },
+  "chickamauga/mcfarlands_gap": {
+   "ll": [
+    34.9509,
+    -85.2985
+   ],
+   "src": "derived: Battlefield Parkway (GA 2) crossing of Missionary Ridge at McFarland Ave",
+   "acc_m": 700,
+   "note": "UNVERIFIED."
+  },
+  "chickamauga/rossville_gap": {
+   "ll": [
+    34.985,
+    -85.287
+   ],
+   "src": "derived: Rossville Blvd / Chickamauga Ave crossing of Missionary Ridge at Rossville",
+   "acc_m": 700,
+   "note": "UNVERIFIED."
+  },
+  "chickamauga/rossville": {
+   "ll": [
+    34.9834,
+    -85.286
+   ],
+   "src": "nominatim town centre",
+   "acc_m": 400
+  },
+  "chickamauga/chattanooga": {
+   "ll": [
+    35.0457,
+    -85.3095
+   ],
+   "src": "nominatim",
+   "acc_m": 500
+  },
+  "chickamauga/ringgold": {
+   "ll": [
+    34.9159,
+    -85.1091
+   ],
+   "src": "nominatim",
+   "acc_m": 400
+  },
+  "fredericksburg/brompton": {
+   "ll": [
+    38.2962,
+    -77.4699
+   ],
+   "src": "osm way 76256262 \"Brompton Manor\" (the Marye house on Marye's Heights)",
+   "acc_m": 60
+  },
+  "fredericksburg/maryes_heights_gnis": {
+   "ll": [
+    38.299,
+    -77.4767
+   ],
+   "src": "GNIS peak \"Maryes Heights\" via osm 158262028",
+   "acc_m": 400,
+   "note": "GNIS summit label is ~600 m WSW of Brompton; the battle crest = Brompton/cemetery ridge."
+  },
+  "fredericksburg/stone_wall_center": {
+   "ll": [
+    38.2965,
+    -77.4686
+   ],
+   "src": "osm node 3719412321 \"The Original Wall\"",
+   "acc_m": 60
+  },
+  "fredericksburg/national_cemetery": {
+   "ll": [
+    38.2927,
+    -77.4691
+   ],
+   "src": "nominatim",
+   "acc_m": 80
+  },
+  "fredericksburg/lees_hill": {
+   "ll": [
+    38.285,
+    -77.4763
+   ],
+   "src": "osm viewpoint \"Lee's Hill\"",
+   "acc_m": 100
+  },
+  "fredericksburg/willis_hill": {
+   "ll": [
+    38.2933,
+    -77.4678
+   ],
+   "src": "derived: south end of Sunken Road track",
+   "acc_m": 150
+  },
+  "fredericksburg/fredericksburg_centre": {
+   "ll": [
+    38.3035,
+    -77.4605
+   ],
+   "src": "osm Princess Anne/Caroline St crossing (town core)",
+   "acc_m": 300,
+   "note": "Nominatim admin centre 38.3001,-77.4571; downtown crossing of William/Caroline ~38.3035,-77.4605."
+  },
+  "fredericksburg/chatham_manor": {
+   "ll": [
+    38.3089,
+    -77.4553
+   ],
+   "src": "osm node 3833604267",
+   "acc_m": 60
+  },
+  "fredericksburg/prospect_hill": {
+   "ll": [
+    38.2479,
+    -77.4359
+   ],
+   "src": "osm node \"Prospect Hill\"",
+   "acc_m": 200
+  },
+  "fredericksburg/hamiltons_crossing": {
+   "ll": [
+    38.2435,
+    -77.4342
+   ],
+   "src": "osm node \"Hamilton Crossing\"",
+   "acc_m": 200
+  },
+  "fredericksburg/meade_pyramid": {
+   "ll": [
+    38.2525,
+    -77.4379
+   ],
+   "src": "osm monument",
+   "acc_m": 100
+  },
+  "fredericksburg/pontoon_middle_foot_of_hawke": {
+   "ll": [
+    38.30932,
+    -77.46076
+   ],
+   "src": "derived: Rappahannock bank nearest the NE end of Hawke Street (osm way 20576853)",
+   "acc_m": 400,
+   "note": "UNVERIFIED mapping to the NPS bridge sites: middle bridge was opposite the town centre at the foot of Hawke Street."
+  },
+  "fredericksburg/pontoon_upper": {
+   "ll": [
+    38.30932,
+    -77.46076
+   ],
+   "src": "derived: river bank ~500 m upstream of Hawke St near Chatham/Falmouth side",
+   "acc_m": 600,
+   "note": "UNVERIFIED; upper bridge was between the railroad bridge and the Chatham side. Check NPS map."
+  },
+  "fredericksburg/franklins_crossing": {
+   "ll": [
+    38.27169,
+    -77.43408
+   ],
+   "src": "derived: river bank nearest Bernard's Cabins (38.2597,-77.4543)",
+   "acc_m": 600,
+   "note": "UNVERIFIED; lower crossing, Franklin's Crossing."
+  },
+  "virginia/culpeper": {
+   "ll": [
+    38.4734,
+    -77.9961
+   ],
+   "src": "nominatim admin centre",
+   "acc_m": 500
+  },
+  "virginia/gordonsville": {
+   "ll": [
+    38.1347,
+    -78.1865
+   ],
+   "src": "nominatim admin centre",
+   "acc_m": 500
+  },
+  "virginia/orange_court_house": {
+   "ll": [
+    38.2454,
+    -78.1108
+   ],
+   "src": "nominatim admin centre",
+   "acc_m": 500
+  },
+  "virginia/warrenton": {
+   "ll": [
+    38.7135,
+    -77.7954
+   ],
+   "src": "nominatim admin centre",
+   "acc_m": 500
+  },
+  "virginia/fredericksburg": {
+   "ll": [
+    38.3001,
+    -77.4571
+   ],
+   "src": "nominatim admin centre",
+   "acc_m": 500
+  },
+  "virginia/richmond": {
+   "ll": [
+    37.5385,
+    -77.4343
+   ],
+   "src": "nominatim admin centre",
+   "acc_m": 800
+  },
+  "virginia/washington_dc": {
+   "ll": [
+    38.8951,
+    -77.0364
+   ],
+   "src": "nominatim",
+   "acc_m": 500
+  },
+  "virginia/alexandria": {
+   "ll": [
+    38.8051,
+    -77.047
+   ],
+   "src": "nominatim",
+   "acc_m": 500
+  },
+  "virginia/spotsylvania_court_house": {
+   "ll": [
+    38.1953,
+    -77.5896
+   ],
+   "src": "nominatim \"Spotsylvania Court House\" locality used in FACTCHECK_C (not re-snapped); verify",
+   "acc_m": 800
+  },
+  "rail/richmond": {
+   "ll": [
+    37.5385,
+    -77.4343
+   ],
+   "src": "nominatim",
+   "acc_m": 800
+  },
+  "rail/petersburg": {
+   "ll": [
+    37.2279,
+    -77.4019
+   ],
+   "src": "nominatim",
+   "acc_m": 800
+  },
+  "rail/weldon_nc": {
+   "ll": [
+    36.4266,
+    -77.5967
+   ],
+   "src": "nominatim Weldon, Halifax Co. (the W&W RR junction town; Roanoke Rapids is 7 km NW)",
+   "acc_m": 800
+  },
+  "rail/wilmington_nc": {
+   "ll": [
+    34.2353,
+    -77.9487
+   ],
+   "src": "nominatim",
+   "acc_m": 800
+  },
+  "rail/florence_sc": {
+   "ll": [
+    34.1984,
+    -79.7672
+   ],
+   "src": "nominatim",
+   "acc_m": 800
+  },
+  "rail/kingville_sc": {
+   "ll": [
+    33.8057,
+    -80.6976
+   ],
+   "src": "nominatim locality Kingville, Richland Co. (rail junction; FACTCHECK \"Kingsville\")",
+   "acc_m": 1000
+  },
+  "rail/columbia_sc": {
+   "ll": [
+    34.0008,
+    -81.0352
+   ],
+   "src": "nominatim",
+   "acc_m": 800
+  },
+  "rail/augusta_ga": {
+   "ll": [
+    33.471,
+    -81.9748
+   ],
+   "src": "nominatim",
+   "acc_m": 800
+  },
+  "rail/atlanta_ga": {
+   "ll": [
+    33.7545,
+    -84.3898
+   ],
+   "src": "nominatim",
+   "acc_m": 800
+  },
+  "rail/dalton_ga": {
+   "ll": [
+    34.7692,
+    -84.9702
+   ],
+   "src": "nominatim",
+   "acc_m": 800
+  },
+  "rail/ringgold_ga": {
+   "ll": [
+    34.9159,
+    -85.1091
+   ],
+   "src": "nominatim",
+   "acc_m": 500
+  },
+  "rail/chattanooga_tn": {
+   "ll": [
+    35.0457,
+    -85.3095
+   ],
+   "src": "nominatim",
+   "acc_m": 800
+  },
+  "rail/knoxville_tn": {
+   "ll": [
+    35.9604,
+    -83.921
+   ],
+   "src": "nominatim",
+   "acc_m": 800
+  },
+  "rail/bristol_va": {
+   "ll": [
+    36.596,
+    -82.1885
+   ],
+   "src": "nominatim",
+   "acc_m": 800
+  },
+  "rail/lynchburg_va": {
+   "ll": [
+    37.4138,
+    -79.1422
+   ],
+   "src": "nominatim",
+   "acc_m": 800
+  },
+  "rail/orange_va": {
+   "ll": [
+    38.2454,
+    -78.1108
+   ],
+   "src": "nominatim",
+   "acc_m": 500
+  },
+  "rail/catoosa_platform": {
+   "ll": [
+    34.924,
+    -85.125
+   ],
+   "src": "NOT VERIFIED: value from FACTCHECK_B memory",
+   "acc_m": 2000,
+   "note": "Catoosa Platform lies on the Western & Atlantic RR a few km west of Ringgold; no OSM feature found. Use Ringgold town + a short offset toward Chattanooga, or verify."
+  }
+ },
+ "lines": {
+  "wilderness/orange_plank_road": {
+   "ll": [
+    [
+     38.26964,
+     -77.77757
+    ],
+    [
+     38.26966,
+     -77.77647
+    ],
+    [
+     38.26971,
+     -77.77602
+    ],
+    [
+     38.26995,
+     -77.77496
+    ],
+    [
+     38.27248,
+     -77.76882
+    ],
+    [
+     38.27289,
+     -77.76764
+    ],
+    [
+     38.27892,
+     -77.74152
+    ],
+    [
+     38.27919,
+     -77.74055
+    ],
+    [
+     38.27936,
+     -77.74008
+    ],
+    [
+     38.28323,
+     -77.73247
+    ],
+    [
+     38.28384,
+     -77.73139
+    ],
+    [
+     38.28424,
+     -77.7309
+    ],
+    [
+     38.2854,
+     -77.72978
+    ],
+    [
+     38.28741,
+     -77.72799
+    ],
+    [
+     38.28827,
+     -77.72686
+    ],
+    [
+     38.29156,
+     -77.72233
+    ],
+    [
+     38.29245,
+     -77.72117
+    ],
+    [
+     38.298,
+     -77.7146
+    ],
+    [
+     38.29859,
+     -77.71371
+    ],
+    [
+     38.30035,
+     -77.71061
+    ],
+    [
+     38.30178,
+     -77.70804
+    ],
+    [
+     38.30222,
+     -77.70716
+    ],
+    [
+     38.30242,
+     -77.70646
+    ],
+    [
+     38.30251,
+     -77.70589
+    ],
+    [
+     38.30363,
+     -77.69772
+    ],
+    [
+     38.30375,
+     -77.69615
+    ],
+    [
+     38.30377,
+     -77.69371
+    ],
+    [
+     38.30383,
+     -77.69281
+    ],
+    [
+     38.30504,
+     -77.68645
+    ]
+   ],
+   "src": "osm ways 593110058,206609587 (Orange Plank Road, SR 621)",
+   "note": "Modern SR 621 follows the 1864 Orange Plank Road; Parker's Store hamlet at west end, Brock Road junction, then 2 km east. OSM road geometry ~10 m.",
+   "length_m": 9169
+  },
+  "wilderness/brock_road": {
+   "ll": [
+    [
+     38.26713,
+     -77.6745
+    ],
+    [
+     38.2683,
+     -77.67467
+    ],
+    [
+     38.26946,
+     -77.67536
+    ],
+    [
+     38.27199,
+     -77.67835
+    ],
+    [
+     38.27268,
+     -77.67884
+    ],
+    [
+     38.2787,
+     -77.68056
+    ],
+    [
+     38.28124,
+     -77.68211
+    ],
+    [
+     38.28466,
+     -77.68681
+    ],
+    [
+     38.28525,
+     -77.68787
+    ],
+    [
+     38.28669,
+     -77.69123
+    ],
+    [
+     38.28768,
+     -77.69561
+    ],
+    [
+     38.28819,
+     -77.69679
+    ],
+    [
+     38.28943,
+     -77.69786
+    ],
+    [
+     38.29034,
+     -77.6999
+    ],
+    [
+     38.29152,
+     -77.70156
+    ],
+    [
+     38.29355,
+     -77.70274
+    ],
+    [
+     38.29534,
+     -77.70589
+    ],
+    [
+     38.2965,
+     -77.70692
+    ],
+    [
+     38.29852,
+     -77.70758
+    ],
+    [
+     38.30118,
+     -77.70887
+    ],
+    [
+     38.30265,
+     -77.70915
+    ],
+    [
+     38.30558,
+     -77.70931
+    ],
+    [
+     38.30788,
+     -77.70839
+    ],
+    [
+     38.31227,
+     -77.70869
+    ],
+    [
+     38.3135,
+     -77.70843
+    ],
+    [
+     38.3165,
+     -77.70708
+    ],
+    [
+     38.31733,
+     -77.70696
+    ],
+    [
+     38.31811,
+     -77.70715
+    ],
+    [
+     38.32216,
+     -77.7091
+    ],
+    [
+     38.32293,
+     -77.70912
+    ]
+   ],
+   "src": "osm ways SR 613 Brock Road",
+   "note": "From Todd's Tavern to the Orange Turnpike (VA 20) junction area. OSM geometry.",
+   "length_m": 7630
+  },
+  "wilderness/orange_turnpike": {
+   "ll": [
+    [
+     38.30672,
+     -77.80229
+    ],
+    [
+     38.31063,
+     -77.78494
+    ],
+    [
+     38.31309,
+     -77.77416
+    ],
+    [
+     38.31505,
+     -77.76574
+    ],
+    [
+     38.31827,
+     -77.75154
+    ],
+    [
+     38.32213,
+     -77.73399
+    ],
+    [
+     38.32244,
+     -77.73299
+    ],
+    [
+     38.32277,
+     -77.73217
+    ],
+    [
+     38.32321,
+     -77.73132
+    ],
+    [
+     38.3235,
+     -77.73088
+    ],
+    [
+     38.32372,
+     -77.73058
+    ],
+    [
+     38.32402,
+     -77.73024
+    ],
+    [
+     38.32622,
+     -77.72808
+    ],
+    [
+     38.3242,
+     -77.7268
+    ],
+    [
+     38.3245,
+     -77.7228
+    ]
+   ],
+   "src": "osm way 246317667 (VA 20) + Old Orange Turnpike tracks",
+   "note": "Locust Grove (west) -> Saunders Field -> Wilderness Tavern site. Last two points are the OSM \"Orange Turnpike (historic location)\" track to the tavern site.",
+   "length_m": 7505
+  },
+  "wilderness/germanna_plank_road": {
+   "ll": [
+    [
+     38.3245,
+     -77.7228
+    ],
+    [
+     38.325,
+     -77.7255
+    ],
+    [
+     38.32629,
+     -77.72822
+    ],
+    [
+     38.32679,
+     -77.72902
+    ],
+    [
+     38.32779,
+     -77.7304
+    ],
+    [
+     38.3321,
+     -77.73613
+    ],
+    [
+     38.33264,
+     -77.73678
+    ],
+    [
+     38.33337,
+     -77.73738
+    ],
+    [
+     38.34309,
+     -77.74256
+    ],
+    [
+     38.34381,
+     -77.74308
+    ],
+    [
+     38.34422,
+     -77.74351
+    ],
+    [
+     38.34674,
+     -77.74665
+    ],
+    [
+     38.35128,
+     -77.75134
+    ],
+    [
+     38.35558,
+     -77.75489
+    ],
+    [
+     38.35605,
+     -77.75533
+    ],
+    [
+     38.35652,
+     -77.75602
+    ],
+    [
+     38.35905,
+     -77.76065
+    ],
+    [
+     38.35967,
+     -77.7615
+    ],
+    [
+     38.36037,
+     -77.76227
+    ],
+    [
+     38.36129,
+     -77.76307
+    ],
+    [
+     38.36426,
+     -77.76539
+    ],
+    [
+     38.36622,
+     -77.7667
+    ],
+    [
+     38.36962,
+     -77.76872
+    ],
+    [
+     38.37247,
+     -77.77084
+    ],
+    [
+     38.37329,
+     -77.77164
+    ],
+    [
+     38.37378,
+     -77.7723
+    ],
+    [
+     38.37426,
+     -77.77322
+    ],
+    [
+     38.37916,
+     -77.78435
+    ]
+   ],
+   "src": "osm VA 3 (Germanna Highway / Plank Road)",
+   "note": "Wilderness Tavern -> Germanna Ford at the Rapidan (VA 3 river crossing). The 1864 Germanna Plank Road crossing was at the same spot.",
+   "length_m": 8364
+  },
+  "wilderness/unfinished_railroad": {
+   "ll": [
+    [
+     38.26882,
+     -77.77585
+    ],
+    [
+     38.27696,
+     -77.73928
+    ],
+    [
+     38.28168,
+     -77.71823
+    ],
+    [
+     38.28291,
+     -77.71211
+    ],
+    [
+     38.28317,
+     -77.71072
+    ],
+    [
+     38.28317,
+     -77.70943
+    ],
+    [
+     38.283,
+     -77.70771
+    ],
+    [
+     38.28239,
+     -77.70505
+    ],
+    [
+     38.27993,
+     -77.69829
+    ],
+    [
+     38.27712,
+     -77.69123
+    ],
+    [
+     38.27712,
+     -77.69104
+    ],
+    [
+     38.2769,
+     -77.69043
+    ]
+   ],
+   "src": "osm ways 700717557+700717562 (railway=abandoned) + Hilltop Farm Ln / 700717553 section",
+   "note": "The Orange & Fredericksburg unfinished railroad bed (OSM railway=abandoned). Runs 0.8-1.7 km SOUTH of the Orange Plank Road between Tapp field and the Brock Road, not 500 m as FACTCHECK_C assumed. Mapped from imagery, no NPS label: accuracy ~100 m.",
+   "length_m": 7827
+  },
+  "manassas/warrenton_pike": {
+   "ll": [
+    [
+     38.79592,
+     -77.61284
+    ],
+    [
+     38.79697,
+     -77.60894
+    ],
+    [
+     38.80171,
+     -77.59068
+    ],
+    [
+     38.80386,
+     -77.58203
+    ],
+    [
+     38.80583,
+     -77.57379
+    ],
+    [
+     38.80829,
+     -77.56505
+    ],
+    [
+     38.80936,
+     -77.56111
+    ],
+    [
+     38.81013,
+     -77.55905
+    ],
+    [
+     38.81483,
+     -77.54091
+    ],
+    [
+     38.81723,
+     -77.53106
+    ],
+    [
+     38.81945,
+     -77.52286
+    ],
+    [
+     38.82213,
+     -77.51248
+    ],
+    [
+     38.82728,
+     -77.48942
+    ],
+    [
+     38.82765,
+     -77.48795
+    ],
+    [
+     38.82848,
+     -77.48421
+    ],
+    [
+     38.83257,
+     -77.46668
+    ],
+    [
+     38.83418,
+     -77.45951
+    ],
+    [
+     38.83573,
+     -77.4532
+    ],
+    [
+     38.83757,
+     -77.44545
+    ],
+    [
+     38.83812,
+     -77.44346
+    ],
+    [
+     38.83857,
+     -77.4416
+    ],
+    [
+     38.83866,
+     -77.44105
+    ],
+    [
+     38.83869,
+     -77.44019
+    ],
+    [
+     38.83876,
+     -77.4361
+    ],
+    [
+     38.83877,
+     -77.43159
+    ]
+   ],
+   "src": "osm US 29 / Lee Highway ways (Gainesville to Centreville)",
+   "note": "Modern Lee Highway follows the Warrenton Turnpike. Checked: passes 22 m from the Stone House, 25 m from the Dogan house, 34 m from Groveton, 65 m from the Stone Bridge node, ~490 m south of Brawner farm. OSM geometry ~10 m.",
+   "length_m": 16449
+  },
+  "manassas/sudley_road": {
+   "ll": [
+    [
+     38.7508,
+     -77.47513
+    ],
+    [
+     38.76117,
+     -77.47712
+    ],
+    [
+     38.76245,
+     -77.47755
+    ],
+    [
+     38.76762,
+     -77.48492
+    ],
+    [
+     38.76871,
+     -77.48671
+    ],
+    [
+     38.76924,
+     -77.4884
+    ],
+    [
+     38.77013,
+     -77.49389
+    ],
+    [
+     38.77073,
+     -77.49561
+    ],
+    [
+     38.77963,
+     -77.50961
+    ],
+    [
+     38.78028,
+     -77.51041
+    ],
+    [
+     38.78091,
+     -77.51095
+    ],
+    [
+     38.78291,
+     -77.51194
+    ],
+    [
+     38.79638,
+     -77.51739
+    ],
+    [
+     38.80362,
+     -77.52068
+    ],
+    [
+     38.8052,
+     -77.52122
+    ],
+    [
+     38.80709,
+     -77.52209
+    ],
+    [
+     38.81021,
+     -77.52309
+    ],
+    [
+     38.81832,
+     -77.52667
+    ],
+    [
+     38.82237,
+     -77.52969
+    ],
+    [
+     38.82362,
+     -77.53221
+    ],
+    [
+     38.82429,
+     -77.53306
+    ],
+    [
+     38.82883,
+     -77.53535
+    ],
+    [
+     38.82954,
+     -77.53552
+    ],
+    [
+     38.83135,
+     -77.53538
+    ],
+    [
+     38.83258,
+     -77.53547
+    ],
+    [
+     38.83406,
+     -77.53585
+    ],
+    [
+     38.83554,
+     -77.53674
+    ],
+    [
+     38.83622,
+     -77.537
+    ],
+    [
+     38.84074,
+     -77.53758
+    ]
+   ],
+   "src": "osm VA 234 / Sudley Road ways (Manassas -> Sudley Church)",
+   "note": "Manassas Junction -> Stone House -> Sudley Church. Passes 75 m from the Stone House, 37 m from Sudley Church, 120 m from Matthews Hill.",
+   "length_m": 12096
+  },
+  "manassas/thoroughfare_road": {
+   "ll": [
+    [
+     38.82422,
+     -77.71563
+    ],
+    [
+     38.82347,
+     -77.71101
+    ],
+    [
+     38.82289,
+     -77.70883
+    ],
+    [
+     38.82277,
+     -77.7078
+    ],
+    [
+     38.82286,
+     -77.70645
+    ],
+    [
+     38.82395,
+     -77.70185
+    ],
+    [
+     38.82397,
+     -77.70063
+    ],
+    [
+     38.8238,
+     -77.69982
+    ],
+    [
+     38.82248,
+     -77.69551
+    ],
+    [
+     38.82196,
+     -77.68914
+    ],
+    [
+     38.82075,
+     -77.68207
+    ],
+    [
+     38.8206,
+     -77.67543
+    ],
+    [
+     38.82067,
+     -77.67118
+    ],
+    [
+     38.82047,
+     -77.66521
+    ],
+    [
+     38.8204,
+     -77.66361
+    ],
+    [
+     38.81996,
+     -77.65994
+    ],
+    [
+     38.81981,
+     -77.65323
+    ],
+    [
+     38.81968,
+     -77.65205
+    ],
+    [
+     38.81595,
+     -77.64364
+    ],
+    [
+     38.8121,
+     -77.63633
+    ],
+    [
+     38.80786,
+     -77.62731
+    ],
+    [
+     38.80761,
+     -77.62669
+    ],
+    [
+     38.80756,
+     -77.62634
+    ],
+    [
+     38.80733,
+     -77.62611
+    ],
+    [
+     38.80656,
+     -77.62455
+    ],
+    [
+     38.80501,
+     -77.6219
+    ],
+    [
+     38.8041,
+     -77.62074
+    ],
+    [
+     38.79633,
+     -77.61266
+    ]
+   ],
+   "src": "osm VA 55 John Marshall Hwy / Washington St / US 29 / Lee Hwy",
+   "note": "Thoroughfare Gap -> Haymarket -> Gainesville along the modern VA 55 and US 29. Follows the old Thoroughfare Gap road within a few hundred metres.",
+   "length_m": 9951
+  },
+  "manassas/manassas_gap_railroad": {
+   "ll": [
+    [
+     38.7969,
+     -77.61259
+    ],
+    [
+     38.79815,
+     -77.59711
+    ],
+    [
+     38.79816,
+     -77.59334
+    ],
+    [
+     38.79788,
+     -77.58935
+    ],
+    [
+     38.79727,
+     -77.58535
+    ],
+    [
+     38.79627,
+     -77.58098
+    ],
+    [
+     38.79427,
+     -77.5746
+    ],
+    [
+     38.79194,
+     -77.56906
+    ],
+    [
+     38.79095,
+     -77.56313
+    ],
+    [
+     38.78385,
+     -77.54562
+    ],
+    [
+     38.78165,
+     -77.53871
+    ],
+    [
+     38.7809,
+     -77.53716
+    ],
+    [
+     38.77999,
+     -77.53603
+    ],
+    [
+     38.77723,
+     -77.5336
+    ],
+    [
+     38.77519,
+     -77.53229
+    ],
+    [
+     38.77202,
+     -77.53077
+    ],
+    [
+     38.7708,
+     -77.52973
+    ],
+    [
+     38.76974,
+     -77.52841
+    ],
+    [
+     38.76807,
+     -77.52497
+    ],
+    [
+     38.76237,
+     -77.50833
+    ],
+    [
+     38.76134,
+     -77.5059
+    ],
+    [
+     38.75082,
+     -77.48985
+    ],
+    [
+     38.7497,
+     -77.489
+    ],
+    [
+     38.74861,
+     -77.48908
+    ],
+    [
+     38.74773,
+     -77.48991
+    ],
+    [
+     38.74711,
+     -77.49168
+    ],
+    [
+     38.74881,
+     -77.48415
+    ],
+    [
+     38.74996,
+     -77.47527
+    ]
+   ],
+   "src": "osm railway=rail NS Washington District (Gainesville -> Manassas)",
+   "note": "Modern Norfolk Southern main line = Manassas Gap RR / Orange & Alexandria RR (both pass Gainesville-Manassas Jct). OSM geometry ~10 m.",
+   "length_m": 14440
+  },
+  "manassas/unfinished_railroad": {
+   "ll": [
+    [
+     38.80678,
+     -77.59476
+    ],
+    [
+     38.80745,
+     -77.5937
+    ],
+    [
+     38.80778,
+     -77.59309
+    ],
+    [
+     38.80833,
+     -77.59178
+    ],
+    [
+     38.81208,
+     -77.58003
+    ],
+    [
+     38.81335,
+     -77.57613
+    ],
+    [
+     38.81527,
+     -77.57043
+    ],
+    [
+     38.81648,
+     -77.56644
+    ],
+    [
+     38.81884,
+     -77.5593
+    ],
+    [
+     38.81938,
+     -77.55773
+    ],
+    [
+     38.81983,
+     -77.55667
+    ],
+    [
+     38.82017,
+     -77.55588
+    ],
+    [
+     38.82072,
+     -77.55476
+    ],
+    [
+     38.82098,
+     -77.55434
+    ],
+    [
+     38.82181,
+     -77.55303
+    ],
+    [
+     38.82263,
+     -77.55202
+    ],
+    [
+     38.82377,
+     -77.55068
+    ],
+    [
+     38.82584,
+     -77.54863
+    ],
+    [
+     38.83103,
+     -77.54231
+    ],
+    [
+     38.83178,
+     -77.54156
+    ],
+    [
+     38.83268,
+     -77.54082
+    ],
+    [
+     38.83403,
+     -77.53987
+    ],
+    [
+     38.83554,
+     -77.53891
+    ],
+    [
+     38.83869,
+     -77.53746
+    ],
+    [
+     38.83904,
+     -77.5372
+    ],
+    [
+     38.83971,
+     -77.53661
+    ],
+    [
+     38.84136,
+     -77.53503
+    ],
+    [
+     38.84273,
+     -77.53356
+    ],
+    [
+     38.84586,
+     -77.53047
+    ],
+    [
+     38.84674,
+     -77.52972
+    ]
+   ],
+   "src": "osm way 151965339 (railway=abandoned, note \"never completed\")",
+   "note": "Unfinished Independent Line grade, from near Gainesville-side west end (38.8068,-77.5948) NE through Stony Ridge, Deep Cut and Sudley Springs (38.8467,-77.5297). OSM tag note=never completed; geometry from imagery, ~50 m. The bed continued further SW toward Gainesville (not mapped). Passes ~130 m from the NPS Deep Cut attraction node.",
+   "length_m": 7458
+  },
+  "manassas/bull_run": {
+   "ll": [
+    [
+     38.84231,
+     -77.53702
+    ],
+    [
+     38.83935,
+     -77.53492
+    ],
+    [
+     38.837,
+     -77.52978
+    ],
+    [
+     38.83714,
+     -77.5227
+    ],
+    [
+     38.84139,
+     -77.51111
+    ],
+    [
+     38.84092,
+     -77.50861
+    ],
+    [
+     38.83721,
+     -77.50758
+    ],
+    [
+     38.83637,
+     -77.51074
+    ],
+    [
+     38.8304,
+     -77.51237
+    ],
+    [
+     38.82518,
+     -77.50352
+    ],
+    [
+     38.81979,
+     -77.50605
+    ],
+    [
+     38.81624,
+     -77.50514
+    ],
+    [
+     38.81136,
+     -77.49116
+    ],
+    [
+     38.8089,
+     -77.48928
+    ],
+    [
+     38.80041,
+     -77.49426
+    ],
+    [
+     38.79758,
+     -77.49369
+    ],
+    [
+     38.79646,
+     -77.48082
+    ],
+    [
+     38.79898,
+     -77.47979
+    ],
+    [
+     38.79941,
+     -77.47669
+    ],
+    [
+     38.79672,
+     -77.47481
+    ],
+    [
+     38.7957,
+     -77.4704
+    ],
+    [
+     38.79555,
+     -77.46203
+    ],
+    [
+     38.79768,
+     -77.4593
+    ],
+    [
+     38.79582,
+     -77.45697
+    ],
+    [
+     38.79614,
+     -77.45307
+    ],
+    [
+     38.80012,
+     -77.45013
+    ],
+    [
+     38.80216,
+     -77.45067
+    ],
+    [
+     38.80395,
+     -77.44687
+    ],
+    [
+     38.80352,
+     -77.44291
+    ],
+    [
+     38.79536,
+     -77.43798
+    ]
+   ],
+   "src": "osm waterway Bull Run",
+   "note": "From Sudley Springs Ford downstream via Stone Bridge (94 m) and Blackburn's Ford (27 m from the NPS battle node) to Union Mills.",
+   "length_m": 16485
+  },
+  "manassas/manassas_gainesville_road": {
+   "ll": [
+    [
+     38.7961,
+     -77.6126
+    ],
+    [
+     38.799,
+     -77.59
+    ],
+    [
+     38.7995,
+     -77.5719
+    ],
+    [
+     38.8005,
+     -77.562
+    ],
+    [
+     38.8005,
+     -77.5514
+    ],
+    [
+     38.796,
+     -77.54
+    ],
+    [
+     38.79,
+     -77.53
+    ]
+   ],
+   "src": "derived: waypoints Gainesville -> Stuart's Hill peak -> Brownsville (NPS info node) -> toward Sudley Road",
+   "note": "APPROXIMATE (~600 m). OSM has no way tagged as the 1862 Manassas-Gainesville Road. Pass-through points: Stuart's Hill (GNIS peak 38.799,-77.5719), Meadowville 38.8048,-77.5644 and Brownsville 38.8005,-77.5514 are NPS interpretive nodes ON the old road trace. Verify against the NPS map before using as a hard line.",
+   "length_m": 7539
+  },
+  "manassas/dawkins_branch": {
+   "ll": [
+    [
+     38.78317,
+     -77.54338
+    ],
+    [
+     38.7757,
+     -77.55
+    ],
+    [
+     38.7582,
+     -77.5556
+    ],
+    [
+     38.7511,
+     -77.5594
+    ]
+   ],
+   "src": "osm streams \"Dawkins Branch\"",
+   "note": "Stream line only (names OSM).",
+   "length_m": 3871
+  },
+  "chickamauga/lafayette_road": {
+   "ll": [
+    [
+     34.88418,
+     -85.2693
+    ],
+    [
+     34.88619,
+     -85.268
+    ],
+    [
+     34.88713,
+     -85.2676
+    ],
+    [
+     34.88889,
+     -85.26766
+    ],
+    [
+     34.88942,
+     -85.26661
+    ],
+    [
+     34.89041,
+     -85.2658
+    ],
+    [
+     34.89774,
+     -85.26212
+    ],
+    [
+     34.89997,
+     -85.26143
+    ],
+    [
+     34.90213,
+     -85.26132
+    ],
+    [
+     34.90742,
+     -85.2615
+    ],
+    [
+     34.91571,
+     -85.26099
+    ],
+    [
+     34.91766,
+     -85.26064
+    ],
+    [
+     34.92232,
+     -85.26099
+    ],
+    [
+     34.92624,
+     -85.26002
+    ],
+    [
+     34.9281,
+     -85.25977
+    ],
+    [
+     34.93653,
+     -85.2594
+    ],
+    [
+     34.94073,
+     -85.25879
+    ],
+    [
+     34.95487,
+     -85.25909
+    ],
+    [
+     34.96051,
+     -85.25791
+    ],
+    [
+     34.96119,
+     -85.25793
+    ],
+    [
+     34.96213,
+     -85.2584
+    ],
+    [
+     34.96649,
+     -85.26226
+    ],
+    [
+     34.96864,
+     -85.26495
+    ],
+    [
+     34.97056,
+     -85.26807
+    ],
+    [
+     34.97123,
+     -85.26882
+    ],
+    [
+     34.97235,
+     -85.26972
+    ],
+    [
+     34.97587,
+     -85.27193
+    ],
+    [
+     34.97625,
+     -85.27238
+    ],
+    [
+     34.97712,
+     -85.27469
+    ],
+    [
+     34.97907,
+     -85.27722
+    ],
+    [
+     34.9799,
+     -85.2778
+    ],
+    [
+     34.98252,
+     -85.27852
+    ],
+    [
+     34.98333,
+     -85.2792
+    ],
+    [
+     34.9838,
+     -85.28067
+    ],
+    [
+     34.98293,
+     -85.28437
+    ],
+    [
+     34.98333,
+     -85.28599
+    ]
+   ],
+   "src": "osm ways \"Lafayette Road/Highway\" + US 27/GA 1 (Lee & Gordon's Mill -> Rossville)",
+   "note": "The park LaFayette Road. Passes within 33 m of the Brotherton House, 23 m of the Viniard House, 32 m of the Kelly House. NOTE north of ~34.955 the route follows US 27; Dyer field/cabin lie ~850 m WEST of the road, Snodgrass House ~790 m west.",
+   "length_m": 12684
+  },
+  "chickamauga/chickamauga_creek": {
+   "ll": [
+    [
+     34.88372,
+     -85.2666
+    ],
+    [
+     34.88771,
+     -85.2666
+    ],
+    [
+     34.8856,
+     -85.26425
+    ],
+    [
+     34.89018,
+     -85.26166
+    ],
+    [
+     34.88981,
+     -85.25549
+    ],
+    [
+     34.89611,
+     -85.2529
+    ],
+    [
+     34.88986,
+     -85.2484
+    ],
+    [
+     34.8885,
+     -85.23974
+    ],
+    [
+     34.89389,
+     -85.23447
+    ],
+    [
+     34.89894,
+     -85.23887
+    ],
+    [
+     34.90251,
+     -85.23226
+    ],
+    [
+     34.90178,
+     -85.2375
+    ],
+    [
+     34.90773,
+     -85.24097
+    ],
+    [
+     34.90681,
+     -85.22941
+    ],
+    [
+     34.91628,
+     -85.2116
+    ],
+    [
+     34.9215,
+     -85.21387
+    ],
+    [
+     34.9269,
+     -85.22585
+    ],
+    [
+     34.9301,
+     -85.21756
+    ],
+    [
+     34.93574,
+     -85.2192
+    ],
+    [
+     34.93972,
+     -85.2246
+    ],
+    [
+     34.94168,
+     -85.21937
+    ],
+    [
+     34.94552,
+     -85.22001
+    ],
+    [
+     34.9445,
+     -85.21454
+    ],
+    [
+     34.9394,
+     -85.21208
+    ],
+    [
+     34.93935,
+     -85.20925
+    ],
+    [
+     34.94331,
+     -85.21244
+    ],
+    [
+     34.94515,
+     -85.21031
+    ],
+    [
+     34.95046,
+     -85.21269
+    ],
+    [
+     34.95043,
+     -85.20984
+    ],
+    [
+     34.95367,
+     -85.20935
+    ],
+    [
+     34.95573,
+     -85.21167
+    ],
+    [
+     34.95792,
+     -85.20533
+    ],
+    [
+     34.96248,
+     -85.20619
+    ],
+    [
+     34.96659,
+     -85.21211
+    ],
+    [
+     34.97549,
+     -85.20623
+    ],
+    [
+     34.97762,
+     -85.20851
+    ],
+    [
+     34.97706,
+     -85.20215
+    ],
+    [
+     34.97988,
+     -85.19919
+    ]
+   ],
+   "src": "osm waterway West Chickamauga Creek",
+   "note": "From Lee & Gordon's Mill (34.8834,-85.2668) NE past Alexander's Bridge (9 m from the bridge way) and Reed's Bridge (30 m from the bridge) to 34.980,-85.199.",
+   "length_m": 26657
+  },
+  "chickamauga/glenn_kelly_road": {
+   "ll": [
+    [
+     34.9011,
+     -85.26177
+    ],
+    [
+     34.90102,
+     -85.26502
+    ],
+    [
+     34.90123,
+     -85.26747
+    ],
+    [
+     34.90149,
+     -85.26775
+    ],
+    [
+     34.90256,
+     -85.26765
+    ],
+    [
+     34.90405,
+     -85.26845
+    ],
+    [
+     34.90458,
+     -85.26856
+    ],
+    [
+     34.90508,
+     -85.27102
+    ],
+    [
+     34.91095,
+     -85.27032
+    ],
+    [
+     34.91082,
+     -85.2699
+    ],
+    [
+     34.91098,
+     -85.26931
+    ],
+    [
+     34.91294,
+     -85.26609
+    ],
+    [
+     34.91685,
+     -85.26596
+    ],
+    [
+     34.91872,
+     -85.26545
+    ],
+    [
+     34.92041,
+     -85.26449
+    ],
+    [
+     34.9269,
+     -85.26442
+    ],
+    [
+     34.9288,
+     -85.26294
+    ],
+    [
+     34.93022,
+     -85.26111
+    ],
+    [
+     34.9313,
+     -85.2606
+    ],
+    [
+     34.93556,
+     -85.25987
+    ],
+    [
+     34.93616,
+     -85.25942
+    ]
+   ],
+   "src": "osm ways Glenn-Viniard Road + Glenn-Kelly Road",
+   "note": "Park road chain Viniard field -> Widow Glenn area -> Kelly field -> Alexander Bridge Rd. OSM ways are not contiguous: gaps of 160, 655, 221 and 185 m between pieces are bridged by straight segments. Follows the old Glenn-Kelly road trace within ~100 m where mapped.",
+   "length_m": 5036
+  },
+  "chickamauga/dry_valley_road": {
+   "ll": [
+    [
+     34.92068,
+     -85.33846
+    ],
+    [
+     34.92044,
+     -85.33768
+    ],
+    [
+     34.92031,
+     -85.33536
+    ],
+    [
+     34.91848,
+     -85.33125
+    ],
+    [
+     34.91824,
+     -85.33027
+    ],
+    [
+     34.91827,
+     -85.32933
+    ],
+    [
+     34.91933,
+     -85.32786
+    ],
+    [
+     34.92048,
+     -85.32713
+    ],
+    [
+     34.9218,
+     -85.32691
+    ],
+    [
+     34.92385,
+     -85.32706
+    ],
+    [
+     34.92511,
+     -85.3275
+    ],
+    [
+     34.92726,
+     -85.32712
+    ],
+    [
+     34.92846,
+     -85.3252
+    ],
+    [
+     34.93093,
+     -85.32435
+    ],
+    [
+     34.93108,
+     -85.32385
+    ],
+    [
+     34.93069,
+     -85.32256
+    ],
+    [
+     34.93092,
+     -85.32178
+    ],
+    [
+     34.93438,
+     -85.31893
+    ],
+    [
+     34.94079,
+     -85.31894
+    ]
+   ],
+   "src": "osm way 9516924 \"Dry Valley Road\" (verified geometry only)",
+   "note": "Only the named Dry Valley Road way (west of Missionary Ridge, SW end 34.9207,-85.3385 to NE end 34.9408,-85.3189). The 1863 road continued NE to McFarland's Gap / Rossville and SE to Crawfish Springs/Widow Glenn; those connections are NOT verified in OSM. UNVERIFIED beyond this way.",
+   "length_m": 3933
+  },
+  "fredericksburg/sunken_road": {
+   "ll": [
+    [
+     38.2933,
+     -77.46776
+    ],
+    [
+     38.2944,
+     -77.46813
+    ],
+    [
+     38.29676,
+     -77.46866
+    ],
+    [
+     38.29726,
+     -77.4689
+    ],
+    [
+     38.29721,
+     -77.46907
+    ],
+    [
+     38.29941,
+     -77.47046
+    ]
+   ],
+   "src": "osm ways \"Sunken Road\" (NPS track section + Sunken Road st.)",
+   "note": "Sunken Road from Willis Hill foot (38.2933,-77.4678) N to Hanover St/Marye St (38.3000,-77.4710). The stone wall ran along its EAST side from about Willis Hill to a little beyond Hanover St (~600 m).",
+   "length_m": 741
+  },
+  "fredericksburg/stone_wall": {
+   "ll": [
+    [
+     38.2933,
+     -77.4678
+    ],
+    [
+     38.2946,
+     -77.4682
+    ],
+    [
+     38.2966,
+     -77.4686
+    ],
+    [
+     38.2973,
+     -77.4689
+    ],
+    [
+     38.299,
+     -77.4702
+    ]
+   ],
+   "src": "osm Sunken Road track ways 1178182326/27/31/32 + Sunken Road 892273145",
+   "note": "Approximate stone-wall line (~600 m): Willis Hill foot to just north of Hanover St. Wall centre = NPS 'The Original Wall' node 38.2965,-77.4686.",
+   "length_m": 676
+  },
+  "fredericksburg/telegraph_road": {
+   "ll": [
+    [
+     38.29835,
+     -77.45762
+    ],
+    [
+     38.29758,
+     -77.45942
+    ],
+    [
+     38.29684,
+     -77.46024
+    ],
+    [
+     38.29511,
+     -77.46293
+    ],
+    [
+     38.29333,
+     -77.46744
+    ],
+    [
+     38.29307,
+     -77.46765
+    ],
+    [
+     38.29156,
+     -77.46795
+    ],
+    [
+     38.29126,
+     -77.46822
+    ],
+    [
+     38.29114,
+     -77.4686
+    ],
+    [
+     38.29093,
+     -77.47152
+    ],
+    [
+     38.28967,
+     -77.47419
+    ],
+    [
+     38.2887,
+     -77.47531
+    ],
+    [
+     38.28854,
+     -77.47568
+    ],
+    [
+     38.28783,
+     -77.47599
+    ],
+    [
+     38.28682,
+     -77.47689
+    ],
+    [
+     38.28547,
+     -77.47885
+    ],
+    [
+     38.28516,
+     -77.47916
+    ],
+    [
+     38.2824,
+     -77.48102
+    ],
+    [
+     38.28141,
+     -77.4812
+    ],
+    [
+     38.27631,
+     -77.48107
+    ],
+    [
+     38.27385,
+     -77.48191
+    ],
+    [
+     38.27327,
+     -77.4822
+    ],
+    [
+     38.27091,
+     -77.48413
+    ],
+    [
+     38.27023,
+     -77.48483
+    ],
+    [
+     38.26755,
+     -77.48964
+    ]
+   ],
+   "src": "osm US 1 Business / Lafayette Boulevard (1862 Telegraph Road)",
+   "note": "Modern Lafayette Blvd follows the Telegraph Road past the National Cemetery at the foot of Marye's Heights toward Lee's Hill and Hamilton's Crossing direction.",
+   "length_m": 4825
+  },
+  "fredericksburg/plank_road": {
+   "ll": [
+    [
+     38.30215,
+     -77.46358
+    ],
+    [
+     38.29847,
+     -77.47277
+    ],
+    [
+     38.29811,
+     -77.47354
+    ],
+    [
+     38.29545,
+     -77.47796
+    ],
+    [
+     38.29524,
+     -77.47878
+    ],
+    [
+     38.29518,
+     -77.47981
+    ],
+    [
+     38.29466,
+     -77.48076
+    ],
+    [
+     38.2952,
+     -77.48149
+    ],
+    [
+     38.29548,
+     -77.48242
+    ],
+    [
+     38.29565,
+     -77.48532
+    ],
+    [
+     38.29612,
+     -77.48875
+    ],
+    [
+     38.29611,
+     -77.49029
+    ],
+    [
+     38.29565,
+     -77.4927
+    ],
+    [
+     38.2956,
+     -77.49332
+    ],
+    [
+     38.2963,
+     -77.49768
+    ],
+    [
+     38.29649,
+     -77.5002
+    ],
+    [
+     38.29616,
+     -77.51155
+    ],
+    [
+     38.29596,
+     -77.51352
+    ],
+    [
+     38.2955,
+     -77.51529
+    ],
+    [
+     38.29214,
+     -77.52437
+    ]
+   ],
+   "src": "osm VA 3 William Street / Plank Road",
+   "note": "Orange Plank Road west from the town centre (Chancellorsville direction).",
+   "length_m": 5686
+  },
+  "fredericksburg/rappahannock_river": {
+   "ll": [
+    [
+     38.36791,
+     -77.61826
+    ],
+    [
+     38.36481,
+     -77.61232
+    ],
+    [
+     38.3493,
+     -77.60234
+    ],
+    [
+     38.33836,
+     -77.60646
+    ],
+    [
+     38.33318,
+     -77.60238
+    ],
+    [
+     38.33349,
+     -77.59854
+    ],
+    [
+     38.34682,
+     -77.58519
+    ],
+    [
+     38.34827,
+     -77.57112
+    ],
+    [
+     38.34556,
+     -77.56661
+    ],
+    [
+     38.33948,
+     -77.56931
+    ],
+    [
+     38.33642,
+     -77.56824
+    ],
+    [
+     38.33409,
+     -77.55796
+    ],
+    [
+     38.3256,
+     -77.54541
+    ],
+    [
+     38.31528,
+     -77.54138
+    ],
+    [
+     38.31089,
+     -77.53511
+    ],
+    [
+     38.30999,
+     -77.52657
+    ],
+    [
+     38.3202,
+     -77.52812
+    ],
+    [
+     38.32596,
+     -77.51274
+    ],
+    [
+     38.32632,
+     -77.50006
+    ],
+    [
+     38.31668,
+     -77.48178
+    ],
+    [
+     38.32125,
+     -77.47526
+    ],
+    [
+     38.31914,
+     -77.46694
+    ],
+    [
+     38.30556,
+     -77.45672
+    ],
+    [
+     38.28487,
+     -77.44697
+    ],
+    [
+     38.28162,
+     -77.4383
+    ],
+    [
+     38.27169,
+     -77.43408
+    ],
+    [
+     38.26689,
+     -77.42426
+    ],
+    [
+     38.25692,
+     -77.41804
+    ],
+    [
+     38.2545,
+     -77.40547
+    ],
+    [
+     38.24553,
+     -77.38765
+    ],
+    [
+     38.25028,
+     -77.37662
+    ],
+    [
+     38.24358,
+     -77.36629
+    ],
+    [
+     38.24276,
+     -77.3613
+    ],
+    [
+     38.25207,
+     -77.34788
+    ],
+    [
+     38.25328,
+     -77.34194
+    ],
+    [
+     38.24634,
+     -77.33251
+    ],
+    [
+     38.245,
+     -77.32668
+    ]
+   ],
+   "src": "osm waterway Rappahannock River (way 160832873)",
+   "note": "",
+   "length_m": 40643
+  }
+ },
+ "meta": {
+  "sources": "OpenStreetMap API (way/node geometry), Nominatim, GNIS values carried in OSM; no Wikipedia API (rate-limited)",
+  "lat_lon_order": "[lat, lon]",
+  "generated": "2026-12-01"
+ }
+}

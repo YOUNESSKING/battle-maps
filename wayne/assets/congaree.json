@@ -1,0 +1,19 @@
+{
+ "name": "paoli",
+ "center": [
+  40.035,
+  -75.515
+ ],
+ "zoom": 14,
+ "origin_world_px": [
+  1215898,
+  1586533
+ ],
+ "size": [
+  2880,
+  1620
+ ],
+ "meters_per_px": 7.32,
+ "sea_below": 0.5,
+ "credit": "Terrain: Mapzen / AWS Terrain Tiles (open data)"
+}

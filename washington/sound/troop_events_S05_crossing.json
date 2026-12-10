@@ -1,0 +1,2033 @@
+{
+ "scene": "S05",
+ "region": "crossing",
+ "window": [
+  0,
+  163.539
+ ],
+ "shareOffset": 336.487,
+ "filmStart": 336.487,
+ "render": [
+  1920,
+  1080
+ ],
+ "camDistUnits": "world units (the close shot is ~13-20 units from the ground)",
+ "events": [
+  {
+   "type": "march_start",
+   "direction": "advance",
+   "speed": 0.2,
+   "t": 39.5,
+   "tExcerpt": 39.5,
+   "tShare": 375.99,
+   "tFilm": 375.99,
+   "at": {
+    "map": [
+     2394.77,
+     3837.44
+    ],
+    "px": [
+     293,
+     525
+    ],
+    "nx": 0.153,
+    "ny": 0.486,
+    "onScreen": true,
+    "camDist": 11.43
+   },
+   "unit": {
+    "unit": 0,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "bridge_break_ranks",
+   "t": 40.28,
+   "tExcerpt": 40.28,
+   "tShare": 376.77,
+   "tFilm": 376.77,
+   "at": {
+    "map": [
+     2395.08,
+     3836.4
+    ],
+    "px": [
+     221,
+     529
+    ],
+    "nx": 0.115,
+    "ny": 0.49,
+    "onScreen": true,
+    "camDist": 11.08
+   },
+   "unit": {
+    "unit": 0,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72,
+   "note": "men drift out of the ranks, 3-abreast stream onto the deck (footsteps on planks while on the deck)"
+  },
+  {
+   "type": "bridge_stream_first_on_deck",
+   "t": 40.73,
+   "tExcerpt": 40.73,
+   "tShare": 377.22,
+   "tFilm": 377.22,
+   "at": {
+    "map": [
+     2395.24,
+     3836.27
+    ],
+    "px": [
+     215,
+     527
+    ],
+    "nx": 0.112,
+    "ny": 0.488,
+    "onScreen": true,
+    "camDist": 10.81
+   },
+   "unit": {
+    "unit": 0,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "march_start",
+   "direction": "advance",
+   "speed": 0.19,
+   "t": 41.1,
+   "tExcerpt": 41.1,
+   "tShare": 377.59,
+   "tFilm": 377.59,
+   "at": {
+    "map": [
+     2396.93,
+     3840.08
+    ],
+    "px": [
+     717,
+     657
+    ],
+    "nx": 0.374,
+    "ny": 0.608,
+    "onScreen": true,
+    "camDist": 8.54
+   },
+   "unit": {
+    "unit": 2,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "march_stop",
+   "duration": 2.1,
+   "t": 41.6,
+   "tExcerpt": 41.6,
+   "tShare": 378.09,
+   "tFilm": 378.09,
+   "at": {
+    "map": [
+     2395.13,
+     3836.21
+    ],
+    "px": [
+     170,
+     540
+    ],
+    "nx": 0.088,
+    "ny": 0.5,
+    "onScreen": true,
+    "camDist": 10.74
+   },
+   "unit": {
+    "unit": 0,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "bridge_break_ranks",
+   "t": 41.8,
+   "tExcerpt": 41.8,
+   "tShare": 378.29,
+   "tFilm": 378.29,
+   "at": {
+    "map": [
+     2397.73,
+     3839.47
+    ],
+    "px": [
+     718,
+     541
+    ],
+    "nx": 0.374,
+    "ny": 0.501,
+    "onScreen": true,
+    "camDist": 9.09
+   },
+   "unit": {
+    "unit": 2,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72,
+   "note": "men drift out of the ranks, 3-abreast stream onto the deck (footsteps on planks while on the deck)"
+  },
+  {
+   "type": "bridge_stream_last_on_deck",
+   "t": 42,
+   "tExcerpt": 42,
+   "tShare": 378.48,
+   "tFilm": 378.48,
+   "at": {
+    "map": [
+     2395.24,
+     3836.27
+    ],
+    "px": [
+     171,
+     544
+    ],
+    "nx": 0.089,
+    "ny": 0.503,
+    "onScreen": true,
+    "camDist": 10.71
+   },
+   "unit": {
+    "unit": 0,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "bridge_stream_first_on_deck",
+   "t": 42.25,
+   "tExcerpt": 42.25,
+   "tShare": 378.74,
+   "tFilm": 378.74,
+   "at": {
+    "map": [
+     2397.91,
+     3839.34
+    ],
+    "px": [
+     707,
+     536
+    ],
+    "nx": 0.368,
+    "ny": 0.496,
+    "onScreen": true,
+    "camDist": 9.26
+   },
+   "unit": {
+    "unit": 2,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "march_stop",
+   "duration": 2,
+   "t": 43.1,
+   "tExcerpt": 43.1,
+   "tShare": 379.59,
+   "tFilm": 379.59,
+   "at": {
+    "map": [
+     2397.89,
+     3839.35
+    ],
+    "px": [
+     676,
+     548
+    ],
+    "nx": 0.352,
+    "ny": 0.507,
+    "onScreen": true,
+    "camDist": 9.15
+   },
+   "unit": {
+    "unit": 2,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "bridge_stream_last_on_deck",
+   "t": 43.52,
+   "tExcerpt": 43.52,
+   "tShare": 380,
+   "tFilm": 380,
+   "at": {
+    "map": [
+     2397.91,
+     3839.34
+    ],
+    "px": [
+     661,
+     552
+    ],
+    "nx": 0.344,
+    "ny": 0.511,
+    "onScreen": true,
+    "camDist": 9.13
+   },
+   "unit": {
+    "unit": 2,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "bridge_stream_last_off_deck",
+   "t": 43.76,
+   "tExcerpt": 43.76,
+   "tShare": 380.24,
+   "tFilm": 380.24,
+   "at": {
+    "map": [
+     2396.55,
+     3835.26
+    ],
+    "px": [
+     211,
+     477
+    ],
+    "nx": 0.11,
+    "ny": 0.441,
+    "onScreen": true,
+    "camDist": 11.97
+   },
+   "unit": {
+    "unit": 0,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "unit_leaves",
+   "t": 44.4,
+   "tExcerpt": 44.4,
+   "tShare": 380.89,
+   "tFilm": 380.89,
+   "at": {
+    "map": [
+     2395.14,
+     3836.18
+    ],
+    "px": [
+     53,
+     581
+    ],
+    "nx": 0.028,
+    "ny": 0.538,
+    "onScreen": true,
+    "camDist": 10.71
+   },
+   "unit": {
+    "unit": 0,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "bridge_stream_last_off_deck",
+   "t": 45.28,
+   "tExcerpt": 45.28,
+   "tShare": 381.76,
+   "tFilm": 381.76,
+   "at": {
+    "map": [
+     2399.21,
+     3838.33
+    ],
+    "px": [
+     641,
+     518
+    ],
+    "nx": 0.334,
+    "ny": 0.479,
+    "onScreen": true,
+    "camDist": 10.73
+   },
+   "unit": {
+    "unit": 2,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "bridge_stream_gone",
+   "t": 47.45,
+   "tExcerpt": 47.45,
+   "tShare": 383.93,
+   "tFilm": 383.93,
+   "at": {
+    "map": [
+     2397.76,
+     3834.06
+    ],
+    "px": [
+     150,
+     434
+    ],
+    "nx": 0.078,
+    "ny": 0.402,
+    "onScreen": true,
+    "camDist": 13.24
+   },
+   "unit": {
+    "unit": 0,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "march_start",
+   "direction": "advance",
+   "speed": 0.16,
+   "t": 48,
+   "tExcerpt": 48,
+   "tShare": 384.49,
+   "tFilm": 384.49,
+   "at": {
+    "map": [
+     2400.73,
+     3844.24
+    ],
+    "px": [
+     1483,
+     831
+    ],
+    "nx": 0.773,
+    "ny": 0.77,
+    "onScreen": true,
+    "camDist": 8.84
+   },
+   "unit": {
+    "unit": 4,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "unit_leaves",
+   "t": 48.2,
+   "tExcerpt": 48.2,
+   "tShare": 384.69,
+   "tFilm": 384.69,
+   "at": {
+    "map": [
+     2397.92,
+     3839.33
+    ],
+    "px": [
+     488,
+     624
+    ],
+    "nx": 0.254,
+    "ny": 0.578,
+    "onScreen": true,
+    "camDist": 8.73
+   },
+   "unit": {
+    "unit": 2,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "bridge_break_ranks",
+   "t": 48.88,
+   "tExcerpt": 48.88,
+   "tShare": 385.37,
+   "tFilm": 385.37,
+   "at": {
+    "map": [
+     2400.52,
+     3843.12
+    ],
+    "px": [
+     1233,
+     750
+    ],
+    "nx": 0.642,
+    "ny": 0.695,
+    "onScreen": true,
+    "camDist": 8.68
+   },
+   "unit": {
+    "unit": 4,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72,
+   "note": "men drift out of the ranks, 3-abreast stream onto the deck (footsteps on planks while on the deck)"
+  },
+  {
+   "type": "bridge_stream_gone",
+   "t": 48.97,
+   "tExcerpt": 48.97,
+   "tShare": 385.45,
+   "tFilm": 385.45,
+   "at": {
+    "map": [
+     2400.56,
+     3837.29
+    ],
+    "px": [
+     565,
+     477
+    ],
+    "nx": 0.294,
+    "ny": 0.442,
+    "onScreen": true,
+    "camDist": 11.94
+   },
+   "unit": {
+    "unit": 2,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "bridge_stream_first_on_deck",
+   "t": 49.33,
+   "tExcerpt": 49.33,
+   "tShare": 385.82,
+   "tFilm": 385.82,
+   "at": {
+    "map": [
+     2400.69,
+     3842.99
+    ],
+    "px": [
+     1212,
+     727
+    ],
+    "nx": 0.631,
+    "ny": 0.673,
+    "onScreen": true,
+    "camDist": 8.74
+   },
+   "unit": {
+    "unit": 4,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "march_stop",
+   "duration": 2.2,
+   "t": 50.2,
+   "tExcerpt": 50.2,
+   "tShare": 386.69,
+   "tFilm": 386.69,
+   "at": {
+    "map": [
+     2400.49,
+     3842.93
+    ],
+    "px": [
+     1157,
+     756
+    ],
+    "nx": 0.603,
+    "ny": 0.7,
+    "onScreen": true,
+    "camDist": 8.49
+   },
+   "unit": {
+    "unit": 4,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "unit_appears",
+   "t": 50.3,
+   "tExcerpt": 50.3,
+   "tShare": 386.79,
+   "tFilm": 386.79,
+   "at": {
+    "map": [
+     2405.23,
+     3828
+    ],
+    "px": [
+     345,
+     0
+    ],
+    "nx": 0.18,
+    "ny": 0,
+    "onScreen": false,
+    "camDist": 20.52
+   },
+   "unit": {
+    "unit": 9,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "bridge_stream_last_on_deck",
+   "t": 50.6,
+   "tExcerpt": 50.6,
+   "tShare": 387.09,
+   "tFilm": 387.09,
+   "at": {
+    "map": [
+     2400.69,
+     3842.99
+    ],
+    "px": [
+     1172,
+     749
+    ],
+    "nx": 0.611,
+    "ny": 0.694,
+    "onScreen": true,
+    "camDist": 8.56
+   },
+   "unit": {
+    "unit": 4,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "march_start",
+   "direction": "advance",
+   "speed": 0.19,
+   "t": 51.1,
+   "tExcerpt": 51.1,
+   "tShare": 387.59,
+   "tFilm": 387.59,
+   "at": {
+    "map": [
+     2405.25,
+     3827.98
+    ],
+    "px": [
+     324,
+     2
+    ],
+    "nx": 0.169,
+    "ny": 0.002,
+    "onScreen": true,
+    "camDist": 20.46
+   },
+   "unit": {
+    "unit": 9,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "bridge_stream_last_off_deck",
+   "t": 52.36,
+   "tExcerpt": 52.36,
+   "tShare": 388.85,
+   "tFilm": 388.85,
+   "at": {
+    "map": [
+     2402,
+     3841.98
+    ],
+    "px": [
+     1050,
+     676
+    ],
+    "nx": 0.547,
+    "ny": 0.626,
+    "onScreen": true,
+    "camDist": 10.01
+   },
+   "unit": {
+    "unit": 4,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "unit_leaves",
+   "t": 53,
+   "tExcerpt": 53,
+   "tShare": 389.49,
+   "tFilm": 389.49,
+   "at": {
+    "map": [
+     2393.69,
+     3838.13
+    ],
+    "px": [
+     -663,
+     1078
+    ],
+    "nx": -0.345,
+    "ny": 0.998,
+    "onScreen": false,
+    "camDist": 8.85
+   },
+   "unit": {
+    "unit": 1,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "unit_leaves",
+   "t": 53,
+   "tExcerpt": 53,
+   "tShare": 389.49,
+   "tFilm": 389.49,
+   "at": {
+    "map": [
+     2396.15,
+     3841
+    ],
+    "px": [
+     181,
+     1137
+    ],
+    "nx": 0.094,
+    "ny": 1.053,
+    "onScreen": false,
+    "camDist": 6.99
+   },
+   "unit": {
+    "unit": 3,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "unit_leaves",
+   "t": 53,
+   "tExcerpt": 53,
+   "tShare": 389.49,
+   "tFilm": 389.49,
+   "at": {
+    "map": [
+     2400.48,
+     3842.89
+    ],
+    "px": [
+     1075,
+     808
+    ],
+    "nx": 0.56,
+    "ny": 0.748,
+    "onScreen": true,
+    "camDist": 8.12
+   },
+   "unit": {
+    "unit": 4,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "unit_leaves",
+   "t": 53,
+   "tExcerpt": 53,
+   "tShare": 389.49,
+   "tFilm": 389.49,
+   "at": {
+    "map": [
+     2398.94,
+     3844.65
+    ],
+    "px": [
+     1280,
+     1288
+    ],
+    "nx": 0.667,
+    "ny": 1.192,
+    "onScreen": false,
+    "camDist": 7.07
+   },
+   "unit": {
+    "unit": 5,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "unit_appears",
+   "t": 54.1,
+   "tExcerpt": 54.1,
+   "tShare": 390.59,
+   "tFilm": 390.59,
+   "at": {
+    "map": [
+     2408.52,
+     3831.9
+    ],
+    "px": [
+     603,
+     34
+    ],
+    "nx": 0.314,
+    "ny": 0.032,
+    "onScreen": true,
+    "camDist": 18.71
+   },
+   "unit": {
+    "unit": 10,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "march_start",
+   "direction": "advance",
+   "speed": 0.17,
+   "t": 55,
+   "tExcerpt": 55,
+   "tShare": 391.49,
+   "tFilm": 391.49,
+   "at": {
+    "map": [
+     2408.54,
+     3831.88
+    ],
+    "px": [
+     546,
+     57
+    ],
+    "nx": 0.284,
+    "ny": 0.053,
+    "onScreen": true,
+    "camDist": 17.94
+   },
+   "unit": {
+    "unit": 10,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "march_stop",
+   "duration": 4.3,
+   "t": 55.4,
+   "tExcerpt": 55.4,
+   "tShare": 391.89,
+   "tFilm": 391.89,
+   "at": {
+    "map": [
+     2406.65,
+     3825.95
+    ],
+    "px": [
+     125,
+     -31
+    ],
+    "nx": 0.065,
+    "ny": -0.029,
+    "onScreen": false,
+    "camDist": 21.02
+   },
+   "unit": {
+    "unit": 9,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "bridge_stream_gone",
+   "t": 56.05,
+   "tExcerpt": 56.05,
+   "tShare": 392.54,
+   "tFilm": 392.54,
+   "at": {
+    "map": [
+     2403.35,
+     3840.95
+    ],
+    "px": [
+     822,
+     862
+    ],
+    "nx": 0.428,
+    "ny": 0.798,
+    "onScreen": true,
+    "camDist": 9.49
+   },
+   "unit": {
+    "unit": 4,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "march_start",
+   "direction": "advance",
+   "speed": 0.2,
+   "t": 57.4,
+   "tExcerpt": 57.4,
+   "tShare": 393.89,
+   "tFilm": 393.89,
+   "at": {
+    "map": [
+     2393.71,
+     3838.11
+    ],
+    "px": [
+     -4533,
+     4377
+    ],
+    "nx": -2.361,
+    "ny": 4.053,
+    "onScreen": false,
+    "camDist": 10.41
+   },
+   "unit": {
+    "unit": 1,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "unit_appears",
+   "t": 58,
+   "tExcerpt": 58,
+   "tShare": 394.49,
+   "tFilm": 394.49,
+   "at": {
+    "map": [
+     2413.16,
+     3835.14
+    ],
+    "px": [
+     779,
+     115
+    ],
+    "nx": 0.406,
+    "ny": 0.106,
+    "onScreen": true,
+    "camDist": 15.93
+   },
+   "unit": {
+    "unit": 14,
+    "side": "Union",
+    "type": "art",
+    "label": null,
+    "blocks": 1,
+    "men": 4
+   }
+  },
+  {
+   "type": "march_start",
+   "direction": "advance",
+   "speed": 0.2,
+   "t": 58.4,
+   "tExcerpt": 58.4,
+   "tShare": 394.89,
+   "tFilm": 394.89,
+   "at": {
+    "map": [
+     2413.12,
+     3835.17
+    ],
+    "px": [
+     759,
+     166
+    ],
+    "nx": 0.395,
+    "ny": 0.154,
+    "onScreen": true,
+    "camDist": 15.74
+   },
+   "unit": {
+    "unit": 14,
+    "side": "Union",
+    "type": "art",
+    "label": null,
+    "blocks": 1,
+    "men": 4
+   }
+  },
+  {
+   "type": "unit_appears",
+   "t": 58.9,
+   "tExcerpt": 58.9,
+   "tShare": 395.39,
+   "tFilm": 395.39,
+   "at": {
+    "map": [
+     2411.31,
+     3835.55
+    ],
+    "px": [
+     670,
+     345
+    ],
+    "nx": 0.349,
+    "ny": 0.319,
+    "onScreen": true,
+    "camDist": 14.49
+   },
+   "unit": {
+    "unit": 11,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "bridge_break_ranks",
+   "t": 59.49,
+   "tExcerpt": 59.49,
+   "tShare": 395.98,
+   "tFilm": 395.98,
+   "at": {
+    "map": [
+     2395.07,
+     3836.41
+    ],
+    "px": [
+     -2934,
+     3377
+    ],
+    "nx": -1.528,
+    "ny": 3.127,
+    "onScreen": false,
+    "camDist": 12.49
+   },
+   "unit": {
+    "unit": 1,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72,
+   "note": "men drift out of the ranks, 3-abreast stream onto the deck (footsteps on planks while on the deck)"
+  },
+  {
+   "type": "march_stop",
+   "duration": 4.9,
+   "t": 59.9,
+   "tExcerpt": 59.9,
+   "tShare": 396.39,
+   "tFilm": 396.39,
+   "at": {
+    "map": [
+     2410.42,
+     3829.72
+    ],
+    "px": [
+     221,
+     159
+    ],
+    "nx": 0.115,
+    "ny": 0.147,
+    "onScreen": true,
+    "camDist": 17.03
+   },
+   "unit": {
+    "unit": 10,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "march_start",
+   "direction": "advance",
+   "speed": 0.19,
+   "t": 59.9,
+   "tExcerpt": 59.9,
+   "tShare": 396.39,
+   "tFilm": 396.39,
+   "at": {
+    "map": [
+     2411.33,
+     3835.54
+    ],
+    "px": [
+     652,
+     362
+    ],
+    "nx": 0.34,
+    "ny": 0.335,
+    "onScreen": true,
+    "camDist": 14.26
+   },
+   "unit": {
+    "unit": 11,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "bridge_stream_first_on_deck",
+   "t": 59.94,
+   "tExcerpt": 59.94,
+   "tShare": 396.43,
+   "tFilm": 396.43,
+   "at": {
+    "map": [
+     2395.24,
+     3836.27
+    ],
+    "px": [
+     -2798,
+     3241
+    ],
+    "nx": -1.457,
+    "ny": 3.001,
+    "onScreen": false,
+    "camDist": 12.53
+   },
+   "unit": {
+    "unit": 1,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "unit_appears",
+   "t": 60.2,
+   "tExcerpt": 60.2,
+   "tShare": 396.69,
+   "tFilm": 396.69,
+   "at": {
+    "map": [
+     2414.2,
+     3839.12
+    ],
+    "px": [
+     1082,
+     343
+    ],
+    "nx": 0.563,
+    "ny": 0.317,
+    "onScreen": true,
+    "camDist": 14.92
+   },
+   "unit": {
+    "unit": 12,
+    "side": "Union",
+    "type": "art",
+    "label": null,
+    "blocks": 1,
+    "men": 4
+   }
+  },
+  {
+   "type": "march_start",
+   "direction": "advance",
+   "speed": 0.17,
+   "t": 60.7,
+   "tExcerpt": 60.7,
+   "tShare": 397.19,
+   "tFilm": 397.19,
+   "at": {
+    "map": [
+     2396.17,
+     3840.98
+    ],
+    "px": [
+     -4293,
+     8659
+    ],
+    "nx": -2.236,
+    "ny": 8.017,
+    "onScreen": false,
+    "camDist": 9.97
+   },
+   "unit": {
+    "unit": 3,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "march_stop",
+   "duration": 2.3,
+   "t": 60.7,
+   "tExcerpt": 60.7,
+   "tShare": 397.19,
+   "tFilm": 397.19,
+   "at": {
+    "map": [
+     2413.92,
+     3834.55
+    ],
+    "px": [
+     699,
+     205
+    ],
+    "nx": 0.364,
+    "ny": 0.19,
+    "onScreen": true,
+    "camDist": 16.22
+   },
+   "unit": {
+    "unit": 14,
+    "side": "Union",
+    "type": "art",
+    "label": null,
+    "blocks": 1,
+    "men": 4
+   }
+  },
+  {
+   "type": "march_stop",
+   "duration": 3.4,
+   "t": 60.8,
+   "tExcerpt": 60.8,
+   "tShare": 397.29,
+   "tFilm": 397.29,
+   "at": {
+    "map": [
+     2395.19,
+     3836.25
+    ],
+    "px": [
+     -2968,
+     3395
+    ],
+    "nx": -1.546,
+    "ny": 3.143,
+    "onScreen": false,
+    "camDist": 12.78
+   },
+   "unit": {
+    "unit": 1,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "march_start",
+   "direction": "advance",
+   "speed": 0.19,
+   "t": 60.8,
+   "tExcerpt": 60.8,
+   "tShare": 397.29,
+   "tFilm": 397.29,
+   "at": {
+    "map": [
+     2414.2,
+     3839.12
+    ],
+    "px": [
+     1063,
+     354
+    ],
+    "nx": 0.554,
+    "ny": 0.328,
+    "onScreen": true,
+    "camDist": 14.88
+   },
+   "unit": {
+    "unit": 12,
+    "side": "Union",
+    "type": "art",
+    "label": null,
+    "blocks": 1,
+    "men": 4
+   }
+  },
+  {
+   "type": "bridge_stream_last_on_deck",
+   "t": 61.21,
+   "tExcerpt": 61.21,
+   "tShare": 397.69,
+   "tFilm": 397.69,
+   "at": {
+    "map": [
+     2395.24,
+     3836.27
+    ],
+    "px": [
+     -3000,
+     3435
+    ],
+    "nx": -1.562,
+    "ny": 3.181,
+    "onScreen": false,
+    "camDist": 12.84
+   },
+   "unit": {
+    "unit": 1,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "bridge_break_ranks",
+   "t": 62.81,
+   "tExcerpt": 62.81,
+   "tShare": 399.3,
+   "tFilm": 399.3,
+   "at": {
+    "map": [
+     2397.73,
+     3839.47
+    ],
+    "px": [
+     -1943,
+     3806
+    ],
+    "nx": -1.012,
+    "ny": 3.524,
+    "onScreen": false,
+    "camDist": 9.97
+   },
+   "unit": {
+    "unit": 3,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72,
+   "note": "men drift out of the ranks, 3-abreast stream onto the deck (footsteps on planks while on the deck)"
+  },
+  {
+   "type": "bridge_stream_last_off_deck",
+   "t": 62.97,
+   "tExcerpt": 62.97,
+   "tShare": 399.45,
+   "tFilm": 399.45,
+   "at": {
+    "map": [
+     2396.55,
+     3835.26
+    ],
+    "px": [
+     -2095,
+     2496
+    ],
+    "nx": -1.091,
+    "ny": 2.311,
+    "onScreen": false,
+    "camDist": 13.37
+   },
+   "unit": {
+    "unit": 1,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "bridge_stream_first_on_deck",
+   "t": 63.26,
+   "tExcerpt": 63.26,
+   "tShare": 399.75,
+   "tFilm": 399.75,
+   "at": {
+    "map": [
+     2397.91,
+     3839.34
+    ],
+    "px": [
+     -1847,
+     3624
+    ],
+    "nx": -0.962,
+    "ny": 3.356,
+    "onScreen": false,
+    "camDist": 10.07
+   },
+   "unit": {
+    "unit": 3,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "march_stop",
+   "duration": 3.5,
+   "t": 64.2,
+   "tExcerpt": 64.2,
+   "tShare": 400.69,
+   "tFilm": 400.69,
+   "at": {
+    "map": [
+     2397.88,
+     3839.33
+    ],
+    "px": [
+     -2076,
+     3837
+    ],
+    "nx": -1.081,
+    "ny": 3.553,
+    "onScreen": false,
+    "camDist": 10.2
+   },
+   "unit": {
+    "unit": 3,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "bridge_stream_last_on_deck",
+   "t": 64.53,
+   "tExcerpt": 64.53,
+   "tShare": 401.02,
+   "tFilm": 401.02,
+   "at": {
+    "map": [
+     2397.91,
+     3839.34
+    ],
+    "px": [
+     -2136,
+     3895
+    ],
+    "nx": -1.112,
+    "ny": 3.607,
+    "onScreen": false,
+    "camDist": 10.22
+   },
+   "unit": {
+    "unit": 3,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "march_stop",
+   "duration": 3.8,
+   "t": 64.6,
+   "tExcerpt": 64.6,
+   "tShare": 401.09,
+   "tFilm": 401.09,
+   "at": {
+    "map": [
+     2416.24,
+     3838.39
+    ],
+    "px": [
+     970,
+     302
+    ],
+    "nx": 0.505,
+    "ny": 0.279,
+    "onScreen": true,
+    "camDist": 16.34
+   },
+   "unit": {
+    "unit": 12,
+    "side": "Union",
+    "type": "art",
+    "label": null,
+    "blocks": 1,
+    "men": 4
+   }
+  },
+  {
+   "type": "march_start",
+   "direction": "advance",
+   "speed": 0.18,
+   "t": 65.3,
+   "tExcerpt": 65.3,
+   "tShare": 401.79,
+   "tFilm": 401.79,
+   "at": {
+    "map": [
+     2398.95,
+     3844.64
+    ],
+    "px": [
+     -1180,
+     13189
+    ],
+    "nx": -0.615,
+    "ny": 12.212,
+    "onScreen": false,
+    "camDist": 9.12
+   },
+   "unit": {
+    "unit": 5,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "bridge_stream_last_off_deck",
+   "t": 66.29,
+   "tExcerpt": 66.29,
+   "tShare": 402.77,
+   "tFilm": 402.77,
+   "at": {
+    "map": [
+     2399.21,
+     3838.33
+    ],
+    "px": [
+     -1316,
+     2664
+    ],
+    "nx": -0.685,
+    "ny": 2.467,
+    "onScreen": false,
+    "camDist": 10.94
+   },
+   "unit": {
+    "unit": 3,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "bridge_stream_gone",
+   "t": 66.66,
+   "tExcerpt": 66.66,
+   "tShare": 403.14,
+   "tFilm": 403.14,
+   "at": {
+    "map": [
+     2397.76,
+     3834.06
+    ],
+    "px": [
+     -1939,
+     2104
+    ],
+    "nx": -1.01,
+    "ny": 1.948,
+    "onScreen": false,
+    "camDist": 14.3
+   },
+   "unit": {
+    "unit": 1,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "march_stop",
+   "duration": 7.3,
+   "t": 67.2,
+   "tExcerpt": 67.2,
+   "tShare": 403.69,
+   "tFilm": 403.69,
+   "at": {
+    "map": [
+     2414.7,
+     3832.93
+    ],
+    "px": [
+     452,
+     148
+    ],
+    "nx": 0.235,
+    "ny": 0.137,
+    "onScreen": true,
+    "camDist": 16.85
+   },
+   "unit": {
+    "unit": 11,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "bridge_break_ranks",
+   "t": 67.41,
+   "tExcerpt": 67.41,
+   "tShare": 403.89,
+   "tFilm": 403.89,
+   "at": {
+    "map": [
+     2400.52,
+     3843.13
+    ],
+    "px": [
+     -451,
+     4702
+    ],
+    "nx": -0.235,
+    "ny": 4.353,
+    "onScreen": false,
+    "camDist": 8.55
+   },
+   "unit": {
+    "unit": 5,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72,
+   "note": "men drift out of the ranks, 3-abreast stream onto the deck (footsteps on planks while on the deck)"
+  },
+  {
+   "type": "bridge_stream_first_on_deck",
+   "t": 67.86,
+   "tExcerpt": 67.86,
+   "tShare": 404.34,
+   "tFilm": 404.34,
+   "at": {
+    "map": [
+     2400.69,
+     3842.99
+    ],
+    "px": [
+     -450,
+     4449
+    ],
+    "nx": -0.234,
+    "ny": 4.12,
+    "onScreen": false,
+    "camDist": 8.53
+   },
+   "unit": {
+    "unit": 5,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "march_stop",
+   "duration": 3.4,
+   "t": 68.7,
+   "tExcerpt": 68.7,
+   "tShare": 405.19,
+   "tFilm": 405.19,
+   "at": {
+    "map": [
+     2400.66,
+     3842.99
+    ],
+    "px": [
+     18071,
+     -53
+    ],
+    "nx": 9.412,
+    "ny": -0.049,
+    "onScreen": false,
+    "camDist": 3328.19
+   },
+   "unit": {
+    "unit": 5,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72
+   }
+  },
+  {
+   "type": "bridge_stream_last_on_deck",
+   "t": 69.12,
+   "tExcerpt": 69.12,
+   "tShare": 405.61,
+   "tFilm": 405.61,
+   "at": {
+    "map": [
+     2400.69,
+     3842.99
+    ],
+    "px": [
+     18511,
+     -36
+    ],
+    "nx": 9.641,
+    "ny": -0.034,
+    "onScreen": false,
+    "camDist": 3329.02
+   },
+   "unit": {
+    "unit": 5,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "unit_appears",
+   "t": 69.2,
+   "tExcerpt": 69.2,
+   "tShare": 405.69,
+   "tFilm": 405.69,
+   "at": {
+    "map": [
+     2413.36,
+     3838.04
+    ],
+    "px": [
+     17932,
+     -67
+    ],
+    "nx": 9.339,
+    "ny": -0.062,
+    "onScreen": false,
+    "camDist": 3332.21
+   },
+   "unit": {
+    "unit": 13,
+    "side": "Union",
+    "type": "art",
+    "label": null,
+    "blocks": 1,
+    "men": 4
+   }
+  },
+  {
+   "type": "march_start",
+   "direction": "advance",
+   "speed": 0.19,
+   "t": 69.8,
+   "tExcerpt": 69.8,
+   "tShare": 406.29,
+   "tFilm": 406.29,
+   "at": {
+    "map": [
+     2413.36,
+     3838.04
+    ],
+    "px": [
+     18555,
+     -44
+    ],
+    "nx": 9.664,
+    "ny": -0.041,
+    "onScreen": false,
+    "camDist": 3333.36
+   },
+   "unit": {
+    "unit": 13,
+    "side": "Union",
+    "type": "art",
+    "label": null,
+    "blocks": 1,
+    "men": 4
+   }
+  },
+  {
+   "type": "bridge_stream_gone",
+   "t": 69.98,
+   "tExcerpt": 69.98,
+   "tShare": 406.46,
+   "tFilm": 406.46,
+   "at": {
+    "map": [
+     2400.56,
+     3837.29
+    ],
+    "px": [
+     19289,
+     -8
+    ],
+    "nx": 10.046,
+    "ny": -0.007,
+    "onScreen": false,
+    "camDist": 3325.94
+   },
+   "unit": {
+    "unit": 3,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "bridge_stream_last_off_deck",
+   "t": 70.88,
+   "tExcerpt": 70.88,
+   "tShare": 407.37,
+   "tFilm": 407.37,
+   "at": {
+    "map": [
+     2402,
+     3841.98
+    ],
+    "px": [
+     20506,
+     38
+    ],
+    "nx": 10.68,
+    "ny": 0.035,
+    "onScreen": false,
+    "camDist": 3332.37
+   },
+   "unit": {
+    "unit": 5,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  },
+  {
+   "type": "march_stop",
+   "duration": 3.8,
+   "t": 73.6,
+   "tExcerpt": 73.6,
+   "tShare": 410.09,
+   "tFilm": 410.09,
+   "at": {
+    "map": [
+     2415.08,
+     3836.74
+    ],
+    "px": [
+     23600,
+     147
+    ],
+    "nx": 12.292,
+    "ny": 0.136,
+    "onScreen": false,
+    "camDist": 3340.73
+   },
+   "unit": {
+    "unit": 13,
+    "side": "Union",
+    "type": "art",
+    "label": null,
+    "blocks": 1,
+    "men": 4
+   }
+  },
+  {
+   "type": "bridge_stream_gone",
+   "t": 74.57,
+   "tExcerpt": 74.57,
+   "tShare": 411.06,
+   "tFilm": 411.06,
+   "at": {
+    "map": [
+     2403.35,
+     3840.95
+    ],
+    "px": [
+     26599,
+     280
+    ],
+    "nx": 13.854,
+    "ny": 0.259,
+    "onScreen": false,
+    "camDist": 3339.69
+   },
+   "unit": {
+    "unit": 5,
+    "side": "Union",
+    "type": "inf",
+    "label": null,
+    "blocks": 1,
+    "men": 72,
+    "block": 0
+   },
+   "menInStream": 72
+  }
+ ]
+}
