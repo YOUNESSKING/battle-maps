@@ -42,7 +42,7 @@ const T_WAYNE = at(P, "sent Wayne ahead"), T_6 = at(P, "sixth of July"), T_ADV =
   T_MAIN = at(P, "It was the main body"), T_REST = at(P, "the rest close behind");
 const T_PUT = at(Q, "put yourself"), T_MARSH = at(Q, "a marsh behind you"), T_ONE = at(Q, "one narrow causeway"), T_RUN = at(Q, "If you run"),
   T_A = at(Q, "Do you fall back"), T_B = at(Q, "or do you attack"), T_TELL = at(Q, "Tell us in the comments");
-const V1 = 7.56, V2 = 12.16;
+const V1 = 7.54, V2 = 12.16;   // r1: volley 1 ends <= 7.72 (span 0.11), before the next word
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
 const _CK = [[0, 1060, 690, 1.35], [T_SKIRM + 1.6, 1020, 620, 1.5, "power2.inOut"], [V2 + 0.4, 1030, 630, 1.5], [T_800 - 0.2, 1120, 720, 2.2, "power2.inOut"],
@@ -70,9 +70,10 @@ BW.legend(0, T_PUT - 0.3, ARMIES);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 (as m2a ends)
 const WOODS = { r1: [1206, 905], r2: [1262, 902], r3: [1226, 856], r4: [1286, 850], r5: [1344, 842], r6: [1306, 800] };
-Object.entries(WOODS).forEach(([id, p]) => { UNIT(id, "british", p, "infantry", { ech: "II" }); gsap.set(B.units[id].el, { opacity: 0.35 }); });
+// r1: m2a ends on the hidden army flashed to full ("whole army"): they sink back to ~35 % in the first second
+Object.entries(WOODS).forEach(([id, p], i) => { UNIT(id, "british", p, "infantry", { ech: "II" }); tl.fromTo(B.units[id].el, { opacity: 1 }, { opacity: 0.35, duration: 0.6, immediateRender: true }, 0.35 + i * 0.03); });
 const RG = [1082, 842]; UNIT("rg", "british", RG, "infantry", { ech: "" });
-const COR = BANNER("cornwallis", "Lord Cornwallis", "gb", "r1", 0, { side: "se" }); gsap.set(COR, { opacity: 0.55 });
+const COR = BANNER("cornwallis", "Lord Cornwallis", "gb", "r1", 0, { side: "se" }); tl.fromTo(COR, { opacity: 1 }, { opacity: 0.55, duration: 0.6, immediateRender: true }, 0.35);
 const LF = { l3: [872, 430], l1: [935, 455], l2: [996, 488] };
 Object.entries(LF).forEach(([id, p]) => UNIT(id, "allies", p, "infantry", { ech: "II" }));
 hideU(Object.keys(LF), T_BYLATE + 0.6);   // Lafayette stays back at Green Spring (off the close frame): no idle boxes on the frame edge
@@ -87,7 +88,7 @@ march("a2", [A0.a2, ...CWS(560, 770).map((q) => [q[0] + 26, q[1] + 4]), A1.a2], 
 PLACE_LABEL("Causeway", [992, 560], T_CAUSE + 0.05, { dx: -40, dy: -10, size: 24, rot: 53 });
 focus([1000, 575], 110, T_CAUSE + 0.1, T_CAUSE + 3.2);
 // skirmish: volley 1 (blue at the picket), volley 2 (the picket answers)
-VFRONT([A1.a1, A1.a2], RG, V1, { seed: 521, shake: ["rg"] });
+VFRONT([A1.a1, A1.a2], RG, V1, { seed: 521, shake: ["rg"], span: 0.11 });
 BW.hit("rg", V1 + 0.4, { from: A1.a1, at: RG, loss: 0.06, marks: 1, until: T_OUT });
 PLACE_LABEL("Green Spring", [880, 364], T_GS + 0.05, { dx: 0, dy: -44, size: 26 });
 focus([880, 364], 60, T_GS + 0.1, T_GS + 2.6);
@@ -97,8 +98,10 @@ BW.hit("a2", V2 + 0.4, { from: RG, at: A1.a2, loss: 0.05, marks: 1, until: T_LAT
 // "about eight hundred men up: riflemen, the Pennsylvania Line, and three guns": the card; the line forms on the words
 { const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:64px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">ABOUT 800 MEN</div>`, "", 850, T_800 + 0.05, T_LATE - 0.3);
   GC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; SFX("hit", T_800 + 0.1); }
-const BL = { f1: [1018, 754], f2: [1054, 727], p1: [1090, 700], p2: [1126, 673], p3: [1162, 646] };
-const GN = { g1: [1066, 662], g2: [1102, 636], g3: [1138, 609] };
+// r1: the blue front + guns stand 24 map px further back (north-west) so m2c's charge can halt ~80 screen px off the red line
+const BK = (o) => Object.fromEntries(Object.entries(o).map(([k, p]) => [k, [p[0] - 14.4, p[1] - 19.2]]));
+const BL = BK({ f1: [1018, 754], f2: [1054, 727], p1: [1090, 700], p2: [1126, 673], p3: [1162, 646] });
+const GN = BK({ g1: [1066, 662], g2: [1102, 636], g3: [1138, 609] });
 march("a1", [A1.a1, BL.f1], T_RIF + 0.1, 1.4, { trail: false, dustSize: 12, dustOp: 0.3 });
 march("a2", [A1.a2, BL.f2], T_RIF + 0.25, 1.4, { trail: false, dustSize: 12, dustOp: 0.3 });
 const PLINE = (id, k, t, dest, type) => { const p0 = CW[CW.length - 60 - k * 22]; UNIT(id, "allies", p0, type, { ech: type === "artillery" ? "" : "II", t: t - 0.3 });
@@ -128,7 +131,7 @@ tl.to([DC, DIM], { autoAlpha: 0, duration: 0.4 }, END - 0.4);
 PULSE(WY.firstElementChild, T_PUT + 0.4, 1.15);
 ["a1", "a2", "p1", "p2", "p3"].forEach((id, i) => PULSE(BLK(id), T_MARSH - 0.2 + i * 0.07, 1.12));
 arw({ pts: [[1060, 650], [1036, 610], [1010, 575], [985, 545]], side: "carth", t: T_A + 0.3, dur: 0.9, width: AW(2.2, 10) });
-arw({ pts: [[1108, 700], [1124, 726], [1138, 748]], side: "carth", t: T_B + 0.2, dur: 0.6, width: AW(2.3, 11) });
+arw({ pts: [[1092, 686], [1106, 708], [1118, 728]], side: "carth", t: T_B + 0.2, dur: 0.6, width: AW(2.3, 11) });
 Object.keys(RL).forEach((id, i) => PULSE(BLK(id), T_RUN + 0.2 + i * 0.07, 1.12));
 // the red line edges forward under the card (no static hold)
 Object.entries(RL).forEach(([id, p], i) => B.move(id, T_PUT + 1.0 + i * 0.2, 6.0, p[0] - 4, p[1] - 6));

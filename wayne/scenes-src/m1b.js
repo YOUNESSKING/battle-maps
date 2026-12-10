@@ -23,10 +23,10 @@ const P = "m1-2";
 const T_ONE = at(P, "the one general"), T_20 = at(P, "twentieth of September"), T_77 = at(P, "seventeen seventy-seven"), T_PAOLI = at(P, "near Paoli"),
   T_BRIT = at(P, "British troops"), T_GREY = at(P, "Charles Grey"), T_ATT = at(P, "had attacked"), T_WCAMP = at(P, "Wayne's camp"),
   T_BAY = at(P, "mostly with the bayonet"), T_FLINT = at(P, "flints taken out"), T_AWAY = at(P, "give them away"), T_KILLED = at(P, "were killed"),
-  T_WOUND = at(P, "hundred wounded"), T_COURT = at(P, "court-martial"), T_CLEAR = at(P, "was cleared"), T_LESSON = at(P, "He did not forget");
+  T_WOUND = at(P, "hundred wounded"), T_COURT = at(P, "court-martial"), T_CLEAR = Math.max(at(P, "cleared"), 30.78), T_LESSON = at(P, "He did not forget");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.06, light: "night", lightK: 0.75 });
-camera([[0, 1520, 872, 2.0], [T_20 - 0.6, 1512, 868, 2.2, "sine.inOut"], [T_PAOLI + 0.9, 1592, 622, 1.6, "power2.inOut"], [T_ATT + 0.6, 1584, 628, 1.62],
+camera([[0, 1520, 872, 2.0], [T_20 - 0.6, 1512, 868, 2.2, "sine.inOut"], [T_PAOLI + 0.9, 1592, 647, 1.6, "power2.inOut"], [T_ATT + 0.6, 1584, 653, 1.62],
   [T_FLINT + 1.0, 1500, 720, 1.8, "sine.inOut"], [T_AWAY + 0.4, 1470, 820, 2.15, "sine.inOut"], [T_KILLED + 0.6, 1478, 850, 2.35, "power2.inOut"],
   [T_LESSON, 1482, 846, 2.3], [END, 1480, 830, 2.25]]);
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
@@ -64,7 +64,7 @@ BANNER("grey", "Charles Grey", "gb", "r1", T_GREY + 0.05, { side: "west", pop: 1
 // "attacked Wayne's camp": Wayne's banner on the camp
 const WAY = BANNER("wayne", "Anthony Wayne", "us", "b4", T_WCAMP + 0.05, { side: "east", pop: 1.4, bright: 1.18 });
 // "flints taken out of their muskets": the small tag by the column
-{ const p = AT(LEN * 0.62); wstampL("FLINTS TAKEN OUT", p[0] + 70, p[1] - 10, T_FLINT + 0.05, T_AWAY + 0.2, null, 22); }
+{ const p = AT(LEN * 0.62); wstampL("FLINTS TAKEN OUT", p[0] + 70, p[1] - 10, T_FLINT + 0.05, T_AWAY + 0.2, null, 48); }
 // "killed": three blue boxes hit (bayonets: no flash), two rout west / south-west; "wounded": two more hits
 const HIT = (id, t, from) => BW.hit(id, t, { from, at: CAMP[id], loss: 0.16, marks: 2, shaken: true, until: END });
 HIT("b1", T_KILLED + 0.05, FIN.r1); HIT("b3", T_KILLED + 0.12, FIN.r3); HIT("b2", T_KILLED + 0.19, FIN.r2);
@@ -72,7 +72,9 @@ BW.rout("b3", T_KILLED + 0.75, { dir: [-0.55, 0.85], n: 4, seed: 31 });
 BW.rout("b1", T_KILLED + 0.9, { dir: [-0.9, 0.45], n: 4, seed: 37 });
 HIT("b5", T_WOUND + 0.1, FIN.r3); HIT("b4", T_WOUND + 0.25, FIN.r2);
 ["r1", "r3"].forEach((id, i) => B.move(id, T_KILLED + 1.3 + i * 0.1, 1.0, ...(id === "r1" ? [1446, 838] : [1440, 902])));   // they press on into the camp
-// "court-martial": Wayne's banner pulses; "cleared": the lower-third tag
+// "court-martial": Wayne's banner pulses; "cleared": the lower-third tag (fix agent r1, critic B 9: on "cleared" itself = the k-closure at
+//   scene 30.75-30.83 in voice.wav, "and was cleared." 30.2-31.15; at(P, "was cleared") had it on "was"). Camera keys 2-3 +25 map px south
+//   (critic A 11: the camp boxes clipped on the bottom edge at 2:10)
 PULSE(WAY.firstElementChild, T_COURT + 0.2, 1.15);
 GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:46px;letter-spacing:0.08em;color:#f7f3ea;white-space:nowrap">COURT-MARTIAL<span style="color:#c9b48a"> &#183; CLEARED</span></div>`, "", 870, T_CLEAR + 0.05, END - 0.2);
 // "He did not forget the lesson": the red column withdraws up the camp lane (dust); the light on Wayne's banner

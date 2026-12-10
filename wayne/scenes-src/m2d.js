@@ -25,24 +25,27 @@ const T_PULL = at(P, "Then he pulled"), T_OVER = at(P, "over the causeway"), T_L
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.35 });
 camera([[0, 1126, 722, 2.33], [T_PULL + 0.4, 1126, 722, 2.33], [T_COV + 1.5, 1010, 590, 1.75, "power2.inOut"], [T_AL, 1005, 590, 1.75],
-  [T_ALIVE, 990, 560, 1.8, "sine.inOut"], [T_YT + 1.0, 1745, 700, 0.9, "power2.inOut"], [T_HARD, 1745, 700, 0.9], [END, 1735, 690, 0.91, "sine.inOut"]]);
+  [T_ALIVE, 990, 560, 1.8, "sine.inOut"], [T_YT + 1.0, 1745, 700, 0.9, "power2.inOut"], [T_HARD, 1735, 700, 0.9, "sine.inOut"], [END, 1560, 700, 0.95, "sine.inOut"]]);
+// r1: the cliffhanger drifts slowly west (no static hold); Wayne's banner stays clear of the plaque
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 BW.dateNow("6 JULY 1781");
 const ARMIES = [{ name: "Americans", sub: "Wayne's 800", color: "#2c57b7" }, { name: "British", sub: "Cornwallis's army", color: "#bc2528" }];
 BW.legend(0, T_AL - 0.3, ARMIES);
 { const lg = BW.O.root.querySelector(".legend"); tl.getTweensOf(lg).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(lg, { autoAlpha: 1, y: 0 }); }
-BW.legend(T_HARD + 0.3, END + 1, ARMIES);
+const T_MC1 = Math.max(T_ATT + 3.5, 39.6);   // r1: method card held >= 3 s after "attack the trap" (film ~473.6)
+BW.legend(T_MC1 + 0.5, END + 1, ARMIES);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 (as m2c ends)
-const NRM = [0.6, 0.8], GAP = 112 / 2.5;
-const BL = { a1: [1018, 754], a2: [1054, 727], p1: [1090, 700], p2: [1126, 673], p3: [1162, 646] };
+const NRM = [0.6, 0.8], GAP = 60;   // r1: = m2c (the blue front + guns 24 map px further back, the halt ~80-90 screen px off the red line)
+const BK = (o) => Object.fromEntries(Object.entries(o).map(([k, p]) => [k, [p[0] - 14.4, p[1] - 19.2]]));
+const BL = BK({ a1: [1018, 754], a2: [1054, 727], p1: [1090, 700], p2: [1126, 673], p3: [1162, 646] });
 const RL = Object.fromEntries(Object.entries({ rg: [1069, 822], r1: [1105, 795], r3: [1141, 768], r2: [1177, 741], r4: [1213, 714], r6: [1249, 687] })
   .map(([id, p]) => [id, [p[0] - 4, p[1] - 6]]));
 const BF = Object.fromEntries(Object.entries(BL).map(([id, p], i) => { const r = Object.values(RL)[i];
   const d = (r[0] - p[0]) * NRM[0] + (r[1] - p[1]) * NRM[1] - GAP; return [id, [p[0] + NRM[0] * d, p[1] + NRM[1] * d]]; }));
 Object.entries(BF).forEach(([id, p]) => UNIT(id, "allies", p, "infantry", { ech: id[0] === "a" ? "" : "II" }));
-const GN = { g1: [1066, 662], g2: [1102, 636], g3: [1138, 609] };
+const GN = BK({ g1: [1066, 662], g2: [1102, 636], g3: [1138, 609] });
 Object.entries(GN).forEach(([id, p]) => UNIT(id, "allies", p, "artillery", { ech: "" }));
 const WY = BANNER("wayne", "Anthony Wayne", "us", "a1", 0, { side: "west" });
 Object.entries(RL).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: id === "rg" ? "" : "II" }));
@@ -81,7 +84,13 @@ Object.keys(RL).forEach((id, i) => PULSE(BLK(id), T_YT + 0.4 + i * 0.05, 1.2));
 hideU(["g1", "g2", "rg", "r5", "r4"], T_YT - 0.6);   // the wide shot: fewer boxes (no pile-up at s 0.9)
 // method card 2 (lines 1 + 2), line 2 on "attack the trap"
 GG.METHOD = ["PLAN EVERY STEP", "ATTACK THE TRAP", "TRAIN FIRST"]; GG.METHOD_TITLE = "THE WAYNE METHOD";
-const MC = GG.method(2, T_SECOND + 0.25, T_HARD - 0.25, [T_SECOND + 0.65, T_ATT + 0.05]); MC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; MC.style.top = "210px";
+// r1: m1e's pattern: line 1 lit with the card, slot 2 a dim placeholder (as slot 3) until line 2 lands on its words; the card sits in the lower
+//   third (clear of the Cornwallis banner and the Yorktown arrow) and holds >= 3 s after "attack the trap"
+const MC = GG.method(2, T_SECOND + 0.25, T_MC1, [T_SECOND + 0.45, T_ATT + 0.05]); { const IN = MC.querySelector(".inner"); IN.style.background = "rgba(18,16,12,0.97)"; IN.style.position = "relative"; }
+MC.style.top = "650px"; MC.style.left = "400px";   // lower third, right of centre: clear of the Cornwallis banner and the Yorktown arrow
+{ const R2 = MC.querySelectorAll(".row.lit")[1], PH = document.createElement("div"); PH.className = "row off";
+  PH.innerHTML = `<div class="n">2</div><div class="bar"></div>`; PH.style.cssText = `position:absolute;left:${R2.offsetLeft}px;top:${R2.offsetTop}px`;
+  R2.parentNode.insertBefore(PH, R2); tl.to(PH, { autoAlpha: 0, duration: 0.3 }, T_ATT + 0.05); }
 // the cliffhanger: calm; Wayne's banner pulses once
 PULSE(WY.firstElementChild, T_TEN + 0.2, 1.12);
 if (GD.var.audit) LABEL_AUDIT([2, 6, 10, 14, 20, 26, 30, 34, 40, 44], { show: true });

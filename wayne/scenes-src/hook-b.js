@@ -159,7 +159,7 @@ NW1.forEach((p, i) => march("n" + i, [p, [p[0] + 60, p[1] + 14], NE1[i]], T1 + 0
 ["p0", "p1", "r2", "r0", "r1", "g0", "g2", "g1"].forEach((id, i) => BW.captured(id, T1 + 1.75 + 0.09 * i));
 HATCH([[1572, 632], [1640, 640], [1692, 660], [1742, 706], [1742, 726], [1700, 748], [1650, 754], [1608, 784], [1575, 768], [1566, 700]], "allies", T1 + 1.7, { hold: 0.7 });
 REDOUBT_TAKEN(WORKS, T1 + 1.7);   // the works taken (rim blue)
-wstampL("STONY POINT", 1640, 840, T_SP + 0.1, T2 - 0.1, null, 40);
+wstampL("STONY POINT", 1640, 840, T_SP + 0.1, T2 - 0.1, null, 48);
 // ---------- CUT 2 (green layer, day): "He would charge the main British army at Green Spring, and get away" ----------
 const LGS = layer("green"); tl.set(LGS, { autoAlpha: 1 }, T2 - 0.01); tl.set(LGS, { autoAlpha: 0 }, T3 - 0.01);
 cut(T2);
@@ -171,7 +171,7 @@ BL.forEach((p, i) => { UNITF("w" + i, "allies", p, "infantry", { ech: "", t: T2 
   march("w" + i, [p, BH[i]], T2 + 0.15 + 0.05 * i, 1.1, { trail: false, dustSize: 30, dustOp: 0.5 });
   march("w" + i, [BH[i], [1120, 790], BA[i]], T_AWAY - 0.05 + 0.08 * i, 1.0, { trail: false, dustSize: 30, dustOp: 0.45 }); });
 RL.forEach((p, i) => B.move("v" + i, T2 + 1.5 + 0.04 * i, 1.0, p[0] + (i < 2 ? 6 : -4), p[1] - 30));      // the big red line comes on
-wstampL("GREEN SPRING", 1200, 1010, T_GS + 0.1, T3 - 0.1, null, 40);
+wstampL("GREEN SPRING", 1200, 1010, T_GS + 0.1, T3 - 0.1, null, 48);
 // ---------- CUT 3 (maumee layer): "And at Fallen Timbers, he would beat the confederacy..." ----------
 const LFT = layer("maumee"); tl.set(LFT, { autoAlpha: 1 }, T3 - 0.01);
 cut(T3);
@@ -189,7 +189,7 @@ LB.forEach((p, i) => { UNITF("l" + i, "allies", p, "infantry", { ech: "", t: T3 
 FR.forEach((p, i) => { BW.hit("f" + i, T3 + 1.85 + 0.12 * i, { from: LE[Math.min(i, 3)], at: p, loss: 0.08 });
   march("f" + i, [p, [p[0] + 110, p[1] - 85]], T3 + 2.3 + 0.1 * i, 1.6, { trail: false, dustSize: 30, dustOp: 0.45 }); });
 LE.forEach((p, i) => march("l" + i, [p, [p[0] + 60, p[1] - 45]], T3 + 2.6 + 0.06 * i, 1.6, { trail: false, dustSize: 30, dustOp: 0.45 }));
-wstampL("FALLEN TIMBERS", 1150, 650, T_FT + 0.1, T4 - 0.1, null, 40);
+wstampL("FALLEN TIMBERS", 1150, 650, T_FT + 0.1, T4 - 0.1, null, 48);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the title: the Fallen Timbers shot dims, ANTHONY WAYNE / THREE GREATEST TACTICAL MOVES
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -200,6 +200,9 @@ tl.to([...document.getElementById("pins").children, ...[...OVL.children].filter(
 BW.goldTitle("ANTHONY WAYNE", T4 + 0.1, END + 5, { y: 470, w: 1420, tGrow: T4 + 0.6, sub: ["THREE GREATEST TACTICAL MOVES", T_MOVES] });
 // THE ARMIES: steps out for the name slam and the snap cuts to other wars (one big thing at a time)
 BW.legend(0, T_NAME - 0.15, [{ name: "Americans", sub: "the light infantry", color: "#2c57b7" }, { name: "British", sub: "the Stony Point garrison", color: "#bc2528" }]);
-{ const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }
+{ const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 });
+  // fix agent r1 (critic A 7): no "Stony Point garrison" over Paoli 1777: the key steps out on the hard cut to the flashback (under the black
+  //   cut frame) and is back on the cut back to the 1779 night attack
+  tl.set(LG, { autoAlpha: 0 }, T_TWO + 0.02); tl.set(LG, { autoAlpha: 1 }, T_FWD + 0.03); }
 BW.legend(TG1 + 0.4, T2 - 0.3, [{ name: "Americans", sub: "Wayne's light infantry", color: "#2c57b7" }, { name: "British", sub: "the Stony Point garrison", color: "#bc2528" }]);
 }

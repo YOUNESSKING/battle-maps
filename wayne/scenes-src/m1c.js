@@ -104,7 +104,7 @@ UNIT("c1", "allies", [1388, 734], "infantry", { ech: "", t: T_THREE + 0.45 });
 arw({ pts: [[1420, 786], [1470, 792], [1530, 796], [1592, 788], [1636, 766], [1660, 738]], side: "carth", t: T_RIGHT + 0.1, dur: 1.6, width: AW(2.45, 9) });
 arw({ pts: [[1426, 650], [1462, 632], [1510, 612], [1568, 612], [1612, 640], [1650, 676]], side: "carth", t: T_LEFT + 0.1, dur: 1.6, width: AW(2.45, 9) });
 // "muskets would stay unloaded, bayonets fixed": the tag by the columns
-wstampL("UNLOADED", 1452, 704, T_UNL + 0.05, T_AXES - 0.2, null, 22);
+wstampL("UNLOADED", 1452, 704, T_UNL + 0.05, T_AXES - 0.2, null, 48);
 // "Twenty men with axes would lead each column": a small engineer box at each head; "cut through the abatis": a gap opens in both rows at each end
 UNIT("ax1", "allies", [1446, 790], "engineers", { ech: "", t: T_AXES + 0.05 }); UNIT("ax2", "allies", [1444, 642], "engineers", { ech: "", t: T_AXES + 0.2 });
 march("ax1", [[1446, 790], [1500, 794], [1552, 786]], T_CUT - 1.2, 1.6, { dustSize: 14, dustOp: 0.3, trail: false });

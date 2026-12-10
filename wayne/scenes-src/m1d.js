@@ -118,10 +118,18 @@ const AT_FARM = Object.fromEntries(COL.map((id, k) => [id, RAT(HEAD1 - k * GAPC)
 const SW_ = { s0: [1606, 786], s1: [1578, 788], s2: [1550, 788] }, SE0 = { s0: [1452, 792], s1: [1424, 796], s2: [1396, 800] };
 const NN_ = { n0: [1546, 630], n1: [1518, 620] }, CF = [1546, 722];
 const DUSTC = { dustSize: 20, dustOp: 0.4, trail: false };
-["s0", "s1", "s2"].forEach((id, i) => { march(id, [AT_FARM[id], [1260, 712], [1350, 760], SE0[id]], T_IN + 0.05 + i * 0.12, 3.0, DUSTC);
-  march(id, [SE0[id], SW_[id]], T_IN + 3.3 + i * 0.1, VR - 0.45 - (T_IN + 3.3 + i * 0.1), { dustSize: 12, dustOp: 0.2, trail: false }); });   // wading: slow, ends >= 0.3 s before VR
-["n0", "n1"].forEach((id, i) => march(id, [AT_FARM[id], [1250, 700], [1360, 668], [1430, 640], [1480, 618], NN_[id]], T_IN + 0.15 + i * 0.12, 5.6, DUSTC));
-march("c0", [AT_FARM.c0, [1300, 702], [1420, 726], [1490, 734], CF], T_IN + 0.3, 6.0, DUSTC);
+// fix agent r1 (critic A 10): NO dust on water. marchD = march with the same dust, minus every puff that lands on a cove (S cove 1447-1602 x
+//   738-783, N cove 1437-1572 x 603-698, +8 px); the pure wading legs run with dust: false (critic A F4 pattern)
+const IN_COVE = (x, y) => (x > 1439 && x < 1610 && y > 730 && y < 795) || (x > 1429 && x < 1580 && y > 595 && y < 706);
+const marchD = (id, pts, t, dur, o = {}) => { march(id, pts, t, dur, { ...o, dust: false });
+  if (LV) LV.dust(B.units[id].el, t, t + dur, { opacity: o.dustOp ?? 0.5, size: o.dustSize ?? 60 / CAM_S, every: 0.15 })
+    .forEach((d) => { const r = parseFloat(d.style.width) / 2, x = parseFloat(d.style.left) + r, y = parseFloat(d.style.top) + r;
+      if (IN_COVE(x, y) || LABEL_BOXES(12, r).some(([x0, y0, x1, y1]) => x > x0 && x < x1 && y > y0 && y < y1)) d.remove(); }); };
+const WADE = { dust: false, trail: false };
+["s0", "s1", "s2"].forEach((id, i) => { marchD(id, [AT_FARM[id], [1260, 712], [1350, 760], SE0[id]], T_IN + 0.05 + i * 0.12, 3.0, DUSTC);
+  march(id, [SE0[id], SW_[id]], T_IN + 3.3 + i * 0.1, VR - 0.45 - (T_IN + 3.3 + i * 0.1), WADE); });   // wading: slow, ends >= 0.3 s before VR
+["n0", "n1"].forEach((id, i) => marchD(id, [AT_FARM[id], [1250, 700], [1360, 668], [1430, 640], [1480, 618], NN_[id]], T_IN + 0.15 + i * 0.12, 5.6, DUSTC));
+marchD("c0", [AT_FARM.c0, [1300, 702], [1420, 726], [1490, 734], CF], T_IN + 0.3, 6.0, DUSTC);
 // the works hear them: the picket box i4 steps down to the south face (ends >= 0.3 s before VR)
 B.move("i4", T_IN + 2.0, 1.4, 1604, 742); B.move("i3", T_IN + 2.2, 1.4, 1646, 740);
 // VOLLEY (red): the works' south face into the marsh, spread along the front (auto-aim at the wading column; ~30 map px = ~78 screen px)
@@ -133,8 +141,8 @@ tl.to(WAY, { rotation: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, T_CAR
 // the centre party's short volley (blue, on the causeway) in the pause after "grazed him": the feint, aimed at the picket
 BW.musketVolley([[CF[0] + 14, CF[1] - 8], [CF[0] + 16, CF[1]], [CF[0] + 14, CF[1] + 8]], VC, 0.25, 9, { seed: 53, shake: ["i4"] });
 // "carry him forward": the southern column moves on to the south end of the works; the northern column closes on the north end
-["s0", "s1", "s2"].forEach((id, i) => march(id, [SW_[id], [[1640, 770], [1614, 778], [1588, 780]][i]], T_CARRY + 0.2 + i * 0.1, 2.6, { dustSize: 16, dustOp: 0.35, trail: false }));
-["n0", "n1"].forEach((id, i) => march(id, [NN_[id], [[1590, 640], [1562, 630]][i]], T_DIE - 1.6 + i * 0.1, 2.0, { dustSize: 16, dustOp: 0.35, trail: false }));
+["s0", "s1", "s2"].forEach((id, i) => marchD(id, [SW_[id], [[1640, 770], [1614, 778], [1588, 780]][i]], T_CARRY + 0.2 + i * 0.1, 2.6, { dustSize: 16, dustOp: 0.35, trail: false }));
+["n0", "n1"].forEach((id, i) => marchD(id, [NN_[id], [[1590, 640], [1562, 630]][i]], T_DIE - 1.6 + i * 0.1, 2.0, { dustSize: 16, dustOp: 0.35, trail: false }));
 // ---------------------------------------------------------------------------------------------------------------------------------
 camera(_camH([[0, 1220, 730, 1.6], [T_REV - 0.4, 1200, 732, 1.62], [T_15, 1140, 732, 1.9, "sine.inOut"], [T_FARM + 1.0, 1080, 724, 2.2, "sine.inOut"],
   [T_IN, 1086, 724, 2.2], [T_IN + 3.2, 1480, 730, 2.4, "power2.inOut"], [T_OPEN - 0.4, 1560, 742, 2.6, "sine.inOut"], [T_CARRY, 1566, 740, 2.62],

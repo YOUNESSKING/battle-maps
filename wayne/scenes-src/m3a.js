@@ -30,8 +30,11 @@ const T_PLAN = at(P2, "The Confederacy's plan"), T_OR = at(P2, "the Ohio River")
   T_WEST = at(P2, "could not move west"), T_UNL = at(P2, "unless it beat"), T_WASH = at(P2, "Washington called Wayne back");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
-camera([[0, 520, 820, 1.85], [T_ARMY, 515, 815, 1.85], [T_CONF + 1.0, 505, 790, 1.95, "sine.inOut"], [T_KILL + 2.0, 505, 800, 1.95],
-  [T_WORST + 1.5, 680, 840, 1.4, "sine.inOut"], [T_PLAN + 2.0, 1200, 700, 0.8, "power2.inOut"], [END, 1205, 705, 0.81]]);
+// r1 (critic A #5): the close shot is framed WEST of the baked "Pittsburgh" name (box 916-1192), so nothing reads as western Pennsylvania: the frame
+//   holds the Ohio at Fort Washington (Cincinnati) and the march north to St. Clair's field (Fort Recovery, 40.41 N -84.78 W, by the later Indiana
+//   line); the pull-back on "It was the worst defeat" shows the field far west of Pittsburgh, south-west of the west end of Lake Erie and Detroit.
+camera([[0, 450, 850, 2.1], [T_ARMY, 448, 845, 2.1], [T_CONF + 1.0, 440, 800, 2.15, "sine.inOut"], [T_KILL + 2.0, 440, 805, 2.15],
+  [T_WORST + 1.5, 700, 700, 1.3, "sine.inOut"], [T_PLAN + 2.0, 1200, 700, 0.8, "power2.inOut"], [END, 1205, 705, 0.81]]);
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");
@@ -45,12 +48,13 @@ BW.date("4 NOVEMBER 1791", T_NOV + 0.1); SFX("tick", T_NOV + 0.2);
 const ARMIES = [{ name: "United States", sub: "St. Clair's army", color: "#2c57b7" }, { name: "Western Confederacy", sub: "Shawnee · Miami · Lenape · allies", color: "#bc2528" }];
 BW.legend(T_SHAW - 0.2, T_600 - 0.2, ARMIES);
 BW.legend(T_WORST + 2.6, END + 1, ARMIES);   // steps out under the 600+ card
-RIVER("ohio", "Ohio", T_OHIO + 0.05, { near: [430, 1040], side: "above" });
+RIVER("ohio", "Ohio", T_OHIO + 0.05, { near: [520, 1050], side: "below" });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "an American army under General Arthur St. Clair": a column marching north from the Ohio toward the upper Wabash (St. Clair's field)
-const COLF = [[356, 712], [361, 752], [366, 792], [371, 832], [376, 872]], SH = [12, 112];
+// r1: the column starts on the north bank at Fort Washington (Cincinnati, 402,1011) and marches north up the Great Miami country to the field
+const COLF = [[356, 712], [361, 752], [366, 792], [371, 832], [376, 872]], SH = [30, 112];
 const COL = COLF.map((p, i) => { const id = "s" + i, p0 = [p[0] + SH[0], p[1] + SH[1]]; UNIT(id, "allies", p0, "infantry", { ech: "II", t: T_ARMY - 0.1 + i * 0.1 });
-  march(id, [p0, p], T_ARMY + 0.5, T_DAWN - T_ARMY - 0.4, { trail: false, dustSize: 12, dustOp: 0.35 }); return id; });
+  march(id, [p0, [p[0] + SH[0] * 0.5, p[1] + SH[1] * 0.5], p], T_ARMY + 0.4, T_DAWN - T_ARMY - 0.3, { trail: false, dustSize: 12, dustOp: 0.35 }); return id; });
 const STC = BANNER("stclair", "Arthur St. Clair", "us", "s0", T_STC + 0.05, { side: "up" });
 // "attacked at dawn": dawn light; "a confederacy of Native nations": six red boxes close round the column's head (no flag)
 LIGHT("morning", T_DAWN + 0.05, 1.6, 0.35);

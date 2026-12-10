@@ -118,8 +118,9 @@ camera(_camH([[0, 1600, 762, 3.1], [2.6, 1565, 726, 2.6, "sine.inOut"], [T_SIL, 
   tl.getTweensOf(PQ).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(PQ, { autoAlpha: 1, y: 0 }); }
 BW.legend(0, END + 1, [{ name: "Americans", sub: "the light infantry", color: "#2c57b7" }, { name: "British", sub: "the Stony Point garrison", color: "#bc2528" }]);
 { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }
-// the cannon cloud of hook-c carried over the cut (critic A F3): soot at the gun from frame 0, fading out (content: position, times, wind)
-BW.soot([1688 - 10, 742 + 4], -2.0, 1.2, { wind: [15, -6] });
+// fix agent r1 (critic A 9): the carried-over cannon soot read as a dark grey smudge, not hook-c's white billow; the locked engine draws the
+//   white cannon cloud only with a cannon shot + the "cannon" preset (one preset per scene: this one is musket.night), so the carry-over is
+//   DROPPED: a clean cut at 37.17 s (hook-c's cloud ends with hook-c).
 // gun smoke: ONE preset (musket night); K = 1 / the camera scale at the volleys (2.6); the wind direction only (north-east, off the columns)
 BW.gl({ mpu: 8, volley: BW.smoke("musket.night", { K: 1 / 2.6, wind: [36, -22] }) });
 }

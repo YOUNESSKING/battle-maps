@@ -54,9 +54,12 @@ const ARMIES = [{ name: "Americans", sub: "Wayne's 800", color: "#2c57b7" }, { n
 BW.legend(T_ATT + 2.2, END + 1, ARMIES);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 (as m2b ends)
-const BL = { a1: [1018, 754], a2: [1054, 727], p1: [1090, 700], p2: [1126, 673], p3: [1162, 646] };
+// r1: the blue front + guns stand 24 map px further back (as m2b ends), so the charge covers ~105 screen px and halts as ONE line
+//   ~80-90 screen px (edge to edge) in front of the red line, no box crossing
+const BK = (o) => Object.fromEntries(Object.entries(o).map(([k, p]) => [k, [p[0] - 14.4, p[1] - 19.2]]));
+const BL = BK({ a1: [1018, 754], a2: [1054, 727], p1: [1090, 700], p2: [1126, 673], p3: [1162, 646] });
 Object.entries(BL).forEach(([id, p]) => UNIT(id, "allies", p, "infantry", { ech: id[0] === "a" ? "" : "II" }));
-const GN = { g1: [1066, 662], g2: [1102, 636], g3: [1138, 609] };
+const GN = BK({ g1: [1066, 662], g2: [1102, 636], g3: [1138, 609] });
 Object.entries(GN).forEach(([id, p]) => UNIT(id, "allies", p, "artillery", { ech: "" }));
 const WY = BANNER("wayne", "Anthony Wayne", "us", "a1", 0, { side: "west" });
 const RL = Object.fromEntries(Object.entries({ rg: [1069, 822], r1: [1105, 795], r3: [1141, 768], r2: [1177, 741], r4: [1213, 714], r6: [1249, 687] })
@@ -80,11 +83,11 @@ const FAN = (g, tgt, t) => [-10, 0, 10].forEach((dx, k) => inkTrace([g, [tgt[0] 
 SFX("hit", T_GRAPE + 0.2);
 ["r1", "r3", "r2"].forEach((id, i) => BW.hit(id, T_GRAPE + 0.55 + i * 0.1, { from: GN.g2, at: RL[id], loss: 0.08, marks: 1, until: T_BOUGHT }));
 // "charged straight at the British line with the bayonet": the blue front charges (dust, no flashes) and halts ~80 screen px (~70 yards) off
-const NRM = [0.6, 0.8], GAP = 112 / 2.5;   // centre to centre ~112 screen px = a ~70 px gap between the box edges
+const NRM = [0.6, 0.8], GAP = 60;   // r1: centre to centre 60 map px along the normal = ~150 screen px at x2.5 (box depth ~57) = an ~85-93 px gap
 const BF = Object.fromEntries(Object.entries(BL).map(([id, p], i) => { const r = Object.values(RL)[i];
   const d = (r[0] - p[0]) * NRM[0] + (r[1] - p[1]) * NRM[1] - GAP; return [id, [p[0] + NRM[0] * d, p[1] + NRM[1] * d]]; }));
 Object.keys(BL).forEach((id, i) => march(id, [BL[id], BF[id]], T_CHG + 0.05 + i * 0.06, V1 - 0.4 - (T_CHG + 0.05 + i * 0.06), { trail: false, dustSize: 22, dustOp: 0.55 }));
-arw({ pts: [[1100, 712], [1112, 728], [1122, 742]], side: "carth", t: T_CHG + 0.1, dur: 0.7, width: AW(2.4, 11), until: T_BAY + 1.6 });
+arw({ pts: [[1098, 674], [1110, 690], [1122, 706]], side: "carth", t: T_CHG + 0.1, dur: 0.7, width: AW(2.4, 11), until: T_BAY + 1.6 });
 // red volley 1 into the halted line (auto-aim), red volley 2 after "fifteen minutes."
 const RF = Object.values(RL);
 VFRONT(RF, [1120, 730], V1, { seed: 541, shake: ["a1", "a2", "p1", "p2", "p3"] });
@@ -98,7 +101,7 @@ VFRONT(RF, [1120, 730], V2, { seed: 542, shake: ["a1", "a2", "p1", "p2", "p3"], 
 // "stopped the British advance in its tracks": the red line pulses + a short ink halt bar in front of it
 Object.keys(RL).forEach((id, i) => PULSE(BLK(id), T_STOP + 0.1 + i * 0.06, 1.15));
 PULSE(BLK("r5"), T_STOP + 0.5, 1.15);
-inkTrace([[RL.rg[0] - 24, RL.rg[1] - 34], [RL.r6[0] - 24, RL.r6[1] - 34]], T_STOP + 0.3, T_STOP + 3.0, 3.2).setAttribute("stroke", "#bc2528");
+inkTrace([[RL.rg[0] - 18, RL.rg[1] - 24], [RL.r6[0] - 18, RL.r6[1] - 24]], T_STOP + 0.3, T_STOP + 3.0, 3.2).setAttribute("stroke", "#bc2528");
 // "bought Wayne the time he needed": his banner + the line pulse
 PULSE(WY.firstElementChild, T_BOUGHT + 0.1, 1.15);
 if (GD.var.audit) LABEL_AUDIT([2, 6, 10, 14, 18], { show: true });

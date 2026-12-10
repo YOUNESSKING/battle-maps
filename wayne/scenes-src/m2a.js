@@ -25,8 +25,8 @@ const T_JULY = at(P, "July seventeen"), T_CORN = at(P, "Lord Cornwallis"), T_MAR
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
 camera([[0, 1560, 640, 1.0], [T_MARCH, 1560, 640, 1.0], [T_JR + 0.2, 1380, 700, 1.05, "sine.inOut"], [T_LAF - 0.3, 1290, 620, 1.08, "sine.inOut"],
-  [T_FOL + 0.3, 1240, 660, 1.1], [T_TRAP + 1.6, 1150, 800, 1.55, "power2.inOut"], [T_LET, 1140, 800, 1.55], [T_DES + 0.9, 1010, 620, 1.3, "power2.inOut"],
-  [T_OW, 1015, 630, 1.3], [T_OW + 1.8, 1110, 800, 1.6, "power2.inOut"], [T_WALK - 0.6, 1060, 690, 1.35, "sine.inOut"], [END, 1060, 690, 1.35]]);
+  [T_FOL + 0.3, 1240, 660, 1.1], [T_TRAP + 1.6, 1150, 865, 1.55, "power2.inOut"], [T_LET, 1140, 865, 1.55], [T_DES + 0.9, 1010, 620, 1.3, "power2.inOut"],
+  [T_OW, 1015, 630, 1.3], [T_OW + 1.8, 1110, 860, 1.6, "power2.inOut"], [T_WALK - 0.6, 1060, 690, 1.35, "sine.inOut"], [END, 1060, 690, 1.35]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
@@ -77,7 +77,7 @@ PULSE(BLK("rg"), T_HID + 0.9, 1.25);
 // "Lafayette's smaller American army was following him": three blue boxes come down the north road to Green Spring, his banner
 const NR = GD.bake.roads.find((r) => r.id === "north").paths[0].slice().reverse();   // top edge -> Green Spring
 const LF = { l3: [872, 430], l1: [935, 455], l2: [996, 488] };
-const LS = { l3: PT(NR, LEN(NR) - 250), l1: PT(NR, LEN(NR) - 170), l2: PT(NR, LEN(NR) - 95) };
+const LS = { l3: PT(NR, LEN(NR) - 225), l1: PT(NR, LEN(NR) - 150), l2: PT(NR, LEN(NR) - 78) };   // r1: all three drop in fully inside the frame
 Object.keys(LF).forEach((id, i) => { UNIT(id, "allies", LS[id], "infantry", { ech: "II", t: T_LAF - 0.3 + i * 0.1 });
   march(id, [LS[id], LF[id]], T_LAF + 0.4 + i * 0.15, 2.6, { trail: false, dustSize: 14, dustOp: 0.3 }); });
 BANNER("lafayette", "Lafayette", "us", "l3", T_LAF + 0.05, { side: "west", until: T_OW + 0.3 });
@@ -93,7 +93,13 @@ PULSE(BLK("rg"), T_RG + 0.15, 1.3);
 // "In other words": the light on the crossing; "the last few men on the shore": the rear guard; "walk straight into his whole army"
 focus([1180, 860], 150, T_OW + 0.4, T_OW + 3.9);
 PULSE(BLK("rg"), T_SHORE + 0.1, 1.3);
-arw({ pts: [[1000, 520], [1030, 590], [1060, 660], [1078, 730]], side: "carth", t: T_WALK + 0.05, dur: 1.0, width: AW(1.5, 9) });
-Object.keys(WOODS).forEach((id, i) => PULSE(BLK(id), T_WHOLE - 0.1 + i * 0.05, 1.2));   // they stay hidden (~35 %): m2b brings them out
+// r1: a thicker arrow all the way down the causeway past the rear guard, its head pointing into the hidden army; on "whole army" the hidden
+//   boxes + Cornwallis's banner flash to full strength with a big pulse and stay bright to the cut (m2b sinks them back to ~35 % in its
+//   first second). "whole army" are the paragraph's last words: the text estimate runs late, so the flash is capped at the paragraph end - 0.65
+arw({ pts: [[1000, 520], [1030, 590], [1060, 660], [1080, 730], [1112, 790], [1150, 828]], side: "carth", t: T_WALK + 0.05, dur: 1.1, width: AW(2.6, 13) });
+const T_WH = Math.min(T_WHOLE, B.end(P) - 0.65);
+Object.keys(WOODS).forEach((id, i) => { const el = B.units[id].el, t0 = T_WH - 0.05 + i * 0.04;
+  tl.to(el, { opacity: 1, duration: 0.15 }, t0); PULSE(BLK(id), t0, 1.4); });
+tl.to(COR, { opacity: 1, duration: 0.15 }, T_WH - 0.05); PULSE(COR.firstElementChild, T_WH + 0.05, 1.15);
 if (GD.var.audit) LABEL_AUDIT([2, 6, 10, 14, 18, 22, 26, 30, 34, 38], { show: true });
 }

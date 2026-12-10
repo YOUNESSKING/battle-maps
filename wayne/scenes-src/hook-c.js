@@ -71,6 +71,10 @@ SC.forEach((p, i) => { const legs = [[W_.water + 0.2 + 0.1 * i, [p, SA[i]], 3.0]
     tl.set(e, { opacity: 0 }, 0); } });
 // "The southern column": a focus light on the three wading boxes (critic B fix 2: a beat in the 27.0-33.3 s gap)
 focus([1468, 772], 46, W_.south + 0.05, W_.marsh - 0.1);
+// fix agent r1 (critic B 4: the 0:26-0:33 gap still read empty): the live labels on their words, one new beat every ~1.5-2 s:
+//   "The southern column" (4.02): the name over the wading boxes; "flooded marsh" (5.6): the carved name on the marsh water below them
+wstampL("SOUTHERN COLUMN", 1488, 754, W_.south + 0.08, W_.marsh - 0.05, null, 34);   // cream on dark: the carved style read too faint at night
+PLACE_LABEL("flooded marsh", [1530, 780], W_.marsh + 0.05, { dx: 0, dy: 24, size: 38, hold: 1.65 });
 // "waist-deep": the stamp beside the column (cream on dark; ~50 px so it reads on a phone, critic B fix 4)
 wstampL("WAIST-DEEP", 1480, 815, W_.waist + 0.05, T_SHOT - 0.15, null, 50);
 // ---------------------------------------------------------------------------------------------------------------------------------
