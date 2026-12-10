@@ -46,3 +46,22 @@ New problems:
 - Word contrast: both fine (cream, 6 px black outline) and distinct from the competitor strip in feed_mock.
 
 Must-fix before publish: C tricorns only. B has none.
+
+# Round 3 (v4, Marion recipe)
+
+Scores: A_MAIN 7.5, B_gm 8.5. Verdict: B ready after the cannon turn (small); A not yet (arrow).
+
+Fidelity: both copy their Marion reference closely (A: red torn band + speckled Anton bottom-left, sepia portrait right with bleed, 2 torn tags, blue/red blocks, one grungy arrow. B: navy hairline map, colour portrait left, huge Anton + Cinzel line, seal, blue arrow, icon, 2 labels). Both read at 168x94; the word and portrait carry, tags are unreadable at feed size as in the reference.
+
+A problems:
+- Arrow is the main fault: it runs along the wall toward the house, so it means "something moves along the wall". Marion's arrow is the hero's move. Replace with one shorter wide arrow from the blue wall line out across the canal toward the British blocks, or a short sweep along the wall from the river end (x 60-200) to the swamp end; do not point at the house.
+- British blocks are tiny, in 3 stiff vertical stacks (they attacked in columns, fine) but sit far from the wall and look arbitrary; add a 4th/5th column and angle toward the wall. Blue line is thin; thicken (about 2x height) so the wall is a defended position.
+- Dawn: low sun over river with pink sky reads sunset; shift sky to cooler pale gold and add fog over the river. Wall/canal read as a paddy field; darken the rampart, add a visible canal strip in front.
+- Portrait: sepia is good and large, but the face is longer and more generic than Jackson; left edge is a rough torn-looking hard cut, acceptable. Black panel behind portrait matches the reference.
+
+B problems:
+- Cannon muzzle and flame point left along the wall's long axis. Rotate so it fires toward the left-front/outward over the canal (toward the viewer-left), or flip the icon so the flame points away from the seal arrow's source.
+- The icon is a smooth clay/3D render and cleaner than Marion's painted island; add texture/grain and the 12 px warm glow to match.
+- Seal "NEW ORLEANS" at start is fine (city defended); label sits tight to the shoulder, move 15 px right.
+
+Must-fix: A arrow direction; B cannon direction.

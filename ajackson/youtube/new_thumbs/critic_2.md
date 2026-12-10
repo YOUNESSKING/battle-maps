@@ -31,3 +31,12 @@ Round-1 findings: portrait flat/cap hair FIXED (swept-up hair, firm gaze, fits t
 Scores: C 8, B 8.5. B now wins at feed size: the only thumb with a big red shape plus the fire line, and the walled line reads as a defensive rampart. C is the more informative (rampart, gunners, canal) but its British are small.
 Verdict: ready to publish YES. Pick B as lead, C as the test variant (or swap if the owner wants the canal story).
 Remaining (non-blocking): both share the same portrait and text, so the test measures scene only; the face is calm, not intense; C could enlarge the red column about 1.4x; grey-blue sits close to the Timeline/In4 palette (red and cream text save it).
+
+## Round 3 (v4: A Back Door recipe, B Grand Maneuver recipe; mock: feed_mock_v4.jpg)
+Feed: both stand out. A is warm gold with a red torn band, the only sepia face and red band in the field; B is the only navy thumb and has the biggest, cleanest word. Both read "HE DUG." at 168x94. B's subline "THEN THE BRITISH ATTACKED" and A's tags ("THE MUD WALL", "BRITISH ARMY") are unreadable at feed size but not needed.
+Scores: A 8, B 7.5. Pick A main.
+Cheap tells / accuracy:
+- A: dawn sun over the river, fog, plantation house, stubble field, blocks are all right. But the big white arrow sweeps along our own wall, so it reads as an American flank move, which is false and off-message; the red blocks should be the ones moving. Sepia face is strong, no halo.
+- B: the cannon-on-wall icon looks like a 3D toy render (glossy, floating, flat shadow); a seal with crossed sabres is generic; the lower-right labels sit close to the edge.
+Must-fix (small): 1. A: replace or redirect the arrow at the red columns toward the wall (or drop it). 2. B: repaint or flatten the cannon icon to match the oil style. 3. Optional: enlarge A's tags 20 percent.
+Verdict: ready YES after fix 1 (A); B is an acceptable test variant.

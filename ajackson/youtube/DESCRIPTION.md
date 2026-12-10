@@ -38,7 +38,7 @@ SOUND EFFECTS
 "artillery distance" by 2887679652 (Creative Commons: By Attribution 4.0), "Cannon Artillery distant gunshots" by Aegersum (Creative Commons: By Attribution 3.0), "Distant explosion" by juskiddink (Creative Commons: By Attribution 4.0), via Freesound. Musket recordings licensed from Epidemic Sound.
 
 AI DISCLOSURE
-The narration voice is AI-generated. One thumbnail background is an AI-generated painted illustration of the Chalmette plain; no real person is shown by AI.
+The narration voice is AI-generated. The thumbnail uses AI-generated painted art: the Chalmette plain and an AI repaint of the public-domain Jarvis portrait of Andrew Jackson.
 
 Business inquiries: [your business email]
 
