@@ -23,3 +23,11 @@ can overrule any of them.
    ("all the way around the Union army ... They lost one man") lands at ~25-32 s (Wayne's pattern; critic B passed it). Archive: LoC only (Commons
    429); no PD print of the ride exists, so m1-8 has no insert; the Forbes "Brandy Station" sketch is signed Rappahannock Station 1864, so m3-6 uses
    Stuart's 1863 photograph instead; e-2 gets the Frank Leslie's Yellow Tavern print (1864).
+7. **Opening:** dive file `dive/films/stuart.json` SW 7.4, K 2.0 (no void above penwide, checked on the local dive frames), landing 8.8 s on the
+   Union lines east of Richmond while "a hundred thousand men" is spoken; "Richmond" itself is spoken at ~12.6 s (the ring pulses on it in 2D). The
+   dive stamp is LOSING ITS CAPITAL (spoken words). Dive frames rendered locally (frames18.mjs, ~6 min), plate track + PLQ re-render >= frame 192,
+   seam, splice: 192 dive + 78 seam + 718 scene frames. Known: ~0.3 s plaque ghost at the hand-off (= Wayne's backlog item, locked seam code).
+8. **Pilot** (hook-a + hook-c + hook-d, 0-55.67 s; one RTX A4000 SECURE pod after SUPPLY_CONSTRAINT retries, WORKERS=1, ~$0.04): LOOK LOCK OK,
+   0 dark frames, flash sync 12/12 (PASS). Audio: cannon +8.4 (r22 +9.7) ok, impact +6.3 ok, first ripple +2.7 (r22 +4.7, gate FAIL by number:
+   our volleys fire in voice pauses so the locked voice-duck does not act = Custer decision 15 / Wayne 9; mix unchanged), later ripple +0.1 ok,
+   -14.1 LUFS, TP -1.8 dBTP. render_st.sh lesson: render_pod_bw.sh downloads with relative paths from research/runpod -> pass an ABSOLUTE OUT.

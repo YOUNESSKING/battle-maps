@@ -42,10 +42,10 @@ const C0 = { c0: [1226, 414], c1: [1200, 405], c2: [1174, 399], c3: [1148, 397] 
 const C1 = { c0: [1272, 436], c1: [1265, 478], c2: [1248, 419], c3: [1222, 412] };   // halted: the two lead boxes in line facing the bridge
 Object.entries(C0).forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech: "X" }));
 const ROAD = [[1148, 397], [1174, 399], [1200, 405], [1226, 414], [1248, 419], [1272, 425]];
-march("c0", [C0.c0, [1248, 419], [1262, 424], C1.c0], 0, 3.2, DUST);
-march("c1", [C0.c1, [1226, 414], [1248, 430], C1.c1], 0, 3.25, DUST);
-march("c2", [C0.c2, [1200, 405], [1226, 414], C1.c2], 0, 3.2, DUST);
-march("c3", [C0.c3, [1174, 399], [1200, 405], C1.c3], 0, 3.2, DUST);
+march("c0", [C0.c0, [1248, 419], [1262, 424], C1.c0], 0, 2.8, DUST);
+march("c1", [C0.c1, [1226, 414], [1248, 430], C1.c1], 0, 2.8, DUST);
+march("c2", [C0.c2, [1200, 405], [1226, 414], C1.c2], 0, 2.8, DUST);
+march("c3", [C0.c3, [1174, 399], [1200, 405], C1.c3], 0, 2.8, DUST);
 const UNITF = (id, side, p, type, o = {}) => { UNIT(id, side, p, type, { ...o, t: 0 }); const el = B.units[id].el; gsap.set(el, { autoAlpha: 0 });
   tl.to(el, { autoAlpha: o.op ?? 1, duration: o.fade ?? 0.35 }, o.t); if (o.until != null) tl.to(el, { autoAlpha: 0, duration: 0.3 }, o.until); return id; };
 const RS = { ra: [1305, 468], rb: [1312, 506] };                                      // Royall's squadron across the road beyond the bridge
