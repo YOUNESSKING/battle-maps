@@ -60,3 +60,10 @@ are logged so he can overrule any of them.
     river bank" (it shows a dragoon). Owner backlog adds: the hook-c cannon cloud ends at the cut (no white cloud without a cannon shot in the
     locked engine); stamp text size; frame 0 = the locked dive's dark fade-in (r22's frame 0 is the same).
 
+16. **Round 3 (last): critic A 8.6 / 8.6 YES, critic B 8.8 / 8.6 YES** (stakes PASS). After it: Legionville moved onto the Ohio below Pittsburgh
+    (critic A r3 #2, a placement error; m3b re-rendered) and the light-infantry engraving lifted (gamma 0.55; it played near-black). Thumbnails
+    re-made per two external critics (B: bayonets seal, earthwork fort, gold arrow): external re-check A 8.6/8.5, B 8.5/8.5 CLEARED.
+    Final: 12:27, flash 78/78, SOUND LOCK OK, -14.1 LUFS, TP -2.0. Gofile https://gofile.io/d/NMcR7r7A (md5-verified). RunPod total $1.06
+    (balance $1.386), pod list empty. Publish date recommendation: Saturday 2026-12-12, 14:00 UTC, IF Longstreet/Custer did not flop (CHANNEL_LOG
+    has no numbers for them yet); otherwise hold until the channel is hot again.
+
