@@ -1,0 +1,20 @@
+{
+ "name": "maumee_hd_lift",
+ "center": [
+  41.5295,
+  -83.678
+ ],
+ "zoom": 14,
+ "origin_world_px": [
+  1120792,
+  1563536
+ ],
+ "size": [
+  2880,
+  1620
+ ],
+ "meters_per_px": 7.15,
+ "sea_below": 0.5,
+ "credit": "Terrain: Mapzen / AWS Terrain Tiles (open data)",
+ "hd_scale": 2
+}
