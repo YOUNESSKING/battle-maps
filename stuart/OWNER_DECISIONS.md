@@ -44,3 +44,7 @@ can overrule any of them.
     Custer / Wayne), SOUND LOCK OK, -14.1 LUFS; true peak came out -1.0 dBTP -> the final true-peak limiter on the master's audio only (Wayne decision
     14: alimiter 0.76, video stream-copied) -> TP -1.9 dBTP. RunPod after the full render: balance $0.560 (spent $0.82; budget $1.0, floor ~$0.3):
     from here, re-renders go LOCAL (SwiftShader) unless tiny.
+12. **Full film round 1: critic A 7.8 / 7.6 NO, critic B 8.0 / 8.0 NO** (stakes PASS). Archive fixes (re-assembly only): the m2-7 insert moved to
+    m2-8 (it hid the reunion), the m3-6 insert moved to m3-7 "Richmond papers mocked" (it hid the climax), background shot lengths 2/8.5/6/3.73 s so
+    the Harpers Ferry label lands on its words. Scene fixes in two agents (F1: m1d night snap + volley in the pause, e1, e2, end, hook-a;
+    F2: Fleetwood Hill relief, H. B. McCLELLAN tag, Brandy cloud shadows halved, Hazel Grove clearing, m2c night, m3e method card). One pod batch.
