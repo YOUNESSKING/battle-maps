@@ -1,0 +1,53 @@
+{
+ "e-2": {
+  "from": "In the fighting,",
+  "to": "the next evening.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_yellow_tavern.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "SHERIDAN AND STUART AT YELLOW TAVERN · FRANK LESLIE'S, 1864"
+   }
+  ]
+ },
+ "m2-8": {
+  "from": "Jackson died on the tenth of May.",
+  "to": "Stuart went back to his cavalry.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_chancellor_ruins.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "CHANCELLOR HOUSE RUINS · PHOTOGRAPH, 1865"
+   }
+  ]
+ },
+ "m3-7": {
+  "from": "But the Richmond papers mocked Stuart",
+  "to": "could stand up to him.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_stuart_1863.jpg",
+    "move": "out",
+    "focus": [
+     0.5,
+     0.32
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "J. E. B. STUART · PHOTOGRAPH, c. 1863"
+   }
+  ]
+ }
+}
