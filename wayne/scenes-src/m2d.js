@@ -25,7 +25,7 @@ const T_PULL = at(P, "Then he pulled"), T_OVER = at(P, "over the causeway"), T_L
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.35 });
 camera([[0, 1126, 722, 2.33], [T_PULL + 0.4, 1126, 722, 2.33], [T_COV + 1.5, 1010, 590, 1.75, "power2.inOut"], [T_AL, 1005, 590, 1.75],
-  [T_ALIVE, 990, 560, 1.8, "sine.inOut"], [T_YT + 1.0, 1745, 700, 0.9, "power2.inOut"], [T_HARD, 1735, 700, 0.9, "sine.inOut"], [END, 1560, 700, 0.95, "sine.inOut"]]);
+  [T_ALIVE, 990, 560, 1.8, "sine.inOut"], [T_YT + 1.0, 1745, 670, 0.9, "power2.inOut"], [T_HARD, 1735, 670, 0.9, "sine.inOut"], [END, 1560, 650, 0.95, "sine.inOut"]]);
 // r1: the cliffhanger drifts slowly west (no static hold); Wayne's banner stays clear of the plaque
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");

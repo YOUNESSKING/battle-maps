@@ -56,10 +56,10 @@ const T_20 = at(P5, "twentieth of August"), T_LEG = at(P5, "Wayne's Legion"), T_
 const V1 = 38.10;
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "morning", lightK: 0.25 });
-const _CK = [[0, 1250, 455, 2.2], [T_BJ, 1245, 455, 2.2], [T_FM - 0.5, 1240, 450, 2.2], [T_FM + 0.9, 1730, 368, 2.2, "power2.inOut"], [T_TORN - 0.3, 1735, 370, 2.2],
+const _CK = [[0, 1250, 455, 2.2], [T_BJ, 1245, 455, 2.2], [T_FM - 0.5, 1240, 450, 2.2], [T_FM + 0.9, 1830, 250, 2.2, "power2.inOut"], [T_TORN - 0.3, 1834, 252, 2.2],
   [T_TORN + 1.3, 1225, 455, 2.25, "power2.inOut"], [T_HORSE, 1215, 462, 2.3], [T_20, 1195, 478, 2.25, "sine.inOut"], [T_LEG + 1.5, 1140, 498, 2.2, "sine.inOut"],
-  [V1 - 1.0, 1145, 492, 2.25, "sine.inOut"], [T_CHG, 1145, 490, 2.25], [T_DRAG + 0.5, 1160, 488, 2.2, "sine.inOut"], [T_FAR + 0.3, 1150, 470, 2.2],
-  [END, 1265, 420, 2.2, "power2.inOut"]];
+  [V1 - 1.0, 1145, 492, 2.25, "sine.inOut"], [T_CHG, 1145, 490, 2.25], [T_DRAG + 0.5, 1160, 480, 2.2, "sine.inOut"], [T_SWUNG + 0.2, 1155, 450, 2.2, "sine.inOut"], [T_FAR + 0.3, 1160, 405, 2.2],
+  [END, 1265, 380, 2.2, "power2.inOut"]];
 camera([_CK[0]]);
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");
