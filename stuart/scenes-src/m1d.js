@@ -24,7 +24,7 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 //   going east": the column rides east (route trace), the red cavalry trails behind. "burned supply ships and wagons": a red ship + wagon mark at
 //   the landing, the lead box rides at them, fire; "Garlick's Landing": label; "Pamunkey": carved river name. "Tunstall's Station": the column to
 //   the station, label; "McClellan's own railroad": the RR traced red; "passing train": a red supply mark runs east along the RR, a short carbine
-//   ripple at 18.85, hit; "burned a bridge": the bridge east of the station burns. "That night": night light (start value: LIVING afternoon);
+//   ripple at 20.98 (the pause after "bridge."), hit; "burned a bridge": the bridge east of the station burns. "That night": night light (start value: LIVING afternoon);
 //   "rode south": the column down the New Kent road through Talleysville + a thin blue arrow. Last frame = m1e frame 0 (camera 1880,905 x1.3;
 //   lead at route 2760, order c1 c2 st c3 gn c4).
 // ---- RIDE COMMON (same block in m1b..m1f, e2, end): the ride loop as ONE route along the baked roads; the column = boxes at arc lengths on it ----
@@ -65,9 +65,11 @@ const T_BUT = at(P, "But at Old Church"), T_NOT = at(P, "did not turn back"), T_
   T_GAR = at(P, "Garlick's Landing"), T_PAM = at(P, "on the Pamunkey"), T_TUN = at(P, "Then at Tunstall's Station"), T_RR = at(P, "McClellan's own railroad"),
   T_TRAIN = at(P, "fired into a passing train"), T_BRIDGE = at(P, "burned a bridge"), T_NIGHT = at(P, "That night"), T_SOUTH = at(P, "they rode south"),
   T_ALL = at(P, "all night long");
-const V1 = 18.85;   // the gap after "passing train" (18.84-18.90): a short ripple
+const V1 = 20.98;   // critic B r1: the pause after "bridge." (20.98-21.50): one shot + a short ripple (18.85 sat on the word "train")
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
+// critic A/B r1: the night dim tweens the filter of #pins / #overlay; with no start value GSAP began it at brightness(0) (units snapped black 1.6 s)
+gsap.set(["pins", "overlay"].map((i) => document.getElementById(i)), { filter: "brightness(1) saturate(1)" });
 LIGHT("night", T_NIGHT + 0.05, 2.0, 0.7);
 const C0 = [1215, 615, 0.97], CEND = [1880, 905, 1.3];   // C0 = m1c's last framing; CEND = m1e frame 0
 const _CK = [[0, ...C0], [T_INST, 1225, 612, 0.98], [T_NOB + 0.6, 1520, 600, 1.2, "power2.inOut"], [T_FIRST + 0.2, 1560, 600, 1.25],

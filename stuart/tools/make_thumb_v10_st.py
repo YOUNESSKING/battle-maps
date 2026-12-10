@@ -116,8 +116,8 @@ def tracked(d, xy, text, font, fill, track, anchor_mid=True, **kw):
 def red_arc(im, blocks):
     """Union (McClellan's) kit-style unit blocks: bright vermilion, dark outline, one short dark infantry bar (no saltire; wax seal is a darker crimson)"""
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    for (x, y, an) in blocks:
-        ca, sa = math.cos(an), math.sin(an); P_ = lambda px, py, o=0: (x + px * ca - py * sa + o, y + px * sa + py * ca + o * 1.3)
+    for (x, y, an, k_) in blocks:
+        ca, sa = math.cos(an), math.sin(an); P_ = lambda px, py, o=0: (x + (px * ca - py * sa) * k_ + o, y + (px * sa + py * ca) * k_ + o * 1.3)
         pts = [P_(-36, -24), P_(36, -24), P_(36, 24), P_(-36, 24)]; ds.polygon([P_(px, py, 6) for px, py in [(-36, -24), (36, -24), (36, 24), (-36, 24)]], fill=(0, 0, 0, 170))
         d.polygon(pts, fill=(226, 52, 40, 255), outline=(20, 8, 8, 255), width=4)
         d.line([P_(-28, -17), P_(28, -17)], fill=(255, 150, 120, 255), width=3)
@@ -147,7 +147,7 @@ def gm(word, sub, key):
     ic.putalpha(Image.fromarray((fa * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6)))
     bloom = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(bloom).ellipse([px + 80, py + 40, px + 560, py + 200], fill=(255, 150, 50, 70)); im = Image.alpha_composite(im, bloom.filter(ImageFilter.GaussianBlur(45)))
     im.alpha_composite(ic, (px, py))
-    im = red_arc(im, [(765, 448, 0.55), (835, 405, 0.36), (910, 384, 0.12), (985, 388, -0.12), (1050, 418, -0.34), (1100, 462, -0.5)])
+    im = red_arc(im, [(750, 462, 0.6, 0.8), (790, 412, 0.5, 0.95), (845, 392, 0.3, 0.85), (880, 345, 0.2, 0.9), (930, 372, 0.1, 1.0), (975, 335, -0.05, 0.85), (1010, 372, -0.12, 0.95), (1060, 350, -0.3, 0.85), (1075, 405, -0.38, 1.0), (1115, 440, -0.5, 0.85), (1165, 395, -0.2, 0.8)])
     im = glossy_seal(im, (sx, sy), 90)
     im = gold_arrow(im, [(sx + 92, sy - 40), (sx + 120, sy - 225), (1040, sy - 240), (1052, 548)], 20, 34)   # ONE glowing blue arrow looping over the army to the bridge
     fl = ImageFont.truetype(SER, 40)                                             # EXT: labels 38 -> 50 px
@@ -161,5 +161,5 @@ def gm(word, sub, key):
     b, (fx, fy) = cutout(350, flip=True, grade="warm"); x0, y0 = int(225 - fx), int(112 - fy)
     im = place(im, b, x0, y0, (255, 176, 96), "right")   # warm rim from the glowing bridge side
     out = f"youtube/thumb_B.jpg"; im.convert("RGB").save(out, quality=94); outs.append(out)
-gm("ONE MAN LOST.", "100,000 MEN", "ONE_MAN_LOST")
+gm("ONE MAN LOST.", "AROUND 100,000 MEN", "ONE_MAN_LOST")
 print(outs)

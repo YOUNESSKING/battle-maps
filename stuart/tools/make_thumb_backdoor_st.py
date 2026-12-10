@@ -18,8 +18,9 @@ def formation(im, c, col, cols, rows, cw=38, ch=22, gap=6, ang=-0.42, ol=None, m
     ca, sa = math.cos(ang), math.sin(ang)
     for i in range(cols):
         for j in range(rows):
-            u, v = i * (cw + gap), j * (ch + gap); x = x0 + u * ca - v * sa; y = y0 + u * sa + v * ca
-            pts = [(x + px * ca - py * sa, y + px * sa + py * ca) for px, py in [(0, 0), (cw, 0), (cw, ch), (0, ch)]]
+            u, v = i * (cw + gap) + rng.uniform(-4, 4) * k, j * (ch + gap) + rng.uniform(-3, 3) * k; x = x0 + u * ca - v * sa; y = y0 + u * sa + v * ca
+            bs = rng.uniform(0.86, 1.14) if mark == 'inf' else 1.0; ja = rng.uniform(-0.09, 0.09) if mark == 'inf' else 0.0; cA, sA = math.cos(ang + ja) / math.cos(ang) * ca if False else math.cos(ang + ja), math.sin(ang + ja)
+            pts = [(x + px * bs * cA - py * bs * sA, y + px * bs * sA + py * bs * cA) for px, py in [(0, 0), (cw, 0), (cw, ch), (0, ch)]]
             ds.polygon([(p[0] + 3 * k, p[1] + 4 * k) for p in pts], fill=(0, 0, 0, 130))
             shade = tuple(int(v_ * rng.uniform(0.9, 1.04)) for v_ in col); d.polygon(pts, fill=shade + (255,), outline=(ol if ol else tuple(int(v_ * 0.6) for v_ in col)) + (255,), width=2)
             cx_, cy_ = sum(p_[0] for p_ in pts) / 4, sum(p_[1] for p_ in pts) / 4
@@ -32,9 +33,11 @@ def formation(im, c, col, cols, rows, cw=38, ch=22, gap=6, ang=-0.42, ol=None, m
     im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(3 * k))); return Image.alpha_composite(im, lay)
 RED, BLUE = (196, 36, 44), (46, 86, 170); RED_OL, BLUE_OL = (246, 214, 204), (16, 26, 60)
 # McClellan's army: a long arc of Union (RED) formations across the swamp between Stuart and Richmond
-MASS = [(215, 330, -0.20), (340, 305, -0.10), (465, 292, -0.02), (590, 300, 0.06), (225, 255, -0.18), (350, 236, -0.08), (475, 228, 0.0), (600, 238, 0.08), (300, 400, -0.1), (430, 395, -0.04), (560, 392, 0.04), (680, 365, 0.12)]
-for (x, y, an) in MASS:
-    im = formation(im, (x, y), RED, 3, 2, cw=36, ch=24, gap=4, ang=an, ol=RED_OL, mark="inf")   # 12 formations x 6 = 72 blocks
+# groups strung along two roads and a cluster at the Chickahominy crossing: uneven sizes, angles, gaps (not a lattice)
+MASS = [(205, 345, -0.22, 2, 2), (300, 318, -0.14, 3, 2), (400, 292, -0.06, 2, 1), (470, 262, 0.02, 3, 2), (575, 238, 0.08, 2, 2), (650, 262, 0.14, 3, 1),
+        (255, 262, -0.2, 2, 1), (360, 238, -0.1, 3, 2), (350, 395, -0.08, 3, 2), (455, 405, -0.02, 2, 2), (545, 380, 0.05, 4, 1), (610, 345, 0.1, 2, 2), (690, 378, 0.16, 3, 2), (520, 320, 0.0, 2, 1), (700, 310, 0.2, 2, 2)]
+for (x, y, an, c_, r_) in MASS:
+    im = formation(im, (x, y), RED, c_, r_, cw=36, ch=24, gap=4, ang=an, ol=RED_OL, mark="inf")
 # Stuart's column (BLUE): a small cavalry column, lower left
 im = formation(im, (22, 478), BLUE, 4, 1, cw=50, ch=32, gap=8, ang=-0.40, ol=BLUE_OL, mark="cav")
 # ---------- wide grungy white sweep arrow (from behind the band, up and into the swamp) ----------
