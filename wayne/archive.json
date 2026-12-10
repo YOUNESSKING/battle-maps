@@ -16,31 +16,19 @@
     0.5,
     0.3
    ],
-   "dur": 6.0,
+   "dur": 9.0,
    "depth": true,
    "frame": true,
    "label": "ANTHONY WAYNE \u00b7 ENGRAVING AFTER C. W. PEALE"
   },
   {
-   "photo": "assets/media/arch_stony_point_view_1780.jpg",
-   "move": "in",
-   "focus": [
-    0.5,
-    0.42
-   ],
-   "dur": 5.0,
-   "depth": true,
-   "frame": true,
-   "label": "STONY POINT \u00b7 PRINT, 1780"
-  },
-  {
-   "photo": "assets/media/arch_stony_point_assault_chappel.jpg",
+   "photo": "assets/media/arch_stony_point_assault_chappel_b.jpg",
    "move": "in",
    "focus": [
     0.5,
     0.45
    ],
-   "dur": 7.51,
+   "dur": 9.51,
    "depth": true,
    "frame": true,
    "label": "AMERICAN LIGHT INFANTRY \u00b7 ENGRAVING, c. 1857"

@@ -53,3 +53,10 @@ are logged so he can overrule any of them.
     LOCK OK. True peak came out -1.4 dBTP (limit -1.5): a final true-peak limiter on the master's audio only (alimiter 0.76, video stream-copied):
     -14.1 LUFS, TP -2.1 dBTP. RunPod total $0.87 (balance $1.581), pod list empty.
 
+15. **Full film round 2: critic A 8.6 / 8.7 YES, critic B 8.7 / 8.5 YES** (stakes PASS). One polish pass before round 3 (the last): m1d
+    dust + Wayne banner on land; m3a Ohio name + survivor boxes; m3b quote held 2.5 s; m3c Fort Miamis pin in frame + the front line short of the
+    red boxes; m3d burn marks as round ash patches (striped rectangles read as fields, 2f). Archive: headline without its early sub-line; background
+    = headline, Wayne, the brightened c.1857 light-infantry engraving (the 1780 print dropped); the Zogbaum plate on "His dragoons rode along the
+    river bank" (it shows a dragoon). Owner backlog adds: the hook-c cannon cloud ends at the cut (no white cloud without a cannon shot in the
+    locked engine); stamp text size; frame 0 = the locked dive's dark fade-in (r22's frame 0 is the same).
+
