@@ -1,7 +1,7 @@
 {
- "6": [
+ "5": [
   {
-   "photo": "assets/media/headline_lightinf.jpg",
+   "photo": "assets/media/headline_ride.jpg",
    "move": "in",
    "focus": [
     0.5,
@@ -10,28 +10,40 @@
    "dur": 2.0
   },
   {
-   "photo": "assets/media/arch_wayne_peale.jpg",
+   "photo": "assets/media/arch_stuart_1863.jpg",
    "move": "in",
    "focus": [
     0.5,
     0.3
    ],
-   "dur": 9.0,
+   "dur": 6.0,
    "depth": true,
    "frame": true,
-   "label": "ANTHONY WAYNE \u00b7 ENGRAVING AFTER C. W. PEALE"
+   "label": "J. E. B. STUART \u00b7 PHOTOGRAPH, c. 1863"
   },
   {
-   "photo": "assets/media/arch_stony_point_assault_chappel_b.jpg",
+   "photo": "assets/media/arch_harpers_ferry.jpg",
    "move": "in",
    "focus": [
     0.5,
     0.45
    ],
-   "dur": 9.51,
+   "dur": 6.0,
    "depth": true,
    "frame": true,
-   "label": "AMERICAN LIGHT INFANTRY \u00b7 ENGRAVING, c. 1857"
+   "label": "HARPERS FERRY ENGINE HOUSE \u00b7 ENGRAVING, 1859"
+  },
+  {
+   "photo": "assets/media/arch_stuart_1863.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "dur": 6.23,
+   "depth": true,
+   "frame": true,
+   "label": "J. E. B. STUART \u00b7 PHOTOGRAPH, c. 1863"
   }
  ]
 }

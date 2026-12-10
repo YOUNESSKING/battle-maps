@@ -1,15 +1,17 @@
-"""Wayne #24 map kit (copy of the Custer #23 kit; Marion places.py format): every baked place, road, ferry and river, in lat/lon.
-Sources: research/GEO.json (OSM API / Nominatim / TIGERweb / historical markers, every point with src + accuracy; notes in
-research/GEO_NOTES.md and kit/PLACES_NOTES.md); rivers = NHD flowlines by name (kit/fetch_rivers.py) + TIGERweb water AREAS
-(kit/fetch_areas.py -> kit/data/areas_<map>.json, fed to water.py as `ponds`) where the DEM water is wrong (the tidal Hudson, the
-Maumee) + Natural Earth lake polygons for the Great Lakes on `east` (kit/data/lakes_east.json; the land mask is elevation > 0.5 m and
-the lakes sit at 75-175 m, so they are NEVER water without this).
-Keys per map as in the Marion kit (marion/kit/data/places.py docstring) + the Custer `rails` key (EMPTY everywhere here: no railways
-1777-1794). Map names: hwide (z12 wide, the dive start), stony (z15, the dive landing 8x inside hwide), green (z14), maumee (z14),
-paoli (z14), east (z8 overview). Slots (tools/map_slots.py): lowcountry=hwide, santee=stony, blackriver=green, blackmingo=maumee,
-congaree=paoli, edisto=east. Only names true for 1777-1794 are baked; forts, farms, taverns and battlefields are PLACES (live labels).
+"""Stuart #25 map kit (copy of the Wayne #24 / Custer #23 kit; Marion places.py format): every baked place, road, railroad and river, in lat/lon.
+Sources: research/GEO.json (OSM API / Nominatim / HMdb markers / research/FACTS_A.md + FACTS_B.md, every point with src + accuracy; notes in
+research/GEO_NOTES.md); period roads + railroads = the modern road / track that follows the 1862-64 route, from the Census TIGERweb Transportation
+layers (tools/geo_lines_st.py -> GEO.json `lines`, read here with GL()); rivers = NHD flowlines by name (kit/fetch_rivers.py) + TIGERweb water
+AREAS (kit/fetch_areas.py -> kit/data/areas_<map>.json, fed to water.py as `ponds`, maps with water.nosea) for the tidal James / York /
+Pamunkey / Chesapeake (the DEM water is patchy there and Chickahominy Lake, a 1943 reservoir, is NOT water).
+Keys per map as in the Marion kit (marion/kit/data/places.py docstring) + the Longstreet / Custer `rails` key (id, [(lat, lon), ...], "rail").
+Map names: penwide (z11 wide, the dive start; centre 37.51,-77.22, Fort Monroe off the SE edge), rich (z14, the dive landing 8x inside penwide), ride (z12), chanc (z14), brandy (z13), east (z8
+overview). Slots (tools/map_slots.py): lowcountry=penwide, santee=rich, blackriver=ride, blackmingo=chanc, congaree=brandy, edisto=east.
+Only names true for 1862-64 are baked (Richmond, Williamsburg, Yorktown, Petersburg, Culpeper, Ashland, Washington, Baltimore ...); battlefield
+features, farms, churches, taverns, fords and stations are PLACES (live labels). Woods: ONE make_w style; density per map in w_args
+(chanc dense = the Wilderness; rich / ride medium + the Chickahominy swamp; brandy light; penwide / east light).
 """
-import json as _json, os as _os
+import json as _json, os as _os, math as _m
 _D = _os.path.dirname(_os.path.abspath(__file__))
 _G = {}
 try: _G = _json.load(open(_os.path.join(_D, "..", "..", "research", "GEO.json")))
@@ -21,204 +23,268 @@ def G(key, default):
 def GL(key, default):
     l = _G.get("lines", {}).get(key)
     return [tuple(p) for p in l["ll"]] if l else default
-def _areas(m, drop=()):
-    """TIGERweb water polygons for map m (kit/fetch_areas.py), minus any named in drop (modern reservoirs)"""
+def _d(a, b): return _m.hypot(a[0] - b[0], (a[1] - b[1]) * 0.79)
+def _ni(line, p): return min(range(len(line)), key=lambda i: _d(line[i], p))
+def CUT(line, a, b):
+    """the part of a polyline between its vertices nearest to a and b (in that order)"""
+    i, j = _ni(line, a), _ni(line, b)
+    return line[i:j + 1] if i <= j else line[j:i + 1][::-1]
+def NEAR(line, p): return line[_ni(line, p)]
+def _areas(m, drop=(), only=None):
+    """TIGERweb water polygons for map m (kit/fetch_areas.py), minus any named in drop (modern reservoirs); only = keep just these names"""
     f = _os.path.join(_D, f"areas_{m}.json")
     if not _os.path.exists(f): return []
-    return [[tuple(p) for p in a["ll"]] for a in _json.load(open(f)) if (a.get("name") or "") not in drop]
-def _lakes():
-    f = _os.path.join(_D, "lakes_east.json")
-    return [[tuple(p) for p in a["ll"]] for a in _json.load(open(f))] if _os.path.exists(f) else []
+    def lake(a):   # modern reservoirs TIGER draws as river areas: Chickahominy Lake (Walkers Dam 1943; the named + unnamed polygons above the
+        # dam) and Lake Chesdin (Appomattox, 1968: every Appomattox polygon above the Petersburg fall line)
+        la = sum(p[0] for p in a["ll"]) / len(a["ll"]); lo = sum(p[1] for p in a["ll"]) / len(a["ll"]); nm = a.get("name") or ""
+        return (nm in ("Chickahominy", "") and 37.34 < la < 37.46 and -77.06 < lo < -76.89) or (nm == "Appomattox" and lo < -77.45) \
+            or (nm == "Chickahominy" and lo < -77.15)   # the upper Chickahominy = a stream in its wooded swamp (the TIGER pools read as lakes)
+    return [[tuple(p) for p in a["ll"]] for a in _json.load(open(f)) if not any(d in (a.get("name") or "") for d in drop) and (only is None or (a.get("name") or "") in only)
+            and not lake(a)]
+NOLAKE = ("Chickahominy Lake", "Lake", "Reservoir", "Pond", "Swift Creek", "Diascund")   # modern impoundments never baked as water
 
-# ---------------------------------------------------------------- the Hudson Highlands (hwide z12) + Stony Point (stony z15)
-FORT = G("stony/fort_summit", (41.2414, -73.9725))              # the British works on the rocky summit (lighthouse knoll)
-SP_LAND = G("stony/kings_ferry_west", (41.2438, -73.9705))      # King's Ferry, Stony Point landing (north side of the point)
-VP_LAND = G("stony/kings_ferry_east", (41.2490, -73.9650))      # King's Ferry, Verplanck's Point landing
-FTLAF = G("stony/fort_lafayette", (41.2497, -73.9640))          # Fort Lafayette on Verplanck's Point
-SPRING = G("stony/springsteel_farm", (41.2410, -74.0010))       # Springsteel's farm, ~1.5 mi W of the works (LOW)
-CAUSE = G("stony/marsh_causeway", (41.2405, -73.9805))          # the causeway / bridge over the marsh (Murfree's feint)
-SOUTHB = G("stony/south_beach_wade", (41.2388, -73.9755))       # where Wayne's right column waded round the abatis (south side)
-NORTHB = G("stony/north_side_butler", (41.2447, -73.9762))      # Butler's left column (north side)
-WESTPT = G("hwide/west_point", (41.3951, -73.9550)); PEEK = G("hwide/peekskill", (41.2898, -73.9205)); HAVER = G("hwide/haverstraw", (41.1977, -73.9641))
-TARRY = G("hwide/tarrytown", (41.0762, -73.8587)); FTMONT = G("hwide/fort_montgomery", (41.3236, -73.9874)); NYACK = (41.0907, -73.9180)
-# the west-shore road (Haverstraw - the King's Ferry - the Highlands - West Point) and the Albany Post Road on the east shore
-H_WEST = [(41.0000, -73.9420), (41.0450, -73.9330), NYACK, (41.1500, -73.9350), HAVER, (41.2150, -73.9850), (41.2280, -73.9920), (41.2405, -73.9950),
-          (41.2560, -73.9880), (41.2750, -73.9890), (41.2960, -73.9920), FTMONT, (41.3450, -73.9800), (41.3690, -73.9660), WESTPT, (41.4150, -73.9900), (41.4400, -74.0150), (41.4700, -74.0250)]   # on to New Windsor
-H_POST = [(41.0000, -73.8640), TARRY, (41.1300, -73.8660), (41.1650, -73.8750), (41.2050, -73.8850), (41.2450, -73.9050), (41.2680, -73.9130), PEEK,
-          (41.3250, -73.9280), (41.3650, -73.9350), (41.4100, -73.9300), (41.4550, -73.9200)]
-H_FERRY_W = [(41.2405, -73.9950), (41.2416, -73.9900), (41.2410, -73.9845), CAUSE, (41.2410, -73.9768), FORT, SP_LAND]
-H_FERRY_E = [VP_LAND, (41.2486, -73.9513), (41.2497, -73.9420), (41.2525, -73.9325), (41.2600, -73.9200), (41.2680, -73.9130)]
-S_WEST = [(41.2050, -73.9800), (41.2150, -73.9850), (41.2280, -73.9920), (41.2405, -73.9950), (41.2560, -73.9880), (41.2750, -73.9890)]
-S_SPRING = [(41.2330, -74.0500), (41.2370, -74.0200), SPRING, (41.2405, -73.9950)]
-S_POINT = [(41.2405, -73.9950), (41.2416, -73.9900), (41.2410, -73.9845), CAUSE, (41.2410, -73.9768), FORT, SP_LAND]
-S_VERP = [VP_LAND, (41.2525, -73.9580), (41.2530, -73.9500), (41.2525, -73.9325), (41.2560, -73.9100)]
-# the 1779 marsh west of the summit (flooded at high tide: the point was nearly an island): the OSM marsh pond + wetland, widened
-# north and south to the two coves; the causeway (Battlefield Road line) is left dry between the two lobes
-MARSH_N = [(41.2448, -73.9772), (41.2446, -73.9790), (41.2438, -73.9805), (41.2428, -73.9818), (41.2420, -73.9822), (41.2416, -73.9812), (41.2420, -73.9795),
-           (41.2428, -73.9782), (41.2436, -73.9768), (41.2445, -73.9760)]
-MARSH_S = [(41.2395, -73.9818), (41.2390, -73.9800), (41.2386, -73.9782), (41.2380, -73.9765), (41.2376, -73.9752), (41.2385, -73.9748), (41.2392, -73.9762),
-           (41.2396, -73.9780), (41.2398, -73.9798), (41.2397, -73.9814)]
+# ---------------------------------------------------------------- points
+RICH = G("penwide/richmond", (37.5388, -77.4336)); FTMON = G("penwide/fort_monroe", (37.0043, -76.3069)); YORKT = G("penwide/yorktown", (37.2379, -76.5081))
+WBURG = G("penwide/williamsburg", (37.2712, -76.7000)); HANCH = G("penwide/hanover_ch", (37.7665, -77.3703)); WHOUSE = G("penwide/white_house", (37.5800, -77.0238))
+WPOINT = G("penwide/west_point", (37.5315, -76.7964)); HAMPT = G("penwide/hampton", (37.0264, -76.3443)); NKENT = G("penwide/new_kent_ch", (37.5179, -76.9784))
+MALV = G("penwide/malvern_hill", (37.3971, -77.2403)); HARLAND = G("penwide/harrisons_landing", (37.3154, -77.1808)); GLOUP = G("penwide/gloucester_point", (37.2540, -76.4969))
+PETE = G("penwide/petersburg", (37.2279, -77.4019)); JTOWN = G("penwide/jamestown", (37.2097, -76.7790)); BETHEL = G("penwide/big_bethel", (37.0950, -76.4290))
+MECH = G("rich/mechanicsville", (37.6040, -77.3717)); BDAM = G("rich/beaver_dam_creek", (37.5985, -77.3599)); ELLER = G("rich/ellersons_mill", (37.5966, -77.3516))
+SEVENP = G("rich/seven_pines", (37.5206, -77.3028)); WATT = G("rich/watt_house", (37.5737, -77.2906)); GMILL = G("rich/gaines_mill", (37.5876, -77.3014))
+DABBS = G("rich/dabbs_farm", (37.5560, -77.3980))
+YTAV = G("ride/yellow_tavern", (37.6615, -77.4535)); ASHL = G("ride/ashland", (37.7594, -77.4807)); KILBY = G("ride/kilbys_station", (37.7230, -77.5100))
+HAWS = G("ride/hawes_shop", (37.6700, -77.3000)); OLDCH = G("ride/old_church", (37.6446, -77.2211)); LINNEY = G("ride/linneys_corner", (37.6600, -77.2700))
+GARLICK = G("ride/garlicks_landing", (37.6330, -77.1240)); TALLEY = G("ride/talleysville", (37.5245, -77.0752)); PFORGE = G("ride/providence_forge", (37.4424, -77.0440))
+CCCH = G("ride/charles_city_ch", (37.3436, -77.0711))
+CHANC = G("chanc/chancellorsville", (38.3087, -77.6347)); FAIRV = G("chanc/fairview", (38.3072, -77.6431)); HAZEL = G("chanc/hazel_grove", (38.3036, -77.6516))
+WCHURCH = G("chanc/wilderness_church", (38.3117, -77.6707)); DOWDALL = G("chanc/dowdalls_tavern", (38.3118, -77.6625)); FURNACE = G("chanc/catharine_furnace", (38.2887, -77.6482))
+ZOAN = G("chanc/zoan_church", (38.2914, -77.5733)); BULLOCK = G("chanc/bullock_house", (38.3172, -77.6374)); ELYS = G("chanc/elys_ford", (38.3590, -77.6852))
+BSTA = G("brandy/brandy_station", (38.5018, -77.8936)); FLEET = G("brandy/fleetwood_hill", (38.5110, -77.8830)); STJAMES = G("brandy/st_james_church", (38.5217, -77.8657))
+KELLY = G("brandy/kellys_ford", (38.4773, -77.7800)); RAPSTA = G("brandy/rappahannock_station", (38.5337, -77.8081)); STEV = G("brandy/stevensburg", (38.4432, -77.8997))
+CULP = G("brandy/culpeper", (38.4734, -77.9961))
+# derived (tools/geo_derive_st.py: crossings + stations snapped onto the track)
+TUNST = G("ride/tunstalls_station", (37.5880, -77.1000)); SAVAGE = G("rich/savage_station", (37.5115, -77.2660)); FAIROAKS = G("rich/fair_oaks_station", (37.5330, -77.3330))
+FORGE = G("ride/forge_bridge", (37.4130, -77.0580)); BOTTOMS = G("rich/bottoms_bridge", (37.5060, -77.1900)); MECHBR = G("rich/mechanicsville_bridge", (37.5800, -77.3880))
+USFORD = G("chanc/us_ford", (38.3480, -77.6180)); BEVFORD = G("brandy/beverlys_ford", (38.5440, -77.8460))
 
-# ---------------------------------------------------------------- Green Spring (green z14)
-GSPR = G("green/green_spring_house", (37.2575, -76.8031)); WBURG = G("green/williamsburg", (37.2708, -76.7005)); JTOWN = G("green/jamestown", (37.2097, -76.7790))
-COBHAM = G("green/cobham_landing", (37.1830, -76.8040)); NECK = G("green/jamestown_neck", (37.2160, -76.7870)); GLASS = G("green/glasshouse_point", (37.2205, -76.7911))
-FERRY_N = G("green/ferry_landing_mainland", (37.2256, -76.7876))   # the mainland landing at Glasshouse Point, set inland (snap_bank finds the shore)
-G_JAMES = [WBURG, (37.2573, -76.7287), (37.2526, -76.7332), (37.2397, -76.7455), (37.2364, -76.7537), (37.2394, -76.7613), (37.2385, -76.7661),
-           (37.2330, -76.7765), (37.2281, -76.7823), FERRY_N]
-G_CAUSE = GL("green/causeway_greensprings_road", [(37.2281, -76.7823), (37.2297, -76.7811), (37.2327, -76.7839), (37.2375, -76.7865), (37.2407, -76.7901),
-          (37.2429, -76.7941), (37.2458, -76.7961), (37.2500, -76.7986), (37.2532, -76.8004)]) + [GSPR]
-G_NORTH = [GSPR, (37.2640, -76.8050), (37.2747, -76.8075), (37.2900, -76.8010)]
-G_WEST = [GSPR, (37.2620, -76.8200), (37.2760, -76.8350), (37.2900, -76.8450)]
-G_RT5 = [GSPR, (37.2540, -76.7904), (37.2525, -76.7823), (37.2497, -76.7700), (37.2533, -76.7589), (37.2528, -76.7522), (37.2548, -76.7469), (37.2590, -76.7430),
-         (37.2650, -76.7200), WBURG]
-G_YORK = [WBURG, (37.2680, -76.6800), (37.2620, -76.6500), (37.2580, -76.6200)]
-G_RICH = [WBURG, (37.2800, -76.7150), (37.2950, -76.7300)]
-G_SURRY = [COBHAM, (37.1792, -76.8005), (37.1744, -76.7971), (37.1680, -76.7930)]
-
-# ---------------------------------------------------------------- Fallen Timbers (maumee z14; 1794: no towns, one trace)
-MIAMIS = G("maumee/fort_miamis", (41.5723, -83.6258)); DEPOSIT = G("maumee/fort_deposit", (41.4883, -83.7306)); ROCHE = G("maumee/roche_de_boeuf", (41.4867, -83.7284))
-NPSFT = G("maumee/fallen_timbers_nps", (41.5520, -83.6942)); MEMOR = G("maumee/fallen_timbers_memorial", (41.5438, -83.6973)); TURKEY = G("maumee/turkey_foot_rock", (41.5436, -83.6968))
-PRESQ = G("maumee/presque_isle_hill", (41.5450, -83.6930))
-# the Legion's line of march down the north-west (left) bank: hand-set 0.4-1.1 km NW of the TIGER river polygon's centre-line (PLACES_NOTES)
-M_TRACE = GL("maumee/legion_trace", [(41.4740, -83.7760), (41.4800, -83.7650), (41.4870, -83.7460), DEPOSIT, (41.4960, -83.7222), (41.5050, -83.7194),
-          (41.5140, -83.7182), (41.5225, -83.7170), (41.5300, -83.7125), (41.5360, -83.7080), (41.5425, -83.7000), (41.5470, -83.6925), (41.5525, -83.6850),
-          (41.5560, -83.6800), (41.5600, -83.6730), (41.5640, -83.6600), (41.5700, -83.6480), (41.5750, -83.6380), MIAMIS, (41.5800, -83.6170), (41.5880, -83.6050)])
-
-# ---------------------------------------------------------------- Paoli (paoli z14)
-CAMP = G("paoli/wayne_camp", (40.0303, -75.5165)); WARREN = G("paoli/admiral_warren_tavern", (40.0428, -75.5245)); PAOLIT = G("paoli/paoli_tavern", (40.0421, -75.4855))
-WBORO = G("paoli/waynesborough", (40.0322, -75.4732)); HOWELL = G("paoli/howe_camp_tredyffrin", (40.0597, -75.4695))
-P_LANC = [(40.0300, -75.6400), (40.0357, -75.5694), (40.0395, -75.5471), (40.0430, -75.5293), WARREN, (40.0438, -75.5190), (40.0432, -75.5122), (40.0425, -75.4950),
-          PAOLIT, (40.0440, -75.4610), (40.0470, -75.4457), (40.0500, -75.4200), (40.0540, -75.3900)]
-P_SWEDE = [(40.0450, -75.6400), (40.0432, -75.5704), (40.0425, -75.5626), (40.0461, -75.5516), (40.0467, -75.5385), (40.0521, -75.5281), (40.0549, -75.5199),
-           (40.0576, -75.5118), (40.0596, -75.5045), (40.0623, -75.4964), (40.0637, -75.4857), (40.0632, -75.4755), HOWELL, (40.0658, -75.4571), (40.0707, -75.4440), (40.0800, -75.3800)]
-P_LONGFORD = [(40.0549, -75.5199), (40.0490, -75.5215), WARREN]      # the lane Grey's column took from the Swedesford Road to the Admiral Warren (LOW)
-P_CAMP = [(40.0438, -75.5190), (40.0390, -75.5180), (40.0340, -75.5170), CAMP, (40.0262, -75.5220), (40.0252, -75.5232)]
-P_SUGAR = [(40.0430, -75.5293), (40.0363, -75.5308), (40.0304, -75.5270), (40.0252, -75.5232), (40.0202, -75.5216), (40.0130, -75.5190), (40.0050, -75.5123),
-           (39.9940, -75.5040), (39.9800, -75.4940)]
-P_WBORO = [PAOLIT, (40.0390, -75.4802), (40.0355, -75.4765), WBORO, (40.0280, -75.4800), (40.0240, -75.4858), (40.0050, -75.4900), (39.9800, -75.4900)]
-
-# ---------------------------------------------------------------- overview (east z8)
-NYC = G("east/new_york", (40.7075, -74.0110)); PHILA = G("east/philadelphia", (39.9500, -75.1450)); PITT = G("east/fort_pitt", (40.4407, -80.0097))
-WMSB = WBURG; YORKT = G("east/yorktown", (37.2379, -76.5081)); RICHM = G("east/richmond", (37.5385, -77.4343)); DETR = G("east/detroit", (42.3290, -83.0450))
-CINC = G("east/fort_washington", (39.0995, -84.5070)); BALTI = (39.2904, -76.6122); LANCA = (40.0379, -76.3055); ALBANY = (42.6526, -73.7562)
-CARLI = (40.2015, -77.1889); BEDF = (40.0187, -78.5039); TRENT = (40.2206, -74.7597); ALEX = (38.8048, -77.0469); FXBG = (38.3032, -77.4605)
-X_NYPH = [NYC, (40.7300, -74.1700), (40.4900, -74.4500), TRENT, PHILA]
-X_FORBES = [PHILA, PAOLIT, LANCA, CARLI, BEDF, (40.2434, -79.2370), PITT]
-X_KINGS = [PHILA, (39.7400, -75.5500), (39.5000, -76.0000), BALTI, ALEX, FXBG, RICHM, (37.4000, -77.0500), WMSB, YORKT]
-X_POST = [NYC, TARRY, PEEK, (41.7000, -73.9300), (42.2500, -73.7900), ALBANY]
+# ---------------------------------------------------------------- lines (TIGER, routed: tools/geo_lines_st.py)
+L_MTPK = GL("rich/mechanicsville_turnpike", [(37.5510, -77.4132), MECH])
+L_NINE = GL("rich/nine_mile_road", [(37.5304, -77.4168), SEVENP])
+L_WBRD = GL("rich/williamsburg_road", [(37.5261, -77.4097), SEVENP, BOTTOMS])
+L_CCRD = GL("rich/charles_city_road", [(37.5172, -77.3883), (37.4539, -77.1986)])
+L_DARBY = GL("rich/darbytown_road", [(37.5145, -77.3966), (37.4557, -77.3070)])
+L_RRYR = GL("rich/rr_york_river", [(37.5269, -77.4210), FAIROAKS, SAVAGE, TUNST, WHOUSE, WPOINT])
+L_BROOK = GL("ride/brook_turnpike", [(37.5528, -77.4411), YTAV, ASHL])
+L_ASHHAN = GL("ride/ashland_hanover", [ASHL, HANCH])
+L_STUDLEY = GL("ride/studley_road", [(37.6719, -77.3365), HAWS, OLDCH])
+L_OLDCH = GL("ride/old_church_road", [MECH, OLDCH])
+L_OCTUN = GL("ride/old_church_tunstall", [OLDCH, TUNST])
+L_NKENT = GL("ride/new_kent_route", [TUNST, TALLEY])
+L_CTHSE = GL("ride/courthouse_road", [TALLEY, PFORGE, FORGE, CCCH])
+L_RIVER = GL("ride/river_road", [CCCH, (37.4300, -77.3200), (37.5261, -77.4097)])
+L_RFP = GL("ride/rr_rfp", [(37.5546, -77.4417), ASHL, (37.8625, -77.4629)])
+L_VC = [(37.5480, -77.4240), (37.5620, -77.4180), (37.5780, -77.4130)] + GL("ride/rr_vc", [(37.5945, -77.4081), (37.6760, -77.3960), (37.7816, -77.4076)])
+L_PWB = GL("penwide/williamsburg_road", [(37.5261, -77.4097), BOTTOMS, NKENT, WBURG, YORKT])
+L_YHAM = GL("penwide/yorktown_hampton", [YORKT, BETHEL, HAMPT, FTMON])
+L_RRPET = GL("penwide/rr_petersburg", [(37.5300, -77.4315), PETE])
+# roads + tracks that start at the edge of modern downtown: run them on into the 1862 town centre (no dead ends at Richmond)
+_RC = lambda line: [RICH] + line if _d(line[0], RICH) < 0.05 else line + [RICH] if _d(line[-1], RICH) < 0.05 else line
+L_MTPK, L_NINE, L_WBRD, L_CCRD, L_DARBY, L_BROOK, L_RIVER, L_PWB = map(_RC, (L_MTPK, L_NINE, L_WBRD, L_CCRD, L_DARBY, L_BROOK, L_RIVER, L_PWB))
+L_RRYR, L_RFP, L_RRPET = map(_RC, (L_RRYR, L_RFP, L_RRPET)); L_VC = [RICH] + L_VC
+# the Hanover CH - Studley Road link (US 301 south to the Studley Road fork; the routed Studley line starts at the fork)
+L_HANSTUD = [HANCH, (37.7480, -77.3660), (37.7200, -77.3600), (37.6950, -77.3480), L_STUDLEY[0]]
+# Chancellorsville
+C_PIKE = [(38.3270, -77.7600)] + GL("chanc/turnpike", [(38.3223, -77.7333), WCHURCH, DOWDALL, CHANC, ZOAN, (38.2961, -77.5052)])   # W: on to Wilderness Tavern (off the map edge)
+C_PLANKSW = [NEAR(C_PIKE, (38.3110, -77.6640))] + GL("chanc/plank_sw", [(38.3101, -77.6650), (38.2796, -77.7397)]) + [(38.2740, -77.7550)]   # on SW to Parker's Store (off the map edge)
+C_PLANKE = GL("chanc/plank_east", [(38.3075, -77.6325), (38.2860, -77.5914)])
+C_PLANKE = C_PLANKE + [(38.2880, -77.5820), NEAR(C_PIKE, (38.2910, -77.5650))]      # rejoins the Turnpike just E of Zoan Church (LOW)
+C_ELYS = GL("chanc/elys_ford_road", [CHANC, BULLOCK, ELYS]) + [(38.3700, -77.6900), (38.3800, -77.6950)]   # through Ely's Ford over the Rapidan, on N (off the map edge)
+C_USFORD = GL("chanc/us_ford_road", [BULLOCK, (38.3427, -77.6252)]) + [USFORD]
+C_FURNACE = GL("chanc/furnace_road", [(38.2860, -77.5914), FURNACE, (38.2717, -77.6780)])
+C_FURNACE = C_FURNACE + [(38.2640, -77.6950), (38.2560, -77.7100)]                  # Jackson Trail on SW to the Brock Road (off the map edge)
+C_HAZEL = GL("chanc/hazel_grove_lane", [FURNACE, HAZEL, FAIRV])
+C_MINE = GL("chanc/mine_road", [(38.2964, -77.6005), (38.3265, -77.5639)]) + [(38.3420, -77.5380), (38.3600, -77.5000)]   # on NE to Banks' / US Ford roads (LOW)
+# Brandy Station
+B_RR = GL("brandy/rr_oa", [CULP, BSTA, RAPSTA, (38.5758, -77.7576)])
+B_RR = [(38.4400, -78.0500), (38.4560, -78.0150)] + B_RR                            # on SW toward Orange (off the map edge)
+B_CULP = GL("brandy/culpeper_road", [CULP, BSTA, RAPSTA])
+B_BEV = GL("brandy/beverly_ford_road", [BSTA, FLEET, STJAMES, (38.5374, -77.8522)]) + [BEVFORD]
+B_KELLY = GL("brandy/kellys_ford_road", [BSTA, KELLY])
+B_STEV = [BSTA, (38.4930, -77.8950), (38.4800, -77.8940), (38.4640, -77.8960), STEV]   # Brandy Station - Stevensburg (LOW: the routed TIGER line detours via Culpeper)
+B_STCU = [CULP] + CUT(GL("brandy/stevensburg_culpeper", [CULP, STEV]), CULP, STEV)[1:-1] + [STEV]
+B_STKE = [STEV, (38.4500, -77.8700), (38.4580, -77.8350), (38.4680, -77.8050), KELLY]   # Stevensburg - Kelly's Ford (LOW, Gregg's road 9 Jun)
+B_WELF = [STJAMES, (38.5330, -77.8800), (38.5480, -77.8900), (38.5650, -77.8950), (38.5900, -77.9000), (38.6200, -77.9100)]   # St. James Church - Welford's Ford on the Hazel (LOW)
+B_EAST = [RAPSTA, (38.5500, -77.7900), (38.5700, -77.7600), (38.6000, -77.7300), (38.6200, -77.7100)]       # on NE to Bealeton / Warrenton Junction (beside the railroad)
 
 W2 = lambda f, p: dict(forest=f, patches=p)
-BOX = lambda c, dla, dlo: (c[0] - dla, c[0] + dla, c[1] - dlo, c[1] + dlo)
+_R = lambda names, box: [(n, w, box) for n, w in names]
 MAPS = {
-    "hwide": dict(
+    "penwide": dict(
         s=0.8, ferry_scale=1.5, roads_k=1.4, label_k=1.1, meander_k=0.3,
-        water=dict(blur=3.0, pier=2, chan=3, island=1500, lake=20000, nosea=True), area_min=0.3,
-        nhd=["Hudson River", "Croton River", "Popolopen Creek", "Minisceongo Creek", "Peekskill Hollow Creek"],
-        rivers=[("Croton River", 2.0, (41.17, 41.224, -73.90, -73.855)), ("Popolopen Creek", 1.4, (41.30, 41.36, -74.06, -73.98)),
-                ("Minisceongo Creek", 1.3, (41.18, 41.24, -74.06, -73.97)), ("Peekskill Hollow Creek", 1.3, (41.27, 41.40, -73.93, -73.80))],
-        ponds=_areas("hwide", drop=("New Croton", "Croton Falls", "Cross River", "Titicus", "Muscoot", "Amawalk", "Candlewood", "Playland")),
-        creeks=0, swamp=None,
-        towns={"peekskill": ("Peekskill", *PEEK, 12, True, "E", 1764), "haverstraw": ("Haverstraw", *HAVER, 9, True, "W", 1777), "tarrytown": ("Tarrytown", *TARRY, 10, True, "E", 1779)},
-        roads=[("west", H_WEST), ("post", H_POST), ("ferry_w", H_FERRY_W), ("ferry_e", H_FERRY_E)],
-        rails=[], ferries=[("kings_ferry", SP_LAND, VP_LAND)], mounds=[], keep=[], w_args=W2(0.14, 14),
-        relief=[[(41.4450, -74.0900), (41.4450, -73.9300), (41.3900, -73.9050), (41.3200, -73.9000), (41.2850, -73.9400), (41.2600, -73.9900), (41.2500, -74.0600), (41.2900, -74.1000)]],   # the Hudson Highlands
+        water=dict(blur=3.0, pier=2, chan=3, island=1500, lake=20000, nosea=True), area_min=0.4,
+        nhd=["James River", "York River", "Pamunkey River", "Mattaponi River", "Chickahominy River", "Appomattox River", "Warwick River", "Poquoson River", "Back River"],
+        rivers=_R([("Pamunkey River", 2.4), ("Mattaponi River", 2.0), ("Chickahominy River", 2.2), ("Appomattox River", 2.0), ("James River", 3.2)], (36.8, 38.0, -78.2, -75.8)),
+        ponds=_areas("penwide", drop=NOLAKE),
+        creeks=0, swamp=dict(on=["Chickahominy River"], hand=3.0, dist=1500, close=4),   # the Chickahominy swamp, as on rich (the dive lands there)
+        towns={"richmond": ("Richmond", *RICH, 20, True, "W", 1737), "williamsburg": ("Williamsburg", *WBURG, 12, True, "N", 1699),
+               "yorktown": ("Yorktown", *YORKT, 9, True, "S", 1691), "petersburg": ("Petersburg", *PETE, 16, True, "W", 1748),
+               "west_point": ("West Point", *WPOINT, 6, False, "", 1691), "hanover_ch": ("Hanover Court House", *HANCH, 5, False, "", 1735),
+               "new_kent_ch": ("New Kent Court House", *NKENT, 4, False, "", 1691)},
+        roads=[("williamsburg", L_PWB), ("yorktown_hampton", L_YHAM), ("mech_turnpike", L_MTPK), ("hanover_mech", [MECH, (37.6500, -77.3650), (37.7100, -77.3600), HANCH]),
+               ("brook", L_BROOK), ("ashland_hanover", L_ASHHAN), ("old_church", L_OLDCH), ("old_church_tunstall", L_OCTUN), ("new_kent", L_NKENT),
+               ("courthouse", L_CTHSE), ("river", L_RIVER), ("nine_mile", L_NINE)],
+        rails=[("ryr", L_RRYR, "rail"), ("rfp", L_RFP, "rail"), ("vc", L_VC, "rail"), ("rpet", L_RRPET, "rail")],
+        ferries=[], relief=[], mounds=[], keep=[], w_args=W2(0.10, 12),
     ),
-    "stony": dict(
+    "rich": dict(
         s=1.6, ferry_scale=2.2, label_k=1.0, relief_ex=4.0,
         water=dict(blur=6.0, pier=4, chan=4, island=3000, lake=40000, nosea=True), area_min=0.02,
-        nhd=["Cedar Pond Brook", "Minisceongo Creek"],
-        rivers=[("Cedar Pond Brook", 2.2, (41.22, 41.27, -74.05, -73.97)), ("Minisceongo Creek", 2.2, (41.20, 41.24, -74.05, -73.96))],
-        ponds=_areas("stony") + [MARSH_S, MARSH_N],
-        creeks=0, swamp=None, towns={},
-        roads=[("west", S_WEST), ("spring", S_SPRING), ("point", S_POINT), ("verp", S_VERP)],
-        rails=[], ferries=[("kings_ferry", SP_LAND, VP_LAND)],
-        relief=[[(41.2448, -73.9790), (41.2452, -73.9700), (41.2425, -73.9672), (41.2385, -73.9690), (41.2378, -73.9770)],   # the Stony Point knoll
-                [(41.2700, -74.0500), (41.2700, -73.9880), (41.2560, -73.9860), (41.2470, -73.9950), (41.2330, -74.0050), (41.2250, -74.0500)]], mounds=[],   # Buckberg / the Highland foothills W
-        keep=[(*FORT, 260), (*FTLAF, 220), (*CAUSE, 120)], w_args=W2(0.16, 18),
+        nhd=["Chickahominy River", "Beaverdam Creek", "Upham Brook", "White Oak Swamp", "Gillies Creek", "Powhite Creek", "Boatswain Creek", "Almond Creek", "Stony Run"],
+        rivers=_R([("Chickahominy River", 3.4), ("Beaverdam Creek", 2.2), ("Upham Brook", 2.0), ("White Oak Swamp", 2.4), ("Gillies Creek", 1.8), ("Powhite Creek", 1.8),
+                   ("Boatswain Creek", 1.8), ("Almond Creek", 1.6), ("Stony Run", 1.6)], (37.45, 37.68, -77.55, -77.15)),
+        ponds=_areas("rich", drop=NOLAKE),
+        creeks=0, swamp=dict(on=["Chickahominy River", "White Oak Swamp"], hand=3.0, dist=1300, close=8),
+        towns={"richmond": ("Richmond", *RICH, 110, True, "E", 1737), "mechanicsville": ("Mechanicsville", *MECH, 6, False, "", 1840)},
+        roads=[("mech_turnpike", L_MTPK), ("nine_mile", L_NINE), ("williamsburg", L_WBRD), ("charles_city", L_CCRD), ("darbytown", L_DARBY),
+               ("old_church", L_OLDCH), ("cold_harbor", [MECH, (37.5980, -77.3550), (37.5900, -77.3300), GMILL, (37.5850, -77.2700), (37.5880, -77.2400), (37.5900, -77.2200)]),
+               ("brook", L_BROOK), ("river", L_RIVER), ("new_bridge", [NEAR(L_NINE, (37.5500, -77.3350)), (37.5600, -77.3220), (37.5750, -77.3080), GMILL])],
+        rails=[("ryr", L_RRYR, "rail"), ("rfp", L_RFP, "rail"), ("vc", L_VC, "rail"), ("rpet", L_RRPET, "rail")],
+        ferries=[], relief=[], mounds=[], keep=[(*RICH, 1400), (*MECH, 300), (*WATT, 350), (*SEVENP, 350)], w_args=W2(0.22, 16),
     ),
-    "green": dict(
-        s=1.6, ferry_scale=2.2, label_k=1.0, relief_ex=4.0,
-        water=dict(blur=6.0, pier=4, chan=4, island=3000, lake=40000),
-        nhd=["Powhatan Creek", "College Creek", "Back River", "Mill Creek", "Grays Creek"],
-        rivers=[("Powhatan Creek", 2.4, (37.20, 37.29, -76.84, -76.76)), ("College Creek", 2.2, (37.20, 37.29, -76.74, -76.66)), ("Back River", 2.6, (37.19, 37.23, -76.80, -76.73)),
-                ("Mill Creek", 1.8, (37.22, 37.27, -76.80, -76.74)), ("Grays Creek", 2.2, (37.15, 37.19, -76.84, -76.78))],
-        creeks=0, swamp=None,
-        towns={"williamsburg": ("Williamsburg", *WBURG, 20, True, "S", 1699)},
-        roads=[("james", G_JAMES), ("cause", G_CAUSE), ("north", G_NORTH), ("west", G_WEST), ("rt5", G_RT5), ("york", G_YORK), ("rich", G_RICH), ("surry", G_SURRY)],
-        rails=[], ferries=[("jamestown_cobham", FERRY_N, COBHAM)], relief=[], mounds=[],
-        keep=[(*GSPR, 450), (*WBURG, 700), (*JTOWN, 350)], w_args=W2(0.20, 16),
+    "ride": dict(
+        s=1.2, ferry_scale=1.8, roads_k=1.2, label_k=1.05, meander_k=0.5, relief_ex=3.0,
+        water=dict(blur=4.0, pier=3, chan=3, island=2000, lake=30000, nosea=True), area_min=0.1,
+        nhd=["Chickahominy River", "Pamunkey River", "James River", "Totopotomoy Creek", "Matadequin Creek", "Black Creek", "Beaverdam Creek", "Crump Creek",
+             "Upham Brook", "White Oak Swamp", "Chickahominy River", "Diascund Creek", "Herring Creek"],
+        rivers=_R([("Chickahominy River", 3.0), ("Pamunkey River", 3.4), ("Totopotomoy Creek", 2.0), ("Matadequin Creek", 1.6), ("Black Creek", 1.6), ("Beaverdam Creek", 1.4),
+                   ("Crump Creek", 1.4), ("Upham Brook", 1.4), ("White Oak Swamp", 1.8), ("Diascund Creek", 1.4), ("Herring Creek", 1.4)], (37.30, 37.82, -77.75, -76.65)),
+        ponds=_areas("ride", drop=NOLAKE),
+        creeks=0, swamp=dict(on=["Chickahominy River", "White Oak Swamp"], hand=3.0, dist=1500, close=6),
+        towns={"richmond": ("Richmond", *RICH, 40, True, "W", 1737), "ashland": ("Ashland", *ASHL, 8, True, "W", 1858),
+               "hanover_ch": ("Hanover Court House", *HANCH, 5, False, "", 1735), "mechanicsville": ("Mechanicsville", *MECH, 5, False, "", 1840),
+               "old_church": ("Old Church", *OLDCH, 4, False, "", 1720), "talleysville": ("Talleysville", *TALLEY, 4, False, "", 1800),
+               "charles_city_ch": ("Charles City Court House", *CCCH, 4, False, "", 1730), "new_kent_ch": ("New Kent Court House", *NKENT, 4, False, "", 1691),
+               "white_house": ("White House", *WHOUSE, 4, False, "", 1700)},
+        roads=[("brook", L_BROOK), ("ashland_hanover", L_ASHHAN), ("hanover_studley", L_HANSTUD), ("studley", L_STUDLEY), ("old_church", L_OLDCH),
+               ("old_church_tunstall", L_OCTUN), ("new_kent", L_NKENT), ("courthouse", L_CTHSE), ("river", L_RIVER), ("mech_turnpike", L_MTPK),
+               ("hanover_mech", [MECH, (37.6500, -77.3650), (37.7100, -77.3600), HANCH]), ("nine_mile", L_NINE), ("williamsburg", L_PWB),
+               ("white_house", [L_NKENT[0], (37.5900, -77.0700), (37.5800, -77.0450), WHOUSE])],
+        rails=[("ryr", L_RRYR, "rail"), ("rfp", L_RFP, "rail"), ("vc", L_VC, "rail")],
+        ferries=[], relief=[], mounds=[], keep=[(*RICH, 1500), (*OLDCH, 300), (*HANCH, 300), (*TUNST, 300), (*WHOUSE, 500)], w_args=W2(0.22, 14),
     ),
-    "maumee": dict(
-        s=1.6, ferry_scale=2.2, label_k=1.0, relief_ex=5.0,
-        water=dict(blur=6.0, pier=4, chan=4, island=3000, lake=40000, nosea=True), area_min=0.02,
-        nhd=["Maumee River", "Grassy Creek", "Swan Creek", "Granger Ditch"],
-        rivers=[("Grassy Creek", 1.8, (41.48, 41.58, -83.80, -83.58)), ("Swan Creek", 2.0, (41.48, 41.60, -83.80, -83.58))],
-        ponds=_areas("maumee", drop=("Quarry", "Lake")),
-        creeks=0, swamp=None, towns={},
-        roads=[("trace", M_TRACE)],
-        rails=[], ferries=[], relief=[[(41.5480, -83.7010), (41.5470, -83.6890), (41.5420, -83.6880), (41.5400, -83.6990)]], mounds=[],
-        keep=[(*MIAMIS, 260)], w_args=W2(0.34, 10),
-    ),
-    "paoli": dict(
+    "chanc": dict(
         s=1.6, ferry_scale=2.2, label_k=1.0, relief_ex=3.0,
         water=dict(blur=6.0, pier=4, chan=4, island=3000, lake=40000, nosea=True),
-        nhd=["Valley Creek", "Little Valley Creek", "Crum Creek", "Ridley Creek", "Darby Creek"],
-        rivers=[("Valley Creek", 2.2, (39.97, 40.10, -75.64, -75.38)), ("Little Valley Creek", 1.6, (39.97, 40.10, -75.64, -75.38)), ("Crum Creek", 1.8, (39.97, 40.10, -75.64, -75.38)),
-                ("Ridley Creek", 1.8, (39.97, 40.10, -75.64, -75.38)), ("Darby Creek", 1.6, (39.97, 40.10, -75.64, -75.38))],
-        creeks=0, swamp=None, towns={},
-        roads=[("lancaster", P_LANC), ("swedesford", P_SWEDE), ("longford", P_LONGFORD), ("camp", P_CAMP), ("sugartown", P_SUGAR), ("wboro", P_WBORO)],
-        rails=[], ferries=[], relief=[], mounds=[], keep=[(*WARREN, 180), (*PAOLIT, 180), (*WBORO, 220)], w_args=W2(0.18, 16),
-    ),
-    "east": dict(
-        s=0.8, ferry_scale=1.5, roads_k=1.4, label_k=1.1, meander_k=0.3,
-        water=dict(blur=2.0, pier=1, chan=2, island=800, lake=8000), ponds=_lakes(),
-        wet=[(3.0, [(37.4138, -79.1423), (37.6000, -78.8500), (37.7800, -78.5000), (37.7500, -78.1600), (37.6500, -77.8500), (37.5500, -77.5000), RICHM, (37.4500, -77.3900), (37.3700, -77.3600), (37.3100, -77.2700), (37.3100, -77.1500), (37.2600, -77.0000), (37.2100, -76.7800),
-                    (37.1500, -76.6800), (37.0500, -76.5500), (36.9800, -76.4300), (36.9500, -76.3300)])],   # the James, Lynchburg - Richmond - Hampton Roads (TIGER has only broken bits, NE 10m none; hand line on the river)
-        nhd=["Hudson River", "Mohawk River", "Delaware River", "Schuylkill River", "Susquehanna River", "West Branch Susquehanna River", "Juniata River",
-             "Potomac River", "Shenandoah River", "Ohio River", "Allegheny River", "Monongahela River", "Muskingum River", "Scioto River",
-             "Great Miami River", "Little Miami River", "Maumee River", "Auglaize River", "Wabash River", "Sandusky River"],
-        rivers=[(r, w, (35.0, 44.5, -88.0, -70.0)) for r, w in (("Hudson River", 3.2), ("Mohawk River", 2.0), ("Delaware River", 3.0), ("Schuylkill River", 1.8),
-                ("Susquehanna River", 3.2), ("West Branch Susquehanna River", 2.2), ("Juniata River", 1.8), ("Potomac River", 3.0), ("Shenandoah River", 1.8),
-                ("Ohio River", 3.6), ("Allegheny River", 2.6), ("Monongahela River", 2.4), ("Muskingum River", 2.0), ("Scioto River", 2.0),
-                ("Great Miami River", 2.0), ("Little Miami River", 1.6), ("Maumee River", 2.4), ("Auglaize River", 1.8), ("Wabash River", 2.2), ("Sandusky River", 1.6))],
+        nhd=["Rappahannock River", "Rapidan River", "Wilderness Run"],   # Hunting Run / Motts Run / Lewis Run dropped: their TIGER lines trace the modern reservoirs
+        rivers=_R([("Rappahannock River", 7.0), ("Rapidan River", 5.5), ("Wilderness Run", 2.0)], (38.22, 38.42, -77.80, -77.45)),
+        ponds=_areas("chanc", only=("Rappahannock", "Rapidan")), area_min=0.02,
         creeks=0, swamp=None,
-        towns={"new_york": ("New York", *NYC, 30, True, "E", 1625), "philadelphia": ("Philadelphia", *PHILA, 30, True, "S", 1682),
-               "pittsburgh": ("Pittsburgh", *PITT, 16, True, "S", 1758), "detroit": ("Detroit", *DETR, 14, True, "N", 1701),
-               "williamsburg": ("Williamsburg", *WMSB, 12, False, "", 1699), "richmond": ("Richmond", *RICHM, 12, False, "", 1737),
-               "baltimore": ("Baltimore", *BALTI, 16, False, "", 1729), "lancaster": ("Lancaster", *LANCA, 10, False, "", 1730), "albany": ("Albany", *ALBANY, 12, False, "", 1686),
-               "yorktown": ("Yorktown", *YORKT, 8, False, "", 1691)},
-        roads=[("nyph", X_NYPH), ("forbes", X_FORBES), ("kings", X_KINGS), ("post", X_POST)],
-        rails=[], ferries=[], relief=[], mounds=[], keep=[], w_args=W2(0.08, 10),
+        towns={"chancellorsville": ("Chancellorsville", *CHANC, 6, False, "", 1816), "wilderness_church": ("Wilderness Church", *WCHURCH, 4, False, "", 1853),
+               "dowdall": ("Dowdall's Tavern", *DOWDALL, 4, False, "", 1820), "fairview": ("Fairview", *FAIRV, 4, False, "", 1830), "bullock": ("Bullock house", *BULLOCK, 4, False, "", 1830),
+               "hazel_grove": ("Hazel Grove", *HAZEL, 4, False, "", 1830), "furnace": ("Catharine Furnace", *FURNACE, 5, False, "", 1837)},
+        roads=[("turnpike", C_PIKE), ("plank_sw", C_PLANKSW), ("plank_east", C_PLANKE), ("elys", C_ELYS), ("usford", C_USFORD), ("furnace", C_FURNACE),
+               ("hazel", C_HAZEL), ("mine", C_MINE)],
+        rails=[], ferries=[], relief=[], mounds=[],
+        keep=[(*CHANC, 450), (*FAIRV, 380), (*HAZEL, 420), (*WCHURCH, 380), (*DOWDALL, 350), (*BULLOCK, 260), (*FURNACE, 220), (38.3120, -77.6800, 300)],   # the clearings (Talley / Hawkins farms W of the church)
+        w_args=W2(0.90, 8),
+    ),
+    "brandy": dict(
+        s=1.6, ferry_scale=2.2, label_k=1.0, relief_ex=3.0,
+        water=dict(blur=5.0, pier=4, chan=4, island=3000, lake=40000, nosea=True),
+        nhd=["Rappahannock River", "Hazel River", "Mountain Run", "Muddy Run", "Flat Run", "Jonas Run", "Ruffans Run", "Marsh Run", "Elkrun Creek"],
+        rivers=_R([("Rappahannock River", 6.0), ("Hazel River", 4.2), ("Mountain Run", 2.6), ("Muddy Run", 1.8), ("Flat Run", 1.6), ("Jonas Run", 1.6), ("Ruffans Run", 1.4),
+                   ("Marsh Run", 1.6)], (38.36, 38.66, -78.20, -77.55)),
+        ponds=_areas("brandy", only=("Rappahannock", "Rapidan", "Hazel")), area_min=0.02,
+        creeks=0, swamp=None,
+        towns={"culpeper": ("Culpeper", *CULP, 18, True, "S", 1759), "brandy_station": ("Brandy Station", *BSTA, 7, False, "", 1854),
+               "stevensburg": ("Stevensburg", *STEV, 6, False, "", 1782), "rapsta": ("Rappahannock Station", *RAPSTA, 5, False, "", 1853),
+               "st_james": ("St. James Church", *STJAMES, 4, False, "", 1840), "fleetwood": ("Fleetwood", *FLEET, 4, False, "", 1840)},
+        roads=[("culpeper", B_CULP), ("beverly", B_BEV), ("kelly", B_KELLY), ("stevensburg", B_STEV), ("stev_culp", B_STCU), ("stev_kelly", B_STKE),
+               ("welford", B_WELF), ("east", B_EAST)],
+        rails=[("oa", B_RR, "rail")],
+        ferries=[], relief=[], mounds=[], keep=[(*BSTA, 400), (*FLEET, 600), (*STJAMES, 500), (*CULP, 800), (*STEV, 300)], w_args=W2(0.12, 14),
     ),
 }
+# ---------------------------------------------------------------- overview (east z8)
+DC = G("east/washington", (38.8951, -77.0364)); FXB = G("east/fredericksburg", (38.3032, -77.4605)); ROCKV = G("east/rockville", (39.0840, -77.1528))
+HANPA = G("east/hanover_pa", (39.8005, -76.9833)); CARL = G("east/carlisle", (40.2015, -77.1889)); GBURG = G("east/gettysburg", (39.8308, -77.2313))
+HARR = G("east/harrisburg", (40.2663, -76.8861)); BALT = G("east/baltimore", (39.2904, -76.6122)); ALEX = G("east/alexandria", (38.8048, -77.0469))
+MJCT = G("east/manassas_junction", (38.7509, -77.4753)); GORD = G("east/gordonsville", (38.1368, -78.1894)); HJCT = G("east/hanover_junction", (37.8601, -77.4641))
+FRED = G("east/frederick", (39.4143, -77.4105)); CHAMB = G("east/chambersburg", (39.9376, -77.6611)); YORKPA = G("east/york_pa", (39.9625, -76.7277))
+LEES = G("east/leesburg", (39.1157, -77.5636)); WINCH = G("east/winchester", (39.1852, -78.1652)); HAGER = G("east/hagerstown", (39.6418, -77.7200))
+WESTM = G("east/westminster", (39.5754, -76.9958)); DOVER = G("east/dover_pa", (40.0018, -76.8502))
+X_DCRICH = [ALEX, (38.6000, -77.3000), FXB, (38.0500, -77.4300), HJCT, ASHL, RICH]
+X_PIKE = [RICH, WBURG, YORKT, HAMPT, FTMON]
+X_CULP = [DC, ALEX, (38.8000, -77.2500), MJCT, (38.6500, -77.6500), RAPSTA, CULP, (38.3000, -78.0800), GORD, (38.0293, -78.4767)]
+X_FXCU = [FXB, CHANC, (38.4000, -77.8000), CULP]
+X_GBDC = [GBURG, (39.6000, -77.3000), FRED, ROCKV, DC]
+X_ROCKH = [ROCKV, (39.3500, -77.0000), WESTM, HANPA, DOVER, CARL]   # Stuart's ride Jun-Jul 1863 (Rockville - Westminster - Hanover - Dover - Carlisle)
+X_HARR = [CARL, HARR, YORKPA, HANPA]
+X_BALTDC = [BALT, (39.0500, -76.8500), DC]
+X_WINCH = [WINCH, LEES, DC]
+X_VALLEY = [HARR, CARL, CHAMB, HAGER, WINCH, (38.6000, -78.6000), (38.1496, -79.0726)]   # to Staunton
+X_CHAMB = [CHAMB, GBURG, HANPA, YORKPA, (40.0000, -76.5000), (40.0379, -76.3055)]   # to Lancaster
+X_RR_OA = [ALEX, MJCT, (38.6000, -77.7300), RAPSTA, BSTA, CULP, (38.3000, -78.0800), GORD]
+X_RR_RFP = [(38.7700, -77.1000), (38.6000, -77.3000), FXB, (38.0500, -77.4500), HJCT, ASHL, RICH]
+X_RR_VC = [RICH, (37.7000, -77.4000), HJCT, (37.9500, -77.8000), GORD, (38.0293, -78.4767)]
+X_RR_RYR = [RICH, TUNST, WHOUSE, WPOINT]
+X_RR_BO = [BALT, (39.3000, -76.9000), (39.3800, -77.2600), FRED, (39.3200, -77.7300), (39.4600, -77.9600), (39.6500, -78.7600)]
+X_RR_NC = [BALT, (39.6000, -76.6700), YORKPA, HARR]
+MAPS["east"] = dict(
+    s=0.8, ferry_scale=1.5, roads_k=1.4, label_k=1.1, meander_k=0.3,
+    water=dict(blur=2.0, pier=1, chan=2, island=800, lake=8000),
+    nhd=["Potomac River", "James River", "Rappahannock River", "Rapidan River", "Shenandoah River", "North Fork Shenandoah River", "South Fork Shenandoah River",
+         "Susquehanna River", "Juniata River", "Pamunkey River", "Mattaponi River", "York River", "Appomattox River", "Monocacy River", "Patuxent River", "North Anna River"],
+    rivers=[(r, w, (34.0, 43.0, -86.0, -69.0)) for r, w in (("Potomac River", 3.0), ("James River", 3.0), ("Rappahannock River", 2.2), ("Rapidan River", 1.5),
+            ("Shenandoah River", 2.0), ("North Fork Shenandoah River", 1.6), ("South Fork Shenandoah River", 1.6), ("Susquehanna River", 3.2), ("Juniata River", 1.8),
+            ("Pamunkey River", 1.6), ("Mattaponi River", 1.5), ("York River", 3.0), ("Appomattox River", 1.8), ("Monocacy River", 1.5), ("Patuxent River", 1.6), ("North Anna River", 1.4))],
+    creeks=0, swamp=None,
+    towns={"washington": ("Washington", *DC, 16, True, "N", 1790), "richmond": ("Richmond", *RICH, 14, True, "E", 1737), "baltimore": ("Baltimore", *BALT, 12, False, "", 1729),
+           "fredericksburg": ("Fredericksburg", *FXB, 6, False, "", 1728), "harrisburg": ("Harrisburg", *HARR, 8, True, "E", 1791), "gettysburg": ("Gettysburg", *GBURG, 5, False, "", 1786),
+           "culpeper": ("Culpeper", *CULP, 4, False, "", 1759), "frederick": ("Frederick", *FRED, 5, False, "", 1745), "petersburg": ("Petersburg", *PETE, 6, False, "", 1748),
+           "winchester": ("Winchester", *WINCH, 5, False, "", 1744), "carlisle": ("Carlisle", *CARL, 4, False, "", 1751), "hanover_pa": ("Hanover", *HANPA, 4, False, "", 1763),
+           "york_pa": ("York", *YORKPA, 5, False, "", 1741), "alexandria": ("Alexandria", *ALEX, 4, False, "", 1749), "rockville": ("Rockville", *ROCKV, 3, False, "", 1801),
+           "chambersburg": ("Chambersburg", *CHAMB, 4, False, "", 1764), "hagerstown": ("Hagerstown", *HAGER, 4, False, "", 1762), "williamsburg": ("Williamsburg", *WBURG, 4, False, "", 1699),
+           "staunton": ("Staunton", 38.1496, -79.0726, 4, False, "", 1747), "charlottesville": ("Charlottesville", 38.0293, -78.4767, 4, False, "", 1762),
+           "lancaster": ("Lancaster", 40.0379, -76.3055, 4, False, "", 1730)},
+    roads=[("dcrich", X_DCRICH), ("pike", X_PIKE), ("culpeper", X_CULP), ("fxcu", X_FXCU), ("gbdc", X_GBDC), ("rockh", X_ROCKH), ("harr", X_HARR), ("baltdc", X_BALTDC),
+           ("winch", X_WINCH), ("valley", X_VALLEY), ("chamb", X_CHAMB)],
+    rails=[("oa", X_RR_OA, "rail"), ("rfp", X_RR_RFP, "rail"), ("vc", X_RR_VC, "rail"), ("ryr", X_RR_RYR, "rail"), ("bo", X_RR_BO, "rail"), ("nc", X_RR_NC, "rail"),
+           ("rpet", [RICH, PETE], "rail")],
+    ferries=[], relief=[], mounds=[], keep=[], w_args=W2(0.08, 10),
+)
 
 PLACES = {
-    # Hudson / Stony Point (1779)
-    "stony_point": FORT, "stony_fort": FORT, "kings_ferry_w": SP_LAND, "kings_ferry_e": VP_LAND, "verplanck": G("stony/verplanck_point", (41.2496, -73.9654)),
-    "fort_lafayette": FTLAF, "springsteel": SPRING, "marsh_causeway": CAUSE, "south_beach": SOUTHB, "north_side": NORTHB,
-    "abatis_outer": G("stony/abatis_outer_mid", (41.2410, -73.9768)), "abatis_inner": G("stony/abatis_inner_mid", (41.2413, -73.9742)),
-    "vulture": G("stony/vulture_anchorage", (41.2370, -73.9650)), "west_point": WESTPT, "peekskill": PEEK, "haverstraw": HAVER, "tarrytown": TARRY,
-    "fort_montgomery": FTMONT,
-    # Paoli (1777)
-    "paoli_camp": CAMP, "admiral_warren": WARREN, "paoli_tavern": PAOLIT, "waynesborough": WBORO, "howe_camp": HOWELL,
-    "paoli_monument": G("paoli/paoli_monument", (40.0297, -75.5185)), "swedesford_turn": (40.0549, -75.5199),
-    # Green Spring (1781)
-    "green_spring": GSPR, "causeway_south": (37.2297, -76.7811), "causeway_mid": (37.2407, -76.7901), "jamestown": JTOWN, "jamestown_neck": NECK,
-    "glasshouse_point": GLASS, "cobham": COBHAM, "williamsburg": WBURG, "british_line": G("green/british_line_approx", (37.2245, -76.7865)),
-    "wayne_line": G("green/wayne_line_approx", (37.2320, -76.7835)),
-    # Fallen Timbers (1794)
-    "fallen_timbers": NPSFT, "ft_memorial": MEMOR, "turkey_foot_rock": TURKEY, "presque_isle_hill": PRESQ, "fort_miamis": MIAMIS,
-    "roche_de_boeuf": ROCHE, "fort_deposit": DEPOSIT,
-    "legion_line": G("maumee/legion_line_mid", (41.5480, -83.7030)), "timber_line": G("maumee/timber_belt_mid", (41.5510, -83.6975)),
-    # overview
-    "new_york": NYC, "philadelphia": PHILA, "pittsburgh": PITT, "fort_pitt": PITT, "yorktown": YORKT, "richmond": RICHM, "detroit": DETR,
-    "cincinnati": CINC, "fort_washington": CINC, "baltimore": BALTI, "albany": ALBANY,
-    "fort_recovery": G("east/fort_recovery", (40.4148, -84.7780)), "fort_greene_ville": G("east/fort_greene_ville", (40.1030, -84.6330)),
-    "fort_defiance": G("east/fort_defiance", (41.2890, -84.3590)), "fort_jefferson": G("east/fort_jefferson", (40.0264, -84.6552)),
-    "fort_hamilton": G("east/fort_hamilton", (39.4000, -84.5620)), "kekionga": G("east/kekionga", (41.0830, -85.1320)),
-    "legionville": G("east/legionville", (40.6330, -80.2240)), "presque_isle": G("east/presque_isle_erie", (42.1401, -80.0744)),
-    "stclair_field": G("east/fort_recovery", (40.4148, -84.7780)), "monmouth": G("east/monmouth", (40.2702, -74.3175)),
-    "valley_forge": G("east/valley_forge", (40.0966, -75.4440)), "fallen_timbers_e": NPSFT, "paoli_e": CAMP, "stony_point_e": FORT,
+    # the Peninsula 1862 (penwide)
+    "richmond": RICH, "fort_monroe": FTMON, "yorktown": YORKT, "williamsburg": WBURG, "hanover_ch": HANCH, "white_house": WHOUSE, "west_point": WPOINT,
+    "hampton": HAMPT, "new_kent_ch": NKENT, "malvern_hill": MALV, "harrisons_landing": HARLAND, "gloucester_point": GLOUP, "petersburg": PETE, "jamestown": JTOWN,
+    "big_bethel": BETHEL,
+    # Richmond / the Chickahominy (rich)
+    "mechanicsville": MECH, "beaver_dam_creek": BDAM, "ellersons_mill": ELLER, "seven_pines": SEVENP, "fair_oaks": FAIROAKS, "savage_station": SAVAGE,
+    "watt_house": WATT, "gaines_mill": GMILL, "dabbs_farm": DABBS, "bottoms_bridge": BOTTOMS, "mechanicsville_bridge": MECHBR,
+    # the Ride around McClellan 12-15 Jun 1862 + Yellow Tavern 1864 (ride)
+    "yellow_tavern": YTAV, "ashland": ASHL, "kilbys_station": KILBY, "hawes_shop": HAWS, "old_church": OLDCH, "linneys_corner": LINNEY,
+    "garlicks_landing": GARLICK, "tunstalls_station": TUNST, "talleysville": TALLEY, "providence_forge": PFORGE, "forge_bridge": FORGE,
+    "sycamore_springs": G("ride/sycamore_springs", (37.4200, -77.0700)), "charles_city_ch": CCCH, "totopotomoy_crossing": G("ride/totopotomoy_crossing", (37.6650, -77.2900)),
+    "hanover_junction": HJCT,
+    # Chancellorsville 1-3 May 1863 (chanc)
+    "chancellorsville": CHANC, "fairview": FAIRV, "hazel_grove": HAZEL, "wilderness_church": WCHURCH, "dowdalls_tavern": DOWDALL, "catharine_furnace": FURNACE,
+    "zoan_church": ZOAN, "bullock_house": BULLOCK, "elys_ford": ELYS, "us_ford": USFORD, "jackson_flank_line": G("chanc/jackson_flank_line", (38.3158, -77.6822)),
+    "jackson_wounded": G("chanc/jackson_wounded", (38.3107, -77.6499)), "mclaws_line": G("chanc/mclaws_line", (38.2983, -77.6182)),
+    "slocum_line": G("chanc/slocum_line", (38.3038, -77.6395)), "first_day_site": G("chanc/first_day_site", (38.2985, -77.6053)),
+    # Brandy Station 9 Jun 1863 (brandy)
+    "brandy_station": BSTA, "fleetwood_hill": FLEET, "st_james_church": STJAMES, "beverlys_ford": BEVFORD, "kellys_ford": KELLY, "rappahannock_station": RAPSTA,
+    "stevensburg": STEV, "culpeper": CULP, "yew_ridge": G("brandy/yew_ridge", (38.5400, -77.8720)), "buford_knoll": G("brandy/buford_knoll", (38.5315, -77.8582)),
+    "graffiti_house": G("brandy/graffiti_house", (38.5025, -77.8907)), "hansbrough_ridge": G("brandy/hansbrough_ridge", (38.4550, -77.8800)),
+    "rr_bridge_rappahannock": G("brandy/rr_bridge", (38.5307, -77.8136)),
+    # overview (east)
+    "washington": DC, "fredericksburg": FXB, "rockville": ROCKV, "hanover_pa": HANPA, "carlisle": CARL, "gettysburg": GBURG, "harrisburg": HARR,
+    "baltimore": BALT, "alexandria": ALEX, "manassas_junction": MJCT, "gordonsville": GORD, "frederick": FRED, "chambersburg": CHAMB, "york_pa": YORKPA,
+    "leesburg": LEES, "winchester": WINCH, "hagerstown": HAGER, "westminster": WESTM, "dover_pa": DOVER,
+    "salem_depot": G("east/salem_depot", (38.8630, -77.8590)), "catletts_station": G("east/catletts_station", (38.6475, -77.6110)),
+    "sharpsburg": G("east/sharpsburg", (39.4579, -77.7486)), "harpers_ferry": G("east/harpers_ferry", (39.3254, -77.7389)),
+    "williamsport": G("east/williamsport", (39.6007, -77.8205)),
+    "chancellorsville_e": CHANC, "brandy_station_e": BSTA, "yellow_tavern_e": YTAV, "fort_monroe_e": FTMON,
 }
 _rl = _os.path.join(_D, "river_lines.json")
 RIVER_LINES = {k: [tuple(p) for p in v] for k, v in _json.load(open(_rl)).items()} if _os.path.exists(_rl) else {}

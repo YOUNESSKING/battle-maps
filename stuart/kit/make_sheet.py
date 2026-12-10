@@ -18,7 +18,7 @@ if ref:
         tiles.append((p, f"REFERENCE style-reference-living-map.mp4 at {t} s"))
 cols = 2; w = 955; h = w * 9 // 16; lab = 30; rows = (len(tiles) + 1) // 2
 S = Image.new("RGB", (1920, rows * (h + lab + 10)), (16, 16, 16)); d = ImageDraw.Draw(S)
-try: f = ImageFont.truetype("/home/user/battle-maps/wayne/kit/fonts/eb-garamond-latin-600-normal.ttf", 19)
+try: f = ImageFont.truetype("/home/user/battle-maps/stuart/kit/fonts/eb-garamond-latin-600-normal.ttf", 19)
 except Exception: f = ImageFont.load_default()
 for i, (p, t) in enumerate(tiles):
     x, y = (i % cols) * (w + 10), (i // cols) * (h + lab + 10)

@@ -1,5 +1,5 @@
-"""WAYNE: proof sheets for the six baked basemaps.
-usage (from wayne/): python3 tools/maps_proof.py
+"""STUART: proof sheets for the six baked basemaps.
+usage (from stuart/): python3 tools/maps_proof.py
  -> build/maps_proof.jpg (contact sheet: the six _m wide looks, downscaled, key PLACES dotted + labelled)
  -> build/proof_<map>.jpg (the wide _m look at 1440 px + the close look, a 1440 px crop around the map's key place, both with the key PLACES)"""
 import os, sys
@@ -8,14 +8,16 @@ from PIL import Image, ImageDraw, ImageFont
 from proj import ll2px
 from places import PLACES
 Image.MAX_IMAGE_PIXELS = None
-KEY = {"hwide": ["west_point", "peekskill", "stony_point", "verplanck", "haverstraw", "tarrytown", "fort_montgomery"],
-       "stony": ["stony_fort", "marsh_causeway", "springsteel", "south_beach", "north_side", "kings_ferry_w", "kings_ferry_e", "fort_lafayette", "abatis_outer"],
-       "green": ["green_spring", "causeway_mid", "causeway_south", "british_line", "wayne_line", "jamestown", "cobham", "williamsburg"],
-       "maumee": ["fallen_timbers", "ft_memorial", "presque_isle_hill", "legion_line", "timber_line", "fort_miamis", "fort_deposit", "roche_de_boeuf"],
-       "paoli": ["paoli_camp", "admiral_warren", "paoli_tavern", "waynesborough", "howe_camp", "swedesford_turn"],
-       "east": ["new_york", "west_point", "philadelphia", "paoli_e", "williamsburg", "yorktown", "pittsburgh", "legionville", "fort_washington", "fort_greene_ville",
-                "fort_recovery", "fort_defiance", "fallen_timbers_e", "detroit", "presque_isle", "kekionga"]}
-FOCUS = {"hwide": "stony_point", "stony": "stony_fort", "green": "causeway_mid", "maumee": "fallen_timbers", "paoli": "paoli_camp", "east": "pittsburgh"}
+KEY = {"penwide": ["richmond", "hanover_ch", "mechanicsville", "white_house", "west_point", "williamsburg", "yorktown", "fort_monroe", "hampton", "malvern_hill", "petersburg"],
+       "rich": ["richmond", "mechanicsville", "beaver_dam_creek", "ellersons_mill", "mechanicsville_bridge", "gaines_mill", "watt_house", "seven_pines", "fair_oaks", "savage_station", "dabbs_farm"],
+       "ride": ["richmond", "yellow_tavern", "ashland", "hanover_ch", "hawes_shop", "totopotomoy_crossing", "linneys_corner", "old_church", "garlicks_landing", "tunstalls_station",
+                "white_house", "talleysville", "forge_bridge", "sycamore_springs", "providence_forge", "charles_city_ch", "mechanicsville"],
+       "chanc": ["chancellorsville", "fairview", "hazel_grove", "wilderness_church", "dowdalls_tavern", "catharine_furnace", "zoan_church", "bullock_house", "elys_ford", "us_ford",
+                 "jackson_flank_line", "jackson_wounded"],
+       "brandy": ["brandy_station", "fleetwood_hill", "st_james_church", "beverlys_ford", "kellys_ford", "rappahannock_station", "stevensburg", "culpeper", "yew_ridge", "buford_knoll"],
+       "east": ["richmond", "fredericksburg", "culpeper", "washington", "rockville", "westminster", "hanover_pa", "dover_pa", "carlisle", "gettysburg", "harrisburg",
+                "chancellorsville_e", "yellow_tavern_e", "fort_monroe_e", "salem_depot", "baltimore"]}
+FOCUS = {"penwide": "richmond", "rich": "beaver_dam_creek", "ride": "old_church", "chanc": "hazel_grove", "brandy": "fleetwood_hill", "east": "washington"}
 F = ImageFont.truetype("tools/cinzel-600.ttf", 18); FS = ImageFont.truetype("tools/cinzel-600.ttf", 13)
 def dots(im, m, k, off=(0, 0), fnt=FS):
     d = ImageDraw.Draw(im)

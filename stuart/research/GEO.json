@@ -1,0 +1,4848 @@
+{
+ "points": {
+  "penwide/richmond": {
+   "ll": [
+    37.5388,
+    -77.4336
+   ],
+   "src": "osm way 45088494 (Virginia State Capitol, Nominatim)",
+   "acc_m": 30,
+   "note": "1862 town centre: Capitol Square; the 1862 town = Shockoe Creek .. the Capitol .. Broad St (~2 x 1.5 km)"
+  },
+  "penwide/fort_monroe": {
+   "ll": [
+    37.0043,
+    -76.3069
+   ],
+   "src": "osm way 51064272 (Fort Monroe, Nominatim)",
+   "acc_m": 50
+  },
+  "penwide/yorktown": {
+   "ll": [
+    37.2379,
+    -76.5081
+   ],
+   "src": "osm node 158555944",
+   "acc_m": 50
+  },
+  "penwide/williamsburg": {
+   "ll": [
+    37.2712,
+    -76.7
+   ],
+   "src": "osm relation 206807 (Nominatim)",
+   "acc_m": 200
+  },
+  "penwide/hanover_ch": {
+   "ll": [
+    37.7665,
+    -77.3703
+   ],
+   "src": "osm node 158552648 (Hanover village); FACTS_A 37.76611,-77.37000 [V]",
+   "acc_m": 100
+  },
+  "penwide/white_house": {
+   "ll": [
+    37.58,
+    -77.0238
+   ],
+   "src": "osm node 1657093340 (White House hamlet, New Kent); FACTS_A 37.57222,-77.04167 [V] (1.9 km WSW)",
+   "acc_m": 600,
+   "note": "White House Landing on the Pamunkey, at the R&YR bridge"
+  },
+  "penwide/west_point": {
+   "ll": [
+    37.5315,
+    -76.7964
+   ],
+   "src": "osm relation 206971",
+   "acc_m": 300,
+   "note": "West Point (the R&YR terminus at the head of the York)"
+  },
+  "penwide/hampton": {
+   "ll": [
+    37.0264,
+    -76.3443
+   ],
+   "src": "osm relation 3864703",
+   "acc_m": 300,
+   "note": "burned by the Confederates Aug 1861"
+  },
+  "penwide/new_kent_ch": {
+   "ll": [
+    37.5179,
+    -76.9784
+   ],
+   "src": "osm node 158517937 (New Kent)",
+   "acc_m": 300
+  },
+  "penwide/malvern_hill": {
+   "ll": [
+    37.3971,
+    -77.2403
+   ],
+   "src": "osm node 356586828 (GNIS peak Malvern Hill)",
+   "acc_m": 200
+  },
+  "penwide/harrisons_landing": {
+   "ll": [
+    37.3154,
+    -77.1808
+   ],
+   "src": "osm way 966826587 (Berkeley Plantation)",
+   "acc_m": 200
+  },
+  "penwide/gloucester_point": {
+   "ll": [
+    37.254,
+    -76.4969
+   ],
+   "src": "osm node 158552583",
+   "acc_m": 200
+  },
+  "penwide/petersburg": {
+   "ll": [
+    37.2279,
+    -77.4019
+   ],
+   "src": "osm relation 206598",
+   "acc_m": 300
+  },
+  "penwide/jamestown": {
+   "ll": [
+    37.2097,
+    -76.779
+   ],
+   "src": "wayne/research/GEO.json green/jamestown",
+   "acc_m": 100
+  },
+  "penwide/big_bethel": {
+   "ll": [
+    37.095,
+    -76.429
+   ],
+   "src": "estimate (Big Bethel church site, now under Big Bethel Reservoir area)",
+   "acc_m": 1500,
+   "note": "LOW"
+  },
+  "rich/mechanicsville": {
+   "ll": [
+    37.604,
+    -77.3717
+   ],
+   "src": "osm node 3729914594 (Mechanicsville); FACTS_A 37.60389,-77.37222 [V]",
+   "acc_m": 150,
+   "note": "the 1862 crossroads village on the turnpike"
+  },
+  "rich/beaver_dam_creek": {
+   "ll": [
+    37.5985,
+    -77.3599
+   ],
+   "src": "FACTS_A [V] (Porter's V Corps line, NPS Beaver Dam Creek unit)",
+   "acc_m": 200
+  },
+  "rich/ellersons_mill": {
+   "ll": [
+    37.5966,
+    -77.3516
+   ],
+   "src": "osm way 20282412 (Ellerson Mill Road) - estimate on the creek",
+   "acc_m": 300,
+   "note": "LOW-MED"
+  },
+  "rich/seven_pines": {
+   "ll": [
+    37.5206,
+    -77.3028
+   ],
+   "src": "FACTS_A 37.52056,-77.30278 [V]; osm way 762116502 Seven Pines National Cemetery 37.5205,-77.3017",
+   "acc_m": 100
+  },
+  "rich/savage_station_marker": {
+   "ll": [
+    37.5078,
+    -77.2656
+   ],
+   "src": "FACTS_A 37.507750,-77.265611 [V] (marker)",
+   "acc_m": 200,
+   "note": "the station itself is snapped onto the R&YR track: rich/savage_station"
+  },
+  "rich/watt_house": {
+   "ll": [
+    37.5737,
+    -77.2906
+   ],
+   "src": "osm way 553263066 (Watt House, Gaines' Mill battlefield)",
+   "acc_m": 30
+  },
+  "rich/gaines_mill": {
+   "ll": [
+    37.5876,
+    -77.3014
+   ],
+   "src": "osm node 158299722 (Gaines Mill neighbourhood)",
+   "acc_m": 400
+  },
+  "rich/dabbs_farm": {
+   "ll": [
+    37.556,
+    -77.398
+   ],
+   "src": "FACTS_A [C] (Lee's HQ on the Mechanicsville Turnpike)",
+   "acc_m": 600,
+   "note": "LOW"
+  },
+  "rich/fair_oaks_marker": {
+   "ll": [
+    37.533,
+    -77.333
+   ],
+   "src": "estimate on the R&YR near Nine Mile Road (Fair Oaks Station)",
+   "acc_m": 400,
+   "note": "snapped onto the track: rich/fair_oaks_station"
+  },
+  "ride/yellow_tavern": {
+   "ll": [
+    37.6615,
+    -77.4535
+   ],
+   "src": "FACTS_B: HMdb Telegraph Rd marker 37 39.689 N 77 27.211 W = the Stuart monument (Henrico County 37.66148,-77.453494) [V]",
+   "acc_m": 300,
+   "note": "where Stuart was shot, 11 May 1864; the tavern itself stood ~0.5 km W at the Brook Turnpike / Mountain Road (osm locality 37.6347,-77.4597 is the modern name area)"
+  },
+  "ride/ashland": {
+   "ll": [
+    37.7594,
+    -77.4807
+   ],
+   "src": "osm relation 207023",
+   "acc_m": 200
+  },
+  "ride/kilbys_station": {
+   "ll": [
+    37.723,
+    -77.51
+   ],
+   "src": "FACTS_A [C]",
+   "acc_m": 800,
+   "note": "LOW"
+  },
+  "ride/hawes_shop": {
+   "ll": [
+    37.67,
+    -77.3
+   ],
+   "src": "FACTS_A [C] the shop ~37.670,-77.30; battle (1864) 37.6760,-77.3118 [V]",
+   "acc_m": 500,
+   "note": "LOW-MED"
+  },
+  "ride/old_church": {
+   "ll": [
+    37.6446,
+    -77.2211
+   ],
+   "src": "osm node 158631899; FACTS_A 37.64472,-77.22111 [V]",
+   "acc_m": 150
+  },
+  "ride/linneys_corner": {
+   "ll": [
+    37.66,
+    -77.27
+   ],
+   "src": "FACTS_A [C] (Latane killed; 1 mile down Rt 606 from the Totopotomoy)",
+   "acc_m": 800,
+   "note": "LOW"
+  },
+  "ride/garlicks_landing": {
+   "ll": [
+    37.633,
+    -77.124
+   ],
+   "src": "FACTS_A [C]",
+   "acc_m": 800,
+   "note": "LOW"
+  },
+  "ride/tunstall_hamlet": {
+   "ll": [
+    37.5963,
+    -77.1025
+   ],
+   "src": "osm node 158271998 (Tunstall, New Kent)",
+   "acc_m": 300,
+   "note": "the station is snapped onto the R&YR: ride/tunstalls_station"
+  },
+  "ride/talleysville": {
+   "ll": [
+    37.5245,
+    -77.0752
+   ],
+   "src": "FACTS_A 37.5245,-77.0752 [V]",
+   "acc_m": 300
+  },
+  "ride/providence_forge": {
+   "ll": [
+    37.4424,
+    -77.044
+   ],
+   "src": "osm node 158401487",
+   "acc_m": 200
+  },
+  "ride/charles_city_ch": {
+   "ll": [
+    37.3436,
+    -77.0711
+   ],
+   "src": "FACTS_A 37.34361,-77.07111 [V]",
+   "acc_m": 150
+  },
+  "chanc/chancellorsville": {
+   "ll": [
+    38.3087,
+    -77.6347
+   ],
+   "src": "osm way 206381021 (Chancellorsville House Site); FACTS_A 38.30833,-77.63444",
+   "acc_m": 30
+  },
+  "chanc/fairview": {
+   "ll": [
+    38.3072,
+    -77.6431
+   ],
+   "src": "osm node 3058253072 (historic=battlefield Fairview)",
+   "acc_m": 100
+  },
+  "chanc/hazel_grove": {
+   "ll": [
+    38.3036,
+    -77.6516
+   ],
+   "src": "osm way 1110431176 (historic=battlefield Hazel Grove)",
+   "acc_m": 100
+  },
+  "chanc/wilderness_church": {
+   "ll": [
+    38.3117,
+    -77.6707
+   ],
+   "src": "osm way 301733388 (Wilderness Baptist Church, 9701 Plank Rd = the 1863 church site); FACTS_A's -77.7215 is ~4.5 km too far W",
+   "acc_m": 80
+  },
+  "chanc/dowdalls_tavern": {
+   "ll": [
+    38.3118,
+    -77.6625
+   ],
+   "src": "estimate: on the Turnpike ~0.7 km E of Wilderness Church (NPS: Howard's HQ, a short distance E of the church)",
+   "acc_m": 300,
+   "note": "LOW-MED"
+  },
+  "chanc/catharine_furnace": {
+   "ll": [
+    38.2887,
+    -77.6482
+   ],
+   "src": "osm node 3058253071 (Catharines Furnace Ruins)",
+   "acc_m": 50
+  },
+  "chanc/zoan_church": {
+   "ll": [
+    38.2914,
+    -77.5733
+   ],
+   "src": "osm way 648597621 (Zoan Baptist Church, 5888 Plank Rd)",
+   "acc_m": 80
+  },
+  "chanc/bullock_house": {
+   "ll": [
+    38.3172,
+    -77.6374
+   ],
+   "src": "osm node 3058253070 (Bullock House Site)",
+   "acc_m": 50
+  },
+  "chanc/elys_ford": {
+   "ll": [
+    38.359,
+    -77.6852
+   ],
+   "src": "osm node 6049150343 (Elys Ford Boat Landing on the Rapidan)",
+   "acc_m": 150
+  },
+  "chanc/jackson_flank_line": {
+   "ll": [
+    38.3158,
+    -77.6822
+   ],
+   "src": "osm node 3058253073 (viewpoint Jackson's Flank Attack)",
+   "acc_m": 200
+  },
+  "chanc/jackson_wounded": {
+   "ll": [
+    38.3107,
+    -77.6499
+   ],
+   "src": "osm node 2167400557 (Jackson Monument)",
+   "acc_m": 50
+  },
+  "chanc/mclaws_line": {
+   "ll": [
+    38.2983,
+    -77.6182
+   ],
+   "src": "osm node 3058253074",
+   "acc_m": 150
+  },
+  "chanc/slocum_line": {
+   "ll": [
+    38.3038,
+    -77.6395
+   ],
+   "src": "osm node 3058253075",
+   "acc_m": 150
+  },
+  "chanc/first_day_site": {
+   "ll": [
+    38.2985,
+    -77.6053
+   ],
+   "src": "osm way 882793679 (First Day of Chancellorsville Site)",
+   "acc_m": 200
+  },
+  "brandy/brandy_station": {
+   "ll": [
+    38.5018,
+    -77.8936
+   ],
+   "src": "osm node 158653072; FACTS_B [V]",
+   "acc_m": 100
+  },
+  "brandy/fleetwood_hill": {
+   "ll": [
+    38.511,
+    -77.883
+   ],
+   "src": "derived: HMdb marker Fleetwood Heights Rd/Stuart Ln 38.5095,-77.8795 (FACTS_B [V]) on the ridge NE of the depot; the GNIS 'Fleetwood Hill' peak node 356581839 is 38.5268,-77.8917 (N end of the ridge)",
+   "acc_m": 500
+  },
+  "brandy/st_james_church": {
+   "ll": [
+    38.5217,
+    -77.8657
+   ],
+   "src": "FACTS_B: Waymarking 38 31.300 N 77 51.936 W / HMdb [V]",
+   "acc_m": 300
+  },
+  "brandy/buford_knoll": {
+   "ll": [
+    38.5315,
+    -77.8582
+   ],
+   "src": "FACTS_B Waymarking [V]",
+   "acc_m": 200
+  },
+  "brandy/beverly_ford_marker": {
+   "ll": [
+    38.5374,
+    -77.8519
+   ],
+   "src": "FACTS_B HMdb 317580 (Beverly Ford Rd at Greenhouse Rd)",
+   "acc_m": 100,
+   "note": "the ford itself = the road's end at the river: brandy/beverlys_ford"
+  },
+  "brandy/kellys_ford": {
+   "ll": [
+    38.4773,
+    -77.78
+   ],
+   "src": "osm node 158303217; FACTS_B 38.4769,-77.7800 [V]",
+   "acc_m": 150
+  },
+  "brandy/rappahannock_station": {
+   "ll": [
+    38.5337,
+    -77.8081
+   ],
+   "src": "osm way 1091947799 (Rappahannock Station building, Remington); FACTS_B [H]",
+   "acc_m": 150
+  },
+  "brandy/rr_bridge": {
+   "ll": [
+    38.5307,
+    -77.8136
+   ],
+   "src": "osm node 12092085958 (USGS gauge 'Rappahannock River at Remington' at the crossing)",
+   "acc_m": 150
+  },
+  "brandy/stevensburg": {
+   "ll": [
+    38.4432,
+    -77.8997
+   ],
+   "src": "osm node 158333792; FACTS_B [V]",
+   "acc_m": 150
+  },
+  "brandy/culpeper": {
+   "ll": [
+    38.4734,
+    -77.9961
+   ],
+   "src": "osm relation 207020; FACTS_B [V]",
+   "acc_m": 200
+  },
+  "brandy/graffiti_house": {
+   "ll": [
+    38.5025,
+    -77.8907
+   ],
+   "src": "osm way 494302886 (Graffiti House)",
+   "acc_m": 30
+  },
+  "brandy/yew_ridge": {
+   "ll": [
+    38.54,
+    -77.872
+   ],
+   "src": "estimate: the ridge N of St. James Church toward the Hazel River (FACTS_B [H] 38.529,-77.862)",
+   "acc_m": 1200,
+   "note": "LOW"
+  },
+  "brandy/hansbrough_ridge": {
+   "ll": [
+    38.455,
+    -77.88
+   ],
+   "src": "estimate (the Stevensburg fight, ridge E of the village)",
+   "acc_m": 1000,
+   "note": "LOW"
+  },
+  "east/washington": {
+   "ll": [
+    38.8951,
+    -77.0364
+   ],
+   "src": "custer GEO east/washington",
+   "acc_m": 300
+  },
+  "east/fredericksburg": {
+   "ll": [
+    38.3032,
+    -77.4605
+   ],
+   "src": "longstreet places.py FXB",
+   "acc_m": 300
+  },
+  "east/rockville": {
+   "ll": [
+    39.084,
+    -77.1528
+   ],
+   "src": "FACTS_B [H] / Wikipedia",
+   "acc_m": 500
+  },
+  "east/hanover_pa": {
+   "ll": [
+    39.8005,
+    -76.9833
+   ],
+   "src": "custer GEO ecf/hanover_pa",
+   "acc_m": 300
+  },
+  "east/carlisle": {
+   "ll": [
+    40.2015,
+    -77.1889
+   ],
+   "src": "wayne places.py CARLI",
+   "acc_m": 300
+  },
+  "east/gettysburg": {
+   "ll": [
+    39.8308,
+    -77.2313
+   ],
+   "src": "custer GEO ecf/gettysburg_town_centre",
+   "acc_m": 200
+  },
+  "east/harrisburg": {
+   "ll": [
+    40.2663,
+    -76.8861
+   ],
+   "src": "custer GEO east/harrisburg",
+   "acc_m": 300
+  },
+  "east/baltimore": {
+   "ll": [
+    39.2904,
+    -76.6122
+   ],
+   "src": "wayne places.py BALTI",
+   "acc_m": 500
+  },
+  "east/alexandria": {
+   "ll": [
+    38.8048,
+    -77.0469
+   ],
+   "src": "longstreet ALX",
+   "acc_m": 300
+  },
+  "east/manassas_junction": {
+   "ll": [
+    38.7509,
+    -77.4753
+   ],
+   "src": "longstreet GEO manassas/manassas_junction",
+   "acc_m": 300
+  },
+  "east/gordonsville": {
+   "ll": [
+    38.1368,
+    -78.1894
+   ],
+   "src": "longstreet GORD",
+   "acc_m": 300
+  },
+  "east/hanover_junction": {
+   "ll": [
+    37.8601,
+    -77.4641
+   ],
+   "src": "osm node 158646340 (Doswell = Hanover Junction)",
+   "acc_m": 300
+  },
+  "east/frederick": {
+   "ll": [
+    39.4143,
+    -77.4105
+   ],
+   "src": "custer FRED",
+   "acc_m": 300
+  },
+  "east/chambersburg": {
+   "ll": [
+    39.9376,
+    -77.6611
+   ],
+   "src": "Wikipedia",
+   "acc_m": 300
+  },
+  "east/york_pa": {
+   "ll": [
+    39.9625,
+    -76.7277
+   ],
+   "src": "custer GEO east/york_pa",
+   "acc_m": 300
+  },
+  "east/leesburg": {
+   "ll": [
+    39.1157,
+    -77.5636
+   ],
+   "src": "Wikipedia",
+   "acc_m": 300
+  },
+  "east/salem_depot": {
+   "ll": [
+    38.863,
+    -77.859
+   ],
+   "src": "FACTS_B [H] (Marshall, VA)",
+   "acc_m": 800
+  },
+  "east/dover_pa": {
+   "ll": [
+    40.0018,
+    -76.8502
+   ],
+   "src": "Wikipedia",
+   "acc_m": 500
+  },
+  "east/catletts_station": {
+   "ll": [
+    38.6475,
+    -77.611
+   ],
+   "src": "FACTS_A [C]",
+   "acc_m": 1000
+  },
+  "east/winchester": {
+   "ll": [
+    39.1852,
+    -78.1652
+   ],
+   "src": "custer GEO east/winchester",
+   "acc_m": 300
+  },
+  "east/sharpsburg": {
+   "ll": [
+    39.4579,
+    -77.7486
+   ],
+   "src": "Wikipedia",
+   "acc_m": 300
+  },
+  "east/harpers_ferry": {
+   "ll": [
+    39.3254,
+    -77.7389
+   ],
+   "src": "Wikipedia",
+   "acc_m": 300
+  },
+  "east/westminster": {
+   "ll": [
+    39.5754,
+    -76.9958
+   ],
+   "src": "Wikipedia",
+   "acc_m": 300
+  },
+  "east/williamsport": {
+   "ll": [
+    39.6007,
+    -77.8205
+   ],
+   "src": "Wikipedia",
+   "acc_m": 300
+  },
+  "east/hagerstown": {
+   "ll": [
+    39.6418,
+    -77.72
+   ],
+   "src": "Wikipedia",
+   "acc_m": 300
+  },
+  "east/petersburg": {
+   "ll": [
+    37.2279,
+    -77.4019
+   ],
+   "src": "osm relation 206598",
+   "acc_m": 300
+  },
+  "ride/tunstalls_station": {
+   "ll": [
+    37.57681,
+    -77.08776
+   ],
+   "src": "derived: Tunstall hamlet (osm node 158271998) snapped onto the R&YR track (2528 m)",
+   "acc_m": 1000,
+   "note": "LOW-MED"
+  },
+  "rich/savage_station": {
+   "ll": [
+    37.52188,
+    -77.26192
+   ],
+   "src": "derived: FACTS_A marker 37.50775,-77.26561 snapped onto the R&YR track (1599 m)",
+   "acc_m": 300
+  },
+  "rich/fair_oaks_station": {
+   "ll": [
+    37.53029,
+    -77.31296
+   ],
+   "src": "derived: Nine Mile Road x the R&YR (Fair Oaks Station stood at this crossing)",
+   "acc_m": 250
+  },
+  "ride/forge_bridge": {
+   "ll": [
+    37.42918,
+    -77.03845
+   ],
+   "src": "derived: VA 155 (the Forge road) x the Chickahominy (TIGER road line x NHD flowline)",
+   "acc_m": 200
+  },
+  "rich/bottoms_bridge": {
+   "ll": [
+    37.51472,
+    -77.20526
+   ],
+   "src": "derived: US 60 the Williamsburg Road x the Chickahominy (TIGER road line x NHD flowline)",
+   "acc_m": 200
+  },
+  "rich/mechanicsville_bridge": {
+   "ll": [
+    37.59525,
+    -77.38273
+   ],
+   "src": "derived: the Mechanicsville Turnpike x the Chickahominy (TIGER road line x NHD flowline)",
+   "acc_m": 200
+  },
+  "ride/totopotomoy_crossing": {
+   "ll": [
+    37.66264,
+    -77.25766
+   ],
+   "src": "derived: Studley Road x the Totopotomoy (TIGER road line x NHD flowline)",
+   "acc_m": 200
+  },
+  "ride/sycamore_springs": {
+   "ll": [
+    37.43253,
+    -77.05612
+   ],
+   "src": "derived: the Chickahominy channel ~1.6 km upstream (NW) of the Forge Bridge (FACTS_A: 'about a mile upstream')",
+   "acc_m": 800,
+   "note": "LOW"
+  },
+  "chanc/us_ford": {
+   "ll": [
+    38.33887,
+    -77.60649
+   ],
+   "src": "derived: nearest Rappahannock channel point (NHD) to the end of the United States Ford Road (1700 m)",
+   "acc_m": 700
+  },
+  "brandy/beverlys_ford": {
+   "ll": [
+    38.54299,
+    -77.8421
+   ],
+   "src": "derived: nearest Rappahannock channel point (NHD) to the Beverly Ford Road (HMdb marker 317580) (1086 m)",
+   "acc_m": 700
+  }
+ },
+ "lines": {
+  "rich/mechanicsville_turnpike": {
+   "ll": [
+    [
+     37.55102,
+     -77.41317
+    ],
+    [
+     37.56652,
+     -77.40333
+    ],
+    [
+     37.5683,
+     -77.40188
+    ],
+    [
+     37.58107,
+     -77.39337
+    ],
+    [
+     37.59172,
+     -77.38563
+    ],
+    [
+     37.59276,
+     -77.38462
+    ],
+    [
+     37.59466,
+     -77.38345
+    ],
+    [
+     37.60422,
+     -77.37182
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Mechanicsville Tpke, Mechanicsville Tpk%), routed + simplified 15 m",
+   "note": "US 360 Mechanicsville Turnpike (the 1862 turnpike)"
+  },
+  "rich/nine_mile_road": {
+   "ll": [
+    [
+     37.54048,
+     -77.41013
+    ],
+    [
+     37.542,
+     -77.39966
+    ],
+    [
+     37.54381,
+     -77.39546
+    ],
+    [
+     37.54424,
+     -77.3935
+    ],
+    [
+     37.54397,
+     -77.39002
+    ],
+    [
+     37.54088,
+     -77.37993
+    ],
+    [
+     37.54069,
+     -77.37787
+    ],
+    [
+     37.54086,
+     -77.3761
+    ],
+    [
+     37.54152,
+     -77.37365
+    ],
+    [
+     37.54522,
+     -77.36812
+    ],
+    [
+     37.54858,
+     -77.3571
+    ],
+    [
+     37.55154,
+     -77.35
+    ],
+    [
+     37.55163,
+     -77.34829
+    ],
+    [
+     37.55099,
+     -77.34558
+    ],
+    [
+     37.55099,
+     -77.34221
+    ],
+    [
+     37.55049,
+     -77.33966
+    ],
+    [
+     37.55088,
+     -77.33679
+    ],
+    [
+     37.5509,
+     -77.33455
+    ],
+    [
+     37.55054,
+     -77.33337
+    ],
+    [
+     37.54937,
+     -77.33108
+    ],
+    [
+     37.5401,
+     -77.3217
+    ],
+    [
+     37.5376,
+     -77.31959
+    ],
+    [
+     37.53233,
+     -77.31581
+    ],
+    [
+     37.52979,
+     -77.31227
+    ],
+    [
+     37.52767,
+     -77.31049
+    ],
+    [
+     37.52673,
+     -77.30912
+    ],
+    [
+     37.52546,
+     -77.30578
+    ],
+    [
+     37.52442,
+     -77.3038
+    ],
+    [
+     37.52255,
+     -77.30239
+    ],
+    [
+     37.52052,
+     -77.3027
+    ],
+    [
+     37.52063,
+     -77.30317
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + %Nine Mile Rd), routed + simplified 15 m",
+   "note": "VA 33 Nine Mile Road, Richmond - Fair Oaks - Seven Pines"
+  },
+  "rich/williamsburg_road": {
+   "ll": [
+    [
+     37.52607,
+     -77.40967
+    ],
+    [
+     37.52567,
+     -77.40917
+    ],
+    [
+     37.52508,
+     -77.40935
+    ],
+    [
+     37.52492,
+     -77.40911
+    ],
+    [
+     37.52404,
+     -77.40372
+    ],
+    [
+     37.51988,
+     -77.39873
+    ],
+    [
+     37.51639,
+     -77.39524
+    ],
+    [
+     37.51485,
+     -77.39436
+    ],
+    [
+     37.51733,
+     -77.38806
+    ],
+    [
+     37.51814,
+     -77.38456
+    ],
+    [
+     37.51837,
+     -77.37863
+    ],
+    [
+     37.51831,
+     -77.37266
+    ],
+    [
+     37.51869,
+     -77.3673
+    ],
+    [
+     37.51785,
+     -77.35294
+    ],
+    [
+     37.51712,
+     -77.34903
+    ],
+    [
+     37.51807,
+     -77.33885
+    ],
+    [
+     37.52008,
+     -77.331
+    ],
+    [
+     37.52211,
+     -77.32617
+    ],
+    [
+     37.5234,
+     -77.31905
+    ],
+    [
+     37.52343,
+     -77.31632
+    ],
+    [
+     37.52306,
+     -77.31361
+    ],
+    [
+     37.5211,
+     -77.30614
+    ],
+    [
+     37.52077,
+     -77.30376
+    ],
+    [
+     37.52004,
+     -77.30139
+    ],
+    [
+     37.51877,
+     -77.29436
+    ],
+    [
+     37.51784,
+     -77.29169
+    ],
+    [
+     37.51786,
+     -77.29116
+    ],
+    [
+     37.51214,
+     -77.28043
+    ],
+    [
+     37.51051,
+     -77.2768
+    ],
+    [
+     37.50989,
+     -77.27506
+    ],
+    [
+     37.50993,
+     -77.2746
+    ],
+    [
+     37.50893,
+     -77.27105
+    ],
+    [
+     37.5083,
+     -77.26763
+    ],
+    [
+     37.50771,
+     -77.25989
+    ],
+    [
+     37.50789,
+     -77.25746
+    ],
+    [
+     37.50911,
+     -77.2494
+    ],
+    [
+     37.51097,
+     -77.23419
+    ],
+    [
+     37.51185,
+     -77.23243
+    ],
+    [
+     37.51146,
+     -77.23041
+    ],
+    [
+     37.51473,
+     -77.20521
+    ],
+    [
+     37.51482,
+     -77.20308
+    ],
+    [
+     37.51449,
+     -77.19987
+    ],
+    [
+     37.5139,
+     -77.19746
+    ],
+    [
+     37.51006,
+     -77.19167
+    ],
+    [
+     37.50784,
+     -77.18778
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + %Williamsburg Rd), routed + simplified 15 m",
+   "note": "US 60 Williamsburg Road, Richmond - Seven Pines - Bottom's Bridge"
+  },
+  "rich/charles_city_road": {
+   "ll": [
+    [
+     37.51723,
+     -77.38833
+    ],
+    [
+     37.51809,
+     -77.38507
+    ],
+    [
+     37.51837,
+     -77.37828
+    ],
+    [
+     37.518,
+     -77.37786
+    ],
+    [
+     37.51722,
+     -77.37791
+    ],
+    [
+     37.51365,
+     -77.37287
+    ],
+    [
+     37.5127,
+     -77.3696
+    ],
+    [
+     37.50702,
+     -77.35604
+    ],
+    [
+     37.50439,
+     -77.35029
+    ],
+    [
+     37.50173,
+     -77.34629
+    ],
+    [
+     37.4997,
+     -77.34147
+    ],
+    [
+     37.47959,
+     -77.31074
+    ],
+    [
+     37.47481,
+     -77.29867
+    ],
+    [
+     37.47421,
+     -77.29307
+    ],
+    [
+     37.47431,
+     -77.29018
+    ],
+    [
+     37.47554,
+     -77.28458
+    ],
+    [
+     37.4754,
+     -77.27867
+    ],
+    [
+     37.47477,
+     -77.27645
+    ],
+    [
+     37.47445,
+     -77.27047
+    ],
+    [
+     37.47347,
+     -77.26781
+    ],
+    [
+     37.47201,
+     -77.26626
+    ],
+    [
+     37.47154,
+     -77.26324
+    ],
+    [
+     37.46894,
+     -77.26094
+    ],
+    [
+     37.4637,
+     -77.25524
+    ],
+    [
+     37.46241,
+     -77.24802
+    ],
+    [
+     37.46023,
+     -77.24695
+    ],
+    [
+     37.45801,
+     -77.24693
+    ],
+    [
+     37.45676,
+     -77.2464
+    ],
+    [
+     37.44968,
+     -77.23896
+    ],
+    [
+     37.44674,
+     -77.2338
+    ],
+    [
+     37.44589,
+     -77.23339
+    ],
+    [
+     37.44597,
+     -77.22966
+    ],
+    [
+     37.44625,
+     -77.22823
+    ],
+    [
+     37.45086,
+     -77.21609
+    ],
+    [
+     37.4535,
+     -77.20338
+    ],
+    [
+     37.45385,
+     -77.19856
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Charles City Rd), routed + simplified 20 m",
+   "note": "Charles City Road"
+  },
+  "rich/darbytown_road": {
+   "ll": [
+    [
+     37.51447,
+     -77.39659
+    ],
+    [
+     37.5062,
+     -77.38383
+    ],
+    [
+     37.50157,
+     -77.37963
+    ],
+    [
+     37.49739,
+     -77.37932
+    ],
+    [
+     37.49614,
+     -77.3788
+    ],
+    [
+     37.49068,
+     -77.37096
+    ],
+    [
+     37.4863,
+     -77.36678
+    ],
+    [
+     37.48282,
+     -77.35721
+    ],
+    [
+     37.47687,
+     -77.34962
+    ],
+    [
+     37.47329,
+     -77.34432
+    ],
+    [
+     37.47295,
+     -77.34296
+    ],
+    [
+     37.47259,
+     -77.33607
+    ],
+    [
+     37.47216,
+     -77.33459
+    ],
+    [
+     37.47041,
+     -77.33227
+    ],
+    [
+     37.46625,
+     -77.32833
+    ],
+    [
+     37.46413,
+     -77.32284
+    ],
+    [
+     37.4605,
+     -77.31666
+    ],
+    [
+     37.45566,
+     -77.30704
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Darbytown Rd), routed + simplified 20 m",
+   "note": "Darbytown Road"
+  },
+  "rich/rr_york_river": {
+   "ll": [
+    [
+     37.52693,
+     -77.42104
+    ],
+    [
+     37.52455,
+     -77.41743
+    ],
+    [
+     37.5233,
+     -77.41267
+    ],
+    [
+     37.52444,
+     -77.39917
+    ],
+    [
+     37.52897,
+     -77.38531
+    ],
+    [
+     37.52949,
+     -77.37549
+    ],
+    [
+     37.52997,
+     -77.37275
+    ],
+    [
+     37.53112,
+     -77.36976
+    ],
+    [
+     37.53438,
+     -77.36394
+    ],
+    [
+     37.53514,
+     -77.35988
+    ],
+    [
+     37.53477,
+     -77.34266
+    ],
+    [
+     37.53437,
+     -77.33776
+    ],
+    [
+     37.52175,
+     -77.26113
+    ],
+    [
+     37.52219,
+     -77.2339
+    ],
+    [
+     37.52584,
+     -77.20485
+    ],
+    [
+     37.52605,
+     -77.20351
+    ],
+    [
+     37.52726,
+     -77.20098
+    ],
+    [
+     37.53224,
+     -77.1969
+    ],
+    [
+     37.53416,
+     -77.19376
+    ],
+    [
+     37.53549,
+     -77.18801
+    ],
+    [
+     37.53685,
+     -77.18474
+    ],
+    [
+     37.53664,
+     -77.18416
+    ],
+    [
+     37.53703,
+     -77.18226
+    ],
+    [
+     37.53667,
+     -77.17751
+    ],
+    [
+     37.54029,
+     -77.17209
+    ],
+    [
+     37.54265,
+     -77.16358
+    ],
+    [
+     37.54393,
+     -77.16159
+    ],
+    [
+     37.54621,
+     -77.15925
+    ],
+    [
+     37.54736,
+     -77.15702
+    ],
+    [
+     37.54818,
+     -77.15434
+    ],
+    [
+     37.54888,
+     -77.14804
+    ],
+    [
+     37.54967,
+     -77.14547
+    ],
+    [
+     37.55073,
+     -77.14364
+    ],
+    [
+     37.55395,
+     -77.14075
+    ],
+    [
+     37.55549,
+     -77.13867
+    ],
+    [
+     37.55605,
+     -77.13663
+    ],
+    [
+     37.55645,
+     -77.1316
+    ],
+    [
+     37.55734,
+     -77.12866
+    ],
+    [
+     37.58085,
+     -77.07927
+    ],
+    [
+     37.58229,
+     -77.07549
+    ],
+    [
+     37.58376,
+     -77.06785
+    ],
+    [
+     37.58338,
+     -77.06407
+    ],
+    [
+     37.57868,
+     -77.05321
+    ],
+    [
+     37.57775,
+     -77.0485
+    ],
+    [
+     37.57785,
+     -77.04299
+    ],
+    [
+     37.57967,
+     -77.03465
+    ],
+    [
+     37.58023,
+     -77.02821
+    ],
+    [
+     37.57949,
+     -77.00896
+    ],
+    [
+     37.58043,
+     -77.00352
+    ],
+    [
+     37.58985,
+     -76.9777
+    ],
+    [
+     37.59015,
+     -76.97575
+    ],
+    [
+     37.58977,
+     -76.97081
+    ],
+    [
+     37.57449,
+     -76.89349
+    ],
+    [
+     37.5748,
+     -76.88992
+    ],
+    [
+     37.57572,
+     -76.88704
+    ],
+    [
+     37.57705,
+     -76.88428
+    ],
+    [
+     37.58088,
+     -76.88014
+    ],
+    [
+     37.58326,
+     -76.87479
+    ],
+    [
+     37.58448,
+     -76.86902
+    ],
+    [
+     37.58446,
+     -76.86758
+    ],
+    [
+     37.58269,
+     -76.86062
+    ],
+    [
+     37.58177,
+     -76.8581
+    ],
+    [
+     37.58022,
+     -76.85594
+    ],
+    [
+     37.57375,
+     -76.85105
+    ],
+    [
+     37.55225,
+     -76.81692
+    ],
+    [
+     37.54908,
+     -76.81255
+    ],
+    [
+     37.54445,
+     -76.80818
+    ],
+    [
+     37.54244,
+     -76.80576
+    ],
+    [
+     37.53216,
+     -76.80031
+    ]
+   ],
+   "src": "TIGERweb Transportation (rail:Norfolk Southern%), routed + simplified 25 m",
+   "note": "the Richmond & York River RR = the Norfolk Southern York River line (Richmond - Fair Oaks - Savage's - Dispatch - Tunstall - White House - West Point)"
+  },
+  "ride/brook_turnpike": {
+   "ll": [
+    [
+     37.55275,
+     -77.44111
+    ],
+    [
+     37.55446,
+     -77.4437
+    ],
+    [
+     37.55958,
+     -77.44753
+    ],
+    [
+     37.56712,
+     -77.44897
+    ],
+    [
+     37.57555,
+     -77.44961
+    ],
+    [
+     37.6013,
+     -77.45419
+    ],
+    [
+     37.60607,
+     -77.45525
+    ],
+    [
+     37.60977,
+     -77.45714
+    ],
+    [
+     37.61641,
+     -77.45689
+    ],
+    [
+     37.64159,
+     -77.46018
+    ],
+    [
+     37.65076,
+     -77.45964
+    ],
+    [
+     37.68185,
+     -77.46167
+    ],
+    [
+     37.69814,
+     -77.46366
+    ],
+    [
+     37.72775,
+     -77.47089
+    ],
+    [
+     37.75847,
+     -77.47151
+    ],
+    [
+     37.75877,
+     -77.47863
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Brook Rd, %Washington Hwy), routed + simplified 40 m",
+   "note": "US 1 Brook Road / Washington Highway (the Brook Turnpike), Richmond - Yellow Tavern - Ashland"
+  },
+  "ride/ashland_hanover": {
+   "ll": [
+    [
+     37.75877,
+     -77.47863
+    ],
+    [
+     37.75824,
+     -77.46509
+    ],
+    [
+     37.75985,
+     -77.45881
+    ],
+    [
+     37.76173,
+     -77.44724
+    ],
+    [
+     37.75634,
+     -77.43681
+    ],
+    [
+     37.75441,
+     -77.42197
+    ],
+    [
+     37.75133,
+     -77.4132
+    ],
+    [
+     37.75114,
+     -77.40793
+    ],
+    [
+     37.75195,
+     -77.40538
+    ],
+    [
+     37.75693,
+     -77.40013
+    ],
+    [
+     37.7572,
+     -77.39253
+    ],
+    [
+     37.76071,
+     -77.38624
+    ],
+    [
+     37.76127,
+     -77.3778
+    ],
+    [
+     37.76518,
+     -77.37513
+    ],
+    [
+     37.76667,
+     -77.37026
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + %Patrick Henry Rd, England St), routed + simplified 40 m",
+   "note": "VA 54, Ashland - Hanover Court House"
+  },
+  "ride/studley_road": {
+   "ll": [
+    [
+     37.67191,
+     -77.33653
+    ],
+    [
+     37.67781,
+     -77.32929
+    ],
+    [
+     37.67539,
+     -77.32363
+    ],
+    [
+     37.67613,
+     -77.32058
+    ],
+    [
+     37.67474,
+     -77.31653
+    ],
+    [
+     37.67737,
+     -77.304
+    ],
+    [
+     37.67712,
+     -77.29518
+    ],
+    [
+     37.67496,
+     -77.28899
+    ],
+    [
+     37.67262,
+     -77.2849
+    ],
+    [
+     37.67183,
+     -77.27623
+    ],
+    [
+     37.66956,
+     -77.26391
+    ],
+    [
+     37.66366,
+     -77.26087
+    ],
+    [
+     37.66334,
+     -77.25853
+    ],
+    [
+     37.66266,
+     -77.25767
+    ],
+    [
+     37.65638,
+     -77.25481
+    ],
+    [
+     37.65188,
+     -77.25369
+    ],
+    [
+     37.64481,
+     -77.24261
+    ],
+    [
+     37.64355,
+     -77.23849
+    ],
+    [
+     37.6437,
+     -77.22887
+    ],
+    [
+     37.64453,
+     -77.22126
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Studley Rd, Old Church Rd), routed + simplified 40 m",
+   "note": "VA 606 Studley Road, US 301 - Haw's Shop - Totopotomoy Creek - Linney's - Old Church"
+  },
+  "ride/old_church_road": {
+   "ll": [
+    [
+     37.60409,
+     -77.37206
+    ],
+    [
+     37.60305,
+     -77.3706
+    ],
+    [
+     37.60607,
+     -77.36621
+    ],
+    [
+     37.60802,
+     -77.35881
+    ],
+    [
+     37.611,
+     -77.35148
+    ],
+    [
+     37.61095,
+     -77.34437
+    ],
+    [
+     37.61429,
+     -77.32719
+    ],
+    [
+     37.61909,
+     -77.31499
+    ],
+    [
+     37.62421,
+     -77.30857
+    ],
+    [
+     37.62766,
+     -77.29651
+    ],
+    [
+     37.63377,
+     -77.28687
+    ],
+    [
+     37.63432,
+     -77.27302
+    ],
+    [
+     37.64659,
+     -77.24595
+    ],
+    [
+     37.64357,
+     -77.23885
+    ],
+    [
+     37.6437,
+     -77.22887
+    ],
+    [
+     37.64453,
+     -77.22126
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Old Church Rd, %Cold Harbor Rd), routed + simplified 40 m",
+   "note": "Old Church Road, Mechanicsville - Old Church"
+  },
+  "ride/old_church_tunstall": {
+   "ll": [
+    [
+     37.64453,
+     -77.22126
+    ],
+    [
+     37.64321,
+     -77.2124
+    ],
+    [
+     37.64414,
+     -77.20038
+    ],
+    [
+     37.64134,
+     -77.19408
+    ],
+    [
+     37.63677,
+     -77.19036
+    ],
+    [
+     37.63314,
+     -77.18391
+    ],
+    [
+     37.62757,
+     -77.17012
+    ],
+    [
+     37.62882,
+     -77.15757
+    ],
+    [
+     37.62987,
+     -77.15454
+    ],
+    [
+     37.62835,
+     -77.15091
+    ],
+    [
+     37.62831,
+     -77.14889
+    ],
+    [
+     37.62677,
+     -77.14413
+    ],
+    [
+     37.62389,
+     -77.14217
+    ],
+    [
+     37.62123,
+     -77.14169
+    ],
+    [
+     37.61837,
+     -77.13797
+    ],
+    [
+     37.6157,
+     -77.13714
+    ],
+    [
+     37.61306,
+     -77.13438
+    ],
+    [
+     37.61179,
+     -77.12531
+    ],
+    [
+     37.60377,
+     -77.12123
+    ],
+    [
+     37.60021,
+     -77.10931
+    ],
+    [
+     37.59682,
+     -77.10346
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Old Church Rd, Tunstall Rd, Tunstall Station Rd, Kenmore Rd), routed + simplified 40 m",
+   "note": "Old Church - Tunstall"
+  },
+  "ride/new_kent_route": {
+   "ll": [
+    [
+     37.59682,
+     -77.10346
+    ],
+    [
+     37.59231,
+     -77.09581
+    ],
+    [
+     37.58902,
+     -77.09346
+    ],
+    [
+     37.58506,
+     -77.09422
+    ],
+    [
+     37.58056,
+     -77.09331
+    ],
+    [
+     37.57666,
+     -77.09516
+    ],
+    [
+     37.57525,
+     -77.09479
+    ],
+    [
+     37.57278,
+     -77.09204
+    ],
+    [
+     37.56796,
+     -77.08938
+    ],
+    [
+     37.56498,
+     -77.08562
+    ],
+    [
+     37.55785,
+     -77.08241
+    ],
+    [
+     37.54978,
+     -77.07497
+    ],
+    [
+     37.54164,
+     -77.06512
+    ],
+    [
+     37.53557,
+     -77.06573
+    ],
+    [
+     37.53019,
+     -77.07268
+    ],
+    [
+     37.52461,
+     -77.0752
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Old Church Rd, Talleysville Rd, Tunstall Rd), routed + simplified 40 m",
+   "note": "Tunstall - Talleysville"
+  },
+  "ride/courthouse_road": {
+   "ll": [
+    [
+     37.52461,
+     -77.0752
+    ],
+    [
+     37.52475,
+     -77.07214
+    ],
+    [
+     37.52335,
+     -77.06382
+    ],
+    [
+     37.5234,
+     -77.05829
+    ],
+    [
+     37.52746,
+     -77.02354
+    ],
+    [
+     37.52482,
+     -77.01155
+    ],
+    [
+     37.52368,
+     -77.00878
+    ],
+    [
+     37.48216,
+     -77.03033
+    ],
+    [
+     37.45145,
+     -77.03733
+    ],
+    [
+     37.44443,
+     -77.04438
+    ],
+    [
+     37.44176,
+     -77.0438
+    ],
+    [
+     37.44152,
+     -77.04225
+    ],
+    [
+     37.43814,
+     -77.03831
+    ],
+    [
+     37.43379,
+     -77.03716
+    ],
+    [
+     37.42405,
+     -77.03989
+    ],
+    [
+     37.41103,
+     -77.04555
+    ],
+    [
+     37.39645,
+     -77.04892
+    ],
+    [
+     37.38039,
+     -77.06217
+    ],
+    [
+     37.36237,
+     -77.07517
+    ],
+    [
+     37.3503,
+     -77.07485
+    ],
+    [
+     37.34388,
+     -77.07105
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + %Courthouse Rd, Roxbury Rd), routed + simplified 40 m",
+   "note": "VA 155 Talleysville - Providence Forge - Forge Bridge - Charles City Court House"
+  },
+  "ride/river_road": {
+   "ll": [
+    [
+     37.34388,
+     -77.07105
+    ],
+    [
+     37.34112,
+     -77.07614
+    ],
+    [
+     37.3397,
+     -77.08075
+    ],
+    [
+     37.33891,
+     -77.08981
+    ],
+    [
+     37.33323,
+     -77.09602
+    ],
+    [
+     37.33189,
+     -77.10263
+    ],
+    [
+     37.33231,
+     -77.1091
+    ],
+    [
+     37.33415,
+     -77.11522
+    ],
+    [
+     37.3335,
+     -77.13032
+    ],
+    [
+     37.32997,
+     -77.14146
+    ],
+    [
+     37.32977,
+     -77.14363
+    ],
+    [
+     37.33424,
+     -77.15286
+    ],
+    [
+     37.33836,
+     -77.17117
+    ],
+    [
+     37.33681,
+     -77.17886
+    ],
+    [
+     37.33085,
+     -77.18244
+    ],
+    [
+     37.32983,
+     -77.18476
+    ],
+    [
+     37.33178,
+     -77.19301
+    ],
+    [
+     37.33521,
+     -77.19833
+    ],
+    [
+     37.33708,
+     -77.2045
+    ],
+    [
+     37.34007,
+     -77.20638
+    ],
+    [
+     37.34109,
+     -77.20789
+    ],
+    [
+     37.34168,
+     -77.21868
+    ],
+    [
+     37.34724,
+     -77.22932
+    ],
+    [
+     37.34808,
+     -77.23034
+    ],
+    [
+     37.34947,
+     -77.23054
+    ],
+    [
+     37.3559,
+     -77.22758
+    ],
+    [
+     37.36367,
+     -77.22622
+    ],
+    [
+     37.36665,
+     -77.22466
+    ],
+    [
+     37.37499,
+     -77.22369
+    ],
+    [
+     37.37709,
+     -77.22605
+    ],
+    [
+     37.37845,
+     -77.23283
+    ],
+    [
+     37.38082,
+     -77.24047
+    ],
+    [
+     37.38715,
+     -77.24431
+    ],
+    [
+     37.39151,
+     -77.24394
+    ],
+    [
+     37.39484,
+     -77.24615
+    ],
+    [
+     37.39538,
+     -77.24797
+    ],
+    [
+     37.3951,
+     -77.25155
+    ],
+    [
+     37.39568,
+     -77.25332
+    ],
+    [
+     37.40319,
+     -77.2599
+    ],
+    [
+     37.40499,
+     -77.26342
+    ],
+    [
+     37.40669,
+     -77.27091
+    ],
+    [
+     37.40767,
+     -77.27852
+    ],
+    [
+     37.40989,
+     -77.28435
+    ],
+    [
+     37.41636,
+     -77.29337
+    ],
+    [
+     37.4258,
+     -77.30075
+    ],
+    [
+     37.42749,
+     -77.30745
+    ],
+    [
+     37.43064,
+     -77.31535
+    ],
+    [
+     37.43325,
+     -77.32741
+    ],
+    [
+     37.43668,
+     -77.33327
+    ],
+    [
+     37.43941,
+     -77.34042
+    ],
+    [
+     37.4421,
+     -77.34539
+    ],
+    [
+     37.44838,
+     -77.36156
+    ],
+    [
+     37.45611,
+     -77.37389
+    ],
+    [
+     37.47075,
+     -77.38847
+    ],
+    [
+     37.47811,
+     -77.39129
+    ],
+    [
+     37.48361,
+     -77.3954
+    ],
+    [
+     37.48982,
+     -77.40327
+    ],
+    [
+     37.49833,
+     -77.40566
+    ],
+    [
+     37.50143,
+     -77.409
+    ],
+    [
+     37.51031,
+     -77.41455
+    ],
+    [
+     37.51838,
+     -77.4143
+    ],
+    [
+     37.51934,
+     -77.4157
+    ],
+    [
+     37.52231,
+     -77.41673
+    ],
+    [
+     37.52411,
+     -77.41836
+    ],
+    [
+     37.52764,
+     -77.41902
+    ],
+    [
+     37.53142,
+     -77.42475
+    ],
+    [
+     37.53368,
+     -77.42258
+    ],
+    [
+     37.53359,
+     -77.422
+    ],
+    [
+     37.52607,
+     -77.40967
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + New Market Rd, %Osborne Tpke), routed + simplified 40 m",
+   "note": "VA 5 the River Road (New Market Road), Charles City Court House - Richmond"
+  },
+  "ride/rr_rfp": {
+   "ll": [
+    [
+     37.55463,
+     -77.44167
+    ],
+    [
+     37.55501,
+     -77.44544
+    ],
+    [
+     37.55804,
+     -77.4493
+    ],
+    [
+     37.56113,
+     -77.45693
+    ],
+    [
+     37.56437,
+     -77.46209
+    ],
+    [
+     37.56581,
+     -77.46382
+    ],
+    [
+     37.57696,
+     -77.47213
+    ],
+    [
+     37.59515,
+     -77.48524
+    ],
+    [
+     37.59986,
+     -77.48807
+    ],
+    [
+     37.63972,
+     -77.50641
+    ],
+    [
+     37.64423,
+     -77.50755
+    ],
+    [
+     37.69762,
+     -77.50018
+    ],
+    [
+     37.77154,
+     -77.47742
+    ],
+    [
+     37.79448,
+     -77.4711
+    ],
+    [
+     37.8349,
+     -77.45676
+    ],
+    [
+     37.83802,
+     -77.45643
+    ],
+    [
+     37.85926,
+     -77.45817
+    ],
+    [
+     37.86247,
+     -77.46289
+    ]
+   ],
+   "src": "TIGERweb Transportation (rail:Csx%), routed + simplified 30 m",
+   "note": "RF&P = the CSX line Richmond - Ashland - Doswell (Hanover Junction)"
+  },
+  "chanc/turnpike": {
+   "ll": [
+    [
+     38.32233,
+     -77.73332
+    ],
+    [
+     38.32364,
+     -77.73068
+    ],
+    [
+     38.32604,
+     -77.72828
+    ],
+    [
+     38.32533,
+     -77.72641
+    ],
+    [
+     38.32427,
+     -77.71951
+    ],
+    [
+     38.32446,
+     -77.71911
+    ],
+    [
+     38.32235,
+     -77.70547
+    ],
+    [
+     38.32191,
+     -77.70441
+    ],
+    [
+     38.32096,
+     -77.70034
+    ],
+    [
+     38.32102,
+     -77.69952
+    ],
+    [
+     38.32037,
+     -77.69675
+    ],
+    [
+     38.32006,
+     -77.6965
+    ],
+    [
+     38.31868,
+     -77.691
+    ],
+    [
+     38.31325,
+     -77.68274
+    ],
+    [
+     38.31178,
+     -77.67993
+    ],
+    [
+     38.31129,
+     -77.6785
+    ],
+    [
+     38.31049,
+     -77.67439
+    ],
+    [
+     38.31023,
+     -77.67191
+    ],
+    [
+     38.31022,
+     -77.66689
+    ],
+    [
+     38.31066,
+     -77.66124
+    ],
+    [
+     38.31046,
+     -77.66069
+    ],
+    [
+     38.31094,
+     -77.65243
+    ],
+    [
+     38.30968,
+     -77.64418
+    ],
+    [
+     38.30873,
+     -77.63608
+    ],
+    [
+     38.30606,
+     -77.62598
+    ],
+    [
+     38.3039,
+     -77.62123
+    ],
+    [
+     38.30206,
+     -77.61605
+    ],
+    [
+     38.29788,
+     -77.60695
+    ],
+    [
+     38.29705,
+     -77.60415
+    ],
+    [
+     38.29668,
+     -77.60378
+    ],
+    [
+     38.29685,
+     -77.60318
+    ],
+    [
+     38.29557,
+     -77.59602
+    ],
+    [
+     38.29528,
+     -77.59458
+    ],
+    [
+     38.29485,
+     -77.59383
+    ],
+    [
+     38.29355,
+     -77.58825
+    ],
+    [
+     38.29312,
+     -77.58366
+    ],
+    [
+     38.29277,
+     -77.58271
+    ],
+    [
+     38.29294,
+     -77.58205
+    ],
+    [
+     38.29251,
+     -77.5801
+    ],
+    [
+     38.29267,
+     -77.57953
+    ],
+    [
+     38.29246,
+     -77.57916
+    ],
+    [
+     38.29045,
+     -77.55771
+    ],
+    [
+     38.29059,
+     -77.55603
+    ],
+    [
+     38.2904,
+     -77.55579
+    ],
+    [
+     38.29007,
+     -77.5513
+    ],
+    [
+     38.2902,
+     -77.5503
+    ],
+    [
+     38.29006,
+     -77.54901
+    ],
+    [
+     38.28981,
+     -77.54895
+    ],
+    [
+     38.29001,
+     -77.54863
+    ],
+    [
+     38.28893,
+     -77.53864
+    ],
+    [
+     38.28908,
+     -77.53817
+    ],
+    [
+     38.28903,
+     -77.53439
+    ],
+    [
+     38.28887,
+     -77.53382
+    ],
+    [
+     38.28916,
+     -77.53205
+    ],
+    [
+     38.28988,
+     -77.5298
+    ],
+    [
+     38.29279,
+     -77.522
+    ],
+    [
+     38.29313,
+     -77.52169
+    ],
+    [
+     38.29399,
+     -77.51878
+    ],
+    [
+     38.29438,
+     -77.51832
+    ],
+    [
+     38.2959,
+     -77.51385
+    ],
+    [
+     38.29603,
+     -77.50867
+    ],
+    [
+     38.29633,
+     -77.50588
+    ],
+    [
+     38.29614,
+     -77.50515
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Plank Rd), routed + simplified 15 m",
+   "note": "VA 3 = the Orange Turnpike (+ the Plank Road, together from Wilderness Church to Chancellorsville), Wilderness Church - Dowdall's - Chancellorsville - Zoan Church"
+  },
+  "chanc/plank_sw": {
+   "ll": [
+    [
+     38.31011,
+     -77.66498
+    ],
+    [
+     38.30996,
+     -77.66834
+    ],
+    [
+     38.31008,
+     -77.67256
+    ],
+    [
+     38.30954,
+     -77.67288
+    ],
+    [
+     38.30642,
+     -77.67945
+    ],
+    [
+     38.30387,
+     -77.69251
+    ],
+    [
+     38.30363,
+     -77.69772
+    ],
+    [
+     38.30222,
+     -77.70716
+    ],
+    [
+     38.298,
+     -77.71461
+    ],
+    [
+     38.29245,
+     -77.72117
+    ],
+    [
+     38.28741,
+     -77.72799
+    ],
+    [
+     38.28384,
+     -77.73139
+    ],
+    [
+     38.27957,
+     -77.73965
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Orange Plank Rd, Co Rd 621, State Rte 621), routed + simplified 15 m",
+   "note": "Orange Plank Road (VA 621) SW from Dowdall's"
+  },
+  "chanc/elys_ford_road": {
+   "ll": [
+    [
+     38.30835,
+     -77.63447
+    ],
+    [
+     38.30877,
+     -77.63429
+    ],
+    [
+     38.31495,
+     -77.63524
+    ],
+    [
+     38.31681,
+     -77.63641
+    ],
+    [
+     38.31922,
+     -77.64027
+    ],
+    [
+     38.32216,
+     -77.64275
+    ],
+    [
+     38.32324,
+     -77.64604
+    ],
+    [
+     38.32472,
+     -77.64835
+    ],
+    [
+     38.3262,
+     -77.64955
+    ],
+    [
+     38.32757,
+     -77.65234
+    ],
+    [
+     38.32847,
+     -77.65307
+    ],
+    [
+     38.33031,
+     -77.65324
+    ],
+    [
+     38.33115,
+     -77.6537
+    ],
+    [
+     38.33339,
+     -77.65705
+    ],
+    [
+     38.33613,
+     -77.65958
+    ],
+    [
+     38.33903,
+     -77.66291
+    ],
+    [
+     38.34145,
+     -77.66489
+    ],
+    [
+     38.34419,
+     -77.6687
+    ],
+    [
+     38.34528,
+     -77.67163
+    ],
+    [
+     38.34782,
+     -77.67296
+    ],
+    [
+     38.34898,
+     -77.67406
+    ],
+    [
+     38.35036,
+     -77.67465
+    ],
+    [
+     38.35158,
+     -77.67585
+    ],
+    [
+     38.35298,
+     -77.67608
+    ],
+    [
+     38.35592,
+     -77.67768
+    ],
+    [
+     38.35616,
+     -77.67827
+    ],
+    [
+     38.35616,
+     -77.6791
+    ],
+    [
+     38.35561,
+     -77.68192
+    ],
+    [
+     38.35603,
+     -77.68351
+    ],
+    [
+     38.35696,
+     -77.68469
+    ],
+    [
+     38.35877,
+     -77.68553
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Elys Ford Rd, Old Elys Ford Rd, Bullock Rd, Co Rd 610, State Rte 610), routed + simplified 15 m",
+   "note": "Ely's Ford Road (VA 610), Chancellorsville - Bullock house - Ely's Ford"
+  },
+  "chanc/us_ford_road": {
+   "ll": [
+    [
+     38.31749,
+     -77.63738
+    ],
+    [
+     38.31922,
+     -77.64027
+    ],
+    [
+     38.32039,
+     -77.64114
+    ],
+    [
+     38.32158,
+     -77.64114
+    ],
+    [
+     38.32436,
+     -77.64213
+    ],
+    [
+     38.32742,
+     -77.64198
+    ],
+    [
+     38.32938,
+     -77.64279
+    ],
+    [
+     38.33119,
+     -77.64263
+    ],
+    [
+     38.33323,
+     -77.64106
+    ],
+    [
+     38.33661,
+     -77.63701
+    ],
+    [
+     38.33869,
+     -77.63596
+    ],
+    [
+     38.34105,
+     -77.6335
+    ],
+    [
+     38.34251,
+     -77.63005
+    ],
+    [
+     38.34266,
+     -77.62516
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + US Ford Rd, Us Ford Rd, Bullock Rd, Co Rd 610, Elys Ford Rd), routed + simplified 15 m",
+   "note": "United States Ford Road (Bullock road north to the ford)"
+  },
+  "chanc/furnace_road": {
+   "ll": [
+    [
+     38.28603,
+     -77.59141
+    ],
+    [
+     38.28321,
+     -77.60532
+    ],
+    [
+     38.28321,
+     -77.60703
+    ],
+    [
+     38.28375,
+     -77.61065
+    ],
+    [
+     38.28531,
+     -77.61477
+    ],
+    [
+     38.28807,
+     -77.61731
+    ],
+    [
+     38.29154,
+     -77.62154
+    ],
+    [
+     38.29486,
+     -77.62494
+    ],
+    [
+     38.29446,
+     -77.62897
+    ],
+    [
+     38.2941,
+     -77.62967
+    ],
+    [
+     38.29165,
+     -77.63185
+    ],
+    [
+     38.28853,
+     -77.63734
+    ],
+    [
+     38.28856,
+     -77.6443
+    ],
+    [
+     38.2892,
+     -77.64693
+    ],
+    [
+     38.28887,
+     -77.64794
+    ],
+    [
+     38.28733,
+     -77.64884
+    ],
+    [
+     38.28597,
+     -77.64897
+    ],
+    [
+     38.28287,
+     -77.64745
+    ],
+    [
+     38.28108,
+     -77.64579
+    ],
+    [
+     38.27926,
+     -77.64576
+    ],
+    [
+     38.27725,
+     -77.6479
+    ],
+    [
+     38.27539,
+     -77.65111
+    ],
+    [
+     38.27451,
+     -77.65212
+    ],
+    [
+     38.271,
+     -77.65403
+    ],
+    [
+     38.27028,
+     -77.65504
+    ],
+    [
+     38.26914,
+     -77.6578
+    ],
+    [
+     38.26694,
+     -77.65992
+    ],
+    [
+     38.26662,
+     -77.66105
+    ],
+    [
+     38.26669,
+     -77.66169
+    ],
+    [
+     38.26749,
+     -77.66374
+    ],
+    [
+     38.26901,
+     -77.66594
+    ],
+    [
+     38.26939,
+     -77.66773
+    ],
+    [
+     38.26923,
+     -77.66856
+    ],
+    [
+     38.26762,
+     -77.67158
+    ],
+    [
+     38.26718,
+     -77.67422
+    ],
+    [
+     38.26946,
+     -77.67536
+    ],
+    [
+     38.27169,
+     -77.678
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Furnace Rd, Jackson Trl%, Old Plank Rd, Catharpin Rd, Brock Rd), routed + simplified 15 m",
+   "note": "Furnace Road + Jackson Trail (the flank march past Catharine Furnace)"
+  },
+  "chanc/hazel_grove_lane": {
+   "ll": [
+    [
+     38.28906,
+     -77.64784
+    ],
+    [
+     38.28976,
+     -77.64771
+    ],
+    [
+     38.29131,
+     -77.64833
+    ],
+    [
+     38.29373,
+     -77.64812
+    ],
+    [
+     38.29491,
+     -77.64843
+    ],
+    [
+     38.29615,
+     -77.64742
+    ],
+    [
+     38.29739,
+     -77.647
+    ],
+    [
+     38.29974,
+     -77.64722
+    ],
+    [
+     38.30122,
+     -77.64688
+    ],
+    [
+     38.30147,
+     -77.64716
+    ],
+    [
+     38.30216,
+     -77.64961
+    ],
+    [
+     38.30279,
+     -77.65051
+    ],
+    [
+     38.30544,
+     -77.65237
+    ],
+    [
+     38.30691,
+     -77.65235
+    ],
+    [
+     38.31065,
+     -77.65132
+    ],
+    [
+     38.30998,
+     -77.64524
+    ],
+    [
+     38.30952,
+     -77.64291
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Stuart Dr, Sickles Dr, Slocum Dr, Furnace Rd, Hooker Dr), routed + simplified 15 m",
+   "note": "the lane Catharine Furnace - Hazel Grove - Fairview (NPS Stuart Drive)"
+  },
+  "chanc/mine_road": {
+   "ll": [
+    [
+     38.29637,
+     -77.60049
+    ],
+    [
+     38.29685,
+     -77.60318
+    ],
+    [
+     38.29668,
+     -77.60378
+    ],
+    [
+     38.29705,
+     -77.60415
+    ],
+    [
+     38.29788,
+     -77.60695
+    ],
+    [
+     38.30206,
+     -77.61605
+    ],
+    [
+     38.3039,
+     -77.62123
+    ],
+    [
+     38.30544,
+     -77.62454
+    ],
+    [
+     38.30526,
+     -77.62492
+    ],
+    [
+     38.30647,
+     -77.62844
+    ],
+    [
+     38.30685,
+     -77.62879
+    ],
+    [
+     38.30779,
+     -77.63232
+    ],
+    [
+     38.30819,
+     -77.63089
+    ],
+    [
+     38.30711,
+     -77.62528
+    ],
+    [
+     38.30803,
+     -77.62239
+    ],
+    [
+     38.3098,
+     -77.62178
+    ],
+    [
+     38.31075,
+     -77.62006
+    ],
+    [
+     38.31305,
+     -77.6176
+    ],
+    [
+     38.31457,
+     -77.61446
+    ],
+    [
+     38.31584,
+     -77.61325
+    ],
+    [
+     38.31659,
+     -77.61196
+    ],
+    [
+     38.31712,
+     -77.60961
+    ],
+    [
+     38.31906,
+     -77.60499
+    ],
+    [
+     38.32059,
+     -77.60265
+    ],
+    [
+     38.32243,
+     -77.60131
+    ],
+    [
+     38.32351,
+     -77.60096
+    ],
+    [
+     38.32635,
+     -77.59761
+    ],
+    [
+     38.32954,
+     -77.59147
+    ],
+    [
+     38.33183,
+     -77.5881
+    ],
+    [
+     38.33235,
+     -77.58589
+    ],
+    [
+     38.33255,
+     -77.58226
+    ],
+    [
+     38.33216,
+     -77.57724
+    ],
+    [
+     38.33154,
+     -77.57519
+    ],
+    [
+     38.33152,
+     -77.57374
+    ],
+    [
+     38.33062,
+     -77.571
+    ],
+    [
+     38.32649,
+     -77.56389
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Co Rd 618, State Rte 618, Mine Rd, Old Mineral Springs Rd), routed + simplified 20 m",
+   "note": "Mine Road (VA 618) north from the Turnpike"
+  },
+  "brandy/rr_oa": {
+   "ll": [
+    [
+     38.46472,
+     -77.99396
+    ],
+    [
+     38.46687,
+     -77.99433
+    ],
+    [
+     38.46939,
+     -77.99431
+    ],
+    [
+     38.47128,
+     -77.99394
+    ],
+    [
+     38.47281,
+     -77.99258
+    ],
+    [
+     38.47363,
+     -77.99064
+    ],
+    [
+     38.49142,
+     -77.92888
+    ],
+    [
+     38.50594,
+     -77.87706
+    ],
+    [
+     38.51768,
+     -77.83661
+    ],
+    [
+     38.52128,
+     -77.82727
+    ],
+    [
+     38.52815,
+     -77.81235
+    ],
+    [
+     38.52956,
+     -77.80989
+    ],
+    [
+     38.53381,
+     -77.80446
+    ],
+    [
+     38.53834,
+     -77.80003
+    ],
+    [
+     38.55008,
+     -77.78956
+    ],
+    [
+     38.55962,
+     -77.77989
+    ],
+    [
+     38.5636,
+     -77.77527
+    ],
+    [
+     38.57581,
+     -77.75761
+    ]
+   ],
+   "src": "TIGERweb Transportation (rail:Norfolk Southern%), routed + simplified 15 m",
+   "note": "the Orange & Alexandria RR = the Norfolk Southern line (Culpeper - Brandy Station - Rappahannock Station / Remington)"
+  },
+  "brandy/culpeper_road": {
+   "ll": [
+    [
+     38.47333,
+     -77.99613
+    ],
+    [
+     38.47877,
+     -77.99406
+    ],
+    [
+     38.47982,
+     -77.99321
+    ],
+    [
+     38.48047,
+     -77.99185
+    ],
+    [
+     38.48111,
+     -77.97754
+    ],
+    [
+     38.48587,
+     -77.96698
+    ],
+    [
+     38.48662,
+     -77.95293
+    ],
+    [
+     38.48768,
+     -77.94221
+    ],
+    [
+     38.50096,
+     -77.896
+    ],
+    [
+     38.5018,
+     -77.89354
+    ],
+    [
+     38.50362,
+     -77.89434
+    ],
+    [
+     38.50351,
+     -77.88959
+    ],
+    [
+     38.50395,
+     -77.88624
+    ],
+    [
+     38.51014,
+     -77.86396
+    ],
+    [
+     38.51233,
+     -77.85868
+    ],
+    [
+     38.51704,
+     -77.84007
+    ],
+    [
+     38.51872,
+     -77.83687
+    ],
+    [
+     38.52277,
+     -77.83237
+    ],
+    [
+     38.52517,
+     -77.82477
+    ],
+    [
+     38.52662,
+     -77.82191
+    ],
+    [
+     38.52634,
+     -77.82098
+    ],
+    [
+     38.52693,
+     -77.8191
+    ],
+    [
+     38.53002,
+     -77.81382
+    ],
+    [
+     38.53113,
+     -77.81017
+    ],
+    [
+     38.53392,
+     -77.8083
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + James Monroe Hwy, %Hwy 29, %Hwy 15, Brandy Rd, Alanthus Rd, Main St), routed + simplified 25 m",
+   "note": "the road Culpeper - Brandy Station - Rappahannock Station beside the railroad (US 15/29 + Brandy Rd)"
+  },
+  "brandy/beverly_ford_road": {
+   "ll": [
+    [
+     38.5018,
+     -77.89354
+    ],
+    [
+     38.50484,
+     -77.89474
+    ],
+    [
+     38.50397,
+     -77.89178
+    ],
+    [
+     38.50398,
+     -77.89058
+    ],
+    [
+     38.50761,
+     -77.88396
+    ],
+    [
+     38.50937,
+     -77.88215
+    ],
+    [
+     38.50976,
+     -77.87932
+    ],
+    [
+     38.51039,
+     -77.87736
+    ],
+    [
+     38.51089,
+     -77.87629
+    ],
+    [
+     38.51219,
+     -77.87475
+    ],
+    [
+     38.51363,
+     -77.86476
+    ],
+    [
+     38.5136,
+     -77.86061
+    ],
+    [
+     38.51403,
+     -77.85968
+    ],
+    [
+     38.5154,
+     -77.85894
+    ],
+    [
+     38.51564,
+     -77.85949
+    ],
+    [
+     38.51572,
+     -77.86086
+    ],
+    [
+     38.51512,
+     -77.86339
+    ],
+    [
+     38.51537,
+     -77.86452
+    ],
+    [
+     38.51613,
+     -77.86554
+    ],
+    [
+     38.51725,
+     -77.8659
+    ],
+    [
+     38.5215,
+     -77.86535
+    ],
+    [
+     38.53032,
+     -77.86026
+    ],
+    [
+     38.53369,
+     -77.85413
+    ],
+    [
+     38.53523,
+     -77.85286
+    ],
+    [
+     38.53745,
+     -77.85223
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Beverly Ford Rd, St James Church Rd, Fleetwood Heights Rd, Alanthus Rd, Brandy Rd), routed + simplified 15 m",
+   "note": "Beverly Ford Road: Brandy Station - Fleetwood Hill - St. James Church - Beverly's Ford"
+  },
+  "brandy/stevensburg_culpeper": {
+   "ll": [
+    [
+     38.47333,
+     -77.99613
+    ],
+    [
+     38.46476,
+     -77.99942
+    ],
+    [
+     38.45822,
+     -77.99045
+    ],
+    [
+     38.45011,
+     -77.98353
+    ],
+    [
+     38.44627,
+     -77.97915
+    ],
+    [
+     38.44564,
+     -77.97788
+    ],
+    [
+     38.44538,
+     -77.97535
+    ],
+    [
+     38.44601,
+     -77.97303
+    ],
+    [
+     38.44954,
+     -77.96804
+    ],
+    [
+     38.45069,
+     -77.9645
+    ],
+    [
+     38.45145,
+     -77.9544
+    ],
+    [
+     38.45104,
+     -77.93901
+    ],
+    [
+     38.45011,
+     -77.93397
+    ],
+    [
+     38.44505,
+     -77.92272
+    ],
+    [
+     38.44162,
+     -77.90008
+    ],
+    [
+     38.44505,
+     -77.92272
+    ],
+    [
+     38.44984,
+     -77.93326
+    ],
+    [
+     38.45081,
+     -77.93656
+    ],
+    [
+     38.45145,
+     -77.9544
+    ],
+    [
+     38.45069,
+     -77.9645
+    ],
+    [
+     38.44973,
+     -77.96767
+    ],
+    [
+     38.44652,
+     -77.97204
+    ],
+    [
+     38.44538,
+     -77.97535
+    ],
+    [
+     38.44542,
+     -77.97697
+    ],
+    [
+     38.44606,
+     -77.9788
+    ],
+    [
+     38.45005,
+     -77.98326
+    ],
+    [
+     38.45751,
+     -77.97085
+    ],
+    [
+     38.46028,
+     -77.96712
+    ],
+    [
+     38.48534,
+     -77.93904
+    ],
+    [
+     38.48899,
+     -77.93721
+    ],
+    [
+     38.49275,
+     -77.93462
+    ],
+    [
+     38.49513,
+     -77.93237
+    ],
+    [
+     38.49671,
+     -77.92947
+    ],
+    [
+     38.49863,
+     -77.92446
+    ],
+    [
+     38.5037,
+     -77.89636
+    ],
+    [
+     38.50341,
+     -77.88858
+    ],
+    [
+     38.50995,
+     -77.86461
+    ],
+    [
+     38.51239,
+     -77.85801
+    ],
+    [
+     38.51415,
+     -77.85177
+    ],
+    [
+     38.51317,
+     -77.85121
+    ],
+    [
+     38.51372,
+     -77.84754
+    ],
+    [
+     38.51356,
+     -77.84663
+    ],
+    [
+     38.50297,
+     -77.82236
+    ],
+    [
+     38.48423,
+     -77.80518
+    ],
+    [
+     38.4829,
+     -77.79976
+    ],
+    [
+     38.48256,
+     -77.79157
+    ],
+    [
+     38.48068,
+     -77.78483
+    ],
+    [
+     38.47942,
+     -77.78284
+    ],
+    [
+     38.47722,
+     -77.78279
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Germanna Hwy, Carrico Mills Rd, Kellys Ford Rd, Raccoon Ford Rd), routed + simplified 25 m",
+   "note": "Culpeper - Stevensburg - toward Kelly's Ford (VA 3)"
+  },
+  "penwide/williamsburg_road": {
+   "ll": [
+    [
+     37.52607,
+     -77.40967
+    ],
+    [
+     37.52404,
+     -77.40372
+    ],
+    [
+     37.51485,
+     -77.39436
+    ],
+    [
+     37.51814,
+     -77.38456
+    ],
+    [
+     37.51801,
+     -77.3394
+    ],
+    [
+     37.52343,
+     -77.31632
+    ],
+    [
+     37.51865,
+     -77.2938
+    ],
+    [
+     37.51051,
+     -77.2768
+    ],
+    [
+     37.5083,
+     -77.26763
+    ],
+    [
+     37.50789,
+     -77.25746
+    ],
+    [
+     37.51482,
+     -77.20308
+    ],
+    [
+     37.5139,
+     -77.19746
+    ],
+    [
+     37.50784,
+     -77.18778
+    ],
+    [
+     37.51069,
+     -77.19266
+    ],
+    [
+     37.52058,
+     -77.1855
+    ],
+    [
+     37.53256,
+     -77.15013
+    ],
+    [
+     37.5336,
+     -77.11869
+    ],
+    [
+     37.52333,
+     -77.06353
+    ],
+    [
+     37.5274,
+     -77.0227
+    ],
+    [
+     37.52449,
+     -77.01063
+    ],
+    [
+     37.51451,
+     -76.99063
+    ],
+    [
+     37.51528,
+     -76.98243
+    ],
+    [
+     37.51804,
+     -76.97835
+    ],
+    [
+     37.5167,
+     -76.96651
+    ],
+    [
+     37.50158,
+     -76.94053
+    ],
+    [
+     37.50351,
+     -76.91145
+    ],
+    [
+     37.50162,
+     -76.87522
+    ],
+    [
+     37.47774,
+     -76.84699
+    ],
+    [
+     37.43658,
+     -76.83569
+    ],
+    [
+     37.41797,
+     -76.82179
+    ],
+    [
+     37.40821,
+     -76.80964
+    ],
+    [
+     37.39074,
+     -76.80404
+    ],
+    [
+     37.38111,
+     -76.80552
+    ],
+    [
+     37.37699,
+     -76.79676
+    ],
+    [
+     37.3768,
+     -76.78648
+    ],
+    [
+     37.37232,
+     -76.77598
+    ],
+    [
+     37.36535,
+     -76.76774
+    ],
+    [
+     37.34972,
+     -76.76212
+    ],
+    [
+     37.33885,
+     -76.75365
+    ],
+    [
+     37.32278,
+     -76.73658
+    ],
+    [
+     37.28706,
+     -76.72156
+    ],
+    [
+     37.28488,
+     -76.71595
+    ],
+    [
+     37.2841,
+     -76.70087
+    ],
+    [
+     37.27549,
+     -76.70618
+    ],
+    [
+     37.27462,
+     -76.69509
+    ],
+    [
+     37.27075,
+     -76.68861
+    ],
+    [
+     37.2789,
+     -76.6901
+    ],
+    [
+     37.28647,
+     -76.68599
+    ],
+    [
+     37.27184,
+     -76.6796
+    ],
+    [
+     37.25827,
+     -76.66984
+    ],
+    [
+     37.24117,
+     -76.64858
+    ],
+    [
+     37.23603,
+     -76.63077
+    ],
+    [
+     37.21545,
+     -76.60327
+    ],
+    [
+     37.21206,
+     -76.58028
+    ],
+    [
+     37.20701,
+     -76.57379
+    ],
+    [
+     37.21198,
+     -76.57193
+    ],
+    [
+     37.2308,
+     -76.55685
+    ],
+    [
+     37.23413,
+     -76.53551
+    ],
+    [
+     37.22517,
+     -76.52118
+    ],
+    [
+     37.22384,
+     -76.51535
+    ],
+    [
+     37.23053,
+     -76.51463
+    ],
+    [
+     37.23884,
+     -76.50976
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + %Williamsburg Rd, Pocahontas Trl, New Kent Hwy, Richmond Rd, %Hwy 60), routed + simplified 120 m",
+   "note": "US 60 the Williamsburg Road + the Stage road, Richmond - Bottom's Bridge - New Kent CH - Williamsburg - Yorktown"
+  },
+  "penwide/yorktown_hampton": {
+   "ll": [
+    [
+     37.23884,
+     -76.50976
+    ],
+    [
+     37.2281,
+     -76.51522
+    ],
+    [
+     37.2118,
+     -76.51347
+    ],
+    [
+     37.20787,
+     -76.51014
+    ],
+    [
+     37.1974,
+     -76.49219
+    ],
+    [
+     37.18102,
+     -76.48215
+    ],
+    [
+     37.16924,
+     -76.47197
+    ],
+    [
+     37.16444,
+     -76.46515
+    ],
+    [
+     37.14019,
+     -76.45647
+    ],
+    [
+     37.12723,
+     -76.45882
+    ],
+    [
+     37.10996,
+     -76.44074
+    ],
+    [
+     37.10582,
+     -76.42953
+    ],
+    [
+     37.08828,
+     -76.42439
+    ],
+    [
+     37.04701,
+     -76.43009
+    ],
+    [
+     37.04235,
+     -76.42788
+    ],
+    [
+     37.03895,
+     -76.41401
+    ],
+    [
+     37.04108,
+     -76.40494
+    ],
+    [
+     37.03896,
+     -76.40175
+    ],
+    [
+     37.04389,
+     -76.37676
+    ],
+    [
+     37.03934,
+     -76.37331
+    ],
+    [
+     37.03124,
+     -76.35158
+    ],
+    [
+     37.02436,
+     -76.34977
+    ],
+    [
+     37.02607,
+     -76.33579
+    ],
+    [
+     37.02315,
+     -76.32711
+    ],
+    [
+     37.01629,
+     -76.31799
+    ],
+    [
+     37.0144,
+     -76.31856
+    ],
+    [
+     37.01004,
+     -76.31413
+    ],
+    [
+     37.00346,
+     -76.31159
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + George Washington Memorial Hwy, Mercury Blvd, Big Bethel Rd, Kecoughtan Rd, %Hwy 17, Victoria Blvd, Mallory St, Fort Monroe Rd), routed + simplified 120 m",
+   "note": "Yorktown - Big Bethel - Hampton - Fort Monroe"
+  },
+  "penwide/rr_petersburg": {
+   "ll": [
+    [
+     37.53003,
+     -77.43149
+    ],
+    [
+     37.50374,
+     -77.42779
+    ],
+    [
+     37.49715,
+     -77.42988
+    ],
+    [
+     37.48464,
+     -77.43825
+    ],
+    [
+     37.45032,
+     -77.43874
+    ],
+    [
+     37.4415,
+     -77.43463
+    ],
+    [
+     37.4224,
+     -77.43097
+    ],
+    [
+     37.41145,
+     -77.43487
+    ],
+    [
+     37.39616,
+     -77.44526
+    ],
+    [
+     37.38836,
+     -77.45378
+    ],
+    [
+     37.37525,
+     -77.45422
+    ],
+    [
+     37.35733,
+     -77.44351
+    ],
+    [
+     37.34237,
+     -77.4239
+    ],
+    [
+     37.3099,
+     -77.40242
+    ],
+    [
+     37.272,
+     -77.4066
+    ],
+    [
+     37.26312,
+     -77.41635
+    ],
+    [
+     37.23248,
+     -77.43442
+    ],
+    [
+     37.21823,
+     -77.42868
+    ]
+   ],
+   "src": "TIGERweb Transportation (rail:Csx%), routed + simplified 120 m",
+   "note": "the Richmond & Petersburg RR (CSX)"
+  },
+  "brandy/kellys_ford_road": {
+   "ll": [
+    [
+     38.5018,
+     -77.89354
+    ],
+    [
+     38.50362,
+     -77.89434
+    ],
+    [
+     38.50341,
+     -77.88858
+    ],
+    [
+     38.50995,
+     -77.86461
+    ],
+    [
+     38.51239,
+     -77.85801
+    ],
+    [
+     38.51415,
+     -77.85177
+    ],
+    [
+     38.51317,
+     -77.85121
+    ],
+    [
+     38.51373,
+     -77.84716
+    ],
+    [
+     38.50297,
+     -77.82236
+    ],
+    [
+     38.48947,
+     -77.8103
+    ],
+    [
+     38.48423,
+     -77.80518
+    ],
+    [
+     38.4829,
+     -77.79976
+    ],
+    [
+     38.48281,
+     -77.79474
+    ],
+    [
+     38.48239,
+     -77.79084
+    ],
+    [
+     38.48068,
+     -77.78483
+    ],
+    [
+     38.47984,
+     -77.78328
+    ],
+    [
+     38.47869,
+     -77.7826
+    ],
+    [
+     38.47722,
+     -77.78279
+    ],
+    [
+     38.47707,
+     -77.78172
+    ],
+    [
+     38.47763,
+     -77.7802
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Kellys Ford Rd, Brandy Rd, Edwards Shop Rd, Carrico Mills Rd, Stevensburg Rd, Alanthus Rd, Main St, James Monroe Hwy, %Hwy 29, %Hwy 15, Elkwood Rd, Old Kellys Ford Rd), routed + simplified 20 m",
+   "note": "Brandy Station - Kelly's Ford"
+  },
+  "brandy/stevensburg_road": {
+   "ll": [
+    [
+     38.5018,
+     -77.89354
+    ],
+    [
+     38.48926,
+     -77.93684
+    ],
+    [
+     38.48534,
+     -77.93904
+    ],
+    [
+     38.46028,
+     -77.96712
+    ],
+    [
+     38.45751,
+     -77.97085
+    ],
+    [
+     38.45005,
+     -77.98326
+    ],
+    [
+     38.44653,
+     -77.97953
+    ],
+    [
+     38.44574,
+     -77.97816
+    ],
+    [
+     38.44538,
+     -77.97535
+    ],
+    [
+     38.44652,
+     -77.97204
+    ],
+    [
+     38.44973,
+     -77.96767
+    ],
+    [
+     38.45069,
+     -77.9645
+    ],
+    [
+     38.45145,
+     -77.9544
+    ],
+    [
+     38.45102,
+     -77.9456
+    ],
+    [
+     38.45104,
+     -77.93901
+    ],
+    [
+     38.4503,
+     -77.93453
+    ],
+    [
+     38.44534,
+     -77.9235
+    ],
+    [
+     38.44451,
+     -77.92023
+    ],
+    [
+     38.44162,
+     -77.90008
+    ],
+    [
+     38.44318,
+     -77.89984
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Stevensburg Rd, Brandy Rd, Germanna Hwy, Alanthus Rd, Main St, James Monroe Hwy, %Hwy 29, %Hwy 15, Batna Rd), routed + simplified 20 m",
+   "note": "Brandy Station - Stevensburg"
+  },
+  "chanc/plank_east": {
+   "ll": [
+    [
+     38.30754,
+     -77.63247
+    ],
+    [
+     38.30801,
+     -77.63421
+    ],
+    [
+     38.30543,
+     -77.63423
+    ],
+    [
+     38.30426,
+     -77.63395
+    ],
+    [
+     38.3009,
+     -77.63226
+    ],
+    [
+     38.29611,
+     -77.62689
+    ],
+    [
+     38.29428,
+     -77.62421
+    ],
+    [
+     38.29129,
+     -77.62128
+    ],
+    [
+     38.28807,
+     -77.61731
+    ],
+    [
+     38.28591,
+     -77.61547
+    ],
+    [
+     38.28517,
+     -77.61452
+    ],
+    [
+     38.28375,
+     -77.61065
+    ],
+    [
+     38.28317,
+     -77.60578
+    ],
+    [
+     38.28603,
+     -77.59141
+    ]
+   ],
+   "src": "TIGERweb Transportation (S1200 + Old Plank Rd, Plank Rd, Co Rd 610, State Rte 610), routed + simplified 15 m",
+   "note": "the Orange Plank Road east of Chancellorsville (Old Plank Road)"
+  },
+  "ride/rr_vc": {
+   "ll": [
+    [
+     37.59452,
+     -77.4081
+    ],
+    [
+     37.59707,
+     -77.40786
+    ],
+    [
+     37.60543,
+     -77.41306
+    ],
+    [
+     37.60829,
+     -77.41318
+    ],
+    [
+     37.61035,
+     -77.41128
+    ],
+    [
+     37.61735,
+     -77.39825
+    ],
+    [
+     37.61926,
+     -77.39674
+    ],
+    [
+     37.62381,
+     -77.39546
+    ],
+    [
+     37.63321,
+     -77.3984
+    ],
+    [
+     37.63903,
+     -77.39683
+    ],
+    [
+     37.64138,
+     -77.39723
+    ],
+    [
+     37.64649,
+     -77.39948
+    ],
+    [
+     37.65677,
+     -77.40677
+    ],
+    [
+     37.66327,
+     -77.40849
+    ],
+    [
+     37.66624,
+     -77.40777
+    ],
+    [
+     37.67083,
+     -77.40152
+    ],
+    [
+     37.67446,
+     -77.39919
+    ],
+    [
+     37.678,
+     -77.40042
+    ],
+    [
+     37.684,
+     -77.40402
+    ],
+    [
+     37.70464,
+     -77.40403
+    ],
+    [
+     37.71753,
+     -77.39877
+    ],
+    [
+     37.71969,
+     -77.39717
+    ],
+    [
+     37.72182,
+     -77.3937
+    ],
+    [
+     37.72394,
+     -77.38429
+    ],
+    [
+     37.72853,
+     -77.37388
+    ],
+    [
+     37.73559,
+     -77.36549
+    ],
+    [
+     37.74122,
+     -77.36126
+    ],
+    [
+     37.74357,
+     -77.36047
+    ],
+    [
+     37.74571,
+     -77.36076
+    ],
+    [
+     37.74721,
+     -77.36156
+    ],
+    [
+     37.75443,
+     -77.36762
+    ],
+    [
+     37.75633,
+     -77.3698
+    ],
+    [
+     37.75724,
+     -77.3721
+    ],
+    [
+     37.75923,
+     -77.38061
+    ],
+    [
+     37.76618,
+     -77.39531
+    ],
+    [
+     37.77094,
+     -77.40356
+    ],
+    [
+     37.77428,
+     -77.4061
+    ],
+    [
+     37.78162,
+     -77.40758
+    ]
+   ],
+   "src": "TIGERweb Transportation (rail:Csx%), routed + simplified 30 m",
+   "note": "the Virginia Central RR = the CSX (ex-C&O) line Richmond - Atlee - Peake's - by Hanover Court House - Hanover Junction"
+  }
+ },
+ "bbox": {
+  "penwide": {
+   "center": [
+    37.51,
+    -77.22
+   ],
+   "zoom": 11
+  },
+  "rich": {
+   "center": [
+    37.565,
+    -77.36
+   ],
+   "zoom": 14
+  },
+  "ride": {
+   "center": [
+    37.565,
+    -77.21
+   ],
+   "zoom": 12
+  },
+  "chanc": {
+   "center": [
+    38.318,
+    -77.63
+   ],
+   "zoom": 14
+  },
+  "brandy": {
+   "center": [
+    38.5,
+    -77.87
+   ],
+   "zoom": 13
+  },
+  "east": {
+   "center": [
+    38.75,
+    -77.4
+   ],
+   "zoom": 8
+  }
+ },
+ "meta": {
+  "made": "2026-12-10",
+  "by": "map agent (stuart #25)",
+  "schema": "wayne/research/GEO.json",
+  "tools": "tools/geo_lines_st.py (TIGERweb lines), tools/geo_build_st.py (this file)"
+ }
+}

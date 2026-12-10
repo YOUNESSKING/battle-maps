@@ -1,44 +1,44 @@
 {
- "m1-7": {
-  "from": "Before dawn, Wayne wrote",
-  "to": "determined to be free.",
+ "m2-7": {
+  "from": "Stuart's men met Lee's",
+  "to": "one again.",
   "shots": [
    {
-    "photo": "assets/media/arch_stony_point_assault.jpg",
+    "photo": "assets/media/arch_chancellor_ruins.jpg",
     "move": "in",
     "focus": [
-     0.45,
-     0.5
+     0.5,
+     0.4
     ],
     "depth": true,
     "frame": true,
-    "label": "WAYNE CARRIED INTO STONY POINT \u00b7 ENGRAVING, 1885"
+    "label": "CHANCELLOR HOUSE RUINS · PHOTOGRAPH, 1865"
    }
   ]
  },
- "m2-5": {
-  "from": "Wayne called it",
-  "to": "blamed his impetuosity.",
+ "m3-6": {
+  "from": "For hours, the two sides charged",
+  "to": "the largest cavalry battle of the war.",
   "shots": [
    {
-    "photo": "assets/media/arch_wayne_peale.jpg",
+    "photo": "assets/media/arch_stuart_1863.jpg",
     "move": "out",
     "focus": [
      0.5,
-     0.3
+     0.32
     ],
     "depth": true,
     "frame": true,
-    "label": "ANTHONY WAYNE \u00b7 ENGRAVING AFTER C. W. PEALE"
+    "label": "J. E. B. STUART · PHOTOGRAPH, c. 1863"
    }
   ]
  },
- "m3-5": {
-  "from": "His dragoons rode along the river bank",
-  "to": "swung around the far flank.",
+ "e-2": {
+  "from": "In the fighting,",
+  "to": "the next evening.",
   "shots": [
    {
-    "photo": "assets/media/arch_fallen_timbers_zogbaum.jpg",
+    "photo": "assets/media/arch_yellow_tavern.jpg",
     "move": "in",
     "focus": [
      0.5,
@@ -46,7 +46,7 @@
     ],
     "depth": true,
     "frame": true,
-    "label": "FALLEN TIMBERS, 1794 \u00b7 R. F. ZOGBAUM, 1890s"
+    "label": "SHERIDAN AND STUART AT YELLOW TAVERN · FRANK LESLIE'S, 1864"
    }
   ]
  }

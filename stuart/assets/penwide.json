@@ -1,19 +1,19 @@
 {
  "name": "penwide",
  "center": [
-  37.38,
-  -77.02
+  37.51,
+  -77.22
  ],
  "zoom": 11,
  "origin_world_px": [
-  148535,
-  202563
+  148244,
+  202325
  ],
  "size": [
   2880,
   1620
  ],
- "meters_per_px": 60.74,
+ "meters_per_px": 60.63,
  "sea_below": 0.5,
  "credit": "Terrain: Mapzen / AWS Terrain Tiles (open data)"
 }

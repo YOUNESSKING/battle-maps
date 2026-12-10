@@ -15,3 +15,11 @@ can overrule any of them.
 4. **Maps (six slots of the locked builder):** lowcountry = `penwide` (z11 Peninsula, the dive start), santee = `rich` (z14 Richmond - Chickahominy -
    Mechanicsville, the dive landing), blackriver = `ride` (z12, the Ride around McClellan + Yellow Tavern), blackmingo = `chanc` (z14 Chancellorsville),
    congaree = `brandy` (z13 Brandy Station), edisto = `east` (z8 overview Virginia - Pennsylvania for Gettysburg). Brief: `MAP_BRIEF.md`.
+5. **Move 2 = Chancellorsville** (FACTS_A: Catlett's Station is a second night raid too close to move 1, with weak sources: no prisoner count, the
+   "$350,000" is unsourced). Move names 1 THE RIDE, 2 THE GUNS, 3 THE HILL; method card THE STUART METHOD: KEEP GOING · MASS THE GUNS · HOLD THE HILL.
+   Hook human detail = the Union pursuer was his father-in-law (Philip St. George Cooke). Ending: Gettysburg (balanced: discretionary orders,
+   blocked by the Union army, "historians still argue") + Yellow Tavern.
+6. **Script v1.1** after FACTCHECK_C (0 WRONG, 9 HEDGE applied). Narration 755.2 s (12:35) + 16 s tail. The stakes frame is 13.3 s and the promise
+   ("all the way around the Union army ... They lost one man") lands at ~25-32 s (Wayne's pattern; critic B passed it). Archive: LoC only (Commons
+   429); no PD print of the ride exists, so m1-8 has no insert; the Forbes "Brandy Station" sketch is signed Rappahannock Station 1864, so m3-6 uses
+   Stuart's 1863 photograph instead; e-2 gets the Frank Leslie's Yellow Tavern print (1864).

@@ -1,31 +1,27 @@
 """River centre-lines for the carved river names (RIVER(...) in the kit): chains the fetched segments of each story river into one ordered
 polyline (longest chain), resampled to ~60 points -> kit/data/river_lines.json (read by places.py RIVER_LINES).
-usage (from wayne/): python3 kit/river_lines.py   (after kit/fetch_rivers.py for the maps below)"""
+usage (from stuart/): python3 kit/river_lines.py   (after kit/fetch_rivers.py for the maps below)"""
 import json, math
-SRC = {   # key: (rivers_<map>.json, name, keep box lat0, lat1, lon0, lon1)   (Wayne #24)
-    "powhatan_creek": ("green", "Powhatan Creek", 37.21, 37.28, -76.84, -76.76), "college_creek": ("green", "College Creek", 37.20, 37.28, -76.74, -76.66),
-    "cedar_pond_brook": ("stony", "Cedar Pond Brook", 41.22, 41.27, -74.05, -73.97), "minisceongo": ("stony", "Minisceongo Creek", 41.20, 41.24, -74.05, -73.96),
-    "croton": ("hwide", "Croton River", 41.17, 41.224, -73.90, -73.855),
-    "ohio": ("east", "Ohio River", 38.0, 41.0, -86.0, -79.9), "allegheny": ("east", "Allegheny River", 40.4, 42.2, -80.1, -78.5),
-    "monongahela": ("east", "Monongahela River", 39.4, 40.5, -80.3, -79.8), "delaware": ("east", "Delaware River", 39.6, 41.4, -75.6, -74.6),
-    "susquehanna": ("east", "Susquehanna River", 39.5, 41.0, -77.1, -76.0), "potomac": ("east", "Potomac River", 38.4, 39.7, -78.3, -77.0),
-"hudson_e": ("east", "Hudson River", 40.7, 42.7, -74.1, -73.6),
-    "maumee_e": ("east", "Maumee River", 41.2, 41.7, -84.4, -83.4), "great_miami": ("east", "Great Miami River", 39.1, 40.4, -84.9, -84.1),
-    "auglaize": ("east", "Auglaize River", 40.5, 41.3, -84.5, -84.0), "wabash": ("east", "Wabash River", 40.3, 41.0, -85.9, -84.6),
+SRC = {   # key: (rivers_<map>.json, name, keep box lat0, lat1, lon0, lon1)   (Stuart #25)
+    "chickahominy": ("ride", "Chickahominy River", 37.40, 37.66, -77.45, -77.00), "pamunkey": ("ride", "Pamunkey River", 37.52, 37.80, -77.40, -76.95),
+    "totopotomoy": ("ride", "Totopotomoy Creek", 37.62, 37.72, -77.40, -77.20), "matadequin": ("ride", "Matadequin Creek", 37.58, 37.70, -77.25, -77.10),
+    "black_creek": ("ride", "Black Creek", 37.52, 37.62, -77.20, -77.05), "white_oak_swamp": ("ride", "White Oak Swamp", 37.45, 37.56, -77.35, -77.15),
+    "beaverdam_creek": ("rich", "Beaverdam Creek", 37.58, 37.66, -77.38, -77.33), "upham_brook": ("rich", "Upham Brook", 37.56, 37.65, -77.50, -77.38),
+    "gillies_creek": ("rich", "Gillies Creek", 37.50, 37.56, -77.43, -77.36), "boatswain_creek": ("rich", "Boatswain Creek", 37.56, 37.60, -77.32, -77.27),
+    "james_w": ("penwide", "James River", 37.20, 37.60, -77.50, -76.60), "york": ("penwide", "York River", 37.10, 37.60, -76.85, -76.30),
+    "mattaponi": ("penwide", "Mattaponi River", 37.50, 37.90, -77.20, -76.75),
+    "rappahannock_c": ("chanc", "Rappahannock River", 38.25, 38.40, -77.65, -77.45), "rapidan": ("chanc", "Rapidan River", 38.30, 38.40, -77.80, -77.60),
+    "wilderness_run": ("chanc", "Wilderness Run", 38.28, 38.36, -77.80, -77.68),
+    "rappahannock_b": ("brandy", "Rappahannock River", 38.38, 38.62, -78.10, -77.60), "hazel": ("brandy", "Hazel River", 38.50, 38.65, -78.10, -77.80),
+    "mountain_run": ("brandy", "Mountain Run", 38.40, 38.50, -78.05, -77.75),
+    "potomac": ("east", "Potomac River", 38.2, 39.7, -78.3, -76.2), "susquehanna": ("east", "Susquehanna River", 39.5, 41.0, -77.1, -76.0),
+    "rappahannock_e": ("east", "Rappahannock River", 37.6, 38.9, -78.2, -76.3), "james_e": ("east", "James River", 37.0, 37.8, -79.2, -76.4),
+    "shenandoah": ("east", "Shenandoah River", 38.9, 39.4, -78.2, -77.7),
 }
-# hand centre-lines where the river is an AREA (TIGER polygons / the DEM) and has no named line: hudson (hwide + stony), maumee (the
-# rapids, maumee map), james (green map); row/column mid-points of the water polygons (see PLACES_NOTES)
+# hand centre-lines where the river is an AREA and has no named line in the fetched data: the James at Richmond (rich: TIGER area only)
 HAND = {
-    "james_e": [[37.4138, -79.1423], [37.6000, -78.8500], [37.7800, -78.5000], [37.7500, -78.1600], [37.6500, -77.8500], [37.5500, -77.5000], [37.5385, -77.4343],
-                [37.4500, -77.3900], [37.3700, -77.3600], [37.3100, -77.2700], [37.3100, -77.1500], [37.2600, -77.0000], [37.2100, -76.7800]],
-    "hudson": [[41.4358, -73.9785], [41.4152, -73.9655], [41.3946, -73.9478], [41.3740, -73.9570], [41.3534, -73.9596], [41.3327, -73.9756], [41.3121, -73.9795],
-               [41.2915, -73.9452], [41.2708, -73.9641], [41.2502, -73.9718], [41.2399, -73.9634], [41.2295, -73.9524], [41.2089, -73.9322], [41.1882, -73.9237],
-               [41.1675, -73.8992], [41.1469, -73.8896], [41.1262, -73.8880], [41.1055, -73.8918], [41.0848, -73.8959], [41.0641, -73.8947], [41.0434, -73.8849]],
-    "maumee": [[41.4788, -83.7427], [41.4845, -83.7358], [41.4884, -83.7182], [41.4942, -83.7136], [41.5000, -83.7140], [41.5077, -83.7110], [41.5154, -83.7105],
-               [41.5231, -83.7093], [41.5289, -83.7043], [41.5347, -83.6995], [41.5405, -83.6911], [41.5462, -83.6802], [41.5520, -83.6687], [41.5579, -83.6497],
-               [41.5636, -83.6367], [41.5694, -83.6269], [41.5751, -83.6092], [41.5809, -83.6059]],
-    "james": [[37.2254, -76.8663], [37.2242, -76.8460], [37.2249, -76.8254], [37.2219, -76.8048], [37.2106, -76.7945], [37.1987, -76.7842], [37.1903, -76.7739],
-              [37.1848, -76.7636], [37.1812, -76.7533], [37.1825, -76.7430]],
+    "james_r": [[37.5360, -77.5000], [37.5300, -77.4800], [37.5280, -77.4600], [37.5300, -77.4400], [37.5250, -77.4280], [37.5100, -77.4230], [37.4900, -77.4220],
+                [37.4700, -77.4250], [37.4500, -77.4240]],
 }
 D = lambda a, b: math.hypot(a[0] - b[0], (a[1] - b[1]) * 0.83)
 out = {}

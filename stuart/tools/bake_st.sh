@@ -8,7 +8,7 @@ bake() { n=$1; [ -f logs/$n.done ] && return; python3 tools/bake.py $n $2 $3 $4 
 mkdir -p assets/src logs
 for m in "$@"; do
   case $m in
-    penwide) bake penwide 37.38 -77.02 11 2.0 ;;   # the Peninsula wide (the dive start): Hanover CH .. Richmond .. White House .. Williamsburg .. Yorktown .. Fort Monroe
+    penwide) bake penwide 37.51 -77.22 11 2.0 ;;   # the Peninsula wide (the dive start; centred so the rich box sits mid-frame): Hanover CH .. Richmond .. White House .. Williamsburg .. Yorktown (Fort Monroe off the SE edge)
     rich)    bake rich 37.565 -77.36 14 2.0 ;;     # Richmond close (the dive landing, 8x inside penwide): the city, the Chickahominy, Mechanicsville, Seven Pines
     ride)    bake ride 37.565 -77.21 12 2.0 ;;     # the Ride around McClellan + Yellow Tavern: Ashland/Hanover CH .. Old Church .. Tunstall's .. White House .. Forge Bridge
     chanc)   bake chanc 38.318 -77.63 14 2.0 ;;    # Chancellorsville 3 May 1863: Wilderness Church .. Hazel Grove .. Fairview .. Chancellorsville .. Zoan Church

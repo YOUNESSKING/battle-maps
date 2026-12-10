@@ -75,7 +75,7 @@ On the fifteenth, Stuart rode ahead up the James River road, and reported to Lee
 [MAP: m1-9 | `rich` close: plaque 26 JUNE 1862 on "twenty-sixth of June"; blue boxes (Lee's army, Jackson's arrow from the north edge) attack Porter's red corps north of the Chickahominy (a volley-free push, Porter holds, then on "fell back" the red corps falls back east); on "away from Richmond" the red army slides south-east toward the James (arrows), the Richmond ring calms]
 Lee attacked Porter on the twenty-sixth of June, with Jackson's men coming in from the north. Porter held at first, then fell back. In seven days of battles, McClellan's army was driven away from Richmond. Stuart was made a major general, in command of all of Lee's cavalry. But less than a year later, he would have to win a battle on foot, with an army that was not his.
 
-> ARCHIVE INSERT (archive_inserts.json): in m1-8 from "On the fifteenth, Stuart rode ahead" to "for one man killed.": ~5 s: a period print of the ride (or Stuart's 1863 photograph if no PD print of the ride is found; the label must match the picture).
+> (no archive insert in m1-8: the loop + ledger carry it; decision 6)
 
 ---
 
@@ -139,7 +139,7 @@ Grumble Jones's brigade reached the crest when the Union troopers were only abou
 [MAP: m3-7 | `brandy` late afternoon light: the red wings withdraw back across Beverly's and Kelly's Fords (arrows, dust); the Culpeper infantry boxes stay untouched (focus); the ledger on "The Union lost": BRANDY STATION, 9 JUNE 1863 · ABOUT 14 HOURS · UNION ABOUT 900 · CONFEDERATE ABOUT 500; method card row 3 HOLD THE HILL on "hold the hill"]
 After about fourteen hours of fighting, Pleasonton pulled back across the river, without ever finding Lee's infantry. The Union lost about nine hundred men, Stuart about five hundred. Lee's march north stayed hidden. But the Richmond papers mocked Stuart for being surprised, and the Union cavalry had learned it could stand up to him. Rule three: when you are surprised, find the ground that matters, and hold the hill.
 
-> ARCHIVE INSERT (archive_inserts.json): in m3-6 from "For hours, the two sides charged" to "the largest cavalry battle of the war.": ~5 s: a period sketch of the cavalry fight (Edwin Forbes, if its caption is Brandy Station; else Stuart's portrait; the label must match the picture).
+> ARCHIVE INSERT (archive_inserts.json): in m3-6 from "For hours, the two sides charged" to "the largest cavalry battle of the war.": ~5 s: Stuart's 1863 photograph (the Forbes 'Brandy Station' sketch is signed Rappahannock Station 1864, so it is NOT used).
 
 ---
 
