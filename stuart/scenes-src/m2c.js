@@ -51,9 +51,22 @@ const V1 = 5.98;   // the 18th North Carolina's volley, in the pause 5.96-6.76
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "dusk", lightK: 0.4 });
 gsap.set(["pins", "overlay"].map((i) => document.getElementById(i)), { filter: "brightness(1) saturate(1)" });   // night start value (no black snap)
-LIGHT("night", W_.night, 2.0, 0.7);
-LIGHT0("night", W_.moon + 0.4, 1.6, 0.42); NIGHT_DIM(W_.moon + 0.4, 0.88, 1.6);   // "bright moonlight" (confirmed): a lighter night grade, no moon drawn
-LIGHT("morning", W_.dawn + 0.05, 3.0, 0.4);
+// F2 r1 (critic B 9): night must read as night, dawn as dawn. The map washes are tweened with EXPLICIT start values (Longstreet lesson 5):
+//   dusk (m2b's end) -> night (dark blue-grey, k 0.9) on "that night" -> moonlight (the same night, a cooler blue lift) -> a warm dawn from the
+//   east on "By dawn" -> m2d's morning (k 0.4) by the end. The unit / line night tint follows the kit's switch (NIGHT_SCHED, as LIGHT does).
+{ const LE = [...LV.layers.light.children], PR = LV.presets, IX = {}; let k = 0;
+  Object.entries(PR).forEach(([nm, ly]) => { IX[nm] = ly.map(() => k++); });
+  const OP = (nm, i, kk) => PR[nm][i].op * kk;
+  const FT = (nm, i, a, b, t, dur) => tl.fromTo(LE[IX[nm][i]], { opacity: a }, { opacity: b, duration: dur, ease: "sine.inOut", immediateRender: false }, t);
+  const dk0 = OP("dusk", 0, 0.4), dk1 = OP("dusk", 1, 0.4), n0 = OP("night", 0, 0.9), n1 = OP("night", 1, 0.9), m0 = OP("night", 0, 0.8), m1 = OP("night", 1, 1.3);
+  FT("dusk", 0, dk0, 0, W_.night, 2.0); FT("dusk", 1, dk1, 0, W_.night, 2.0); FT("night", 0, 0, n0, W_.night, 2.0); FT("night", 1, 0, n1, W_.night, 2.0);
+  FT("night", 0, n0, m0, W_.moon + 0.6, 1.6); FT("night", 1, n1, m1, W_.moon + 0.6, 1.6);   // "bright moonlight": a cool blue moonlit night (no moon drawn)
+  const dawn = OP("dusk", 0, 0.5), mo = OP("morning", 0, 0.4);
+  FT("night", 0, m0, 0, W_.dawn + 0.05, 3.0); FT("night", 1, m1, 0, W_.dawn + 0.05, 3.0); FT("dusk", 0, 0, dawn, W_.dawn + 0.05, 3.0);   // warm dawn (the low sun from the east)
+  FT("dusk", 0, dawn, 0, W_.logw, 3.0); FT("morning", 0, 0, mo, W_.logw, 3.0);   // = m2d's morning at the seam
+  NIGHT_SCHED.push([W_.night, true]); TINT_REG.forEach((r) => TINT_AT(r, W_.night, true, 2.0)); NIGHT_DIM(W_.night, 0.72, 2.0);
+  NIGHT_DIM(W_.moon + 0.6, 0.8, 1.6);
+  NIGHT_SCHED.push([W_.dawn + 0.05, false]); TINT_REG.forEach((r) => TINT_AT(r, W_.dawn + 0.05, false, 3.0)); NIGHT_DIM(W_.dawn + 0.05, 1, 3.0); }
 const _CK = [[0, 1150, 930, 1.8], [W_.rode - 0.2, 1172, 912, 2.25, "power2.inOut"], [V1 - 0.4, 1176, 914, 2.3], [W_.corps, 1172, 916, 2.25],
   [W_.yards + 0.6, 1190, 930, 1.9, "power2.inOut"], [W_.sent, 1170, 925, 1.9], [W_.cav + 0.8, 1110, 915, 2.0, "power2.inOut"], [W_.never + 2.0, 1116, 918, 2.0],
   [W_.called, 1150, 925, 1.95, "sine.inOut"], [W_.dawn, 1170, 935, 1.95], [W_.logw - 0.3, 1220, 950, 1.9, "power2.inOut"], [END, 1220, 970, 1.9, "sine.inOut"]];
@@ -115,7 +128,7 @@ PULSE(ST.firstElementChild, W_.cav + 0.2, 1.12);
 { const C = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:58px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">NEVER LED INFANTRY</div>`, "", 850, W_.never + 0.05, W_.plans + 0.2);
   C.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; }
 // "So he called off the night attack": the blue boxes pull back a little into line; "putting his lines in order": a second line comes up behind
-const JL2 = { j3: [1128, 850], j2: [1132, 906], j1: [1130, 962] };
+const JL2 = { j3: [1110, 850], j2: [1114, 906], j1: [1112, 962] };   // F2 r1: the pull-back reads (~40 px)
 Object.keys(JL2).forEach((id, i) => march(id, [JL[id], JL2[id]], W_.called + 0.3 + i * 0.12, 1.4, { trail: false, dustSize: 12, dustOp: 0.3 }));
 const R2 = { r1: [[820, 860], [1052, 870]], r2: [[820, 930], [1050, 948]] };
 Object.entries(R2).forEach(([id, pts], i) => { UNIT(id, "allies", pts[0], "infantry", { ech: "XX", t: W_.lines - 0.2 + i * 0.15 });

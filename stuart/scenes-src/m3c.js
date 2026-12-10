@@ -13,7 +13,7 @@
 //   swings south-east onto Gregg's column on the Kelly's Ford road (dust); "Late in the morning": plaque Late morning; "Gregg's wing": his banner;
 //   "reached Brandy Station, behind Stuart": the column halts below the hill. "Fleetwood Hill": label + gold ring (camera in); "Stuart's
 //   headquarters": the ring pulses; "the key to the whole field": the light on the hill; "see and sweep the ground in every direction": eight gold
-//   sight lines from the crest; "almost empty": the ring pulses; "Major Henry McClellan": a blue box with the tag MCCLELLAN on the crest;
+//   sight lines from the crest; "almost empty": the ring pulses; "Major Henry McClellan": a blue box with the tag H. B. McCLELLAN on the crest;
 //   "a single gun": ONE blue kit gun box + card A SINGLE GUN (lower third). The gun fires (BW.cannon) in the pauses after "gun." (23.2) and after
 //   "fired what it had." (27.8). "Gregg's men paused to form up": the column fans into a line below the hill; "bring up their own guns": two red
 //   kit gun boxes (they do not fire). "McClellan's riders": two small blue courier marks gallop to Stuart; "And Stuart did not stay": his banner
@@ -32,7 +32,17 @@ const T_AMMO = at(P5, "almost no ammunition"), T_FIRED = at(P5, "fired what it h
   T_GALLOP = at(P5, "galloping back");
 const S1 = Math.ceil(23.2 * 30 - 1e-6) / 30, S2 = Math.ceil(27.8 * 30 - 1e-6) / 30;   // the gun: pauses 23.12-23.86 and 27.76-28.48
 // ---------------------------------------------------------------------------------------------------------------------------------
-LIVING({ clouds: 0.06 });
+LIVING({ clouds: 0.03 });   // F2 r1: cloud shadows halved (critic A 3)
+// F2 r1 (critic A 2): Fleetwood Hill as a painted relief ridge (tools/make_fleetwood_ridge.py: the 2e painted-relief manner, NW-lit crest,
+//   soft SE shade, no hachures; spine from the GEO line GNIS summit 1314,611 -> Fleetwood Heights Rd 1385,740, set on the crest the units hold)
+const MAPLAYER = (src, x, y, w, h, t = 0, until) => { const d = document.createElement("img"); d.src = src;
+  d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;pointer-events:none`;
+  const r2 = document.getElementById("relief2"); WORLD.insertBefore(d, r2 ? r2.nextSibling : OVL);
+  if (t > 0.05) { gsap.set(d, { autoAlpha: 0 }); tl.to(d, { autoAlpha: 1, duration: 1.4, ease: "sine.inOut" }, t); }
+  if (until != null) tl.to(d, { autoAlpha: 0, duration: 0.8 }, until); return d; };
+const RIDGE = (t = 0, until) => MAPLAYER("assets/media/fleetwood_ridge.png", 1020.5, 308.5, 679, 731, t, until);
+RIDGE(0);
+
 const C0 = [1440, 590, 1.9];   // = m3b's last framing
 camera([[0, ...C0], [0.4, 1442, 594, 1.9], [2.8, 1600, 770, 1.7, "power2.inOut"], [T_BEH + 0.2, 1450, 740, 1.9, "power2.inOut"], [T_FW + 0.2, 1388, 722, 2.3, "power2.inOut"],
   [T_EMPTY, 1390, 720, 2.32], [T_MCC, 1385, 714, 2.45, "power2.inOut"], [S1 - 0.6, 1385, 714, 2.45], [S2 + 0.4, 1386, 716, 2.45], [T_FORM + 0.6, 1400, 732, 2.2, "power2.inOut"],
@@ -80,10 +90,10 @@ const GRING = (p, t, until, r = 46) => { const el = pinS(GG.pin(`<div style="pos
   tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, t);
   tl.to(el, { autoAlpha: 0, duration: 0.5 }, until); return el; };
 const HILL = [1380, 704];
-PLACE_LABEL("Fleetwood Hill", [1365, 729], T_FW + 0.05, { dx: -150, dy: -30, size: 28 });
+PLACE_LABEL("Fleetwood Hill", [1365, 729], T_FW + 0.05, { dx: -150, dy: -30, size: 28, hold: END - T_FW + 1 });   // F2 r1: the name stays while the fight is about the hill
 const RG = GRING(HILL, T_FW + 0.15, T_SINGLE - 0.3, 92); SFX("hit", T_FW + 0.3);
 PULSE(RG.firstElementChild.firstElementChild, T_HQ + 0.2, 1.12);
-inkTrace([[1362, 778], [1366, 745], [1370, 712], [1378, 676], [1388, 645]], T_ABOVE + 0.05, T_FW + 1.5, 3.2);
+inkTrace([[1398, 738], [1392, 712], [1383, 684], [1364, 654], [1340, 628], [1320, 608]], T_ABOVE + 0.05, T_FW + 1.5, 3.2);
 // "the key to the whole field": the light on the hill; "see and sweep the ground in every direction": eight gold sight lines from the crest
 focus(HILL, 90, T_KEY, T_EVERY + 1.2);
 { const R = [0, 45, 90, 135, 180, 225, 270, 315].map((a) => [Math.cos(a * Math.PI / 180), Math.sin(a * Math.PI / 180)]);
@@ -92,7 +102,7 @@ focus(HILL, 90, T_KEY, T_EVERY + 1.2);
 // "And Stuart had left it almost empty": the ring pulses on the empty crest
 PULSE(RG.firstElementChild.firstElementChild, T_EMPTY + 0.1, 1.15);
 // "his adjutant, Major Henry McClellan": one small blue box with the tag MCCLELLAN; "a single gun": ONE blue kit gun box + card (lower third)
-UNIT("mc", "allies", [1360, 688], "cavalry", { ech: "", t: T_MCC - 0.1, name: "MCCLELLAN", nameAt: T_MCC + 0.3 });
+UNIT("mc", "allies", [1345, 688], "cavalry", { ech: "", t: T_MCC - 0.1, name: "H. B. McCLELLAN", nameAt: T_MCC + 0.3 });
 const GUN = [1405, 712];
 UNIT("gn", "allies", GUN, "artillery", { ech: "", t: T_SINGLE - 0.1 });
 const CARD = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:12px 48px 16px;background:rgb(14,12,10);border-top:6px solid #c9b48a;box-shadow:0 20px 44px rgba(0,0,0,.6)">
@@ -107,14 +117,14 @@ SFX("fire", S2); SFX("impact", S2 + 0.5);
 BW.cannon([GUN[0] + 4, GUN[1] + 6], S2, TG2, { unit: "gn", impact: 0.5, target: TG2, impactOff: [10, 28] });
 BW.hit("g1", S2 + 0.55, { from: GUN, at: TG2, loss: 0.06, marks: 1, until: END });
 // "Gregg's men paused to form up and bring up their own guns": the column fans into a line below the hill; two red kit gun boxes
-const LINE = { g1: [1335, 770], g2: [1400, 747], gi: [1460, 733] };
+const LINE = { g1: [1345, 795], g2: [1405, 775], gi: [1472, 762] };   // F2 r1: formed at the foot (on the railroad), so m3d's climb reads
 Object.entries(LINE).forEach(([id, p], i) => march(id, [PT(DH - COL[id] * GAP), p], T_FORM + i * 0.15, 1.6, { trail: false, dustSize: 18, dustOp: 0.35 }));
 UNIT("rg1", "british", [1290, 745], "artillery", { ech: "", t: T_GUNS - 0.2 });
 UNIT("rg2", "british", [1515, 705], "artillery", { ech: "", t: T_GUNS });
 // "Those few minutes were enough": the light on the gun; "McClellan's riders reached Stuart": two small blue couriers gallop to his HQ
 focus(GUN, 60, T_FEW, T_RIDERS + 0.2);
-const COUR = (dy, t) => { const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#2c57b7;border:2.5px solid #f3eee2;box-shadow:0 0 4px rgba(0,0,0,.85)"></div></div>`, 1360, 676 + dy, { t }));
-  pinAlong(el, [[1360, 676 + dy], [1342, 662 + dy], [1340, 650], [1352, 644]], t + 0.1, T_REACH - t + 0.2); tl.to(el, { autoAlpha: 0, duration: 0.4 }, T_REACH + 0.5); return el; };
+const COUR = (dy, t) => { const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#2c57b7;border:2.5px solid #f3eee2;box-shadow:0 0 4px rgba(0,0,0,.85)"></div></div>`, 1345, 676 + dy, { t }));
+  pinAlong(el, [[1345, 676 + dy], [1338, 662 + dy], [1340, 650], [1352, 644]], t + 0.1, T_REACH - t + 0.2); tl.to(el, { autoAlpha: 0, duration: 0.4 }, T_REACH + 0.5); return el; };
 COUR(0, T_RIDERS + 0.05); COUR(8, T_RIDERS + 0.3);
 // "And Stuart did not stay with the fight he was winning at the church": his banner pulses, the St. James line pulses
 PULSE(STU.firstElementChild, T_NOT + 0.2, 1.15);
@@ -124,6 +134,9 @@ const BACK = { cJ: [[1492, 546], [1472, 590], [1450, 624], [1440, 640]], cH: [[1
 march("cJ", BACK.cJ, T_AROUND, END - T_AROUND - 0.15, { trail: true, dustSize: 22, dustOp: 0.5 });
 march("cH", BACK.cH, T_AROUND + 0.15, END - T_AROUND - 0.3, { trail: true, dustSize: 22, dustOp: 0.5 });
 march("hq", BACK.hq, T_GALLOP, END - T_GALLOP - 0.2, { trail: false, dustSize: 18, dustOp: 0.4 });
+// F2 r1: as Stuart's brigades turn back, Gregg's line starts up the slope (m3d continues the climb from MID)
+const MID = { g1: [1348, 780], g2: [1408, 762], gi: [1471, 750] };
+Object.entries(MID).forEach(([id, p], i) => march(id, [LINE[id], p], T_INSTEAD + 0.3 + i * 0.12, END - T_INSTEAD - 0.6 - i * 0.12, { trail: false, dustSize: 16, dustOp: 0.35 }));
 if (GD.var.audit) LABEL_AUDIT([2, 8, 14, 20, 26, 32, 38, 44], { show: true });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // gun smoke: ONE preset (cannon); K = 1 / the camera scale at the shots; the cloud drifts away from the target (north, up the hill)

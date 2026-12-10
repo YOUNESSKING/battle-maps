@@ -6,10 +6,10 @@
 //   Fleetwood Hill); the method THE STUART METHOD: KEEP GOING · MASS THE GUNS · HOLD THE HILL.
 // Beats (pauses 3.70-4.02, 8.50-8.83, 11.64-11.95, 15.55-16.03, 16.69-17.13, 18.25-18.60, 19.32-19.70, 21.58-22.03, 23.79-24.00, 28.49-28.73,
 //   32.56-32.83, end 35.28):
-//   frame 0 = e2's end (Yellow Tavern, plaque 12 MAY 1864); "the battle he came late to": the 1864 boxes fade; "But around McClellan": the camera
+//   frame 0 = e2's end (Yellow Tavern, plaque 12 MAY 1864); "the battle he came late to": the 1864 boxes + the plaque fade, the 1862 army in; "But around McClellan": the camera
 //   pulls out to the whole map, the 1862 Union army drops in, THE ARMIES; "he kept going": the whole ride as a gold loop; "expected him to turn
-//   back": a gold ring at Old Church. "At Chancellorsville, he gave the guns their hill": recap card HAZEL GROVE; "And at Brandy Station": recap
-//   card FLEETWOOD HILL. "Keep going." / "Mass the guns." / "Hold the hill.": the method card rows 1-2-3 on their words (the plaque fades out).
+//   back": a gold ring at Old Church. "At Chancellorsville, he gave the guns their hill": recap card CHANCELLORSVILLE; "And at Brandy Station": recap
+//   card BRANDY STATION (the loop dims). "Keep going." / "Mass the guns." / "Hold the hill.": the method card rows 1-2-3 on their words (the plaque fades out).
 //   "So which was": BW.O.engage.final (THE RIDE 1862 / THE GUNS 1863 / THE HILL 1863 on "One" / "Two" / "Or three"; 1, 2 OR 3? on "Tell us"; the
 //   next-commander line; subscribe on "Subscribe"); the cards leave at Tell + 1.2 s: a clean map for the end screen.
 // ---- RIDE COMMON (same block in m1b..m1f, e2, end): the ride loop as ONE route along the baked roads; the column = boxes at arc lengths on it ----
@@ -57,18 +57,18 @@ const C0 = [790, 660, 1.2];   // = e2's last framing
 camera([[0, ...C0], [T_MOST + 0.6, 800, 665, 1.18], [T_AROUND - 0.1, 1440, 810, 0.667, "power2.inOut"], [T_SO, 1440, 810, 0.667], [END, 1420, 800, 0.7, "sine.inOut"]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.dateNow("12 MAY 1864");
-tl.to(BW.O.root.querySelector(".pdate"), { autoAlpha: 0, duration: 0.6 }, T_KEEP - 0.4);
+tl.to(BW.O.root.querySelector(".pdate"), { autoAlpha: 0, duration: 0.6 }, T_LATE - 0.2);   // full r1 A6: no 1864 date over the 1862-63 recap (it leaves with the 1864 boxes)
 // frame 0 = e2's end (Yellow Tavern, Stuart's box near Richmond, his banner gone): they fade as the recap begins
-const YT = { r1: [672, 450], r2: [730, 444], r3: [790, 450], r4: RAT(600), r5: RAT(660) }, YB = { b1: [674, 516], b2: [734, 512], b3: [794, 518] };
+const YT = { r1: [672, 450], r2: [730, 444], r3: [790, 450], r4: RAT(660), r5: RAT(710) }, YB = { b1: [674, 516], b2: [734, 512], b3: [794, 518] };
 Object.entries(YT).forEach(([id, p]) => UNIT(id, "british", p, "cavalry", { ech: "" }));
 Object.entries(YB).forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech: "" }));
 UNIT("st", "allies", [800, 760], "cavalry", { ech: "" });
 Object.entries(YT).forEach(([id, p], i) => B.move(id, 0.2 + i * 0.1, 2.0, p[0] - 4, p[1] - 18));   // Sheridan rides on (not idle) as they fade
-hideU([...Object.keys(YT), ...Object.keys(YB), "st"], T_LATE + 0.2);
+hideU([...Object.keys(YT), ...Object.keys(YB), "st"], T_LATE - 0.2);   // full r1 A6: gone before the pull-out (no stray boxes)
 // "But around McClellan, he kept going when everyone expected him to turn back": the 1862 Union army (as move 1) and the whole ride as a gold loop
 const ARMIES = [{ name: "Confederates", sub: "Stuart's cavalry", color: "#2c57b7" }, { name: "Union", sub: "McClellan's army, 1862", color: "#bc2528" }];
 BW.legend(T_AROUND + 0.6, T_KEEP - 0.5, ARMIES);
-Object.entries(RED0).forEach(([id, p], i) => { UNIT("m" + id, "british", p, "infantry", { ech: "XXX", t: T_AROUND + 0.1 + i * 0.08 }); });
+Object.entries(RED0).forEach(([id, p], i) => { UNIT("m" + id, "british", p, "infantry", { ech: "XXX", t: T_LATE - 0.1 + i * 0.08 }); });   // full r1 B10: cross-fades with the 1864 boxes (no empty map)
 const GOLD = TRACE(0, RLEN, T_KEPT - 0.2, T_TURN + 0.6, { col: "#e0b84a", w: 4.6, op: 0.95, until: T_SO - 0.2 });
 const RING = GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;border:5px solid #e8c25a;box-shadow:0 0 16px 4px rgba(232,194,90,.5)"></div></div>`, 1408, 518, {});
 gsap.set(RING, { autoAlpha: 0 });
@@ -81,8 +81,10 @@ const REC = (title, sub, t0, t1) => { const el = document.createElement("div"); 
     <div style="font-size:24px;letter-spacing:0.36em;color:#c9b48a">${sub}</div><div style="font-size:72px;letter-spacing:0.08em;line-height:1.08;color:#f7f3ea">${title}</div></div>`;
   SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 });
   tl.fromTo(el, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, t0); tl.to(el, { autoAlpha: 0, duration: 0.4 }, t1); SFX("tick", t0 + 0.1); return el; };
-REC("HAZEL GROVE", "CHANCELLORSVILLE &middot; 3 MAY 1863", T_GUNS - 0.1, T_BRANDY - 0.2);
-REC("FLEETWOOD HILL", "BRANDY STATION &middot; 9 JUNE 1863", T_BRANDY + 0.05, T_KEEP - 0.35);
+// full r1 B10: the cards name what is spoken ("At Chancellorsville" / "And at Brandy Station"; Hazel Grove / Fleetwood Hill are not said here)
+REC("CHANCELLORSVILLE", "THE GUNS &middot; 3 MAY 1863", T_GUNS - 0.1, T_BRANDY - 0.2);
+REC("BRANDY STATION", "THE HILL &middot; 9 JUNE 1863", T_BRANDY + 0.05, T_KEEP - 0.35);
+tl.to(GOLD, { opacity: 0.4, duration: 0.6 }, T_CHANC + 0.1);   // full r1 A6: the 1862 loop steps back while the move 2 / move 3 cards stand
 ["mpor", "ms1", "ms2", "ms3", "ms4"].forEach((id, i) => B.move(id, T_CHANC + i * 0.2, 4.0, RED0[id.slice(1)][0] + 10, RED0[id.slice(1)][1] + 4));   // they shift (not idle)
 // "Keep going. Mass the guns. Hold the hill.": the method card lights 1-2-3 on the spoken lines
 GG.METHOD = ["KEEP GOING", "MASS THE GUNS", "HOLD THE HILL"]; GG.METHOD_TITLE = "THE STUART METHOD";

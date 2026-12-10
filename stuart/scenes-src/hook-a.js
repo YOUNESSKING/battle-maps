@@ -90,13 +90,20 @@ const WIDE = [...Object.keys(WR), ...Object.keys(WB), "wdep"];
 gsap.set(B.units.wd.el, { autoAlpha: 0 }); tl.to(B.units.wd.el, { autoAlpha: 1, duration: 0.3 }, W_.union);   // "A Union army" (= the dive's drop pin)
 SIDEFLAG("gb", [1470, 735], 0, SW - 0.3);   // (no 2D sc flag here: the kit re-shows a side flag when that side's banner leaves, so Lee's banner is the blue side's flag until the loop shot; the dive carries its own flag pins)
 hideU(WIDE, SW - 0.8);
-WIDE.filter((id) => id !== "wy").forEach((id, i) => tl.to(B.units[id].el, { autoAlpha: 1, duration: 0.4 }, 23.5 + 0.04 * i));   // the loop shot: the whole army again (pilot A2: west to east city, one blue box, river, red; B2: cross-fades with the close units)
+// the loop shot: the whole army again, cross-fading with the close units at TOUT (full r1 B6: no empty map on "the Union army"). Own boxes (the
+//   frame-0 boxes above stay as they are under the dive): full r1 A8: a clear gap (>= 1.5 box widths) between the blue box before Richmond and the
+//   red corps east of it (staggered, not one touching row); Porter's box further north-east, across the Chickahominy (Beaver Dam Creek / Gaines' Mill)
+const TLOOP = 23.9;
+const LR = { la: [1354, 770], lb: [1414, 808], ld: [1472, 776], lc: [1288, 606] }, LB = { lx: [1192, 772] };
+Object.entries(LR).forEach(([id, p], i) => { UNIT(id, "british", p, "infantry", { ech: "XXX" }); gsap.set(B.units[id].el, { autoAlpha: 0 }); tl.to(B.units[id].el, { autoAlpha: 1, duration: 0.4 }, TLOOP + 0.04 * i); });
+Object.entries(LB).forEach(([id, p]) => { UNIT(id, "allies", p, "infantry", { ech: "XX" }); gsap.set(B.units[id].el, { autoAlpha: 0 }); tl.to(B.units[id].el, { autoAlpha: 1, duration: 0.4 }, TLOOP); });
+tl.to(B.units.wdep.el, { autoAlpha: 1, duration: 0.4 }, TLOOP + 0.2);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // landed on the ground east of Richmond (inset, rich px): the four red corps south of the Chickahominy, Porter north of it, the blue line
 // ---------------------------------------------------------------------------------------------------------------------------------
 const UNITF = (id, side, p, type, o = {}) => { UNIT(id, side, p, type, { ...o, t: 0 }); const el = B.units[id].el; gsap.set(el, { autoAlpha: 0 });
   tl.to(el, { autoAlpha: o.op ?? 1, duration: o.fade ?? 0.4 }, o.t); if (o.until != null) tl.to(el, { autoAlpha: 0, duration: 0.35 }, o.until); return id; };
-const TOUT = 23.5;   // pilot B2: the close units cross-fade with the wide army (no empty map)                                        // the close units leave as the camera pulls out to the Peninsula
+const TOUT = 23.9;   // full r1 B6 (was 23.5): the close army stays through "around the Union army"; pilot B2: the close units cross-fade with the wide army (no empty map)                                        // the close units leave as the camera pulls out to the Peninsula
 // coordinator fix 2: McClellan's army as it stood, 11 division boxes in a long arc astride the Chickahominy (>= 60 rich px apart = >= 60 screen px
 //   at the widest hook-2 framing): eight south of the river facing Richmond round Seven Pines / Fair Oaks (Sumner, Franklin, Keyes, Heintzelman),
 //   three north of it (Porter, Mechanicsville / Beaver Dam Creek .. Gaines' Mill)

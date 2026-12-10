@@ -34,6 +34,15 @@ const W_ = { ten: 0.1, fell: 2.2, met: 4.55, lees: 5.3, halves: 9.3, cost: 11.9,
   died: 22.05, may10: 23.0, another: 25.5, back: 26.8, month: 29.4, dawn: 30.4, largest: 32.4 };
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.1, light: "morning", lightK: 0.3 });
+// F2 r1 (critic A 5): Hazel Grove as an open clearing (tools/make_hazel_clearing.py: a soft sunlit meadow patch painted over the scrub round the
+//   Hazel Grove house, roads and the house kept on top), under the living layers
+const MAPLAYER = (src, x, y, w, h, t = 0, until) => { const d = document.createElement("img"); d.src = src;
+  d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;pointer-events:none`;
+  const r2 = document.getElementById("relief2"); WORLD.insertBefore(d, r2 ? r2.nextSibling : OVL);
+  if (t > 0.05) { gsap.set(d, { autoAlpha: 0 }); tl.to(d, { autoAlpha: 1, duration: 1.4, ease: "sine.inOut" }, t); }
+  if (until != null) tl.to(d, { autoAlpha: 0, duration: 0.8 }, until); return d; };
+const CLEARING = (t = 0, until) => MAPLAYER("assets/media/hazel_grove_clearing.png", 992, 910, 300, 260, t, until);
+CLEARING(0);
 LIGHT("dusk", W_.died + 0.1, 3.0, 0.4);
 camera([[0, 1300, 970, 1.9], [W_.fell, 1305, 960, 1.9], [W_.met, 1350, 905, 1.6, "power2.inOut"], [W_.rule, 1355, 905, 1.6],
   [W_.high + 0.6, 1230, 960, 1.75, "power2.inOut"], [W_.died, 1225, 965, 1.75], [W_.another, 1250, 860, 1.2, "power2.inOut"],
@@ -62,7 +71,7 @@ const HK = BANNER("hooker", "Joseph Hooker", "gb", "ii", 0, { side: "ne", until:
 gsap.set(HK, { rotation: -32, transformOrigin: "0% 100%", opacity: 0.6 });   // dipped (m2e "knocked him senseless")
 const TR = TRENCH([[1232, 828], [1240, 880], [1246, 932], [1238, 990]], 0, { side: "british", enemy: [1120, 900] });
 tl.to(TR, { opacity: 0, duration: 1.2 }, W_.fell + 1.0);   // the works abandoned
-const BL = { j3: [1128, 850], j2: [1132, 906], j1: [1236, 1100], r1: [1052, 870], r2: [1050, 948] };
+const BL = { j3: [1110, 850], j2: [1114, 906], j1: [1192, 1162], r1: [1052, 870], r2: [1050, 948] };   // = m2e end (F2 r1)
 Object.entries(BL).forEach(([id, p]) => UNIT(id, "allies", p, "infantry", { ech: "XX" }));
 UNIT("st", "allies", [1000, 906], "cavalry", { ech: "" });
 const ST = BANNER("stuart", "Jeb Stuart", "sc", "st", 0, { side: "nw" });

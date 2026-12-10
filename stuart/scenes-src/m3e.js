@@ -22,7 +22,17 @@ const T_14 = at(P, "fourteen hours"), T_PULL = at(P, "Pleasonton pulled back"), 
   T_LEARN = at(P, "the Union cavalry had learned"), T_STAND = at(P, "stand up to him"), T_RULE = at(P, "Rule three"), T_FIND = at(P, "find the ground"),
   T_HOLD = at(P, "hold the hill");
 // ---------------------------------------------------------------------------------------------------------------------------------
-LIVING({ clouds: 0.06, light: "afternoon", lightK: 0.3 });
+LIVING({ clouds: 0.03, light: "afternoon", lightK: 0.3 });   // F2 r1: cloud shadows halved (critic A 3)
+// F2 r1 (critic A 2): Fleetwood Hill as a painted relief ridge (tools/make_fleetwood_ridge.py: the 2e painted-relief manner, NW-lit crest,
+//   soft SE shade, no hachures; spine from the GEO line GNIS summit 1314,611 -> Fleetwood Heights Rd 1385,740, set on the crest the units hold)
+const MAPLAYER = (src, x, y, w, h, t = 0, until) => { const d = document.createElement("img"); d.src = src;
+  d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;pointer-events:none`;
+  const r2 = document.getElementById("relief2"); WORLD.insertBefore(d, r2 ? r2.nextSibling : OVL);
+  if (t > 0.05) { gsap.set(d, { autoAlpha: 0 }); tl.to(d, { autoAlpha: 1, duration: 1.4, ease: "sine.inOut" }, t); }
+  if (until != null) tl.to(d, { autoAlpha: 0, duration: 0.8 }, until); return d; };
+const RIDGE = (t = 0, until) => MAPLAYER("assets/media/fleetwood_ridge.png", 1020.5, 308.5, 679, 731, t, until);
+RIDGE(0);
+
 LIGHT("dusk", T_14 + 0.2, 6.0, 0.3);
 const C0 = [1390, 720, 1.75];   // = m3d's last framing
 camera([[0, ...C0], [T_PULL - 0.2, 1385, 722, 1.74], [T_RIVER + 1.0, 1300, 860, 1.3, "power2.inOut"], [T_RULE, 1298, 858, 1.31], [T_FIND + 0.6, 1385, 552, 1.75, "power2.inOut"], [END, 1386, 554, 1.77]]);   // the hill below the method card
@@ -40,7 +50,7 @@ BW.legend(T_BUT + 0.3, T_RULE - 0.2, ARMIES);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 = m3d's end
 const BL = { cL: [1402, 568], cJ: [1430, 680], cH: [1340, 716], cH2: [1478, 690], hq: [1318, 640], mc: [1298, 690] };
-Object.entries(BL).forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech: ["hq", "mc"].includes(id) ? "" : "X", name: id === "cJ" ? "JONES" : id === "mc" ? "MCCLELLAN" : undefined, nameAt: 0 }));
+Object.entries(BL).forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech: ["hq", "mc"].includes(id) ? "" : "X", name: undefined }));   // F2 r1: the JONES / McCLELLAN tags left in m3d
 UNIT("a1", "allies", [1348, 578], "artillery", { ech: "" }); UNIT("a2", "allies", [1546, 562], "artillery", { ech: "" });
 UNIT("gn", "allies", [1405, 712], "artillery", { ech: "" });
 const STU = BANNER("stuart", "Jeb Stuart", "sc", "hq", 0, { side: "up" });
@@ -66,6 +76,8 @@ march("rg2", [[1600, 740], ...KS(1660, 1700)], T_PULL + 0.2, 2.8, { trail: false
 march("rg1", [[1360, 820], [1460, 790], [1540, 755], ...KS(1560, 1640)], T_PULL + 0.4, 4.2, { trail: false, dustSize: 16, dustOp: 0.3 });
 arw({ pts: [[1560, 520], [1610, 492], [1680, 455], [1740, 420]], side: "rome", t: T_RIVER + 0.1, dur: 1.4, width: AW(1.4, 9) });
 arw({ pts: KS(1600, 1960).filter((p, i) => i % 2 === 0), side: "rome", t: T_RIVER + 0.3, dur: 1.8, width: AW(1.4, 9) });
+// F2 r1 (critic B): the JONES tag (under the gun box at the wide zoom) and the BUFORD tag (under the ledger) step out as the camera pulls out
+tl.to(B.units.b1.el.querySelector(".tag"), { autoAlpha: 0, duration: 0.4 }, T_LOST - 0.5);
 // "without ever finding Lee's infantry": the light on the untouched Culpeper boxes
 focus([765, 1000], 130, T_WITHOUT + 0.1, T_LOST + 0.4);
 Object.keys(INF).forEach((id, i) => PULSE(BLK(id), T_INF + 0.2 + i * 0.08, 1.2));
@@ -84,7 +96,12 @@ SFX("hit", T_MOCK + 0.3);
 ["b1", "b2", "bi", "g1", "g2"].forEach((id, i) => PULSE(BLK(id), T_STAND + 0.1 + i * 0.07, 1.2));
 // "Rule three": method card 3, row 3 on "hold the hill"; "find the ground that matters": the light on the hill, the crest boxes pulse
 GG.METHOD = ["KEEP GOING", "MASS THE GUNS", "HOLD THE HILL"]; GG.METHOD_TITLE = "THE STUART METHOD";
-const MC = GG.method(3, T_RULE + 0.1, null, [T_RULE + 0.3, T_RULE + 0.45, T_HOLD + 0.05]); MC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; MC.style.top = "150px";
+const MC = GG.method(3, T_RULE + 0.1, null, [T_RULE + 0.3, T_RULE + 0.45, T_HOLD + 0.05]); { const IN = MC.querySelector(".inner"); IN.style.background = "rgba(18,16,12,0.97)"; IN.style.position = "relative"; }
+MC.style.top = "150px";
+// F2 r1 (m2f pattern): rows 1 and 2 lit, slot 3 a dim placeholder until "hold the hill", then row 3 lights
+{ const R3 = MC.querySelectorAll(".row.lit")[2], PH = document.createElement("div"); PH.className = "row off";
+  PH.innerHTML = `<div class="n">3</div><div class="bar"></div>`; PH.style.cssText = `position:absolute;left:${R3.offsetLeft}px;top:${R3.offsetTop}px;width:${R3.offsetWidth}px;overflow:hidden`;
+  R3.parentNode.insertBefore(PH, R3); tl.to(PH, { autoAlpha: 0, duration: 0.3 }, T_HOLD + 0.05); }
 focus([1385, 690], 110, T_FIND + 0.1, END + 1);
 ["cJ", "cH", "cH2", "gn"].forEach((id, i) => PULSE(BLK(id), T_HOLD + 0.3 + i * 0.08, 1.18));
 if (GD.var.audit) LABEL_AUDIT([2, 6, 10, 14, 18, 22, 26], { show: true });

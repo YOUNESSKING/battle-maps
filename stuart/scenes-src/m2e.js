@@ -23,6 +23,15 @@ const _ph = [at(P, "From Hazel Grove"), at(P, "the guns fired"), at(P, "the clea
 const W_ = { inf: 7.8, again: 9.2, wave: 10.8, nine: 12.72, shell: 14.15, house: 15.6, stood: 16.9, knock: 18.1 };
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.1, light: "morning", lightK: 0.3 });
+// F2 r1 (critic A 5): Hazel Grove as an open clearing (tools/make_hazel_clearing.py: a soft sunlit meadow patch painted over the scrub round the
+//   Hazel Grove house, roads and the house kept on top), under the living layers
+const MAPLAYER = (src, x, y, w, h, t = 0, until) => { const d = document.createElement("img"); d.src = src;
+  d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;pointer-events:none`;
+  const r2 = document.getElementById("relief2"); WORLD.insertBefore(d, r2 ? r2.nextSibling : OVL);
+  if (t > 0.05) { gsap.set(d, { autoAlpha: 0 }); tl.to(d, { autoAlpha: 1, duration: 1.4, ease: "sine.inOut" }, t); }
+  if (until != null) tl.to(d, { autoAlpha: 0, duration: 0.8 }, until); return d; };
+const CLEARING = (t = 0, until) => MAPLAYER("assets/media/hazel_grove_clearing.png", 992, 910, 300, 260, t, until);
+CLEARING(0);
 camera([[0, 1215, 1000, 1.8], [W_.nine, 1225, 995, 1.8], [W_.shell + 0.9, 1320, 965, 2.05, "power2.inOut"], [W_.stood, 1326, 962, 2.05],
   [END, 1300, 970, 1.9, "sine.inOut"]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -40,7 +49,7 @@ const FG = { fg1: [1306, 922], fg2: [1332, 990], fg3: [1272, 1012], fg4: [1362, 
 Object.entries(FG).forEach(([id, p]) => UNIT(id, "british", p, "artillery", { ech: "" }));
 const HK = BANNER("hooker", "Joseph Hooker", "gb", "ii", 0, { side: "ne" });
 TRENCH([[1232, 828], [1240, 880], [1246, 932], [1238, 990]], 0, { side: "british", enemy: [1120, 900] });
-const BL = { j3: [1128, 850], j2: [1132, 906], j1: [1236, 1100], r1: [1052, 870], r2: [1050, 948] };
+const BL = { j3: [1110, 850], j2: [1114, 906], j1: [1192, 1162], r1: [1052, 870], r2: [1050, 948] };   // = m2d end (F2 r1)
 Object.entries(BL).forEach(([id, p]) => UNIT(id, "allies", p, "infantry", { ech: "XX" }));
 UNIT("st", "allies", [1000, 906], "cavalry", { ech: "" });
 BANNER("stuart", "Jeb Stuart", "sc", "st", 0, { side: "nw" });
@@ -67,6 +76,7 @@ LUNGE("j3", W_.inf + 0.1, BL.j3, [1194, 852], "f1");
 LUNGE("j2", W_.again + 0.1, BL.j2, [1198, 908]);
 LUNGE("j3", W_.wave + 0.1, BL.j3, [1196, 850]);
 LUNGE("j2", W_.wave + 1.0, BL.j2, [1200, 910], "f1");
+PLACE_LABEL("Hazel Grove", [1189, 1024], 0.1, { dx: -40, dy: -122, size: 28, hold: 3.0 });   // F2 r1: "From Hazel Grove" (frame-0 words)
 // "a shell hit a pillar of the Chancellor house": label, the house burns; "where Hooker stood, and knocked him senseless": his box hit, banner dips
 PLACE_LABEL("Chancellor house", [1386, 948], W_.house + 0.05, { dx: 0, dy: 24, size: 26 });
 bonfire(1386, 944, TS6 + 0.55, END + 1, 18);

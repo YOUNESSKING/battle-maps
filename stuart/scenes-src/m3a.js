@@ -32,7 +32,16 @@ const T_PLAN = at(P2, "Pleasonton's plan"), T_PINCER = at(P2, "a pincer"), T_BUF
   T_STRAIGHT = at(P2, "straight into"), T_GREGG = at(P2, "David Gregg"), T_KELLY = at(P2, "Kelly's Ford"), T_SIX = at(P2, "six miles downstream"),
   T_ROUND = at(P2, "come round behind"), T_BS = at(P2, "Brandy Station"), T_RIDGE = at(P2, "a long ridge"), T_FW = at(P2, "Fleetwood Hill");
 // ---------------------------------------------------------------------------------------------------------------------------------
-LIVING({ clouds: 0.08 });
+LIVING({ clouds: 0.04 });   // F2 r1: cloud shadows halved (critic A 3)
+// F2 r1 (critic A 2): Fleetwood Hill as a painted relief ridge (tools/make_fleetwood_ridge.py: the 2e painted-relief manner, NW-lit crest,
+//   soft SE shade, no hachures; spine from the GEO line GNIS summit 1314,611 -> Fleetwood Heights Rd 1385,740, set on the crest the units hold)
+const MAPLAYER = (src, x, y, w, h, t = 0, until) => { const d = document.createElement("img"); d.src = src;
+  d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;pointer-events:none`;
+  const r2 = document.getElementById("relief2"); WORLD.insertBefore(d, r2 ? r2.nextSibling : OVL);
+  if (t > 0.05) { gsap.set(d, { autoAlpha: 0 }); tl.to(d, { autoAlpha: 1, duration: 1.4, ease: "sine.inOut" }, t); }
+  if (until != null) tl.to(d, { autoAlpha: 0, duration: 0.8 }, until); return d; };
+const RIDGE = (t = 0, until) => MAPLAYER("assets/media/fleetwood_ridge.png", 1020.5, 308.5, 679, 731, t, until);
+
 const CEND = [1450, 615, 1.8];   // = m3b frame 0
 camera([[0, 1220, 850, 1.4], [T_HIS, 1215, 852, 1.42], [T_ACROSS - 0.2, 1240, 845, 1.42], [T_ACROSS + 1.6, 1340, 770, 1.42, "power2.inOut"],
   [T_OW - 0.1, 1340, 770, 1.42], [T_OW + 1.4, 1160, 880, 1.5, "power2.inOut"], [T_PLAN + 0.2, 1170, 875, 1.5], [T_PINCER + 1.0, 1520, 740, 1.45, "power2.inOut"],
@@ -101,7 +110,8 @@ const KR = GD.bake.roads.find((r) => r.id === "kelly").paths[0].slice().reverse(
 arw({ pts: KR.filter((p, i, a) => p[0] < 1955 && p[0] > 1330 && i % 2 === 0), side: "rome", t: T_ROUND + 0.05, dur: 1.8, width: AW(1.48, 9) });
 PLACE_LABEL("Brandy Station", [1303, 797], T_BS + 0.05, { dx: -20, dy: 30, size: 26 });
 // "a long ridge called Fleetwood Hill": an ink trace along the ridge (N-S above the station), the label + a gold ring
-inkTrace([[1362, 778], [1366, 745], [1370, 712], [1378, 676], [1388, 645]], T_RIDGE + 0.05, END - 0.1, 3.2);
+RIDGE(T_RIDGE - 0.2);   // the ridge rises on "a long ridge" and stays (m3b-m3e keep it)
+inkTrace([[1398, 738], [1392, 712], [1383, 684], [1364, 654], [1340, 628], [1320, 608]], T_RIDGE + 0.05, END - 0.1, 3.2);
 const FWL = PLACE_LABEL("Fleetwood Hill", [1365, 729], T_FW + 0.05, { dx: -120, dy: -20, size: 28 });
 tl.to(FWL, { autoAlpha: 0, duration: 0.3 }, END - 0.4);   // m3b starts clean on the same framing (new day)
 GRING([1370, 712], T_FW + 0.15, END - 0.4, 50);

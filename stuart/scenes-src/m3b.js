@@ -38,7 +38,17 @@ const T_9 = at(P, "ninth of June"), T_430 = at(P, "half past four"), T_BUF = at(
   T_TURN = at(P, "the whole fight turned"), T_TOW = at(P, "toward Buford");
 const V1 = 16.45, V2 = 19.1;   // voice pauses 16.41-16.78, 19.07-19.61
 // ---------------------------------------------------------------------------------------------------------------------------------
-LIVING({ clouds: 0.06, light: "morning" });
+LIVING({ clouds: 0.03, light: "morning" });   // F2 r1: cloud shadows halved
+// F2 r1 (critic A 2): Fleetwood Hill as a painted relief ridge (tools/make_fleetwood_ridge.py: the 2e painted-relief manner, NW-lit crest,
+//   soft SE shade, no hachures; spine from the GEO line GNIS summit 1314,611 -> Fleetwood Heights Rd 1385,740, set on the crest the units hold)
+const MAPLAYER = (src, x, y, w, h, t = 0, until) => { const d = document.createElement("img"); d.src = src;
+  d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;pointer-events:none`;
+  const r2 = document.getElementById("relief2"); WORLD.insertBefore(d, r2 ? r2.nextSibling : OVL);
+  if (t > 0.05) { gsap.set(d, { autoAlpha: 0 }); tl.to(d, { autoAlpha: 1, duration: 1.4, ease: "sine.inOut" }, t); }
+  if (until != null) tl.to(d, { autoAlpha: 0, duration: 0.8 }, until); return d; };
+const RIDGE = (t = 0, until) => MAPLAYER("assets/media/fleetwood_ridge.png", 1020.5, 308.5, 679, 731, t, until);
+RIDGE(0);
+
 LIGHT("day", T_FORM, 4.0, 0.4);
 const C0 = [1450, 615, 1.8], CEND = [1440, 590, 1.9];   // C0 = m3a's last framing; CEND = m3c frame 0
 const _CK = [[0, ...C0], [T_BUF - 0.3, 1460, 600, 1.85], [T_CAMPS + 0.4, 1500, 560, 2.0, "power2.inOut"], [T_FORM, 1496, 562, 2.0],

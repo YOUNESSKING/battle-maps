@@ -38,8 +38,8 @@ BW.date("3 JULY 1863", T_3RD + 0.05); SFX("tick", T_3RD + 0.15);
 BW.legend(0.4, END + 1, [{ name: "Confederates", sub: "Lee's army, Stuart's cavalry", color: "#2c57b7" }, { name: "Union", sub: "the Army of the Potomac", color: "#bc2528" }]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0: Lee's infantry at Culpeper (marching north up the Valley all scene), Stuart's three brigades below Salem Depot, the Union army near Washington
-const LV = { l1: [[1335, 860], [1300, 770], [1318, 690], [1370, 615], [1392, 545], [1440, 548], [1452, 548]],
-             l2: [[1300, 880], [1285, 790], [1300, 705], [1355, 630], [1385, 565], [1425, 565], [1438, 566]] };
+const LV = { l1: [[1335, 860], [1300, 770], [1318, 690], [1370, 615], [1392, 545], [1428, 546], [1438, 546]],
+             l2: [[1300, 880], [1285, 790], [1300, 705], [1355, 630], [1385, 565], [1414, 567], [1424, 568]] };
 Object.entries(LV).forEach(([id, pts], i) => { UNIT(id, "allies", pts[0], "infantry", { ech: "XXX" });
   march(id, pts, 0.4 + i * 0.4, T_GBG - 0.6 - i * 0.4, { trail: true, dustSize: 12, dustOp: 0.3, n: 50 }); });
 const ST = { s1: [1372, 830], s2: [1400, 848], s3: [1380, 872] };
@@ -54,8 +54,8 @@ arw({ pts: [[1410, 870], [1480, 905], [1540, 860], [1540, 770], [1510, 690]], si
 const SR = (dx, dy) => [[1420 + dx, 880 + dy], [1470 + dx, 905 + dy], [1520 + dx, 900 + dy], [1548 + dx, 850 + dy], [1540 + dx, 770 + dy], [1512 + dx, 722 + dy]];   // wide round the red army (no crossing)
 const SP = { s1: SR(0, -10), s2: SR(16, 6), s3: SR(-6, 22) };
 Object.entries(SP).forEach(([id, pts], i) => march(id, [ST[id], ...pts], T_TRIED + 0.05 + i * 0.25, T_WAG - T_TRIED - 0.6, { trail: i === 1, dustSize: 12, dustOp: 0.35, n: 40 }));
-const UP = { u1: [[1448, 820], [1425, 760], [1432, 700], [1440, 655], [1452, 610], [1458, 580]], u2: [[1478, 840], [1465, 770], [1460, 700], [1468, 640], [1482, 640], [1478, 612]],
-  u3: [[1458, 862], [1440, 790], [1446, 715], [1452, 660], [1462, 620], [1466, 598]] };
+const UP = { u1: [[1448, 820], [1425, 760], [1432, 700], [1438, 655], [1442, 620], [1444, 590]], u2: [[1478, 840], [1465, 770], [1460, 700], [1468, 640], [1482, 640], [1478, 614]],
+  u3: [[1458, 862], [1440, 790], [1446, 715], [1452, 660], [1462, 625], [1468, 598]] };
 Object.entries(UP).forEach(([id, pts], i) => march(id, pts, T_NORTH + 0.1 + i * 0.2, T_GBG - T_NORTH - 0.4, { trail: false, dustSize: 12, dustOp: 0.3, n: 40 }));
 arw({ pts: [[1440, 800], [1432, 740], [1440, 680]], side: "rome", t: T_NORTH + 0.2, dur: 1.2, width: AW(2.4, 9) });
 arw({ pts: [[1475, 815], [1466, 750], [1468, 690]], side: "rome", t: T_NORTH + 0.4, dur: 1.2, width: AW(2.4, 9) });
@@ -85,7 +85,7 @@ fireGlowS(1481, 471, 8, T_CAR + 0.4, T_GBG + 1.0);
 const G1 = { s1: [[1494, 476], [1490, 510], [1488, 532]], s2: [[1506, 486], [1504, 518], [1502, 540]], s3: [[1520, 500], [1518, 525], [1516, 548]] };
 Object.entries(G1).forEach(([id, pts], i) => march(id, pts, T_REACH + 0.1 + i * 0.12, T_2JUL - T_REACH + 0.4, { trail: i === 1, dustSize: 10, dustOp: 0.35 }));
 tl.to(B.units.wg.el, { autoAlpha: 0, duration: 0.8 }, T_GBG + 0.2);
-PLACE_LABEL("Gettysburg", [1471, 557], T_GBG + 0.05, { dx: -10, dy: -34, size: 22 });
+PLACE_LABEL("Gettysburg", [1471, 557], T_GBG + 0.05, { dx: 10, dy: 36, size: 22 });   // full r1 B7: below the town, clear of Lee's and Stuart's banners (Lee's boxes end further west)
 PULSE(LEE.firstElementChild, T_2JUL + 0.6, 1.12);
 // "On the third day, his cavalry was thrown back east of the town": round east toward the Union rear; a red cavalry box blocks; hit; back east
 const E3 = { s1: [1500, 548], s2: [1508, 562], s3: [1516, 576] };

@@ -21,7 +21,7 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 // ARCHIVE INSERT (archive_inserts.json): "In the fighting," (13.44) .. "the next evening." (22.49): the Frank Leslie's Yellow Tavern print; the map
 //   keeps moving under it (the hit on Stuart's banner on "shot him", he is carried south, plaque 12 MAY 1864 on "the next evening").
 // Beats (pauses 6.74-7.33, 12.89-13.44, 14.16-14.40, 19.55-20.11, 22.49-22.94, end 24.06):
-//   frame 0: the ride map north of Richmond, plaque 1863 (as e1). "eleventh of May": 11 MAY 1864; "Philip Sheridan": the red cavalry column at the top
+//   frame 0: the ride map north of Richmond, plaque 1864; the red column rides in from the north from 0.5 s. "eleventh of May": 11 MAY 1864; "Philip Sheridan": the red cavalry column at the top
 //   + his banner; "rode for Richmond": it rides down the road + a red arrow; "Stuart put his smaller force": three blue boxes + Stuart's box and banner;
 //   "Yellow Tavern": label; "six miles north": an ink line to the city + caption 6 MILES NORTH OF RICHMOND; the red line forms; a short volley in
 //   the pause 12.9 (hits). Under the archive: the hit on Stuart's banner (it tilts), he is carried south; after it: "He was thirty-one": the banner
@@ -80,18 +80,25 @@ const _CK = [[0, 960, 540, 1.0], [T_RODE, 960, 540, 1.0], [T_PUT + 0.8, 735, 430
   [T_DIED - 0.2, 740, 440, 1.7], [T_31 - 0.2, ...CEND, "power2.inOut"], [END, ...CEND]];
 camera([_CK[0]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
-BW.dateNow("1863");
+BW.dateNow("1864");   // full r1 A7 / B8: the year of this scene from frame 0 (no stale 1863); the day rolls in on "eleventh of May"
 BW.date("11 MAY 1864", T_11 + 0.05); SFX("tick", T_11 + 0.15);
 BW.date("12 MAY 1864", T_NEXT + 0.05); SFX("tick", T_NEXT + 0.15);
 BW.legend(T_PUT + 1.0, END + 1, [{ name: "Confederates", sub: "Stuart's cavalry", color: "#2c57b7" }, { name: "Union", sub: "Sheridan's cavalry", color: "#bc2528" }]);
 // "Philip Sheridan's Union cavalry rode for Richmond": a red cavalry column down the Telegraph (Brook) road from the north; his banner; a red arrow
-const RD0 = { r1: 630, r2: 680, r3: 730, r4: 780, r5: 830 };   // r1 = the lead (south)
-Object.entries(RD0).forEach(([id, d], i) => UNIT(id, "british", RAT(d), "cavalry", { ech: "", t: T_SHER - 0.3 + i * 0.1 }));
+const RD0 = { r1: 580, r2: 630, r3: 680, r4: 730, r5: 780 };   // r1 = the lead (south); full r1: 50 px further south (the banner clear of the top edge)
+// full r1 A7 / B8: no empty opening: the column rides in from the top edge from +0.5 s (east of Ashland's baked name) and is on the road as
+//   Sheridan is named (his banner clear of the top edge); "rode for Richmond": on south as before
+const T_IN = 0.5;
+Object.entries(RD0).forEach(([id, d], i) => { const p = RAT(d); UNIT(id, "british", [p[0] + 30, p[1] - 300], "cavalry", { ech: "", t: T_IN + i * 0.1 });
+  march(id, [[p[0] + 30, p[1] - 300], [p[0] + 14, p[1] - 70], p], T_IN + 0.05 + i * 0.1, T_SHER - 0.1 - (T_IN + 0.05 + i * 0.1), { trail: false, dustSize: 30, dustOp: 0.45 }); });
 const SHB = BANNER("sheridan", "Philip Sheridan", "gb", "r3", T_SHER + 0.3, { side: "ne" });
-const RL = { r1: [668, 420], r2: [726, 414], r3: [786, 420] }, RC = { r4: RAT(600), r5: RAT(660) };
+const RL = { r1: [668, 420], r2: [726, 414], r3: [786, 420] }, RC = { r4: RAT(660), r5: RAT(710) };
 Object.entries(RD0).forEach(([id, d], i) => { const end = RL[id] ? RAT(560 - 0) : RC[id];
-  if (RL[id]) march(id, [...RSUB(d, 560), RL[id]], T_RODE + 0.1 + i * 0.1, V1 - 0.4 - (T_RODE + 0.1 + i * 0.1), { trail: false, dustSize: 30, dustOp: 0.45 });
-  else march(id, RSUB(d, id === "r4" ? 600 : 660), T_RODE + 0.1 + i * 0.1, V1 - 0.8 - (T_RODE + 0.1 + i * 0.1), { trail: false, dustSize: 30, dustOp: 0.45 }); });
+  const dOff = { r1: 560, r2: 590, r3: 625 }[id];   // full r1: each leaves the road at its own point (no two boxes bunching at one turn)
+  const PLEN = (pp) => pp.slice(1).reduce((s0, q, j) => s0 + Math.hypot(q[0] - pp[j][0], q[1] - pp[j][1]), 0), PR = [...RSUB(d, dOff), RL[id]];
+  const v = PLEN([...RSUB(RD0.r3, 625), RL.r3]) / (V1 - 0.4 - (T_RODE + 0.3));   // one riding speed (r3's path is the longest): the gaps hold
+  if (RL[id]) march(id, PR, T_RODE + 0.1 + i * 0.1, PLEN(PR) / v, { trail: false, dustSize: 30, dustOp: 0.45 });
+  else march(id, RSUB(d, id === "r4" ? 660 : 710), T_RODE + 0.1 + i * 0.1, V1 - 0.8 - (T_RODE + 0.1 + i * 0.1), { trail: false, dustSize: 30, dustOp: 0.45 }); });
 arw({ pts: [[705, 560], [730, 680], [760, 790]], side: "rome", t: T_RODE + 0.1, dur: 1.2, width: AW(1.0, 10) });
 // "Stuart put his smaller force across their road at Yellow Tavern, six miles north of the city": the blue boxes across the road, his banner
 const BL = { b1: [668, 482], b2: [728, 478], b3: [788, 484] };
@@ -114,6 +121,7 @@ Object.entries(BL).forEach(([id, p], i) => march(id, [p, [p[0] + 6, p[1] + 34]],
 Object.entries(RL).forEach(([id, p], i) => march(id, [p, [p[0] + 4, p[1] + 30]], T_SHOT + 1.4 + i * 0.15, 1.6, { trail: false, dustSize: 20, dustOp: 0.35 }));
 // "He was thirty-one": the banner at Richmond fades
 tl.to(STU, { autoAlpha: 0, duration: 1.4 }, T_31 + 0.3);
+tl.to(SHB, { autoAlpha: 0, duration: 1.4 }, T_31 + 0.3);   // full r1: end frame 0 has no banners (no pop at the seam)
 if (GD.var.audit) LABEL_AUDIT([2, 6, 10, 13, 23], { show: true });
 camera(_camH(_CK));
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 1.7, wind: [38, -18] }) });

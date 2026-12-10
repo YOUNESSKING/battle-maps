@@ -124,7 +124,7 @@ const NEARI = (p) => RS.reduce((b, q, i) => (Math.hypot(q[0] - p[0], q[1] - p[1]
 const iS = NEARI([1754, 770]);
 UNIT("tr", "british", RS[0], "supply", { ech: "", t: T_RR - 0.4 });
 march("tr", RS.slice(0, iS + 1), T_RR - 0.2, V1 - (T_RR - 0.2), { trail: false, dustSize: 18, dustOp: 0.35, n: 30 });
-march("tr", RS.slice(iS), V1, 2.6, { trail: false, dustSize: 18, dustOp: 0.35, n: 30 });
+march("tr", RS.slice(iS, Math.max(iS + 2, NEARI([1786, 766]))), V1 + 0.05, 1.6, { trail: false, dustSize: 18, dustOp: 0.35, n: 30 });   // it stops short of the burning bridge (the volley now follows "burned a bridge")
 tl.to(B.units.tr.el, { autoAlpha: 0, duration: 0.6 }, V1 + 2.4);
 BW.musketVolley([[DC2[0] - 18, DC2[1] + 14], [DC2[0] + 10, DC2[1] + 16], [DC1[0] - 14, DC1[1] + 14], [DC1[0] + 16, DC1[1] + 12]], V1, 0.22, 11, { seed: 151, shake: ["tr"] });
 BW.hit("tr", V1 + 0.3, { from: DC1, at: RS[iS], loss: 0.06, marks: 1, until: V1 + 2.4 });
