@@ -1,6 +1,6 @@
 {
  "name": "Stuart #25 hook (dive onto the Union lines east of Richmond, June 1862)",
- "_content": "DRAFT (scene agent H, 2026-12-10). map / target / times / overlays of ONE film (map px of penwide; film seconds). Everything else is the locked v6 dive (lock v2). closeBox = rich inside penwide from the two maps' origin_world_px (z14 / 8 - z11 origin): 1056.25, 608.125, 360 x 202.5. K 2.0 (as Custer): target y / K = 363 v6 units of map above the anchor (Custer 356, Wayne 352), so no void above the wide map; NOT verified in a render. target = hook-a's landed centre (rich 1450,940 = between the blue line and the red corps). sw 7.4 (Wayne): landing 8.8 s, 'Richmond' is spoken at ~12.58 (voice.wav, end of hook-1: 10.10-13.07). landKey = hook-a's camera at SW+1.5 (rich x2.6 = penwide x20.8; dist = 1080 / (20.8 * K * 2 tan 16 deg) = 45.27). gradeMatch = Custer's values (the coordinator measures the landed 3D frame vs hook-a). plaque 0.62 = 'eighteen' onset (syllable timing in 0.04-1.89 'In June eighteen sixty-two'). Pins: the Union corps red (Seven Pines, Fair Oaks, Porter north of the Chickahominy, + the Bottom's Bridge corps dropping on 'A Union army' 5.75), the White House depot (W box), the thin blue line before Richmond via assets/blue_box.png (Longstreet decision 13 / Custer), the US 34-star (gb_flag_1606.png) and the First National (moultrie_flag.png). Flag pins have no start time in the locked dive (visible from frame 0, gone at SW-0.2). The Richmond ring on 'its capital' cannot be a dive pin (no ring kind): stamp LOSING ITS CAPITAL (the narrator's words, STYLE_LOCK 1c) on 'losing its capital' instead (3.9-6.3); hook-a pulses the gold ring on Richmond on its word (12.6) in 2D. Trace UA = the Union advance up the Peninsula (Yorktown -> Williamsburg -> New Kent -> Bottom's Bridge, penwide/williamsburg_road reversed) on 'close to losing' (2.4). Asset files in dive/assets: gb_flag_1606.png, moultrie_flag.png (stuart/assets/media), blue_box.png (= stuart/assets/media/dive_blue_box.png).",
+ "_content": "DRAFT (scene agent H, 2026-12-10). map / target / times / overlays of ONE film (map px of penwide; film seconds). Everything else is the locked v6 dive (lock v2). closeBox = rich inside penwide from the two maps' origin_world_px (z14 / 8 - z11 origin): 1056.25, 608.125, 360 x 202.5. K 2.0 (as Custer): target y / K = 363 v6 units of map above the anchor (Custer 356, Wayne 352), so no void above the wide map; NOT verified in a render. target = hook-a's landed centre (rich 1450,940 = between the blue line and the red corps). sw 7.4 (Wayne): landing 8.8 s, 'Richmond' is spoken at ~12.58 (voice.wav, end of hook-1: 10.10-13.07). landKey = hook-a's camera at SW+1.5 (rich x2.6 = penwide x20.8; dist = 1080 / (20.8 * K * 2 tan 16 deg) = 45.27). gradeMatch = Custer's values (the coordinator measures the landed 3D frame vs hook-a). plaque 0.62 = 'eighteen' onset (syllable timing in 0.04-1.89 'In June eighteen sixty-two'). Pins: the Union corps red (Seven Pines, Fair Oaks, Porter north of the Chickahominy, + the Bottom's Bridge corps dropping on 'A Union army' 5.75), the White House depot (W box), the thin blue line before Richmond via assets/blue_box.png (Longstreet decision 13 / Custer), the US 34-star (gb_flag_1606.png) and the First National (moultrie_flag.png). Flag pins have no start time in the locked dive (visible from frame 0, gone at SW-0.2). The Richmond ring on 'its capital' cannot be a dive pin (no ring kind): stamp LOSING ITS CAPITAL (the narrator's words, STYLE_LOCK 1c) on 'losing its capital' instead (3.9-6.3); hook-a pulses the gold ring on Richmond on its word (12.6) in 2D. Trace UA = the Union advance up the Peninsula (Yorktown -> Williamsburg -> New Kent -> Bottom's Bridge, penwide/williamsburg_road reversed) on 'close to losing' (2.4). Asset files in dive/assets: gb_flag_1606.png, moultrie_flag.png (stuart/assets/media), blue_box.png (= stuart/assets/media/dive_blue_box.png). | pilot fixes (critics A1 / A2, 2026-12-10): the red corps pins moved east of the city toward Fair Oaks / Bottom's Bridge (Porter north of the Chickahominy) and kept to 6.9 s (the deck); = hook-a's WR / WB layout.",
  "maps": {
   "wide": "penwide",
   "wideSize": [
@@ -145,50 +145,50 @@
    "sym": "X",
    "ech": "XXX",
    "p": [
-    1272,
-    792
-   ],
-   "t0": 0,
-   "t1": 6.45,
-   "region": "wide",
-   "fade": 0.3
-  },
-  {
-   "kind": "box",
-   "sym": "X",
-   "ech": "XXX",
-   "p": [
-    1300,
-    738
-   ],
-   "t0": 0,
-   "t1": 6.45,
-   "region": "wide",
-   "fade": 0.3
-  },
-  {
-   "kind": "box",
-   "sym": "X",
-   "ech": "XXX",
-   "p": [
-    1290,
-    650
-   ],
-   "t0": 0,
-   "t1": 6.45,
-   "region": "wide",
-   "fade": 0.3
-  },
-  {
-   "kind": "box",
-   "sym": "X",
-   "ech": "XXX",
-   "p": [
-    1360,
+    1310,
     785
    ],
+   "t0": 0,
+   "t1": 6.9,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XXX",
+   "p": [
+    1370,
+    805
+   ],
+   "t0": 0,
+   "t1": 6.9,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XXX",
+   "p": [
+    1275,
+    620
+   ],
+   "t0": 0,
+   "t1": 6.9,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XXX",
+   "p": [
+    1430,
+    795
+   ],
    "t0": 5.75,
-   "t1": 6.45,
+   "t1": 6.9,
    "region": "wide",
    "fade": 0.3,
    "drop": true
@@ -202,7 +202,7 @@
     682
    ],
    "t0": 0,
-   "t1": 6.45,
+   "t1": 6.9,
    "region": "wide",
    "fade": 0.3
   },
@@ -210,8 +210,8 @@
    "kind": "flag",
    "src": "assets/gb_flag_1606.png",
    "p": [
-    1420,
-    740
+    1470,
+    735
    ]
   },
   {
@@ -226,16 +226,16 @@
    "kind": "flag",
    "src": "assets/blue_box.png",
    "p": [
-    1215,
-    772
+    1205,
+    770
    ]
   },
   {
    "kind": "flag",
    "src": "assets/blue_box.png",
    "p": [
-    1208,
-    833
+    1200,
+    830
    ]
   },
   {

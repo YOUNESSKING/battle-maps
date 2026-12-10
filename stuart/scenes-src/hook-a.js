@@ -33,7 +33,7 @@ const _p = [at(H1, "eighteen sixty-two"), at(H1, "its capital"), at(H1, "A Union
   at(H2, "Robert E. Lee"), at(H2, "was weak"), at(H2, "So he sent his cavalry"), at(H2, "twelve hundred riders"), at(H2, "all the way around"),
   at(H2, "more than a hundred miles"), at(H2, "three days"), at(H2, "came back"), at(H2, "They lost one man")];
 const W_ = { date: 0.62, cap: 4.45, union: 5.75, k100: 7.14, rich: 12.58, lee: 15.79, weak: 18.3, shot: 19.0, sent: 19.55, cav: 20.33, r1200: 22.57,
-  around: 23.85, miles: 26.41, days: 28.29, back: 29.2, lost: 31.09 };
+  around: 23.85, miles: 26.95, days: 28.9, back: 29.2, lost: 31.65 };   // pilot critic B8: 100+ on "a hundred", IN 3 DAYS on "three days", 1 on "one man"
 // ---------------------------------------------------------------------------------------------------------------------------------
 // maps + camera (one camera over `penwide`; the rich map sits in its true place inside it, 8x)
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -54,9 +54,9 @@ const camKeys = () => { const ts = new Set(); for (let t = 0; t <= END + 1e-6; t
 const SW = 7.4, LC = [1450, 940], TGT = PP(...LC);
 const TZ1 = SW + 0.75, THOLD = SW + 1.8;
 const CEND = [...TGT, SP(2.6)];                          // landed: the blue line (left third) .. the open ground .. the red corps (right third)
-const CRI = [...PP(1080, 1010), SP(1.38)];                // "Richmond": the city (left) .. the blue line .. the red corps (right edge)
-const CW = [...PP(1180, 830), SP(1.0)];                 // hook-2: the whole front, Porter north of the Chickahominy (top)
-const CW2 = [...PP(1190, 840), SP(1.06)];                // a slow push through "did not know where that army was weak" (held at the shot)
+const CRI = [...PP(967, 1092), SP(1.25)];   // pilot A3 / B9: Richmond whole at ~25 % / 62 % of the frame, its name clear of THE ARMIES                // "Richmond": the city (left) .. the blue line .. the red corps (right edge)
+const CW = [...PP(1200, 840), SP(0.9)];   // pilot A4: Porter whole above the swamp band, Richmond + its name clear of the key                 // hook-2: the whole front, Porter north of the Chickahominy (top)
+const CW2 = [...PP(1195, 845), SP(0.95)];                // a slow push through "did not know where that army was weak" (held at the shot)
 const CCV = [...PP(1000, 800), SP(1.05)];                 // "So he sent his cavalry": follow the column north out of the city
 const CLOOP = [1405, 745, 1.02], CLOOP2 = [1408, 748, 1.06];   // "all the way around": the whole Peninsula (penwide), the loop + the red army
 { const A0 = [TGT[0] + 70, TGT[1] + 60, 1.05], A1 = [TGT[0] + 35, TGT[1] + 30, 1.15], AD = [TGT[0], TGT[1] - 1, 16.0];
@@ -80,32 +80,34 @@ seg(24.87, END, CLOOP, CLOOP2, "sine.inOut");
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the wide layout (penwide px) = films/stuart.json pins: under the dive from frame 0, hidden before the swap; back for the loop (hook-2 end)
 // ---------------------------------------------------------------------------------------------------------------------------------
-const WR = { wa: [1272, 792], wb: [1300, 738], wc: [1290, 650], wd: [1360, 785] };   // the Union corps (Seven Pines / Fair Oaks / Porter / Bottom's Bridge)
-const WB = { wx: [1215, 772], wy: [1208, 833] };                                       // the thin blue line before Richmond
+const WR = { wa: [1310, 785], wb: [1370, 805], wc: [1275, 620], wd: [1430, 795] };   // pilot A2: the Union corps east of the city toward Fair Oaks / Bottom's Bridge; Porter (wc) north of the Chickahominy
+const WB = { wx: [1205, 770], wy: [1200, 830] };                                       // the thin blue line before Richmond
 const WDEP = [1726, 682];                                                              // the White House depot (the Union base on the Pamunkey)
 Object.entries(WR).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: "XXX" }));
 Object.entries(WB).forEach(([id, p]) => UNIT(id, "allies", p, "infantry", { ech: "XX" }));
 UNIT("wdep", "british", WDEP, "supply", { ech: "" });
 const WIDE = [...Object.keys(WR), ...Object.keys(WB), "wdep"];
 gsap.set(B.units.wd.el, { autoAlpha: 0 }); tl.to(B.units.wd.el, { autoAlpha: 1, duration: 0.3 }, W_.union);   // "A Union army" (= the dive's drop pin)
-SIDEFLAG("gb", [1420, 740], 0, SW - 0.3);   // (no 2D sc flag here: the kit re-shows a side flag when that side's banner leaves, so Lee's banner is the blue side's flag until the loop shot; the dive carries its own flag pins)
+SIDEFLAG("gb", [1470, 735], 0, SW - 0.3);   // (no 2D sc flag here: the kit re-shows a side flag when that side's banner leaves, so Lee's banner is the blue side's flag until the loop shot; the dive carries its own flag pins)
 hideU(WIDE, SW - 0.8);
-WIDE.forEach((id, i) => tl.to(B.units[id].el, { autoAlpha: 1, duration: 0.4 }, 24.0 + 0.04 * i));   // the loop shot: the whole army again
+WIDE.filter((id) => id !== "wy").forEach((id, i) => tl.to(B.units[id].el, { autoAlpha: 1, duration: 0.4 }, 23.5 + 0.04 * i));   // the loop shot: the whole army again (pilot A2: west to east city, one blue box, river, red; B2: cross-fades with the close units)
 // ---------------------------------------------------------------------------------------------------------------------------------
 // landed on the ground east of Richmond (inset, rich px): the four red corps south of the Chickahominy, Porter north of it, the blue line
 // ---------------------------------------------------------------------------------------------------------------------------------
 const UNITF = (id, side, p, type, o = {}) => { UNIT(id, side, p, type, { ...o, t: 0 }); const el = B.units[id].el; gsap.set(el, { autoAlpha: 0 });
   tl.to(el, { autoAlpha: o.op ?? 1, duration: o.fade ?? 0.4 }, o.t); if (o.until != null) tl.to(el, { autoAlpha: 0, duration: 0.35 }, o.until); return id; };
-const TOUT = 23.1;                                        // the close units leave as the camera pulls out to the Peninsula
+const TOUT = 23.5;   // pilot B2: the close units cross-fade with the wide army (no empty map)                                        // the close units leave as the camera pulls out to the Peninsula
 // coordinator fix 2: McClellan's army as it stood, 11 division boxes in a long arc astride the Chickahominy (>= 60 rich px apart = >= 60 screen px
 //   at the widest hook-2 framing): eight south of the river facing Richmond round Seven Pines / Fair Oaks (Sumner, Franklin, Keyes, Heintzelman),
 //   three north of it (Porter, Mechanicsville / Beaver Dam Creek .. Gaines' Mill)
-const RC = { r1: [1600, 700], r2: [1620, 790], r3: [1630, 880], r4: [1645, 970], r5: [1665, 1060], r6: [1690, 1150], r7: [1720, 1240], r8: [1760, 1330],
-  p1: [1430, 380], p2: [1500, 330], p3: [1570, 420] };
-Object.entries(RC).forEach(([id, p], i) => UNITF(id, "british", PP(...p), "infantry", { ech: "XX", t: SW + 1.6 + 0.04 * i, fade: 0.3, until: TOUT }));
+// pilot A4: four corps of two divisions each, staggered in depth with gaps between them (Sumner by the river, Franklin, Keyes, Heintzelman toward
+//   Seven Pines), Porter's three boxes clearly north of the river and swamp band (river ~y 455-585 there) and inside the hook-2 frame
+const RC = { r1: [1640, 720], r2: [1700, 790], r3: [1610, 880], r4: [1690, 935], r5: [1670, 1065], r6: [1750, 1110], r7: [1720, 1235], r8: [1805, 1260],
+  p1: [1380, 330], p2: [1470, 400], p3: [1560, 480] };
+Object.entries(RC).forEach(([id, p], i) => UNITF(id, "british", PP(...p), "infantry", { ech: "XX", t: SW + 0.9 + 0.03 * i,   /* pilot A1 / B10: under the last stratus */ fade: 0.3, until: TOUT }));
 const BC = { b0: [1150, 600], b1: [1190, 790], b2: [1210, 980], b3: [1235, 1170] };    // the thin Confederate line before the city
-Object.entries(BC).forEach(([id, p], i) => UNITF(id, "allies", PP(...p), "infantry", { ech: "XX", t: SW + 1.7 + 0.06 * i, fade: 0.3, until: TOUT }));
-SIDEFLAG("gb", PP(1930, 1010), SW + 1.65, TOUT);
+Object.entries(BC).forEach(([id, p], i) => UNITF(id, "allies", PP(...p), "infantry", { ech: "XX", t: SW + 0.95 + 0.04 * i, fade: 0.3, until: TOUT }));
+SIDEFLAG("gb", PP(1930, 1010), SW + 0.9, TOUT);
 // card: 100,000+ / UNION SOLDIERS (after "more than a hundred thousand", which the dive covered)
 const CARD = (big, l1) => `<div style="box-sizing:border-box;width:330px;min-height:130px;padding:12px 18px 12px;background:linear-gradient(170deg,#E6DEC5,#D2C6A3);border:1.5px solid #4E4532;border-radius:3px;box-shadow:inset 0 0 0 4px #DED5BA,inset 0 0 0 5px #7D7158,0 10px 24px rgba(0,0,0,.45);font-family:'GM Cinzel',serif;font-weight:700;color:#1E180E;text-align:center">
   <div class="v" style="font-size:62px;line-height:1;letter-spacing:.04em;font-variant-numeric:lining-nums">${big}</div><div class="l1" style="font-size:20px;letter-spacing:.2em;color:#8e2a2a;margin-top:6px">${l1}</div></div>`;
@@ -128,7 +130,7 @@ BW.legend(THOLD - 0.3, 22.4, ENT);
 // "Robert E. Lee": his banner on the blue line
 BANNER("lee", "Robert E. Lee", "sc", "b2", W_.lee + 0.06, { side: "west", pop: 1.3, bright: 1.1, until: TOUT });
 // "did not know where that army was weak": a red gun unlimbers on the Union line; ONE shot in the pause after "was weak"
-const GUN = PP(1560, 835), TB = PP(...BC.b1);
+const GUN = PP(1565, 815), TB = PP(...BC.b1);
 UNITF("gun", "british", GUN, "artillery", { ech: "", t: 17.55, fade: 0.3, until: TOUT });
 const TGF = Math.ceil(W_.shot * 30 - 1e-6) / 30;
 SFX("fire", TGF);   // (no impact boom: +0.5 s would land on "So he sent")

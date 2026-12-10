@@ -14,3 +14,10 @@ Word on both: ONE MAN LOST. (belief: reckless glory-rider of Gettysburg; truth: 
 
 ## vidIQ score_thumbnail (title A, dummy videoId)
 A 83. B 57 (v1; a less-saturated/smaller-face v2 also 57, reverted). vidIQ tips on B are contradictory (colours "too intense" then "too muted"; "face dominates" at 5 % face area).
+
+## Round 2 fixes (after critic1 + critic2 harsh reports)
+- Both: no white X anywhere. Union blocks = plain vermilion kit blocks, dark outline, one short dark infantry bar (does not touch corners); Stuart's blue blocks carry the single cavalry slash.
+- A: McClellan's army is now a dense red mass (12 formations x 6 = 72 blocks) east of Richmond; one grungy arrow wraps up the west side, over the mass, ends toward Richmond; only 2 tags (McCLELLAN'S ARMY above the mass, RICHMOND at the spires; bridge uncovered); black slab replaced by a warm brown feathered fade; grain + warm rim light on the sepia face; band ONE MAN LOST. kept.
+- B: sub-line now "100,000 MEN" in 74 px Anton gold (was 44 px Cinzel); FORGE BRIDGE moved to y=640 / x<=1150 (clear of the duration badge); bridge picture feathered with a torn-noise smoothstep (no box/oval edge); enemy blocks bright Union red with dark outline vs the darker wax-red seal; warm rim light on the face (it was computed but never composited before); labels 50 -> 40 px so they no longer collide.
+- thumb_sheet.jpg rebuilt with the 168x94 strip.
+- vidIQ score_thumbnail (title A, placeholder videoId, via library): A 81 (was 83; -7 no eye guidance, -6 subject dominant), B 56 (was 57; -13 negative space, -12 face, -10 saturation). Not re-iterated: vidIQ B tips remain contradictory, as logged in round 1.

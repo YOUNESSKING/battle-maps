@@ -31,3 +31,11 @@ can overrule any of them.
    0 dark frames, flash sync 12/12 (PASS). Audio: cannon +8.4 (r22 +9.7) ok, impact +6.3 ok, first ripple +2.7 (r22 +4.7, gate FAIL by number:
    our volleys fire in voice pauses so the locked voice-duck does not act = Custer decision 15 / Wayne 9; mix unchanged), later ripple +0.1 ok,
    -14.1 LUFS, TP -1.8 dBTP. render_st.sh lesson: render_pod_bw.sh downloads with relative paths from research/runpod -> pass an ABSOLUTE OUT.
+9. **Pilot critics: A 7.5 / 6.5 YES-with-fixes, B 7.5 / 7.5 YES-with-fixes, stakes line PASS** (`critics/pilot_critic*.md`). Hook fixes applied
+   (army as staggered corps east of Richmond, Porter north of the Chickahominy, boxes in at SW+0.9, Richmond clear of THE ARMIES, hook-c volley
+   along a 3-box front, pursuers held back, FATHER-IN-LAW stamp on its word, COOKE on its word). Not changed (locked): the second report inside the
+   locked cannon sample `cand1_hit.wav` (~2.7 s after the shot, B1) and the cannon cloud lifetime (B2): sound/smoke lock, owner backlog; the
+   seam's plaque ghost (B7). Body scenes rendered in parallel with the hook fixes (both critics said YES for the full render).
+10. **Thumbnails round 1:** critic 1 (vs references) A 5.5 / B 6.5, critic 2 (vs competitors) A 7.8 / B 6.7. Round-2 fixes: no white X on red blocks
+    (it read as the Confederate battle flag on Union units), McClellan's army as a dense mass, 2 tags, warm fade behind the portrait, B sub-line
+    "100,000 MEN" larger, bridge feathered, label clear of the duration badge. vidIQ A 81, B 56.

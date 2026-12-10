@@ -40,7 +40,7 @@ const camAt = (t) => { let c = SEGS[0].a;
 const camKeys = () => { const ts = new Set(); for (let t = 0; t <= END + 1e-6; t += 0.05) ts.add(+t.toFixed(3));
   SEGS.forEach((g) => { ts.add(g.t0); if (g.t0 > 0.003) ts.add(+(g.t0 - 0.002).toFixed(4)); ts.add(Math.min(END, g.t1)); });
   return [...ts].filter((t) => t >= 0 && t <= END).sort((a, b) => a - b).map((t) => [t, ...camAt(t), "none"]); };
-const CF0 = [1926, 1232, 2.62], CF1 = [1930, 1250, 2.85];                 // = hook-d's end, a push onto the banner through the slam
+const CF0 = [1932, 1190, 2.36], CF1 = [1930, 1235, 2.7];   // = hook-d's end (pilot fixes), a push onto the banner through the slam                 // = hook-d's end, a push onto the banner through the slam
 const C1 = [1440, 830, 0.667], C2 = [1205, 1000, 2.7], C3 = [1400, 715, 2.5];   // ride (whole map) / chanc / brandy px
 seg(0, T1 - 0.05, CF0, CF1);
 const cseg = (t, c, until, d) => seg(t, until, c, [c[0] + d[0], c[1] + d[1], c[2] * d[2]], "sine.out");
@@ -61,19 +61,18 @@ const UNITF = (id, side, p, type, o = {}) => { UNIT(id, side, p, type, { ...o, t
   tl.set(el, { autoAlpha: 1 }, o.t); if (o.until != null) tl.set(el, { autoAlpha: 0 }, o.until); return id; };
 const stampAt = (txt, t, until) => { const st = scr0(stampHTML(txt, "#f0e6c8", 54, -5), "left:0;right:0;top:830px;display:flex;justify-content:center;"); slam(st, t, { from: 2.0, shake: 3, until }); return st; };
 // ---------------------------------------------------------------------------------------------------------------------------------
-// the plaque: = hook-d's (June 1862, Day 3); off at cut 2 (Chancellorsville / Brandy Station: no date spoken)
+// the plaque: = hook-d's (1862 / 14 June); off at cut 2 (Chancellorsville / Brandy Station: no date spoken)
 // ---------------------------------------------------------------------------------------------------------------------------------
-{ const PQ = BW.date("June 1862", 0, null, false); tl.getTweensOf(PQ).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(PQ, { autoAlpha: 1, y: 0 });
-  BW.time(0, { header: "June 1862", label: "Day 3" }); tl.to(PQ, { autoAlpha: 0, duration: 0.12 }, T2 - 0.06); }
+{ const PQ = BW.date("14 JUNE 1862", 0, null, false, { month: "1862", day: "14 June", note: "x" }); tl.getTweensOf(PQ).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(PQ, { autoAlpha: 1, y: 0 }); tl.to(PQ, { autoAlpha: 0, duration: 0.12 }, T2 - 0.06); }
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 = hook-d's end: Forge Bridge (ride px), the flood, the broken bridge, the column, Cooke's boxes; the "?" banner reveals Stuart
 // ---------------------------------------------------------------------------------------------------------------------------------
 const FG = [];
 const HF = { h0: [1935, 1266], h1: [1940, 1232], h2: [1950, 1199], h3: [1957, 1166] };
 Object.entries(HF).forEach(([id, p]) => FG.push(UNITF(id, "allies", p, "cavalry", { ech: "X", t: 0, until: T1 - 0.01 })));
-FG.push(UNITF("k0", "british", [1960, 1132], "cavalry", { ech: "X", t: 0, until: T1 - 0.01, name: "COOKE", nameAt: 0 }));
-FG.push(UNITF("k1", "british", [1964, 1098], "cavalry", { ech: "X", t: 0, until: T1 - 0.01 }));
-FG.push(UNITF("k2", "british", [1972, 1062], "cavalry", { ech: "X", t: 0, until: T1 - 0.01 }));
+FG.push(UNITF("k0", "british", [1987, 1060], "cavalry", { ech: "X", t: 0, until: T1 - 0.01, name: "COOKE", nameAt: 0 }));
+FG.push(UNITF("k1", "british", [2001, 1025], "cavalry", { ech: "X", t: 0, until: T1 - 0.01 }));
+FG.push(UNITF("k2", "british", [2019, 980], "cavalry", { ech: "X", t: 0, until: T1 - 0.01 }));
 { const RV = [[1707, 1195], [1714, 1217], [1737, 1227], [1759, 1244], [1774, 1268], [1801, 1266], [1824, 1270], [1849, 1272], [1873, 1283], [1879, 1304],
     [1896, 1301], [1912, 1302], [1934, 1309], [1954, 1314], [1970, 1310], [1981, 1331], [1982, 1340], [2000, 1372]];
   const d = "M" + RV.map((q) => q.join(" ")).join(" L"), mk = (w, col, op) => { const p = document.createElementNS(NSs, "path");

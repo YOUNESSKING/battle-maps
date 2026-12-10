@@ -30,10 +30,10 @@ def place(im, b, x0, y0, rim_col, rim_side):
     a = b.split()[3]
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sb = Image.new("RGBA", b.size, (0, 0, 0, 255)); sb.putalpha(a.point(lambda v: int(v * 0.75)))
     sh.alpha_composite(sb, (x0 + (-10 if rim_side == "left" else 10), y0 + 8)); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(10)))
-    rim = Image.new("RGBA", b.size, rim_col + (0,)); edge = ImageChops.subtract(a.filter(ImageFilter.MaxFilter(7)), a).filter(ImageFilter.GaussianBlur(2))
+    rim = Image.new("RGBA", b.size, rim_col + (0,)); edge = ImageChops.subtract(a, a.filter(ImageFilter.MinFilter(13))).filter(ImageFilter.GaussianBlur(3))   # inner warm rim light
     side = np.linspace(1, 0, b.width) if rim_side == "left" else np.linspace(0, 1, b.width)
-    rim.putalpha(Image.fromarray((np.array(edge).astype(float) * side[None, :] * 0.8).astype(np.uint8)))
-    im.alpha_composite(b, (x0, y0)); return im
+    rim.putalpha(Image.fromarray((np.array(edge).astype(float) * side[None, :] ** 0.8 * 0.55).clip(0, 255).astype(np.uint8)))
+    im.alpha_composite(b, (x0, y0)); im.alpha_composite(rim, (x0, y0)); return im
 def solid_arrow(im, pts, w0, w1, fill=(243, 230, 200), outline=(40, 26, 16)):
     (x0, y0), (cx, cy), (x1, y1) = pts; N = 120
     P = [((1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1, (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y1) for t in np.linspace(0, 0.85, N)]
@@ -114,12 +114,15 @@ def tracked(d, xy, text, font, fill, track, anchor_mid=True, **kw):
     for ch, w in zip(text, ws): d.text((x, xy[1]), ch, font=font, fill=fill, anchor="la", **kw); x += w + track
 
 def red_arc(im, blocks):
-    """faint red arc: the Union army (McClellan's), translucent unit blocks astride the river"""
-    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    """Union (McClellan's) kit-style unit blocks: bright vermilion, dark outline, one short dark infantry bar (no saltire; wax seal is a darker crimson)"""
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for (x, y, an) in blocks:
-        ca, sa = math.cos(an), math.sin(an); pts = [(x + px * ca - py * sa, y + px * sa + py * ca) for px, py in [(-34, -21), (34, -21), (34, 21), (-34, 21)]]
-        d.polygon(pts, fill=(176, 28, 40, 170), outline=(240, 170, 160, 150)); d.line([pts[0], pts[2]], fill=(240, 190, 180, 110), width=1); d.line([pts[1], pts[3]], fill=(240, 190, 180, 110), width=1)
-    return Image.alpha_composite(im, lay)
+        ca, sa = math.cos(an), math.sin(an); P_ = lambda px, py, o=0: (x + px * ca - py * sa + o, y + px * sa + py * ca + o * 1.3)
+        pts = [P_(-36, -24), P_(36, -24), P_(36, 24), P_(-36, 24)]; ds.polygon([P_(px, py, 6) for px, py in [(-36, -24), (36, -24), (36, 24), (-36, 24)]], fill=(0, 0, 0, 170))
+        d.polygon(pts, fill=(226, 52, 40, 255), outline=(20, 8, 8, 255), width=4)
+        d.line([P_(-28, -17), P_(28, -17)], fill=(255, 150, 120, 255), width=3)
+        d.line([P_(-14, 4), P_(14, 4)], fill=(24, 8, 8, 255), width=6)
+    return Image.alpha_composite(Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(4))), lay)
 def gm(word, sub, key):
     base = Image.new("RGB", (W, H), (14, 26, 46)); grad = Image.linear_gradient("L").resize((W, H)); base = Image.composite(Image.new("RGB", (W, H), (20, 39, 68)), base, grad.point(lambda v: int(v * 0.6)))
     n = Image.effect_noise((W, H), 22).convert("RGB"); base = Image.blend(base, ImageChops.overlay(base, n), 0.12); im = base.convert("RGBA")
@@ -129,8 +132,8 @@ def gm(word, sub, key):
     gw = max(g.width for g in gl); gh = sum(g.height for g in gl) + 18 * (len(gl) - 1); glyph = Image.new("L", (gw, gh), 0); yy_ = 0
     for g in gl: glyph.paste(g, ((gw - g.width) // 2, yy_)); yy_ += g.height + 18
     sc = min(790 / gw, 300 / gh); glyph = glyph.resize((int(gw * sc), int(gh * sc)), Image.LANCZOS); gx, gy = int(845 - glyph.width / 2), 40   # EXT: off the frame top
-    fs = ImageFont.truetype(SER, 44); s = sub; sy_ = gy + glyph.height + 20   # EXT: 42 -> 52 px, semi-bold stroke, tight tracking
-    tm = Image.new("L", (W, H), 0); tm.paste(glyph, (gx, gy)); tracked(ImageDraw.Draw(tm), (845, sy_), s, fs, 255, 5, stroke_width=2, stroke_fill=255)
+    fs = ImageFont.truetype(AN, 74); s = sub; sy_ = gy + glyph.height + 10   # EXT: 42 -> 52 px, semi-bold stroke, tight tracking
+    tm = Image.new("L", (W, H), 0); tm.paste(glyph, (gx, gy)); tracked(ImageDraw.Draw(tm), (845, sy_), s, fs, 255, 4, stroke_width=1, stroke_fill=255)
     rv = v8["branch_rivers"](seed=9); rv.putalpha(ImageChops.subtract(rv.split()[3].point(lambda v: int(v * 0.45)), tm.filter(ImageFilter.MaxFilter(31)))); im = Image.alpha_composite(im, rv)
     sx, sy = 610, 500                                                       # seal at RICHMOND
     # payoff = the rebuilt timber bridge over the flooded Chickahominy (Forge Bridge, 14 Jun 1862), vidIQ painting icon_bridge_raw.jpg (AI-made, no people/text/flags)
@@ -138,23 +141,25 @@ def gm(word, sub, key):
     ic = ImageEnhance.Brightness(ImageEnhance.Contrast(ic).enhance(1.10)).enhance(1.12)
     ic = ic.resize((600, int(600 * ic.height / ic.width)), Image.LANCZOS); px, py = 735, 462
     ic = ic.convert("RGBA"); hh, ww_ = ic.height, ic.width; yy_, xx_ = np.mgrid[0:hh, 0:ww_].astype(np.float32)
-    fa = np.clip((1.0 - np.hypot((xx_ - ww_ * 0.5) / (ww_ * 0.5), (yy_ - hh * 0.5) / (hh * 0.5))) * 2.6, 0, 1)   # soft oval feather into the navy: no box edge
-    ic.putalpha(Image.fromarray((fa * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4)))
+    _n = np.array(Image.effect_noise((ww_, hh), 70).convert("L").filter(ImageFilter.GaussianBlur(9))).astype(np.float32) / 255 - 0.5
+    _r = np.hypot((xx_ - ww_ * 0.5) / (ww_ * 0.5), (yy_ - hh * 0.5) / (hh * 0.5)) + _n * 0.35
+    fa = np.clip((0.98 - _r) / 0.5, 0, 1); fa = fa * fa * (3 - 2 * fa)   # full smoothstep, torn-noise edge: no box or oval edge
+    ic.putalpha(Image.fromarray((fa * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6)))
     bloom = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(bloom).ellipse([px + 80, py + 40, px + 560, py + 200], fill=(255, 150, 50, 70)); im = Image.alpha_composite(im, bloom.filter(ImageFilter.GaussianBlur(45)))
     im.alpha_composite(ic, (px, py))
-    im = red_arc(im, [(725, 450, 1.0), (775, 404, 0.62), (845, 380, 0.25), (920, 384, -0.2), (985, 414, -0.6), (1030, 460, -0.95)])
+    im = red_arc(im, [(765, 448, 0.55), (835, 405, 0.36), (910, 384, 0.12), (985, 388, -0.12), (1050, 418, -0.34), (1100, 462, -0.5)])
     im = glossy_seal(im, (sx, sy), 90)
-    im = gold_arrow(im, [(sx + 92, sy - 40), (sx + 120, sy - 285), (1040, sy - 300), (1052, 548)], 20, 34)   # ONE glowing blue arrow looping over the army to the bridge
-    fl = ImageFont.truetype(SER, 50)                                             # EXT: labels 38 -> 50 px
-    for t, (x, y), anc in [("RICHMOND", (sx + 8, 640), "ms"), ("FORGE BRIDGE", (1040, 704), "ms")]:
+    im = gold_arrow(im, [(sx + 92, sy - 40), (sx + 120, sy - 225), (1040, sy - 240), (1052, 548)], 20, 34)   # ONE glowing blue arrow looping over the army to the bridge
+    fl = ImageFont.truetype(SER, 40)                                             # EXT: labels 38 -> 50 px
+    for t, (x, y), anc in [("RICHMOND", (sx + 0, 640), "ms"), ("FORGE BRIDGE", (985, 640), "ms")]:
         g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).text((x, y), t, font=fl, fill=(255, 210, 140, 150), anchor=anc); im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(7)))
         im = v5["text_shadow"](im, (x, y), t, fl, (248, 236, 204), anc, off=(2, 4), blur=4, op=240, stroke_width=2, stroke_fill=(30, 22, 14))
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); shg = Image.new("RGBA", glyph.size, (0, 0, 0, 255)); shg.putalpha(glyph.point(lambda v: int(v * 0.5))); sh.alpha_composite(shg, (gx, gy + 8))
     im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(12))); col = Image.new("RGBA", glyph.size, (244, 236, 216, 255)); col.putalpha(glyph); im.alpha_composite(col, (gx, gy))
-    shl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); tracked(ImageDraw.Draw(shl), (845, sy_ + 4), s, fs, (0, 0, 0, 220), 5, stroke_width=3, stroke_fill=(0, 0, 0, 220)); im = Image.alpha_composite(im, shl.filter(ImageFilter.GaussianBlur(4)))
-    tracked(ImageDraw.Draw(im), (845, sy_), s, fs, (246, 234, 206), 5, stroke_width=1, stroke_fill=(246, 234, 206))
+    shl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); tracked(ImageDraw.Draw(shl), (845, sy_ + 4), s, fs, (0, 0, 0, 220), 4, stroke_width=3, stroke_fill=(0, 0, 0, 220)); im = Image.alpha_composite(im, shl.filter(ImageFilter.GaussianBlur(4)))
+    tracked(ImageDraw.Draw(im), (845, sy_), s, fs, (255, 214, 120), 4, stroke_width=1, stroke_fill=(246, 234, 206))
     b, (fx, fy) = cutout(350, flip=True, grade="warm"); x0, y0 = int(225 - fx), int(112 - fy)
-    im = place(im, b, x0, y0, (156, 196, 255), "left")
+    im = place(im, b, x0, y0, (255, 176, 96), "right")   # warm rim from the glowing bridge side
     out = f"youtube/thumb_B.jpg"; im.convert("RGB").save(out, quality=94); outs.append(out)
-gm("ONE MAN LOST.", "AROUND AN ARMY OF 100,000", "ONE_MAN_LOST")
+gm("ONE MAN LOST.", "100,000 MEN", "ONE_MAN_LOST")
 print(outs)

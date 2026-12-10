@@ -39,27 +39,28 @@ const DUST = { dustSize: 7, dustOp: 0.45, trail: false };
 // the second day (13 June): the Studley road, Haw's Shop -> Linney's -> the Totopotomoy bridge (ride px)
 // ---------------------------------------------------------------------------------------------------------------------------------
 const C0 = { c0: [1226, 414], c1: [1200, 405], c2: [1174, 399], c3: [1148, 397] };   // the column on the road (riding east from frame 0)
-const C1 = { c0: [1272, 436], c1: [1265, 478], c2: [1248, 419], c3: [1222, 412] };   // halted: the two lead boxes in line facing the bridge
+// pilot A5: THREE lead boxes halt in a firing line facing the bridge (~100 screen px apart), the fourth behind; muzzles ~30 map px (~75-85 screen
+//   px) from the red boxes; every march ends >= 0.3 s before the volley
+const C1 = { c0: [1270, 430], c1: [1264, 468], c2: [1262, 506], c3: [1238, 420] };
 Object.entries(C0).forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech: "X" }));
-const ROAD = [[1148, 397], [1174, 399], [1200, 405], [1226, 414], [1248, 419], [1272, 425]];
 march("c0", [C0.c0, [1248, 419], [1262, 424], C1.c0], 0, 2.8, DUST);
 march("c1", [C0.c1, [1226, 414], [1248, 430], C1.c1], 0, 2.8, DUST);
-march("c2", [C0.c2, [1200, 405], [1226, 414], C1.c2], 0, 2.8, DUST);
+march("c2", [C0.c2, [1200, 405], [1226, 414], [1248, 445], C1.c2], 0, 2.8, DUST);
 march("c3", [C0.c3, [1174, 399], [1200, 405], C1.c3], 0, 2.8, DUST);
 const UNITF = (id, side, p, type, o = {}) => { UNIT(id, side, p, type, { ...o, t: 0 }); const el = B.units[id].el; gsap.set(el, { autoAlpha: 0 });
   tl.to(el, { autoAlpha: o.op ?? 1, duration: o.fade ?? 0.35 }, o.t); if (o.until != null) tl.to(el, { autoAlpha: 0, duration: 0.3 }, o.until); return id; };
-const RS = { ra: [1305, 468], rb: [1312, 506] };                                      // Royall's squadron across the road beyond the bridge
+const RS = { ra: [1306, 450], rb: [1306, 495] };                                      // Royall's squadron across the road at the bridge
 Object.entries(RS).forEach(([id, p], i) => UNITF(id, "british", p, "cavalry", { ech: "", t: W_.ucav + 0.1 + 0.12 * i }));
-// THE VOLLEY (carbines) from the two lead boxes, muzzles ~16 px toward the squadron; auto-aim
-const MZ = [[C1.c0[0] + 15, C1.c0[1] + 6], [C1.c1[0] + 15, C1.c1[1] + 3]];
-BW.musketVolley(MZ, V1, 0.32, 14, { seed: 23, shake: ["ra", "rb"] });
-BW.hit("ra", V1 + 0.35, { from: C1.c0, at: RS.ra, loss: 0.08 }); BW.hit("rb", V1 + 0.45, { from: C1.c1, at: RS.rb, loss: 0.08 });
-// "charge straight through it": the squadron breaks east toward Old Church; the column charges through the crossing (dust, no flashes)
-BW.rout("ra", W_.charge + 0.45, { dir: [1, 0.35], n: 4 }); BW.rout("rb", W_.charge + 0.55, { dir: [1, 0.45], n: 4 });
-march("c0", [C1.c0, [1300, 452], [1313, 492], [1346, 515]], W_.charge + 0.15, 1.6, { ...DUST, dustOp: 0.55 });
-march("c1", [C1.c1, [1300, 500], [1322, 535]], W_.charge + 0.2, 1.55, { ...DUST, dustOp: 0.55 });
-march("c2", [C1.c2, [1272, 425], [1300, 452], [1309, 478]], W_.charge + 0.3, 1.5, DUST);
-march("c3", [C1.c3, [1248, 419], [1272, 425], [1290, 438]], W_.charge + 0.35, 1.45, DUST);
+// THE VOLLEY (carbines) along the WHOLE front of the three lead boxes (~22 shots over ~225 screen px, the locked ripple staggers them); auto-aim
+const MZ = [[1284, 425], [1279, 468], [1276, 511]];
+BW.musketVolley(MZ, V1, 0.32, 22, { seed: 23, shake: ["ra", "rb"] });
+BW.hit("ra", V1 + 0.35, { from: C1.c0, at: RS.ra, loss: 0.08 }); BW.hit("rb", V1 + 0.45, { from: C1.c2, at: RS.rb, loss: 0.08 });
+// "charge straight through it": the squadron breaks east toward Old Church; the line charges through the crossing (dust, no flashes)
+BW.rout("ra", W_.charge + 0.45, { dir: [1, 0.35], n: 4, strag: 0 }); BW.rout("rb", W_.charge + 0.55, { dir: [1, 0.45], n: 4, strag: 0 });   // (pilot A6: no straggler left for Day 3)
+march("c0", [C1.c0, [1300, 452], [1313, 492], [1352, 512]], W_.charge + 0.15, 1.6, { ...DUST, dustOp: 0.55 });
+march("c1", [C1.c1, [1305, 490], [1330, 540]], W_.charge + 0.2, 1.55, { ...DUST, dustOp: 0.55 });
+march("c2", [C1.c2, [1290, 530], [1300, 565]], W_.charge + 0.25, 1.5, { ...DUST, dustOp: 0.55 });
+march("c3", [C1.c3, [1272, 425], [1290, 440]], W_.charge + 0.35, 1.3, DUST);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the next morning (14 June): Forge Bridge on the Chickahominy (ride px; bridge 1942,1309)
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -81,26 +82,38 @@ const RV = [[1707, 1195], [1714, 1217], [1737, 1227], [1759, 1244], [1774, 1268]
 { const q = [1942, 1309], a = 7, d = `M${q[0] - a} ${q[1] - a} L${q[0] + a} ${q[1] + a} M${q[0] + a} ${q[1] - a} L${q[0] - a} ${q[1] + a}`;   // the broken bridge: a big ink cross (cream casing so it reads on the water)
   [["#efe6cc", 3.0, 0.85], ["#2a2312", 1.6, 1]].forEach(([c, w, op]) => { const g = document.createElementNS(NSs, "path"); Object.entries({ d, stroke: c, "stroke-width": w, "stroke-linecap": "round", fill: "none", opacity: 0 }).forEach(([k, v]) => g.setAttribute(k, v)); OVL.appendChild(g);
     tl.to(g, { attr: { opacity: op }, duration: 0.3 }, W_.bridge + 0.05); if (c !== "#efe6cc") SFX("hit", W_.bridge + 0.1); }); }
-// "with Union cavalry on their trail": two red cavalry boxes ride down the Courthouse road behind the column
-const KT = { k0: [1962, 1118], k1: [1968, 1082] };
-Object.entries(KT).forEach(([id, p], i) => { const s = [p[0] + 14, p[1] - 105]; UNITF(id, "british", s, "cavalry", { ech: "X", t: W_.trail + 0.05 + 0.12 * i, fade: 0.3 });
+// "with Union cavalry on their trail": two red cavalry boxes ride down the Courthouse road behind the column, well back (pilot A8 / B5:
+//   >= ~290 screen px from the column's rear: pursuit, not contact)
+const KT = { k0: [1993, 1045], k1: [2007, 1010] };
+Object.entries(KT).forEach(([id, p], i) => { const s = [p[0] + 30, p[1] - 90]; UNITF(id, "british", s, "cavalry", { ech: "X", t: W_.trail + 0.05 + 0.12 * i, fade: 0.3 });
   march(id, [s, p], W_.trail + 0.1 + 0.12 * i, 1.9, DUST); });
+// pilot B4 / A6: the ride's loop (hook-a's route, ride px) stays faint under both days, so this is "inside that ride", not a second one; the
+//   Day 2 -> Day 3 move is traced along it (Linney's, Old Church, Tunstall's, Talleysville, Forge Bridge) during the pull-out
+const LOOPR = [[789, 907], [767, 856], [744, 803], [729, 678], [712, 529], [708, 381], [702, 321], [681, 212], [679, 99], [760, 150], [870, 90], [974, 70], [1004, 241],
+  [1039, 333], [1072, 418], [1130, 407], [1210, 407], [1284, 426], [1302, 452], [1313, 492], [1346, 518], [1434, 523], [1498, 547], [1557, 581], [1632, 584], [1687, 639],
+  [1734, 682], [1780, 754], [1803, 811], [1863, 897], [1866, 964], [1964, 1115], [1944, 1228], [1923, 1254], [1941, 1277], [1936, 1328], [1910, 1430], [1871, 1488],
+  [1833, 1554], [1834, 1599], [1791, 1640], [1673, 1660], [1554, 1642], [1457, 1647], [1384, 1610], [1401, 1508], [1341, 1464], [1263, 1392], [1176, 1322], [1061, 1272],
+  [963, 1211], [878, 1087], [845, 1012], [832, 948], [789, 907]];
+{ const pth = document.createElementNS(NSs, "path"); Object.entries({ d: "M" + LOOPR.map((q) => q.join(" ")).join(" L"), fill: "none", stroke: "#2c57b7", "stroke-width": 2.2,
+    "stroke-linecap": "round", "stroke-linejoin": "round", opacity: 0.45 }).forEach(([k, v]) => pth.setAttribute(k, v)); OVL.insertBefore(pth, OVL.firstChild); }
+trail(LOOPR.slice(18, 35), "#2c57b7", 3.2, W_.morn + 0.1, 1.5, END + 2);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // camera: the crossing (held at the volley), then the flight south-east to Forge Bridge, held on the column; = hook-d frame 0 at the end
 // ---------------------------------------------------------------------------------------------------------------------------------
-const CA = [1240, 470, 2.55], CB = [1268, 478, 2.6], CC = [1290, 490, 2.6], CMID = [1600, 880, 1.15], CF = [1918, 1240, 2.35], CEND = [1925, 1205, 2.3];
+const CA = [1240, 470, 2.55], CB = [1268, 478, 2.6], CC = [1290, 490, 2.6], CMID = [1700, 880, 1.2], CF = [1918, 1240, 2.35], CEND = [1925, 1205, 2.3];
 camera(_camH([[0, ...CA], [3.3, ...CB, "sine.inOut"], [5.9, ...CC, "sine.inOut"], [W_.morn + 0.8, ...CMID, "power2.inOut"], [W_.morn + 1.9, ...CF, "power2.inOut"],
   [W_.trail - 0.3, ...CF, "sine.inOut"], [W_.trail + 1.6, ...CEND, "sine.inOut"], [END, ...CEND, "none"]]));
 // ---------------------------------------------------------------------------------------------------------------------------------
 // plaque (= hook-a's June 1862) + the days; THE ARMIES (Stuart not named yet: "Lee's cavalry")
 // ---------------------------------------------------------------------------------------------------------------------------------
-{ const PQ = BW.date("June 1862", 0, null, false); tl.getTweensOf(PQ).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(PQ, { autoAlpha: 1, y: 0 }); }
-BW.time(W_.day + 0.3, { header: "June 1862", label: "Day 2" }); SFX("tick", W_.day + 0.4);
-BW.time(W_.morn + 0.3, { header: "June 1862", label: "Day 3" }); SFX("tick", W_.morn + 0.4);
+// pilot A7: the two-line plaque from frame 0 with the real dates (FACT_NOTES: Linney's Corner 13 June, the Chickahominy 14 June; "the second day" is spoken at 0.04)
+{ const PQ = BW.date("13 JUNE 1862", 0, null, false, { month: "1862", day: "13 June", note: "x" }); tl.getTweensOf(PQ).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(PQ, { autoAlpha: 1, y: 0 }); }
+SFX("tick", W_.day + 0.1);
+BW.time(W_.morn + 0.3, { header: "1862", label: "14 June" }); SFX("tick", W_.morn + 0.4);
 BW.legend(0, END + 1, [{ name: "Confederates", sub: "Lee's cavalry", color: "#2c57b7" }, { name: "Union", sub: "cavalry", color: "#bc2528" }]);
 { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }
-SIDEFLAG("gb", [1350, 560], W_.ucav + 0.3, W_.morn + 0.2); SIDEFLAG("sc", [1150, 470], 0, W_.morn + 0.2);
-SIDEFLAG("sc", [1880, 1215], W_.morn + 1.9); SIDEFLAG("gb", [2010, 1060], W_.trail + 0.4);
+SIDEFLAG("gb", [1350, 560], W_.ucav + 0.3, W_.morn - 0.4); SIDEFLAG("sc", [1150, 470], 0, W_.morn - 0.4);   // pilot A6: Day 2 flags gone before the pull-out
+SIDEFLAG("sc", [1880, 1215], W_.morn + 1.9); SIDEFLAG("gb", [2060, 990], W_.trail + 0.4);
 // gun smoke: ONE preset (musket day); K = 1 / the camera scale at the volley; wind east, away from the column
 BW.gl({ mpu: 8, volley: BW.smoke("musket.day", { K: 1 / 2.6, wind: [36, -22] }) });
 }
