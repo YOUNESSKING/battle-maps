@@ -26,4 +26,4 @@ Spacing/typo check: all three titles re-read for missing spaces, apostrophes and
 | Portrait | John Wesley Jarvis, c. 1819, Met Museum (CC0) | made after the war (1819); disclosed in the description |
 
 ## AI-image disclosure (for the publishing guide, "altered or synthetic content": YES)
-The thumbnail backgrounds/icon are AI-generated (vidIQ, gpt-image): A = painted aerial view of the Chalmette plain with the rampart, B = our own rendered 3D film frame of the mud rampart (not AI). The portrait is the public-domain Jarvis painting (cut out and tinted, not AI-generated). The unit blocks, arrow, tags and text are drawn by us. No real person or real event is depicted by AI.
+Thumbnail v5 (owner-approved Marion recipe, 2026-12-10): A background = AI-generated painted aerial of the Chalmette plain (vidIQ, no people); B icon (rampart + cannon) = AI-generated (vidIQ), repainted by us. The Jackson portrait on both is an AI repaint (vidIQ) of the public-domain Jarvis portrait, so the thumbnail shows an AI-altered likeness of a real person. The unit blocks, arrow, tags and text are drawn by us.
