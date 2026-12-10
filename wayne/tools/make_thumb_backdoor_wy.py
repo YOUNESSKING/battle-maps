@@ -35,14 +35,15 @@ def formation(im, c, col, cols, rows, cw=38, ch=22, gap=6, ang=-0.42, ol=None):
     im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(3 * k))); return Image.alpha_composite(im, lay)
 RED, BLUE = (150, 18, 32), (46, 86, 170); RED_OL, BLUE_OL = (246, 214, 204), (16, 26, 60)
 # American light infantry (BLUE), in columns: the south column wading the marsh (Wayne's, the bigger), the north column, the centre feint on the causeway
-for (x, y, c, r, an) in [(10, 528, 5, 2, -0.42), (205, 322, 3, 2, -0.36), (392, 474, 2, 1, -0.3)]:
+# EXT fix: the south column moved up so every box clears the red word band; the north column moved into the old HUDSON RIVER tag spot (open ground)
+for (x, y, c, r, an) in [(28, 432, 4, 2, -0.42), (96, 276, 3, 2, -0.36), (392, 470, 2, 1, -0.3)]:
     im = formation(im, (x, y), BLUE, c, r, cw=42, ch=26, gap=8, ang=an, ol=BLUE_OL)
 # British garrison (RED) inside the works on the rock
 for (x, y, c, r, an) in [(515, 226, 3, 1, -0.05), (650, 218, 3, 1, 0.06), (735, 262, 3, 1, 0.3), (600, 262, 2, 1, 0.0)]:
     im = formation(im, (x, y), RED, c, r, cw=42, ch=26, gap=6, ang=an, ol=RED_OL)
 # musket smoke at the walls where the arrow strikes
 sm = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd_ = ImageDraw.Draw(sm)
-for (x, y, r_) in [(560, 262, 30), (505, 272, 24), (620, 270, 22)]:
+for (x, y, r_) in [(470, 262, 30), (430, 276, 24), (520, 270, 22)]:   # EXT: at the western works, where the arrow now strikes
     sd_.ellipse([x - r_ * 1.5, y - r_ * 0.8, x + r_ * 1.5, y + r_ * 0.8], fill=(205, 200, 190, 70))
 im = Image.alpha_composite(im, sm.filter(ImageFilter.GaussianBlur(12)))
 # ---------- wide grungy white sweep arrow (from behind the band, up and into the swamp) ----------
@@ -66,7 +67,7 @@ def grunge_arrow(im, pts, w0, w1):
     col = Image.composite(Image.new("RGBA", im.size, (214, 206, 190, 255)), Image.new("RGBA", im.size, (246, 242, 232, 255)), tex.point(lambda v: 255 if v < 70 else 0))
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.paste(Image.new("RGBA", im.size, (0, 0, 0, 140)), (5, 8), m); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(6)))
     out = im.copy(); out.paste(col, (0, 0), m.filter(ImageFilter.GaussianBlur(0.8))); return out
-im = grunge_arrow(im, [(262, 448), (300, 350), (420, 285), (560, 258)], 26, 50)
+im = grunge_arrow(im, [(232, 372), (262, 312), (330, 270), (478, 252)], 26, 50)   # EXT: tip on the fort's WESTERN works, not up the cliff face
 # ---------- torn parchment place tags ----------
 def parchment(im, xy, lines, size=30):
     f = ImageFont.truetype(SERB, size); d0 = ImageDraw.Draw(im); w = max(d0.textlength(l, font=f) for l in lines); h = len(lines) * (size + 6)
@@ -79,7 +80,7 @@ def parchment(im, xy, lines, size=30):
     out = im.copy(); out.paste(paper, (0, 0), m); d = ImageDraw.Draw(out)
     for i, l in enumerate(lines): d.text((x + pw / 2, y + 11 + i * (size + 6)), l, font=f, fill=(40, 28, 16), anchor="ma")
     return out
-im = parchment(im, (430, 92), ["STONY POINT · 1779"], 36); im = parchment(im, (34, 212), ["HUDSON RIVER"], 28)
+im = parchment(im, (250, 62), ["STONY POINT · 1779"], 46); im = parchment(im, (556, 150), ["HUDSON RIVER"], 36)   # EXT: tags ~30 % bigger; HUDSON RIVER on the water behind the point
 # ---------- big sepia portrait right, on dark ----------
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 nz = np.array(Image.effect_noise((W, H), 80).convert("L").filter(ImageFilter.GaussianBlur(40))).astype(np.float32)

@@ -1,0 +1,33 @@
+    0.0s  MAP: hook-1 | THE DIVE BLOCK (dive_v6copy/films/wayne.json):
+   13.0s  MAP: hook-2 | `stony` close: the British fort on the summit 
+   25.8s  MAP: hook-3 | back into the danger: `stony` close at night, 
+   37.2s  MAP: hook-3b | `stony` close, night: a small blue party on t
+   51.5s  MAP: hook-4 | twist as action, hard cut to dark: plaque roll
+   55.6s  MAP: hook-5 | Name slam: on "His name was Anthony Wayne" the
+   78.2s  ARCHIVE: ~18 s: headline card "JULY 1779 / THE LIGHT INFANTR
+   98.7s  MAP: m1-1 | `hwide` wide: title card MOVE 1 · THE NIGHT ASSA
+  120.4s  MAP: m1-2 | `paoli` close: plaque rolls back to 20 SEPTEMBER
+  154.3s  MAP: m1-3 | `stony` close, day (plaque JULY 1779): the hill,
+  179.4s  MAP: m1-4 | `stony` close: the plan drawn as thin solid ink 
+  208.0s  MAP: m1-5 | `stony` close: on "white paper" a small white sq
+  227.2s  MAP: m1-6 | `stony` close, night: plaque 15 JULY 1779 on "fi
+  260.6s  MAP: m1-7 | `stony` close, night: on "first man into the for
+  304.0s  MAP: sub | `east` wide, calm: plaque 1779 -> 1781; Congress 
+  326.1s  MAP: m2-1 | `east` -> `green`: title card MOVE 2 · THE CHARG
+  364.8s  MAP: m2-2 | `green` close: plaque 6 JULY 1781 on "sixth of J
+  394.2s  MAP: m2-3 | `green` close, dimmed: E.decide WHAT WOULD YOU D
+  412.6s  MAP: m2-4 | `green` close: decide reveal B lights blue on "h
+  434.0s  MAP: m2-5 | `green` close: the blue boxes pull back across t
+  479.1s  MAP: m3-1 | `east` wide: title card MOVE 3 · THE FALLEN TIMB
+  513.2s  MAP: m3-2 | `east` wide: the Confederacy's plan: the OHIO RI
+  535.1s  MAP: m3-3 | `east` wide: Wayne banner (blue) at LEGIONVILLE 
+  573.0s  MAP: m3-4 | `maumee` close: plaque AUGUST 1794; MAUMEE (carv
+  600.7s  MAP: m3-5 | `maumee` close: plaque 20 AUGUST 1794 on "twenti
+  635.4s  MAP: m3-6 | `maumee` close: the red boxes reach Fort Miamis;
+  683.7s  MAP: end-1 | `east` wide, calm, winter light: plaque DECEMBE
+  708.9s  MAP: end-2 | E.final: three numbered cards THE NIGHT ASSAULT
+video only: build/video_only_1080p.mp4
+tail 16.0 s, music gain -17.9 dB
+wrote build/wayne.mp4
+-rw-r--r-- 1 root root 101525066 Dec 10 03:11 build/wayne-720p.mp4
+-rw-r--r-- 1 root root 605506094 Dec 10 03:07 build/wayne.mp4

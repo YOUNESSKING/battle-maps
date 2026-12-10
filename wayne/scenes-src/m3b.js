@@ -48,13 +48,13 @@ SIDEFLAG("gb", DET, 0, T_FIELD + 0.2); SIDEFLAG("gb", MAU, 0, T_FIELD + 0.2);   
 const WAS = BANNER("washington", "George Washington", "us", [2106, 800], 0, { side: [-230, 0], until: 1.2 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // Wayne's banner on the HQ box north of Pittsburgh; "the Legion of the United States": four groups drop in around Legionville
-const LV0 = { wy: [1112, 520], i1: [1040, 612], i2: [1100, 612], i3: [1160, 606], rf: [1070, 560], dr: [1150, 556], ar: [1210, 570] };
+const LV0 = { wy: [1170, 598], i1: [1090, 634], i2: [1150, 636], i3: [1030, 640], rf: [1060, 598], dr: [1095, 590], ar: [1000, 612] };   // final polish (critic A r3 #2): on the Ohio bank at Legionville (1182,650), not ~60 km north
 UNIT("wy", "allies", LV0.wy, "cavalry", { ech: "", t: 0.3 });
 const WY = BANNER("wayne", "Anthony Wayne", "us", "wy", 0.45, { side: "east" });
 const TYPE = { i1: "infantry", i2: "infantry", i3: "infantry", rf: "infantry", dr: "cavalry", ar: "artillery" };
 const GRP = [["i1", "i2", "i3"], ["rf"], ["dr"], ["ar"]];
 GRP.forEach((g, k) => g.forEach((id, j) => UNIT(id, "allies", LV0[id], TYPE[id], { ech: TYPE[id] === "infantry" && id !== "rf" ? "X" : "", t: T_LEG + 0.1 + k * 0.35 + j * 0.08 })));
-PLACE_LABEL("Legionville", [1120, 520], T_LV + 0.05, { dx: 150, dy: -30, size: 26 });
+PLACE_LABEL("Legionville", [1182, 650], T_LV + 0.05, { dx: -330, dy: -150, size: 26 });
 ["i1", "i2", "i3", "rf"].forEach((id, i) => PULSE(BLK(id), T_MARK + 0.1 + i * 0.08, 1.2));
 ["i1", "i2", "i3"].forEach((id, i) => PULSE(BLK(id), T_BAY + 0.1 + i * 0.08, 1.25));
 // "Then he moved north slowly": down the Ohio to Fort Washington (blue arrow), then north up the line of forts
