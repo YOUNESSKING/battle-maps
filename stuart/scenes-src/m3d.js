@@ -42,7 +42,7 @@ const MAPLAYER = (src, x, y, w, h, t = 0, until) => { const d = document.createE
   const r2 = document.getElementById("relief2"); WORLD.insertBefore(d, r2 ? r2.nextSibling : OVL);
   if (t > 0.05) { gsap.set(d, { autoAlpha: 0 }); tl.to(d, { autoAlpha: 1, duration: 1.4, ease: "sine.inOut" }, t); }
   if (until != null) tl.to(d, { autoAlpha: 0, duration: 0.8 }, until); return d; };
-const RIDGE = (t = 0, until) => MAPLAYER("assets/media/fleetwood_ridge.png", 1020.5, 308.5, 679, 731, t, until);
+const RIDGE = (t = 0, until) => MAPLAYER("assets/media/fleetwood_ridge.png", 1230, 520, 240, 280, t, until);
 RIDGE(0);
 
 const C0 = [1402, 688, 1.95], CEND = [1390, 720, 1.75];   // C0 = m3c's last framing; CEND = m3e frame 0
@@ -52,7 +52,7 @@ camera([_CK[0]]);
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 const NOW0 = (el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, opacity: 1, y: 0 }); };
-NOW0(PLACE_LABEL("Fleetwood Hill", [1365, 729], 0, { dx: -150, dy: -30, size: 28, hold: 1e3, until: END - 0.3 }));   // F2 r1: carried from m3c, kept through the fight
+NOW0(PLACE_LABEL("Fleetwood Hill", [1335, 668], 0, { dx: -150, dy: -30, size: 28, hold: 1e3, until: END - 0.3 }));   // F2 r1: carried from m3c, kept through the fight
 const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.length, c = boxes.reduce((a, p) => [a[0] + p[0] / m, a[1] + p[1] / m], [0, 0]);
   const l = Math.hypot(foe[0] - c[0], foe[1] - c[1]) || 1, d = [(foe[0] - c[0]) / l, (foe[1] - c[1]) / l], q = [-d[1], d[0]], e = 26 / s;
   const pts = boxes.slice().sort((a, b) => a[0] * q[0] + a[1] * q[1] - b[0] * q[0] - b[1] * q[1]).map((p) => [p[0] + d[0] * 22 / s, p[1] + d[1] * 22 / s]);

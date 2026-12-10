@@ -36,7 +36,7 @@ const T_9 = at(P, "ninth of June"), T_430 = at(P, "half past four"), T_BUF = at(
   T_CAMPS = at(P, "into Stuart's camps"), T_SURP = at(P, "caught by surprise"), T_FORM = at(P, "his brigades formed"), T_CH = at(P, "St. James Church"),
   T_ART = at(P, "horse artillery"), T_STOP = at(P, "they stopped Buford"), T_OPEN = at(P, "open fields"), T_RODE = at(P, "Stuart rode forward"),
   T_TURN = at(P, "the whole fight turned"), T_TOW = at(P, "toward Buford");
-const V1 = 16.45, V2 = 19.1;   // voice pauses 16.41-16.78, 19.07-19.61
+const V1 = 16.41, V2 = 19.1;   // voice pauses 16.41-16.78, 19.07-19.61 (full r2 B3: V1 on film frame 16770, its ripple ends by 16779 = before "they stopped")
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.03, light: "morning" });   // F2 r1: cloud shadows halved
 // F2 r1 (critic A 2): Fleetwood Hill as a painted relief ridge (tools/make_fleetwood_ridge.py: the 2e painted-relief manner, NW-lit crest,
@@ -46,7 +46,7 @@ const MAPLAYER = (src, x, y, w, h, t = 0, until) => { const d = document.createE
   const r2 = document.getElementById("relief2"); WORLD.insertBefore(d, r2 ? r2.nextSibling : OVL);
   if (t > 0.05) { gsap.set(d, { autoAlpha: 0 }); tl.to(d, { autoAlpha: 1, duration: 1.4, ease: "sine.inOut" }, t); }
   if (until != null) tl.to(d, { autoAlpha: 0, duration: 0.8 }, until); return d; };
-const RIDGE = (t = 0, until) => MAPLAYER("assets/media/fleetwood_ridge.png", 1020.5, 308.5, 679, 731, t, until);
+const RIDGE = (t = 0, until) => MAPLAYER("assets/media/fleetwood_ridge.png", 1230, 520, 240, 280, t, until);
 RIDGE(0);
 
 LIGHT("day", T_FORM, 4.0, 0.4);
@@ -107,7 +107,7 @@ PLACE_LABEL("St. James Church", [1465, 649], T_CH + 0.05, { dx: 0, dy: 24, size:
 UNIT("a1", "allies", [1348, 578], "artillery", { ech: "", t: T_ART + 0.05 });
 UNIT("a2", "allies", [1546, 562], "artillery", { ech: "", t: T_ART + 0.2 });
 // carbine volleys from the blue line in the pauses; the red boxes are hit
-VFRONT([J.cL, J.cH, J.cJ], [1490, 512], V1, { seed: 331, shake: ["bi", "b1"] });
+VFRONT([J.cL, J.cH, J.cJ], [1490, 512], V1, { seed: 331, shake: ["bi", "b1"], span: 0.22 });
 BW.hit("bi", V1 + 0.35, { from: J.cH, at: RL.bi, loss: 0.08, marks: 2, until: END });
 BW.hit("b1", V1 + 0.45, { from: J.cJ, at: RL.b1, loss: 0.08, marks: 2, until: END });
 VFRONT([J.cL, J.cH, J.cJ], [1500, 508], V2, { seed: 332, shake: ["b1", "b2"] });

@@ -19,8 +19,10 @@ const T_CAV = at(P, "a cavalry general"), T_CORPS = at(P, "the commander of an i
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
 LIGHT("dusk", T_SHOT - 0.2, 1.2, 0.5);   // "in the dark": a dusk grade (a full night drowns the boxes at this scale)
 LIGHT("morning", T_KIND - 0.3, 2.0, 0.3);
-camera([[0, 1418, 990, 2.6], [T_CAV, 1416, 970, 2.75, "sine.inOut"], [T_HAND + 1.0, 1408, 935, 3.1, "power2.inOut"], [T_KIND + 0.4, 1410, 940, 3.05],
-  [T_SUBS + 1.0, 1420, 960, 2.8, "sine.inOut"], [T_HOW, 1418, 955, 2.85], [END, 1400, 930, 3.2, "power2.inOut"]]);
+// full r2 B1: framed ~30 map px lower so the baked "Washington" (y 737-787) stays wholly above the frame (top edge >= ~795) and one whole
+//   "Richmond" reads at the bottom: no half-cut carved names doubling at the frame edges
+camera([[0, 1418, 1003, 2.6], [T_CAV, 1416, 995, 2.75, "sine.inOut"], [T_HAND + 1.0, 1408, 971, 3.1, "power2.inOut"], [T_KIND + 0.4, 1410, 973, 3.05],
+  [T_SUBS + 1.0, 1420, 989, 2.8, "sine.inOut"], [T_HOW, 1418, 985, 2.85], [END, 1400, 965, 3.2, "power2.inOut"]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");

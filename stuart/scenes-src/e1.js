@@ -27,8 +27,17 @@ const T_TWO = at(P, "Two weeks later"), T_LEE = at(P, "Lee left Stuart"), T_JUDG
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
 camera([[0, 1410, 800, 2.5], [T_JUDGE, 1415, 795, 2.5], [T_NORTH + 0.5, 1440, 760, 2.35, "sine.inOut"], [T_WAG - 0.3, 1460, 740, 2.4],
-  [T_HAN - 0.4, 1480, 620, 2.6, "power2.inOut"], [T_CAR + 0.4, 1490, 540, 2.7, "sine.inOut"], [T_GBG + 0.6, 1478, 555, 3.4, "power2.inOut"],
+  [T_HAN - 0.4, 1480, 605, 2.6, "power2.inOut"], [T_CAR + 0.4, 1490, 540, 2.7, "sine.inOut"], [T_GBG + 0.6, 1478, 555, 3.4, "power2.inOut"],
   [T_3RD + 0.8, 1480, 558, 4.3, "power2.inOut"], [T_HIST, 1484, 558, 4.3], [END, 1470, 570, 3.6, "sine.inOut"]]);
+// full r2 A4: the baked "Harrisburg" ran off the frame edge in the push north: painted out of the map (tools/make_harrisburg_patch.py) and carved
+//   again smaller, pulled inward east of the town (ends ~1783 map px, was 1830); it steps out before the Gettysburg zoom would clip it
+const MAPLAYER = (src, x, y, w, h, t = 0, until) => { const d = document.createElement("img"); d.src = src;
+  d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;pointer-events:none`;
+  const r2 = document.getElementById("relief2"); WORLD.insertBefore(d, r2 ? r2.nextSibling : OVL);
+  if (t > 0.05) { gsap.set(d, { autoAlpha: 0 }); tl.to(d, { autoAlpha: 1, duration: 1.0, ease: "sine.inOut" }, t); }
+  if (until != null) tl.to(d, { autoAlpha: 0, duration: 0.5 }, until); return d; };
+MAPLAYER("assets/media/e1_harr_label.png", 1556, 403.5, 226.5, 47.5, 0, T_GBG - 1.3);
+MAPLAYER("assets/media/e1_harr_clean.png", 1538, 392, 312, 90);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");
