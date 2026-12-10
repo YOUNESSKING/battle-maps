@@ -4,7 +4,7 @@ params.audio: every env default and fixed value UNCHANGED), generalised from the
   voice timeline (no fades at the joins: the voice runs on); voice = audio/voice_owner.wav (voice A, one file); guns = every visible
   BW.cannon (kit "fire" cue) and its impact ("impact") in any scene (the r22 rule was written for the one m3d gun); the roof-fire stem
   (m3d only) is not used; the battle bed in every window with a visible shot or gun.
-usage: python3 wayne/tools/make_film_audio.py OUT.wav
+usage: python3 stuart/tools/make_film_audio.py OUT.wav
 Original docstring: Sound for the Style W borrow test clip: the Marion film's own mix for each window (voice A + music bed + the locked kit cues of the
 scene) + the NEW flintlock musket shots, one per visible muzzle flash (BW.shot -> data-shots), -14 LUFS.
 
@@ -17,7 +17,7 @@ Level: a volley sits 8 dB under the locked kit cannon impact (owner decision, aj
 The kit's old "mg" cue (single generic volley sample) is dropped where the borrow scenes fire shot by shot."""
 import glob, html, json, os, re, subprocess, sys
 import numpy as np, soundfile as sf
-REPO = "/home/user/battle-maps"; M = f"{REPO}/wayne"
+REPO = "/home/user/battle-maps"; M = f"{REPO}/stuart"
 os.environ["TROOP_SHOTS"] = f"{REPO}/ajackson/sound/shots_flint"
 sys.path.insert(0, f"{REPO}/vicksburg/tools"); sys.path.insert(0, f"{M}/tools")
 import troop_sfx as T

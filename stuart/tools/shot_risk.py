@@ -5,7 +5,7 @@ import json, subprocess, sys, os
 for s in sys.argv[1:]:
     f = f"/tmp/claude-0/shots_{s}.json"
     if os.path.exists(f): os.remove(f)   # never read a stale file
-    subprocess.run(["python3", "/home/user/battle-maps/research/look_lock_stylew/tools/make_shots.py", f, f"/home/user/battle-maps/wayne/scenes/{s}:0:0"], capture_output=True)
+    subprocess.run(["python3", "/home/user/battle-maps/research/look_lock_stylew/tools/make_shots.py", f, f"/home/user/battle-maps/stuart/scenes/{s}:0:0"], capture_output=True)
     S = json.load(open(f)); fr = sorted({q[0] for q in S}); risky = []
     for q in S:
         n = q[0]

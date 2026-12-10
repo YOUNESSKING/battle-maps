@@ -1,0 +1,20 @@
+{
+ "name": "brandy_hd_lift",
+ "center": [
+  38.5,
+  -77.87
+ ],
+ "zoom": 13,
+ "origin_world_px": [
+  593510,
+  804412
+ ],
+ "size": [
+  2880,
+  1620
+ ],
+ "meters_per_px": 14.96,
+ "sea_below": 0.5,
+ "credit": "Terrain: Mapzen / AWS Terrain Tiles (open data)",
+ "hd_scale": 2
+}

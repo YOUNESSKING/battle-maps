@@ -22,21 +22,23 @@ paras, total = T["paragraphs"], T["duration"]
 key = lambda p: p["tag"].split("|")[0].replace("MAP:", "").replace("ARCHIVE:", "").strip()
 idx = {key(p): i for i, p in enumerate(paras)}
 SCENES = {  # scene name -> (first tag, last tag)
-    "hook-a": ("hook-1", "hook-2"), "hook-c": ("hook-3", "hook-3"), "hook-d": ("hook-3b", "hook-3b"), "hook-b": ("hook-4", "hook-5"),
-    "m1a": ("m1-1", "m1-1"), "m1b": ("m1-2", "m1-2"), "m1c": ("m1-3", "m1-4"), "m1d": ("m1-5", "m1-6"), "m1e": ("m1-7", "m1-7"), "sub": ("sub", "sub"),
-    "m2a": ("m2-1", "m2-1"), "m2b": ("m2-2", "m2-3"), "m2c": ("m2-4", "m2-4"), "m2d": ("m2-5", "m2-5"),
-    "m3a": ("m3-1", "m3-2"), "m3b": ("m3-3", "m3-3"), "m3c": ("m3-4", "m3-5"), "m3d": ("m3-6", "m3-6"), "end": ("end-1", "end-2"),
+    "hook-a": ("hook-1", "hook-2"), "hook-c": ("hook-3", "hook-3"), "hook-d": ("hook-3b", "hook-3b"), "hook-b": ("hook-4", "hook-4"),
+    "m1a": ("m1-1", "m1-1"), "m1b": ("m1-2", "m1-2"), "m1c": ("m1-3", "m1-4"), "m1d": ("m1-5", "m1-5"), "m1e": ("m1-6", "m1-7"),
+    "m1f": ("m1-8", "m1-8"), "m1g": ("m1-9", "m1-9"), "sub": ("sub", "sub"),
+    "m2a": ("m2-1", "m2-1"), "m2b": ("m2-2", "m2-2"), "m2c": ("m2-3", "m2-4"), "m2d": ("m2-5", "m2-5"), "m2e": ("m2-6", "m2-6"), "m2f": ("m2-7", "m2-8"),
+    "m3a": ("m3-1", "m3-2"), "m3b": ("m3-3", "m3-3"), "m3c": ("m3-4", "m3-5"), "m3d": ("m3-6", "m3-6"), "m3e": ("m3-7", "m3-7"),
+    "e1": ("e-1", "e-1"), "e2": ("e-2", "e-2"), "end": ("end", "end"),
 }
-CHAPTERS = [("hook-1", "Intro: The Fort on the Hudson"), ("m1-1", "Move 1: The Night Assault (Stony Point, Jul 1779)"),
-            ("sub", "From Stony Point to Virginia"), ("m2-1", "Move 2: The Charge (Green Spring, Jul 1781)"),
-            ("m3-1", "Move 3: The Fallen Timbers (Ohio, Aug 1794)"), ("end-1", "Wayne's Method")]
+CHAPTERS = [("hook-1", "Intro: Richmond in Danger"), ("m1-1", "Move 1: The Ride (around McClellan, Jun 1862)"),
+            ("sub", "From the Peninsula to the Wilderness"), ("m2-1", "Move 2: The Guns (Chancellorsville, May 1863)"),
+            ("m3-1", "Move 3: The Hill (Brandy Station, Jun 1863)"), ("e-1", "Gettysburg and Yellow Tavern"), ("end", "Stuart's Method")]
 ARCH_FILE = os.environ.get("ARCHIVE", "archive.json")  # FRONTLINES test: build/frontlines/archive_frontlines.json
 ARCH = json.load(open(ARCH_FILE)) if os.path.exists(ARCH_FILE) else {}
-NAME = os.environ.get("NAME", "wayne")  # output name: build/<NAME>.mp4 (+ its own video-only track and segment folder)
+NAME = os.environ.get("NAME", "stuart")  # output name: build/<NAME>.mp4 (+ its own video-only track and segment folder)
 FLY = json.loads(os.environ.get("FLY", "{}"))  # {"move1-1": "scenes/fly1/renders/fly1.mp4", ...}: 3D flyover for the first 9.5 s, 1 s dissolve into the map
 starts = [p["start"] for p in paras] + [total]
 enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", str(FPS), "-an"]
-SEG = "build/seg" if NAME == "wayne" else f"build/seg_{NAME}"
+SEG = "build/seg" if NAME == "stuart" else f"build/seg_{NAME}"
 os.makedirs(SEG, exist_ok=True)
 FONT = "tools/oswald-latin-700-normal.ttf"
 
@@ -74,7 +76,7 @@ def still(src, dur, out, n):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", src, "-vf", vf, "-frames:v", str(frames), *enc, out], check=True)
 
 
-VONLY = f"build/video_only_{H}p.mp4" if NAME == "wayne" else f"build/{NAME}_video_only_{H}p.mp4"
+VONLY = f"build/video_only_{H}p.mp4" if NAME == "stuart" else f"build/{NAME}_video_only_{H}p.mp4"
 ARCH_EVENTS = []   # (absolute time, duration, shot) of archive shots: paper sound on headline cards, projector loop under framed shots
 INSERTS = json.load(open('archive_inserts.json')) if os.path.exists('archive_inserts.json') else {}
 segs, i = [], 0
@@ -143,7 +145,7 @@ if os.environ.get("VIDEO_ONLY"): print("video only:", VONLY); sys.exit(0)   # Lo
 subprocess.run(["python3", "tools/sfx_cues.py"], check=True)
 # STYLE_LOCK 1c rule 4 (owner 2026-11-04 review): artillery shots/booms only where the guns are clearly visible; in the other scenes the
 # gun flashes are tiny or off screen, so their fire/impact sounds are dropped (musketry 'mg', counters, hits stay).
-_VIS_ARTY = {"m3d"}  # Marion: only the Fort Motte six-pounder fires, on screen (agents fire only visible guns)
+_VIS_ARTY = {"hook-a", "m2e", "m3c"}  # Stuart: the visible guns (hook Union gun, Hazel Grove, the Fleetwood gun)
 _c = json.load(open("build/sfx_cues.json")); _k = [c for c in _c if c[1] not in ("fire", "impact") or c[2] in _VIS_ARTY]
 json.dump(_k, open("build/sfx_cues.json", "w")); print("artillery cues kept", sum(1 for c in _k if c[1] in ("fire", "impact")), "of", sum(1 for c in _c if c[1] in ("fire", "impact")))
 subprocess.run(["python3", "tools/sfx_mix.py"], check=True)

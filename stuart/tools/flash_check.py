@@ -5,7 +5,7 @@ or a red box (its pink anti-aliased X) moving near the shot in the frame before.
 import glob, json, os, shutil, subprocess, sys
 import numpy as np
 from PIL import Image
-L = "/home/user/battle-maps/wayne"
+L = "/home/user/battle-maps/stuart"
 for s in sys.argv[1:]:
     f = f"/tmp/claude-0/fc_{s}.json"
     if os.path.exists(f): os.remove(f)

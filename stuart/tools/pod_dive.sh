@@ -3,7 +3,7 @@
 # split into NP parallel ranges. usage: POD=<id> CTL_TOKEN_FILE=<f> bash wayne/tools/pod_dive.sh OUTDIR N0 N1 [NP=4] [PLQ=plate_track.json]
 # The dive folder longstreet/dive (copy of research/style_tests/stylew_borrow/dive_v6copy + films/longstreet.json + make_assets output) is uploaded.
 set -u
-R=/home/user/battle-maps/research/runpod; D=/home/user/battle-maps/wayne/dive; OUT=$1; N0=$2; N1=$3; NP=${4:-4}; PLQ=${5:-}
+R=/home/user/battle-maps/research/runpod; D=/home/user/battle-maps/stuart/dive; OUT=$1; N0=$2; N1=$3; NP=${4:-4}; PLQ=${5:-}
 ctl() { (cd $R && ./ctl.sh "$@"); }
 mkdir -p "$OUT"; W=/tmp/claude-0/pod_dive_$$; mkdir -p $W
 tar czf $W/dive.tgz -C $D --exclude='./frames*' . ; ctl $POD put $W/dive.tgz /work/in/dive.tgz

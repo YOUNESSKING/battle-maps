@@ -1,5 +1,5 @@
 import sys, numpy as np, soundfile as sf
-sys.path.insert(0, '/home/user/battle-maps/wayne/tools')
+sys.path.insert(0, '/home/user/battle-maps/stuart/tools')
 from tts_names import speak
 from kokoro_onnx import Kokoro
 k = Kokoro('/home/user/battle-maps/tts/kokoro-v1.0.onnx', '/home/user/battle-maps/tts/voices-v1.0.bin')
@@ -14,4 +14,4 @@ lines = ["Francis Marion rode between the Santee and the Pee Dee.",
 out = []
 for l in lines:
     a, sr = speak(k, l, 'am_michael', 1.0); out += [a, np.zeros(int(sr * 0.5), dtype=a.dtype)]
-sf.write('/home/user/battle-maps/wayne/build/names/names_clip.wav', np.concatenate(out), sr)
+sf.write('/home/user/battle-maps/stuart/build/names/names_clip.wav', np.concatenate(out), sr)
