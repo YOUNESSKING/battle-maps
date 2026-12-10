@@ -39,3 +39,8 @@ can overrule any of them.
 10. **Thumbnails round 1:** critic 1 (vs references) A 5.5 / B 6.5, critic 2 (vs competitors) A 7.8 / B 6.7. Round-2 fixes: no white X on red blocks
     (it read as the Confederate battle flag on Union units), McClellan's army as a dense mass, 2 tags, warm fade behind the portrait, B sub-line
     "100,000 MEN" larger, bridge feathered, label clear of the duration badge. vidIQ A 81, B 56.
+11. **Full film v1** (26 scenes on 3 RunPod pods, WORKERS=1; renders_full/): 12:51 (755.2 s narration + 16 s tail). Gate: LOOK LOCK OK + lint,
+    flash sync 100/100 (181 logged shots), dark-frame hits 12 = the name-slam dim (hook-b) and the method-card panels (checked by eye, as Longstreet /
+    Custer / Wayne), SOUND LOCK OK, -14.1 LUFS; true peak came out -1.0 dBTP -> the final true-peak limiter on the master's audio only (Wayne decision
+    14: alimiter 0.76, video stream-copied) -> TP -1.9 dBTP. RunPod after the full render: balance $0.560 (spent $0.82; budget $1.0, floor ~$0.3):
+    from here, re-renders go LOCAL (SwiftShader) unless tiny.
