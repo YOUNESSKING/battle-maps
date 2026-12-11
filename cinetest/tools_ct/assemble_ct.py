@@ -5,8 +5,10 @@
   3. build/film_audio_raw.wav = tools_ct/make_film_audio_ct.py (the locked stuart/r22 mix) + T4 sound under the narration (licensed Epidemic
                           Sound wind, boots, hooves; distant guns = the locked cand5 battle bed already in the mix)
   4. picture: concat c1..c4 + archive overlays; T2: hard cut from the wide map to the tight Stuart portrait (no dissolve, both ends)
-  5. T3 silent black cards spliced into the timeline (picture AND sound): "BY EVENING" before "Stuart held the hill." and
-     "TWENTY-TWO YEARS LATER" before the adjutant's quote; total digital silence on each card, hard cut back in on the reveal
+  5. T3 silent title cards spliced into the timeline (picture AND sound): "BY EVENING" before "Stuart held the hill." and
+     "TWENTY-TWO YEARS LATER" before the adjutant's quote. v2 (owner 2026-12-11: "the cut to black is too cheap"): no bare cut; the last
+     frame holds, pushes in and sinks into darkness (desaturated, soft), the sound fades into total silence, the title rises between
+     gold hairlines with a small date line, then the darkness dissolves up into the next shot as the sound comes back
 usage (from cinetest/): python3 tools_ct/assemble_ct.py   (PIC_ONLY=1 reuses build/film_audio_raw.wav)"""
 import json, os, subprocess
 import numpy as np, soundfile as sf
@@ -20,7 +22,7 @@ def wt(key, phrase):   # word time by character position inside the paragraph (a
 G0 = P["c-5"]["end"] + 0.05            # card A goes in here (hard cut of everything)
 R1 = P["c-6"]["start"] - 0.6           # ...and the picture comes back here: 0.6 s of silent map before "Stuart held the hill."
 C7E = P["c-7"]["end"] + 0.05           # card B goes in here; after it, hard cut into the quote
-CARD = 2.0
+CARD = 2.6
 B0 = P["c-4"]["start"]                 # the music build starts on "Jeb Stuart"
 CARDS = [("BY EVENING", G0, R1), ("TWENTY-TWO YEARS LATER", C7E, C7E)]   # (text, cut out at, come back at) on the old timeline
 # ---------------------------------------------------------------- voice
@@ -29,7 +31,7 @@ run("ffmpeg", "-v", "error", "-y", "-i", "audio/voice_owner.wav", "-i", "audio/q
 # ---------------------------------------------------------------- music: swell in after the cold open, build, dead cut at G0, back after the line
 G1 = P["c-6"]["start"]; C1E = P["c-1"]["end"] + 0.15
 env = (f"if(lt(t,{C1E}),0,if(lt(t,{C1E + 1.8}),(t-{C1E})/1.8,1))"
-       f"*if(lt(t,{B0}),1,if(lt(t,{G0}),1+1.8*(t-{B0})/{G0 - B0:.3f},if(lt(t,{G1 + 0.1}),0,if(lt(t,{G1 + 1.6}),(t-{G1 + 0.1})/1.5,1))))")
+       f"*if(lt(t,{B0}),1,if(lt(t,{G0}),1+1.8*(t-{B0})/{G0 - B0:.3f},if(lt(t,{G0 + 0.55}),2.8*({G0 + 0.55}-t)/0.55,if(lt(t,{G1 + 0.1}),0,if(lt(t,{G1 + 1.6}),(t-{G1 + 0.1})/1.5,1)))))")
 run("ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", "../stuart/assets/media/music_src_long-note-two.mp3", "-af",
     f"aresample=48000,aformat=channel_layouts=stereo,atrim=0:{DUR + 4:.2f},asetpts=PTS-STARTPTS,loudnorm=I=-20:TP=-2:LRA=12,volume='{env}':eval=frame,afade=t=out:st={DUR - 1.2:.2f}:d=1.2",
     "-c:a", "pcm_f32le", "audio/music.wav")
@@ -64,30 +66,20 @@ b = wt("c-2", "Lee's march"); log.append(place("boots", b - 0.3, b + 3.4, -31, f
 h = wt("c-1", "And a column"); log.append(place("hooves", h, P["c-1"]["end"] + 0.1, -30, fi=0.8, fo=0.25, off=2.0))
 h = wt("c-3", "Out of it"); log.append(place("hooves", h - 0.2, h + 4.6, -27, fi=0.6, fo=1.2, off=8.0))
 h = wt("c-5", "galloped"); cenv = 0.55 + 0.45 * np.clip((t - h) / max(G0 - h, 0.1), 0, 1)
-log.append(place("hooves", h - 0.2, G0, -25, fi=0.4, fo=0.01, off=14.0, env=cenv))
-# ---------------------------------------------------------------- T3 splice: cards in, total silence on them
+log.append(place("hooves", h - 0.2, G0 + 0.55, -25, fi=0.4, fo=0.55, off=14.0, env=cenv))
+# ---------------------------------------------------------------- T3 splice: the sound fades into silence on each card, comes back after it
 def cut(x, a, b): return x[int(a * SR):int(b * SR)]
-fo8 = lambda x: x * np.minimum(1, (len(x) - np.arange(len(x))) / (0.008 * SR))[:, None]   # 8 ms anti-click on a dead cut
 fi = lambda x, d: x * np.minimum(1, np.arange(len(x)) / (d * SR))[:, None]
-silent = np.zeros((int(CARD * SR), 2), np.float32)
+def card_audio(a):   # the mix carries on for 0.55 s under the darkening, fading out; then total silence
+    x = cut(mix, a, a + CARD).copy(); k = np.clip(1 - np.arange(len(x)) / (0.55 * SR), 0, 1) ** 2; return x * k[:, None]
 A1 = cut(mix, 0, G0); A2 = cut(mix, R1, C7E); A3 = cut(mix, C7E, DUR)
 A2 = A2 * np.clip((np.arange(len(A2)) / SR - (G1 - 0.05 - R1)) / 0.3, 0, 1)[:, None]   # silent map until the line, then the mix back
-out = np.concatenate([fo8(A1), silent, A2, silent, fi(A3, 0.4)])
+out = np.concatenate([A1, card_audio(G0), A2, card_audio(C7E), fi(A3, 0.45)])
 NEW = len(out) / SR
 out *= np.minimum(1, (NEW - np.arange(len(out)) / SR) / 0.8)[:, None]               # 0.8 s fade-out at the end
 sf.write("build/film_audio.wav", out, SR, subtype="FLOAT")
 json.dump({"layers": log, "cards": CARDS, "new_duration": round(NEW, 3)}, open("build/assemble_log.json", "w"), indent=1)
-# ---------------------------------------------------------------- the black cards (white text on black, Cinzel), 2.0 s each
-FONT = "/home/user/battle-maps/research/style_tests/roads_towns/towns/fonts/cinzel-latin-600-normal.ttf"
-os.makedirs("build/cards", exist_ok=True)
-for i, (txt, _, _) in enumerate(CARDS):
-    im = Image.new("RGB", (1920, 1080), (0, 0, 0)); d = ImageDraw.Draw(im); f = ImageFont.truetype(FONT, 70); sp = 14
-    ws = [d.textlength(c, font=f) + sp for c in txt]; x = (1920 - (sum(ws) - sp)) / 2
-    for c, w in zip(txt, ws): d.text((x, 540), c, font=f, fill=(240, 236, 228), anchor="lm"); x += w
-    im.save(f"build/cards/card{i}.png")
-    run("ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "30", "-t", f"{CARD}", "-i", f"build/cards/card{i}.png", "-vf",
-        "fade=t=in:st=0.3:d=0.45,fade=t=out:st=1.5:d=0.3,format=yuv420p", "-c:v", "libx264", "-crf", "14", f"build/cards/card{i}.mp4")
-# ---------------------------------------------------------------- picture: base + overlays on the old timeline, then the splice
+# ---------------------------------------------------------------- picture 1: base + archive overlays on the old timeline
 ARCH = [("portrait", P["c-4"]["start"] - 0.2, "hard"), ("headline", P["c-7"]["start"] - 0.2, "dissolve"), ("quote", C7E, "hard_in")]
 ins = ["-i", "renders/c1.mp4", "-i", "renders/c2.mp4", "-i", "renders/c3.mp4", "-i", "renders/c4.mp4"]
 f = ["[0:v][1:v][2:v][3:v]concat=n=4:v=1:a=0,fps=30,format=yuv420p[base]"]; last = "base"
@@ -97,13 +89,67 @@ for i, (nm, t0, mode) in enumerate(ARCH):
     fx = {"hard": "", "hard_in": "", "dissolve": f"fade=t=in:st=0:d=0.25:alpha=1,fade=t=out:st={d - 0.25:.3f}:d=0.25:alpha=1,"}[mode]
     f.append(f"[{k}:v]trim=0:{d:.3f},setpts=PTS-STARTPTS,format=yuva420p,{fx}setpts=PTS+{t0:.3f}/TB[a{i}]")
     f.append(f"[{last}][a{i}]overlay=enable='between(t,{t0:.3f},{t0 + d - 0.001:.3f})':eof_action=pass[v{i}]"); last = f"v{i}"
-nc = 4 + len(ARCH)
-ins += ["-i", "build/cards/card0.mp4", "-i", "build/cards/card1.mp4", "-i", "build/film_audio.wav"]
-f.append(f"[{last}]split=3[s1][s2][s3]")
-f.append(f"[s1]trim=0:{G0:.3f},setpts=PTS-STARTPTS[p1]")
-f.append(f"[s2]trim={R1:.3f}:{C7E:.3f},setpts=PTS-STARTPTS[p2]")
-f.append(f"[s3]trim={C7E:.3f}:{DUR:.3f},setpts=PTS-STARTPTS[p3]")
-f.append(f"[p1][{nc}:v][p2][{nc + 1}:v][p3]concat=n=5:v=1:a=0,fps=30,format=yuv420p,fade=t=out:st={NEW - 0.8:.3f}:d=0.8[vout]")
-run("ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(f), "-map", "[vout]", "-map", f"{nc + 2}:a",
-    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", "build/cinetest.mp4")
+f.append(f"[{last}]trim=0:{DUR:.3f}[vout]")
+run("ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(f), "-map", "[vout]", "-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p", "build/base_full.mp4")
+# ---------------------------------------------------------------- picture 2: the title cards (frames made here, 30 fps)
+FONT = "/home/user/battle-maps/research/style_tests/roads_towns/towns/fonts/cinzel-latin-600-normal.ttf"
+FW, FH, FPS = 1920, 1080, 30
+def grab(t):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", "build/base_full.mp4", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(FH, FW, 3).astype(np.float32) / 255
+yy, xx = np.mgrid[0:FH, 0:FW]; VIG = np.clip(1 - 0.55 * (((xx - FW / 2) / (FW * 0.62)) ** 2 + ((yy - FH / 2) / (FH * 0.62)) ** 2), 0.25, 1)[..., None]
+def sm(x): x = np.clip(x, 0, 1); return x * x * (3 - 2 * x)
+def zoom_blur(img, z, blur):
+    im = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)); w, h = FW / z, FH / z
+    im = im.crop((int((FW - w) / 2), int((FH - h) / 2), int((FW + w) / 2), int((FH + h) / 2))).resize((FW, FH), Image.BICUBIC)
+    if blur > 0.3:
+        from PIL import ImageFilter; im = im.filter(ImageFilter.GaussianBlur(blur))
+    return np.asarray(im).astype(np.float32) / 255
+def text_layer(txt, sub, a, track, rule, lift):
+    L = Image.new("RGBA", (FW, FH), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    f1 = ImageFont.truetype(FONT, 66); f2 = ImageFont.truetype(FONT, 24)
+    ws = [d.textlength(c, font=f1) + track for c in txt]; tw = sum(ws) - track; x = (FW - tw) / 2; y = FH / 2 - 8 - lift
+    for c, w in zip(txt, ws): d.text((x, y), c, font=f1, fill=(242, 237, 226, int(255 * a)), anchor="lm"); x += w
+    gold = (201, 167, 90)
+    half = rule * (tw / 2 + 70)
+    for ry in (y - 62, y + 50):
+        d.line([(FW / 2 - half, ry), (FW / 2 + half, ry)], fill=gold + (int(220 * min(1, a * 1.4)),), width=2)
+    if sub:
+        ws2 = [d.textlength(c, font=f2) + 8 for c in sub]; x2 = (FW - (sum(ws2) - 8)) / 2
+        for c, w in zip(sub, ws2): d.text((x2, y + 88), c, font=f2, fill=gold + (int(255 * a * 0.95),), anchor="lm"); x2 += w
+    return L
+rng = np.random.default_rng(7)
+def make_card(i, txt, sub, f_out, f_in):
+    """f_out = the last frame before the card, f_in = the first frame after it"""
+    n = int(round(CARD * FPS)); path = f"build/cards/card{i}.mp4"
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{FW}x{FH}", "-r", str(FPS), "-i", "-",
+                          "-c:v", "libx264", "-crf", "14", "-preset", "fast", "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
+    gray = lambda x: x.mean(axis=2, keepdims=True)
+    for k in range(n):
+        t = k / FPS
+        sink = sm(t / 0.75)                         # 0 -> 1: the held frame sinks into darkness
+        rise = sm((t - (CARD - 0.6)) / 0.6)         # 0 -> 1: the next shot rises out of it
+        A = zoom_blur(f_out, 1.0 + 0.045 * sm(t / CARD), 5 * sink)
+        A = A * (1 - 0.65 * sink) + gray(A) * 0.65 * sink                  # desaturate
+        A = A * (1 - 0.9 * sink) * (VIG ** sink)
+        B = zoom_blur(f_in, 1.025 - 0.025 * rise, 4 * (1 - rise))
+        B = B * (0.1 + 0.9 * rise) * (VIG ** (1 - rise))
+        fr = A * (1 - rise) + B * rise
+        a = sm((t - 0.45) / 0.5) * (1 - sm((t - (CARD - 0.85)) / 0.4))      # the title fades in, then out before the next shot rises
+        L = text_layer(txt, sub, a, 14 + 6 * sm(t / CARD), sm((t - 0.4) / 0.7), 6 * sm(t / CARD))
+        im = Image.fromarray((np.clip(fr + rng.normal(0, 0.012, (FH, FW, 1)), 0, 1) * 255).astype(np.uint8)).convert("RGBA")
+        im.alpha_composite(L); p.stdin.write(np.asarray(im.convert("RGB")).tobytes())
+    p.stdin.close(); p.wait()
+os.makedirs("build/cards", exist_ok=True)
+SUBS = ["9 JUNE 1863  ·  FLEETWOOD HILL", "1885"]
+for i, (txt, a, b) in enumerate(CARDS):
+    make_card(i, txt, SUBS[i], grab(a - 1 / FPS), grab(b))
+# ---------------------------------------------------------------- picture 3: the splice
+f = ["[0:v]split=3[s1][s2][s3]", f"[s1]trim=0:{G0:.3f},setpts=PTS-STARTPTS[p1]", f"[s2]trim={R1:.3f}:{C7E:.3f},setpts=PTS-STARTPTS[p2]",
+     f"[s3]trim={C7E:.3f}:{DUR:.3f},setpts=PTS-STARTPTS[p3]",
+     f"[p1][1:v][p2][2:v][p3]concat=n=5:v=1:a=0,fps=30,format=yuv420p,fade=t=out:st={NEW - 0.8:.3f}:d=0.8[vout]"]
+run("ffmpeg", "-v", "error", "-y", "-i", "build/base_full.mp4", "-i", "build/cards/card0.mp4", "-i", "build/cards/card1.mp4", "-i", "build/film_audio.wav",
+    "-filter_complex", ";".join(f), "-map", "[vout]", "-map", "3:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", "build/cinetest.mp4")
 print("wrote build/cinetest.mp4", round(NEW, 2), "s")
