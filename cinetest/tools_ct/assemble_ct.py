@@ -94,6 +94,7 @@ out = np.concatenate([A1, card_audio(G0), A2, card_audio(C7E), fi(A3, 0.45)])
 NEW = len(out) / SR
 out *= np.minimum(1, (NEW - np.arange(len(out)) / SR) / 1.6)[:, None]               # 1.6 s fade-out at the end
 sf.write("build/film_audio.wav", out, SR, subtype="FLOAT")
+run("ffmpeg", "-v", "error", "-y", "-i", "build/film_audio.wav", "-af", "alimiter=limit=0.80:attack=3:release=60:level=false", "-c:a", "pcm_f32le", "build/film_audio_lim.wav")   # true peak <= -1.4 dBFS (the extra music layer)
 json.dump({"layers": log, "cards": CARDS, "new_duration": round(NEW, 3)}, open("build/assemble_log.json", "w"), indent=1)
 # ---------------------------------------------------------------- picture 0 (round 3): the held map under the Gettysburg ending (no scene there)
 SCN = ["c1", "c2", "n1", "c3", "n2", "c4"]
@@ -185,7 +186,7 @@ for i, (txt, a, b) in enumerate(CARDS):
 f = ["[0:v]split=3[s1][s2][s3]", f"[s1]trim=0:{G0:.3f},setpts=PTS-STARTPTS[p1]", f"[s2]trim={R1:.3f}:{C7E:.3f},setpts=PTS-STARTPTS[p2]",
      f"[s3]trim={C7E:.3f}:{DUR:.3f},setpts=PTS-STARTPTS[p3]",
      f"[p1][1:v][p2][2:v][p3]concat=n=5:v=1:a=0,fps=30,format=yuv420p,fade=t=out:st={NEW - 1.6:.3f}:d=1.6[vout]"]
-run("ffmpeg", "-v", "error", "-y", "-i", "build/base_full.mp4", "-i", "build/cards/card0.mp4", "-i", "build/cards/card1.mp4", "-i", "build/film_audio.wav",
+run("ffmpeg", "-v", "error", "-y", "-i", "build/base_full.mp4", "-i", "build/cards/card0.mp4", "-i", "build/cards/card1.mp4", "-i", "build/film_audio_lim.wav",
     "-filter_complex", ";".join(f), "-map", "[vout]", "-map", "3:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
     "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", "build/cinetest.mp4")
 print("wrote build/cinetest.mp4", round(NEW, 2), "s")
