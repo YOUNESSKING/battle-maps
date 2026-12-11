@@ -1,0 +1,84 @@
+{
+ "ride/tunstalls_station": {
+  "ll": [
+   37.57681,
+   -77.08776
+  ],
+  "src": "derived: Tunstall hamlet (osm node 158271998) snapped onto the R&YR track (2528 m)",
+  "acc_m": 1000,
+  "note": "LOW-MED"
+ },
+ "rich/savage_station": {
+  "ll": [
+   37.52188,
+   -77.26192
+  ],
+  "src": "derived: FACTS_A marker 37.50775,-77.26561 snapped onto the R&YR track (1599 m)",
+  "acc_m": 300
+ },
+ "rich/fair_oaks_station": {
+  "ll": [
+   37.53029,
+   -77.31296
+  ],
+  "src": "derived: Nine Mile Road x the R&YR (Fair Oaks Station stood at this crossing)",
+  "acc_m": 250
+ },
+ "ride/forge_bridge": {
+  "ll": [
+   37.42918,
+   -77.03845
+  ],
+  "src": "derived: VA 155 (the Forge road) x the Chickahominy (TIGER road line x NHD flowline)",
+  "acc_m": 200
+ },
+ "rich/bottoms_bridge": {
+  "ll": [
+   37.51472,
+   -77.20526
+  ],
+  "src": "derived: US 60 the Williamsburg Road x the Chickahominy (TIGER road line x NHD flowline)",
+  "acc_m": 200
+ },
+ "rich/mechanicsville_bridge": {
+  "ll": [
+   37.59525,
+   -77.38273
+  ],
+  "src": "derived: the Mechanicsville Turnpike x the Chickahominy (TIGER road line x NHD flowline)",
+  "acc_m": 200
+ },
+ "ride/totopotomoy_crossing": {
+  "ll": [
+   37.66264,
+   -77.25766
+  ],
+  "src": "derived: Studley Road x the Totopotomoy (TIGER road line x NHD flowline)",
+  "acc_m": 200
+ },
+ "ride/sycamore_springs": {
+  "ll": [
+   37.43253,
+   -77.05612
+  ],
+  "src": "derived: the Chickahominy channel ~1.6 km upstream (NW) of the Forge Bridge (FACTS_A: 'about a mile upstream')",
+  "acc_m": 800,
+  "note": "LOW"
+ },
+ "chanc/us_ford": {
+  "ll": [
+   38.33887,
+   -77.60649
+  ],
+  "src": "derived: nearest Rappahannock channel point (NHD) to the end of the United States Ford Road (1700 m)",
+  "acc_m": 700
+ },
+ "brandy/beverlys_ford": {
+  "ll": [
+   38.54299,
+   -77.8421
+  ],
+  "src": "derived: nearest Rappahannock channel point (NHD) to the Beverly Ford Road (HMdb marker 317580) (1086 m)",
+  "acc_m": 700
+ }
+}

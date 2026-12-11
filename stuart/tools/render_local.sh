@@ -1,0 +1,5 @@
+#!/bin/bash
+# Local SwiftShader render queue (round fixes when the RunPod budget is spent). usage: bash tools/render_local.sh OUTDIR scene ...
+cd /home/user/battle-maps/stuart; OUT=$(realpath -m "$1"); mkdir -p "$OUT"; shift
+for s in "$@"; do t0=$(date +%s); (cd scenes/$s && hyperframes render . -o "$OUT/$s.mp4" --workers 2 --quality looks > "/home/user/battle-maps/stuart/logs/local_$s.log" 2>&1); echo "done $s rc=$? $(( $(date +%s) - t0 )) s"; done
+python3 tools/dark_scan.py "$OUT"/*.mp4
