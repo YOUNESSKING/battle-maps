@@ -65,3 +65,25 @@ B problems:
 - Seal "NEW ORLEANS" at start is fine (city defended); label sits tight to the shoulder, move 15 px right.
 
 Must-fix: A arrow direction; B cannon direction.
+
+# Round 4 (v6 fight)
+
+Score: MAIN "THE WAR WAS OVER." 7/10; alt "PEACE WAS SIGNED." 6/10 (flatter, less contradiction).
+
+At 168x94: band text and portrait carry; map detail becomes a red/orange smear, tags unreadable (acceptable, as in references).
+
+Must-fix:
+1. Blue arrow: it points down at the British debris but starts above the wall, overlapping the blue block line; reads as "Americans hit the British", OK, but it is small/thin and crosses the tag. Make it 1.5x wider, start at the wall, end in the red cluster.
+2. Fight in motion: debris blocks fly and muzzle flashes work, but 3 red arrows (two cut off at the band) are ambiguous; shorten to one broken main arrow with a visible snap, rest as scattered blocks.
+3. Clutter: two tags + 2 arrows + flashes + band is busy; drop "BRITISH CHARGE" tag or move it clear of the chin/collar (it touches the portrait).
+4. Darker lower-right area is empty; push debris/smoke there or crop portrait lower.
+Nice: warm rim light on the wall, fewer flashes, tighter tag.
+
+# Round 5 (v7)
+
+Score 8/10. Ready: NO (one small fix).
+The curved red arrow ending in a spark, with the head lying detached beside it, reads as "the charge broke at the wall"; it is the strongest element and survives at 168x94. Clutter is down, the tag no longer touches the portrait, and the blue arrow is bigger and clearer.
+Must-fix:
+1. The snapped head points up-right toward the spark but sits left of the break and looks like a second arrow. Rotate it about 30 degrees to tumble away downward, and leave a visible gap of about 40 px.
+2. The blue arrow overlaps the wall blocks and the muzzle flash; shift it 40 px left so it sits clear.
+3. The arrow's tail runs behind the portrait shoulder; shorten it by 60 px or end it clear of the coat.

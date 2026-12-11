@@ -6,6 +6,8 @@ Background: vidIQ painted aerial (no people) ajackson/assets/thumb_bg_v6/bg_v6_c
 v7 (critics 7 / 6.5): fewer, bigger elements for 168x94: one big red attack arrow snapped at the wall, one bold fire band of
 8 large flashes, 3 big broken red columns + a few routed, wider blue counter-fire arrow, only THE MUD WALL tag (+30 %), smoke/debris
 over the lower field. v6 outputs kept in git (commit 2a2948b3).
+v8 (critics 8 / 7): short red arrow starts from the British column and drives up into the wall, snapped head tumbles down
+with a gap, 2x impact burst, denser red mass at the wall base, blue arrow 40 px left. v7 = commit b908ec53.
 Portrait: ajackson/assets/portraits/jackson_repaint_cutout.png in sepia (as v5). Band/tags/blocks code from make_thumb_backdoor.py.
 usage:
   python3 ajackson/tools/make_thumb_v6_fight.py                       -> both owner variants (WAR WAS OVER main + PEACE WAS SIGNED alt)
@@ -14,8 +16,8 @@ import sys, math, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageChops, ImageOps
 R = '/home/user/battle-maps/'; AJ = R + 'ajackson/'; OUT = AJ + 'youtube/new_thumbs/'
 W, H = 1280, 720; AN = R + "marion/tools/Anton-Regular.ttf"; SERB = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
-VARIANTS = [("THE WAR|WAS OVER.", OUT + "thumb_v7_A_MAIN_fight_WAR_WAS_OVER.jpg"),
-            ("PEACE WAS|SIGNED.", OUT + "thumb_v7_A_alt_fight_PEACE_WAS_SIGNED.jpg")]
+VARIANTS = [("THE WAR|WAS OVER.", OUT + "thumb_v8_A_MAIN_fight_WAR_WAS_OVER.jpg"),
+            ("PEACE WAS|SIGNED.", OUT + "thumb_v8_A_alt_fight_PEACE_WAS_SIGNED.jpg")]
 RED, BLUE = (186, 30, 36), (40, 84, 186)
 def wall_y(x): return 314 - 0.138 * x          # top of the rampart in output coords (measured on the crop)
 def canal_y(x): return 342 + 0.12 * x          # the canal in front of it
@@ -114,18 +116,23 @@ def scene():
 
     # ---------- the British: columns shattered between the canal and the wall, fallen, routed ----------
     reds = []
-    for cx in [130, 330, 545]:                                          # v7: three big columns, broken at the canal
-        cy = wall_y(cx) + 58 + (canal_y(cx) - wall_y(cx) - 58) * 0.5
-        for i in range(6):
-            for j in range(4):                                          # j = 0 nearest the wall: head shattered, tail ragged
-                k = 3 - j
-                if rng.random() < 0.10 + 0.07 * k: continue
-                bx = cx + (i - 2.5) * 26 + rng.normal(0, 2 + k * 5)
-                by = cy + (j - 1.5) * 19 - (i - 2.5) * 26 * 0.138 + rng.normal(0, 2 + k * 4.5)
-                ang = WALL_ANG + rng.normal(0, 0.08 + 0.25 * k)
-                if rng.random() < 0.05 + 0.08 * k: reds.append((bx, by + 4, ang + rng.uniform(-1.3, 1.3), 24, 9, (110, 20, 24)))   # fallen
-                else: reds.append((bx, by, ang, 25, 16, RED))
-    routed = [(x, y, rng.uniform(-1.2, 1.2), 25, 16, RED) for (x, y) in [(455, 418), (640, 470), (780, 452), (700, 540), (810, 520)]]
+    for cx in [120, 300, 490]:                                          # v8: dense mass bunched at the wall base, front ranks broken
+        cy = wall_y(cx) + 74
+        for i in range(7):
+            for j in range(5):                                          # j = 0 nearest the wall: head shattered, tail ragged
+                k = 4 - j
+                if rng.random() < 0.05 + 0.04 * k: continue
+                bx = cx + (i - 3) * 23 + rng.normal(0, 2 + k * 3)
+                by = cy + (j - 2) * 15 - (i - 3) * 23 * 0.138 + rng.normal(0, 1.5 + k * 2.5)
+                ang = WALL_ANG + rng.normal(0, 0.06 + 0.2 * k)
+                if rng.random() < 0.06 + 0.07 * k: reds.append((bx, by + 4, ang + rng.uniform(-1.3, 1.3), 24, 9, (110, 20, 24)))   # fallen
+                else: reds.append((bx, by, ang, 24, 15, RED))
+    # v8: the attacking column the big arrow starts from (lower-middle field, clear of the portrait)
+    for i in range(4):
+        for j in range(3):
+            u, v = (i - 1.5) * 25, (j - 1) * 18
+            reds.append((ATK_COL[0] + u + rng.normal(0, 1.5), ATK_COL[1] + v - u * 0.12 + rng.normal(0, 1.5), -0.12 + rng.normal(0, 0.05), 24, 15, RED))
+    routed = [(x, y, rng.uniform(-1.2, 1.2), 25, 16, RED) for (x, y) in [(455, 414), (585, 432), (640, 452), (790, 470), (812, 430)]]
     st = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
     for (x, y, *_ ) in routed:                                          # dust streaks: running back, away from the wall
         for q in range(3):
@@ -171,17 +178,20 @@ def scene():
         out = im.copy(); out.paste(c, (0, 0), m.filter(ImageFilter.GaussianBlur(0.8)))
         if broken:   # impact burst where it hit
             b = Image.new("RGBA", im.size, (0, 0, 0, 0)); bd = ImageDraw.Draw(b)
-            for k in range(10):
-                t = k * math.pi / 5 + rng.uniform(-0.2, 0.2); r = rng.uniform(0.45, 0.8) * w1
-                bd.line([(ex + fx * 6, ey + fy * 6), (ex + fx * 6 + math.cos(t) * r, ey + fy * 6 + math.sin(t) * r)], fill=(255, 226, 160, 240), width=max(3, int(w1 / 10)))
+            for k in range(14):
+                t = k * math.pi / 7 + rng.uniform(-0.2, 0.2); r = rng.uniform(0.75, 1.25) * w1
+                bd.line([(ex + fx * 6, ey + fy * 6), (ex + fx * 6 + math.cos(t) * r, ey + fy * 6 + math.sin(t) * r)], fill=(255, 226, 160, 240), width=max(3, int(w1 / 9)))
+            bd.ellipse([ex + fx * 6 - w1 * .35, ey + fy * 6 - w1 * .3, ex + fx * 6 + w1 * .35, ey + fy * 6 + w1 * .3], fill=(255, 236, 190, 200))
             out = Image.alpha_composite(out, b.filter(ImageFilter.GaussianBlur(0.8)))
             # v7: the snapped-off head tumbles back, tilted, just past the break
-            hw, hl = w1 * 0.8, w1 * 1.0; rot = ang + math.pi - 0.75; hx, hy = ex + fx * w1 * 0.05 - nx * w1 * 1.5, ey + fy * w1 * 0.05 - ny * w1 * 1.5
+            hw, hl = w1 * 0.62, w1 * 0.85; rot = ang - math.radians(32)   # knocked ~30 deg off course, dropping down beside the stump
+            hx, hy = ex - w1 * 0.5 - 40 - hl * 0.55, ey + 46   # ~40 px clear gap left of the stump, fallen lower
             head = [(hx + math.cos(rot + math.pi / 2) * hw, hy + math.sin(rot + math.pi / 2) * hw), (hx + math.cos(rot) * hl, hy + math.sin(rot) * hl),
                     (hx - math.cos(rot + math.pi / 2) * hw, hy - math.sin(rot + math.pi / 2) * hw), (hx - math.cos(rot) * hl * 0.25 + rng.uniform(-4, 4), hy - math.sin(rot) * hl * 0.25)]
             hm = Image.new("L", im.size, 0); ImageDraw.Draw(hm).polygon(head, fill=255)
             sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.paste(Image.new("RGBA", im.size, (0, 0, 0, 170)), (5, 8), hm); out = Image.alpha_composite(out, sh.filter(ImageFilter.GaussianBlur(6)))
             out.paste(c, (0, 0), hm.filter(ImageFilter.GaussianBlur(0.8)))
+            ImageDraw.Draw(out).polygon(head, outline=(250, 236, 205, 255), width=3)   # cream rim: separates it from the red mass
         return out
     AR, ARD = (206, 34, 38), (140, 18, 22)
     for (pts, w0, w1, brk, cut) in ARROWS:
@@ -226,8 +236,9 @@ def scene():
 BAND_SIZE, BAND_MAXW = 124, 495   # keeps the band clear of the BRITISH CHARGE tag
 TAG_WALL = (150, 70)
 # red attack arrows: (bezier pts, width start, width end, broken at the wall?, cut)
-ARROWS = [([(800, 700), (792, 560), (745, 420), (668, 296)], 92, 72, True, 1.0)]   # v7: ONE big British attack, snapped at the wall
-BLUE_ARROW = [(300, 246), (305, 268), (311, 292), (318, 334)]   # from the wall line into the red mass
+ATK_COL = (712, 545)
+ARROWS = [([(700, 515), (690, 440), (655, 370), (618, 300)], 86, 70, True, 1.0)]   # v7: ONE big British attack, snapped at the wall
+BLUE_ARROW = [(260, 250), (263, 268), (267, 290), (272, 322)]   # from the wall line into the red mass
 
 def band(base, text, rng):
     im = base.copy(); lines = text.split("|")
