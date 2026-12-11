@@ -39,13 +39,13 @@ E = os.environ.get
 desc = open("DESCRIPTION.md").read().strip()
 chapters = [l for l in desc.splitlines() if re.match(r"^\d+:\d\d\s", l)]
 tags = open("TAGS.txt").read().strip()
-TA, TB = "thumb_A_MAIN_HE_DUG.jpg", "thumb_B_HE_DUG.jpg"
+TA, TB = "thumb_A_MAIN_WAR_WAS_OVER.jpg", "thumb_B_HE_DUG.jpg"
 TITLES = [("A", "Andrew Jackson's Top 3 Legendary Tactical Moves | He Won a Battle After the Peace Was Signed", "94", "MAIN (locked format, 0c). Signed 24 Dec 1814; the US approved it 16 Feb 1815, so never 'after the war ended'."),
           ("B", "How the British Lost 2,000 Men in 30 Minutes at New Orleans (After the Peace Was Signed)", "90", "Test &amp; Compare. 2,037 killed, wounded or missing (Lambert's return); main assault about 25-30 minutes."),
           ("C", "Andrew Jackson vs the British Army: 2,000 Down in 30 Minutes at New Orleans", "93", "Test &amp; Compare (hybrid). Same numbers as B.")]
 story = [Spacer(1, 18 * mm), P("ANDREW JACKSON", "cover"), P("TOP 3 LEGENDARY TACTICAL MOVES", "cover"), Spacer(1, 4 * mm),
          P("Publishing guide: everything you need to upload the finished video", "coversub"), Spacer(1, 8 * mm), img(TA, 150), Spacer(1, 3 * mm),
-         P("Main thumbnail A: an AI repaint of the Jarvis portrait (public domain) over an AI-painted aerial of the Chalmette plain, our unit blocks and the mud wall.", "coversub"), PageBreak()]
+         P("Main thumbnail A: an AI repaint of the Jarvis portrait (public domain) over an AI-painted, smoke-filled aerial of the Chalmette plain, with our unit blocks showing the British charge breaking at the mud wall.", "coversub"), PageBreak()]
 story += [P("1. The finished video", "h1"), table([["Item", "Details"], ["Gofile link", E("GOFILE", "(added by the lead)")],
           ["Files", "USE Jackson-Top3-1080p_v2.mp4 (master) and Jackson-Top3-720p-preview_v2.mp4 (v2 = owner fixes: no idle units, no crossing blocks, richer wide maps); the files without _v2 are the older cut"],
           ["Final critic scores", f"Critic A (look + troop motion) {E('SCORE_A', '?')}/10, Critic B (story + sync + sound) {E('SCORE_B', '?')}/10 ({E('ROUNDS', '')})"],
@@ -54,10 +54,10 @@ story += [P("1. The finished video", "h1"), table([["Item", "Details"], ["Gofile
           ["RunPod", E("SPEND", "")]], [40, 130]), Spacer(1, 5 * mm), P("Chapters", "h2"),
           table([["Starts", "Chapter"]] + [[c.split(" ", 1)[0], c.split(" ", 1)[1]] for c in chapters], [20, 150])]
 story += [PageBreak(), P("2. Titles and thumbnails (Test &amp; Compare)", "h1"), table([["", "Title", "vidIQ", "Role / claim"]] + [[a, b, c, d] for a, b, c, d in TITLES], [8, 78, 12, 72]),
-          P("Main: title A + thumbnail A. Test &amp; Compare: thumbnail B (same word <b>HE DUG.</b>) and titles B, C. Judge on CTR and day 1-3 impressions per traffic source, separately from retention; log the winner in research/CHANNEL_LOG.md.", "warn"),
+          P("Main: title A + thumbnail A. Test &amp; Compare: thumbnail B (the earlier <b>HE DUG.</b> version) and titles B, C. Judge on CTR and day 1-3 impressions per traffic source, separately from retention; log the winner in research/CHANNEL_LOG.md.", "warn"),
           Table([[img(TA, 82), img(TB, 82)]], colWidths=[85 * mm, 85 * mm]),
           P("<b>Checked.</b> Titles re-read for missing spaces. Both thumbnails passed two harsh critic agents (published reference + competitors) after two fix rounds. "
-            "HE DUG. = the Rodriguez Canal rampart his army dug (true). No flags or insignia drawn. Thumbnail B's payoff picture is our own 3D film frame. "
+            "THE WAR WAS OVER. = the peace treaty was signed 24 Dec 1814, two weeks before the battle (it took effect in Feb 1815; the video explains). HE DUG. = the Rodriguez Canal rampart his army dug (true). No flags or insignia drawn. Thumbnail B's payoff picture is our own 3D film frame. "
             "Feed-size sheet: thumbs_sheet.jpg.", "warn"), KeepTogether([img("thumbs_sheet.jpg", 120)]), PageBreak()]
 story += [P("3. Description (copy and paste)", "h1"), P("NO links (channel rule). Fill in your business email or delete that line.", "warn"), Preformatted(desc, S["mono"], maxLineLength=100), PageBreak()]
 story += [P("4. Upload settings", "h1"), table([["Setting", "Value"], ["Tags", tags], ["Category", "Education"], ["Audience", "Not made for kids"],
