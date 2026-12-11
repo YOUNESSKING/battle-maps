@@ -27,7 +27,7 @@ SR = 48000; OUT = sys.argv[1]
 GG = f"{REPO}/goosegreen/assets/media/sfx"; GM = f"{REPO}/grant/assets/media/sfx/candidates"   # r13: the 3D films' sound sources (ajackson/tools/assemble.py, gm3d/clip/assemble.py)
 import importlib.util as _iu
 _T = json.load(open(f"{M}/audio/timing.json")); _P = _T["paragraphs"]; _key = lambda p: p["tag"].split("|")[0].replace("MAP:", "").replace("ARCHIVE:", "").strip()
-_SC = {"c1": ("c-1", "c-1"), "c2": ("c-2", "c-3"), "c3": ("c-4", "c-6"), "c4": ("c-7", "c-8")}; _idx = {_key(p): i for i, p in enumerate(_P)}; _st = [p["start"] for p in _P] + [_T["duration"]]
+_SC = {"c1": ("c-1", "c-1"), "c2": ("c-2", "c-3"), "n1": ("c-3b", "c-3b"), "c3": ("c-4", "c-6"), "n2": ("c-6b", "c-6b"), "c4": ("c-7", "c-8")}; _idx = {_key(p): i for i, p in enumerate(_P)}; _st = [p["start"] for p in _P] + [_T["duration"]]
 SEGS = []
 for _i, _p in enumerate(_P):
     _nm = next((n for n, (f, l) in _SC.items() if _idx[f] <= _i <= _idx[l]), None)

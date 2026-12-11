@@ -62,6 +62,7 @@ wenv += 1.0 * ramp(fog0, fog1 + 1.0, 1.5, 1.5)          # +6 dB in the fog
 log.append(place("wind", 0.0, DUR, -36, fi=1.2, fo=1.0, env=wenv))
 # boots: Lee's march north (the stakes beat)
 b = wt("c-2", "Lee's march"); log.append(place("boots", b - 0.3, b + 3.4, -31, fi=0.5, fo=1.0))
+h = wt("c-3b", "paraded"); log.append(place("hooves", h - 0.1, wt("c-3b", "Now eleven"), -32, fi=0.7, fo=0.6, off=20.0))
 # hooves: the Union column in the cold open, Buford out of the fog, the charges up the slope (building into the dead cut)
 h = wt("c-1", "And a column"); log.append(place("hooves", h, P["c-1"]["end"] + 0.1, -30, fi=0.8, fo=0.25, off=2.0))
 h = wt("c-3", "Out of it"); log.append(place("hooves", h - 0.2, h + 4.6, -27, fi=0.6, fo=1.2, off=8.0))
@@ -76,17 +77,33 @@ A1 = cut(mix, 0, G0); A2 = cut(mix, R1, C7E); A3 = cut(mix, C7E, DUR)
 A2 = A2 * np.clip((np.arange(len(A2)) / SR - (G1 - 0.05 - R1)) / 0.3, 0, 1)[:, None]   # silent map until the line, then the mix back
 out = np.concatenate([A1, card_audio(G0), A2, card_audio(C7E), fi(A3, 0.45)])
 NEW = len(out) / SR
-out *= np.minimum(1, (NEW - np.arange(len(out)) / SR) / 0.8)[:, None]               # 0.8 s fade-out at the end
+out *= np.minimum(1, (NEW - np.arange(len(out)) / SR) / 1.6)[:, None]               # 1.6 s fade-out at the end
 sf.write("build/film_audio.wav", out, SR, subtype="FLOAT")
 json.dump({"layers": log, "cards": CARDS, "new_duration": round(NEW, 3)}, open("build/assemble_log.json", "w"), indent=1)
+# ---------------------------------------------------------------- picture 0 (round 3): the held map under the Gettysburg ending (no scene there)
+SCN = ["c1", "c2", "n1", "c3", "n2", "c4"]
+END_SC = P["c-9"]["start"]                     # the rendered scenes cover 0 .. here
+def last_frame(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-sseof", "-0.1", "-i", path, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    return Image.frombytes("RGB", (1920, 1080), raw[:1920 * 1080 * 3])
+HOLD = last_frame("renders/c4.mp4"); nH = int(round((DUR - END_SC) * 30)) + 2
+ph = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1920x1080", "-r", "30", "-i", "-", "-c:v", "libx264", "-crf", "14",
+                       "-preset", "fast", "-pix_fmt", "yuv420p", "build/n3_base.mp4"], stdin=subprocess.PIPE)
+for k in range(nH):   # a slow pull-out (float affine: no jitter)
+    z = 1.10 - 0.10 * (k / max(1, nH - 1)); cx, cy = 960, 540
+    ph.stdin.write(HOLD.transform((1920, 1080), Image.AFFINE, (1 / z, 0, cx - cx / z, 0, 1 / z, cy - cy / z), resample=Image.BICUBIC).tobytes())
+ph.stdin.close(); ph.wait()
 # ---------------------------------------------------------------- picture 1: base + archive overlays on the old timeline
-ARCH = [("portrait", P["c-4"]["start"] - 0.2, "hard"), ("headline", P["c-7"]["start"] - 0.2, "dissolve"), ("quote", C7E, "hard_in")]
-ins = ["-i", "renders/c1.mp4", "-i", "renders/c2.mp4", "-i", "renders/c3.mp4", "-i", "renders/c4.mp4"]
-f = ["[0:v][1:v][2:v][3:v]concat=n=4:v=1:a=0,fps=30,format=yuv420p[base]"]; last = "base"
-for i, (nm, t0, mode) in enumerate(ARCH):
+# (name, start, end or None = the clip's length, fade in, fade out)
+B9 = wt("c-9", "it was Buford's") - 0.15; G10 = P["c-10"]["start"] - 0.3; E11 = P["c-11"]["start"] - 0.25
+ARCH = [("portrait", P["c-4"]["start"] - 0.2, None, 0, 0), ("headline", P["c-7"]["start"] - 0.2, None, 0.12, 0.25), ("quote", C7E, None, 0, 0.4),
+        ("gettys", P["c-9"]["start"] - 0.35, B9 + 0.3, 0.3, 0.3), ("buford", B9, G10 + 0.3, 0.3, 0.3), ("gregg", G10, E11 + 0.5, 0.3, 0.5)]
+ins = sum([["-i", f"renders/{s_}.mp4"] for s_ in SCN], []) + ["-i", "build/n3_base.mp4"]; NB = len(SCN) + 1
+f = ["".join(f"[{i}:v]" for i in range(NB)) + f"concat=n={NB}:v=1:a=0,fps=30,format=yuv420p[base]"]; last = "base"
+for i, (nm, t0, t1, fin, fout) in enumerate(ARCH):
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"build/arch/{nm}.mp4"], capture_output=True, text=True).stdout)
-    d = min(d, DUR - t0); ins += ["-i", f"build/arch/{nm}.mp4"]; k = 4 + i
-    fx = {"hard": "", "hard_in": "", "dissolve": f"fade=t=in:st=0:d=0.25:alpha=1,fade=t=out:st={d - 0.25:.3f}:d=0.25:alpha=1,"}[mode]
+    d = min(d, DUR - t0, (t1 - t0) if t1 else 1e9); ins += ["-i", f"build/arch/{nm}.mp4"]; k = NB + i
+    fx = (f"fade=t=in:st=0:d={fin}:alpha=1," if fin else "") + (f"fade=t=out:st={d - fout:.3f}:d={fout}:alpha=1," if fout else "")
     f.append(f"[{k}:v]trim=0:{d:.3f},setpts=PTS-STARTPTS,format=yuva420p,{fx}setpts=PTS+{t0:.3f}/TB[a{i}]")
     f.append(f"[{last}][a{i}]overlay=enable='between(t,{t0:.3f},{t0 + d - 0.001:.3f})':eof_action=pass[v{i}]"); last = f"v{i}"
 f.append(f"[{last}]trim=0:{DUR:.3f}[vout]")
@@ -104,7 +121,7 @@ def zoom_blur(img, z, blur):
     im = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)); w, h = FW / z, FH / z
     im = im.crop((int((FW - w) / 2), int((FH - h) / 2), int((FW + w) / 2), int((FH + h) / 2))).resize((FW, FH), Image.BICUBIC)
     if blur > 0.3:
-        from PIL import ImageFilter; im = im.filter(ImageFilter.GaussianBlur(blur))
+        from PIL import ImageFilter; im = im.filter(ImageFilter.GaussianBlur(float(blur)))
     return np.asarray(im).astype(np.float32) / 255
 def text_layer(txt, sub, a, track, rule, lift):
     L = Image.new("RGBA", (FW, FH), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
@@ -148,7 +165,7 @@ for i, (txt, a, b) in enumerate(CARDS):
 # ---------------------------------------------------------------- picture 3: the splice
 f = ["[0:v]split=3[s1][s2][s3]", f"[s1]trim=0:{G0:.3f},setpts=PTS-STARTPTS[p1]", f"[s2]trim={R1:.3f}:{C7E:.3f},setpts=PTS-STARTPTS[p2]",
      f"[s3]trim={C7E:.3f}:{DUR:.3f},setpts=PTS-STARTPTS[p3]",
-     f"[p1][1:v][p2][2:v][p3]concat=n=5:v=1:a=0,fps=30,format=yuv420p,fade=t=out:st={NEW - 0.8:.3f}:d=0.8[vout]"]
+     f"[p1][1:v][p2][2:v][p3]concat=n=5:v=1:a=0,fps=30,format=yuv420p,fade=t=out:st={NEW - 1.6:.3f}:d=1.6[vout]"]
 run("ffmpeg", "-v", "error", "-y", "-i", "build/base_full.mp4", "-i", "build/cards/card0.mp4", "-i", "build/cards/card1.mp4", "-i", "build/film_audio.wav",
     "-filter_complex", ";".join(f), "-map", "[vout]", "-map", "3:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
     "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", "build/cinetest.mp4")
