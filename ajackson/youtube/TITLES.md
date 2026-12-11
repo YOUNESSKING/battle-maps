@@ -9,9 +9,10 @@
 Other scored: "How the British Lost 2,000 Men in 30 Minutes at New Orleans" 87 (B without the bracket); "...The General Who Crushed the British at New Orleans" 88 (A alt).
 Spacing/typo check: all three titles re-read for missing spaces, apostrophes and bracket spacing: clean.
 
-## Thumbnails (both: word HE DUG., 1280x720 JPG)
-- A MAIN, Back Door recipe: `thumb_A_MAIN_HE_DUG.jpg` (pairs with title A: "He won (after the peace was signed)" + "He dug" = how?).
-- B Test & Compare, Grand Maneuver recipe: `thumb_B_HE_DUG.jpg` ("HE DUG. / THEN THE BRITISH ATTACKED"; pairs with A, B and C).
+## Thumbnails (owner 2026-12-11: v5 had low CTR; new main shows the fight in motion)
+- A MAIN v8, Back Door recipe, dark fight version: `thumb_A_MAIN_WAR_WAS_OVER.jpg` (band "THE WAR WAS OVER."; British charge breaking at the mud wall; built by tools/make_thumb_v6_fight.py; critics round 5: 8 and 7 before the final arrow fixes). Honesty note: the Treaty of Ghent was signed 24 Dec 1814, before the battle (8 Jan 1815), but only took effect 17 Feb 1815; the video says so. Strictly-true alternative with the same image: new_thumbs/thumb_v8_A_alt_fight_PEACE_WAS_SIGNED.jpg (critics rated it lower).
+- B Test & Compare: `thumb_B_HE_DUG.jpg` = the previous main (v5, calm golden aerial, "HE DUG.").
+- The Grand Maneuver navy version (new_thumbs/thumb_v5_B_gm_HE_DUG.jpg) is a spare third option.
 - Sheet with feed-size strip: `thumbs_sheet.jpg`.
 
 ## Claims check (sources: `research/FACT_NOTES_neworleans.md`)
