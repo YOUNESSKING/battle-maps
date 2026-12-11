@@ -35,7 +35,7 @@ for _i, _p in enumerate(_P):
     else: SEGS.append((_st[_i], _st[_i + 1], _nm))
 if os.environ.get("WIN"): _w0, _w1 = map(float, os.environ["WIN"].split("-")); SEGS = [(max(a_, _w0), min(b_, _w1), n_) for a_, b_, n_ in SEGS if b_ > _w0 and a_ < _w1]   # a window (pilot)
 VOICE_F = f"{M}/audio/voice_mix.wav"   # CINETEST: voice A + the quieter second voice (U4)
-CHROME = glob.glob("/root/.cache/hyperframes/chrome/chrome-headless-shell/*/chrome-headless-shell-linux64/chrome-headless-shell")[0]
+CHROME = (glob.glob("/root/.cache/hyperframes/chrome/chrome-headless-shell/*/chrome-headless-shell-linux64/chrome-headless-shell") + ["/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"])[0]   # CINETEST: the pre-installed shell
 rd = lambda p, a=None, s=0, d=None: T.load_ff(p, af=a, start=s, dur=d)
 db = lambda x: 10 ** (x / 20)
 scene_cache = {}

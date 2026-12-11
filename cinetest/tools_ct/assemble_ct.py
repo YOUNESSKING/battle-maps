@@ -22,7 +22,7 @@ run("ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", "../stuart/assets
     f"aresample=48000,aformat=channel_layouts=stereo,atrim=0:{DUR + 4:.2f},asetpts=PTS-STARTPTS,loudnorm=I=-20:TP=-2:LRA=12,volume='{env}':eval=frame,afade=t=out:st={DUR - 1.2:.2f}:d=1.2",
     "-c:a", "pcm_s16le", "audio/music.wav")
 # the locked film mix, then the U8 dip of the whole mix (voice is silent in the gap anyway: the guns' tails and the battle bed go quiet too)
-run("python3", "tools_ct/make_film_audio_ct.py", "build/film_audio_raw.wav")
+if not os.environ.get("PIC_ONLY"): run("python3", "tools_ct/make_film_audio_ct.py", "build/film_audio_raw.wav")   # PIC_ONLY=1: reuse the mix
 dip = f"if(lt(t,{G0 - 0.3}),1,if(lt(t,{G0}),({G0}-t)/0.3,if(lt(t,{G1 - 0.05}),0.0,if(lt(t,{G1 + 0.25}),(t-{G1 - 0.05})/0.3,1))))"
 run("ffmpeg", "-v", "error", "-y", "-i", "build/film_audio_raw.wav", "-af", f"volume='{dip}':eval=frame,afade=t=out:st={DUR - 0.8:.2f}:d=0.8", "-c:a", "pcm_s16le", "build/film_audio.wav")
 # picture
