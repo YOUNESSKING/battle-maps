@@ -22,7 +22,10 @@ Object.entries(CAMP).forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech
 const STU = BANNER("stuart", "Jeb Stuart", "sc", "hq", 0, { side: "up" }); NOW0(STU);
 const RW = { b1: [1576, 514, "cavalry"], b2: [1712, 498, "cavalry"], bi: [1606, 484, "infantry"] };
 Object.entries(RW).forEach(([id, [x, y, ty]]) => UNIT(id, "british", [x, y], ty, { ech: "X", name: id === "b1" ? "BUFORD" : undefined, nameAt: 0 }));
-const CH = CHIP(0, END + 1, [[0, "DAWN", "4:45 AM"], [T_DAY + 0.1, "THE DAY BEFORE", "8 JUNE"], [T_NOW + 0.2, "UNION FORCE", "11,000"]]); NOW0(CH);
+// round 3 (critic): one clock at a time: the plaque itself goes back to 8 June for the flash-back (the chip carries only the number later)
+const CH = CHIP(0, END + 1, [[0, "DAWN", "4:45 AM"], [T_DAY + 0.1, "THE DAY BEFORE", "GRAND REVIEW"], [T_NOW + 0.2, "UNION FORCE", "11,000"]]); NOW0(CH);
+BW.time(T_DAY + 0.1, { header: "8 JUNE 1863", label: "The day before" });
+BW.time(T_NOW + 0.1, { hands: "04:45", header: "9 JUNE 1863", label: "Dawn" });
 SFX("tick", T_DAY + 0.12); SFX("tick", T_NOW + 0.22);
 // the flash-back: a sepia wash over the whole frame; Buford's wing is not over the river yet
 const SEP = scr0(`<div style="width:1920px;height:1080px;background:radial-gradient(ellipse at 50% 50%,rgba(150,112,62,.30),rgba(70,48,22,.55));mix-blend-mode:multiply"></div>`,

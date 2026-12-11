@@ -1,7 +1,7 @@
 {
  "voice": "am_michael",
  "speed": 1.0,
- "duration": 114.73,
+ "duration": 119.78,
  "paragraphs": [
   {
    "section": "COLD OPEN",
@@ -55,55 +55,55 @@
    "section": "MOVE 3",
    "tag": "MAP: c-6 | U8 reveal after one second of silence: blue hatching of the hill, the light on Fleetwood; tracker III fills",
    "start": 65.82,
-   "end": 67.29,
+   "end": 67.5,
    "text": "Stuart held the hill.",
    "voice": "am_michael"
   },
   {
    "section": "MOVE 3",
    "tag": "MAP: c-6b | R3: chip 9 JUNE 1863 / 14 HOURS; the camera pulls wide over the field; card THE LARGEST CAVALRY BATTLE OF THE WAR on its words; casualty card UNION ~900 / CONFEDERATE ~500; then the camera travels south-west to Culpeper: Lee's infantry, never found (ring + pulse, pays off the stakes line); back to the hill",
-   "start": 67.89,
-   "end": 84.87,
+   "start": 68.1,
+   "end": 85.08,
    "text": "Fourteen hours of fighting. The largest cavalry battle of the war. About nine hundred Union casualties, about five hundred of Stuart's. And the Union commander, Alfred Pleasonton, rode back across the river without ever finding Lee's infantry.",
    "voice": "am_michael"
   },
   {
    "section": "MOVE 3",
    "tag": "MAP: c-7 | U2 headline card (designed, no masthead, as headline_ride): JUNE 1863 / STUART'S CAVALRY / SURPRISED ON THE RAPPAHANNOCK, camera push-in; then the map pulls out wide",
-   "start": 85.47,
-   "end": 91.93,
+   "start": 85.68,
+   "end": 92.15,
    "text": "The Richmond papers mocked him anyway. But his own adjutant later wrote what that day had really done.",
    "voice": "am_michael"
   },
   {
    "section": "MOVE 3",
    "tag": "MAP: c-8 | U4 second voice, quieter, over the parchment page with a typed caption MAJ. HENRY B. McCLELLAN \u00b7 STUART'S ADJUTANT \u00b7 1885; VOICE 2",
-   "start": 92.53,
-   "end": 94.03,
+   "start": 92.75,
+   "end": 94.41,
    "text": "It made the Federal cavalry.",
    "voice": "am_fenrir"
   },
   {
    "section": "MOVE 3",
    "tag": "MAP: c-9 | R3 archive (no Gettysburg on this map): O'Sullivan's view of Gettysburg, July 1863, in the projector frame (typed GETTYSBURG \u00b7 1 JULY 1863), then Buford's portrait (typed BRIG. GEN. JOHN BUFORD)",
-   "start": 95.03,
-   "end": 102.09,
+   "start": 95.41,
+   "end": 102.47,
    "text": "Three weeks later, at Gettysburg, it was Buford's troopers who held the ground west of the town on the first morning.",
    "voice": "am_michael"
   },
   {
    "section": "MOVE 3",
    "tag": "MAP: c-10 | R3 archive: David McM. Gregg's portrait (typed BRIG. GEN. DAVID McM. GREGG / EAST CAVALRY FIELD \u00b7 3 JULY 1863)",
-   "start": 102.69,
-   "end": 108.3,
-   "text": "And on the third day, east of the town, Gregg's horsemen met Stuart again, and threw him back.",
+   "start": 103.07,
+   "end": 112.01,
+   "text": "And on the third day, east of the town, David Gregg, who had led that second column at Brandy Station, met Stuart again, and threw him back.",
    "voice": "am_michael"
   },
   {
    "section": "MOVE 3",
    "tag": "MAP: c-11 | R3 end: the held map of Fleetwood Hill, slow pull-out, fade to black",
-   "start": 109.2,
-   "end": 112.53,
+   "start": 112.91,
+   "end": 116.58,
    "text": "The Union cavalry had learned it could stand up to him.",
    "voice": "am_michael"
   }

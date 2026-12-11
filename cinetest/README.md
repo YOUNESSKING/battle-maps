@@ -2,7 +2,7 @@
 
 Made 2026-12-11 from the playbook (https://claude.ai/artifact/NK4A34sqWesrj2UTP9SsZY, section "Cinematic upgrades that keep your map look"
 + "Breaking down the Netflix series"). Topic: Jeb Stuart at Brandy Station, 9 June 1863 (move 3 of Stuart #25: same map, same facts,
-`stuart/research/FACT_NOTES.md`), so the only thing that changes is the cinematic layer. Output: `build/cinetest.mp4` (1080p30, -14 LUFS, ~67 s with the two black cards).
+`stuart/research/FACT_NOTES.md`), so the only thing that changes is the cinematic layer. Output: `build/cinetest.mp4` (1080p30, -14 LUFS, 1:59 since round 3).
 
 **Look:** unchanged Style W borrow look lock v2 (r22): `kit/build_scene.py ... --borrow`, LOOK LOCK OK on every scene, pocket-watch
 plaque + THE ARMIES key, the locked film mix (`stuart/tools/make_film_audio.py`, SOUND LOCK OK), voice A (Chatterbox VC of Kokoro am_michael).
@@ -27,6 +27,35 @@ Nothing in STYLE_LOCK.md or the lock files was edited. All new things are in thi
 Kept from the locked "Frontlines" look: 3D-depth photos in the projector frame, the headline card, archive only after the hook.
 New in this test from the series: a real participant's voice between narration beats (U4), the drop to ground level / time of day (U6),
 crisis-first structure (U5), silence before the reveal (U8), short plain narration lines.
+
+## Round 3: two minutes + professional title cards (owner, 2026-12-11, voice call)
+Owner on round 2: "too cheap ... you just cut to black ... make it more professional", have independent critics check it, "make this two minutes".
+- **Title cards v2** (`assemble_ct.py` make_card): no bare cut. The last frame holds, pushes in 4.5 %, desaturates, softens and sinks to ~10 %
+  brightness; the sound fades out over 0.55 s into total silence (measured -240 dB); the title rises between two gold hairlines that draw out
+  from the centre, with a small gold date line (9 JUNE 1863 · FLEETWOOD HILL / 1885); then the dark dissolves up into the next shot as the
+  sound returns. 2.6 s each.
+- **Two minutes (1:59)**, three new beats, facts from `stuart/research/FACT_NOTES.md` + `FACTS_B.md`:
+  - c-3b (`scenes-src/n1.js`): the 8 June review for Lee (sepia flash-back, cavalry column past Lee's banner), then 11,000 Union "horse and foot"
+    across both fords with orders to "disperse and destroy"; ends wide on Stuart's banner = the scale cut into the portrait.
+  - c-6b (`n2.js`): 14 HOURS chip, THE LARGEST CAVALRY BATTLE OF THE WAR card, casualty card UNION ABOUT 900 / CONFEDERATE ABOUT 500,
+    Pleasonton's banner, then Culpeper: Lee's infantry, never found (pays off the stakes line).
+  - c-9..c-11 (archive, `tools_ct/ct_archive_r3.py`): O'Sullivan's Gettysburg, July 1863; Buford and David McM. Gregg (Brady glass negatives,
+    LoC, no known restrictions; depth + parallax + projector frame + typed captions); last line over the held map, slow pull-out, fade.
+- **Two independent critics** (picture/edit, story/sound) scored the first round-3 cut 5/10 each. Fixed after them:
+  map flash between Buford and Gregg (archive clips now hold their last frame), the flash-back plaque (now 8 JUNE 1863 / The day before),
+  LATE MORNING shown twice (chip dropped), the HOURS counter now reaches 14 before the card, the cards keep the map visible (~35 %, not black)
+  with a text shadow and a bigger date line, the end hold without the McClellan tag and with a visible pull-out, an audible second music layer
+  (~13 dB under the voice, ducked <= 6 dB; the locked mix itself unchanged, SOUND LOCK OK), the quote 4 dB louder and less filtered, the payoff
+  lines read slower, an aftermath bed under c-6b, Gregg introduced in c-10 ("who had led that second column at Brandy Station"), division
+  captions instead of dates on the portraits.
+  Not changed (owner decisions / locked): the hard cut to Stuart's face (owner's technique 2); both silent cards (owner's technique 3, though
+  critic B wants only one); the c2 night darkening, the designed headline card and the locked mix's effects ducking (round 1 / locks); the
+  c-2 stakes line "found out before it began" (critic B: an inference, not in FACT_NOTES).
+  New facts used (not in FACT_NOTES yet): the 8 June review before Lee (`stuart/research/FACTS_B.md`), McClellan's exact line (1885 book; verify
+  wording), Buford's division holding west of Gettysburg on 1 July and Gregg's 2nd Division turning Stuart back on 3 July (NPS; Custer #23 notes).
+
+- Old renders reused: the new paragraphs sit between the old scene windows with the same gaps, and Kokoro gives the old paragraphs the same
+  length (±0.01 s), so c1-c4 were not re-rendered (only c3 for the plaque).
 
 ## Round 2: the four Frontlines-trailer techniques (owner, 2026-12-11)
 New film times (the two cards push everything after them later).
@@ -56,9 +85,10 @@ Licensing: the Epidemic Sound files (`assets_ct/sfx_es/`, gitignored, not commit
 cd tts && python3 ../cinetest/tools_ct/narrate_ct.py                                   # voice.wav + quote.wav + timing.json
 /home/user/cb-venv/bin/python tts/convert_voice.py cinetest/audio/voice.wav tts/voices/test_A_chatterbox.mp3 cinetest/audio/voice_owner.wav
 python3 tools_ct/make_masks_brandy.py brandy   # the brandy water/land/swamp masks (gitignored in stuart/assets)
-bash tools_ct/build_ct.sh c1 c-1 c-1; ... c2 c-2 c-3; c3 c-4 c-6; c4 c-7 c-8
-bash tools_ct/render_ct.sh c1 c2 c3 c4        # local SwiftShader
+bash tools_ct/build_ct.sh c1 c-1 c-1; ... c2 c-2 c-3; n1 c-3b c-3b; c3 c-4 c-6; n2 c-6b c-6b; c4 c-7 c-8
+bash tools_ct/render_ct.sh c1 c2 n1 c3 n2 c4        # local SwiftShader
 python3 tools_ct/ct_archive.py                # build/arch/*.mp4
+python3 tools_ct/ct_archive_r3.py             # the Gettysburg ending clips
 python3 tools_ct/assemble_ct.py               # build/cinetest.mp4
 ```
 Needs: `stuart/assets/brandy_land.png` (`stuart/tools/make_land.py brandy`), `stuart/assets/brandy_m_{water,land,swamp}.png`,

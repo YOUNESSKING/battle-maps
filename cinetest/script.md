@@ -36,6 +36,6 @@ Gap rules for the narration: 0.6 s between paragraphs, except 1.6 s before c-6 (
 
 [MAP: c-9 | R3 archive (no Gettysburg on this map): O'Sullivan's view of Gettysburg, July 1863, in the projector frame (typed GETTYSBURG · 1 JULY 1863), then Buford's portrait (typed BRIG. GEN. JOHN BUFORD)] Three weeks later, at Gettysburg, it was Buford's troopers who held the ground west of the town on the first morning.
 
-[MAP: c-10 | R3 archive: David McM. Gregg's portrait (typed BRIG. GEN. DAVID McM. GREGG / EAST CAVALRY FIELD · 3 JULY 1863)] And on the third day, east of the town, Gregg's horsemen met Stuart again, and threw him back.
+[MAP: c-10 | R3 archive: David McM. Gregg's portrait (typed BRIG. GEN. DAVID McM. GREGG / EAST CAVALRY FIELD · 3 JULY 1863)] And on the third day, east of the town, David Gregg, who had led that second column at Brandy Station, met Stuart again, and threw him back.
 
 [MAP: c-11 | R3 end: the held map of Fleetwood Hill, slow pull-out, fade to black] The Union cavalry had learned it could stand up to him.

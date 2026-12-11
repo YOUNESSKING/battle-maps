@@ -14,9 +14,9 @@ SHOTS = {
   "gettys": ({"photo": f"{M}/archive_gettysburg_town_cemhill.jpg", "move": "left", "focus": [0.5, 0.5], "trim": 0.03, "depth": True, "frame": True},
              ["GETTYSBURG", "JULY 1863"], False),
   "buford": ({"photo": f"{R}/assets_ct/arch_buford.jpg", "move": "in", "focus": [0.42, 0.33], "trim": [0.05, 0.08, 0.05, 0.05], "parallax": True, "depth": True, "frame": True},
-             ["BRIG. GEN. JOHN BUFORD", "GETTYSBURG · 1 JULY 1863"], True),
+             ["BRIG. GEN. JOHN BUFORD", "1ST CAVALRY DIVISION"], True),
   "gregg": ({"photo": f"{R}/assets_ct/arch_dgregg_tight.jpg", "move": "in", "focus": [0.55, 0.42], "trim": 0.0, "parallax": True, "depth": True, "frame": True},
-            ["BRIG. GEN. DAVID McM. GREGG", "EAST CAVALRY FIELD · 3 JULY 1863"], True)}
+            ["BRIG. GEN. DAVID McM. GREGG", "2ND CAVALRY DIVISION"], True)}
 for nm, (sh, cap, light) in SHOTS.items():
     if nm not in ONLY: continue
     raw = f"{OUT}/{nm}_raw.mp4"; A.photo_shot(sh, WIN_R3[nm], raw, W, H, ENC)

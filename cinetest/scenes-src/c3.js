@@ -45,9 +45,11 @@ VFRONT([J.cL, J.cH, J.cJ], [1490, 512], V0, { seed: 331, shake: ["bi", "b1"], sp
 BW.hit("b1", V0 + 0.4, { from: J.cH, at: RL.b1, loss: 0.08, marks: 2, until: END });
 march("hq", [CAMP.hq, [1368, 672], [1365, 640]], T_STOP + 0.3, 1.6, { trail: false, dustSize: 18, dustOp: 0.4 });
 // U7: the chip says LATE MORNING (no clock time: the sources give only "late in the morning")
-const CH = CHIP(T_LATE + 0.15, END + 1, [[T_LATE + 0.15, "9 JUNE 1863", "LATE MORNING"], [T_HOURS, "HOURS OF FIGHTING", "1"],
-  ...[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map((h, i) => [T_HOURS + 0.25 + i * 0.13, "HOURS OF FIGHTING", String(h)])]);
-SFX("tick", T_HOURS + 0.02); SFX("tick", T_HOURS + 0.25 + 12 * 0.13);
+// round 3 (critic): no LATE MORNING twice (the plaque says it); the counter ticks 1 -> 14 over "again and again, for hours" and lands before the card
+const HSTEP = (E5 - 0.15 - T_AGAIN) / 13;
+const CH = CHIP(T_AGAIN, END + 1, [[T_AGAIN, "HOURS OF FIGHTING", "1"],
+  ...[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map((h, i) => [T_AGAIN + (i + 1) * HSTEP, "HOURS OF FIGHTING", String(h)])]);
+SFX("tick", T_AGAIN + 0.02); SFX("tick", E5 - 0.13);
 // "a second Union column appeared behind him": Gregg's column up the Kelly's Ford road to the station (from off frame)
 const KR = GD.bake.roads.find((r) => r.id === "kelly").paths[0].slice().reverse();
 const CUM = KR.reduce((a, p, i) => (a.push(i ? a[i - 1] + Math.hypot(p[0] - KR[i - 1][0], p[1] - KR[i - 1][1]) : 0), a), []);
