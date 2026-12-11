@@ -1,7 +1,7 @@
 {
  "voice": "am_michael",
  "speed": 1.0,
- "duration": 64.17,
+ "duration": 119.78,
  "paragraphs": [
   {
    "section": "COLD OPEN",
@@ -29,43 +29,83 @@
   },
   {
    "section": "MOVE 3",
-   "tag": "MAP: c-4 | U3 depth portrait of Stuart (LoC photograph, cut-out face over the moving background, rim light, typed caption) on \"Jeb Stuart had been caught by surprise\"; then the map: blue line at St. James Church stops Buford (volleys); U7 chip LATE MORNING; Gregg's red column behind him at Brandy Station; Fleetwood Hill ring; the single gun box",
+   "tag": "MAP: c-3b | R3 (two-minute version) flash-back, sepia wash: Lee's banner at Inlet Station, Stuart's cavalry column parades past it (chip 8 JUNE 1863 / THE DAY BEFORE); then the wash lifts, wide: Buford's wing over Beverly's Ford and Gregg's column at Kelly's Ford (chip UNION FORCE / 11,000, horse and foot); two red arrows close on Stuart's banner on \"disperse and destroy\"; ends wide with Stuart's banner small (the scale cut to the portrait)",
    "start": 29.2,
-   "end": 43.03,
+   "end": 41.87,
+   "text": "The day before, Stuart had paraded his cavalry past General Lee. Now eleven thousand Union soldiers, horse and foot, were across the river, with orders to disperse and destroy him.",
+   "voice": "am_michael"
+  },
+  {
+   "section": "MOVE 3",
+   "tag": "MAP: c-4 | U3 depth portrait of Stuart (LoC photograph, cut-out face over the moving background, rim light, typed caption) on \"Jeb Stuart had been caught by surprise\"; then the map: blue line at St. James Church stops Buford (volleys); U7 chip LATE MORNING; Gregg's red column behind him at Brandy Station; Fleetwood Hill ring; the single gun box",
+   "start": 42.47,
+   "end": 56.3,
    "text": "Jeb Stuart had been caught by surprise. He stopped Buford at Saint James Church. Then, late in the morning, a second Union column appeared behind him. On Fleetwood Hill, his headquarters, stood a single gun.",
    "voice": "am_michael"
   },
   {
    "section": "MOVE 3",
    "tag": "MAP: c-5 | the gun fires (cannon); Stuart's brigades gallop back to the hill and charge up the slope, back and forth; U7 counter chip HOURS OF FIGHTING ticks 1 -> 14 on \"for hours\"; U8: music and effects drop to silence at the end",
-   "start": 43.63,
-   "end": 50.94,
+   "start": 56.9,
+   "end": 64.22,
    "text": "It fired what it had. Stuart's brigades galloped back and charged up the slope, again and again, for hours.",
    "voice": "am_michael"
   },
   {
    "section": "MOVE 3",
    "tag": "MAP: c-6 | U8 reveal after one second of silence: blue hatching of the hill, the light on Fleetwood; tracker III fills",
-   "start": 52.54,
-   "end": 54.02,
+   "start": 65.82,
+   "end": 67.5,
    "text": "Stuart held the hill.",
    "voice": "am_michael"
   },
   {
    "section": "MOVE 3",
+   "tag": "MAP: c-6b | R3: chip 9 JUNE 1863 / 14 HOURS; the camera pulls wide over the field; card THE LARGEST CAVALRY BATTLE OF THE WAR on its words; casualty card UNION ~900 / CONFEDERATE ~500; then the camera travels south-west to Culpeper: Lee's infantry, never found (ring + pulse, pays off the stakes line); back to the hill",
+   "start": 68.1,
+   "end": 85.08,
+   "text": "Fourteen hours of fighting. The largest cavalry battle of the war. About nine hundred Union casualties, about five hundred of Stuart's. And the Union commander, Alfred Pleasonton, rode back across the river without ever finding Lee's infantry.",
+   "voice": "am_michael"
+  },
+  {
+   "section": "MOVE 3",
    "tag": "MAP: c-7 | U2 headline card (designed, no masthead, as headline_ride): JUNE 1863 / STUART'S CAVALRY / SURPRISED ON THE RAPPAHANNOCK, camera push-in; then the map pulls out wide",
-   "start": 54.62,
-   "end": 61.08,
+   "start": 85.68,
+   "end": 92.15,
    "text": "The Richmond papers mocked him anyway. But his own adjutant later wrote what that day had really done.",
    "voice": "am_michael"
   },
   {
    "section": "MOVE 3",
    "tag": "MAP: c-8 | U4 second voice, quieter, over the parchment page with a typed caption MAJ. HENRY B. McCLELLAN \u00b7 STUART'S ADJUTANT \u00b7 1885; VOICE 2",
-   "start": 61.68,
-   "end": 63.17,
+   "start": 92.75,
+   "end": 94.41,
    "text": "It made the Federal cavalry.",
    "voice": "am_fenrir"
+  },
+  {
+   "section": "MOVE 3",
+   "tag": "MAP: c-9 | R3 archive (no Gettysburg on this map): O'Sullivan's view of Gettysburg, July 1863, in the projector frame (typed GETTYSBURG \u00b7 1 JULY 1863), then Buford's portrait (typed BRIG. GEN. JOHN BUFORD)",
+   "start": 95.41,
+   "end": 102.47,
+   "text": "Three weeks later, at Gettysburg, it was Buford's troopers who held the ground west of the town on the first morning.",
+   "voice": "am_michael"
+  },
+  {
+   "section": "MOVE 3",
+   "tag": "MAP: c-10 | R3 archive: David McM. Gregg's portrait (typed BRIG. GEN. DAVID McM. GREGG / EAST CAVALRY FIELD \u00b7 3 JULY 1863)",
+   "start": 103.07,
+   "end": 112.01,
+   "text": "And on the third day, east of the town, David Gregg, who had led that second column at Brandy Station, met Stuart again, and threw him back.",
+   "voice": "am_michael"
+  },
+  {
+   "section": "MOVE 3",
+   "tag": "MAP: c-11 | R3 end: the held map of Fleetwood Hill, slow pull-out, fade to black",
+   "start": 112.91,
+   "end": 116.58,
+   "text": "The Union cavalry had learned it could stand up to him.",
+   "voice": "am_michael"
   }
  ]
 }
