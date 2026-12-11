@@ -21,6 +21,9 @@ BW.time(0, { hands: "04:45", header: "9 JUNE 1863", label: "Dawn" });
   [pc, w].filter(Boolean).forEach((el) => NOW0(el)); } }
 BW.time(T_LATE + 0.1, { header: "9 JUNE 1863", label: "Late morning" }); SFX("tick", T_LATE + 0.2);
 LIGHT("day", T_THEN, 3.0);
+// T3 (owner test 2026-12-11): the "BY EVENING" black card covers E5..; the plaque and the light turn to evening under it (silent: no tick)
+BW.time(E5 + 0.08, { header: "9 JUNE 1863", label: "Evening" });
+LIGHT("afternoon", E5 + 0.08, 0.7, 0.3);
 BW.legend(0, END + 1, ARMIES); NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
 // frame 0 = c2's end: the camps, Stuart's banner at Fleetwood, Buford's wing in the camps
 const CAMP = { cL: [1390, 520], cJ: [1520, 548], cH: [1300, 690], hq: [1372, 700] };

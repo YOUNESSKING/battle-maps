@@ -2,7 +2,7 @@
 
 Made 2026-12-11 from the playbook (https://claude.ai/artifact/NK4A34sqWesrj2UTP9SsZY, section "Cinematic upgrades that keep your map look"
 + "Breaking down the Netflix series"). Topic: Jeb Stuart at Brandy Station, 9 June 1863 (move 3 of Stuart #25: same map, same facts,
-`stuart/research/FACT_NOTES.md`), so the only thing that changes is the cinematic layer. Output: `build/cinetest.mp4` (1080p30, -14 LUFS, ~64 s).
+`stuart/research/FACT_NOTES.md`), so the only thing that changes is the cinematic layer. Output: `build/cinetest.mp4` (1080p30, -14 LUFS, ~67 s with the two black cards).
 
 **Look:** unchanged Style W borrow look lock v2 (r22): `kit/build_scene.py ... --borrow`, LOOK LOCK OK on every scene, pocket-watch
 plaque + THE ARMIES key, the locked film mix (`stuart/tools/make_film_audio.py`, SOUND LOCK OK), voice A (Chatterbox VC of Kokoro am_michael).
@@ -28,6 +28,19 @@ Kept from the locked "Frontlines" look: 3D-depth photos in the projector frame, 
 New in this test from the series: a real participant's voice between narration beats (U4), the drop to ground level / time of day (U6),
 crisis-first structure (U5), silence before the reveal (U8), short plain narration lines.
 
+## Round 2: the four Frontlines-trailer techniques (owner, 2026-12-11)
+New film times (the two cards push everything after them later).
+
+| # | Technique | In the test | Code |
+|---|---|---|---|
+| T1 | Real voices (public-domain veteran / oral-history audio + subtitles) | **NOT DONE, owner decision.** No recording of anyone from Brandy Station is known. Nearest public-domain option: Civil War veterans filmed at the 1938 Gettysburg reunion (Universal Newsreel, National Archives, public domain): different battle, recorded 75 years later, and it needs archive.org / catalog.archives.gov allowed in the network. Library of Congress search found nothing usable. | - |
+| T2 | Change of scale | 0:29.0: hard cut (no dissolve, both ends) from the wide map, Stuart's banner tiny in the middle, to a tight crop of his face (head and beard fill the frame) on "Jeb Stuart" | `assets_ct/arch_stuart_tight.jpg`, `ct_archive.py`, `assemble_ct.py` ARCH "hard" |
+| T3 | Silent black cards | 0:51.0-0:53.0 "BY EVENING" before "Stuart held the hill." (the plaque turns to Evening under the card); 1:02.2-1:04.2 "TWENTY-TWO YEARS LATER" before the 1885 quote, then a hard cut into the quote. White Cinzel on pure black, **digital silence** on both (measured -240 dB); spliced into the timeline in the assembly, so no re-narration | `assemble_ct.py` CARDS, `c3.js` (plaque) |
+| T4 | Sound under the narration | distant guns = the locked cand5 battle bed (already in the film mix); NEW licensed Epidemic Sound layers: wind under the whole film (-36 dB, +6 dB in the fog), boots on "Lee's march north" (-31 dB), hooves on the Union column (cold open), on Buford out of the fog and under the charges (building, -25 dB); all distance-filtered. Music builds +9 dB from "Jeb Stuart" to the end of the charges, then **cuts dead** into the first card | `assemble_ct.py` |
+
+T3 vs STYLE_LOCK 1c: the cards are text the narrator does not say. "BY EVENING" and "TWENTY-TWO YEARS LATER" are both true (Pleasonton withdrew late in the day; McClellan's book is 1885), but they break "nothing on screen before the narrator says it": a test, not a rule change.
+Licensing: the Epidemic Sound files (`assets_ct/sfx_es/`, gitignored, not committed) are downloaded through the channel's Epidemic Sound connection; the CDN host `audiocdn.epidemicsound.com` was added to the "battle-maps" environment.
+
 ## Things to decide (rule conflicts and open points)
 1. **Tilt (U6a):** the owner switched BW.tilt off on 2026-12-02 because it softens the frame. It is used here only for the 7 s cold open, as the test of the idea.
 2. **Cold open without a plaque:** STYLE_LOCK 1c says the date plate never disappears, and also that nothing is on screen before it is spoken. The cold open is a flash-forward with no date spoken, so it has no plaque; it appears with "1863" on the title.
@@ -36,7 +49,7 @@ crisis-first structure (U5), silence before the reveal (U8), short plain narrati
    *The Life and Campaigns of Major-General J. E. B. Stuart* (1885). FACT_NOTES has it only as a paraphrase ("confessedly inferior"): **verify the exact wording against the 1885 text before using it in an episode.**
 5. **Headline card:** a designed summary card (no real masthead or invented quote), the same kind as Stuart's `headline_ride.jpg`.
 6. **Archive grade:** the locked projector frame keeps its teal-orange grade; the playbook's "avoid" list names teal-and-orange for the whole video, which this test does not do.
-7. **Length:** 64 s (one minute of narration + the cold-open black).
+7. **Length:** 67 s (one minute of narration + the cold-open black + the two 2 s cards).
 
 ## Rebuild
 ```
@@ -53,4 +66,4 @@ Needs: `stuart/assets/brandy_land.png` (`stuart/tools/make_land.py brandy`), `st
 Network: the personal environment "battle-maps" (Hugging Face + PyTorch hosts) for voice A and the depth model.
 
 ## Cost
-No paid API or generation credits were used: Kokoro, Chatterbox, Depth Anything and rembg run locally; rendering was local (no RunPod).
+No paid API or generation credits were used (round 2: three sound effects through the existing Epidemic Sound connection; the download tool showed no charge): Kokoro, Chatterbox, Depth Anything and rembg run locally; rendering was local (no RunPod).

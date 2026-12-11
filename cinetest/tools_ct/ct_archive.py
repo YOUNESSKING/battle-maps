@@ -67,7 +67,7 @@ def caption_layer(fr, t, lines, sizes, x, y, band=True):
 WIN_T = [99]
 
 # ---------------------------------------------------------------- U3 portrait (cut-out face over its own background + depth, projector frame)
-sh = {"photo": f"{R}/assets_ct/arch_stuart_1863.jpg", "move": "in", "focus": [0.5, 0.33], "parallax": True, "depth": True, "frame": True}
+sh = {"photo": f"{R}/assets_ct/arch_stuart_tight.jpg", "move": "in", "focus": [0.5, 0.42], "parallax": True, "depth": True, "frame": True}
 raw = f"{OUT}/portrait_raw.mp4"; A.photo_shot(sh, WIN["portrait"], raw, W, H, ENC)
 post(raw, f"{OUT}/portrait.mp4", lambda fr, t: caption_layer(side_light(fr), t, ["J. E. B. STUART", "BRANDY STATION · 9 JUNE 1863"], [44, 28], 250, 820))
 

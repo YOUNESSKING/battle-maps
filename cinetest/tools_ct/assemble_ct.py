@@ -1,41 +1,109 @@
-"""Cinetest assembly: renders/c1..c4.mp4 (contiguous on the voice timeline) + the archive clips over them + the locked film mix.
+"""Cinetest assembly v2 (+ the four Frontlines-trailer techniques, owner test 2026-12-11):
   1. audio/voice_mix.wav = voice A (voice_owner.wav) + U4 second voice (quote.wav: -5 dB, band-limited, a small room)
-  2. audio/music.wav    = "Long Note Two" (the move-3 track of the locked bed), -20 LUFS; U8 bridge: silent in the cold open, swells in under
-                          the black; U8 silence: out before "Stuart held the hill", back after it
-  3. build/film_audio.wav = tools_ct/make_film_audio_ct.py (the locked stuart/r22 mix), then U8: the whole mix dips to silence over the gap
-  4. picture: concat + archive overlays (0.25 s dissolves) + a 0.8 s fade to black at the end -> build/cinetest.mp4 (1080p30, -14 LUFS)
-usage (from cinetest/): python3 tools_ct/assemble_ct.py"""
+  2. audio/music.wav    = "Long Note Two" (the move-3 track of the locked bed), -20 LUFS, silent in the cold open, swells in under the
+                          black; T4: BUILDS (+9 dB) from "Jeb Stuart" to the end of the charges, then CUTS DEAD into the first black card
+  3. build/film_audio_raw.wav = tools_ct/make_film_audio_ct.py (the locked stuart/r22 mix) + T4 sound under the narration (licensed Epidemic
+                          Sound wind, boots, hooves; distant guns = the locked cand5 battle bed already in the mix)
+  4. picture: concat c1..c4 + archive overlays; T2: hard cut from the wide map to the tight Stuart portrait (no dissolve, both ends)
+  5. T3 silent black cards spliced into the timeline (picture AND sound): "BY EVENING" before "Stuart held the hill." and
+     "TWENTY-TWO YEARS LATER" before the adjutant's quote; total digital silence on each card, hard cut back in on the reveal
+usage (from cinetest/): python3 tools_ct/assemble_ct.py   (PIC_ONLY=1 reuses build/film_audio_raw.wav)"""
 import json, os, subprocess
+import numpy as np, soundfile as sf
+from PIL import Image, ImageDraw, ImageFont
 R = "/home/user/battle-maps/cinetest"; os.chdir(R)
 T = json.load(open("audio/timing.json")); P = {p["tag"].split("|")[0].replace("MAP:", "").strip(): p for p in T["paragraphs"]}
-DUR = T["duration"]
+DUR, SR = T["duration"], 48000
 run = lambda *a: subprocess.run(list(a), check=True)
-# voice
+def wt(key, phrase):   # word time by character position inside the paragraph (as the kit's at())
+    p = P[key]; i = p["text"].index(phrase); return p["start"] + (p["end"] - p["start"]) * i / len(p["text"])
+G0 = P["c-5"]["end"] + 0.05            # card A goes in here (hard cut of everything)
+R1 = P["c-6"]["start"] - 0.6           # ...and the picture comes back here: 0.6 s of silent map before "Stuart held the hill."
+C7E = P["c-7"]["end"] + 0.05           # card B goes in here; after it, hard cut into the quote
+CARD = 2.0
+B0 = P["c-4"]["start"]                 # the music build starts on "Jeb Stuart"
+CARDS = [("BY EVENING", G0, R1), ("TWENTY-TWO YEARS LATER", C7E, C7E)]   # (text, cut out at, come back at) on the old timeline
+# ---------------------------------------------------------------- voice
 run("ffmpeg", "-v", "error", "-y", "-i", "audio/voice_owner.wav", "-i", "audio/quote.wav", "-filter_complex",
     "[1:a]highpass=f=140,lowpass=f=5200,aecho=0.8:0.5:38:0.18,volume=-5dB[q];[0:a][q]amix=inputs=2:normalize=0,aresample=48000[o]", "-map", "[o]", "audio/voice_mix.wav")
-# music (bridge + silence)
-G0, G1 = P["c-5"]["end"] + 0.05, P["c-6"]["start"]          # U8 gap
-C1E = P["c-1"]["end"] + 0.15                                  # the cold open's last word: music swells in under the black
+# ---------------------------------------------------------------- music: swell in after the cold open, build, dead cut at G0, back after the line
+G1 = P["c-6"]["start"]; C1E = P["c-1"]["end"] + 0.15
 env = (f"if(lt(t,{C1E}),0,if(lt(t,{C1E + 1.8}),(t-{C1E})/1.8,1))"
-       f"*if(lt(t,{G0 - 0.35}),1,if(lt(t,{G0}),({G0}-t)/0.35,if(lt(t,{G1 + 0.1}),0,if(lt(t,{G1 + 1.6}),(t-{G1 + 0.1})/1.5,1))))")
+       f"*if(lt(t,{B0}),1,if(lt(t,{G0}),1+1.8*(t-{B0})/{G0 - B0:.3f},if(lt(t,{G1 + 0.1}),0,if(lt(t,{G1 + 1.6}),(t-{G1 + 0.1})/1.5,1))))")
 run("ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", "../stuart/assets/media/music_src_long-note-two.mp3", "-af",
     f"aresample=48000,aformat=channel_layouts=stereo,atrim=0:{DUR + 4:.2f},asetpts=PTS-STARTPTS,loudnorm=I=-20:TP=-2:LRA=12,volume='{env}':eval=frame,afade=t=out:st={DUR - 1.2:.2f}:d=1.2",
-    "-c:a", "pcm_s16le", "audio/music.wav")
-# the locked film mix, then the U8 dip of the whole mix (voice is silent in the gap anyway: the guns' tails and the battle bed go quiet too)
-if not os.environ.get("PIC_ONLY"): run("python3", "tools_ct/make_film_audio_ct.py", "build/film_audio_raw.wav")   # PIC_ONLY=1: reuse the mix
-dip = f"if(lt(t,{G0 - 0.3}),1,if(lt(t,{G0}),({G0}-t)/0.3,if(lt(t,{G1 - 0.05}),0.0,if(lt(t,{G1 + 0.25}),(t-{G1 - 0.05})/0.3,1))))"
-run("ffmpeg", "-v", "error", "-y", "-i", "build/film_audio_raw.wav", "-af", f"volume='{dip}':eval=frame,afade=t=out:st={DUR - 0.8:.2f}:d=0.8", "-c:a", "pcm_s16le", "build/film_audio.wav")
-# picture
-ARCH = [("portrait", P["c-4"]["start"] - 0.2), ("headline", P["c-7"]["start"] - 0.2), ("quote", P["c-8"]["start"] - 0.55)]
+    "-c:a", "pcm_f32le", "audio/music.wav")
+if not os.environ.get("PIC_ONLY"): run("python3", "tools_ct/make_film_audio_ct.py", "build/film_audio_raw.wav")
+# ---------------------------------------------------------------- T4 sound under the narration (old timeline)
+def load(p, af=""):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-af", f"aresample={SR},aformat=channel_layouts=stereo{',' + af if af else ''}",
+                          "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+mix, sr0 = sf.read("build/film_audio_raw.wav", dtype="float32", always_2d=True); assert sr0 == SR
+N = len(mix); t = np.arange(N) / SR; db = lambda x: 10 ** (x / 20)
+def ramp(a, b, fi, fo):   # 0..1 window [a, b] with fades
+    return np.clip(np.minimum((t - a) / max(fi, 1e-3), (b - t) / max(fo, 1e-3)), 0, 1)
+ES = "assets_ct/sfx_es"
+DIST = "lowpass=f=2400,highpass=f=90"           # far away: the top end gone
+lay = {"wind": load(f"{ES}/wind.wav", "highpass=f=60"), "boots": load(f"{ES}/boots.wav", DIST + ",aecho=0.7:0.4:60:0.25"),
+       "hooves": load(f"{ES}/hooves.wav", DIST + ",aecho=0.7:0.45:70:0.3")}
+def place(name, a, b, gain, fi=0.6, fo=0.8, off=0.0, env=None):
+    src = lay[name]; i0, n = int(a * SR), int((b - a) * SR); s0 = int(off * SR)
+    seg = np.resize(src[s0:], (n, 2)) if n > len(src) - s0 else src[s0:s0 + n]
+    w = ramp(a, b, fi, fo)[i0:i0 + n] * (env[i0:i0 + n] if env is not None else 1)
+    mix[i0:i0 + n] += seg * (db(gain) * w)[:, None]
+    return (name, round(a, 2), round(b, 2), gain)
+log = []
+# wind: the whole film, quiet; up in the fog; never in the silences (the cuts below take care of the cards)
+wenv = np.full(N, 1.0); fog0, fog1 = wt("c-3", "Half past"), wt("c-3", "Out of it")
+wenv += 1.0 * ramp(fog0, fog1 + 1.0, 1.5, 1.5)          # +6 dB in the fog
+log.append(place("wind", 0.0, DUR, -36, fi=1.2, fo=1.0, env=wenv))
+# boots: Lee's march north (the stakes beat)
+b = wt("c-2", "Lee's march"); log.append(place("boots", b - 0.3, b + 3.4, -31, fi=0.5, fo=1.0))
+# hooves: the Union column in the cold open, Buford out of the fog, the charges up the slope (building into the dead cut)
+h = wt("c-1", "And a column"); log.append(place("hooves", h, P["c-1"]["end"] + 0.1, -30, fi=0.8, fo=0.25, off=2.0))
+h = wt("c-3", "Out of it"); log.append(place("hooves", h - 0.2, h + 4.6, -27, fi=0.6, fo=1.2, off=8.0))
+h = wt("c-5", "galloped"); cenv = 0.55 + 0.45 * np.clip((t - h) / max(G0 - h, 0.1), 0, 1)
+log.append(place("hooves", h - 0.2, G0, -25, fi=0.4, fo=0.01, off=14.0, env=cenv))
+# ---------------------------------------------------------------- T3 splice: cards in, total silence on them
+def cut(x, a, b): return x[int(a * SR):int(b * SR)]
+fo8 = lambda x: x * np.minimum(1, (len(x) - np.arange(len(x))) / (0.008 * SR))[:, None]   # 8 ms anti-click on a dead cut
+fi = lambda x, d: x * np.minimum(1, np.arange(len(x)) / (d * SR))[:, None]
+silent = np.zeros((int(CARD * SR), 2), np.float32)
+A1 = cut(mix, 0, G0); A2 = cut(mix, R1, C7E); A3 = cut(mix, C7E, DUR)
+A2 = A2 * np.clip((np.arange(len(A2)) / SR - (G1 - 0.05 - R1)) / 0.3, 0, 1)[:, None]   # silent map until the line, then the mix back
+out = np.concatenate([fo8(A1), silent, A2, silent, fi(A3, 0.4)])
+NEW = len(out) / SR
+out *= np.minimum(1, (NEW - np.arange(len(out)) / SR) / 0.8)[:, None]               # 0.8 s fade-out at the end
+sf.write("build/film_audio.wav", out, SR, subtype="FLOAT")
+json.dump({"layers": log, "cards": CARDS, "new_duration": round(NEW, 3)}, open("build/assemble_log.json", "w"), indent=1)
+# ---------------------------------------------------------------- the black cards (white text on black, Cinzel), 2.0 s each
+FONT = "/home/user/battle-maps/research/style_tests/roads_towns/towns/fonts/cinzel-latin-600-normal.ttf"
+os.makedirs("build/cards", exist_ok=True)
+for i, (txt, _, _) in enumerate(CARDS):
+    im = Image.new("RGB", (1920, 1080), (0, 0, 0)); d = ImageDraw.Draw(im); f = ImageFont.truetype(FONT, 70); sp = 14
+    ws = [d.textlength(c, font=f) + sp for c in txt]; x = (1920 - (sum(ws) - sp)) / 2
+    for c, w in zip(txt, ws): d.text((x, 540), c, font=f, fill=(240, 236, 228), anchor="lm"); x += w
+    im.save(f"build/cards/card{i}.png")
+    run("ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "30", "-t", f"{CARD}", "-i", f"build/cards/card{i}.png", "-vf",
+        "fade=t=in:st=0.3:d=0.45,fade=t=out:st=1.5:d=0.3,format=yuv420p", "-c:v", "libx264", "-crf", "14", f"build/cards/card{i}.mp4")
+# ---------------------------------------------------------------- picture: base + overlays on the old timeline, then the splice
+ARCH = [("portrait", P["c-4"]["start"] - 0.2, "hard"), ("headline", P["c-7"]["start"] - 0.2, "dissolve"), ("quote", C7E, "hard_in")]
 ins = ["-i", "renders/c1.mp4", "-i", "renders/c2.mp4", "-i", "renders/c3.mp4", "-i", "renders/c4.mp4"]
 f = ["[0:v][1:v][2:v][3:v]concat=n=4:v=1:a=0,fps=30,format=yuv420p[base]"]; last = "base"
-for i, (nm, t0) in enumerate(ARCH):
+for i, (nm, t0, mode) in enumerate(ARCH):
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"build/arch/{nm}.mp4"], capture_output=True, text=True).stdout)
     d = min(d, DUR - t0); ins += ["-i", f"build/arch/{nm}.mp4"]; k = 4 + i
-    fo = f"fade=t=out:st={d - 0.25:.3f}:d=0.25:alpha=1," if nm != "quote" else ""
-    f.append(f"[{k}:v]trim=0:{d:.3f},setpts=PTS-STARTPTS,format=yuva420p,fade=t=in:st=0:d=0.25:alpha=1,{fo}setpts=PTS+{t0:.3f}/TB[a{i}]")
-    f.append(f"[{last}][a{i}]overlay=enable='between(t,{t0:.3f},{t0 + d:.3f})':eof_action=pass[v{i}]"); last = f"v{i}"
-f.append(f"[{last}]trim=0:{DUR:.3f},fade=t=out:st={DUR - 0.8:.3f}:d=0.8[vout]")
-run("ffmpeg", "-v", "error", "-y", *ins, "-i", "build/film_audio.wav", "-filter_complex", ";".join(f), "-map", "[vout]", "-map", f"{4 + len(ARCH)}:a",
+    fx = {"hard": "", "hard_in": "", "dissolve": f"fade=t=in:st=0:d=0.25:alpha=1,fade=t=out:st={d - 0.25:.3f}:d=0.25:alpha=1,"}[mode]
+    f.append(f"[{k}:v]trim=0:{d:.3f},setpts=PTS-STARTPTS,format=yuva420p,{fx}setpts=PTS+{t0:.3f}/TB[a{i}]")
+    f.append(f"[{last}][a{i}]overlay=enable='between(t,{t0:.3f},{t0 + d - 0.001:.3f})':eof_action=pass[v{i}]"); last = f"v{i}"
+nc = 4 + len(ARCH)
+ins += ["-i", "build/cards/card0.mp4", "-i", "build/cards/card1.mp4", "-i", "build/film_audio.wav"]
+f.append(f"[{last}]split=3[s1][s2][s3]")
+f.append(f"[s1]trim=0:{G0:.3f},setpts=PTS-STARTPTS[p1]")
+f.append(f"[s2]trim={R1:.3f}:{C7E:.3f},setpts=PTS-STARTPTS[p2]")
+f.append(f"[s3]trim={C7E:.3f}:{DUR:.3f},setpts=PTS-STARTPTS[p3]")
+f.append(f"[p1][{nc}:v][p2][{nc + 1}:v][p3]concat=n=5:v=1:a=0,fps=30,format=yuv420p,fade=t=out:st={NEW - 0.8:.3f}:d=0.8[vout]")
+run("ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(f), "-map", "[vout]", "-map", f"{nc + 2}:a",
     "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", "build/cinetest.mp4")
-print("wrote build/cinetest.mp4")
+print("wrote build/cinetest.mp4", round(NEW, 2), "s")
