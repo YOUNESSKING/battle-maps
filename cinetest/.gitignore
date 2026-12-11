@@ -1,0 +1,10 @@
+assets/
+scenes/
+renders/
+logs/
+build/arch/
+build/*.wav
+build/*_log.json
+audio/*.wav
+audio/*.parts/
+scenes-src/_b_*.js
