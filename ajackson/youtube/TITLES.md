@@ -10,7 +10,7 @@ Other scored: "How the British Lost 2,000 Men in 30 Minutes at New Orleans" 87 (
 Spacing/typo check: all three titles re-read for missing spaces, apostrophes and bracket spacing: clean.
 
 ## Thumbnails (owner 2026-12-11: v5 had low CTR; new main shows the fight in motion)
-- A MAIN v8, Back Door recipe, dark fight version: `thumb_A_MAIN_WAR_WAS_OVER.jpg` (band "THE WAR WAS OVER."; British charge breaking at the mud wall; built by tools/make_thumb_v6_fight.py; critics round 5: 8 and 7 before the final arrow fixes). Honesty note: the Treaty of Ghent was signed 24 Dec 1814, before the battle (8 Jan 1815), but only took effect 17 Feb 1815; the video says so. Strictly-true alternative with the same image: new_thumbs/thumb_v8_A_alt_fight_PEACE_WAS_SIGNED.jpg (critics rated it lower).
+- A MAIN v9 (owner 2026-12-13: keep the original golden background, change only the wording): `thumb_A_MAIN_WAR_WAS_OVER.jpg` = v5 scene with the band "THE WAR / WAS OVER." (tools/make_thumb_backdoor.py "THE WAR|WAS OVER."). The dark fight version v8 (new_thumbs/thumb_v8_*) was rejected by the owner (background). Honesty note: the Treaty of Ghent was signed 24 Dec 1814, before the battle (8 Jan 1815), but only took effect 17 Feb 1815; the video says so. Strictly-true alternative with the same image: new_thumbs/thumb_v9_A_alt_backdoor_PEACE_WAS_SIGNED.jpg.
 - B Test & Compare: `thumb_B_HE_DUG.jpg` = the previous main (v5, calm golden aerial, "HE DUG.").
 - The Grand Maneuver navy version (new_thumbs/thumb_v5_B_gm_HE_DUG.jpg) is a spare third option.
 - Sheet with feed-size strip: `thumbs_sheet.jpg`.

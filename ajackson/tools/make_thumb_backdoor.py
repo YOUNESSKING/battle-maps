@@ -42,7 +42,7 @@ for (x, y, c, r) in [(165, 252, 6, 4), (290, 255, 6, 4), (415, 258, 6, 4), (540,
     im = formation(im, (x, y), BLUE, c, r, cw=13, ch=7, gap=3, ang=0.02)
 # the British: red columns coming across the cane stubble toward the wall
 for (x, y, c, r, a) in [(95, 492, 6, 4, -1.28), (225, 498, 7, 4, -1.40), (480, 492, 7, 4, -1.60), (610, 484, 6, 4, -1.76), (722, 470, 5, 4, -1.92)]:
-    im = formation(im, (x, y), RED, c, r, cw=12, ch=8, ang=a)
+    im = formation(im, (x, y - (30 if "|" in word else 0)), RED, c, r, cw=12, ch=8, ang=a)   # v9: lift above the taller two-line band
 # morning mist drifting off the swamp edge, behind the portrait (keeps the field readable)
 fog = Image.new("RGBA", (W, H), (0, 0, 0, 0)); fd = ImageDraw.Draw(fog)
 for k in range(6): r = 70 + k * 26; fd.ellipse([860 - r * 1.6, 230 - r * 0.6, 860 + r * 1.6, 230 + r * 0.6], fill=(240, 236, 226, 22))
@@ -80,7 +80,7 @@ def parchment(im, xy, lines, size=36):
     out = im.copy(); out.paste(paper, (0, 0), m); d = ImageDraw.Draw(out)
     for i, l in enumerate(lines): d.text((x + pw / 2, y + 11 + i * (size + 6)), l, font=f, fill=(40, 28, 16), anchor="ma")
     return out
-im = parchment(im, (240, 84), ["THE MUD WALL"]); im = parchment(im, (450, 352), ["BRITISH ARMY"])
+im = parchment(im, (240, 84), ["THE MUD WALL"]); im = parchment(im, (450, 352) if "|" not in word else (440, 300), ["BRITISH ARMY"])   # v9: higher, clear of the lifted columns
 # ---------- big sepia portrait right, directly over the painting (v5: no black panel; soft sepia bleed + dark vignette only) ----------
 yy, xx = np.mgrid[0:H, 0:W].astype(float)
 bleed = np.clip((xx - 860) / 420, 0, 1) ** 1.3 * 0.55                     # sepia wash toward the right edge
@@ -98,18 +98,22 @@ fx, fy = 690 * s, 560 * s; x0, y0 = int(1058 - fx), int(362 - fy)
 shd = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sb = Image.new("RGBA", sep.size, (0, 0, 0, 255)); sb.putalpha(sep.split()[3].point(lambda v: int(v * 0.7))); shd.alpha_composite(sb, (x0 - 14, y0 + 8))
 im = Image.alpha_composite(im, shd.filter(ImageFilter.GaussianBlur(14))); im.alpha_composite(sep, (x0, y0))
 # ---------- bottom red brush band with speckled white text ----------
-f = ImageFont.truetype(AN, 168); tw = ImageDraw.Draw(im).textlength(word, font=f)
-bx0, by0, bx1, by1 = -10, 538, int(40 + tw + 70), 712
+lines = word.split("|")   # v9: "|" = line break (two-line band for longer hooks)
+fs = 168 if len(lines) == 1 else 128
+f = ImageFont.truetype(AN, fs); tw = max(ImageDraw.Draw(im).textlength(l, font=f) for l in lines)
+lh = int(fs * 0.98)
+bx0, by0, bx1, by1 = -10, 712 - 174 - lh * (len(lines) - 1) + (0 if len(lines) == 1 else 36), int(40 + tw + 70), 712
 m = Image.new("L", (W, H), 0); top = [(x, by0 + int(rng.integers(-12, 13))) for x in range(bx0, bx1 + 1, 10)]; bot = [(x, by1 + int(rng.integers(-10, 11))) for x in range(bx1, bx0 - 1, -10)]
 right = [(bx1 + int(rng.integers(0, 30)), y) for y in range(by0, by1 + 1, 12)]
 ImageDraw.Draw(m).polygon(top + right + bot, fill=255)
 band = Image.new("RGBA", (W, H), (192, 24, 30, 255)); n = Image.effect_noise((W, H), 40).convert("L")
 band = Image.composite(Image.new("RGBA", (W, H), (160, 16, 22, 255)), band, n.point(lambda v: 110 if v > 160 else 0))
 im.paste(band, (0, 0), m.filter(ImageFilter.GaussianBlur(1)))
-tm = Image.new("L", (W, H), 0); ImageDraw.Draw(tm).text((40, 627), word, font=f, fill=255, anchor="lm")
+tm = Image.new("L", (W, H), 0)
+for i, l in enumerate(lines): ImageDraw.Draw(tm).text((40, (627 if len(lines) == 1 else by0 + 14 + lh // 2 + 8) + i * lh), l, font=f, fill=255, anchor="lm")
 speck = Image.effect_noise((W, H), 70).convert("L").point(lambda v: 0 if v > 238 else 255)
 tm = ImageChops.multiply(tm, speck)
 sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sh.paste(Image.new("RGBA", (W, H), (40, 0, 0, 180)), (4, 6), tm); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(3)))
 im.paste(Image.new("RGBA", (W, H), (250, 246, 238, 255)), (0, 0), tm)
-key = word.replace(" ", "_").replace(".", "")
-out = AJ + f"youtube/new_thumbs/thumb_v5_A_MAIN_backdoor_{key}.jpg"; im.convert("RGB").save(out, quality=94); print(out)
+key = word.replace("|", " ").replace(" ", "_").replace(".", "")
+out = sys.argv[2] if len(sys.argv) > 2 else AJ + f"youtube/new_thumbs/thumb_v5_A_MAIN_backdoor_{key}.jpg"; im.convert("RGB").save(out, quality=94); print(out)
