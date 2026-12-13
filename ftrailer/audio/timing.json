@@ -1,0 +1,42 @@
+{
+ "voice": "am_michael",
+ "speed": 1.0,
+ "duration": 96.91,
+ "paragraphs": [
+  {
+   "section": "TEST",
+   "tag": "MAP: m3-3 | m3b (Stuart #25 scene, unchanged)",
+   "start": 0.0,
+   "end": 23.87,
+   "text": "On the ninth of June, at about half past four in the morning, Buford's troopers came across Beverly's Ford out of the fog, and into Stuart's camps. Stuart was caught by surprise. But his brigades formed fast, and near St. James Church, with his horse artillery, they stopped Buford in the open fields. Stuart rode forward, and the whole fight turned north, toward Buford."
+  },
+  {
+   "section": "TEST",
+   "tag": "PORTRAIT: st-port | hard cut from the wide map to a tight sepia portrait of Stuart (Gurney & Son carte de visite, c. 1863, LOC, public domain), slow push-in",
+   "start": 24.47,
+   "end": 27.57,
+   "text": "Their commander, Jeb Stuart, was thirty years old."
+  },
+  {
+   "section": "TEST",
+   "tag": "MAP: m3-4 | m3c (Stuart #25 scene, unchanged)",
+   "start": 28.17,
+   "end": 51.42,
+   "text": "Then came the real danger. Late in the morning, Gregg's wing reached Brandy Station, behind Stuart. Above the station stood Fleetwood Hill, Stuart's headquarters, the key to the whole field. Whoever held it could see and sweep the ground in every direction. And Stuart had left it almost empty. On top there was only his adjutant, Major Henry McClellan, and a single gun."
+  },
+  {
+   "section": "TEST",
+   "tag": "MAP: m3-5 | m3c (voiced only so the Stuart scene builds; cut from the test, replaced by the silent black card)",
+   "start": 52.02,
+   "end": 73.2,
+   "text": "The gun had almost no ammunition, but its crew fired what it had. Gregg's men paused to form up and bring up their own guns. Those few minutes were enough. McClellan's riders reached Stuart. And Stuart did not stay with the fight he was winning at the church. Instead, he turned his brigades around, and sent them galloping back to the hill."
+  },
+  {
+   "section": "TEST",
+   "tag": "MAP: m3-6 | m3d (Stuart #25 scene, unchanged); \"For hours ... of the war.\" muted and replaced by Howell's recorded voice",
+   "start": 73.8,
+   "end": 96.31,
+   "text": "Grumble Jones's brigade reached the crest when the Union troopers were only about fifty yards from the top. Then Wade Hampton's brigade charged across the hill. For hours, the two sides charged and counter-charged over Fleetwood Hill, with sabres and pistols, in the largest cavalry battle of the war. When it was over, Stuart still held the hill."
+  }
+ ]
+}

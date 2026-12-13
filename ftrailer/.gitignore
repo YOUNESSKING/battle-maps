@@ -1,0 +1,18 @@
+# hard-linked copies of stuart/ (tools/setup_ft.sh recreates them) and build outputs
+/kit/
+/lib/
+/vendor/
+/assets/
+/scenes/
+/renders/
+/logs/
+/build/
+# tools/ = hard links to stuart/tools (setup_ft.sh) except the test's own scripts
+/tools/*
+!/tools/setup_ft.sh
+!/tools/narrate_ft.py
+!/tools/make_masks_only.py
+!/tools/make_elements_ft.py
+!/tools/make_film_audio_ft.py
+!/tools/render_ft.sh
+!/tools/assemble_ft.py
