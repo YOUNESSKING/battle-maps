@@ -45,7 +45,7 @@ TITLES = [("A", "Andrew Jackson's Top 3 Legendary Tactical Moves | He Won a Batt
           ("C", "Andrew Jackson vs the British Army: 2,000 Down in 30 Minutes at New Orleans", "93", "Test &amp; Compare (hybrid). Same numbers as B.")]
 story = [Spacer(1, 18 * mm), P("ANDREW JACKSON", "cover"), P("TOP 3 LEGENDARY TACTICAL MOVES", "cover"), Spacer(1, 4 * mm),
          P("Publishing guide: everything you need to upload the finished video", "coversub"), Spacer(1, 8 * mm), img(TA, 150), Spacer(1, 3 * mm),
-         P("Main thumbnail A: an AI repaint of the Jarvis portrait (public domain) over an AI-painted, smoke-filled aerial of the Chalmette plain, with our unit blocks showing the British charge breaking at the mud wall.", "coversub"), PageBreak()]
+         P("Main thumbnail A: an AI repaint of the Jarvis portrait (public domain) over an AI-painted aerial of the Chalmette plain at dawn, our unit blocks and the mud wall.", "coversub"), PageBreak()]
 story += [P("1. The finished video", "h1"), table([["Item", "Details"], ["Gofile link", E("GOFILE", "(added by the lead)")],
           ["Files", "USE Jackson-Top3-1080p_v2.mp4 (master) and Jackson-Top3-720p-preview_v2.mp4 (v2 = owner fixes: no idle units, no crossing blocks, richer wide maps); the files without _v2 are the older cut"],
           ["Final critic scores", f"Critic A (look + troop motion) {E('SCORE_A', '?')}/10, Critic B (story + sync + sound) {E('SCORE_B', '?')}/10 ({E('ROUNDS', '')})"],
