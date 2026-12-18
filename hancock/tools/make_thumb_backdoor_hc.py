@@ -11,7 +11,7 @@ im = Image.open("youtube/thumb/bg_vidiq_cemetery_ridge.jpg").convert("RGB").crop
 im = ImageEnhance.Brightness(ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(0.58)).enhance(1.12)).enhance(0.82).convert("RGBA")
 _fm = Image.new("L", (W, H), 0); ImageDraw.Draw(_fm).ellipse([20, 55, 200, 185], fill=255); _fm = _fm.filter(ImageFilter.GaussianBlur(18)); _col = im.crop((230, 0, 231, H)).resize((W, H), Image.NEAREST); _patch = _col; im = Image.composite(_patch, im, _fm)   # paint the sun disc out with sky from the right
 _a = np.array(im).astype(np.float32); _yy = np.arange(H, dtype=np.float32)[:, None]; _g = np.clip((_yy - 150) / 60.0, 0, 1)[..., None]   # ground = below the horizon (y>~150)
-_cool = np.array([0.80, 0.88, 1.0], np.float32); _a[..., :3] = _a[..., :3] * (1 - _g) + _a[..., :3] * _cool * 0.76 * _g; im = Image.fromarray(np.clip(_a, 0, 255).astype(np.uint8))
+_cool = np.array([0.74, 0.86, 1.0], np.float32); _a[..., :3] = _a[..., :3] * (1 - _g) + _a[..., :3] * _cool * 0.60 * _g; im = Image.fromarray(np.clip(_a, 0, 255).astype(np.uint8))
 _sm = np.zeros((H, W), np.float32)
 for (cx_, cy_, rx_, ry_) in [(430, 190, 120, 30), (590, 170, 140, 34), (760, 200, 130, 28), (300, 175, 90, 24)]: cv2.ellipse(_sm, (cx_, cy_), (rx_, ry_), -6, 0, 360, 1, -1)
 _sm = cv2.GaussianBlur(_sm, (0, 0), 16); _sl = np.zeros((H, W, 4), np.uint8); _sl[..., 0], _sl[..., 1], _sl[..., 2] = 92, 86, 84; _sl[..., 3] = (_sm * 150).astype(np.uint8); im = Image.alpha_composite(im, Image.fromarray(_sl))   # cannon smoke on the ridge
@@ -54,24 +54,28 @@ def rowblocks(im, x0, y0, x1, y1, n, w, h, col, ol, tick=True, jit=2.0):
 def dust(im, x0, x1, y, hh):
     m = np.zeros((H, W), np.float32); cv2.ellipse(m, (int((x0 + x1) / 2), int(y + hh * 0.5)), (int((x1 - x0) / 2 + 20), int(hh)), 0, 0, 360, 1, -1); m = cv2.GaussianBlur(m, (0, 0), 14)
     lay = np.zeros((H, W, 4), np.uint8); lay[..., 0], lay[..., 1], lay[..., 2] = 176, 142, 98; lay[..., 3] = (m * 105).astype(np.uint8); return Image.alpha_composite(im, Image.fromarray(lay))
-RED_C, BLUE_C = (170, 38, 40), (44, 82, 164); RED_OL, BLUE_OL = (104, 22, 24), (22, 40, 92)
+RED_C, BLUE_C = (150, 52, 50), (64, 92, 150); RED_OL, BLUE_OL = (104, 22, 24), (22, 40, 92)
 def cluster(im, cx, cy, cols, rows, w, h, ang, col=RED_C, ol=RED_OL, dust_a=0):
     """tight regiment: blocks edge to edge, rotated; dust trails behind (down-left)"""
     ca, sa = math.cos(ang), math.sin(ang)
     if dust_a:
-        m = np.zeros((H, W), np.float32); cv2.ellipse(m, (int(cx - 40 * ca - 8), int(cy + 24)), (int(cols * w * 0.8 + 30), int(rows * h * 0.8 + 16)), math.degrees(ang), 0, 360, 1, -1); m = cv2.GaussianBlur(m, (0, 0), 11)
+        m = np.zeros((H, W), np.float32); cv2.ellipse(m, (int(cx - 40 * ca - 8), int(cy + 24)), (int(cols * w * 0.6 + 20), int(rows * h * 0.6 + 9)), math.degrees(ang), 0, 360, 1, -1); m = cv2.GaussianBlur(m, (0, 0), 11)
         lay = np.zeros((H, W, 4), np.uint8); lay[..., 0], lay[..., 1], lay[..., 2] = 190, 156, 108; lay[..., 3] = (m * dust_a).astype(np.uint8); im = Image.alpha_composite(im, Image.fromarray(lay))
     for r_ in range(rows):
         off = (r_ - (rows - 1) / 2) * (h + 1.5); ox, oy = -sa * off, ca * off; half = (cols - 1) * (w + 1.5) / 2
         im = rowblocks(im, cx + ox - ca * half, cy + oy - sa * half, cx + ox + ca * half, cy + oy + sa * half, cols, w, h, col, ol, tick=False, jit=0.5)
     return im
-A_ = -0.20   # ~ -11 deg: the mass slants up-right toward the copse
-for (cx_, cy_, c_, r_, w_, h_) in [(120, 345, 3, 2, 24, 14), (285, 333, 3, 2, 24, 14), (450, 321, 3, 2, 24, 14),
-                                   (90, 402, 3, 2, 30, 18), (265, 386, 3, 2, 30, 18), (440, 370, 3, 2, 30, 18),
-                                   (130, 454, 2, 2, 36, 22), (310, 434, 2, 2, 36, 22), (490, 414, 2, 2, 36, 22)]:
-    im = cluster(im, cx_, cy_, c_, r_, w_, h_, A_ + rng.uniform(-0.04, 0.04), dust_a=130)
-im = rowblocks(im, 300, 222, 590, 217, 12, 24, 14, BLUE_C, BLUE_OL, tick=False, jit=0.6)   # ONE dense Union line on the wall + copse
-im = rowblocks(im, 300, 235, 590, 230, 12, 24, 14, BLUE_C, BLUE_OL, tick=False, jit=0.6)
+COPSE = (500, 160)
+# 4 brigade masses (irregular regiments of different sizes), each marching toward the copse
+MASSES = [  # (cx, cy, cols, rows, w, h)
+    (70, 352, 4, 2, 22, 13), (175, 336, 2, 3, 22, 13), (270, 345, 3, 1, 22, 13), (360, 322, 2, 2, 22, 13),
+    (60, 410, 3, 2, 28, 17), (160, 396, 2, 2, 28, 17), (255, 400, 4, 2, 28, 17), (370, 378, 3, 1, 28, 17), (455, 366, 2, 2, 28, 17),
+    (95, 462, 3, 2, 34, 20), (215, 450, 2, 2, 34, 20), (330, 440, 3, 2, 34, 20), (450, 420, 2, 2, 34, 20)]
+for (cx_, cy_, c_, r_, w_, h_) in MASSES:
+    ang = 0.45 * math.atan2(COPSE[1] - cy_, COPSE[0] - cx_) + rng.uniform(-0.08, 0.08)
+    im = cluster(im, cx_ + rng.uniform(-6, 6), cy_ + rng.uniform(-5, 5), c_, r_, w_, h_, ang, dust_a=120)
+im = rowblocks(im, 385, 224, 665, 219, 12, 23, 13, BLUE_C, BLUE_OL, tick=False, jit=1.6)   # ONE dense Union line on the wall + copse
+im = rowblocks(im, 395, 236, 655, 232, 11, 23, 13, BLUE_C, BLUE_OL, tick=False, jit=1.8)
 # ---------- wide grungy white sweep arrow (from behind the band, up and into the swamp) ----------
 def grunge_arrow(im, pts, w0, w1):
     N = 140; P = []
@@ -82,7 +86,7 @@ def grunge_arrow(im, pts, w0, w1):
     for i in range(len(P)):
         p0, p1 = P[max(i - 1, 0)], P[min(i + 1, len(P) - 1)]; ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0]); w = (w0 + (w1 - w0) * i / len(P)) / 2
         L.append((P[i][0] + math.cos(ang + math.pi / 2) * w, P[i][1] + math.sin(ang + math.pi / 2) * w)); R.append((P[i][0] - math.cos(ang + math.pi / 2) * w, P[i][1] - math.sin(ang + math.pi / 2) * w))
-    ang = math.atan2(P[-1][1] - P[-5][1], P[-1][0] - P[-5][0]); ex, ey = P[-1]; hw, hl = w1 * 1.7, w1 * 1.85
+    ang = math.atan2(P[-1][1] - P[-5][1], P[-1][0] - P[-5][0]); ex, ey = P[-1]; hw, hl = w1 * 1.2, w1 * 1.6
     head = [(ex + math.cos(ang + math.pi / 2) * hw, ey + math.sin(ang + math.pi / 2) * hw), (ex + math.cos(ang) * hl, ey + math.sin(ang) * hl), (ex - math.cos(ang + math.pi / 2) * hw, ey - math.sin(ang + math.pi / 2) * hw)]
     poly = L + head + R[::-1]
     m = Image.new("L", im.size, 0); ImageDraw.Draw(m).polygon(poly, fill=255)
@@ -93,7 +97,7 @@ def grunge_arrow(im, pts, w0, w1):
     col = Image.composite(Image.new("RGBA", im.size, (214, 206, 190, 255)), Image.new("RGBA", im.size, (246, 242, 232, 255)), tex.point(lambda v: 255 if v < 70 else 0))
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.paste(Image.new("RGBA", im.size, (0, 0, 0, 140)), (5, 8), m); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(6)))
     out = im.copy(); out.paste(col, (0, 0), m.filter(ImageFilter.GaussianBlur(0.8))); return out
-im = grunge_arrow(im, [(600, 530), (705, 435), (665, 315), (562, 242)], 42, 72)   # loops up the west side, over the top of the arc, ends toward Richmond
+im = grunge_arrow(im, [(0, 330), (110, 290), (240, 278), (365, 245)], 24, 46)   # loops up the west side, over the top of the arc, ends toward Richmond
 # ---------- torn parchment place tags ----------
 def parchment(im, xy, lines, size=30):
     f = ImageFont.truetype(SERB, size); d0 = ImageDraw.Draw(im); w = max(d0.textlength(l, font=f) for l in lines); h = len(lines) * (size + 6)
@@ -110,7 +114,7 @@ im = parchment(im, (250, 62), ["CEMETERY RIDGE"], 28); im = parchment(im, (60, 3
 # ---------- big sepia portrait right, on dark ----------
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 nz = np.array(Image.effect_noise((W, H), 80).convert("L").filter(ImageFilter.GaussianBlur(40))).astype(np.float32)
-xb = 640 - 90 * yy / H + (nz - 128) * 1.4            # diagonal, smoke-textured boundary (900 at the top, 810 at the bottom)
+xb = 600 - 90 * yy / H + (nz - 128) * 1.4            # diagonal, smoke-textured boundary (900 at the top, 810 at the bottom)
 t = np.clip((xx - xb) / 420.0, 0, 1); t = t * t * (3 - 2 * t)
 pan = np.zeros((H, W, 4), np.uint8); pan[..., 0], pan[..., 1], pan[..., 2] = 52, 36, 24; pan[..., 3] = (248 * t).astype(np.uint8)
 im = Image.alpha_composite(im, Image.fromarray(pan))
@@ -120,8 +124,8 @@ a = np.array(src.split()[3]); a[1200:, 940:] = 0; a = cv2.erode(a, np.ones((15, 
 g = ImageEnhance.Contrast(ImageOps.grayscale(src.convert("RGB"))).enhance(1.25); g = g.point(lambda v: int(255 * (v / 255.0) ** 0.82))
 sep = ImageOps.colorize(g, black=(26, 18, 12), mid=(140, 108, 78), white=(244, 230, 204)).convert("RGBA"); gr = np.array(Image.effect_noise(g.size, 40).convert('L')).astype(np.float32) - 128; sa_ = np.array(sep).astype(np.float32); sa_[..., :3] = np.clip(sa_[..., :3] + gr[..., None] * 0.35, 0, 255); sep = Image.fromarray(sa_.astype(np.uint8)); sep.putalpha(Image.fromarray(a))
 # (portrait faces left already) he turns toward the viewer's left = toward the action
-s_ = 0.68; sep = sep.resize((int(sep.width * s_), int(sep.height * s_)), Image.LANCZOS)
-x0, y0 = 600, -122
+s_ = 0.75; sep = sep.resize((int(sep.width * s_), int(sep.height * s_)), Image.LANCZOS)
+x0, y0 = 560, -138
 shd = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sb = Image.new("RGBA", sep.size, (0, 0, 0, 255)); sb.putalpha(sep.split()[3].point(lambda v: int(v * 0.7))); shd.alpha_composite(sb, (x0 - 14, y0 + 8))
 im = Image.alpha_composite(im, shd.filter(ImageFilter.GaussianBlur(14)))
 im.alpha_composite(sep, (x0, y0))

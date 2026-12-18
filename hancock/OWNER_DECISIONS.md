@@ -54,3 +54,8 @@ video."); these are logged so he can overrule any of them.
     (Gabriel Moulin, Nov 2026, ~12.5k views) exists, with a tan map + red band "HE HELD" thumbnail (the brief's "no Top 3 video on him" is out of
     date). Title A changed to "... | The Ridge Where Pickett's Charge Died" (vidIQ 88); thumbnail A pushed darker/cooler with a different layout so
     it does not read as a copy; B (navy) is the most distinct tile in the feed.
+16. **Thumbnails** (A Back Door, B Grand Maneuver; backdrops + portrait repaints AI-made with vidIQ image generation, disclosed): critic 1 (vs
+    references) r1 A 6.6 / B 6.8 -> r2 7.5 / 8.0 -> final 8.1 / **8.6**; critic 2 (vs the feed) r2 6.0 / 7.8 -> final 6.6 / **8.3** (A reads like the
+    competitor tile at 168 px). One last unscored pass after the finals (A: painted troop clusters, one long arrow, cooler ground; B: flat arc, II
+    Corps trefoil seal instead of sabres, labels off the timestamp corner). **Recommendation: B as MAIN** for Test & Compare (owner picks; 0c
+    names A main by default). Publish: Sun 2026-12-27 14:00 UTC if the previous films did not flop.

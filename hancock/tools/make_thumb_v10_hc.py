@@ -76,8 +76,11 @@ def glossy_seal(im, c, R):
         t = r / R; d.ellipse([sx - r - (1 - t) * R * 0.2, sy - r - (1 - t) * R * 0.2, sx + r - (1 - t) * R * 0.2, sy + r - (1 - t) * R * 0.2], fill=(int(96 + 134 * (1 - t) ** 1.2), int(10 + 60 * (1 - t) ** 2), int(16 + 56 * (1 - t) ** 2), 255))
     d.ellipse([sx - R * 0.74, sy - R * 0.74, sx + R * 0.74, sy + R * 0.74], outline=(80, 6, 10, 255), width=5)
     S = 3; B = int(R * 2.2); ml = Image.new("RGBA", (B * S, B * S), (0, 0, 0, 0)); md = ImageDraw.Draw(ml); c0 = B * S / 2; e = R * 0.76 * S
-    for s in (1, -1):   # two muskets crossed, butts low, bayonets up and out
-        md2 = ImageDraw.Draw(ml); musket(md2, (c0 - e * 0.78 * s, c0 + e * 0.80), (c0 + e * 0.86 * s, c0 - e * 0.86), R * 1.7, S)
+    for ang_ in (-math.pi / 2, math.pi / 6, 5 * math.pi / 6):   # II CORPS trefoil (clover): three leaves + stem, embossed cream/gold
+        lx, ly = c0 + math.cos(ang_) * R * 0.30 * S, c0 - R * 0.04 * S + math.sin(ang_) * R * 0.30 * S; rr = R * 0.27 * S
+        md.ellipse([lx - rr, ly - rr, lx + rr, ly + rr], fill=(238, 214, 150, 255), outline=(120, 80, 30, 255), width=S)
+    md.ellipse([c0 - R * 0.30 * S, c0 - R * 0.34 * S, c0 + R * 0.30 * S, c0 + R * 0.26 * S], fill=(238, 214, 150, 255))
+    md.polygon([(c0 - R * 0.05 * S, c0 + R * 0.2 * S), (c0 + R * 0.05 * S, c0 + R * 0.2 * S), (c0 + R * 0.12 * S, c0 + R * 0.62 * S), (c0 - R * 0.02 * S, c0 + R * 0.62 * S)], fill=(238, 214, 150, 255), outline=(120, 80, 30, 255))
     ml = ml.resize((B, B), Image.LANCZOS); msh = Image.new("RGBA", ml.size, (0, 0, 0, 0)); msh.putalpha(ml.split()[3].point(lambda v: int(v * 0.6)))
     lay.alpha_composite(msh.filter(ImageFilter.GaussianBlur(2)), (int(sx - B / 2 + 2), int(sy - B / 2 + 3))); lay.alpha_composite(ml, (int(sx - B / 2), int(sy - B / 2)))
     hl = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(hl).ellipse([sx - R * 0.75, sy - R * 0.85, sx - R * 0.05, sy - R * 0.35], fill=(255, 210, 210, 90))
@@ -138,26 +141,26 @@ def gm(word, sub, key):
     sy_ = gy + glyph.height + 14
     tm = Image.new("L", (W, H), 0); tm.paste(glyph, (gx, gy)); [tracked(ImageDraw.Draw(tm), (845, sy_ + n_ * 62), l_, fs, 255, 7, stroke_width=1, stroke_fill=255) for n_, l_ in enumerate(s.split('|'))]
     rv = v8["branch_rivers"](seed=9); rv.putalpha(ImageChops.subtract(rv.split()[3].point(lambda v: int(v * 0.45)), tm.filter(ImageFilter.MaxFilter(31)))); im = Image.alpha_composite(im, rv)
-    sx, sy = 610, 420                                                       # seal at RICHMOND
+    sx, sy = 600, 410                                                       # seal at RICHMOND
     # payoff = the rebuilt timber bridge over the flooded Chickahominy (Forge Bridge, 14 Jun 1862), vidIQ painting icon_copse_raw.jpg (AI-made, no people/text/flags)
     ic = Image.open("youtube/thumb/icon_copse_raw.jpg").convert("RGB").crop((120, 0, 1800, 1000))
     ic = ImageEnhance.Brightness(ImageEnhance.Contrast(ic).enhance(1.10)).enhance(1.12)
-    ic = ic.resize((540, int(540 * ic.height / ic.width)), Image.LANCZOS); px, py = 770, 330
+    ic = ic.resize((420, int(420 * ic.height / ic.width)), Image.LANCZOS); px, py = 835, 300
     ic = ic.convert("RGBA"); hh, ww_ = ic.height, ic.width; yy_, xx_ = np.mgrid[0:hh, 0:ww_].astype(np.float32)
     _n = np.array(Image.effect_noise((ww_, hh), 70).convert("L").filter(ImageFilter.GaussianBlur(9))).astype(np.float32) / 255 - 0.5
     _r = np.hypot((xx_ - ww_ * 0.5) / (ww_ * 0.5), (yy_ - hh * 0.5) / (hh * 0.5)) + _n * 0.35
     fa = np.clip((0.98 - _r) / 0.5, 0, 1); fa = fa * fa * (3 - 2 * fa)   # full smoothstep, torn-noise edge: no box or oval edge
     ic.putalpha(Image.fromarray((fa * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6)))
-    bloom = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(bloom).ellipse([px + 70, py + 140, px + 500, py + 300], fill=(255, 150, 50, 70)); im = Image.alpha_composite(im, bloom.filter(ImageFilter.GaussianBlur(45)))
+    bloom = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(bloom).ellipse([px + 50, py + 110, px + 380, py + 230], fill=(255, 150, 50, 70)); im = Image.alpha_composite(im, bloom.filter(ImageFilter.GaussianBlur(45)))
     im.alpha_composite(ic, (px, py))
     im = glossy_seal(im, (sx, sy), 72)
-    im = gold_arrow(im, [(sx + 72, sy + 2), (sx + 125, sy - 42), (px + 10, sy - 40), (px + 62, sy + 10)], 24, 40)   # ONE glowing blue arrow looping over the army to the bridge
+    im = gold_arrow(im, [(sx + 78, sy + 2), (sx + 150, sy - 30), (px - 80, sy - 22), (px + 8, sy + 4)], 26, 40)   # ONE glowing blue arrow looping over the army to the bridge
     fl = ImageFont.truetype(SER, 36)                                             # EXT: labels 38 -> 50 px
-    for t, (x, y), anc in [("CEMETERY HILL", (sx + 10, sy + 125), "ms"), ("CEMETERY RIDGE", (1030, 640), "ms")]:
+    for t, (x, y), anc in [("CEMETERY HILL", (sx + 25, sy + 125), "ms"), ("CEMETERY RIDGE", (1040, 585), "ms")]:
         g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).text((x, y), t, font=fl, fill=(255, 210, 140, 150), anchor=anc); im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(7)))
         im = v5["text_shadow"](im, (x, y), t, fl, (248, 236, 204), anc, off=(2, 4), blur=4, op=240, stroke_width=3, stroke_fill=(30, 22, 14))
     fd = ImageFont.truetype(SER, 26)
-    for t, x, yd in [("1 JULY", sx + 10, sy + 160), ("3 JULY", 1030, 676)]:
+    for t, x, yd in [("1 JULY", sx + 25, sy + 160), ("3 JULY", 1040, 621)]:
         im = v5["text_shadow"](im, (x, yd), t, fd, (255, 214, 120), "ms", off=(2, 3), blur=3, op=230, stroke_width=2, stroke_fill=(30, 22, 14))
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); shg = Image.new("RGBA", glyph.size, (0, 0, 0, 255)); shg.putalpha(glyph.point(lambda v: int(v * 0.5))); sh.alpha_composite(shg, (gx, gy + 8))
     im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(12))); col = Image.new("RGBA", glyph.size, (244, 236, 216, 255)); col.putalpha(glyph); im.alpha_composite(col, (gx, gy))
