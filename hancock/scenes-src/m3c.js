@@ -59,6 +59,7 @@ const R0 = { p1: [1230, 430, "XX"], p2: [1212, 494, "X"], p3: [1194, 558, "XX"],
   garnett: [1180, 740, ""], armistead: [1112, 760, ""], kemper: [1168, 830, ""] };
 Object.entries(R0).forEach(([id, [x, y, e]]) => UNIT(id, "british", [x, y], "infantry", { ech: e, name: id === "p2" ? "PETTIGREW" : id === "t2" ? "TRIMBLE" : undefined, nameAt: 0 }));
 UNIT("l2", "british", [1200, 1120], "infantry", { ech: "XX" });
+["p2", "t2"].forEach((id) => tl.to(B.units[id].el.querySelector(".tag"), { autoAlpha: 0, duration: 0.4 }, T_OUT));   // the tags step out as the line steps off
 const RG = { a1: [1300, 440], a2: [1284, 520], a3: [1268, 600], a4: [1256, 680], a5: [1256, 760], a6: [1246, 840] };
 Object.entries(RG).forEach(([id, p]) => UNIT(id, "british", p, "artillery", { ech: "" }));
 BANNER("pickett", "George Pickett", "gb", [1100, 830], 0, { side: "sw" });
@@ -70,8 +71,10 @@ const F = { p1: [1420, 520], p2: [1448, 598], p3: [1418, 648], p4: [1392, 694], 
 const E = { p2: [1468, 600], p3: [1438, 650], p4: [1412, 698], t1: [1414, 588], t2: [1386, 642], garnett: [1384, 748], armistead: [1340, 724], kemper: [1346, 798] };
 const T0 = T_OUT + 0.15, TF = T_ER - 0.2, TC0 = T_FENCE + 0.6, TC1 = SD - 0.4;
 const ST = { p1: 0.1, p2: 0.05, p3: 0.12, p4: 0.08, t1: 0.3, t2: 0.36, garnett: 0, armistead: 0.25, kemper: 0.04 };
-Object.keys(F).forEach((id) => march(id, [R0[id].slice(0, 2), F[id]], T0 + ST[id], TF - T0 - ST[id], { trail: true, dustSize: 16, dustOp: 0.45 }));
-Object.keys(E).forEach((id) => march(id, [F[id], E[id]], TC0 + ST[id] * 0.5, TC1 - TC0 - ST[id] * 0.5, { trail: false, dustSize: 12, dustOp: 0.35 }));
+// (dust only on the first ~2.2 s, as the boxes clear the woods: a long dusty march stalls the SwiftShader snapshot)
+Object.keys(F).forEach((id) => { const a = R0[id].slice(0, 2), f = F[id], d = TF - T0 - ST[id], u = 2.2 / d, m = [a[0] + (f[0] - a[0]) * u, a[1] + (f[1] - a[1]) * u];
+  march(id, [a, m], T0 + ST[id], 2.2, { trail: false, dustSize: 16, dustOp: 0.45 }); march(id, [m, f], T0 + ST[id] + 2.2, d - 2.2, { trail: false, dust: false }); });
+Object.keys(E).forEach((id) => march(id, [F[id], E[id]], TC0 + ST[id] * 0.5, TC1 - TC0 - ST[id] * 0.5, { trail: false, dust: false }));
 const pos = (id, t) => { const a = R0[id].slice(0, 2), f = F[id], e = E[id] || f, t0 = T0 + ST[id];
   if (t <= TF) { const u = Math.max(0, Math.min(1, (t - t0) / (TF - t0))); return [a[0] + (f[0] - a[0]) * u, a[1] + (f[1] - a[1]) * u]; }
   const t1 = TC0 + ST[id] * 0.5, u = Math.max(0, Math.min(1, (t - t1) / (TC1 - t1))); return [f[0] + (e[0] - f[0]) * u, f[1] + (e[1] - f[1]) * u]; };

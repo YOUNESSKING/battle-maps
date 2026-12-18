@@ -40,7 +40,7 @@ const ZK = (t0, t1, a, b) => { const e = gsap.parseEase("sine.inOut"), K = [];
     K.push([+t.toFixed(3), a[0] + (b[0] - a[0]) * v, a[1] + (b[1] - a[1]) * v, s, "none"]); } return K; };
 const CW0 = [1600, 900, 0.75], CW1 = [1880, 1100, 1.05];
 const CL = [...PP(1560, 735), SP(1.6)], CL2 = [...PP(1350, 690), SP(1.45)], CEND = CL2;   // = m1b frame 0
-const tZ0 = T_WB + 0.3, tZ1 = T_FORTS + 1.9;
+const tZ0 = T_WB + 0.3, tZ1 = T_FORTS + 1.1;   // short: the outer map's magnified name shows in the inset's feather for < 1 s
 camera([[0, ...CW0], [T_MCC, ...CW0], [T_BACK + 1.2, ...CW1, "sine.inOut"], [tZ0 - 0.05, ...CW1], ...ZK(tZ0, tZ1, CW1, CL), [T_PLAN, ...CL],
   [T_OW + 1.6, ...CL2, "power2.inOut"], [T_ROAD + 1.8, ...CL2], [END, ...CEND, "sine.inOut"]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -116,6 +116,6 @@ const WG = ["wg1", "wg2", "wg3"], WGS = [[950, 555], [985, 605], [1018, 650]], W
 WG.forEach((id, i) => { UNIT(id, "british", PP(...WGS[i]), "supply", { ech: "", t: T_WAG + 0.05 + i * 0.25 });
   march(id, PPL([WGS[i], ...RR.filter((q) => q[1] < WGS[i][1] && q[1] > WGE[i][1]), WGE[i]]), T_WAG + 0.5 + i * 0.1, END - T_WAG - 0.4, { trail: false, dustSize: 20, dustOp: 0.35 }); });
 arw({ pts: PPL([[868, 372], [850, 329], [832, 280], [815, 230]]), side: "rome", t: T_ROAD + 0.05, dur: 1.2, width: AW(SP(1.45), 8) });
-PLACE_LABEL("road to Richmond", PP(900, 456), T_ROAD + 0.4, { dx: 150, dy: -6, size: 26 });
+PLACE_LABEL("road to Richmond", PP(905, 456), T_ROAD + 0.4, { dx: 270, dy: 10, size: 26 });
 if (GD.var.audit) LABEL_AUDIT([3, 7, 11, 15, 19, 23, 27, 31, 35], { show: true });
 }

@@ -25,3 +25,16 @@ video."); these are logged so he can overrule any of them.
    it "if practicable".) Move names 1 THE DAM, 2 THE FIVE MINUTES, 3 THE WALL; method card THE HANCOCK METHOD: TAKE WHAT THEY LEAVE · BUY THE
    MINUTES · STAND WHERE IT HITS. Human detail at the name slam: named after Winfield Scott. Set-up/pay-off: Armistead's farewell (background) ->
    the Angle (move 3).
+7. **Narration:** 708.55 s (11:49) + 16 s tail = ~12:05. Voice A = Chatterbox conversion (`tts/convert_voice.py`, ref `tts/voices/test_A_chatterbox.mp3`,
+   as earlier films; `owner_ref.wav` is not in the repo). Pronunciation: Magruder (PHON). Hook: stakes 0-13.2 s, promise "the same army broke
+   Pickett's Charge" at ~14-18 s, name slam 57 s, move 1 at 1:48.
+8. **Archive inserts** placed on still moments only (m1-10 lithograph "Hancock's charge, Williamsburg" c.1893, labelled as a lithograph; m2-1 end the
+   Evergreen Cemetery gatehouse 1863; m3-7 Armistead; e-1 the 1880 poster) so no ledger or key beat is hidden. No PD 1st Minnesota image found.
+9. **Opening:** dive file `dive/films/hancock.json` (gwide -> gettys, target Cemetery Hill, SW 8.0, K 2.0, landing 9.4 s, stamp ONE HILL AWAY on its
+   words, no flag pins (flag pins cannot take a start time: Longstreet backlog avoided)). Dive frames + PLQ pass + seam + splice LOCAL (frames18 ~6 min).
+   Known: ~0.3 s plaque/label ghost at the hand-off (locked seam code, = Stuart/Wayne backlog).
+10. **Local renders:** `hyperframes render` must run with HYPERFRAMES_RENDER_DETACHED=1 (+ setsid) or it is cancelled when its launching shell
+    exits (lesson). Masks `*_m_{water,land,swamp}.png` for gettys/gwide/penwide/east were not in git (gitignored): rebuilt approximately from the
+    basemap colours by the scene agents. Locked sounds hard-linked from goosegreen (SOUND LOCK OK).
+11. **Pilot** (hook-a..hook-b, 0-82.05 s, local SwiftShader): LOOK LOCK OK, 0 dark frames, flash sync 24/24, SOUND LOCK OK, -14.0 LUFS.
+    Drift sheet `build/drift_pilot.jpg`.

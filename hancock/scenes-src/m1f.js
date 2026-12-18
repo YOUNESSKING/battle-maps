@@ -85,7 +85,7 @@ camera([[0, ...C0], [T_OVER + 0.3, 1682, 575, 2.9], [T_NIGHT - 0.2, 1680, 585, 2
   [T_RULE + 0.4, 1640, 660, 1.75, "sine.inOut"], [END, 1645, 640, 1.78, "sine.inOut"]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 CLOCK0("17:10");
-BW.legend(0, 0.4, ARMIES);   // T_OVER is the scene start: out at once (a fade-out before 0.05 would be killed by NOW0) NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
+BW.legend(0, 0.4, ARMIES); NOW0([...BW.O.root.querySelectorAll(".legend")].pop());   // T_OVER = the scene start: out at once (a fade-out before 0.05 would be killed by NOW0)
 BW.legend(T_ABAN + 0.4, T_RULE - 0.2, ARMIES);
 // frame 0 (as m1e ends): the works, the fort garrison, the Union centre, Hancock's line at the foot of the slope, the garrison in R11, the battery;
 //   Early's brigade gone back into the woods (two small grey groups of stragglers left where they broke)
