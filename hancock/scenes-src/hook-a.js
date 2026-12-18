@@ -16,6 +16,8 @@
 //   close behind them (under the last stratus, 8.9); "running back through the town": the blue boxes run down the roads, through the town and onto
 //   the hill (9.8-12.4, dust), the red boxes follow into the town's edge (stop >= 80 screen px behind); "toward a cemetery on that hill": a gold ring
 //   pulses on Cemetery Hill (11.45) and the carved label CEMETERY HILL on "cemetery" (12.1); both side flags after the landing. No hero, no banner.
+// FIX1 (pilot critics A+B): the dive's red corps advance from frame 0 (stepped box pins in films/hancock.json); the XI Corps pin is off the baked
+//   "Gettysburg" G; the 2D units all start INSIDE the landed frame (and off the baked town name), so nothing walks in after the hand-off.
 {
 const H1 = "hook-1";
 const _p = [at(H1, "eighteen sixty-three"), at(H1, "one hill away"), at(H1, "losing the battle of Gettysburg"), at(H1, "Its broken corps were running back through the town"),
@@ -59,7 +61,7 @@ seg(W_.toward + 0.02, END, CRUN, CHILL, "sine.inOut");
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the wide layout (gwide px) = films/hancock.json pins: under the dive from frame 0, hidden before the swap
 // ---------------------------------------------------------------------------------------------------------------------------------
-const WR = { wa: [1140, 688], wb: [1150, 745], wc: [1232, 638], wd: [1350, 668] }, WB = { wx: [1196, 700], wy: [1292, 698], wz: [1262, 748] };
+const WR = { wa: [1140, 688], wb: [1150, 745], wc: [1232, 638], wd: [1330, 674] }, WB = { wx: [1196, 700], wy: [1278, 672], wz: [1262, 748] };   // = the json pins' last steps (fix1)
 Object.entries(WR).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: "XXX" }));
 Object.entries(WB).forEach(([id, p]) => UNIT(id, "allies", p, "infantry", { ech: "XX" }));
 gsap.set(B.units.wd.el, { autoAlpha: 0 }); tl.to(B.units.wd.el, { autoAlpha: 1, duration: 0.3 }, W_.losing);   // = the dive's drop pin
@@ -72,14 +74,16 @@ const UNITF = (id, side, p, type, o = {}) => { UNIT(id, side, p, type, { ...o, t
 const DUST = { dustSize: 4.5, dustOp: 0.45, trail: false };   // gwide px: ~60 screen px at the landed scale
 // the routes back (gettys px): I Corps down the Chambersburg Pike from Seminary Ridge, XI Corps down the Carlisle / Harrisburg roads, through the
 //   town (hub 1080,612) and out the Baltimore Pike / Taneytown Road onto Cemetery Hill. End spots >= 30 gettys px (~75 screen px) apart.
+// fix1: every start spot INSIDE the landed frame (CEND: x 728..1466, y 545..960) and clear of the baked "Gettysburg" (x 915-1055, y 612-636), so the
+//   units are all on screen at the hand-off and nothing walks in later; the red keep the dive's directions (Hill W / SW, Rodes N, Early NE)
 const ROUTES = {
-  b0: [[930, 585], [1000, 588], [1048, 594], [1062, 640], [1060, 700], [1060, 735]],    // I Corps (west, the Chambersburg Pike, the town's west side)
-  b1: [[945, 690], [995, 700], [1040, 725], [1085, 778]],                               // I Corps (south-west, across the fields from Seminary Ridge)
-  b2: [[1062, 515], [1072, 560], [1080, 612], [1092, 670], [1110, 730]],                // XI Corps (north, the Carlisle road through the town)
-  b3: [[1170, 565], [1140, 592], [1112, 628], [1122, 690], [1140, 765]],                // XI Corps (north-east, the Harrisburg road, the town's east side)
+  b0: [[900, 664], [965, 662], [1025, 656], [1052, 680], [1058, 712], [1058, 735]],     // I Corps (west, below the town's baked name)
+  b1: [[930, 705], [990, 712], [1040, 730], [1080, 775]],                               // I Corps (south-west, across the fields from Seminary Ridge)
+  b2: [[1088, 620], [1086, 652], [1095, 690], [1112, 728]],                // XI Corps (north, the Carlisle road through the town)
+  b3: [[1165, 626], [1138, 656], [1128, 700], [1142, 762]],                // XI Corps (north-east, the Harrisburg road, the town's east side)
 };
 const RED = {   // Lee's army: Hill from the west, Ewell (Rodes, Early) from the north; they follow to the town's edge (well behind the blue)
-  r0: [[850, 572], [945, 586]], r1: [[870, 672], [948, 680]], r2: [[1035, 480], [1048, 562]], r3: [[1205, 505], [1168, 575]] };
+  r0: [[800, 630], [872, 640]], r1: [[815, 705], [880, 712]], r2: [[1140, 578], [1110, 606]], r3: [[1235, 588], [1190, 612]] };   // north of the blue row (never interleaved)
 const TIN = SW + 0.9;    // under the last stratus
 Object.entries(ROUTES).forEach(([id, r], i) => UNITF(id, "allies", PP(...r[0]), "infantry", { ech: "XX", t: TIN + 0.04 * i, fade: 0.3 }));
 Object.entries(RED).forEach(([id, r], i) => UNITF(id, "british", PP(...r[0]), "infantry", { ech: "XX", t: TIN + 0.06 + 0.04 * i, fade: 0.3 }));

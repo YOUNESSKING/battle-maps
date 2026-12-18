@@ -13,12 +13,16 @@
 //   pauses, no impact boom: it would land on the words); "twelve and a half thousand": card 12,500 / MEN, + ACROSS 1 MILE on "a mile"; the red line
 //   halts at the Emmitsburg Road (~60 screen px short of the blue line); "About half": the red boxes are hit; "did not come back": three wiped out, four
 //   rout back west; card ABOUT HALF LOST (lower third). ONE smoke preset (cannon). No hero name.
+// FIX1 (pilot critics A+B): no unspoken ridge labels: a gold ring on "that hill", the ridge traced from the hill down to the Round Tops and pulsed on
+//   "the ridge beside it"; the red line steps off Seminary Ridge on "broke" (3.78), crosses the fields and the Emmitsburg Road and halts ~40 screen px
+//   short of the blue line on "open ground" (13.45); hit on "About half", wiped / routed on "did not come back"; guns ~0.25 s earlier (5.22 / 8.78 /
+//   13.90, at the word ends) so the tails clear the next words; THE ARMIES sub "defending" / "Pickett's Charge"; tag 36 px.
 {
 const H2 = "hook-2";
-const _p = [at(H2, "Two days later"), at(H2, "from that hill and the ridge beside it"), at(H2, "Pickett's Charge"), at(H2, "one of the most famous charges"),
+const _p = [at(H2, "Two days later"), at(H2, "from that hill and the ridge beside it"), at(H2, "Pickett's Charge"), at(H2, "broke Pickett's Charge"), at(H2, "the ridge beside it"), at(H2, "open ground"), at(H2, "one of the most famous charges"),
   at(H2, "twelve and a half thousand"), at(H2, "across a mile of open ground"), at(H2, "About half of them"), at(H2, "did not come back")];
-const W_ = { days: 0.03, hill: 1.33, pick: 4.14, famous: 6.03, k125: 9.97, men: 10.9, mile: 12.94, half: 14.72, back: 15.8 };
-const G1 = 5.45, G2 = 9.05, G3 = 14.12;     // the guns, in the pauses 5.38-6.03 / 8.93-9.60 / 14.06-14.72
+const W_ = { days: 0.03, hill: 1.33, thathill: 1.6, ridge: 2.05, broke: 3.78, pick: 4.14, famous: 6.03, k125: 9.97, men: 10.9, mile: 12.94, open: 13.45, half: 14.72, back: 15.8 };
+const G1 = 5.22, G2 = 8.78, G3 = 13.90;     // fix1: the guns ~0.25 s earlier, at the word ends (voice.wav: words fade out ~5.3 / ~8.7 / ~13.95), so the tails clear the next words
 LIVING({ clouds: 0.1 });
 const goldTrace = (pts, t, until, w = 2.2) => { const d = "M" + pts.map((q) => q.join(" ")).join(" L"), g = document.createElementNS(NSs, "g");
   g.innerHTML = `<path d="${d}" fill="none" stroke="rgba(30,22,8,.75)" stroke-width="${w * 2.1}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#e8c463" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -36,13 +40,13 @@ const GN = { g0: [1022, 918], g1: [1022, 998] };
 Object.entries(GN).forEach(([id, p]) => UNIT(id, "allies", p, "artillery", { ech: "" }));
 // Lee's line on Seminary Ridge (Pettigrew + Trimble north, Pickett south at Spangler's Woods) -> the Emmitsburg Road (Codori), the Angle ahead
 const R0 = [[893, 785], [888, 818], [880, 851], [866, 884], [855, 917], [847, 950], [842, 984]];
-const R1 = [[972, 826], [968, 855], [965, 884], [962, 912], [960, 940], [959, 968], [958, 996]];
+const R1 = [[1004, 822], [990, 852], [978, 884], [980, 914], [978, 944], [978, 970], [980, 998]];   // fix1: across the Emmitsburg Road, ~40 screen px short of the blue line
 const RID = R0.map((p, i) => UNIT("r" + i, "british", p, "infantry", { ech: "XX" }));
-const TSTEP = W_.pick + 0.2, TARR = G3 - 0.45;
+const TSTEP = W_.broke, TARR = W_.open;   // fix1: steps off on "broke", arrives on "open ground"
 const DUST = { dustSize: 7, dustOp: 0.4, trail: false };
 RID.forEach((id, i) => march(id, [R0[i], R1[i]], TSTEP + 0.05 * i, TARR - TSTEP - 0.05 * i, DUST));
 const rAt = (i, t) => { const u = Math.max(0, Math.min(1, (t - TSTEP - 0.05 * i) / (TARR - TSTEP - 0.05 * i))); return [R0[i][0] + (R1[i][0] - R0[i][0]) * u, R0[i][1] + (R1[i][1] - R0[i][1]) * u]; };
-SIDEFLAG("us", [1105, 905], 0); SIDEFLAG("gb", [800, 840], 0);
+SIDEFLAG("us", [1105, 905], 0); SIDEFLAG("gb", [790, 830], 0);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // camera: the whole field (Culp's Hill .. Little Round Top, Seminary Ridge .. Cemetery Ridge), then a push onto the Angle with the advancing line
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -55,23 +59,25 @@ camera([[0, ...C0], [W_.pick, ...C1, "sine.inOut"], [G2 - 0.15, 979, 940, 2.0, "
   gsap.set(fl, { autoAlpha: 0.85 }); tl.to(fl, { autoAlpha: 0, duration: 0.3, ease: "power2.out" }, 0.02); SFX("whoosh", 0); }
 { const PQ = BW.date("July 1863", 0, null, false); tl.getTweensOf(PQ).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(PQ, { autoAlpha: 1, y: 0 }); }
 BW.date("3 JULY 1863", W_.days + 0.1); SFX("tick", W_.days + 0.2);
-BW.legend(0, W_.k125 - 0.2, [{ name: "Union", sub: "the same army", color: "#2c57b7" }, { name: "Confederates", sub: "attacking", color: "#bc2528" }]);
+BW.legend(0, W_.k125 - 0.2, [{ name: "Union", sub: "defending", color: "#2c57b7" }, { name: "Confederates", sub: "Pickett's Charge", color: "#bc2528" }]);
 { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }
 // "from that hill and the ridge beside it": the fish-hook traced in ink + the gold ring on Cemetery Hill
-goldTrace([[1192, 775], [1150, 745], [1100, 742], [1062, 790], [1040, 840], [1010, 885], [1008, 960], [1012, 1040], [1015, 1110], [1022, 1200]], W_.hill + 0.05, W_.hill + 3.2, 2.2);
+// fix1: "that hill" = the ring; "the ridge beside it" = the ridge line traced from the hill down to the Round Tops, then pulsed (no unspoken labels)
+{ const g = goldTrace([[1090, 768], [1062, 795], [1046, 840], [1026, 885], [1020, 960], [1020, 1040], [1022, 1120], [1026, 1215]], W_.ridge, W_.broke + 1.4, 2.4);
+  tl.to(g, { opacity: 0.35, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 3 }, W_.ridge + 0.85); }
 { const C = [1097, 753], c = document.createElementNS(NSs, "circle"); c.setAttribute("cx", C[0]); c.setAttribute("cy", C[1]); c.setAttribute("r", 30);
   Object.entries({ fill: "none", stroke: "#f3cf5a", "stroke-width": 3.5, opacity: 0 }).forEach(([k, v]) => c.setAttribute(k, v));
   c.style.filter = "drop-shadow(0 0 6px rgba(255,212,90,.9))"; OVL.appendChild(c);
-  tl.to(c, { attr: { opacity: 1 }, duration: 0.25 }, W_.hill + 0.4); tl.fromTo(c, { attr: { r: 30 } }, { attr: { r: 46 }, duration: 0.6, ease: "sine.out", immediateRender: false }, W_.hill + 0.4);
-  tl.to(c, { attr: { opacity: 0 }, duration: 0.5 }, W_.hill + 1.6); }
+  tl.to(c, { attr: { opacity: 1 }, duration: 0.25 }, W_.thathill); tl.fromTo(c, { attr: { r: 30 } }, { attr: { r: 46 }, duration: 0.6, ease: "sine.out", immediateRender: false }, W_.thathill);
+  tl.to(c, { attr: { opacity: 0 }, duration: 0.5 }, W_.thathill + 1.0); }
 // "Pickett's Charge": the stamp (the narrator's words) over the stepping-off line
-wstampL("PICKETT'S CHARGE", 860, 735, W_.pick + 0.05, W_.pick + 3.0, null, 24);
+wstampL("PICKETT'S CHARGE", 870, 735, W_.pick + 0.05, W_.pick + 3.0, null, 36);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the guns (ONE preset: cannon). No impact boom (the impact at +0.5 s would land on the words): the fire cue only, the dust stays visual.
 // ---------------------------------------------------------------------------------------------------------------------------------
 const FR = (t) => Math.ceil(t * 30 - 1e-6) / 30;
 const SHOTS = [[GN.g0, G1, 2], [GN.g1, G2, 4], [GN.g0, G3, 3]].map(([g, t, ri]) => ({ g, t: FR(t), ri, aim: rAt(ri, FR(t) + 0.5) }));
-SHOTS.forEach((s, k) => { SFX("fire", s.t); BW.cannon([s.g[0] - 12, s.g[1] - 4], s.t, s.aim, { unit: s.g === GN.g0 ? "g0" : "g1", impact: 0.5, target: s.aim, impactOff: [22, k === 1 ? -16 : 16] }); });
+SHOTS.forEach((s, k) => { SFX("fire", s.t); BW.cannon([s.g[0] - 12, s.g[1] - 4], s.t, s.aim, { unit: s.g === GN.g0 ? "g0" : "g1", impact: 0.5, target: s.aim, impactOff: k === 2 ? [-22, 14] : [22, k === 1 ? -16 : 16] }); });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // cards: 12,500 / MEN (+ ACROSS 1 MILE on "a mile"), then ABOUT HALF LOST (lower third) on "did not come back"
 // ---------------------------------------------------------------------------------------------------------------------------------

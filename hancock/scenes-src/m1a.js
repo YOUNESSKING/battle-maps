@@ -105,17 +105,20 @@ focus(PP(1550, 800), 110, T_HOLD + 0.4, T_RAIN + 1.6);
 const WEST = [[1525, 759], [1483, 750], [1437, 752], [1394, 756], [1360, 741], [1319, 721], [1289, 689], [1250, 680], [1199, 673], [1146, 676], [1094, 680], [1048, 680], [1005, 630], [963, 577], [930, 515], [900, 456]];
 const WSUB = (i0, i1) => PPL(WEST.slice(i0, i1 + 1));
 // (the town's baked name sits just N of the road: the boxes leave the frame W before the town, the wagons are already W of it)
-UNIT("w1", "british", PP(1483, 750), "infantry", { ech: "", t: T_AWAY - 0.2 });
-UNIT("w2", "british", PP(1437, 752), "infantry", { ech: "", t: T_AWAY - 0.1 });
-march("w1", WSUB(1, 5), T_AWAY + 0.1, 4.2, { trail: false, dustSize: 24, dustOp: 0.4 });
-march("w2", WSUB(2, 6), T_AWAY + 0.4, 4.2, { trail: false, dustSize: 24, dustOp: 0.4 });
+// fix1: they drop in W of the fort garrison (were on top of g1)
+UNIT("w1", "british", PP(1437, 752), "infantry", { ech: "", t: T_AWAY - 0.2 });
+UNIT("w2", "british", PP(1394, 756), "infantry", { ech: "", t: T_AWAY - 0.1 });
+march("w1", WSUB(2, 6), T_AWAY + 0.4, 4.2, { trail: false, dustSize: 24, dustOp: 0.4 });
+march("w2", WSUB(3, 7), T_AWAY + 0.1, 4.2, { trail: false, dustSize: 24, dustOp: 0.4 });
 hideU(["w1", "w2"], T_AWAY + 4.3);
 // "Confederate wagons": three wagons roll out the Richmond road (spaced ~60 screen px); "on the road to Richmond": a thin red arrow up it + label
-const RR = [[1005, 630], [963, 577], [930, 515], [900, 456], [880, 400], [850, 329]];
-const WG = ["wg1", "wg2", "wg3"], WGS = [[950, 555], [985, 605], [1018, 650]], WGE = [[870, 380], [900, 456], [930, 515]];
+// fix1: the wagons, arrow and label inside the final framing (1350,690 x1.45: visible wburg y >= ~360); the wagons fade into the distance at the cut
+const RR = [[1048, 680], [1005, 630], [963, 577], [930, 515], [900, 456]];
+const WG = ["wg1", "wg2", "wg3"], WGS = [[1000, 624], [1030, 660], [1062, 692]], WGE = [[948, 548], [978, 598], [1012, 640]];
 WG.forEach((id, i) => { UNIT(id, "british", PP(...WGS[i]), "supply", { ech: "", t: T_WAG + 0.05 + i * 0.25 });
-  march(id, PPL([WGS[i], ...RR.filter((q) => q[1] < WGS[i][1] && q[1] > WGE[i][1]), WGE[i]]), T_WAG + 0.5 + i * 0.1, END - T_WAG - 0.4, { trail: false, dustSize: 20, dustOp: 0.35 }); });
-arw({ pts: PPL([[868, 372], [850, 329], [832, 280], [815, 230]]), side: "rome", t: T_ROAD + 0.05, dur: 1.2, width: AW(SP(1.45), 8) });
-PLACE_LABEL("road to Richmond", PP(905, 456), T_ROAD + 0.4, { dx: 270, dy: 10, size: 26 });
+  march(id, PPL([WGS[i], ...RR.filter((q) => q[1] < WGS[i][1] && q[1] > WGE[i][1]), WGE[i]]), T_WAG + 0.5 + i * 0.1, END - T_WAG - 0.9, { trail: false, dustSize: 20, dustOp: 0.35 });
+  tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.5 }, END - 0.55); });
+arw({ pts: PPL([[934, 524], [918, 491], [905, 462]]), side: "rome", t: T_ROAD + 0.05, dur: 0.9, width: AW(SP(1.45), 8) });   // clear of the plaque (top-left)
+PLACE_LABEL("road to Richmond", PP(905, 470), T_ROAD + 0.4, { dx: 200, dy: 0, size: 26 });
 if (GD.var.audit) LABEL_AUDIT([3, 7, 11, 15, 19, 23, 27, 31, 35], { show: true });
 }

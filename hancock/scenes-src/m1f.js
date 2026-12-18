@@ -60,7 +60,7 @@ const FWD = { h1: [1650, 580], h2: [1686, 600], h3: [1716, 630], h4: [1758, 606]
 const NV = [-0.84, 0.55];   // toward the enemy (SW-W)
 const CREST = { h1: [1684, 525], h2: [1699, 548], h3: [1715, 572], h4: [1730, 595] };   // the crest SW of R11 (m1-8 volleys)
 const BACK = Object.fromEntries(Object.entries(CREST).map(([k, p]) => [k, [p[0] - NV[0] * 16, p[1] - NV[1] * 16]]));   // just behind it (m1-7 end)
-const HG_BACK = [1786, 566], H5_IN = [1760, 528];
+const HG_BACK = [1800, 576], H5_IN = [1760, 528];
 // Early's brigade: out of the woods W of R8 / R9, up the open slope to ~30 paces under the crest
 const EW = { e1: [1548, 600], e2: [1556, 632], e3: [1564, 664], e4: [1572, 696] };
 const ES = { e1: [CREST.h1[0] + NV[0] * 32, CREST.h1[1] + NV[1] * 32], e2: [CREST.h2[0] + NV[0] * 32, CREST.h2[1] + NV[1] * 32],
@@ -86,20 +86,20 @@ camera([[0, ...C0], [T_OVER + 0.3, 1682, 575, 2.9], [T_NIGHT - 0.2, 1680, 585, 2
 // ---------------------------------------------------------------------------------------------------------------------------------
 CLOCK0("17:10");
 BW.legend(0, 0.4, ARMIES); NOW0([...BW.O.root.querySelectorAll(".legend")].pop());   // T_OVER = the scene start: out at once (a fade-out before 0.05 would be killed by NOW0)
-BW.legend(T_ABAN + 0.4, T_RULE - 0.2, ARMIES);
+BW.legend(T_ABAN + 0.4, T_SUP - 0.25, ARMIES);   // fix1: steps out for the headline card
 // frame 0 (as m1e ends): the works, the fort garrison, the Union centre, Hancock's line at the foot of the slope, the garrison in R11, the battery;
 //   Early's brigade gone back into the woods (two small grey groups of stragglers left where they broke)
 const W = WORKS({ rhTaken: true });
 Object.entries(FG).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: "" }));
 UNIT("fg", "british", FGUN, "artillery", { ech: "" });
 Object.entries(UC).forEach(([id, p]) => UNIT(id, "allies", p, "infantry", { ech: "" }));
-const FT = Object.fromEntries(Object.entries(CREST).map(([k, p]) => [k, [p[0] + NV[0] * 24, p[1] + NV[1] * 24]]));
+const FT = Object.fromEntries(Object.entries(CREST).map(([k, p]) => [k, [p[0] + NV[0] * 26, p[1] + NV[1] * 26]]));   // = m1e end (fix1)
 ["h1", "h2", "h3", "h4"].forEach((id) => UNIT(id, "allies", FT[id], "infantry", { ech: "" }));
 UNIT("h5", "allies", H5_IN, "infantry", { ech: "" }); UNIT("hg", "allies", HG_BACK, "artillery", { ech: "" });
 const HB = BANNER("hancock", "Winfield Scott Hancock", "us", "h4", 0, { side: "ne" });
 // "It was over in twenty-three minutes": the line comes back up to the crest (no idle boxes); the ledger, each row on its words (THE ARMIES out)
 ["h1", "h2", "h3", "h4"].forEach((id, i) => march(id, [FT[id], CREST[id]], T_OVER + 0.3 + i * 0.1, 3.0, { trail: false, dustSize: 16, dustOp: 0.3 }));
-BW.O.ledger.show(T_OVER - 0.05, { title: "WILLIAMSBURG", sub: "5 May 1862 · the fight at the redoubt" });
+BW.O.ledger.show(T_OVER - 0.05, { title: "WILLIAMSBURG", sub: "5 May 1862" });   // fix1: no unspoken sub-line
 BW.rowParts("blue", [["Over in ", T_OVER + 0.05], ["23 minutes", T_23 + 0.1]]);
 BW.rowParts("blue", [["Lost ", T_HL + 0.05], ["about 130", T_130 + 0.1]]);
 BW.rowParts("red", [["Lost ", T_CL + 0.05], ["about 500", T_500 + 0.1]]);
@@ -112,6 +112,9 @@ BW.O.ledger.hide(T_NIGHT - 0.1);
 const ORDER = ["r1", "r2", "r3", "r4", "r5", "fm", "r7", "n8", "n9", "r12", "r13"];
 ORDER.forEach((k, i) => REDOUBT_TAKEN(W[k], T_ABAN + 0.3 + i * 0.12));
 HATCH(BAND(LINEPTS, 34), "allies", T_ABAN + 0.3, { hold: 2.6 });
+// fix1: on the wide shot the four crest boxes would touch (28 map px x1.6 = 45 px): h1 and h3 close up into h2 / h4 and fade (one line, 2 boxes)
+[["h1", "h2"], ["h3", "h4"]].forEach(([a, b], i) => { march(a, [CREST[a], [(CREST[a][0] + CREST[b][0]) / 2, (CREST[a][1] + CREST[b][1]) / 2]], T_NIGHT + 0.4 + i * 0.1, 1.2, { trail: false, dust: false });
+  tl.to(B.units[a].el, { autoAlpha: 0, duration: 0.6 }, T_NIGHT + 1.0 + i * 0.1); });
 SFX("hit", T_ABAN + 0.35);
 // "McClellan reported that Hancock's fight had turned the enemy's left": McClellan's banner on the centre; a thin blue arrow round the line's left
 const MB = BANNER("mcclellan", "George McClellan", "us", "u2", T_MCC + 0.05, { side: "se", until: T_RULE - 0.2 });
@@ -124,7 +127,7 @@ tl.fromTo(NEWS, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.45, e
 tl.to(NEWS, { autoAlpha: 0, duration: 0.35 }, T_RULE - 0.15); SFX("tick", T_SUP + 0.1);
 PULSE(HB.firstElementChild, T_SUP + 0.3, 1.14);
 // "Rule one: take what the enemy leaves you, and do not give it back": the method card, row 1 only (on its words), alone to the cut
-GG.METHOD = ["TAKE WHAT THEY LEAVE", "BUY TIME", "STAND WHERE IT LANDS"]; GG.METHOD_TITLE = "THE HANCOCK METHOD";
+GG.METHOD = ["TAKE WHAT THEY LEAVE", "BUY THE MINUTES", "STAND WHERE IT HITS"]; GG.METHOD_TITLE = "THE HANCOCK METHOD";
 const MC = GG.method(1, T_TAKE - 0.15, null, [T_TAKE + 0.05]); MC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; MC.style.top = "150px";
 focus(RH, 70, T_GIVE + 0.1, END + 1);
 // m1-10 "A year later ..." is covered by an archive still (archive_inserts.json): the map stays still under it

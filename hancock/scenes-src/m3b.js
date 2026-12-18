@@ -77,7 +77,7 @@ const TS = [
   SHOT("a2", 22.99, [1546, 660], [14, 14], true),
   SHOT("a4", 23.16, [1560, 760], [16, -12], false)];
 // "low stone wall": the wall in front of the blue boxes; "lay flat": the infantry boxes flatten behind it
-TRACE([[1496, 580], [1494, 654], [1466, 670], [1468, 720], [1464, 772], [1456, 830], [1458, 890]], T_WALL + 0.05, T_WALL + 1.2, { col: "#5b5346", w: 5.0, op: 0.92 });
+TRACE([[1496, 580], [1494, 654], [1466, 670], [1468, 720], [1464, 772], [1456, 830], [1458, 890]], T_WALL + 0.05, T_WALL + 1.2, { col: "#3e372c", w: 9.0, op: 0.95 });
 ["h1", "h2", "g1", "g2", "vt", "s2"].forEach((id, i) => tl.to(BLK(id), { scaleY: 0.55, duration: 0.35, ease: "power2.out" }, T_FLAT + 0.1 + i * 0.06));
 // "Hancock did not. He rode slowly along his line, on horseback, in full view": north to the end of the line, then slowly south behind the wall
 PULSE(HAN.firstElementChild, T_DID + 0.1, 1.12);

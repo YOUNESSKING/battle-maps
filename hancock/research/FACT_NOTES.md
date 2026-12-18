@@ -84,3 +84,11 @@ Feigned retreat; "Gentlemen, charge"; Hancock's loss "20"; "two redoubts occupie
 - Meade arrived after midnight (~1 am, 2 Jul) and fought on the ground Hancock chose [S].
 - An officer protested his exposure during the cannonade; he kept riding (biographies; the "corps commander's life" line is NOT used: film/Foote) [H].
 - The nail: pulled it out himself and joked the enemy must be "hard up for ammunition" (Foote vol. 2; popular account, no primary source found) -> spoken with "as the story goes" [H]. https://civilwartalk.com/threads/what-did-he-mean.223263/page-2 , https://www.battlefields.org/learn/biographies/winfield-scott-hancock
+
+## Thumbnail word HE CHOSE IT. (support)
+- Meade's 1:10 pm order (OR27): Hancock to assume command of the corps on the field and judge whether the ground and position suited a battle
+  ("If you think the ground and position there a better one to fight a battle under existing circumstances, you will so advise the General") [S].
+- Hancock's 5:25 pm dispatch: the position "cannot well be taken ... I think we can retire; if not, we can fight here" [S, OR27 p.366].
+- Wikipedia (citing Jordan p. 81, Tagg pp. 33-35): "He had the authority from Meade to withdraw, so he was responsible for the decision to stand
+  and fight at Gettysburg." [S]. Caveat: Howard had first posted a reserve on Cemetery Hill and later received the Thanks of Congress for
+  selecting it [S]; the word claims the decision to FIGHT there was Hancock's, which the sources support.

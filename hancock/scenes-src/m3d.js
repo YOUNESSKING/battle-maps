@@ -70,7 +70,7 @@ BW.legend(0, END + 1, [{ name: "Union", sub: "Hancock's corps", color: "#2c57b7"
 NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 = m3c's end
-TRACE([[1496, 580], [1494, 654], [1466, 670], [1468, 720], [1464, 772], [1456, 830], [1458, 890]], { col: "#5b5346", w: 5.0, op: 0.92 });
+TRACE([[1496, 580], [1494, 654], [1466, 670], [1468, 720], [1464, 772], [1456, 830], [1458, 890]], { col: "#3e372c", w: 9.0, op: 0.95 });
 const ROADF = [[1552, 474], [1388, 739], [1374, 756], [1286, 850]];
 const OFF = (pts, d) => pts.map((q, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [q[0] + (b[1] - a[1]) / l * d, q[1] - (b[0] - a[0]) / l * d]; });
 [7, -7].forEach((d) => TRACE(OFF(ROADF, d), { col: "#4a3b22", w: 2.2, op: 0.9 }));
@@ -85,14 +85,14 @@ const UG = { cg: [1484, 676], ug1: [1590, 668], ug2: [1585, 800], ug3: [1575, 93
 Object.entries(UG).forEach(([id, p]) => UNIT(id, "allies", p, "artillery", { ech: "" }));
 UNIT("hq", "allies", [1532, 878], "cavalry", { ech: "" });
 const HAN = BANNER("hancock", "Winfield Scott Hancock", "us", "hq", 0, { side: "east" });
-const E = { p2: [1468, 600], p3: [1438, 650], p4: [1412, 698], t1: [1414, 588], t2: [1386, 642], garnett: [1384, 748], armistead: [1340, 724], kemper: [1346, 798] };
+const E = { p2: [1440, 600], p3: [1414, 650], p4: [1390, 698], t1: [1390, 588], t2: [1362, 642], garnett: [1370, 748], armistead: [1330, 724], kemper: [1346, 798] };
 const ECH = { p2: "X", p3: "XX", p4: "XX", t1: "X", t2: "X", garnett: "", armistead: "", kemper: "" };
 Object.entries(E).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: ECH[id], name: id === "p2" ? "PETTIGREW" : id === "t2" ? "TRIMBLE" : undefined, nameAt: 0 }));
 ["p2", "t2"].forEach((id) => tl.to(B.units[id].el.querySelector(".tag"), { autoAlpha: 0, duration: 0.4 }, 1.2));   // the tags step out for the close-up
 BANNER("pickett", "George Pickett", "gb", [1100, 830], 0, { side: "sw", until: 1.0 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "Hancock's men waited behind the wall until the Confederates were close": the red boxes close in, ~40 px short of the wall boxes
-const C = { p2: [1480, 600], t1: [1428, 592], p3: [1456, 642], t2: [1404, 644], p4: [1432, 688], garnett: [1438, 736], armistead: [1390, 722], kemper: [1434, 786] };
+const C = { p2: [1452, 600], t1: [1402, 590], p3: [1428, 644], t2: [1376, 644], p4: [1404, 692], garnett: [1408, 740], armistead: [1362, 722], kemper: [1404, 790] };   // ~40 px short of the wall boxes
 const TCI = 0.4, TCE = V1 - 0.45;
 Object.keys(C).forEach((id, i) => march(id, [E[id], C[id]], TCI + i * 0.08, TCE - TCI - i * 0.08, { trail: true, dust: false }));
 // "then fired": the blue boxes rise; volley along the whole blue front in the pause after "fired."

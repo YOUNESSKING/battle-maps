@@ -99,7 +99,11 @@ MV("l2", [RD0.l2, [1200, 1120]], 1.6, 1.8);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "So his plan was to hit the centre, at a small clump of trees on Cemetery Ridge": focus, label, the centre's boxes (the rest of the line drops in)
 focus([1489, 707], 70, T_CENTRE + 0.3, T_125);
-PLACE_LABEL("Copse of Trees", [1489, 707], T_CLUMP + 0.05, { dx: -120, dy: 4, size: 24 });
+{ const RING = GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;border:4px solid #e8c25a;box-shadow:0 0 14px 3px rgba(232,194,90,.55)"></div></div>`, 1489, 707, {});
+  gsap.set(RING, { autoAlpha: 0 }); tl.fromTo(RING, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_CLUMP + 0.05);
+  tl.fromTo(RING.firstElementChild, { scale: 0.5 }, { scale: 1, duration: 0.5, ease: "back.out(2)", immediateRender: false }, T_CLUMP + 0.05);
+  tl.fromTo(RING.firstElementChild, { scale: 1 }, { scale: 1.18, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, T_CLUMP + 0.7);
+  tl.to(RING, { autoAlpha: 0, duration: 0.5 }, T_CLUMP + 3.2); }   // "a small clump of trees": a gold ring pulses on the copse (no unspoken label)
 const BN = { h1: [1534, 590], h2: [1516, 640], g2: [1494, 774] };
 Object.entries(BN).forEach(([id, p], i) => UNIT(id, "allies", p, "infantry", { ech: "X", t: T_RIDGE + 0.05 + i * 0.1 }));
 UNIT("cg", "allies", [1484, 676], "artillery", { ech: "", t: T_RIDGE + 0.35 });

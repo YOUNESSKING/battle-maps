@@ -14,12 +14,12 @@
 //   "Winfield Scott Hancock": the "?" banner reveals Hancock (hit) + BW.goldSlam WINFIELD SCOTT HANCOCK (map dimmed); "named after the general
 //   Winfield Scott": stamp NAMED AFTER WINFIELD SCOTT. Three snap cuts (black frame, whoosh + hit), each on its real map:
 //   1 "At Williamsburg ..." (wburg layer): Cub Dam Creek, the mill dam drawn across the pond, an empty red-outlined redoubt on the far bank; a blue
-//     column (3 boxes) runs over the dam (Hancock's banner); stamp THE DAM on "narrow dam"; "nobody was guarding": the redoubt fills blue, the head box
+//     column (3 boxes) runs over the dam (Hancock's banner); stamp WILLIAMSBURG on "At Williamsburg" (fix1: spoken words only); "nobody was guarding": the redoubt fills blue, the head box
 //     steps in.
 //   2 "At Gettysburg ..." (gburg layer): "choose the ground": Cemetery Ridge traced in gold; "one regiment": ONE small blue box charges down from the
-//     ridge at a big red block of three boxes at Plum Run (they stop, are hit); stamp THE FIVE MINUTES on "five minutes".
+//     ridge at ONE big red block (1.6x) at Plum Run (it stops, is hit); stamp GETTYSBURG on "At Gettysburg"; the ridge trace is ink width.
 //   3 "And on the third day ..." (gburg layer): the stone wall at the Angle (ink), the blue line behind it under Hancock's banner; the red line comes
-//     across the field and halts ~40 screen px short on "Pickett's Charge hit": stamp THE WALL; the blue VOLLEY in the pause (auto-aim), the red boxes hit.
+//     across the field and halts ~40 screen px short on "Pickett's Charge hit": stamp PICKETT'S CHARGE (out before the title, with the banner); the blue VOLLEY in the pause (auto-aim), the red boxes hit.
 //   gold title WINFIELD SCOTT HANCOCK / THREE GREATEST TACTICAL MOVES on "These are his three greatest tactical moves". ONE smoke preset (musket.day).
 {
 const H4 = "hook-4";
@@ -76,18 +76,20 @@ const LD = (pts) => "M" + pts.map((q) => q.join(" ")).join(" L");
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 = hook-d's end (gettys px): the line on Cemetery Hill, the rider + "?" banner, the reserve, the red boxes at the town's edge
 // ---------------------------------------------------------------------------------------------------------------------------------
-const HD = { b0: [1040, 742], b1: [1076, 733], b2: [1112, 736], b3: [1150, 748], v0: [1135, 792] };
+const HD = { b0: [1042, 748], b1: [1068, 742], b2: [1126, 744], b3: [1154, 752], v0: [1140, 800] };   // = hook-d fix1 end (the line on the hill)
 Object.entries(HD).forEach(([id, p]) => UNITF(id, "allies", p, "infantry", { ech: "XX", t: 0, until: T1 - 0.01 }));
-UNITF("rider", "allies", [1098, 795], "cavalry", { ech: "", t: 0, until: T1 - 0.01 });
-const RD = { r0: [1045, 664], r1: [1084, 656], r2: [1124, 668], r3: [930, 640] };
+UNITF("rider", "allies", [1097, 772], "cavalry", { ech: "", t: 0, until: T1 - 0.01 });
+const RD = { r0: [1045, 664], r1: [1084, 656], r2: [1124, 668], r3: [915, 668] };
 Object.entries(RD).forEach(([id, p]) => UNITF(id, "british", p, "infantry", { ech: "XX", t: 0, until: T1 - 0.01 }));
-BANNER("hancock", "Winfield Scott Hancock", "us", "rider", 0, { myst: W_.name, mystName: "?", side: "sw", pop: 1.4, bright: 1.18, until: T1 - 0.02 });
+BANNER("hancock", "Winfield Scott Hancock", "us", "rider", 0, { myst: W_.name, mystName: "?", side: [-70, 200], pop: 1.4, bright: 1.18, until: T1 - 0.02 });   // = hook-d fix1
 SFX("hit", W_.name + 0.05);
 const TG1 = W_.name + 1.5;
-BW.goldSlam("WINFIELD SCOTT HANCOCK", W_.name, TG1, { y: 850, w: 1250, tGrow: W_.name + 0.45 });
+const GNAME = " ".repeat(5) + "WINFIELD SCOTT HANCOCK" + " ".repeat(5);   // fix1: the kit fits the text without its fixed 18 px letter spacing (W / K clipped); 5 blank
+//   spaces each side shrink the fit so the name sits at ~90 % of the gold canvas (measured in Chrome: 1843 / 2048 px)
+BW.goldSlam(GNAME, W_.name, TG1, { y: 850, w: 1450, tGrow: W_.name + 0.45 });
 { const st = document.createElement("style"); st.textContent = '[data-bwslam="1"] .bn-name,[data-bwslam="1"] .bn-name ~ div{opacity:0 !important}'; document.head.appendChild(st);
   tl.set(SCN, { attr: { "data-bwslam": "1" } }, W_.name - 0.05); tl.set(SCN, { attr: { "data-bwslam": "0" } }, W_.name + 1.7); }
-wstampL("NAMED AFTER WINFIELD SCOTT", 1210, 900, W_.named + 0.05, T1 - 0.15, null, 22);
+wstampL("NAMED AFTER WINFIELD SCOTT", 1095, 905, W_.named + 0.05, T1 - 0.15, null, 34);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // ---------- CUT 1 (wburg layer): "At Williamsburg, he would cross a narrow dam, and take an earthwork nobody was guarding" ----------
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -108,7 +110,7 @@ march("d0", DROAD, T1 + 0.4, W_.nobody - T1 - 0.4, { dustSize: 5, dustOp: 0.4, t
 march("d1", DROAD.slice(0, 7), T1 + 0.9, W_.nobody - T1 - 0.6, { dustSize: 5, dustOp: 0.4, trail: false });
 march("d2", DROAD.slice(0, 4), T1 + 1.4, W_.nobody - T1 - 1.0, { dustSize: 5, dustOp: 0.4, trail: false });
 BANNER("hancock", "Winfield Scott Hancock", "us", "d0", T1 + 0.05, { side: "ne", pop: 1.2, bright: 1.1, until: T2 - 0.02 });
-stampAt("THE DAM", W_.dam, T2 - 0.12);
+stampAt("WILLIAMSBURG", T1 + 0.1, T2 - 0.12);   // fix1: the spoken word ("At Williamsburg"), not the unspoken THE DAM
 // ---------------------------------------------------------------------------------------------------------------------------------
 // ---------- CUT 2 (gburg layer): "At Gettysburg, he would choose the ground, and then save it with one regiment and five minutes" ----------
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -116,7 +118,7 @@ const LGB = layer("gburg"); tl.set(LGB, { autoAlpha: 1 }, T2 - 0.01);
 cut(T2);
 const RIDGE = [[1638, 424], [1535, 623], [1471, 683], [1489, 707], [1510, 743], [1463, 818], [1469, 916], [1510, 1027], [1475, 1205], [1493, 1354]];
 { const d = LD(RIDGE), g = document.createElementNS(NSs, "g");
-  g.innerHTML = `<path d="${d}" fill="none" stroke="rgba(30,22,8,.75)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#e8c463" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  g.innerHTML = `<path d="${d}" fill="none" stroke="rgba(30,22,8,.7)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#e8c463" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`;
   OVL.appendChild(g); const ps = [...g.querySelectorAll("path")], L = ps[0].getTotalLength();
   gsap.set(ps, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }); gsap.set(g, { opacity: 0 });
   tl.set(g, { opacity: 1 }, W_.ground); tl.to(ps, { attr: { "stroke-dashoffset": 0 }, duration: 1.0, ease: "sine.inOut" }, W_.ground); tl.to(g, { opacity: 0, duration: 0.4 }, W_.regt + 0.6); }
@@ -124,12 +126,13 @@ const UB2 = { e0: [1500, 800], e1: [1505, 1010], e2: [1500, 1120] };
 Object.entries(UB2).forEach(([id, p]) => UNITF(id, "allies", p, "infantry", { ech: "XX", t: T2 - 0.02, until: T3 - 0.01 }));
 UNITF("mn", "allies", [1469, 916], "infantry", { ech: "III", t: T2 - 0.02, until: T3 - 0.01 });   // the one regiment
 BANNER("hancock", "Winfield Scott Hancock", "us", "e0", T2 + 0.05, { side: "ne", pop: 1.2, bright: 1.1, until: T3 - 0.02 });
-const WX = { w0: [[1300, 860], [1345, 885]], w1: [[1290, 925], [1338, 935]], w2: [[1300, 990], [1345, 985]] };   // the big red block (Wilcox) toward the gap
+const WX = { w1: [[1290, 925], [1352, 935]] };   // fix1: ONE big red block (Wilcox, drawn 1.6x) toward the gap
 Object.entries(WX).forEach(([id, r], i) => { UNITF(id, "british", r[0], "infantry", { ech: "X", t: T2 - 0.02, until: T3 - 0.01 });
+  gsap.set(B.units[id].el.querySelector(".blk"), { scale: 1.6, transformOrigin: "50% 50%" });
   march(id, r, T2 + 0.2 + 0.1 * i, W_.regt - T2 - 0.2, { dustSize: 6, dustOp: 0.4, trail: false }); });
-march("mn", [[1469, 916], [1430, 925], [1392, 935]], W_.regt + 0.05, 1.0, { dustSize: 7, dustOp: 0.55, trail: false });
-["w0", "w1", "w2"].forEach((id, i) => BW.hit(id, W_.regt + 1.0 + 0.1 * i, { from: [1392, 935], at: WX[id][1], loss: 0.08 }));
-stampAt("THE FIVE MINUTES", W_.five, T3 - 0.12);
+march("mn", [[1469, 916], [1440, 925], [1408, 933]], W_.regt + 0.05, 1.0, { dustSize: 7, dustOp: 0.55, trail: false });
+["w1"].forEach((id, i) => BW.hit(id, W_.regt + 1.0 + 0.1 * i, { from: [1408, 933], at: WX[id][1], loss: 0.08 }));
+stampAt("GETTYSBURG", T2 + 0.1, T3 - 0.12);   // fix1: the spoken word ("At Gettysburg")
 // ---------------------------------------------------------------------------------------------------------------------------------
 // ---------- CUT 3 (gburg layer): "And on the third day, he would stand where Pickett's Charge hit" ----------
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -139,11 +142,11 @@ svgP(LD(WALL), { stroke: "#d9cfae", "stroke-width": 6.5, opacity: 0.8 }, T3 - 0.
 svgP(LD(WALL), { stroke: "#4a4033", "stroke-width": 3.6, "stroke-dasharray": "5 2.5" }, T3 - 0.02, T4 + 0.3);
 const WB = { f0: [1488, 625], f1: [1490, 668], f2: [1505, 712], f3: [1500, 760] };
 Object.entries(WB).forEach(([id, p]) => UNITF(id, "allies", p, "infantry", { ech: "XX", t: T3 - 0.02, until: T4 + 0.3 }));
-BANNER("hancock", "Winfield Scott Hancock", "us", "f2", T3 + 0.05, { side: "east", pop: 1.2, bright: 1.1, until: T4 + 0.3 });
+BANNER("hancock", "Winfield Scott Hancock", "us", "f2", T3 + 0.05, { side: "east", pop: 1.2, bright: 1.1, until: T4 - 0.25 });
 const PR = { p0: [[1290, 620], [1405, 630]], p1: [[1285, 668], [1408, 672]], p2: [[1295, 716], [1424, 712]], p3: [[1300, 764], [1420, 760]] };
 Object.entries(PR).forEach(([id, r], i) => { UNITF(id, "british", r[0], "infantry", { ech: "XX", t: T3 - 0.02, until: T4 + 0.3 });
   march(id, r, T3 + 0.1 + 0.05 * i, W_.pick - T3 - 0.1 - 0.05 * i, { dustSize: 6, dustOp: 0.4, trail: false }); });
-stampAt("THE WALL", W_.pick, T4 - 0.1);
+stampAt("PICKETT'S CHARGE", W_.pick, T4 - 0.25);   // fix1: the spoken words; gone before the title (one big text at a time)
 // the blue VOLLEY from behind the wall along the whole front, in the pause (auto-aim at the red line), the red boxes hit
 { const f0 = Math.round(V1 * 30) / 30 + 0.001, MZ = [[1470, 618], [1472, 666], [1490, 712], [1486, 762]];
   BW.musketShot(MZ[0], f0); BW.musketVolley(MZ, f0 + 2 / 30, 0.3, 21, { seed: 41, shake: ["p0", "p1", "p2", "p3"] }); }
@@ -155,7 +158,7 @@ const TDIM = scr0("", "inset:0;background:linear-gradient(0deg,rgba(5,7,13,0.3) 
 tl.fromTo(TDIM, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, immediateRender: false }, T4);
 SFX("hit", T4 + 0.1);
 tl.to([...document.getElementById("pins").children, ...[...OVL.children].filter((e) => !["defs", "style"].includes(e.tagName.toLowerCase()))], { autoAlpha: 0, duration: 0.4 }, T4 + 0.25);   // no units / flags under the letters
-BW.goldTitle("WINFIELD SCOTT HANCOCK", T4 - 0.05, END + 5, { y: 470, w: 1300, tGrow: T4 + 0.4, sub: ["THREE GREATEST TACTICAL MOVES", W_.moves] });
+BW.goldTitle(GNAME, T4 + 0.35, END + 5, { y: 470, w: 1500, tGrow: T4 + 0.8, sub: ["THREE GREATEST TACTICAL MOVES", W_.moves] });   // fix1: fades in from ~20.4 (after the caption + banner are gone)
 // THE ARMIES: steps out for the name slam and the title (one big thing at a time)
 BW.legend(0, W_.name - 0.15, [{ name: "Union", sub: "broken corps", color: "#2c57b7" }, { name: "Confederates", sub: "right behind", color: "#bc2528" }]);
 { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }

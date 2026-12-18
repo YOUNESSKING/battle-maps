@@ -60,7 +60,7 @@ const FWD = { h1: [1650, 580], h2: [1686, 600], h3: [1716, 630], h4: [1758, 606]
 const NV = [-0.84, 0.55];   // toward the enemy (SW-W)
 const CREST = { h1: [1684, 525], h2: [1699, 548], h3: [1715, 572], h4: [1730, 595] };   // the crest SW of R11 (m1-8 volleys)
 const BACK = Object.fromEntries(Object.entries(CREST).map(([k, p]) => [k, [p[0] - NV[0] * 16, p[1] - NV[1] * 16]]));   // just behind it (m1-7 end)
-const HG_BACK = [1786, 566], H5_IN = [1760, 528];
+const HG_BACK = [1800, 576], H5_IN = [1760, 528];
 // Early's brigade: out of the woods W of R8 / R9, up the open slope to ~30 paces under the crest
 const EW = { e1: [1548, 600], e2: [1556, 632], e3: [1564, 664], e4: [1572, 696] };
 const ES = { e1: [CREST.h1[0] + NV[0] * 32, CREST.h1[1] + NV[1] * 32], e2: [CREST.h2[0] + NV[0] * 32, CREST.h2[1] + NV[1] * 32],
@@ -120,10 +120,11 @@ B.caption("NO REGULAR MEAL IN TWO DAYS", T_MEAL + 0.15, T_DEAD - 0.2);
 ["h1", "h2", "h3", "h4"].forEach((id, i) => PULSE(BLK(id), T_GRUM + 0.2 + i * 0.12, 1.15));
 // "He set himself a deadline: ten minutes past five": the watch 5:10
 BW.time(T_510 + 0.05, { hands: "17:10", header: "5 MAY 1862" }); SFX("tick", T_510 + 0.15);
+PULSE(HB.firstElementChild, T_NOANS + 0.2, 1.12);   // fix1: "When no answer came" (something new between 5:10 and the pull-back)
 // "he began to pull his men back to the crest behind them": the line steps back behind the crest SW of R11, the battery back past it
 ["h1", "h2", "h3", "h4"].forEach((id, i) => march(id, [FWD[id], BACK[id]], T_PULL + 0.1 + i * 0.12, T_CAME - T_PULL - 0.4, { trail: false, dustSize: 20, dustOp: 0.4 }));
 march("hg", [FWD.hg, HG_BACK], T_PULL + 0.3, 2.6, { trail: false, dustSize: 20, dustOp: 0.4 });
-inkTrace([[1680, 520], [1693, 540], [1706, 560], [1719, 580], [1732, 600]], T_CREST + 0.1, T_CREST + 1.2, 2.4).setAttribute("stroke", "#efe3c8");   // the crest line
+// fix1: no crest ink line (it read as a stray white scratch across h1); the crest is shown by the boxes stepping back onto it
 // "And that was exactly when the Confederates came for him": four red boxes at the woods' edge W of R8 / R9 (Early's brigade, named in m1-8)
 Object.entries(EW).forEach(([id, p], i) => UNIT(id, "british", p, "infantry", { ech: "", t: T_CAME + 0.05 + i * 0.12 }));
 Object.entries(EW).forEach(([id, p], i) => march(id, [p, [p[0] + 8, p[1] - 3]], T_CAME + 0.8 + i * 0.1, END - T_CAME - 0.9, { trail: false, dustSize: 20, dustOp: 0.4 }));

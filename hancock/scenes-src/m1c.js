@@ -82,7 +82,7 @@ LIVING({ clouds: 0.08, light: "morning", lightK: 0.62 });
 const C0 = [1760, 560, 2.6], CW = [1660, 700, 1.75], CEND = [1715, 570, 2.6];   // C0 = m1b's last framing; CEND = m1d frame 0
 camera([[0, ...C0], [T_PUSH + 0.2, 1745, 570, 2.6], [T_SHELL + 0.4, 1705, 600, 2.5, "sine.inOut"], [T_NOW + 0.2, 1700, 605, 2.5],
   [T_FLANK + 0.6, 1640, 680, 1.9, "power2.inOut"], [T_WHOLE + 0.6, CW[0] - 40, CW[1] + 10, 1.6, "sine.inOut"], [T_ASK + 1.0, ...CW, "sine.inOut"],
-  [T_ARGUE + 0.2, ...CW], [T_SAME + 0.2, 1700, 610, 2.2, "power2.inOut"], [END, ...CEND, "sine.inOut"]]);
+  [T_SAME + 0.8, ...CW], [END, ...CEND, "power2.inOut"]]);   // fix1: hold wide until the officer is back
 // ---------------------------------------------------------------------------------------------------------------------------------
 CLOCK0("11:00");
 BW.legend(0, T_FALL - 0.3, ARMIES); NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
@@ -129,11 +129,16 @@ NOTE(T_FALL + 0.05, T_SUM - 0.2);
 Object.keys(UC).forEach((id, i) => PULSE(BLK(id), T_WEAK + 0.6 + i * 0.1, 1.2));
 // under it, the forward line holds and shuffles (no idle boxes): small moves along the line
 ["h1", "h2", "h3"].forEach((id, i) => march(id, [FWD[id], [FWD[id][0] + 3, FWD[id][1] - 4], FWD[id]], T_INST + 0.2 + i * 0.3, 3.0, { trail: false, dust: false }));
-// "Hancock sent an officer to argue": a small blue rider from Hancock to Sumner and back
-UNIT("of", "allies", [1770, 612], "cavalry", { ech: "", t: T_ARGUE + 0.05 });
-march("of", [[1770, 612], [1735, 700], [1700, 790], [1680, 832]], T_ARGUE + 0.3, 1.9, { trail: false, dustSize: 18, dustOp: 0.4 });
-march("of", [[1680, 832], [1700, 790], [1735, 700], [1770, 612]], T_SAME + 0.1, 1.6, { trail: false, dustSize: 18, dustOp: 0.4 });
-tl.to(B.units.of.el, { autoAlpha: 0, duration: 0.4 }, T_SAME + 1.8);
+// fix1: one officer carries it all: "the order came back": a small blue rider from Sumner's centre up to Hancock (arrives on "fall back");
+//   "Hancock sent an officer to argue": he rides back down to Sumner; "The answer was the same": back up to Hancock, then he fades
+const OF_S = [1692, 816], OF_H = [1788, 634], OF_M = [[1712, 760], [1742, 700], [1768, 660]];
+UNIT("of", "allies", OF_S, "cavalry", { ech: "", t: T_INST + 0.05 });
+march("of", [OF_S, ...OF_M, OF_H], T_INST + 0.25, Math.max(1.2, T_FALL - T_INST - 0.35), { trail: false, dustSize: 18, dustOp: 0.4 });
+march("of", [OF_H, ...OF_M.slice().reverse(), OF_S], T_ARGUE + 0.2, 1.8, { trail: false, dustSize: 18, dustOp: 0.4 });
+march("of", [OF_S, ...OF_M, OF_H], T_SAME + 0.05, 1.3, { trail: false, dustSize: 18, dustOp: 0.4 });
+tl.to(B.units.of.el, { autoAlpha: 0, duration: 0.4 }, T_SAME + 1.5);
+// the SUMNER tag leaves once the officer has reached him (label time)
+tl.to(B.units.u2.el.querySelector(".tag"), { autoAlpha: 0, duration: 0.4 }, T_ARGUE + 2.1);
 // "The answer was the same": the note returns
 NOTE(T_SAME + 0.25, END - 0.35);
 if (GD.var.audit) LABEL_AUDIT([3, 7, 11, 15, 19, 23, 27, 31], { show: true });

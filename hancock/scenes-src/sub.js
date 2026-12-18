@@ -26,17 +26,18 @@ camera([[0, 1420, 720, 1.5], [W_.ride + 0.5, 1430, 690, 1.6, "sine.inOut"], [W_.
 BW.dateNow("1863");
 BW.legend(0.3, W_.subs - 0.5, [{ name: "Union", sub: "Hancock", color: "#2c57b7" }, { name: "Confederates", sub: "the enemy", color: "#bc2528" }]);
 // frame 0: Lee's army north up the Valley (Winchester -> Chambersburg -> toward the field), the Union army north on the east side (Frederick)
-const RA = { r0: [[1305, 760], [1318, 690], [1365, 600], [1428, 548]], r1: [[1290, 700], [1330, 640], [1390, 560], [1440, 520]] };
+// fix1: starts off the baked "Washington" name; the two columns ~45 map px apart all the way
+const RA = { r0: [[1318, 704], [1345, 640], [1372, 575], [1395, 515]], r1: [[1262, 672], [1305, 605], [1370, 540], [1440, 490]] };
 Object.entries(RA).forEach(([id, r], i) => { UNIT(id, "british", r[0], "infantry", { ech: "XXX" }); march(id, r, 0.1 + 0.2 * i, 5.5, DUST); });
-const UA = { u0: [[1520, 810], [1505, 715], [1470, 640], [1458, 612]], u1: [[1545, 790], [1530, 700], [1505, 640], [1498, 615]] };
+const UA = { u0: [[1520, 810], [1505, 730], [1470, 680], [1448, 656]], u1: [[1560, 790], [1540, 720], [1515, 680], [1505, 660]] };   // fix1: stop clear of the field
 Object.entries(UA).forEach(([id, r], i) => { UNIT(id, "allies", r[0], "infantry", { ech: "XXX" }); march(id, r, 0.2 + 0.2 * i, 6.5, DUST); });
 // the two beaten corps on the field (north of the town's place, not named): on screen from frame 0, hit on "already beaten", fall back south
-UNIT("g0", "allies", [1462, 545], "infantry", { ech: "XX" }); UNIT("g1", "allies", [1488, 552], "infantry", { ech: "XX" });
-BW.hit("g0", W_.beaten + 0.1, { from: [1440, 525], at: [1462, 545], loss: 0.06, marks: 1 }); BW.hit("g1", W_.beaten + 0.2, { from: [1450, 520], at: [1488, 552], loss: 0.06, marks: 1 });
-march("g0", [[1462, 545], [1468, 568]], W_.beaten + 0.5, 1.6, DUST); march("g1", [[1488, 552], [1484, 575]], W_.beaten + 0.6, 1.6, DUST);
+UNIT("g0", "allies", [1424, 550], "infantry", { ech: "XX" }); UNIT("g1", "allies", [1463, 540], "infantry", { ech: "XX" });   // W of the rider: his banner (east) stays clear   // fix1: >= 60 px apart
+BW.hit("g0", W_.beaten + 0.1, { from: [1395, 515], at: [1424, 550], loss: 0.06, marks: 1 }); BW.hit("g1", W_.beaten + 0.2, { from: [1440, 490], at: [1463, 540], loss: 0.06, marks: 1 });
+march("g0", [[1424, 550], [1428, 568]], W_.beaten + 0.5, 1.6, DUST); march("g1", [[1463, 540], [1466, 560]], W_.beaten + 0.6, 1.6, DUST);
 // "ride onto a battlefield": a blue rider + Hancock's banner rides north to the field
-UNIT("hk", "allies", [1490, 650], "cavalry", { ech: "", t: W_.ride - 0.05 });
-march("hk", [[1490, 650], [1484, 620], [1476, 592]], W_.ride + 0.3, 4.2, DUST);
+UNIT("hk", "allies", [1478, 680], "cavalry", { ech: "", t: W_.ride - 0.05 });
+march("hk", [[1478, 680], [1484, 640], [1490, 602]], W_.ride + 0.3, 4.2, DUST);
 const HB = BANNER("hancock", "Winfield Scott Hancock", "us", "hk", W_.ride + 0.1, { side: "east" });
 // "the senior general there": a gold ring on one of the beaten corps (its general outranked Hancock)
 { const blk = BLK("g0"), d = document.createElement("div");
@@ -48,5 +49,5 @@ Object.keys(RA).forEach((id, i) => PULSE(BLK(id), W_.kind + 0.4 + i * 0.12, 1.15
 { const t = W_.subs - 0.35; BW.O.engage.subscribe(t, END - 0.1); [1.28, 1.6, 1.85].forEach((d) => SFX("tick", t + d)); }
 // "Here's what Hancock did": his banner pulses, the focus light on the field
 PULSE(HB.firstElementChild, W_.how + 0.1, 1.15);
-focus([1470, 570], 30, W_.how + 0.2, END + 1);
+focus([1462, 575], 34, W_.how + 0.2, END + 1);
 }

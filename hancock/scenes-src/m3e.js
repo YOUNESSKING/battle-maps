@@ -70,7 +70,7 @@ BW.legend(0, END + 1, [{ name: "Union", sub: "Hancock's corps", color: "#2c57b7"
 NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 = m3d's end
-TRACE([[1496, 580], [1494, 654], [1466, 670], [1468, 720], [1464, 772], [1456, 830], [1458, 890]], { col: "#5b5346", w: 5.0, op: 0.92 });
+TRACE([[1496, 580], [1494, 654], [1466, 670], [1468, 720], [1464, 772], [1456, 830], [1458, 890]], { col: "#3e372c", w: 9.0, op: 0.95 });
 const ROADF = [[1552, 474], [1388, 739], [1374, 756], [1286, 850]];
 const OFF = (pts, d) => pts.map((q, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [q[0] + (b[1] - a[1]) / l * d, q[1] - (b[0] - a[0]) / l * d]; });
 [7, -7].forEach((d) => TRACE(OFF(ROADF, d), { col: "#4a3b22", w: 2.2, op: 0.9 }));
@@ -88,7 +88,7 @@ const HAN = BANNER("hancock", "Winfield Scott Hancock", "us", "hq", 0, { side: "
 gsap.set(HAN.firstElementChild, { rotation: 58, transformOrigin: "50% 100%", opacity: 0.85 });
 const CR = { cr1: [1530, 790], cr2: [1538, 730], cr3: [1552, 650] };
 Object.entries(CR).forEach(([id, p], i) => { UNIT(id, "allies", p, "cavalry", { ech: "" }); gsap.set(BLK(id), { scale: 0.7 }); tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, 0.3 + i * 0.15); });
-const C = { t1: [1428, 592], p3: [1456, 642], t2: [1404, 644], p4: [1432, 688], garnett: [1438, 736], armistead: [1390, 722], kemper: [1434, 786] };
+const C = { t1: [1402, 590], p3: [1428, 644], t2: [1376, 644], p4: [1404, 692], garnett: [1408, 740], armistead: [1362, 722], kemper: [1404, 790] };
 const ECH = { p3: "XX", p4: "XX", t1: "X", t2: "X", garnett: "", armistead: "", kemper: "" };
 Object.entries(C).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: ECH[id] }));
 [["p3", 0.12], ["p4", 0.12], ["garnett", 0.12], ["kemper", 0.2], ["t1", 0.12], ["t2", 0.08]].forEach(([id, k]) => BW.hit(id, 0, { loss: k, shaken: true, until: END + 1 }));
@@ -96,7 +96,7 @@ Object.entries(C).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech:
 // "At the angle of the wall": label; "a few hundred Virginians broke through": a small red box crosses the wall at the angle; the blue box bends back
 PLACE_LABEL("The Angle", [1466, 670], T_ANGLE + 0.1, { dx: -10, dy: -46, size: 24 });
 tl.to(BLK("armistead"), { scale: 0.8, duration: 0.4 }, T_FEW);
-const AR = [[1390, 722], [1426, 711], [1452, 705], [1474, 702]];
+const AR = [[1362, 722], [1404, 712], [1430, 708], [1450, 708]];
 march("armistead", AR, T_FEW + 0.1, V1 - 0.35 - T_FEW - 0.1, { trail: true, dustSize: 12, dustOp: 0.45 });
 march("g1", [BU.g1.slice(0, 2), [1530, 732]], Math.min(T_BROKE, V1 - 1.2), 0.8, { trail: false, dust: false });
 VFRONT([BU.h2.slice(0, 2), UG.cg, BU.g2.slice(0, 2)], [1400, 700], V1, { seed: 361, shake: ["p3", "p4", "garnett"] });
@@ -108,9 +108,9 @@ VFRONT([C.p3, C.p4, C.garnett], [1510, 700], V2, { seed: 362, shake: ["h2", "g2"
 // "Hancock's old friend from Los Angeles": the camera takes in Hancock's lowered banner, it pulses
 PULSE(HAN.firstElementChild, T_FRIEND + 0.6, 1.1);
 // blue volley at the breakthrough in the pause after "Angeles." (h2, the gun, g1 bent back)
-VFRONT([BU.h2.slice(0, 2), [1530, 732]], [1474, 702], V3, { seed: 363, shake: ["armistead"] });
+VFRONT([BU.h2.slice(0, 2), [1530, 732]], AR[3], V3, { seed: 363, shake: ["armistead"] });
 // "He reached the Union guns, and was shot down beside them"
-const AV = [1500, 700];
+const AV = [1468, 712];   // over the wall at the Angle, beside the guns, not inside the blue boxes
 march("armistead", [AR[3], AV], T_REACH + 0.1, 0.9, { trail: false, dust: false });
 BW.hit("armistead", T_SHOT + 0.05, { from: [1530, 732], at: AV, loss: 0.15, marks: 2, shaken: true, until: END + 1 });
 BW.dip(ARMB.firstElementChild, T_SHOT + 0.2); SFX("hit", T_SHOT + 0.1);

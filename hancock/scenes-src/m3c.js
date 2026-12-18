@@ -43,7 +43,7 @@ NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 = m3b's end (THE 3 JULY LAYOUT; the blue infantry flat behind the wall)
 const WALL = [[1496, 580], [1494, 654], [1466, 670], [1468, 720], [1464, 772], [1456, 830], [1458, 890]];
-TRACE(WALL, 0, 0, { col: "#5b5346", w: 5.0, op: 0.92 });
+TRACE(WALL, 0, 0, { col: "#3e372c", w: 9.0, op: 0.95 });
 const BU = { h1: [1534, 590, "X"], h2: [1516, 640, "X"], g1: [1502, 724, "XX"], g2: [1494, 774, "X"], vt: [1478, 826, "X"], s2: [1498, 960, "X"], s3: [1500, 1050, "X"],
   xi1: [1590, 425, "XX"], xi2: [1700, 425, "XX"], c1: [1833, 483, "XX"], c2: [1886, 590, "XX"], so1: [1470, 1170, "XX"], so2: [1440, 1210, "XX"] };
 Object.entries(BU).forEach(([id, [x, y, e]]) => UNIT(id, "allies", [x, y], "infantry", { ech: e }));
@@ -67,8 +67,8 @@ BANNER("pickett", "George Pickett", "gb", [1100, 830], 0, { side: "sw" });
 // "Then the guns stopped": the red guns fall silent and fade before the line passes them
 Object.keys(RG).forEach((id, i) => tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.9 }, T_STOP + 0.6 + i * 0.12));
 // "Out of the woods on Seminary Ridge came a line of infantry about a mile wide": the line steps off; F = at the fences, E = over the road
-const F = { p1: [1420, 520], p2: [1448, 598], p3: [1418, 648], p4: [1392, 694], t1: [1396, 586], t2: [1366, 640], garnett: [1362, 744], armistead: [1318, 722], kemper: [1316, 800] };
-const E = { p2: [1468, 600], p3: [1438, 650], p4: [1412, 698], t1: [1414, 588], t2: [1386, 642], garnett: [1384, 748], armistead: [1340, 724], kemper: [1346, 798] };
+const F = { p1: [1404, 520], p2: [1426, 598], p3: [1398, 648], p4: [1374, 694], t1: [1372, 586], t2: [1346, 640], garnett: [1352, 744], armistead: [1318, 722], kemper: [1316, 800] };
+const E = { p2: [1440, 600], p3: [1414, 650], p4: [1390, 698], t1: [1390, 588], t2: [1362, 642], garnett: [1370, 748], armistead: [1330, 724], kemper: [1346, 798] };
 const T0 = T_OUT + 0.15, TF = T_ER - 0.2, TC0 = T_FENCE + 0.6, TC1 = SD - 0.4;
 const ST = { p1: 0.1, p2: 0.05, p3: 0.12, p4: 0.08, t1: 0.3, t2: 0.36, garnett: 0, armistead: 0.25, kemper: 0.04 };
 // (dust only on the first ~2.2 s, as the boxes clear the woods: a long dusty march stalls the SwiftShader snapshot)

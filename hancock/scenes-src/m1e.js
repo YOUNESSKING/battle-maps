@@ -59,11 +59,14 @@ const FWD = { h1: [1650, 580], h2: [1686, 600], h3: [1716, 630], h4: [1758, 606]
 const NV = [-0.84, 0.55];   // toward the enemy (SW-W)
 const CREST = { h1: [1684, 525], h2: [1699, 548], h3: [1715, 572], h4: [1730, 595] };   // the crest SW of R11 (m1-8 volleys)
 const BACK = Object.fromEntries(Object.entries(CREST).map(([k, p]) => [k, [p[0] - NV[0] * 16, p[1] - NV[1] * 16]]));   // just behind it (m1-7 end)
-const HG_BACK = [1786, 566], H5_IN = [1760, 528];
+const HG_BACK = [1800, 576], H5_IN = [1760, 528];
 // Early's brigade: out of the woods W of R8 / R9, up the open slope to ~30 paces under the crest
 const EW = { e1: [1548, 600], e2: [1556, 632], e3: [1564, 664], e4: [1572, 696] };
-const ES = { e1: [CREST.h1[0] + NV[0] * 32, CREST.h1[1] + NV[1] * 32], e2: [CREST.h2[0] + NV[0] * 32, CREST.h2[1] + NV[1] * 32],
-  e3: [CREST.h3[0] + NV[0] * 32, CREST.h3[1] + NV[1] * 32], e4: [CREST.h4[0] + NV[0] * 32, CREST.h4[1] + NV[1] * 32] };
+// fix1: the red attack stops ~40 screen px (box edge to box edge) short of the crest line (40 map px x3.1 ~ 124 px centre to centre)
+const ES = { e1: [CREST.h1[0] + NV[0] * 40, CREST.h1[1] + NV[1] * 40], e2: [CREST.h2[0] + NV[0] * 40, CREST.h2[1] + NV[1] * 40],
+  e3: [CREST.h3[0] + NV[0] * 40, CREST.h3[1] + NV[1] * 40], e4: [CREST.h4[0] + NV[0] * 40, CREST.h4[1] + NV[1] * 40] };
+// fix1: shaken by the volleys, the red line gives ground as the bayonets come (keeps the gap ~40 px: never interleaved)
+const ES2 = Object.fromEntries(Object.keys(ES).map((k, i) => [k, [CREST["h" + (i + 1)][0] + NV[0] * 54, CREST["h" + (i + 1)][1] + NV[1] * 54]]));
 // the pocket-watch plaque already showing a time at frame 0 (as the scene before ends)
 const CLOCK0 = (hands) => { BW.time(0, { hands, header: "5 MAY 1862" }); const pc = [...BW.O.root.querySelectorAll(".pclock")].pop(); [pc, pc.previousElementSibling].forEach(NOW0); };
 const ARMIES = [{ name: "Union", sub: "Hancock's men", color: "#2c57b7" }, { name: "Confederates", sub: "the rearguard", color: "#bc2528" }];
@@ -102,20 +105,21 @@ Object.keys(EW0).forEach((id, i) => march(id, [EW0[id], [(EW0[id][0] + ES[id][0]
 PULSE(HB.firstElementChild, T_STOP + 0.2, 1.1);
 ["h1", "h2", "h3", "h4"].forEach((id, i) => march(id, [BACK[id], CREST[id]], T_FWD + 0.05 + i * 0.05, Math.min(1.0, V1 - 0.35 - T_FWD - 0.2), { trail: false, dustSize: 18, dustOp: 0.35 }));
 // "They fired two volleys, at about thirty paces": each volley spread along the whole blue front (~22 shots over ~230 screen px), auto-aimed
-const F0 = [CREST.h1[0] + NV[0] * 6, CREST.h1[1] + NV[1] * 6], F1 = [CREST.h4[0] + NV[0] * 6, CREST.h4[1] + NV[1] * 6];
+const F0 = [CREST.h1[0] + NV[0] * 10, CREST.h1[1] + NV[1] * 10], F1 = [CREST.h4[0] + NV[0] * 10, CREST.h4[1] + NV[1] * 10];
 BW.musketVolley([F0, F1], V1, 0.55, 22, { seed: 11, shake: ["e1", "e2", "e3", "e4"] });
 BW.musketVolley([F0, F1], V2, 0.45, 22, { seed: 13, shake: ["e1", "e2", "e3", "e4"] });
 const EFF = (t, loss, sh) => Object.keys(ES).forEach((id, i) => BW.hit(id, t + 0.3 + i * 0.05, { from: CREST.h2, at: ES[id], loss, marks: 2, shaken: sh, until: END + 1 }));
 EFF(V1, 0.12, false); EFF(V2, 0.15, true);
 PULSE(BLK("e3"), T_30 + 0.2, 1.15);
 // "Then he ordered a charge with the bayonet, down the slope": the line charges down (dust), stops ~40 screen px short; the red boxes break and run
-const CH = Object.fromEntries(Object.entries(CREST).map(([k, p]) => [k, [p[0] + NV[0] * 19, p[1] + NV[1] * 19]]));
+const CH = Object.fromEntries(Object.entries(CREST).map(([k, p]) => [k, [p[0] + NV[0] * 22, p[1] + NV[1] * 22]]));
+Object.keys(ES).forEach((id, i) => march(id, [ES[id], ES2[id]], T_CHG + 0.1 + i * 0.05, 1.1, { trail: false, dustSize: 20, dustOp: 0.45 }));
 ["h1", "h2", "h3", "h4"].forEach((id, i) => march(id, [CREST[id], CH[id]], T_CHG + 0.15 + i * 0.05, 1.1, { trail: false, dustSize: 26, dustOp: 0.6 }));
-BW.wipe("e2", T_BAY + 0.15, { from: CREST.h2, at: ES.e2, marks: 3, until: END + 1 });   // "a few of the leading spirits ... were bayoneted"
+BW.wipe("e2", T_BAY + 0.15, { from: CREST.h2, at: ES2.e2, marks: 3, until: END + 1 });   // "a few of the leading spirits ... were bayoneted"
 ["e1", "e3", "e4"].forEach((id, i) => BW.rout(id, T_BAY + 0.25 + i * 0.12, { dir: NV, n: 4 }));
 BW.dip(EB, T_BAY + 0.3);
 // the blue line follows to the foot of the slope (Hancock's report: halted at the foot of the slope, no pursuit)
-const FT = Object.fromEntries(Object.entries(CH).map(([k, p]) => [k, [p[0] + NV[0] * 5, p[1] + NV[1] * 5]]));
+const FT = Object.fromEntries(Object.entries(CH).map(([k, p]) => [k, [p[0] + NV[0] * 4, p[1] + NV[1] * 4]]));
 ["h1", "h2", "h3", "h4"].forEach((id, i) => march(id, [CH[id], FT[id]], T_DOWN + 0.6 + i * 0.05, 1.2, { trail: false, dustSize: 20, dustOp: 0.4 }));
 if (GD.var.audit) LABEL_AUDIT([2, 5, 8, 11, 14, 16.5], { show: true });
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 3.2, wind: [-30, 14] }) });

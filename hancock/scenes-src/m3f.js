@@ -44,7 +44,7 @@ BW.legend(0, 0.1, ARMIES); { const LG = [...BW.O.root.querySelectorAll(".legend"
 BW.legend(T_NEXT + 0.6, END + 1, ARMIES);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 = m3e's end
-TRACE([[1496, 580], [1494, 654], [1466, 670], [1468, 720], [1464, 772], [1456, 830], [1458, 890]], { col: "#5b5346", w: 5.0, op: 0.92 });
+TRACE([[1496, 580], [1494, 654], [1466, 670], [1468, 720], [1464, 772], [1456, 830], [1458, 890]], { col: "#3e372c", w: 9.0, op: 0.95 });
 const ROADF = [[1552, 474], [1388, 739], [1374, 756], [1286, 850]];
 const OFF = (pts, d) => pts.map((q, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [q[0] + (b[1] - a[1]) / l * d, q[1] - (b[0] - a[0]) / l * d]; });
 [7, -7].forEach((d) => TRACE(OFF(ROADF, d), { col: "#4a3b22", w: 2.2, op: 0.9 }));
@@ -61,11 +61,11 @@ UNIT("hq", "allies", HQ, "cavalry", { ech: "" }); BW.hit("hq", 0, { loss: 0.05, 
 const HAN = BANNER("hancock", "Winfield Scott Hancock", "us", "hq", 0, { side: "east" });
 gsap.set(HAN.firstElementChild, { rotation: 58, transformOrigin: "50% 100%", opacity: 0.85 });
 // the captured Virginians at the guns (grey), Armistead's banner greyed on the ground
-UNIT("armistead", "british", [1500, 700], "infantry", { ech: "" }); gsap.set(BLK("armistead"), { scale: 0.8 });
+UNIT("armistead", "british", [1468, 712], "infantry", { ech: "" }); gsap.set(BLK("armistead"), { scale: 0.8 });
 BW.hit("armistead", 0, { loss: 0.15, shaken: true, until: END + 1 }); BW.captured("armistead", 0, 0.01);
 const ARMB = BANNER("armistead", "Lewis Armistead", "gb", "armistead", 0, { side: "sw", until: T_OVER + 1.2 });
 gsap.set(ARMB.firstElementChild, { rotation: -32, transformOrigin: "0% 100%", opacity: 0.6, filter: "grayscale(1) brightness(0.85)" });
-const C = { t1: [1428, 592], p3: [1456, 642], t2: [1404, 644], garnett: [1438, 736], kemper: [1434, 786] };
+const C = { t1: [1402, 590], p3: [1428, 644], t2: [1376, 644], garnett: [1408, 740], kemper: [1404, 790] };
 const ECH = { p3: "XX", t1: "X", t2: "X", garnett: "", kemper: "" };
 Object.entries(C).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: ECH[id] }));
 [["p3", 0.2], ["garnett", 0.2], ["kemper", 0.2], ["t1", 0.12], ["t2", 0.08]].forEach(([id, k]) => BW.hit(id, 0, { loss: k, shaken: true, until: END + 1 }));
@@ -86,7 +86,7 @@ const MDB = BANNER("meade", "George G. Meade", "us", [1640, 640], T_MEADE + 0.05
 // "he had never seen a more formidable attack": the parchment note (Hancock's words to Meade)
 const NOTE = scr0(`<div style="padding:20px 46px 24px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);text-align:center;transform:rotate(-1.2deg)">
   <div style="font-family:Oswald;font-weight:700;font-size:21px;letter-spacing:.32em;color:#7a2f1c">HANCOCK TO MEADE &middot; 3 JULY 1863</div>
-  <div style="font-family:Georgia,serif;font-style:italic;font-size:46px;color:#2a2014;margin-top:8px;letter-spacing:.01em">I have never seen a more formidable attack</div></div>`,
+  <div style="font-family:Georgia,serif;font-style:italic;font-size:46px;color:#2a2014;margin-top:8px;letter-spacing:.01em">never seen a more formidable attack</div></div>`,
   "left:0;right:0;top:170px;display:flex;justify-content:center;");
 tl.fromTo(NOTE, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, T_NEVER + 0.05);
 tl.to(NOTE, { autoAlpha: 0, duration: 0.4 }, T_RULE - 0.35); SFX("tick", T_NEVER + 0.1);

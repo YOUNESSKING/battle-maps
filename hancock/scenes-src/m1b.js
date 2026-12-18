@@ -83,8 +83,8 @@ const T_OTHER = at(Q, "On the other side stood a Confederate redoubt"), T_RAN = 
 LIVING({ clouds: 0.08, light: "morning", lightK: 0.62 });   // rain all day: the cool grey light as m1a ends
 const C0 = [1350, 690, 1.45], CEND = [1760, 560, 2.6];       // C0 = m1a's last framing; CEND = m1c frame 0
 camera([[0, ...C0], [T_HEAD + 1.6, 1600, 790, 1.75, "power2.inOut"], [T_11 + 0.2, 1610, 790, 1.75], [T_2500 + 0.6, 1720, 760, 1.85, "sine.inOut"],
-  [T_FAR + 0.2, 1730, 700, 1.75, "sine.inOut"], [T_CUB + 0.2, 1800, 620, 2.2, "power2.inOut"], [T_MILL + 0.2, 1815, 560, 2.8, "power2.inOut"],
-  [T_75 + 1.2, 1820, 530, 3.2, "sine.inOut"], [T_RAN, 1815, 525, 3.2], [T_CUS + 0.4, 1795, 525, 3.2, "sine.inOut"], [T_EMPTY, 1780, 530, 3.2],
+  [T_FAR + 0.2, 1730, 700, 1.75, "sine.inOut"], [T_CUB + 0.2, 1800, 650, 2.1, "power2.inOut"], [T_MILL + 0.2, 1815, 590, 2.6, "power2.inOut"],   // fix1: the column's tail stays in frame
+  [T_75 + 1.2, 1820, 560, 2.9, "sine.inOut"], [T_RAN, 1815, 540, 3.05, "sine.inOut"], [T_RAN + 1.6, 1815, 525, 3.2, "sine.inOut"], [T_CUS + 0.4, 1795, 525, 3.2, "sine.inOut"], [T_EMPTY, 1780, 530, 3.2],
   [T_LEFT + 0.6, 1755, 540, 2.7, "sine.inOut"], [END, ...CEND, "sine.inOut"]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.dateNow("5 MAY 1862");
@@ -129,8 +129,13 @@ BLINK(W.rh, T_OTHER + 0.2, 3);
 const LX = D_RH + 26;   // the lead a little past R11 (then they fan out)
 HSET.forEach((id, k) => march(id, RSUB(LB - k * GAP, LX - k * GAP), T_RAN + 0.1 + k * 0.04, T_EMPTY - T_RAN - 0.6, { trail: false, dustSize: 26, dustOp: 0.55 }));
 // "A young lieutenant named George Custer rode with them": a small blue rider box beside the column, tag CUSTER
-UNIT("cu", "allies", [1846, 528], "cavalry", { ech: "", t: T_LT + 0.05, name: "CUSTER", nameAt: T_CUS + 0.05 });
-march("cu", [[1846, 528], [1828, 514], [1812, 520], [1808, 540]], T_LT + 0.4, T_EMPTY - T_LT, { trail: false, dustSize: 20, dustOp: 0.45 });
+// fix1: he rides beside the head of the column (20 map px off its north side), never on a box or on the pond
+const CPOS = (d) => { const a = RAT(d - 4), b = RAT(d + 4), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; let nx = -dy / l, ny = dx / l;
+  if (ny > 0) { nx = -nx; ny = -ny; } const q = RAT(d); return [q[0] + nx * 20, q[1] + ny * 20]; };
+const CU_F = Math.max(0, Math.min(1, (T_LT + 0.4 - T_RAN - 0.1) / (T_EMPTY - T_RAN - 0.6))), CU_D0 = LB + (LX - LB) * CU_F - 0.5 * GAP, CU_D1 = LX - 0.5 * GAP;
+const CU_PTS = Array.from({ length: 9 }, (_, k) => CPOS(CU_D0 + (CU_D1 - CU_D0) * k / 8));
+UNIT("cu", "allies", CU_PTS[0], "cavalry", { ech: "", t: T_LT + 0.05, name: "CUSTER", nameAt: T_CUS + 0.05 });
+march("cu", CU_PTS, T_LT + 0.4, Math.max(0.8, T_EMPTY - T_LT - 0.9), { trail: false, dustSize: 20, dustOp: 0.45 });
 tl.to(B.units.cu.el, { autoAlpha: 0, duration: 0.5 }, T_LEFT + 0.2);
 // "But the redoubt was empty": R11 flashes and turns blue, blue hatching on its ground (FORM 1), caption EMPTY
 REDOUBT_TAKEN(W.rh, T_EMP + 0.1); BLINK(W.rh, T_EMP + 0.15, 2); SFX("hit", T_EMP + 0.12);

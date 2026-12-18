@@ -43,7 +43,7 @@ Object.entries(RD).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech
 BANNER("lee", "Robert E. Lee", "gb", "h2", 0, { side: "sw", until: T_LATE + 0.6 });
 // "Hancock rode onto the hill late that afternoon": a rider up the Taneytown road onto the hill, his banner
 UNIT("hq", "allies", [1104, 958], "cavalry", { ech: "" });
-march("hq", [[1104, 958], [1098, 910], [1074, 868]], T_RODE + 0.1, 2.0, { trail: true, dustSize: 14, dustOp: 0.45 });
+march("hq", [[1104, 958], [1098, 900], [1086, 840], [1080, 784]], T_RODE + 0.1, 2.4, { trail: true, dustSize: 14, dustOp: 0.45 });   // up onto the hill, among its boxes
 const HAN = BANNER("hancock", "Winfield Scott Hancock", "us", "hq", T_RODE + 0.15, { side: "sw" });
 // "He was junior to the general already there, Oliver Howard": the XI Corps box pulses, Howard's banner
 PULSE(BLK("x2"), T_ALREADY + 0.4, 1.18);

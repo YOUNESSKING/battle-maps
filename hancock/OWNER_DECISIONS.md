@@ -38,3 +38,19 @@ video."); these are logged so he can overrule any of them.
     basemap colours by the scene agents. Locked sounds hard-linked from goosegreen (SOUND LOCK OK).
 11. **Pilot** (hook-a..hook-b, 0-82.05 s, local SwiftShader): LOOK LOCK OK, 0 dark frames, flash sync 24/24, SOUND LOCK OK, -14.0 LUFS.
     Drift sheet `build/drift_pilot.jpg`.
+12. **Pilot critics:** A LOOK 6.5 / REALISM 4.5 YES-with-fixes; B 6 / 6 YES-with-fixes, **stakes line PASS** ("On the first of July, eighteen
+    sixty-three, the Union army was one hill away from losing the battle of Gettysburg."). Fixes applied to hook-a/b/c/d (gold name no longer clipped:
+    letter-spacing pad; Pickett's line crosses the fields and breaks at the wall; Meade at the map edge "miles away"; "?" rider ends on Cemetery Hill;
+    the fish-hook a real curve; note card "COULD FIGHT HERE" on its words; snap-cut captions = spoken words WILLIAMSBURG / GETTYSBURG / PICKETT'S
+    CHARGE) and, pre-render, to the body (boxes no longer interleave in m1e, m2d, m3c-m3e; no "Copse of Trees" label (unspoken: a ring on "clump of
+    trees"); note cards in the narrator's words). Not changed: painted relief on Custer's reused gettys/gwide (critic A #3: a re-bake + dive re-render;
+    owner backlog, = Custer #23's look); the ~0.3 s plaque/label ghost at the seam (locked seam code). Audio unchanged (no long pauses measured;
+    promise at ~17 s, as Stuart passed at 25-32 s).
+13. **e1 Grant card** keeps Grant's exact words ("committed in battle a blunder") while the narration paraphrases them: quoting him wrongly on screen
+    would be worse than a near-verbatim paraphrase.
+14. **Thumbnail word HE CHOSE IT.** kept after critic 1 (support logged in FACT_NOTES: Meade's order gave Hancock the choice; Jordan/Tagg: "responsible
+    for the decision to stand and fight at Gettysburg"). Titles A 89 / B 91 / C 93 (`youtube/TITLES.md`).
+15. **Competitor found (thumbnail critic 2):** a "Winfield Hancock's 3 Greatest Tactical Moves | The General Who Broke Pickett's Charge" video
+    (Gabriel Moulin, Nov 2026, ~12.5k views) exists, with a tan map + red band "HE HELD" thumbnail (the brief's "no Top 3 video on him" is out of
+    date). Title A changed to "... | The Ridge Where Pickett's Charge Died" (vidIQ 88); thumbnail A pushed darker/cooler with a different layout so
+    it does not read as a copy; B (navy) is the most distinct tile in the feed.

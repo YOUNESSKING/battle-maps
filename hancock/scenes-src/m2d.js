@@ -92,7 +92,7 @@ BW.rout("iii1", T_BROKE + 0.15, { dir: [0.9, 0.3], n: 4, seed: 41 });
 BW.rout("iii2", T_BROKE + 0.3, { dir: [0.9, 0.2], n: 4, seed: 42 });
 BW.hit("iii3", T_BROKE + 0.2, { from: LG1.l3, at: SAL.iii3, loss: 0.1, marks: 2, shaken: true, until: END + 1 });
 march("iii3", [SAL.iii3, [1380, 1236], [1462, 1262]], T_BROKE + 0.9, 2.6, { trail: false, dustSize: 16, dustOp: 0.45 });
-const LG2 = { l1: [1262, 908], l2: [1215, 1056], l3: [1292, 1190], l4: [1352, 1322] };
+const LG2 = { l1: [1262, 908], l2: [1215, 1056], l3: [1292, 1190], l4: [1262, 1330] };
 Object.entries(LG2).forEach(([id, p], i) => march(id, [LG1[id], p], T_BROKE + 1.0 + i * 0.1, 2.4, { trail: false, dustSize: 16, dustOp: 0.45 }));
 // m2-5 "Hancock fed his own men into the gaps. He sent a whole division south to a wheatfield, then a brigade from his right."
 PULSE(HAN.firstElementChild, T_FED + 0.3, 1.12);

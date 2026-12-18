@@ -35,7 +35,11 @@ const HB = BANNER("hancock", "Winfield Scott Hancock", "us", "u2", 0, { side: "e
 SIDEFLAG("us", [1640, 900], 0);
 // the method card: title on "Three moves", rows on their words; the boxes of each moment pulse
 GG.METHOD = ["TAKE WHAT THEY LEAVE", "BUY THE MINUTES", "STAND WHERE IT HITS"]; GG.METHOD_TITLE = "THE HANCOCK METHOD";
-{ const MC = GG.method(3, W_.three + 0.1, W_.pick - 0.6, [W_.took - 0.05, W_.bought - 0.05, W_.stood - 0.05]); MC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; MC.style.top = "210px"; }
+{ const MC = GG.method(3, W_.three + 0.1, W_.pick - 0.6, [W_.took - 0.05, W_.bought - 0.05, W_.stood - 0.05]); const IN = MC.querySelector(".inner"); IN.style.background = "rgba(18,16,12,0.97)"; IN.style.position = "relative"; MC.style.top = "210px";
+  // unlit slots (numbered placeholders) until each row's words, so the card is never an empty black box
+  [W_.took, W_.bought, W_.stood].forEach((tw, k) => { const R = MC.querySelectorAll(".row.lit")[k], PH = document.createElement("div"); PH.className = "row off";
+    PH.innerHTML = `<div class="n">${k + 1}</div><div class="bar"></div>`; PH.style.cssText = `position:absolute;left:${R.offsetLeft}px;top:${R.offsetTop}px;width:${R.offsetWidth}px;overflow:hidden`;
+    R.parentNode.insertBefore(PH, R); tl.to(PH, { autoAlpha: 0, duration: 0.3 }, tw - 0.05); }); }
 Object.keys(UL).forEach((id, i) => PULSE(BLK(id), W_.took + 0.2 + 0.05 * i, 1.12));
 PULSE(BLK("u4"), W_.bought + 0.2, 1.3);
 PULSE(BLK("u2"), W_.stood + 0.2, 1.3); PULSE(HB.firstElementChild, W_.stood + 0.3, 1.12);

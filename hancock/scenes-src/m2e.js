@@ -114,7 +114,7 @@ tl.fromTo(NOTE, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ea
 tl.to(NOTE, { autoAlpha: 0, duration: 0.4 }, T_CHG + 0.3); SFX("tick", T_ADV + 0.1);
 tl.fromTo(FLG, { scale: 1 }, { scale: 1.35, duration: 0.25, yoyo: true, repeat: 3, ease: "power2.out", transformOrigin: "0% 100%", immediateRender: false }, T_COLORS + 0.2);
 // m2-7 "The Minnesotans charged straight into the brigade, and stopped it at the creek": the box charges down the slope, stops ~40 px short
-const M1 = [1418, 948];
+const M1 = [1428, 944];
 march("mn", [M0, [1446, 924], M1], T_CHG + 0.15, 2.0, { trail: true, dustSize: 20, dustOp: 0.55 });
 // blue volley in the pause after "creek.": the red boxes are hit and halt
 VFRONT([M1], W2.w2, V1, { seed: 261, shake: ["w1", "w2", "w3"] });

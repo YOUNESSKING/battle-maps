@@ -63,8 +63,10 @@ const HOOK = [[1923, 643], [1890, 570], [1846, 500], [1800, 455], [1740, 432], [
 const HK1 = HOOK.slice(0, 9), HKR = HOOK.slice(8, 20), HKT = HOOK.slice(19);
 [[HK1, T_HOOK + 0.1, T_RT + 0.4], [HKR, T_RIDGE - 0.1, T_MEADE + 1.0], [HKT, T_RT - 0.1, T_FIGHT]].forEach(([pts, a, b]) => inkTrace(pts, a, b, 5.0).setAttribute("stroke", "#e8c25a"));
 PLACE_LABEL("Cemetery Ridge", [1466, 860], T_RIDGE + 0.05, { dx: -150, dy: -14, size: 28 });
-PLACE_LABEL("Round Tops", [1450, 1420], T_RT + 0.05, { dx: 150, dy: -16, size: 28 });
+PLACE_LABEL("Round Tops", [1450, 1420], T_RT + 0.05, { dx: -150, dy: -16, size: 28 });
 // "Meade had left the choice to him": Meade's banner small at the south edge (Taneytown: off the map, his road comes in there)
+// the whole fish-hook held in gold as the camera pulls back over it (a real curve: Culp's Hill, round Cemetery Hill, down the ridge to the Round Tops)
+TRACE(HOOK, T_MEADE + 0.2, T_MEADE + 1.5, { col: "#e8c25a", w: 5.0, op: 0.85, until: T_COULD - 0.4 });
 const MDB = BANNER("meade", "George G. Meade", "us", [1640, 1440], T_MEADE + 0.3, { side: "up", until: T_COULD - 0.2 });
 // "fall back": a thin blue arrow away to the south-east; "or fight here": the hill's boxes pulse
 arw({ pts: [[1700, 560], [1820, 760], [1960, 960], [2080, 1120]], side: "carth", t: T_FALL + 0.05, dur: 1.0, width: AW(0.95, 9) });
@@ -76,8 +78,8 @@ arw({ pts: [[1260, 480], [1360, 486], [1450, 478]], side: "rome", t: T_FRONT + 0
 // "and that they could fight here": the parchment note (Hancock's 5:25 pm dispatch words)
 const NOTE = scr0(`<div style="padding:20px 46px 24px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);text-align:center;transform:rotate(-1.2deg)">
   <div style="font-family:Oswald;font-weight:700;font-size:21px;letter-spacing:.32em;color:#7a2f1c">HANCOCK TO MEADE &middot; 1 JULY 1863</div>
-  <div style="font-family:Georgia,serif;font-style:italic;font-size:46px;color:#2a2014;margin-top:8px;letter-spacing:.01em">we can fight here</div></div>`,
-  "left:0;right:0;top:170px;display:flex;justify-content:center;");
+  <div style="font-family:Georgia,serif;font-style:italic;font-size:46px;color:#2a2014;margin-top:8px;letter-spacing:.01em">could fight here</div></div>`,
+  "left:0;right:0;top:600px;display:flex;justify-content:center;");
 tl.fromTo(NOTE, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, T_COULD + 0.05);
 tl.to(NOTE, { autoAlpha: 0, duration: 0.4 }, T_ARR + 0.35); SFX("tick", T_COULD + 0.1);
 // "Meade arrived after midnight": his rider up the Taneytown road to his headquarters behind the ridge, his banner
