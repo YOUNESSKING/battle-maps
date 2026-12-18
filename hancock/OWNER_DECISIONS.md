@@ -59,3 +59,4 @@ video."); these are logged so he can overrule any of them.
     competitor tile at 168 px). One last unscored pass after the finals (A: painted troop clusters, one long arrow, cooler ground; B: flat arc, II
     Corps trefoil seal instead of sabres, labels off the timestamp corner). **Recommendation: B as MAIN** for Test & Compare (owner picks; 0c
     names A main by default). Publish: Sun 2026-12-27 14:00 UTC if the previous films did not flop.
+17. **Container restart** mid-render (lost the queue; hook-c, hook-d, m1a, the spliced opening survived): restarted the other 21 scenes in two detached local queues (Stuart lesson 4).
