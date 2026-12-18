@@ -1,27 +1,24 @@
 """River centre-lines for the carved river names (RIVER(...) in the kit): chains the fetched segments of each story river into one ordered
 polyline (longest chain), resampled to ~60 points -> kit/data/river_lines.json (read by places.py RIVER_LINES).
-usage (from stuart/): python3 kit/river_lines.py   (after kit/fetch_rivers.py for the maps below)"""
+usage (from hancock/): python3 kit/river_lines.py   (after kit/fetch_rivers.py for the maps below)"""
 import json, math
-SRC = {   # key: (rivers_<map>.json, name, keep box lat0, lat1, lon0, lon1)   (Stuart #25)
-    "chickahominy": ("ride", "Chickahominy River", 37.40, 37.66, -77.45, -77.00), "pamunkey": ("ride", "Pamunkey River", 37.52, 37.80, -77.40, -76.95),
-    "totopotomoy": ("ride", "Totopotomoy Creek", 37.62, 37.72, -77.40, -77.20), "matadequin": ("ride", "Matadequin Creek", 37.58, 37.70, -77.25, -77.10),
-    "black_creek": ("ride", "Black Creek", 37.52, 37.62, -77.20, -77.05), "white_oak_swamp": ("ride", "White Oak Swamp", 37.45, 37.56, -77.35, -77.15),
-    "beaverdam_creek": ("rich", "Beaverdam Creek", 37.58, 37.66, -77.38, -77.33), "upham_brook": ("rich", "Upham Brook", 37.56, 37.65, -77.50, -77.38),
-    "gillies_creek": ("rich", "Gillies Creek", 37.50, 37.56, -77.43, -77.36), "boatswain_creek": ("rich", "Boatswain Creek", 37.56, 37.60, -77.32, -77.27),
+SRC = {   # key: (rivers_<map>.json, name, keep box lat0, lat1, lon0, lon1)   (Hancock #26: penwide + east from Stuart #25, gettys from Custer #23, gburg + wburg new)
     "james_w": ("penwide", "James River", 37.20, 37.60, -77.50, -76.60), "york": ("penwide", "York River", 37.10, 37.60, -76.85, -76.30),
-    "mattaponi": ("penwide", "Mattaponi River", 37.50, 37.90, -77.20, -76.75),
-    "rappahannock_c": ("chanc", "Rappahannock River", 38.25, 38.40, -77.65, -77.45), "rapidan": ("chanc", "Rapidan River", 38.30, 38.40, -77.80, -77.60),
-    "wilderness_run": ("chanc", "Wilderness Run", 38.28, 38.36, -77.80, -77.68),
-    "rappahannock_b": ("brandy", "Rappahannock River", 38.38, 38.62, -78.10, -77.60), "hazel": ("brandy", "Hazel River", 38.50, 38.65, -78.10, -77.80),
-    "mountain_run": ("brandy", "Mountain Run", 38.40, 38.50, -78.05, -77.75),
+    "mattaponi": ("penwide", "Mattaponi River", 37.50, 37.90, -77.20, -76.75), "pamunkey_p": ("penwide", "Pamunkey River", 37.52, 37.80, -77.40, -76.80),
+    "chickahominy_p": ("penwide", "Chickahominy River", 37.25, 37.66, -77.45, -76.75),
     "potomac": ("east", "Potomac River", 38.2, 39.7, -78.3, -76.2), "susquehanna": ("east", "Susquehanna River", 39.5, 41.0, -77.1, -76.0),
     "rappahannock_e": ("east", "Rappahannock River", 37.6, 38.9, -78.2, -76.3), "james_e": ("east", "James River", 37.0, 37.8, -79.2, -76.4),
     "shenandoah": ("east", "Shenandoah River", 38.9, 39.4, -78.2, -77.7),
+    "rock_creek": ("gettys", "Rock Creek", 39.75, 39.88, -77.25, -77.17),
+    "rock_creek_g": ("gburg", "Rock Creek", 39.77, 39.85, -77.25, -77.17), "plum_run": ("gburg", "Plum Run", 39.78, 39.82, -77.25, -77.225),
+    "willoughby_run": ("gburg", "Willoughby Run", 39.78, 39.85, -77.30, -77.24), "white_run": ("gburg", "White Run", 39.77, 39.82, -77.24, -77.17),
+    "queens_creek": ("wburg", "Queen Creek", 37.27, 37.33, -76.72, -76.60), "college_creek": ("wburg", "College Creek", 37.20, 37.30, -76.76, -76.68),
+    "cub_creek": ("wburg", "Cub Creek", 37.27, 37.30, -76.66, -76.63), "kings_creek": ("wburg", "Kings Creek", 37.24, 37.30, -76.66, -76.58),
 }
-# hand centre-lines where the river is an AREA and has no named line in the fetched data: the James at Richmond (rich: TIGER area only)
+# hand centre-lines where the river is an AREA with no named line: the tidal James and York on wburg (LOW, mid-channel by eye on the TIGER areas)
 HAND = {
-    "james_r": [[37.5360, -77.5000], [37.5300, -77.4800], [37.5280, -77.4600], [37.5300, -77.4400], [37.5250, -77.4280], [37.5100, -77.4230], [37.4900, -77.4220],
-                [37.4700, -77.4250], [37.4500, -77.4240]],
+    "james_wb": [[37.2050, -76.7950], [37.2080, -76.7600], [37.2150, -76.7200], [37.2160, -76.6900], [37.2120, -76.6600], [37.2050, -76.6300], [37.1980, -76.6000]],
+    "york_wb": [[37.3200, -76.6150], [37.3050, -76.5950], [37.2900, -76.5750], [37.2750, -76.5550]],
 }
 D = lambda a, b: math.hypot(a[0] - b[0], (a[1] - b[1]) * 0.83)
 out = {}

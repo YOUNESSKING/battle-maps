@@ -1,15 +1,17 @@
-"""Stuart #25 map kit (copy of the Wayne #24 / Custer #23 kit; Marion places.py format): every baked place, road, railroad and river, in lat/lon.
-Sources: research/GEO.json (OSM API / Nominatim / HMdb markers / research/FACTS_A.md + FACTS_B.md, every point with src + accuracy; notes in
-research/GEO_NOTES.md); period roads + railroads = the modern road / track that follows the 1862-64 route, from the Census TIGERweb Transportation
-layers (tools/geo_lines_st.py -> GEO.json `lines`, read here with GL()); rivers = NHD flowlines by name (kit/fetch_rivers.py) + TIGERweb water
-AREAS (kit/fetch_areas.py -> kit/data/areas_<map>.json, fed to water.py as `ponds`, maps with water.nosea) for the tidal James / York /
-Pamunkey / Chesapeake (the DEM water is patchy there and Chickahominy Lake, a 1943 reservoir, is NOT water).
-Keys per map as in the Marion kit (marion/kit/data/places.py docstring) + the Longstreet / Custer `rails` key (id, [(lat, lon), ...], "rail").
-Map names: penwide (z11 wide, the dive start; centre 37.51,-77.22, Fort Monroe off the SE edge), rich (z14, the dive landing 8x inside penwide), ride (z12), chanc (z14), brandy (z13), east (z8
-overview). Slots (tools/map_slots.py): lowcountry=penwide, santee=rich, blackriver=ride, blackmingo=chanc, congaree=brandy, edisto=east.
-Only names true for 1862-64 are baked (Richmond, Williamsburg, Yorktown, Petersburg, Culpeper, Ashland, Washington, Baltimore ...); battlefield
-features, farms, churches, taverns, fords and stations are PLACES (live labels). Woods: ONE make_w style; density per map in w_args
-(chanc dense = the Wilderness; rich / ride medium + the Chickahominy swamp; brandy light; penwide / east light).
+"""Hancock #26 map kit (Marion places.py format; copy of the Stuart #25 / Custer #23 kits): every baked place, road, railroad and river, in lat/lon.
+Six maps (2880 x 1620 map px; tools/map_slots.py writes Marion's slot files):
+  gwide   z11 lowcountry  REUSED Custer #23 (dive start)        assets: custer/assets/gwide* + marion/assets/gwide_m(_close).jpg   (not re-baked here)
+  gettys  z14 santee      REUSED Custer #23 (dive landing)      assets: custer/assets/gettys* + marion/assets/gettys_m.jpg / gettys_m2.jpg
+  gburg   z15 blackriver  NEW: the Gettysburg field close (moves 2 + 3: Plum Run 2 Jul, Pickett's Charge 3 Jul)
+  wburg   z14 blackmingo  NEW: Williamsburg 5 May 1862 (Fort Magruder, the redoubt line, the Cub Creek dam)
+  penwide z11 congaree    REUSED Stuart #25                     assets: stuart/assets/penwide*
+  east    z8  edisto      REUSED Stuart #25                     assets: stuart/assets/east*
+The gwide / gettys / penwide / east entries below are the Custer / Stuart entries verbatim (their art was baked from them; keep them so a re-bake
+would give the same art). Sources: research/GEO.json (custer ecf/* + stuart points/lines + our gburg/* wburg/*; every point with src + acc_m;
+notes in research/GEO_NOTES.md). Rivers = NHD flowlines by name (kit/fetch_rivers.py); tidal water on wburg = TIGERweb areas (kit/fetch_areas.py).
+Keys per map as in the Marion kit + `rails` (id, pts, "rail" | "grade") + NEW (Hancock) `woods`: the historic woodlots as polygons / (lat, lon, r_m)
+circles; when given, kit/make_w.py puts the (one, locked) woods style ONLY inside them, so the open fields stay open (gburg).
+Only names true for 1862-64 are baked (Gettysburg, Williamsburg ...); farms, ridges, the Angle, the copse, redoubts, the dam = PLACES (live labels).
 """
 import json as _json, os as _os, math as _m
 _D = _os.path.dirname(_os.path.abspath(__file__))
@@ -23,6 +25,7 @@ def G(key, default):
 def GL(key, default):
     l = _G.get("lines", {}).get(key)
     return [tuple(p) for p in l["ll"]] if l else default
+def L(k, d=None): return GL(k, d or [])
 def _d(a, b): return _m.hypot(a[0] - b[0], (a[1] - b[1]) * 0.79)
 def _ni(line, p): return min(range(len(line)), key=lambda i: _d(line[i], p))
 def CUT(line, a, b):
@@ -34,15 +37,90 @@ def _areas(m, drop=(), only=None):
     """TIGERweb water polygons for map m (kit/fetch_areas.py), minus any named in drop (modern reservoirs); only = keep just these names"""
     f = _os.path.join(_D, f"areas_{m}.json")
     if not _os.path.exists(f): return []
-    def lake(a):   # modern reservoirs TIGER draws as river areas: Chickahominy Lake (Walkers Dam 1943; the named + unnamed polygons above the
-        # dam) and Lake Chesdin (Appomattox, 1968: every Appomattox polygon above the Petersburg fall line)
+    def lake(a):   # Stuart: Chickahominy Lake (1943) / Lake Chesdin (1968) / the upper Chickahominy pools are not water
         la = sum(p[0] for p in a["ll"]) / len(a["ll"]); lo = sum(p[1] for p in a["ll"]) / len(a["ll"]); nm = a.get("name") or ""
         return (nm in ("Chickahominy", "") and 37.34 < la < 37.46 and -77.06 < lo < -76.89) or (nm == "Appomattox" and lo < -77.45) \
-            or (nm == "Chickahominy" and lo < -77.15)   # the upper Chickahominy = a stream in its wooded swamp (the TIGER pools read as lakes)
+            or (nm == "Chickahominy" and lo < -77.15)
     return [[tuple(p) for p in a["ll"]] for a in _json.load(open(f)) if not any(d in (a.get("name") or "") for d in drop) and (only is None or (a.get("name") or "") in only)
             and not lake(a)]
 NOLAKE = ("Chickahominy Lake", "Lake", "Reservoir", "Pond", "Swift Creek", "Diascund")   # modern impoundments never baked as water
+W2 = lambda f, p: dict(forest=f, patches=p)
 
+# ---------------------------------------------------------------- Gettysburg region (gwide z11) + the field (gettys z14)
+GBURG = G("ecf/gettysburg_town_centre", (39.8308, -77.2313)); HANOVER = G("ecf/hanover_pa", (39.8005, -76.9833)); YORK = G("east/york_pa", (39.9625, -76.7277))
+WESTM = (39.5754, -76.9958); BALT = G("east/baltimore", (39.2909, -76.6108)); FRED = G("east/frederick_md", (39.4158, -77.4128)); HAGER = G("east/hagerstown", (39.6431, -77.7191))
+CHAMB = G("east/chambersburg", (39.9375, -77.6613)); EMMITS = (39.7045, -77.3272); TANEY = (39.6579, -77.1742); LITTLES = (39.7448, -77.0880); HUNTERS = G("ecf/hunterstown", (39.8823, -77.1603))
+G_BALTPIKE = [GBURG, (39.8000, -77.2000), (39.7750, -77.1630), LITTLES, (39.6600, -77.0300), WESTM, (39.4500, -76.8100), BALT]
+G_HANOVER = [GBURG, (39.8170, -77.1650), (39.8050, -77.0700), HANOVER, (39.8800, -76.8600), YORK]
+G_YORK = [GBURG, (39.8700, -77.1000), (39.9200, -76.9000), YORK]
+G_CHAMB = [GBURG, (39.8800, -77.4500), CHAMB]
+G_EMMITS = [GBURG, EMMITS, (39.5500, -77.3800), FRED]
+G_TANEY = [GBURG, TANEY, (39.5700, -77.1000), WESTM]
+G_FREDBALT = [FRED, (39.3600, -77.1000), BALT]
+G_FAIRFIELD = [GBURG, (39.7900, -77.3700), (39.7000, -77.5500), HAGER, (39.5000, -77.6000), FRED]
+G_RR_WM = [BALT, (39.4500, -76.8000), WESTM, (39.5600, -77.1200)]
+G_RR_GBURG = [GBURG, (39.8100, -77.1200), HANOVER, (39.8600, -76.7300)]
+G_RR_NC = [BALT, (39.6000, -76.6800), (39.8600, -76.7300), YORK]
+
+# the field: OSM lines (GEO.json), extended to the map edges / junctions (no dead ends)
+E_HANOVER = L("ecf/hanover_road", [(39.8144, -77.1497), (39.8310, -77.2268)])
+E_HANOVER[:] = [(39.8000, -77.0700)] + E_HANOVER if E_HANOVER[0][1] > E_HANOVER[-1][1] else E_HANOVER + [(39.8000, -77.0700)]
+E_LOWDUTCH = [(39.7860, -77.1800), (39.8000, -77.1720)] + L("ecf/low_dutch_road", [(39.8169, -77.1657), (39.8468, -77.1460)]) + [(39.8700, -77.1200), (39.8950, -77.0950)]
+E_LANE = L("ecf/gregg_avenue") + L("ecf/confederate_cavalry_avenue")[1:] + [(39.8500, -77.1650), (39.8650, -77.1500)]          # the farm lane: Low Dutch Road -> the Rummel farm -> Cress Ridge
+E_BALTPIKE = [GBURG] + list(reversed(L("ecf/baltimore_pike"))) + [(39.7860, -77.1800), (39.7750, -77.1630), (39.7550, -77.1100)]
+E_YORK = L("ecf/york_pike") + [(39.8650, -77.1500), (39.8800, -77.1100)]
+E_EMMITS = [GBURG, (39.8150, -77.2420), (39.8000, -77.2520), (39.7800, -77.2650), (39.7600, -77.2800)]
+E_CHAMB = [GBURG, (39.8340, -77.2500), (39.8400, -77.2800), (39.8480, -77.3200), (39.8560, -77.3600)]
+E_TANEY = [GBURG, (39.8100, -77.2320), (39.7900, -77.2330), (39.7600, -77.2250)]
+E_HARRIS = [GBURG, (39.8500, -77.2220), (39.8750, -77.2100), (39.8800, -77.1950)]
+E_RR = [GBURG, (39.8260, -77.2050), (39.8200, -77.1750), (39.8130, -77.1400), (39.8050, -77.1000)]
+RUMMEL = G("ecf/rummel_farm", (39.8327, -77.1705)); CRESS = G("ecf/cress_ridge", (39.8390, -77.1688)); LOTT = G("ecf/lott_farm", (39.8240, -77.1643))
+SPANG = G("ecf/spangler_farm_hanover_rd", (39.8167, -77.1666)); LITTLE = G("ecf/little_farm", (39.8187, -77.1710)); REEVER = G("ecf/reever_farm_barn", (39.8177, -77.1696))
+JCT = G("ecf/hanover_lowdutch_junction", (39.8169, -77.1657)); MICH = G("ecf/custer_monument_michigan", (39.8262, -77.1653))
+CEMR = G("ecf/cemetery_ridge", (39.8112, -77.2350)); COPSE = G("ecf/copse_of_trees", (39.8124, -77.2359)); SEMR = G("ecf/seminary_ridge", (39.8215, -77.2473))
+CEMH = G("ecf/cemetery_hill", (39.8218, -77.2295)); CULPS = G("ecf/culps_hill", (39.8198, -77.2212)); LRT = G("ecf/little_round_top", (39.7911, -77.2357))
+
+
+MAPS_CU = {
+    "gwide": dict(
+        s=0.8, ferry_scale=1.5, roads_k=1.4, label_k=1.1, meander_k=0.3,
+        water=dict(blur=3.0, pier=2, chan=3, island=1500, lake=20000),
+        nhd=["Potomac River", "Monocacy River", "Susquehanna River", "Conococheague Creek", "Antietam Creek", "Patapsco River", "Codorus Creek", "Conewago Creek", "Marsh Creek"],
+        rivers=[("Potomac River", 3.4, (38.9, 40.3, -78.3, -75.8)), ("Susquehanna River", 4.0, (38.9, 40.3, -78.3, -75.8)), ("Monocacy River", 2.2, (39.1, 40.0, -77.6, -76.9)),
+                ("Conococheague Creek", 1.6, (39.5, 40.1, -78.0, -77.5)), ("Antietam Creek", 1.5, (39.4, 39.9, -77.8, -77.5)), ("Patapsco River", 1.8, (39.1, 39.5, -77.1, -76.4)),
+                ("Codorus Creek", 1.4, (39.7, 40.1, -77.0, -76.6)), ("Conewago Creek", 1.6, (39.7, 40.1, -77.3, -76.6)), ("Marsh Creek", 1.3, (39.7, 39.95, -77.35, -77.2))],
+        creeks=0, swamp=None,
+        towns={"gettysburg": ("Gettysburg", *GBURG, 18, True, "W", 1786), "frederick": ("Frederick", *FRED, 18, True, "W", 1745),
+               "hanover": ("Hanover", *HANOVER, 12, False, "", 1763), "westminster": ("Westminster", *WESTM, 12, False, "", 1764), "york": ("York", *YORK, 16, False, "", 1741),
+               "hagerstown": ("Hagerstown", *HAGER, 14, False, "", 1762), "chambersburg": ("Chambersburg", *CHAMB, 14, False, "", 1764), "emmitsburg": ("Emmitsburg", *EMMITS, 8, False, "", 1785),
+               "taneytown": ("Taneytown", *TANEY, 8, False, "", 1754), "littlestown": ("Littlestown", *LITTLES, 8, False, "", 1760)},
+        roads=[("baltpike", G_BALTPIKE), ("hanover", G_HANOVER), ("york", G_YORK), ("chamb", G_CHAMB), ("emmits", G_EMMITS), ("taney", G_TANEY), ("fredbalt", G_FREDBALT), ("fairfield", G_FAIRFIELD)],
+        rails=[("wm", G_RR_WM, "rail"), ("gburg", G_RR_GBURG, "rail"), ("nc", G_RR_NC, "rail")],
+        ferries=[], relief=[], mounds=[], keep=[], w_args=W2(0.10, 14),
+    ),
+    "gettys": dict(
+        s=1.6, ferry_scale=2.2, label_k=1.0, relief_ex=4.0,
+        water=dict(blur=6.0, pier=4, chan=4, island=3000, lake=40000, nosea=True),
+        nhd=["Rock Creek", "Marsh Creek", "Willoughby Run", "Plum Run", "White Run", "Cress Run"],
+        rivers=[("Rock Creek", 3.0, (39.70, 39.95, -77.35, -77.05)), ("Marsh Creek", 3.0, (39.70, 39.95, -77.35, -77.05)), ("Willoughby Run", 2.0, (39.70, 39.95, -77.35, -77.05)),
+                ("Plum Run", 1.6, (39.70, 39.95, -77.35, -77.05)), ("White Run", 1.6, (39.70, 39.95, -77.35, -77.05)), ("Cress Run", 1.6, (39.70, 39.95, -77.35, -77.05))],
+        creeks=0, swamp=None,
+        towns={"gettysburg": ("Gettysburg", *GBURG, 30, True, "N", 1786), "rummel": ("Rummel farm", *RUMMEL, 5, False, "", 1840), "lott": ("Lott farm", *LOTT, 5, False, "", 1841),
+               "spangler": ("Spangler farm", *SPANG, 5, False, "", 1842), "reever": ("Reever farm", *REEVER, 5, False, "", 1843)},
+        roads=[("hanover", E_HANOVER), ("lowdutch", E_LOWDUTCH), ("lane", E_LANE), ("baltpike", E_BALTPIKE), ("york", E_YORK), ("emmits", E_EMMITS), ("chamb", E_CHAMB), ("taney", E_TANEY), ("harris", E_HARRIS)],
+        rails=[("gburg", E_RR, "rail")],
+        ferries=[], relief=[], mounds=[], keep=[(*RUMMEL, 700), (*JCT, 500), (*LOTT, 500), (39.8170, -77.2410, 900), (*CEMR, 500), (*GBURG, 600)],
+        w_args=W2(0.14, 18),
+    ),
+}
+PLACES_CU = {
+    "gettysburg": GBURG, "hanover": HANOVER, "york": YORK, "westminster": WESTM, "baltimore": BALT, "frederick": FRED, "hagerstown": HAGER, "chambersburg": CHAMB,
+    "emmitsburg": EMMITS, "taneytown": TANEY, "littlestown": LITTLES, "hunterstown": HUNTERS,
+    "rummel_farm": RUMMEL, "cress_ridge": CRESS, "lott_farm": LOTT, "spangler_farm_ecf": SPANG, "little_farm": LITTLE, "reever_farm": REEVER, "hanover_lowdutch": JCT,
+    "michigan_monument": MICH,
+}
+
+# ================================================================ Stuart #25 (penwide, east: reused verbatim)
 # ---------------------------------------------------------------- points
 RICH = G("penwide/richmond", (37.5388, -77.4336)); FTMON = G("penwide/fort_monroe", (37.0043, -76.3069)); YORKT = G("penwide/yorktown", (37.2379, -76.5081))
 WBURG = G("penwide/williamsburg", (37.2712, -76.7000)); HANCH = G("penwide/hanover_ch", (37.7665, -77.3703)); WHOUSE = G("penwide/white_house", (37.5800, -77.0238))
@@ -286,5 +364,114 @@ PLACES = {
     "williamsport": G("east/williamsport", (39.6007, -77.8205)),
     "chancellorsville_e": CHANC, "brandy_station_e": BSTA, "yellow_tavern_e": YTAV, "fort_monroe_e": FTMON,
 }
+
+# ================================================================ Hancock #26: the Gettysburg field close (gburg z15)
+GB = lambda k, d: G("gburg/" + k, d)
+GBTOWN = GB("gettysburg", (39.83079, -77.23125))
+CEMHILL = GB("cemetery_hill", (39.82176, -77.2295)); ECEMH = GB("east_cemetery_hill", (39.82174, -77.22787)); CULPH = GB("culps_hill", (39.81981, -77.22115))
+CEMRIDGE = GB("cemetery_ridge", (39.81124, -77.2350)); CEMRIDGE_S = GB("cemetery_ridge_s", (39.8030, -77.2360)); COPSE2 = GB("copse_of_trees", (39.81242, -77.2359))
+ANGLE = GB("the_angle", (39.81323, -77.23669)); HWM = GB("high_water_mark", (39.81286, -77.23603)); ZIEG = GB("zieglers_grove", (39.81521, -77.23392))
+MEADEHQ = GB("meade_hq", (39.8145, -77.2321)); HANCW = GB("hancock_wounded", (39.80877, -77.23703)); MINN = GB("first_minnesota", (39.80555, -77.23675))
+PLUMRUN = GB("plum_run", (39.80478, -77.23981)); CODORI = GB("codori_farm", (39.8110, -77.2405)); KLINGLE = GB("klingle_farm", (39.80622, -77.2463))
+ROGERS = GB("rogers_farm", (39.8086, -77.24486)); SHERFY = GB("sherfy_farm", (39.80382, -77.24913)); PEACH = GB("peach_orchard", (39.79966, -77.24794))
+TROSTLE = GB("trostle_farm", (39.80222, -77.2426)); WHEAT = GB("wheatfield", (39.7965, -77.2410)); STONYH = GB("stony_hill", (39.79787, -77.24462))
+ROSEF = GB("rose_farm", (39.79695, -77.24921)); ROSEW = GB("rose_woods", (39.7952, -77.2446)); HOUCK = GB("houcks_ridge", (39.79501, -77.24047))
+DEVDEN = GB("devils_den", (39.79138, -77.24258)); LRT2 = GB("little_round_top", (39.79109, -77.23574)); BRT = GB("big_round_top", (39.78675, -77.23941))
+GWEIK = GB("g_weikert_farm", (39.80186, -77.23501)); HUMMEL = GB("hummelbaugh_farm", (39.80797, -77.23159)); SEMR_N = GB("seminary_ridge", (39.82151, -77.24727))
+SEMR_S = GB("seminary_ridge_s", (39.80699, -77.25531)); SEMINARY = GB("lutheran_seminary", (39.83153, -77.24383)); MCMIL = GB("mcmillan_woods", (39.82094, -77.24766))
+SPANGW = GB("spanglers_woods", (39.81187, -77.25093)); VAMON = GB("virginia_monument", (39.8142, -77.25036)); PICKMON = GB("pickett_division_monument", (39.81306, -77.2518))
+PITZW = GB("pitzer_woods", (39.8132, -77.2577)); PITZF = GB("pitzer_farm", (39.80771, -77.26139)); WARF = GB("warfield_ridge", (39.7948, -77.25416))
+BUSHM = GB("bushman_farm", (39.78969, -77.25152)); SLYDER = GB("slyder_farm", (39.78843, -77.24701)); BENNER = GB("benner_hill", (39.82598, -77.2143))
+SPRING = GB("spanglers_spring", (39.81453, -77.21729)); POWERS = GB("powers_hill", (39.80601, -77.22109)); EVERG = GB("evergreen_gatehouse", (39.82079, -77.22933))
+DEPOT = GB("gettysburg_depot", (39.83199, -77.23101)); RRCUT = GB("railroad_cut", (39.83798, -77.2483)); HSTATUE = GB("hancock_statue", (39.82131, -77.22885))
+# the 1863 roads (OSM lines, routed: research/GEO.json gburg/*), joined exactly onto each other (no dead ends)
+B_BALT = L("gburg/baltimore_pike", [GBTOWN, CEMHILL, (39.7750, -77.1600)])
+B_EMMIT = L("gburg/emmitsburg_road", [(39.8240, -77.2313), CODORI, (39.7680, -77.2700)]); B_EMMIT[0] = NEAR(B_BALT, B_EMMIT[0])
+B_TANEY = L("gburg/taneytown_road", [(39.8290, -77.2333), (39.7680, -77.2270)]); B_TANEY[0] = NEAR(B_BALT + B_EMMIT, B_TANEY[0])
+B_FAIRF = L("gburg/fairfield_road", [(39.8297, -77.2311), (39.7960, -77.3020)]); B_FAIRF[0] = GBTOWN
+B_CHAMB = L("gburg/chambersburg_pike", [GBTOWN, (39.8445, -77.2660)])
+B_MUMM = L("gburg/mummasburg_road", [GBTOWN, (39.8560, -77.2560)])
+B_CARL = L("gburg/carlisle_road", [GBTOWN, (39.8500, -77.2312)])
+B_HARR = L("gburg/harrisburg_road", [GBTOWN, (39.8486, -77.2201)])
+B_YORK = L("gburg/york_pike", [GBTOWN, (39.8489, -77.1915)])
+B_HANOV = L("gburg/hanover_road", [(39.8309, -77.2267), (39.8146, -77.1560)]); B_HANOV[0] = NEAR(B_YORK, B_HANOV[0])
+B_WHEAT = [(39.7980, -77.3050), (39.7995, -77.2850)] + L("gburg/wheatfield_road", [(39.8006, -77.2662), PEACH, (39.7942, -77.2311)])   # Millerstown road on W (LOW beyond -77.266)
+B_WHEAT[-1] = NEAR(B_TANEY, B_WHEAT[-1]); _i = _ni(B_WHEAT, PEACH); B_WHEAT[_i] = NEAR(B_EMMIT, PEACH) if _d(NEAR(B_EMMIT, PEACH), B_WHEAT[_i]) < 0.0015 else B_WHEAT[_i]
+B_TROST = L("gburg/trostle_lane", [(39.8043, -77.2480), TROSTLE, (39.8022, -77.2343)]); B_TROST[0] = NEAR(B_EMMIT, B_TROST[0]); B_TROST = B_TROST + [NEAR(B_TANEY, B_TROST[-1])]
+B_GRANITE = L("gburg/granite_schoolhouse_lane", [(39.8047, -77.2301), (39.8071, -77.2167)]); B_GRANITE[0] = NEAR(B_TANEY, B_GRANITE[0]); B_GRANITE = B_GRANITE + [NEAR(B_BALT, B_GRANITE[-1])]
+B_RR = L("gburg/rr_gettysburg", [DEPOT, (39.8350, -77.2200), (39.8600, -77.1000)])
+B_GRADE = L("gburg/rr_grade_west", [DEPOT, (39.8418, -77.2556)])
+WOODS_GB = [L(k) for k, v in _G.get("lines", {}).items() if k.startswith("gburg/woods_")] + [(*BRT, 380), (39.7905, -77.2328, 160)]   # + Big Round Top (all wooded in 1863) + Little Round Top's E slope (its W face was cleared)
+
+# ================================================================ Hancock #26: Williamsburg, 5 May 1862 (wburg z14)
+WB = lambda k, d: G("wburg/" + k, d)
+WTOWN = WB("williamsburg", (37.2712, -76.6997)); WM = WB("wm_and_mary", (37.2709, -76.7087)); FTMAG = WB("fort_magruder", (37.26397, -76.6663))
+RDT = {n: WB(f"redoubt_{n}", None) for n in range(1, 15)}
+DAM = WB("cub_creek_dam", (37.28322, -76.6421)); JPOND = WB("jones_mill_pond", (37.2772, -76.6424)); TUTTER = WB("tutters_neck_pond", (37.25158, -76.68321))
+WHITT = WB("whittaker_house", (37.24922, -76.66022)); EARLYF = WB("early_attack_field", (37.2770, -76.6540))
+_Y = L("wburg/yorktown_road", [(37.2706, -76.6912), FTMAG, (37.2816, -76.6249)])
+W_HAMPT = L("wburg/hampton_road", [(37.2650, -76.6790), (37.2094, -76.5909)])
+FORK = (37.2628, -76.6650)                                                    # the Yorktown / Hampton road fork, ~600 ft SE of Fort Magruder (Wikipedia; LOW +-150 m)
+W_YORK = CUT(_Y, _Y[0], FTMAG) + [FORK]                                       # town -> Fort Magruder -> the fork
+_OW = L("wburg/old_williamsburg_road", [(37.2543, -76.6310), (37.2322, -76.5896)])
+W_YORK2 = [FORK, (37.2600, -76.6560), (37.2575, -76.6460), (37.2555, -76.6380), _OW[0]] + _OW[1:] + [(37.2250, -76.5700), (37.2180, -76.5420)]   # the fork -> E to Yorktown (LOW: hand to the Old Williamsburg Road, which it follows)
+W_HAMPT = [FORK] + CUT(W_HAMPT, NEAR(W_HAMPT, (37.2560, -76.6625)), W_HAMPT[-1]) + [(37.1980, -76.5780)]   # the Hampton / Lee's Mill road S from the fork (US 60 line; Hooker's road)
+W_DOG = [WM, (37.2709, -76.7040), WTOWN, (37.2714, -76.6960), _Y[0]]          # Duke of Gloucester Street (the College to the Capitol)
+W_RICH = [WM] + L("wburg/richmond_road", [(37.2715, -76.7075), (37.3250, -76.7480)])[1:]
+W_JAMES = [WM] + L("wburg/jamestown_road", [(37.2707, -76.7074), (37.2203, -76.7913)])[1:]
+W_QPATH = L("wburg/quarterpath_road", [(37.2663, -76.6812), (37.2494, -76.6847)]); W_QPATH[0] = NEAR(W_YORK, W_QPATH[0])
+W_QPATH = W_QPATH + [(37.2420, -76.6880), (37.2330, -76.6930), (37.2150, -76.6970)]                # on S to Quarterpath landing on the James (LOW)
+W_CAPL = L("wburg/capitol_landing_road", [(37.2734, -76.6915), (37.2852, -76.6872)]); W_CAPL[0] = _Y[0]
+W_CAPL = W_CAPL + [(37.2930, -76.6830)]                                       # to Capitol Landing on Queens Creek (LOW)
+W_DAMRD = L("wburg/hancock_dam_road", [(37.2560, -76.6440), DAM, (37.2665, -76.6655)]); W_DAMRD[0] = NEAR(W_YORK2, W_DAMRD[0]); W_DAMRD[-1] = NEAR(W_YORK, W_DAMRD[-1])
+
+MAPS_HC = {
+    "gburg": dict(
+        s=1.6, ferry_scale=2.2, label_k=1.0, relief_ex=4.0,
+        water=dict(blur=6.0, pier=4, chan=4, island=3000, lake=40000, nosea=True),
+        nhd=["Rock Creek", "Marsh Creek", "Willoughby Run", "Plum Run", "White Run", "Stevens Run", "Rose Run", "Pitzer Run", "Guinn Run"],
+        rivers=[(n, w, (39.70, 39.95, -77.40, -77.05)) for n, w in (("Rock Creek", 3.0), ("Marsh Creek", 3.0), ("Willoughby Run", 2.0), ("Plum Run", 1.6), ("White Run", 1.6),
+                                                                    ("Stevens Run", 1.4), ("Rose Run", 1.3), ("Pitzer Run", 1.3), ("Guinn Run", 1.3))],
+        creeks=0, swamp=None,
+        towns={"gettysburg": ("Gettysburg", *GBTOWN, 150, True, "E", 1786)},
+        roads=[("baltpike", B_BALT), ("emmits", B_EMMIT), ("taney", B_TANEY), ("fairfield", B_FAIRF), ("chamb", B_CHAMB), ("mumm", B_MUMM), ("carlisle", B_CARL),
+               ("harris", B_HARR), ("york", B_YORK), ("hanover", B_HANOV), ("wheatfield", B_WHEAT), ("trostle", B_TROST), ("granite", B_GRANITE)],
+        rails=[("gburg", B_RR, "rail"), ("grade", B_GRADE, "grade")],
+        ferries=[], relief=[], mounds=[],
+        keep=[(39.8115, -77.2435, 650), (39.8065, -77.2440, 550), (39.8010, -77.2445, 300), (*WHEAT, 120), (*CEMHILL, 300), (*GBTOWN, 700), (39.8180, -77.2375, 400)],   # the open fields of the charge, the Peach Orchard, the Wheatfield, Cemetery Hill, the town
+        woods=WOODS_GB, w_args=W2(0.14, 18),
+    ),
+    "wburg": dict(
+        s=1.6, ferry_scale=2.2, label_k=1.0, relief_ex=3.0,
+        water=dict(blur=6.0, pier=4, chan=4, island=3000, lake=40000, nosea=True), area_min=0.02, area_lakes=["Jones Mill", "Jones Mill Pond", "Tutters Neck", "Tutters Neck Pond"],
+        nhd=["Queen Creek", "College Creek", "Cub Creek", "Kings Creek", "King Creek", "Mill Creek", "Skiffes Creek", "Halfway Creek", "Archers Hope Creek", "Grove Creek", "Felgates Creek", "Indian Field Creek"],
+        rivers=[(n, w, (37.15, 37.40, -76.90, -76.45)) for n, w in (("Queen Creek", 2.6), ("College Creek", 2.4), ("Cub Creek", 1.8), ("Kings Creek", 2.0), ("King Creek", 2.0), ("Mill Creek", 1.4),
+                                                                    ("Skiffes Creek", 1.8), ("Halfway Creek", 1.4), ("Archers Hope Creek", 1.8), ("Grove Creek", 1.4), ("Felgates Creek", 1.6), ("Indian Field Creek", 1.6))],
+        ponds=_areas("wburg", drop=("Reservoir", "Lake", "Waller", "Powell", "Matoaka", "Kingsmill", "Queens Lake", "Country Club")) + [L("wburg/jones_mill_pond_poly")],   # + Jones's Mill pond (OSM; TIGER has none)
+        creeks=0, swamp=None,
+        towns={"williamsburg": ("Williamsburg", *WTOWN, 80, True, "N", 1699)},
+        roads=[("yorktown", W_YORK), ("yorktown_e", W_YORK2), ("hampton", W_HAMPT), ("dog", W_DOG), ("richmond", W_RICH), ("jamestown", W_JAMES), ("quarterpath", W_QPATH),
+               ("capitol_landing", W_CAPL), ("dam_road", W_DAMRD)],
+        rails=[], ferries=[], relief=[], mounds=[],
+        keep=[(37.2600, -76.6640, 900), (37.2780, -76.6540, 700), (*WTOWN, 900), (*DAM, 250), (*RDT[14], 250)],   # the cleared ground in front of Fort Magruder, the field before Redoubt 11 (Early's attack), the town
+        w_args=W2(0.24, 16),
+    ),
+}
+PLACES_HC = {
+    "gettysburg": GBTOWN, "cemetery_hill": CEMHILL, "east_cemetery_hill": ECEMH, "culps_hill": CULPH, "cemetery_ridge": CEMRIDGE, "cemetery_ridge_s": CEMRIDGE_S,
+    "copse_of_trees": COPSE2, "the_angle": ANGLE, "high_water_mark": HWM, "zieglers_grove": ZIEG, "meade_hq": MEADEHQ, "hancock_wounded": HANCW, "first_minnesota": MINN,
+    "plum_run": PLUMRUN, "codori_farm": CODORI, "klingle_farm": KLINGLE, "rogers_farm": ROGERS, "sherfy_farm": SHERFY, "peach_orchard": PEACH, "trostle_farm": TROSTLE,
+    "wheatfield": WHEAT, "stony_hill": STONYH, "rose_farm": ROSEF, "rose_woods": ROSEW, "houcks_ridge": HOUCK, "devils_den": DEVDEN, "little_round_top": LRT2,
+    "big_round_top": BRT, "g_weikert_farm": GWEIK, "hummelbaugh_farm": HUMMEL, "seminary_ridge": SEMR_N, "seminary_ridge_s": SEMR_S, "lutheran_seminary": SEMINARY,
+    "mcmillan_woods": MCMIL, "spanglers_woods": SPANGW, "virginia_monument": VAMON, "pickett_division_monument": PICKMON, "pitzer_woods": PITZW, "pitzer_farm": PITZF,
+    "warfield_ridge": WARF, "bushman_farm": BUSHM, "slyder_farm": SLYDER, "benner_hill": BENNER, "spanglers_spring": SPRING, "powers_hill": POWERS,
+    "evergreen_gatehouse": EVERG, "gettysburg_depot": DEPOT, "railroad_cut": RRCUT, "hancock_statue": HSTATUE,
+    "williamsburg_w": WTOWN, "william_and_mary": WM, "fort_magruder": FTMAG, "cub_creek_dam": DAM, "jones_mill_pond": JPOND, "tutters_neck_pond": TUTTER,
+    "whittaker_house": WHITT, "early_attack_field": EARLYF,
+    **{f"redoubt_{n}": p for n, p in RDT.items() if p},
+}
+
+MAPS = {"gwide": MAPS_CU["gwide"], "gettys": MAPS_CU["gettys"], "gburg": MAPS_HC["gburg"], "wburg": MAPS_HC["wburg"], "penwide": MAPS["penwide"], "east": MAPS["east"]}
+PLACES = {**PLACES_CU, **PLACES, **PLACES_HC}   # Hancock keys win (e.g. "gettysburg" = Lincoln Square, the same point as Custer's)
 _rl = _os.path.join(_D, "river_lines.json")
 RIVER_LINES = {k: [tuple(p) for p in v] for k, v in _json.load(open(_rl)).items()} if _os.path.exists(_rl) else {}

@@ -151,3 +151,12 @@ See `yorktown/kit/README.md` CHANGES r2-r6 (all included in this copy: versions 
 - INSET: wider feather (52 %); while the first nested map grows in, the outer basemap is softened (CSS blur up to 1.4 px) so its magnified rut
   pairs and names do not read as doubled roads.
 - Town names: Camden now on the east (NE) side, away from the Wateree.
+
+## Hancock #26 (2026-12-18)
+- Maps: gwide / gettys (REUSED Custer #23, art copied from marion/assets), gburg z15 + wburg z14 (NEW, `tools/bake_hc.sh`), penwide / east (REUSED Stuart #25).
+  Slots: lowcountry gwide, santee gettys, blackriver gburg, blackmingo wburg, congaree penwide, edisto east (`tools/map_slots.py`). Places + px: `kit/PLACES.md`
+  (`tools/places_md_hc.py`); sources `research/GEO.json` + `GEO_NOTES.md`.
+- NEW optional places.py key `woods` (used on gburg): the historic woodlots as polygons [(lat, lon), ...] or (lat, lon, r_m) circles. kit/make_w.py then
+  puts the clumps ONLY inside them (same glyphs / style; maps without the key are unchanged), so Gettysburg's open fields stay open.
+- Rivers came from TIGERweb (`kit/fetch_rivers_tiger.py`; the NHD MapServer returned 504). wburg water = TIGER areas (James, York, creeks) + Jones's Mill
+  pond (OSM polygon; the dam Hancock crossed); modern reservoirs dropped. `assets/src/<map>_hd_elev.npy` kept for make_m re-runs.

@@ -1,5 +1,5 @@
-"""STUART: proof sheets for the six baked basemaps.
-usage (from stuart/): python3 tools/maps_proof.py
+"""HANCOCK (copy of the Stuart script): proof sheets for the six baked basemaps.
+usage (from hancock/): python3 tools/maps_proof.py
  -> build/maps_proof.jpg (contact sheet: the six _m wide looks, downscaled, key PLACES dotted + labelled)
  -> build/proof_<map>.jpg (the wide _m look at 1440 px + the close look, a 1440 px crop around the map's key place, both with the key PLACES)"""
 import os, sys
@@ -8,16 +8,16 @@ from PIL import Image, ImageDraw, ImageFont
 from proj import ll2px
 from places import PLACES
 Image.MAX_IMAGE_PIXELS = None
-KEY = {"penwide": ["richmond", "hanover_ch", "mechanicsville", "white_house", "west_point", "williamsburg", "yorktown", "fort_monroe", "hampton", "malvern_hill", "petersburg"],
-       "rich": ["richmond", "mechanicsville", "beaver_dam_creek", "ellersons_mill", "mechanicsville_bridge", "gaines_mill", "watt_house", "seven_pines", "fair_oaks", "savage_station", "dabbs_farm"],
-       "ride": ["richmond", "yellow_tavern", "ashland", "hanover_ch", "hawes_shop", "totopotomoy_crossing", "linneys_corner", "old_church", "garlicks_landing", "tunstalls_station",
-                "white_house", "talleysville", "forge_bridge", "sycamore_springs", "providence_forge", "charles_city_ch", "mechanicsville"],
-       "chanc": ["chancellorsville", "fairview", "hazel_grove", "wilderness_church", "dowdalls_tavern", "catharine_furnace", "zoan_church", "bullock_house", "elys_ford", "us_ford",
-                 "jackson_flank_line", "jackson_wounded"],
-       "brandy": ["brandy_station", "fleetwood_hill", "st_james_church", "beverlys_ford", "kellys_ford", "rappahannock_station", "stevensburg", "culpeper", "yew_ridge", "buford_knoll"],
-       "east": ["richmond", "fredericksburg", "culpeper", "washington", "rockville", "westminster", "hanover_pa", "dover_pa", "carlisle", "gettysburg", "harrisburg",
-                "chancellorsville_e", "yellow_tavern_e", "fort_monroe_e", "salem_depot", "baltimore"]}
-FOCUS = {"penwide": "richmond", "rich": "beaver_dam_creek", "ride": "old_church", "chanc": "hazel_grove", "brandy": "fleetwood_hill", "east": "washington"}
+KEY = {"gwide": ["gettysburg", "hanover", "york", "westminster", "frederick", "emmitsburg", "taneytown", "littlestown", "chambersburg", "hagerstown", "baltimore", "cemetery_hill"],
+       "gettys": ["gettysburg", "cemetery_hill", "culps_hill", "cemetery_ridge", "copse_of_trees", "seminary_ridge", "little_round_top", "rummel_farm", "michigan_monument", "hanover_lowdutch"],
+       "gburg": ["gettysburg", "lutheran_seminary", "cemetery_hill", "culps_hill", "cemetery_ridge", "the_angle", "copse_of_trees", "codori_farm", "klingle_farm", "trostle_farm",
+                 "spanglers_woods", "virginia_monument", "seminary_ridge", "seminary_ridge_s", "plum_run", "first_minnesota", "hancock_wounded", "peach_orchard", "wheatfield",
+                 "devils_den", "little_round_top", "big_round_top", "powers_hill", "spanglers_spring"],
+       "wburg": ["williamsburg_w", "william_and_mary", "fort_magruder", "redoubt_1", "redoubt_2", "redoubt_3", "redoubt_4", "redoubt_5", "redoubt_7", "redoubt_8", "redoubt_9",
+                 "redoubt_10", "redoubt_11", "redoubt_12", "redoubt_13", "redoubt_14", "cub_creek_dam", "jones_mill_pond", "tutters_neck_pond", "whittaker_house", "early_attack_field"],
+       "penwide": ["richmond", "hanover_ch", "mechanicsville", "white_house", "west_point", "williamsburg", "yorktown", "malvern_hill", "petersburg", "jamestown"],
+       "east": ["richmond", "fredericksburg", "culpeper", "washington", "baltimore", "gettysburg", "harrisburg", "williamsburg", "chancellorsville_e", "fort_monroe_e"]}
+FOCUS = {"gwide": "gettysburg", "gettys": "cemetery_hill", "gburg": "codori_farm", "wburg": "redoubt_11", "penwide": "williamsburg", "east": "washington"}
 F = ImageFont.truetype("tools/cinzel-600.ttf", 18); FS = ImageFont.truetype("tools/cinzel-600.ttf", 13)
 def dots(im, m, k, off=(0, 0), fnt=FS):
     d = ImageDraw.Draw(im)

@@ -55,6 +55,18 @@ for la, lo, rm in CFG["keep"]:
     _x, _y = ll2px(base, la, lo); _x, _y = _x * IW / 2, _y * IW / 2; _r = rm / MAPS_MPP / 2 if False else rm / __import__("json").load(open(f"assets/{base}.json"))["meters_per_px"] * IW / 4
     _kd.ellipse([_x / 2 - _r, _y / 2 - _r, _x / 2 + _r, _y / 2 + _r], fill=255)
 KEEP = np.asarray(KEEPI.resize((W, H), Image.NEAREST)) > 0
+# HANCOCK #26 (optional, additive): places.py `woods` = the historic woodlots [[(lat, lon), ...], ...] (polygons) or (lat, lon, r_m) circles.
+# When given, clumps are placed ONLY inside them (the open fields between them stay open); same tree glyphs / style as every map.
+WOODS = None
+if CFG.get("woods"):
+    _WI = Image.new("L", (W // 4, H // 4), 0); _wd = ImageDraw.Draw(_WI); _mpp = __import__("json").load(open(f"assets/{base}.json"))["meters_per_px"]
+    for _w in CFG["woods"]:
+        if len(_w) == 3 and not isinstance(_w[0], (list, tuple)):
+            _x, _y = ll2px(base, _w[0], _w[1]); _r = _w[2] / _mpp * IW / 4; _x, _y = _x * IW / 4, _y * IW / 4; _wd.ellipse([_x - _r, _y - _r, _x + _r, _y + _r], fill=255)
+        else: _wd.polygon([(ll2px(base, la, lo)[0] * IW / 4, ll2px(base, la, lo)[1] * IW / 4) for la, lo in _w], fill=255)
+    WOODS = np.asarray(_WI.resize((W, H), Image.NEAREST)) > 0
+    WOODS_IN = ndimage.binary_erosion(WOODS[::4, ::4], iterations=3); WOODS_IN = cv2.resize(WOODS_IN.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
+    print('woods polygons %.1f%% of the map' % (100 * WOODS.mean()), flush=True)
 
 # ---------- story ground (owner 2026-11-05: show what the narration talks about), critic round-3 recipe ----------
 # contour-row hachures (rows along contours, strokes straight downslope, heavy on the shaded SE side, light on the lit NW side,
@@ -243,6 +255,7 @@ fn = fbm(260) + fbm(90) * 0.6
 _rd = ndimage.distance_transform_edt(~cv2.resize(RIV.astype(np.uint8), (W // 8, H // 8), interpolation=cv2.INTER_NEAREST).astype(bool)) * 8
 fn += 0.9 * np.clip(1 - cv2.resize(_rd.astype(np.float32), (W, H)) / (90 * K), 0, 1)      # woods hug the rivers + creeks (not the sea coast)
 thr = np.quantile(fn, 1 - P['forest'])
+if WOODS is not None: fn = np.where(WOODS_IN, fn + 50.0, fn); thr = 40.0   # HANCOCK: clump centres only inside the historic woodlots
 def jit(pts, s, amt=0.08): return [(x + rng.normal(0, amt) * s, y + rng.normal(0, amt) * s) for x, y in pts]
 def streak(x, y, s):
     if MULT: dF.line([(x - 2 * s, y + 1 * s), (x + 14 * s, y + 2 * s)], fill=150, width=max(2, round(3 * s))); return
@@ -298,11 +311,12 @@ for cx, cy, R, t in clumps:
             if rng.random() < (0.2 if t == 'pine' else 0.06): continue
             dx, dy = (x - cx) / (R * 1.2), (y - cy) / R; th = np.arctan2(dy, dx)
             if dx * dx + dy * dy > (1 + lob * np.sin(rng_k * th + ang) + 0.15 * np.sin(7 * th)) ** 2 or wdist(x, y) < (19 if t == 'pine' else 14) * K or KEEP[min(int(y), H - 1), min(int(x), W - 1)] or SWP[min(int(y), H - 1), min(int(x), W - 1)]: continue
+            if WOODS is not None and not WOODS[min(max(int(y), 0), H - 1), min(max(int(x), 0), W - 1)]: continue   # HANCOCK: trees stay inside the woodlot
             trees.append((y, x, t))
     for k in range(rng.integers(8, 14)):
         y = cy + rng.uniform(0.3, 1.1) * R; x0 = cx + rng.uniform(-1.0, 0.7) * R
         hatch.append((x0, y, rng.uniform(10, 30) * K))
-for _ in range(8):                                     # a few lone pines near clumps
+for _ in range(8 if WOODS is None else 0):            # a few lone pines near clumps (none when the woodlots are given)
     cx, cy, R, _t = clumps[rng.integers(0, len(clumps))]; x, y = cx + rng.uniform(-1, 1) * (R + 60 * K), cy + rng.uniform(-1, 1) * (R + 40 * K)
     if 0 < x < W and 0 < y < H and wdist(x, y) > 14 * K: trees.append((y, x, 'pine'))
 # MARION: the cypress swamp = dense dark domes on a jittered grid (gaps let the water glints show), right down to the river bank

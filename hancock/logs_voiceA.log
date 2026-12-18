@@ -1,0 +1,21 @@
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+/home/user/cb-venv/lib/python3.13/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+chunk 0 23.0 s
+chunk 1 40.4 s
+chunk 2 56.8 s
+chunk 3 80.7 s
+chunk 4 104.4 s
+chunk 5 127.8 s
+chunk 6 144.2 s
+chunk 7 165.3 s
+chunk 8 183.0 s
+chunk 9 201.9 s
+chunk 10 222.9 s
+chunk 11 244.3 s
+chunk 12 269.3 s
+chunk 13 292.8 s
+chunk 14 311.9 s
+chunk 15 326.9 s
+chunk 16 345.5 s

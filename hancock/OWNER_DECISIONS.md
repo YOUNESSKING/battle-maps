@@ -17,3 +17,11 @@ video."); these are logged so he can overrule any of them.
    (NEW z14 Williamsburg), congaree = `penwide` (Stuart's z11 Peninsula), edisto = `east` (Stuart's z8 overview). Brief: `MAP_BRIEF.md`.
    Reusing Custer's Gettysburg dive maps (already in marion/assets) keeps the Gettysburg look consistent with Custer #23 and saves a bake.
 5. **Rendering:** local SwiftShader by default (brief: RunPod balance ~$0.50).
+6. **Script v1.1** after FACTCHECK_C (1 WRONG fixed: Birney, not Hancock, took the III Corps -> "Meade put Hancock in charge of that end of the
+   line"; ~20 HEDGE applied: Pickett's losses "about half" (= Longstreet #22), "about eight in ten" for the 1st Minnesota, "a battery" not six guns,
+   "one of the most famous charges", no feigned retreat, no "Gentlemen, charge", Bingham's message hedged "as the officer later remembered it").
+   Stakes line kept: "On the first of July, eighteen sixty-three, the Union army was one hill away from losing the battle of Gettysburg." (FACT_NOTES:
+   NPS seminar paper: if Cemetery Hill fell, the rest of the Union line went with it; Howard: "the only tenable position"; Lee asked Ewell to take
+   it "if practicable".) Move names 1 THE DAM, 2 THE FIVE MINUTES, 3 THE WALL; method card THE HANCOCK METHOD: TAKE WHAT THEY LEAVE · BUY THE
+   MINUTES · STAND WHERE IT HITS. Human detail at the name slam: named after Winfield Scott. Set-up/pay-off: Armistead's farewell (background) ->
+   the Angle (move 3).
