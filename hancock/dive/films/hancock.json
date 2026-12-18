@@ -1,0 +1,215 @@
+{
+ "name": "Hancock #26 hook (dive onto Cemetery Hill, Gettysburg, 1 July 1863)",
+ "_content": "DRAFT (scene agent S1, 2026-12-18). map / target / times / overlays of ONE film (map px of gwide; film seconds). Everything else is the locked v6 dive (lock v2). Same two maps as Custer #23 (gwide -> gettys, closeBox = gettys inside gwide, 8x). K 2.0 (Custer: no void above gwide at 2.0). target = Cemetery Hill (gettys 1097,753 = gwide 1252.4,730.9) = hook-a's landed centre. sw 8.0: voice.wav onsets (silence scan + syllable timing): 'On the first of July,' 0.00-1.30 | 'eighteen sixty-three,' 1.68-2.89 | 'the Union army was one hill away from losing the battle of Gettysburg.' 3.37-7.53 ('one hill away' ~4.6, 'losing' ~5.25, 'Gettysburg' ~6.9) | 'Its broken corps were running back through the town,' 8.27-10.96 | 'toward a cemetery on that hill.' 11.41-13.08 ('cemetery' ~12.1). A landing ON 'toward a cemetery' (11.41) needs sw 10.0: v6's first key would hold to 2.65 s and the push would come at ~8.9 s (LOCK 3: put SW near 7 s; hook rule: camera dive within ~6 s) and the running men would be spoken under the white-out. sw 8.0 = landing 9.4 s: the stakes line plays over the wide map (push 6.9, deck 7.3, white-out 8.0), the 2D scene shows the blue boxes running back through the town ON its words (from 9.0) and arrives on the hill + its carved label as 'toward a cemetery on that hill' is spoken (11.4-12.1). landKey = hook-a's camera at SW+1.5 (gettys x2.6 = gwide x20.8; dist = 1080 / (20.8 * K * 2 tan 16 deg) = 45.27). gradeMatch = Custer's values (the coordinator re-measures). plaque 1.70 = 'eighteen' onset (month only: the dive plaque has no day line; hook-d shows 1 JULY 1863). Pins: Lee's army in red box pins (Hill on the Chambersburg Pike W, Rodes N, Early drops in on the Harrisburg Road NE on 'losing' 5.25), the Union I Corps W / XI Corps NE of the town + von Steinwehr on Cemetery Hill as blue_box.png flag pins (units: on screen from frame 0 is right, rule 'units in the first second'); NO nation-flag pins (flag pins cannot take a start time: Longstreet backlog; hook-a shows both side flags in 2D after the landing). Stamp ONE HILL AWAY (the narrator's words) south of the hill on 'one hill away' 4.62-7.2 (the dive has no ring pin). Trace RA + RB = the two corps' roads back through the town onto Cemetery Hill, on 'losing the battle' 5.3-6.6 (before the deck). Asset needed in dive/assets: blue_box.png (= custer's).",
+ "maps": {
+  "wide": "gwide",
+  "wideSize": [
+   2880,
+   1620
+  ],
+  "close": "gettys",
+  "closeBox": [
+   1115.25,
+   636.75,
+   360,
+   202.5
+  ]
+ },
+ "K": 2.0,
+ "target": [
+  1252.375,
+  730.875
+ ],
+ "sw": 8.0,
+ "landDur": 1.4,
+ "dur": 10.2,
+ "landKey": {
+  "at": [
+   1518.0,
+   706.0
+  ],
+  "dist": 45.27,
+  "tilt": 7,
+  "yaw": 0,
+  "fov": 32
+ },
+ "gradeMatch": {
+  "M3": [
+   107.4,
+   110.8,
+   66.2
+  ],
+  "S3": [
+   9.1,
+   8.3,
+   7.3
+  ],
+  "M2": [
+   109.1,
+   112.9,
+   60.8
+  ],
+  "S2": [
+   9.7,
+   9.2,
+   8.0
+  ]
+ },
+ "plaque": {
+  "t": 1.7,
+  "month": "July 1863"
+ },
+ "roads": {
+  "RA": [
+   [
+    1196,
+    700
+   ],
+   [
+    1215,
+    705
+   ],
+   [
+    1235,
+    710
+   ],
+   [
+    1250,
+    714
+   ],
+   [
+    1251,
+    722
+   ],
+   [
+    1252,
+    731
+   ]
+  ],
+  "RB": [
+   [
+    1292,
+    701
+   ],
+   [
+    1276,
+    706
+   ],
+   [
+    1262,
+    710
+   ],
+   [
+    1250,
+    714
+   ],
+   [
+    1251,
+    722
+   ],
+   [
+    1252,
+    731
+   ]
+  ]
+ },
+ "pins": [
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XXX",
+   "p": [
+    1140,
+    688
+   ],
+   "t0": 0,
+   "t1": 7.45,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XXX",
+   "p": [
+    1150,
+    745
+   ],
+   "t0": 0,
+   "t1": 7.45,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XXX",
+   "p": [
+    1232,
+    638
+   ],
+   "t0": 0,
+   "t1": 7.45,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XXX",
+   "p": [
+    1350,
+    668
+   ],
+   "t0": 5.25,
+   "t1": 7.45,
+   "region": "wide",
+   "fade": 0.3,
+   "drop": true
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1196,
+    700
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1292,
+    698
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1262,
+    748
+   ]
+  },
+  {
+   "kind": "stamp",
+   "text": "ONE HILL AWAY",
+   "p": [
+    1240,
+    800
+   ],
+   "t0": 4.62,
+   "t1": 7.2,
+   "fade": 0.25
+  }
+ ],
+ "flagsOffBeforeSwap": 0.2,
+ "trace": {
+  "roads": [
+   "RA",
+   "RB"
+  ],
+  "t0": 5.3,
+  "t1": 6.6
+ }
+}

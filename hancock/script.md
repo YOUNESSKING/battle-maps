@@ -73,7 +73,9 @@ It was over in twenty-three minutes. Hancock lost about a hundred and thirty men
 [MAP: m1-10 | `wburg` wide, evening light, still: the Hancock banner; the camera drifts north]
 A year later, he would be sent ahead to save a whole army, on a field he had never seen.
 
-> ARCHIVE INSERT (archive_inserts.json): in m1-9 from "That night," to "the Williamsburg line.": ~5 s: Fort Magruder photograph (LoC, 1862) if found.
+> ARCHIVE INSERT (archive_inserts.json): all of m1-10: the Kurz & Allison lithograph "Hancock's charge, Williamsburg" (c. 1893).
+
+
 
 ---
 
@@ -88,6 +90,8 @@ So what do you do when you ride onto a battlefield where your army is already be
 
 [MAP: m2-1 | `gettys` z14 (day): title card MOVE 2 · THE FIVE MINUTES; plaque JULY 1863; Lee banner (red) on "Lee's army"; red corps attack from the north and west, the two blue corps north and west of the town fall back into it; on "Cemetery Hill" the ring + carved label; on "In other words" the focus circle on the hill]
 By the summer of eighteen sixty-three, Hancock commanded the Second Corps, about eleven thousand men. On the first of July, Lee's army struck two Union corps at Gettysburg, and broke them. Lee wanted the high ground south of the town taken, if it could be done, before the rest of the Union army arrived. In other words, whoever held Cemetery Hill by nightfall would choose where the battle was fought.
+
+> ARCHIVE INSERT: in m2-1 from "In other words," to the end: the Evergreen Cemetery gatehouse on Cemetery Hill, photograph July 1863.
 
 [MAP: m2-2 | `gettys` close on Cemetery Hill: plaque 1 JULY 1863; the Hancock banner arrives on "Hancock rode onto the hill"; Howard banner (blue) on "Oliver Howard"; a parchment note card on "written order" (no words beyond spoken: "IN CHARGE"); loose blue boxes form a line on the hill; blue gun boxes roll into place; on "Culp's Hill" the label and a blue box moves there]
 Hancock rode onto the hill late that afternoon. He was junior to the general already there, Oliver Howard, but Meade's written order put Hancock in charge. He stopped running men with his voice, placed arriving regiments and guns along the hill, and sent troops to the hill on its right, Culp's Hill.
@@ -110,7 +114,7 @@ The Minnesotans charged straight into the brigade, and stopped it at the creek. 
 [MAP: m2-8 | `gburg`: the ledger on "Of the two hundred and sixty-two": FIRST MINNESOTA, 2 JULY 1863 · 262 CHARGED · ABOUT 215 LOST · ABOUT 8 IN 10; on "held" the ridge line pulses blue; method card row 2 BUY THE MINUTES on "buy time with whatever you have"; on "the centre of it" the focus circle on the copse of trees]
 Of the two hundred and sixty-two men who charged, about two hundred and fifteen were killed, wounded or missing, about eight in ten. But the line on Cemetery Ridge held. Rule two: when the line breaks, buy time with whatever you have. On the third day, Lee would aim his last great blow at the centre of that line, where Hancock stood.
 
-> ARCHIVE INSERT: in m2-8 from "Of the two hundred" to "eight in ten.": ~5 s: a period photograph of the 1st Minnesota or its colonel William Colvill (LoC/MNHS PD) if found, else the Gettysburg field photo.
+
 
 ---
 

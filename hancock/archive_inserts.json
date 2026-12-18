@@ -1,27 +1,27 @@
 {
- "e-2": {
-  "from": "In the fighting,",
-  "to": "the next evening.",
+ "m3-7": {
+  "from": "One of Hancock's staff officers",
+  "to": "which he would always regret.",
   "shots": [
    {
-    "photo": "assets/media/arch_yellow_tavern.jpg",
+    "photo": "assets/media/arch_armistead.jpg",
     "move": "in",
     "focus": [
      0.5,
-     0.5
+     0.3
     ],
     "depth": true,
     "frame": true,
-    "label": "SHERIDAN AND STUART AT YELLOW TAVERN · FRANK LESLIE'S, 1864"
+    "label": "LEWIS A. ARMISTEAD \u00b7 PHOTOGRAPH"
    }
   ]
  },
- "m2-8": {
-  "from": "Jackson died on the tenth of May.",
-  "to": "Stuart went back to his cavalry.",
+ "e-1": {
+  "from": "In eighteen eighty,",
+  "to": "in American history.",
   "shots": [
    {
-    "photo": "assets/media/arch_chancellor_ruins.jpg",
+    "photo": "assets/media/arch_hancock_1880.jpg",
     "move": "in",
     "focus": [
      0.5,
@@ -29,24 +29,41 @@
     ],
     "depth": true,
     "frame": true,
-    "label": "CHANCELLOR HOUSE RUINS · PHOTOGRAPH, 1865"
+    "label": "HANCOCK AND ENGLISH \u00b7 CAMPAIGN POSTER, 1880"
    }
   ]
  },
- "m3-7": {
-  "from": "But the Richmond papers mocked Stuart",
-  "to": "could stand up to him.",
+ "m1-10": {
+  "from": "A year later,",
+  "to": "a field he had never seen.",
   "shots": [
    {
-    "photo": "assets/media/arch_stuart_1863.jpg",
-    "move": "out",
+    "photo": "assets/media/arch_fort_magruder.jpg",
+    "move": "in",
     "focus": [
      0.5,
-     0.32
+     0.5
     ],
     "depth": true,
     "frame": true,
-    "label": "J. E. B. STUART · PHOTOGRAPH, c. 1863"
+    "label": "HANCOCK'S CHARGE, WILLIAMSBURG, 5 MAY 1862 \u00b7 LITHOGRAPH, c. 1893"
+   }
+  ]
+ },
+ "m2-1": {
+  "from": "In other words,",
+  "to": "where the battle was fought.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_cemetery_hill.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "CEMETERY HILL GATEHOUSE, GETTYSBURG \u00b7 PHOTOGRAPH, JULY 1863"
    }
   ]
  }
