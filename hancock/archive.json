@@ -1,0 +1,49 @@
+{
+ "5": [
+  {
+   "photo": "assets/media/headline_ride.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 2.0
+  },
+  {
+   "photo": "assets/media/arch_stuart_1863.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "dur": 8.5,
+   "depth": true,
+   "frame": true,
+   "label": "J. E. B. STUART · PHOTOGRAPH, c. 1863"
+  },
+  {
+   "photo": "assets/media/arch_harpers_ferry.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 6.0,
+   "depth": true,
+   "frame": true,
+   "label": "HARPERS FERRY ENGINE HOUSE · ENGRAVING, 1859"
+  },
+  {
+   "photo": "assets/media/arch_stuart_1863.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "dur": 3.73,
+   "depth": true,
+   "frame": true,
+   "label": "J. E. B. STUART · PHOTOGRAPH, c. 1863"
+  }
+ ]
+}
