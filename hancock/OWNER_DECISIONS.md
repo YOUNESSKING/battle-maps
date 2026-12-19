@@ -94,3 +94,16 @@ video."); these are logged so he can overrule any of them.
       The m2a red volley ripple (frames 9979-9983) fell under the m2-1 archive photo -> the insert now starts at "south of the town"
       (+1.7 s: the volley, the blue fall-back and the gold ring on the hill finish on the map). Re-assembled. Other flash-sync fails = the r1
       camera-pan false positives (m2d 12139, m3b 15897..16356); dark frames = method-card panels (checked by eye).
+22. CRITICS ROUND 2 (on build/hancock_r2a.mp4): A LOOK 8.1 / REALISM 8.2 (r1 7.4 / 6.8), YES-with-fixes; B STORY+SYNC 8.1 / SOUND+READ
+    7.6 (r1 7.5 / 7.0), YES-with-fixes, STAKES PASS. Reports critics/full_r2_criticA.md, full_r2_criticB.md.
+    ROUND 3 FIXES (12 scenes re-rendered locally + re-assembly):
+    - m1c-m1f: CLOCK0 showed the date plate instead of the pocket watch (113 s with no watch): now finds the watch via .hh (as m2e).
+    - m3e: the missing REGRET note built (parchment "ARMISTEAD'S MESSAGE · AS REMEMBERED / a grievous injury, which he would always regret",
+      the spoken words) on "a grievous injury", out before "Armistead died two days later"; the red trail off.
+    - m2a: Cemetery Hill (now spoken on the map) gets the gold ring again + the carved label on its word.
+    - m3b/m3c: PETTIGREW / TRIMBLE tags above the neighbouring boxes, nudged west. m3a/m3f: no lingering red trails (dust kept).
+    - m2e: Hancock's order note 120 px west (clear of his banner); m2c: Meade's banner ~30 px SE (clear of Hancock's).
+    - Archive: tools/archive_shots.py takes an optional "start" point (default = centre, unchanged); Hancock 1862 and Armistead portraits now
+      open and end on the face (were chest / chin crops).
+    Not done (time / locked / voice): music bed in gaps (SOUND LOCK); gap trims (voice timing); move 3 "But... instead" (re-voice);
+    banner name plates (kit, every scene); Emmitsburg Road position + a longer charge advance (map + m3c rework); hook-a static 0-4 s.
