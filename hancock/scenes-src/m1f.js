@@ -79,7 +79,7 @@ const T_OVER = at(P, "It was over"), T_23 = at(P, "twenty-three minutes"), T_HL 
 const T_YEAR = at(Q, "A year later");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.06, light: "morning", lightK: 0.85 });
-LIGHT("night", T_NIGHT + 0.05, 2.2);   // "That night" (start value above: the rain light as m1e ends)
+LIGHT("dusk", T_NIGHT + 0.05, 2.2, 0.5);   // "That night": a dusk grade (r1 critic A: the night ramp snapped the units black; Stuart m1d fix)
 const C0 = [1680, 575, 2.9], CW = [1600, 700, 1.6];   // C0 = m1e's last framing
 camera([[0, ...C0], [T_OVER + 0.3, 1682, 575, 2.9], [T_NIGHT - 0.2, 1680, 585, 2.6, "sine.inOut"], [T_ABAN + 1.4, ...CW, "power2.inOut"], [T_SUP, ...CW],
   [T_RULE + 0.4, 1640, 660, 1.75, "sine.inOut"], [END, 1645, 640, 1.78, "sine.inOut"]]);
