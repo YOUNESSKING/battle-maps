@@ -119,3 +119,7 @@ video."); these are logged so he can overrule any of them.
   (trail false, dust only; critic A #2). Re-rendered m3a + m2a locally, then a final assembly + gate.
 - Not done (logged in README open issues): m2a conifer map swap (map re-bake risk), m2c tag W, salient markers, m1f clock "That night",
   m3e static 4.7 s, hook pacing, re-voice items, kit name-plate size, locked audio holes.
+
+## 25. Shipped (2026-12-19)
+- Final gate: LOOK LOCK OK, SOUND LOCK OK, -14.1 LUFS / TP -1.8, flash 161/167 (known pan false positives), dark hits = method-card panels.
+- Gofile https://gofile.io/d/QDtDW5jl (all md5 OK). PR #181 merged to main. RunPod unused.
