@@ -1,0 +1,70 @@
+{
+ "m3-7": {
+  "from": "One of Hancock's staff officers",
+  "to": "which he would always regret.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_armistead.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "LEWIS A. ARMISTEAD \u00b7 PHOTOGRAPH"
+   }
+  ]
+ },
+ "e-1": {
+  "from": "In eighteen eighty,",
+  "to": "in American history.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_hancock_1880.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "HANCOCK AND ENGLISH \u00b7 CAMPAIGN POSTER, 1880"
+   }
+  ]
+ },
+ "m1-10": {
+  "from": "A year later,",
+  "to": "a field he had never seen.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_fort_magruder.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "HANCOCK'S CHARGE, WILLIAMSBURG, 5 MAY 1862 \u00b7 LITHOGRAPH, c. 1893"
+   }
+  ]
+ },
+ "m2-1": {
+  "from": "In other words,",
+  "to": "where the battle was fought.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_cemetery_hill.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "CEMETERY HILL GATEHOUSE, GETTYSBURG \u00b7 PHOTOGRAPH, JULY 1863"
+   }
+  ]
+ }
+}

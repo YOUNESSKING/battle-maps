@@ -1,0 +1,37 @@
+{
+  "video": "Winfield Scott Hancock's Top 3 Legendary Tactical Moves (Battle 26)",
+  "titles": {
+    "A": {
+      "role": "MAIN, locked format",
+      "title": "Winfield Scott Hancock's Top 3 Legendary Tactical Moves | The Ridge Where Pickett's Charge Died",
+      "vidiq_score": 88
+    },
+    "B": {
+      "role": "famous-battle curiosity",
+      "title": "Who Really Stopped Pickett's Charge? Hancock at Gettysburg, the General Lee Aimed At",
+      "vidiq_score": 91
+    },
+    "C": {
+      "role": "hybrid",
+      "title": "Pickett's Charge Was Aimed at Hancock's Line. Here's How He Broke It",
+      "vidiq_score": 93
+    }
+  },
+  "thumbnail_word": "HE CHOSE IT.",
+  "thumbnails": {
+    "A": "thumb_A.jpg (MAIN, Back Door recipe)",
+    "B": "thumb_B.jpg (Grand Maneuver recipe, twist line WHERE PICKETT'S CHARGE DIED)"
+  },
+  "category": "Education (27)",
+  "language": "en",
+  "default_audio_language": "en",
+  "made_for_kids": false,
+  "altered_or_synthetic_content": true,
+  "ai_disclosure": "AI narration (voice A, synthetic); AI-made thumbnail backdrops/icon and AI colour repaint of the Hancock portrait; maps and animation made by the channel with AI-assisted tools",
+  "tags_file": "tags.txt",
+  "description_file": "description.md",
+  "chapters_file": "chapters.txt",
+  "film_length": "12:04 (708.55 s narration + 16 s end tail)",
+  "recommended_publish_date": "Sunday 2026-12-27, 14:00 UTC (11 days after Stuart #25's planned 2026-12-16 slot, clear of Christmas Day; only if Stuart/Wayne/Custer/Longstreet did not flop, else hold until the channel is hot again). Test & Compare: thumbnail B (navy, critics 8.6 / 8.3) vs A (Back Door, 8.1 / 6.6, too close to a competitor tile at feed size); recommend B as MAIN.",
+  "test_and_compare": "thumbnail A vs B (same word); titles B and C optional on thumbnail A"
+}

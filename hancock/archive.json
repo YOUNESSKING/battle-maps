@@ -1,0 +1,49 @@
+{
+ "5": [
+  {
+   "photo": "assets/media/headline_peninsula.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 2.0
+  },
+  {
+   "photo": "assets/media/arch_hancock_1862.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "dur": 6.0,
+   "depth": true,
+   "frame": true,
+   "label": "WINFIELD SCOTT HANCOCK \u00b7 PHOTOGRAPH, 1860s"
+  },
+  {
+   "photo": "assets/media/arch_los_angeles.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "dur": 10.2,
+   "depth": true,
+   "frame": true,
+   "label": "LOS ANGELES \u00b7 LITHOGRAPH, 1857"
+  },
+  {
+   "photo": "assets/media/arch_armistead.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "dur": 6.59,
+   "depth": true,
+   "frame": true,
+   "label": "LEWIS A. ARMISTEAD \u00b7 PHOTOGRAPH"
+  }
+ ]
+}
