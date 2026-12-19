@@ -29,3 +29,20 @@ Each decision: what, why. The owner pre-approved everything; logged so the owner
    FACTCHECK_A and Custer #23 wording.) Wounded Knee: two sentences only. FACTCHECK_A: 2 WRONG fixed ("four words"; "almost fifty-seven
    years"), unsupported items cut (cannon disguised as wagons; Red Cloud deposed; the "impudence" quote), hedges applied.
 4. **Pronunciation (PHON):** Lakota, Minneconjou, Rehnquist, Whittaker, Oglala, Anheuser-Busch.
+5. **Scenes:** 33 map scenes by 5 Opus scene agents (A opening + k5d, B ch1-2, C ch3-4, D ch5-6, E ch7-8 + payoff), all `--borrow`, LOOK LOCK OK +
+   lint. Native leaders as name tags only (no banners, no portraits on the map, no red-side flag); US officers as banners (custer, reno, terry,
+   gibbon, crook, miles, mackenzie, sheridan). US flag = the 37-star (1876) for every scene (assets/media/us_flag_13star.png = us37).
+6. **Archive:** 40+ PD photos (Wikimedia Commons, LoC, NARA, Smithsonian CC0; `assets/media/SOURCES.md`); designed headline / quote / dark cards
+   (`tools/make_headline_lb.py`, `make_quote_cards_lb.py`); `archive.json` built by `tools/make_archive_lb.py` with each shot cut on its spoken cue
+   (character position, min 2.6 s). Crazy Horse = a dark card "NO PHOTOGRAPH OF HIM EXISTS" (never an image). Crow Foot photo inserted on "his
+   young son" (ch7-4). Commons throttled the download (429): no Gall Commons file (LoC Barry print used), no Far West photo (a period drawing).
+7. **Opening:** dive `dive/films/littlebighorn.json` (lbwide -> lbh, sw 9.6, K 1.6, landing 11.0 s in the pause before "lose the land").
+   Seam fix: every ECC fit from frame 322 to 335 was rejected (fit diverged on the scene's lodges/units) and the fallback copied frame 335's
+   own bad fit (scale 2.2/3.2, shift -431 px) = a mirrored plaque + kaleidoscope clouds; the dive landKey already matches the 2D framing (checked
+   side by side), so `tools/opening_seam_hc.py` now uses the identity for a rejected fit. Clean seam (checked frame by frame).
+8. **Pipeline fixes:** `tools/make_film_audio.py` np.convolve -> scipy fftconvolve for long kernels (same result; the pilot mix went from >40 min
+   to ~2 min); locked sfx hard-linked from goosegreen (SOUND LOCK OK); render page timeout 240 s (SwiftShader under load).
+9. **Pilot** (c1 opening + c2 + c3 = 0-57.44 s, + k5d cannon clip, local SwiftShader, plain Kokoro voice while voice A converts): LOOK LOCK OK,
+   0 dark frames, flash sync 22/22 + 2/2, SOUND LOCK OK, -14.0 LUFS. Drift sheet `build/drift_pilot.jpg`. Full render queue started in parallel.
+10. **Thumbnails** A (Margins merge: night lbwide map, red route, real D. F. Barry c.1883 Sitting Bull photo on a red circle, THEY WON / THEN LOST
+    IT ALL / WHAT HISTORY LEFT OUT · 1876-1980) and B (navy Grand Maneuver, same words, seal -> arrow -> Black Hills). Nothing AI-made.

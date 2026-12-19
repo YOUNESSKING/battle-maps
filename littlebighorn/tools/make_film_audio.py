@@ -22,6 +22,9 @@ os.environ["TROOP_SHOTS"] = f"{REPO}/ajackson/sound/shots_flint"
 sys.path.insert(0, f"{REPO}/vicksburg/tools"); sys.path.insert(0, f"{M}/tools")
 import troop_sfx as T
 import sfx_mix_lib as K
+from scipy.signal import fftconvolve as _fftc
+_npconv = np.convolve
+np.convolve = lambda a_, v_, mode="full": _fftc(np.asarray(a_, np.float64), np.asarray(v_, np.float64), mode) if min(len(a_), len(v_)) > 256 else _npconv(a_, v_, mode)   # lb: FFT convolution (same result, ~1000x faster on the long box/hanning envelopes)
 TMPP = f"{os.environ.get('TMPDIR', '/tmp')}/_bw{os.getpid()}"   # per-process temp prefix (parallel A/B builds no longer clobber each other)
 SR = 48000; OUT = sys.argv[1]
 GG = f"{REPO}/goosegreen/assets/media/sfx"; GM = f"{REPO}/grant/assets/media/sfx/candidates"   # r13: the 3D films' sound sources (ajackson/tools/assemble.py, gm3d/clip/assemble.py)
