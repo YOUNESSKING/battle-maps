@@ -1,9 +1,11 @@
-# Scene agent brief: Hancock #26 (Style W borrow look, LOCK v2 = r22)
+# Scene agent brief: Battle 27 "After the Little Bighorn" (Style W borrow look, LOCK v2 = r22)
 
-You write map scenes for "Winfield Scott Hancock's Top 3 Legendary Tactical Moves". Work ONLY in `/home/user/battle-maps/hancock/`
-(your scene sources in `scenes-src/`, your built scenes in `scenes/`, sheets in `build/`). Never edit anything under `marion/`, `research/`,
-`vicksburg/` or the symlinked kit (`hancock/kit/build_scene.py`, `kit/yt_kit.js`, `kit/js/` are symlinks to marion's LOCKED files).
-Do not commit or push (the coordinator does). Disk is tight: delete snapshot folders after making a sheet.
+You write map scenes for our first In The Margins-format film, "The Lakota Won at Little Bighorn — So Why Did They Lose Everything?"
+(a ~28 min documentary: the battle in short, then what happened after, to both sides, 1876-1881, plus 1980). Work ONLY in
+`/home/user/battle-maps/littlebighorn/` (your scene sources in `scenes-src/`, built scenes in `scenes/`, sheets in `build/`). Never edit anything
+under `marion/`, `research/`, `hancock/`, `custer/` or the symlinked kit (`kit/build_scene.py`, `kit/yt_kit.js`, `kit/js/` are symlinks to marion's
+LOCKED files). Do not commit or push (the coordinator does). Disk is tight: delete snapshot folders after making a sheet. Other agents work in
+the same folder on OTHER scenes: touch only your own scenes' files (shared files below: ask the coordinator in your report instead).
 
 ## Read first (in this order)
 1. `research/look_lock_stylew/LOCK.md` sections 1 and 3 (what is locked, how a film calls the blocks). The look is LOCKED: scenes pass
@@ -12,75 +14,86 @@ Do not commit or push (the coordinator does). Disk is tight: delete snapshot fol
    `K.FOCUS_* =`, `GD.var` writes, effect sizes (`recoil`, `dust`, `hold`, `back`). `BW.gl({ mpu, shadowK, volley: BW.smoke(preset, {K, wind}) })`
    with ONE smoke preset per scene ("musket.day" / "musket.night" / "cannon") is the whole smoke API.
 2. `marion/kit/README.md` (the kit API: UNIT, march, BANNER, SIDEFLAG, PLACE_LABEL, RIVER, HATCH, focus, inkTrace, camera, LIGHT, LIVING, at()).
-3. The r22 reference scenes, your models (copy their patterns, NOT their superseded cloud/dive branches):
-   `marion/scenes-src/test-bw-m3f.js` (musket volleys, BW.hit/wipe/rout, ledger, timeline, THE ARMIES, plaque),
-   `marion/scenes-src/test-bw-m3d.js` (cannon: BW.cannon + BW.smoke("cannon") + capBox),
-   `marion/scenes-src/test-bw-hook-a.js` / `test-bw-hook-b.js` (opening, gold name slam, gold title, snap cuts).
-   Watch `research/style_tests/stylew_borrow/stylew_borrow_test_r22_share.mp4` stills if you need the look (golden stills in
-   `research/look_lock_stylew/golden/*_full.png`).
-4. `hancock/script.md` (the words; your paragraphs' `[MAP: ...]` notes are the plan), `hancock/audio/timing.json` (paragraph times),
-   `hancock/research/FACT_NOTES.md` (+ FACTCHECK_A/B/C) + `hancock/research/GEO.json` (facts, coordinates), `hancock/OWNER_DECISIONS.md`.
-5. STYLE_LOCK rules that still apply (`STYLE_LOCK.md` 1c, 2d-2f): nothing on screen before it is said (every label/card/banner/tag on or
-   after its word via `at(para, "exact phrase")`; the phrase MUST exist verbatim in the paragraph text); something new every 2-4 s; one big
-   card at a time; generals as BANNERS on poles (only after their name is spoken); unit boxes with type symbols (infantry X, cavalry slash,
-   artillery = the kit gun box), several boxes per army (max ~12 per side), >= ~60 px apart, never crossing each other, no idle units in
-   action shots; territory hatching (HATCH, FORM 1) only when ground changes hands; arrows solid and thin, never dashed; labels <= ~3.5 s.
+3. The r22 reference scenes (copy their patterns): `marion/scenes-src/test-bw-m3f.js` (musket volleys, BW.hit/wipe/rout, ledger, THE ARMIES,
+   plaque), `marion/scenes-src/test-bw-m3d.js` (cannon), `marion/scenes-src/test-bw-hook-a.js` / `test-bw-hook-b.js` (opening, gold title).
+4. The newest film with this kit = Hancock #26: `scenes-src-hancock-ref/*.js` (hook-a = dive scene + `_camH` + musketVolley wrapper; m1a =
+   the title card HTML pattern "MOVE 1 / THE DAM" -> ours "CHAPTER 1 / THE GREASY GRASS"; m1f/m3f = ledger; m2e = BW.cannon; end = E.final),
+   `hancock/SCENE_AGENT_BRIEF.md` (the same rules, longer), `hancock/OWNER_DECISIONS.md` items 12, 20, 22 and `hancock/critics/full_r*` (defects
+   NOT to repeat). Custer #23's Little Bighorn scene `custer/scenes-src/end.js` has the `lbh` coordinates, the 7th Cavalry / village look and
+   THE ARMIES for this battle.
+5. OUR FILM: `littlebighorn/script.md` (the words; your paragraphs' `[MAP: ...]` notes are the plan, adapt them sensibly if the kit can't do
+   something), `littlebighorn/audio/timing.json` (paragraph times; the voice is `audio/voice_kokoro.wav`, voice A has the same timing),
+   `littlebighorn/research/FACT_NOTES.md` + `FACTCHECK_A.md`, `littlebighorn/OWNER_DECISIONS.md`, `kit/PLACES.md` + `research/GEO.json`
+   (place px per map).
+6. STYLE_LOCK rules (`STYLE_LOCK.md` 1c, 2d-2f): nothing on screen before it is said (every label/card/banner/tag on or after its word via
+   `at(para, "exact phrase")`; the phrase MUST exist verbatim in the paragraph text); something new every 2-4 s; one big card at a time;
+   generals as BANNERS on poles (only after their name is spoken); unit boxes with type symbols, several boxes per side (max ~12), >= ~60 px
+   apart, never crossing each other, no idle units in action shots; territory hatching (HATCH, FORM 1) only when ground changes hands; arrows
+   solid and thin, never dashed; labels <= ~3.5 s.
 
 ## Our specifics
-- **Sides (Custer #23 pattern):** Hancock and the Union are BLUE = unit side `"allies"`, banner/flag nation `"us"` (the kit draws
-  `assets/media/us_flag_13star.png` = the US 34-star). The Confederates are RED = unit side `"british"`, nation `"gb"` (`gb_flag_1606.png` = the
-  Confederate battle flag). The coordinator runs `python3 tools/flag_dates.py e1` (1864+ = 35-star) after building e1.
-- **THE ARMIES** (BW.legend): `[{ name: "Union", sub: "<e.g. Hancock's brigade / Hancock's corps>", color: "#2c57b7" }, { name: "Confederates",
-  sub: "<e.g. Lee's army>", color: "#bc2528" }]` in EVERY scene with units. The pocket-watch plaque replaces the date plate: `BW.dateNow(...)`,
-  `B.date(text, t)` / `BW.date`, `BW.time`; year/month only until a day is spoken. Step THE ARMIES out around big cards / the ledger (test-bw-m3f).
-- **Banners** (`BANNER(key, name, nation, unitIdOr[x,y], t, { side })`), portraits in assets/media/<key>_head.png: hancock, meade, mcclellan,
-  howard, sickles, gibbon, hunt (blue, nation "us"); lee, longstreet, pickett, armistead, early, pettigrew, trimble (red, nation "gb"). Hancock's
-  banner only on/after "Hancock" is spoken in the body; in the hook the "?" mystery banner (`o.myst`) until the name slam in hook-b. Minor people
-  as name TAGS on units: SUMNER, 1ST MINNESOTA, VERMONT, CUSTER (m1-3, a tag on a small blue rider/box), WILCOX (optional).
-- **Unit types:** infantry boxes (X) for both sides (Hancock's brigade/corps, Early's brigade, the Alabamians, Pickett's/Pettigrew's/Trimble's line);
-  artillery = the kit gun box (Hancock's battery at Williamsburg, the Union guns on Cemetery Ridge, the ~150 Confederate guns on Seminary Ridge as a
-  row of gun boxes, a Confederate gun in Fort Magruder). Wagons for the Confederate trains (m1-1). Redoubts/earthworks: small drawn marks (ink
-  outline) unless the kit has a fort mark. Volleys = BW.musketVolley / BW.musketShot (auto-aim) in voice pauses; spread each volley along the WHOLE
-  front of the firing boxes (~28 shots per ~300 screen px, r22 m3f). Muzzle-to-target ~65-85 screen px. End every march >= 0.3 s before a volley's
-  first shot. Run `python3 tools/shot_risk.py SCENE` after each build. Cannon = `BW.cannon` with the "cannon" preset (ONE smoke preset per scene).
-  Pickett's Charge: a long red front (9 boxes, ~1 mile) crossing open ground under the guns; RED volleys only in voice pauses, spread along the front.
-- **Maps** (`kit/data/places.py`; build BASE): `gwide` (z11 Gettysburg area, the dive start), `gettys` (z14 Gettysburg incl. the town + Cemetery
-  Hill, the dive landing; hook scenes, m2a-m2b), `gburg` (z15 the battlefield close: Cemetery Hill .. Round Tops, Seminary Ridge; moves 2-3),
-  `wburg` (z14 Williamsburg: Fort Magruder, the redoubts, Cub Dam Creek dam), `penwide` (z11 the Peninsula), `east` (z8 overview).
-  PLACE keys + px: `kit/PLACES.md` + `research/GEO.json` + `research/GEO_NOTES.md`. Baked towns/labels are fixed art: keep units, banners
-  and cards >= 20 px off them. Use `LYT(lat, lon)` for anything else. Live story labels (`PLACE_LABEL`) only on their spoken word.
-- **NO TILT** (Longstreet lesson 8): never call `BW.tilt` in any scene.
-- **Night/evening LIGHT needs a start value** (Longstreet lesson 5). Light: rain/cool grey at Williamsburg (5 May 1862: drenching rain is sourced;
-  if the kit has a rain LIVING effect use it lightly, else a cool grey light); evening light allowed for m1-10, m2-3 (1 Jul evening), m2-5/m2-7
-  (~7 pm 2 Jul). Nothing else (no fog except the e1 Mule Shoe mention, which needs none).
-- **Facts:** `research/FACT_NOTES.md` (+ FACTS_A/B, FACTCHECK_C). Use the words in script.md; never put unspoken text on screen.
-- **Build** (from `hancock/`): `python3 kit/build_scene.py SCENE BASE FIRST_TAG LAST_TAG --borrow [--inset MAP]`. It must print `LOOK LOCK OK`
-  and no lint error. Snapshot: `cd scenes/SCENE && hyperframes snapshot . --at "t1,t2,..." --no-end`, make ONE contact sheet per scene (PIL) ->
-  `build/sheet-SCENE.jpg`. Look at every frame: overlapping labels, units on baked town names, empty frame edges (camera clamped inside
-  2880x1620), anything appearing before its word, idle units in action shots, boxes crossing each other. Up to 3 rounds per scene. Delete
-  `.hyperframes/` snapshot folders after. The CPU is shared with other jobs: snapshot sparingly.
-- **Scene duration** = from FIRST_TAG start to the next paragraph start (automatic). Times in a scene are scene seconds.
-- **Models:** Stuart #25 scenes in `scenes-src-stuart-ref/` (the newest film; same kit): hook-a (dive scene + `_camH` + musketVolley wrapper at the
-  top), hook-b (name slam / snap cuts / gold title), m1e (E.decide), m1f/m2f/m3e (ledger + method card rows), sub (E.subscribe), end (E.final),
-  m2e (BW.cannon rows). Custer #23 (`../custer/scenes-src/`) has the Gettysburg maps (gwide/gettys), Pickett's Charge in its hook and THE ARMIES with
-  the Union blue: reuse its patterns and coordinates.
-- **Do not repeat earlier critic defects** (`stuart/critics/full_r*`, `custer/critics/full_r*`, `longstreet/critics/full_r*`): no 8-16 s stretches
-  with nothing new; near-empty scene openings; labels on their words, not before; archive labels must match the picture; no static holds > 4 s;
-  one woods style per region; cards that announce captures in the lower third; method card + ledger each alone for ~4 s; boxes never interleave
-  with enemy boxes (a charge stops ~40 px short, then BW.rout / BW.hit); a unit's commander tag on its OWN side's box; flag pins with start times.
+- **Sides:** the 7th Cavalry / US Army BLUE = unit side `"allies"`, banner/flag nation `"us"` (`assets/media/us_flag_13star.png` is ALREADY the
+  37-star flag of 1876 in this film: no flag_dates step). The Lakota, Cheyenne and Arapaho RED = unit side `"british"`, and **NO flag, no
+  SIDEFLAG, no nation banner for the red side** (no invented tribal flags). THE ARMIES (BW.legend) in every scene with units:
+  `[{ name: "7th Cavalry" (or "US Army" outside the battle), sub: "...", color: "#2c57b7" }, { name: "Lakota · Cheyenne · Arapaho" (or "Lakota",
+  "Northern Cheyenne" as fits), sub: "...", color: "#bc2528" }]`. Pocket-watch plaque (`BW.dateNow`, `B.date`, `BW.date`) = the dates; year/month
+  only until a day is spoken.
+- **People:** US officers as BANNERS with portraits (`BANNER(key, name, "us", ...)`), only after their name is spoken: custer, sheridan, gibbon
+  heads exist in `assets/media/`; for reno, terry, crook, miles, mackenzie make `<key>_head_flat.png` from `assets/media/arch_<key>.jpg` (tight
+  head-and-shoulders crop, like the existing *_head_flat.png) and run `python3 tools/cutout_heads.py <key>`. If no photo exists, use a name TAG.
+  **Native leaders: name TAGS on red boxes/marks only (SITTING BULL, CRAZY HORSE, GALL, TWO MOONS, LAME WHITE MAN, AMERICAN HORSE, DULL KNIFE,
+  LAME DEER), never a banner, never a portrait on the map** (no flag for the red side, and no photograph of Crazy Horse exists).
+- **Unit types:** 7th Cavalry companies = cavalry boxes (slash) ; infantry boxes (X) for Gibbon's / Miles's infantry; the kit gun box only for
+  Miles's two guns at Wolf Mountain (ch5-5). The warriors = red boxes with the cavalry slash (mounted), several, moving fast; the village =
+  lodge marks (Custer #23 end.js pattern). Columns on the march = boxes + wagon marks; the steamer Far West = a wagon mark on the river with a
+  label (or a small drawn boat mark if you can make one with the kit's drawing helpers; no new kit code). Volleys = BW.musketVolley /
+  BW.musketShot (auto-aim) in voice pauses only; spread each volley along the WHOLE front of the firing boxes (~28 shots per ~300 screen px);
+  muzzle-to-target ~65-85 screen px; end every march >= 0.3 s before a volley's first shot; run `python3 tools/shot_risk.py SCENE`. Cannon =
+  `BW.cannon` with the "cannon" preset (ONE smoke preset per scene). No idle units in action shots; a charge stops ~40 px short, then BW.rout/hit.
+- **Maps** (build BASE): `lbwide` (z11 the Little Bighorn region, dive start), `lbh` (z14 the battlefield close, no roads, no baked names),
+  `plains` (z7 the Great Sioux War theatre 1876-81, dashed 49th parallel), `hills` (z9 the Black Hills + Camp Robinson / the agencies at the south),
+  `usa` (z6 Montana to the East coast). Px: `kit/PLACES.md`. Live labels (`PLACE_LABEL`) only on their spoken word; keep units/cards >= 20 px off
+  baked painted towns. Use `LYT(lat, lon)` for anything else. On `plains` (1.17 px/km) camera zooms of 2-4x onto one place are fine (the art is
+  HD-lifted): check the 100% crop on your sheet.
+- **Chapter title cards:** the first scene of each chapter opens on the Hancock m1a title-card HTML with "CHAPTER n" / the chapter name, alone over
+  the map until the first voice pause (owner: the title card is on screen from frame 0 of the chapter scene; nothing else competes).
+- **Ledger / result cards** where the script's tags put them (numbers as spoken). Parchment note cards for quotes (the spoken words, verbatim).
+  Seal stamps (wax seals) for treaty/act moments. No method cards, no "MOVE", no "Top 3" anywhere.
+- **Hatching:** the Black Hills / Great Sioux Reservation: red hatching = Lakota land by the 1868 treaty; it turns BLUE (FORM 1, slow) only when
+  the 1877 act takes it (c-3, ch4-7), and stays blue in later `hills` scenes (p-2, p-3). ch4-1 shows the 1868 reservation red.
+- **NO TILT** (never `BW.tilt`). **Night/dusk LIGHT needs a start value.** Weather only where sourced: snow/blizzard at Wolf Mountain (ch5-5),
+  the grass-fire smoke (ch2-4, ch8-4b), cold night (ch5-4). Nothing else.
+- **Respect:** the warriors WON the battle; no "massacre" text on screen (except inside a quoted 1876 headline if a scene shows one), no
+  glorifying hits on either side: deaths shown as boxes fading (BW.wipe), not slams. Crazy Horse's death (ch6-4): restrained (the mark falls, the
+  light narrows, the quote card), no hit-shake.
+- **Build** (from `littlebighorn/`): `python3 kit/build_scene.py SCENE BASE FIRST_TAG LAST_TAG --borrow [--inset MAP]`. It must print `LOOK LOCK OK`
+  and no lint error. Snapshot: `cd scenes/SCENE && hyperframes snapshot . --at "t1,t2,..." --no-end`, ONE contact sheet per scene (PIL) ->
+  `build/sheet-SCENE.jpg`. Look at every frame: overlapping labels, units on painted towns, empty frame edges (camera clamped inside 2880x1620),
+  anything before its word, idle units, boxes crossing. Up to 3 rounds per scene. Delete `.hyperframes/` snapshot folders after. The CPU is
+  shared (a voice job and other agents run): snapshot sparingly (one sheet per round, ~8-12 frames).
+- **Scene duration** = FIRST_TAG start to the next paragraph start (automatic; archive paragraphs between scenes are NOT part of any scene).
+- **Do not repeat earlier critic defects:** no 8-16 s stretches with nothing new; no near-empty openings; labels on their words; no static holds
+  > 4 s; ledger alone ~4 s; boxes never interleave with enemy boxes; flag pins with start times; tags placed where the unit first appears.
 
-## Scenes (scene: tags, map)
-hook-a: hook-1, gwide + `--inset gettys` (the dive: `dive/films/hancock.json`, landing on Cemetery Hill on "toward a cemetery on that hill") ·
-hook-c: hook-2, gettys (flash-forward 3 Jul: the red line, cannon preset: blue guns fire at it) · hook-d: hook-3..hook-3b, gettys (1 Jul again; musket:
-red skirmish volley at the retreating blue boxes in a pause; "?" banner; WE CAN FIGHT HERE) · hook-b: hook-4, gettys (gold name slam + 3 snap cuts
-THE DAM / THE FIVE MINUTES / THE WALL + gold title) · m1a: m1-1, penwide · m1b: m1-2..m1-3, wburg (cannon: the Fort Magruder gun) · m1c: m1-4..m1-5,
-wburg (cannon: Hancock's battery) · m1d: m1-6..m1-7, wburg (E.decide) · m1e: m1-8, wburg (musket: the two volleys + charge) · m1f: m1-9..m1-10, wburg
-(ledger, method row 1) · sub: sub, east · m2a: m2-1, gettys (musket) · m2b: m2-2, gettys · m2c: m2-3, gburg · m2d: m2-4..m2-5, gburg (cannon) ·
-m2e: m2-6..m2-7, gburg (musket: the 1st Minnesota) · m2f: m2-8, gburg (ledger, method row 2) · m3a: m3-1, gburg · m3b: m3-2, gburg (cannon: the
-cannonade) · m3c: m3-3, gburg (cannon: Union guns on the advancing line) · m3d: m3-4..m3-5, gburg (musket: the wall + Vermont flank; Hancock hit) ·
-m3e: m3-6..m3-7, gburg (musket: the Angle, Armistead) · m3f: m3-8, gburg (ledger, method row 3) · e1: e-1, east (Spotsylvania, 1880, 1886) ·
-end: end, gburg (E.final, method recap).
+## Scenes (scene: tags, map) — each agent gets its own subset from the coordinator
+Opening (agent A, PILOT FIRST): **c1**: c-1, lbwide + `--inset lbh` (the dive: write `dive/films/littlebighorn.json` from
+`dive/films/hancock.json`: maps wide lbwide / close lbh, closeBox [1035.12, 429.12, 360, 202.5] (map agent), target = the village / Reno-Custer
+split point on lbwide, sw chosen from the voice onsets (stamp A GREAT VICTORY on "greatest victories", plaque JUNE 1876 on "eighteen seventy-six",
+the landing on "a river called the Little Bighorn" or just before), blue box pins = the 7th Cavalry crossing the Wolf Mountains divide from the
+east (stepped), red box pins = the village; no flag pins; asset `dive/assets/blue_box.png` exists from Hancock) · **c2**: c-2, lbh (musket.day:
+warriors' fire on Custer's ridge in the pauses; ledger) · **c3**: c-3, plains (hatching red -> blue on the Black Hills) · **c5**: c-5, lbh (gold
+title THE LAKOTA WON / SO WHY DID THEY LOSE EVERYTHING?, the hancock hook-b gold-title pattern, no slam) · **k5d**: ch5-5, plains (cannon: Miles's
+guns at Wolf Mountain, snow).
+Chapters 1-2 (agent B): **k1a**: ch1-1..ch1-2, lbwide · **k1b**: ch1-4, lbh (musket) · **k1c**: ch1-5, lbh (musket) · **k1d**: ch1-7, lbh ·
+**k2a**: ch2-1..ch2-2, lbh (musket) · **k2b**: ch2-3..ch2-4, lbh (musket) · **k2c**: ch2-5, lbh (or lbwide) · **k2d**: ch2-7, lbwide.
+Chapters 3-4 (agent C): **k3a**: ch3-1, plains · **k3b**: ch3-3, usa · **k3c**: ch3-5..ch3-6, plains · **k4a**: ch4-1, plains · **k4b**: ch4-3..ch4-4,
+hills · **k4c**: ch4-5..ch4-6, plains · **k4d**: ch4-7, hills.
+Chapters 5-8 + payoff (second wave): **k5a**: ch5-1..ch5-2, plains (musket) · **k5b**: ch5-2b, plains · **k5c**: ch5-4, plains · **k5e**: ch5-6, plains ·
+**k6a**: ch6-1, hills · **k6b**: ch6-3..ch6-4, hills · **k7a**: ch7-1..ch7-2, plains · **k7b**: ch7-4, plains · **k7c**: ch7-6, plains · **k8a**: ch8-1,
+usa · **k8b**: ch8-4b, lbh · **k8c**: ch8-5, lbh · **p2**: p-2..p-3, hills (E.final end card on the last line; the corner subscribe pattern of
+hancock end.js; clean map for the end screen after the last word).
 
 ## Deliver
-For each scene: `scenes-src/<scene>.js` (header comment: paragraphs, map, beats with their spoken words), a passing `--borrow` build, and
-`build/sheet-<scene>.jpg` (frames every ~2.5 s). Then report: scene list, build lines, anything you could not do, any fact you were unsure of.
+For each scene: `scenes-src/<scene>.js` (header comment: paragraphs, map, beats with their spoken words, the build command), a passing `--borrow`
+build, and `build/sheet-<scene>.jpg` (frames every ~2.5 s). Report (under 300 words): scene list, build lines, anything you could not do, any
+fact you were unsure of, any shared-file change you need.
