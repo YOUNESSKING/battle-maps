@@ -21,17 +21,21 @@ T = json.load(open("audio/timing.json"))
 paras, total = T["paragraphs"], T["duration"]
 key = lambda p: p["tag"].split("|")[0].replace("MAP:", "").replace("ARCHIVE:", "").strip()
 idx = {key(p): i for i, p in enumerate(paras)}
-SCENES = {  # scene name -> (first tag, last tag)
-    "hook-a": ("hook-1", "hook-1"), "hook-c": ("hook-2", "hook-2"), "hook-d": ("hook-3", "hook-3b"), "hook-b": ("hook-4", "hook-4"),
-    "m1a": ("m1-1", "m1-1"), "m1b": ("m1-2", "m1-3"), "m1c": ("m1-4", "m1-5"), "m1d": ("m1-6", "m1-7"), "m1e": ("m1-8", "m1-8"),
-    "m1f": ("m1-9", "m1-10"), "sub": ("sub", "sub"),
-    "m2a": ("m2-1", "m2-1"), "m2b": ("m2-2", "m2-2"), "m2c": ("m2-3", "m2-3"), "m2d": ("m2-4", "m2-5"), "m2e": ("m2-6", "m2-7"), "m2f": ("m2-8", "m2-8"),
-    "m3a": ("m3-1", "m3-1"), "m3b": ("m3-2", "m3-2"), "m3c": ("m3-3", "m3-3"), "m3d": ("m3-4", "m3-5"), "m3e": ("m3-6", "m3-7"), "m3f": ("m3-8", "m3-8"),
-    "e1": ("e-1", "e-1"), "end": ("end", "end"),
+SCENES = {  # scene name -> (first tag, last tag)   Battle 27 Little Bighorn
+    "c1": ("c-1", "c-1"), "c2": ("c-2", "c-2"), "c3": ("c-3", "c-3"), "c5": ("c-5", "c-5"),
+    "k1a": ("ch1-1", "ch1-2"), "k1b": ("ch1-4", "ch1-4"), "k1c": ("ch1-5", "ch1-5"), "k1d": ("ch1-7", "ch1-7"),
+    "k2a": ("ch2-1", "ch2-2"), "k2b": ("ch2-3", "ch2-4"), "k2c": ("ch2-5", "ch2-5"), "k2d": ("ch2-7", "ch2-7"),
+    "k3a": ("ch3-1", "ch3-1"), "k3b": ("ch3-3", "ch3-3"), "k3c": ("ch3-5", "ch3-6"),
+    "k4a": ("ch4-1", "ch4-1"), "k4b": ("ch4-3", "ch4-4"), "k4c": ("ch4-5", "ch4-6"), "k4d": ("ch4-7", "ch4-7"),
+    "k5a": ("ch5-1", "ch5-2"), "k5b": ("ch5-2b", "ch5-2b"), "k5c": ("ch5-4", "ch5-4"), "k5d": ("ch5-5", "ch5-5"), "k5e": ("ch5-6", "ch5-6"),
+    "k6a": ("ch6-1", "ch6-1"), "k6b": ("ch6-3", "ch6-4"),
+    "k7a": ("ch7-1", "ch7-2"), "k7b": ("ch7-4", "ch7-4"), "k7c": ("ch7-6", "ch7-6"),
+    "k8a": ("ch8-1", "ch8-1"), "k8b": ("ch8-4b", "ch8-4b"), "k8c": ("ch8-5", "ch8-5"),
+    "p2": ("p-2", "p-3"),
 }
-CHAPTERS = [("hook-1", "Intro: One Hill From Losing Gettysburg"), ("m1-1", "Move 1: The Dam (Williamsburg, May 1862)"),
-            ("sub", "From the Peninsula to Gettysburg"), ("m2-1", "Move 2: The Five Minutes (Gettysburg, 1-2 July 1863)"),
-            ("m3-1", "Move 3: The Wall (Pickett's Charge, 3 July 1863)"), ("e-1", "Spotsylvania, 1880 and the End"), ("end", "Hancock's Method")]
+CHAPTERS = [("c-1", "Cold Open: They Won, Then Lost the Land"), ("ch1-1", "1. The Greasy Grass"), ("ch2-1", "2. Forty Hours on the Hill"),
+            ("ch3-1", "3. Fifty-Four Hours"), ("ch4-1", "4. Sell or Starve"), ("ch5-1", "5. The Winter War"), ("ch6-1", "6. Camp Robinson"),
+            ("ch7-1", "7. The Medicine Line"), ("ch8-1", "8. The Last Stand"), ("p-1", "The Account: The Black Hills Money")]
 ARCH_FILE = os.environ.get("ARCHIVE", "archive.json")  # FRONTLINES test: build/frontlines/archive_frontlines.json
 ARCH = json.load(open(ARCH_FILE)) if os.path.exists(ARCH_FILE) else {}
 NAME = os.environ.get("NAME", "littlebighorn")  # output name: build/<NAME>.mp4 (+ its own video-only track and segment folder)
@@ -145,7 +149,7 @@ if os.environ.get("VIDEO_ONLY"): print("video only:", VONLY); sys.exit(0)   # Lo
 subprocess.run(["python3", "tools/sfx_cues.py"], check=True)
 # STYLE_LOCK 1c rule 4 (owner 2026-11-04 review): artillery shots/booms only where the guns are clearly visible; in the other scenes the
 # gun flashes are tiny or off screen, so their fire/impact sounds are dropped (musketry 'mg', counters, hits stay).
-_VIS_ARTY = {"hook-a", "m2e", "m3c"}  # Stuart: the visible guns (hook Union gun, Hazel Grove, the Fleetwood gun)
+_VIS_ARTY = {"k5d"}  # Battle 27: the only visible guns (Miles at Wolf Mountain)
 _c = json.load(open("build/sfx_cues.json")); _k = [c for c in _c if c[1] not in ("fire", "impact") or c[2] in _VIS_ARTY]
 json.dump(_k, open("build/sfx_cues.json", "w")); print("artillery cues kept", sum(1 for c in _k if c[1] in ("fire", "impact")), "of", sum(1 for c in _c if c[1] in ("fire", "impact")))
 subprocess.run(["python3", "tools/sfx_mix.py"], check=True)
