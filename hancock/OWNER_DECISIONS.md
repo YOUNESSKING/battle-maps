@@ -61,3 +61,8 @@ video."); these are logged so he can overrule any of them.
     names A main by default). Publish: Sun 2026-12-27 14:00 UTC if the previous films did not flop.
 17. **Container restart** mid-render (lost the queue; hook-c, hook-d, m1a, the spliced opening survived): restarted the other 21 scenes in two detached local queues (Stuart lesson 4).
 18. Second container restart (00:00 UTC 19 Dec): 12/25 scenes done; the other 13 restarted in two queues.
+19. FULL FILM r1 (2026-12-19): all 25 scenes rendered LOCALLY (SwiftShader, 2 workers; RunPod not used, no pods started). finalize_hc.sh ->
+    build/hancock.mp4 724.5 s (12:04.5). True peak was -1.3 dBTP -> limiter on the audio only (alimiter 0.76, video stream-copied): -14.2 LUFS,
+    TP -2.1 dBTP. LOOK LOCK OK; SOUND LOCK OK; dark hits 9 = method-card panels (checked by eye); flash sync 164/170: the 6 fails (m2d 12127,
+    m3b 15792/15895/16208/16246/16251) are camera-pan false positives: the flash lands on its frame, the "frame before" warm pixels are the
+    cream place label and box edges moving (checked by eye, build crops). Drift sheet build/drift_full_r1.jpg matches r22. Critics r1 launched.
