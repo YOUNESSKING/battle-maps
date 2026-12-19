@@ -34,7 +34,7 @@ for f in range(FIT0, F1 + 1):
     _, M = cv2.findTransformECC(g(scene(f)), g(dive(f)), M, cv2.MOTION_AFFINE, (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6), mask, 5); M[:, 2] *= 4; fits[f] = M
 bad = lambda M: abs(M[0, 0] - 1) > 0.15 or abs(M[1, 1] - 1) > 0.15 or abs(M[0, 1]) > 0.1 or abs(M[1, 0]) > 0.1 or abs(M[0, 2]) > 120 or abs(M[1, 2]) > 120
 for f in range(F1 - 1, FIT0 - 1, -1):
-    if bad(fits[f]): print("hc: fit", f, "rejected, using", f + 1); fits[f] = fits[f + 1]
+    if bad(fits[f]): print("lb: fit", f, "rejected -> identity"); fits[f] = np.eye(2, 3, dtype=np.float32)   # lb (Battle 27): as opening_seam_hc.py
 tr = {}
 for f in range(F0, F1 + 1):
     t = f / 30; w = ss(7.0 + DT, 8.4 + DT, t); Mw = (1 - w) * np.eye(2, 3) + w * fits[max(f, FIT0)]; k = ss(7.3 + DT, 7.95 + DT, t); P = (1 - k) * D + k * B
