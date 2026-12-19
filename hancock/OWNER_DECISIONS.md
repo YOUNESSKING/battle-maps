@@ -66,3 +66,22 @@ video."); these are logged so he can overrule any of them.
     TP -2.1 dBTP. LOOK LOCK OK; SOUND LOCK OK; dark hits 9 = method-card panels (checked by eye); flash sync 164/170: the 6 fails (m2d 12127,
     m3b 15792/15895/16208/16246/16251) are camera-pan false positives: the flash lands on its frame, the "frame before" warm pixels are the
     cream place label and box edges moving (checked by eye, build crops). Drift sheet build/drift_full_r1.jpg matches r22. Critics r1 launched.
+20. ROUND 1 FIXES (critics r1: A LOOK 7.4 / REALISM 6.8; B STORY 7.5 / SOUND 7.0, STAKES PASS):
+    - Script v1.3, partial re-voice (voice A splice, 6 paragraphs, film 714.4 s): m1-10 "on ground he had never seen" (Longstreet #22 phrase),
+      m2-3 no second "could fight here" (card COULD NOT EASILY BE TAKEN = Hancock's 5:25 pm dispatch), m2-6 "But there was no time to bring them
+      up. Instead, he found one regiment" (1d twist) + "turned to their colonel" ("rode" heard as "wrote"), m2-8 "eight out of every ten",
+      e-1 Grant's true Memoirs wording, end CTA "the general who, by his own account, argued against Pickett's Charge" (= Longstreet #22 l.76).
+    - Maps (map agent): gburg re-baked with only the 1863 woodlots in the gettys canopy style (open Pickett field), painted 2e relief (Cemetery
+      Hill, Culp's, Cemetery Ridge, Round Tops, Seminary Ridge) on gburg + gettys, Plum Run / Stevens Run cut at the Angle. The agent also wrote
+      the new art into marion/assets/gettys_m2.jpg (shared with Custer #23): RESTORED to the original; the new art was swapped in only while
+      hancock/dive/tools/make_assets.py built hancock/dive/assets/ground_close.jpg.
+    - Seam: the locked opening_seam_r22 / plate_track_r22 ECC fits failed on frames 274-285 (y-scale 1.6, shift -440 px -> mirrored plaque +
+      double labels). Film-local copies tools/opening_seam_hc.py / plate_track_hc.py: identical except a failed fit falls back to the nearest
+      later good fit (as the locked tool already does before FIT0). Look unchanged.
+    - Scenes (2 agents): m1f dusk (no black units), card collisions (m1c, m1f, m2c Meade), m1d rain (kit RAIN, sourced), m2a plaque + volley
+      band, m2d/m2e hatching (salient lost, pulled back at Plum Run), m2e odds (6 red vs 1 blue) + band volley + no trails, m3b-m3f date-only
+      plaque after "Then the guns stopped" (no 1 pm through the charge), m3c one-front charge + "a mile wide" bracket + fences, guns moved out of
+      words (m1c, m2d, m3c), tags 1.4x, e1 Grant card 42 px, hook-c trace/dust, hook-d rally one by one, hit-state carry-over (no flash at cuts).
+    - Archive: headline JUNE 1861 · LOS ANGELES (was MAY 1862 Peninsula), LA 7.4 s, Armistead on his name, faces in frame (focus 0.2); m2-1 insert
+      moved off the stakes line ("Lee wanted the high ground" .. "arrived."); m3-7 insert ends at "back to Hancock," (the map + REGRET note carry the rest).
+    - Not changed (locked): the music bed level in voice gaps / tail (critic B fix 1: SOUND LOCK; music level is locked), the engine cannon cloud.
