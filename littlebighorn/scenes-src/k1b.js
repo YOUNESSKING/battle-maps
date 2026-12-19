@@ -93,8 +93,9 @@ arw({ pts: [[1980, 1330], [1870, 1360], [1770, 1366]], side: "carth", t: T_THREE
 // Reno: to Ford A, across, and NW at the south end of the village (the skirmish line south of the lodges, facing NW)
 const RL = { rn3: [1560, 1404], rn1: [1622, 1384], rn2: [1684, 1364] };
 const FORD = [1728, 1366];
-["rn1", "rn2", "rn3"].forEach((id, k) => march(id, [SP(id), [1950 + k * 40, 1352], [1800, 1372], FORD], T_THREE + 0.3 + k * 0.15, T_RENO - T_THREE + 0.2, { trail: false, dustSize: 20, dustOp: 0.45 }));
-["rn1", "rn2", "rn3"].forEach((id, k) => march(id, [FORD, [1700, 1390], RL[id]], T_RENO + 0.7 + k * 0.15, V1 - T_RENO - 1.4 - k * 0.15, { trail: false, dustSize: 22, dustOp: 0.5 }));
+const RK = { rn3: 0, rn1: 1, rn2: 2 }, FK = (k) => [FORD[0] + (k - 1) * 44, FORD[1] + (k - 1) * 10];   // one crossing point each (no stacked boxes at the ford)
+["rn1", "rn2", "rn3"].forEach((id, k) => march(id, [SP(id), [1950 + k * 40, 1352], [1800 + (RK[id] - 1) * 44, 1372 + (RK[id] - 1) * 10], FK(RK[id])], T_THREE + 0.3 + k * 0.15, T_RENO - T_THREE + 0.2, { trail: false, dustSize: 20, dustOp: 0.45 }));
+["rn1", "rn2", "rn3"].forEach((id, k) => march(id, [FK(RK[id]), [1700 + (RK[id] - 1) * 40, 1390], RL[id]], T_RENO + 0.7 + k * 0.15, V1 - T_RENO - 1.4 - k * 0.15, { trail: false, dustSize: 22, dustOp: 0.5 }));
 TAGOUT("rn1", T_RUN + 3.0);
 arw({ pts: [[1720, 1395], [1660, 1360], [1610, 1320]], side: "carth", t: T_SOUTH + 0.05, dur: 0.9, width: AW(S, 9) });
 // blue carbines at the south lodges in the pause (the first attack)
