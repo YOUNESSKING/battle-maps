@@ -66,7 +66,7 @@ const EW = { e1: [1548, 600], e2: [1556, 632], e3: [1564, 664], e4: [1572, 696] 
 const ES = { e1: [CREST.h1[0] + NV[0] * 32, CREST.h1[1] + NV[1] * 32], e2: [CREST.h2[0] + NV[0] * 32, CREST.h2[1] + NV[1] * 32],
   e3: [CREST.h3[0] + NV[0] * 32, CREST.h3[1] + NV[1] * 32], e4: [CREST.h4[0] + NV[0] * 32, CREST.h4[1] + NV[1] * 32] };
 // the pocket-watch plaque already showing a time at frame 0 (as the scene before ends)
-const CLOCK0 = (hands) => { BW.time(0, { hands, header: "5 MAY 1862" }); const pc = [...BW.O.root.querySelectorAll(".pclock")].pop(); [pc, pc.previousElementSibling].forEach(NOW0); };
+const CLOCK0 = (hands) => { BW.time(0, { hands, header: "5 MAY 1862" }); const pc = [...BW.O.root.querySelectorAll(".pclock")].pop(); let w = [...BW.O.root.querySelectorAll(".hh")].pop(); while (w && w.parentElement !== pc.parentElement) w = w.parentElement; [pc, w].filter(Boolean).forEach(NOW0); };   // r2 fix (critic A r2): the watch itself (as m2e), not the date plate before it
 const ARMIES = [{ name: "Union", sub: "Hancock's men", color: "#2c57b7" }, { name: "Confederates", sub: "the rearguard", color: "#bc2528" }];
 // ---- end WBURG COMMON ----
 {
@@ -80,6 +80,10 @@ const T_HELD = at(Q, "Hancock held on"), T_HOURS = at(Q, "for hours"), T_RAIN = 
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "morning", lightK: 0.62 });
 LIGHT("morning", T_RAIN + 0.05, 2.5, 0.85);   // "drenching rain" (Hancock's report, ~5:10 pm): the cool grey light deepens
+// fix r1 (critic B 14): "drenching rain" read as a dry sunny map: the kit's sanctioned weather (2f.6, RAIN; FACT_NOTES / FACTS_A 1.x: "the rain was
+//   drenching the troops" [OR11 pp.538-541]) from the word on: screen rain + the cool grey rain grade, easing to a drizzle under the caption and
+//   faded out before the cut so m1e (its own cool light) does not jump
+RAIN(T_RAIN + 0.05, END - 0.15, 0.55).to(T_MEAL + 2.0, 0.32, 2.5);
 const C0 = [1715, 570, 2.6], CEND = [1675, 590, 2.7];   // C0 = m1c's last framing; CEND = m1e frame 0
 camera([[0, ...C0], [T_KEY + 0.2, 1700, 600, 2.2, "sine.inOut"], [T_DO - 0.3, 1700, 600, 2.2], [T_TELL + 1.5, 1705, 590, 2.35, "sine.inOut"],
   [T_HELD + 0.2, 1705, 590, 2.35], [T_MEAL + 0.6, 1715, 575, 2.6, "sine.inOut"], [T_NOANS, 1712, 578, 2.6], [T_CREST + 0.8, 1690, 585, 2.7, "sine.inOut"],

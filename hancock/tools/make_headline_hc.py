@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy import ndimage
 SB = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"; SR = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
 CARDS = {
-    "peninsula": ("MAY 1862", ["McCLELLAN'S ARMY", "ON THE PENINSULA"], ""),
+    "friends1861": ("JUNE 1861 · LOS ANGELES", ["ARMY OFFICERS RESIGN", "TO GO SOUTH"], ""),
 }
 PW, PH = 2400, 1350
 for key, (top, lines, sub) in CARDS.items():

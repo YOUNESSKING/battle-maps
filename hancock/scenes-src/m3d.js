@@ -39,7 +39,7 @@ const T_WAIT = at(P, "waited behind the wall"), T_CLOSE = at(P, "were close"), T
   T_VT = at(P, "a Vermont brigade"), T_SWUNG = at(P, "swung out"), T_FLANK = at(P, "into the flank"), T_RIDDEN = at(P, "Hancock had ridden"), T_BULLET = at(P, "a bullet"),
   T_THIGH = at(P, "into his thigh"), T_NAIL = at(P, "a bent nail");
 const T_CARR = at(Q, "would not be carried off"), T_PULL = at(Q, "pulled the nail out"), T_STORY = at(Q, "as the story goes"), T_LAY = at(Q, "lay on the field"), T_ORD = at(Q, "kept giving orders");
-const V1 = 4.93, V2 = 6.74, V3 = 12.81, V4 = 15.23, V5 = 22.76, V6 = 29.13;
+const V1 = 4.93, V2 = 6.76, V3 = 12.95, V4 = 15.28, V5 = 22.78, V6 = 29.18;   // r2: re-checked against the current voice.wav pauses
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.06, light: "day" });
 const C0 = [1440, 700, 1.6], CEND = [1455, 705, 2.0];
@@ -48,6 +48,9 @@ const _CK = [[0, ...C0], [T_CLOSE + 0.4, 1445, 700, 1.9, "sine.inOut"], [V2 + 0.
   [T_ORD + 0.4, 1468, 770, 2.0, "sine.inOut"], [END - 0.3, ...CEND, "sine.inOut"], [END, ...CEND, "none"]];
 // ---------------------------------------------------------------------------------------------------------------------------------
 const PULSE = (el, t, k = 1.2, b = 1) => tl.fromTo(el, { scale: b }, { scale: b * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
+const HIT0 = (id, o) => { BW.hit(id, 0, o); const blk = B.units[id].el.querySelector(".blk"), fl = blk.parentElement.lastElementChild;   // r2: a unit already hit
+  if (fl !== blk) { tl.getTweensOf(fl).forEach((tw) => tw.kill()); gsap.set(fl, { opacity: 0 }); }                                          // in the previous scene:
+  tl.getTweensOf(blk).filter((tw) => tw.startTime() < 0.6).forEach((tw) => { tw.startTime(0); tw.duration(0.001); }); };                  // its state at frame 0, no flash
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 const NOW0 = (el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, opacity: 1, y: 0 }); };
 const TRACE = (pts, o = {}) => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -62,10 +65,8 @@ const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.
   let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
   const n = Math.max(8, Math.min(22, Math.round(18 * L * s / 320))), span = o.span ?? Math.max(0.2, n / 70); const { span: _sp, ...oo } = o;
   BW.musketVolley(pts, t0, span, n, oo); };
-// plaque (the watch at 1:00 from m3b), THE ARMIES
-BW.time(0, { hands: "13:00", header: "3 JULY 1863" });
-{ const pc = BW.O.root.querySelector(".pclock"); let w = BW.O.root.querySelector(".hh"); while (w && w.parentElement !== pc.parentElement) w = w.parentElement;
-  [pc, w].filter(Boolean).forEach((el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, y: 0 }); }); }
+// plaque (r2: 3 JULY 1863, date only, as m3c leaves it), THE ARMIES
+BW.dateNow("3 JULY 1863");   // r2: date only (m3c dropped the 1:00 time on "Then the guns stopped")
 BW.legend(0, END + 1, [{ name: "Union", sub: "Hancock's corps", color: "#2c57b7" }, { name: "Confederates", sub: "Lee's army", color: "#bc2528" }]);
 NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -78,9 +79,9 @@ const BU = { h1: [1534, 590, "X"], h2: [1516, 640, "X"], g1: [1502, 724, "XX"], 
   xi1: [1590, 425, "XX"], xi2: [1700, 425, "XX"], c1: [1833, 483, "XX"], c2: [1886, 590, "XX"], so1: [1470, 1170, "XX"], so2: [1440, 1210, "XX"] };
 Object.entries(BU).forEach(([id, [x, y, e]]) => UNIT(id, "allies", [x, y], "infantry", { ech: e, name: id === "vt" ? "VERMONT" : undefined, nameAt: id === "vt" ? T_VT + 0.05 : undefined }));
 const LINE = ["h1", "h2", "g1", "g2", "vt", "s2"];
-LINE.forEach((id) => gsap.set(BLK(id), { scaleY: 0.55 }));
+LINE.forEach((id) => gsap.set(BLK(id), { scale: 0.88, y: 3 }));   // r2: as m3c leaves them (full boxes, no slivers)
 UNIT("s1", "allies", [1486, 890], "infantry", { ech: "II" }); gsap.set(BLK("s1"), { scale: 0.85 });
-BW.hit("s1", 0, { from: [1386, 942], at: [1486, 890], loss: 0.28, marks: 0, until: END + 1 });
+HIT0("s1", { from: [1386, 942], at: [1486, 890], loss: 0.28, marks: 0, until: END + 1 });
 const UG = { cg: [1484, 676], ug1: [1590, 668], ug2: [1585, 800], ug3: [1575, 930] };
 Object.entries(UG).forEach(([id, p]) => UNIT(id, "allies", p, "artillery", { ech: "" }));
 UNIT("hq", "allies", [1532, 878], "cavalry", { ech: "" });
@@ -88,7 +89,10 @@ const HAN = BANNER("hancock", "Winfield Scott Hancock", "us", "hq", 0, { side: "
 const E = { p2: [1440, 600], p3: [1414, 650], p4: [1390, 698], t1: [1390, 588], t2: [1362, 642], garnett: [1370, 748], armistead: [1330, 724], kemper: [1346, 798] };
 const ECH = { p2: "X", p3: "XX", p4: "XX", t1: "X", t2: "X", garnett: "", armistead: "", kemper: "" };
 Object.entries(E).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: ECH[id], name: id === "p2" ? "PETTIGREW" : id === "t2" ? "TRIMBLE" : undefined, nameAt: 0 }));
-["p2", "t2"].forEach((id) => tl.to(B.units[id].el.querySelector(".tag"), { autoAlpha: 0, duration: 0.4 }, 1.2));   // the tags step out for the close-up
+const BIGTAG = (id, k = 1.4) => { const tg = B.units[id].el.querySelector(".tag"); if (!tg) return; const f = parseFloat(tg.style.fontSize) || 19, pd = parseFloat((tg.style.padding || "0 4px").split(" ")[1]) || 4;
+  tg.style.fontSize = (f * k).toFixed(1) + "px"; tg.style.padding = `${(f * k * 0.08).toFixed(1)}px ${(pd * k).toFixed(1)}px`; };   // phone-readable unit tag (scene-level)
+BIGTAG("vt");   // r2: VERMONT tag x1.4 (phone readability)
+["p2", "t2"].forEach((id) => { const tg = B.units[id].el.querySelector(".tag"); tl.getTweensOf(tg).forEach((tw) => tw.kill()); gsap.set(tg, { autoAlpha: 0 }); });   // r2: m3c already stepped the tags out
 BANNER("pickett", "George Pickett", "gb", [1100, 830], 0, { side: "sw", until: 1.0 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "Hancock's men waited behind the wall until the Confederates were close": the red boxes close in, ~40 px short of the wall boxes
@@ -96,7 +100,7 @@ const C = { p2: [1452, 600], t1: [1402, 590], p3: [1428, 644], t2: [1376, 644], 
 const TCI = 0.4, TCE = V1 - 0.45;
 Object.keys(C).forEach((id, i) => march(id, [E[id], C[id]], TCI + i * 0.08, TCE - TCI - i * 0.08, { trail: true, dust: false }));
 // "then fired": the blue boxes rise; volley along the whole blue front in the pause after "fired."
-LINE.forEach((id, i) => tl.to(BLK(id), { scaleY: 1, duration: 0.3, ease: "power2.out" }, T_FIRED - 0.1 + i * 0.03));
+LINE.forEach((id, i) => tl.to(BLK(id), { scale: 1, y: 0, duration: 0.3, ease: "power2.out" }, T_FIRED - 0.1 + i * 0.03));
 VFRONT([BU.h1, BU.h2, UG.cg, BU.g1, BU.g2, BU.vt].map((q) => q.slice(0, 2)), [1380, 700], V1, { seed: 341, shake: ["p2", "p3", "p4", "garnett", "kemper"] });
 // "Whole ranks went down": the red front is hit, the north box is wiped out
 ["p3", "p4", "garnett", "kemper", "t1"].forEach((id, k) => BW.hit(id, V1 + 0.4 + k * 0.05, { from: [1500, 690], at: C[id], loss: 0.12, marks: 2, shaken: true, until: END + 1 }));

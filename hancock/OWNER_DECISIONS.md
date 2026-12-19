@@ -66,3 +66,56 @@ video."); these are logged so he can overrule any of them.
     TP -2.1 dBTP. LOOK LOCK OK; SOUND LOCK OK; dark hits 9 = method-card panels (checked by eye); flash sync 164/170: the 6 fails (m2d 12127,
     m3b 15792/15895/16208/16246/16251) are camera-pan false positives: the flash lands on its frame, the "frame before" warm pixels are the
     cream place label and box edges moving (checked by eye, build crops). Drift sheet build/drift_full_r1.jpg matches r22. Critics r1 launched.
+20. ROUND 1 FIXES (critics r1: A LOOK 7.4 / REALISM 6.8; B STORY 7.5 / SOUND 7.0, STAKES PASS):
+    - Script v1.3, partial re-voice (voice A splice, 6 paragraphs, film 714.4 s): m1-10 "on ground he had never seen" (Longstreet #22 phrase),
+      m2-3 no second "could fight here" (card COULD NOT EASILY BE TAKEN = Hancock's 5:25 pm dispatch), m2-6 "But there was no time to bring them
+      up. Instead, he found one regiment" (1d twist) + "turned to their colonel" ("rode" heard as "wrote"), m2-8 "eight out of every ten",
+      e-1 Grant's true Memoirs wording, end CTA "the general who, by his own account, argued against Pickett's Charge" (= Longstreet #22 l.76).
+    - Maps (map agent): gburg re-baked with only the 1863 woodlots in the gettys canopy style (open Pickett field), painted 2e relief (Cemetery
+      Hill, Culp's, Cemetery Ridge, Round Tops, Seminary Ridge) on gburg + gettys, Plum Run / Stevens Run cut at the Angle. The agent also wrote
+      the new art into marion/assets/gettys_m2.jpg (shared with Custer #23): RESTORED to the original; the new art was swapped in only while
+      hancock/dive/tools/make_assets.py built hancock/dive/assets/ground_close.jpg.
+    - Seam: the locked opening_seam_r22 / plate_track_r22 ECC fits failed on frames 274-285 (y-scale 1.6, shift -440 px -> mirrored plaque +
+      double labels). Film-local copies tools/opening_seam_hc.py / plate_track_hc.py: identical except a failed fit falls back to the nearest
+      later good fit (as the locked tool already does before FIT0). Look unchanged.
+    - Scenes (2 agents): m1f dusk (no black units), card collisions (m1c, m1f, m2c Meade), m1d rain (kit RAIN, sourced), m2a plaque + volley
+      band, m2d/m2e hatching (salient lost, pulled back at Plum Run), m2e odds (6 red vs 1 blue) + band volley + no trails, m3b-m3f date-only
+      plaque after "Then the guns stopped" (no 1 pm through the charge), m3c one-front charge + "a mile wide" bracket + fences, guns moved out of
+      words (m1c, m2d, m3c), tags 1.4x, e1 Grant card 42 px, hook-c trace/dust, hook-d rally one by one, hit-state carry-over (no flash at cuts).
+    - Archive: headline JUNE 1861 · LOS ANGELES (was MAY 1862 Peninsula), LA 7.4 s, Armistead on his name, faces in frame (focus 0.2); m2-1 insert
+      moved off the stakes line ("Lee wanted the high ground" .. "arrived."); m3-7 insert ends at "back to Hancock," (the map + REGRET note carry the rest).
+    - Not changed (locked): the music bed level in voice gaps / tail (critic B fix 1: SOUND LOCK; music level is locked), the engine cannon cloud.
+21. R2 BUILD (2026-12-19): the 17 changed scenes re-rendered locally (all rc=0; dark-scan hits = method-card panels, checked by eye).
+    - Opening chain re-run with the new gburg/dive art. The seam's plate box (cream pixels top-left of the scene frame at SW+1.6 s) caught the
+      cream "Gettysburg" label in r2 -> a dark box under the plaque + a stray "G" at ~9.2 s. opening_seam_hc.py now keeps only the largest
+      cream component (the plaque). Fixed (seam re-run, no re-render). Left as is: a ~0.2 s ghost of the plaque text and a doubled
+      "Gettysburg" during the locked 8.4-8.6 (+1 s SW) crossfade (the locked dissolve itself, as in r22).
+    - R2 gate: LOOK LOCK OK, SOUND LOCK OK, -14.1 LUFS / TP -1.8 dBTP (limiter as r1), drift sheet matches r22 (build/drift_full_r2.jpg).
+      The m2a red volley ripple (frames 9979-9983) fell under the m2-1 archive photo -> the insert now starts at "south of the town"
+      (+1.7 s: the volley, the blue fall-back and the gold ring on the hill finish on the map). Re-assembled. Other flash-sync fails = the r1
+      camera-pan false positives (m2d 12139, m3b 15897..16356); dark frames = method-card panels (checked by eye).
+22. CRITICS ROUND 2 (on build/hancock_r2a.mp4): A LOOK 8.1 / REALISM 8.2 (r1 7.4 / 6.8), YES-with-fixes; B STORY+SYNC 8.1 / SOUND+READ
+    7.6 (r1 7.5 / 7.0), YES-with-fixes, STAKES PASS. Reports critics/full_r2_criticA.md, full_r2_criticB.md.
+    ROUND 3 FIXES (12 scenes re-rendered locally + re-assembly):
+    - m1c-m1f: CLOCK0 showed the date plate instead of the pocket watch (113 s with no watch): now finds the watch via .hh (as m2e).
+    - m3e: the missing REGRET note built (parchment "ARMISTEAD'S MESSAGE · AS REMEMBERED / a grievous injury, which he would always regret",
+      the spoken words) on "a grievous injury", out before "Armistead died two days later"; the red trail off.
+    - m2a: Cemetery Hill (now spoken on the map) gets the gold ring again + the carved label on its word.
+    - m3b/m3c: PETTIGREW / TRIMBLE tags above the neighbouring boxes, nudged west. m3a/m3f: no lingering red trails (dust kept).
+    - m2e: Hancock's order note 120 px west (clear of his banner); m2c: Meade's banner ~30 px SE (clear of Hancock's).
+    - Archive: tools/archive_shots.py takes an optional "start" point (default = centre, unchanged); Hancock 1862 and Armistead portraits now
+      open and end on the face (were chest / chin crops).
+    Not done (time / locked / voice): music bed in gaps (SOUND LOCK); gap trims (voice timing); move 3 "But... instead" (re-voice);
+    banner name plates (kit, every scene); Emmitsburg Road position + a longer charge advance (map + m3c rework); hook-a static 0-4 s.
+
+## 23. Round-3 build + gate (2026-12-19)
+- All 12 round-3 scenes re-rendered locally (rc=0); finalize OK; TP limiter (-1.3 -> -1.8 dBTP), -14.1 LUFS. Copy: build/hancock_r3.mp4.
+- Gate: LOOK LOCK OK; SOUND LOCK OK; drift_full_r3.jpg matches r22; flash sync 161/167 (r2 156): the m2a volley now plays on the map. Remaining fails = the known m2d/m3b camera-pan false positives. The 11 "dark" frames are all method-card panels (checked by eye, same as r2).
+- Critics A + B round 3 (final) launched on hancock_r3.mp4.
+
+## 24. Critics round 3 (final) + last fixes (2026-12-19)
+- Critic A r3: LOOK 8.5 / REALISM 8.3, SHIP YES-with-fixes. Critic B r3: STORY+SYNC 8.6 / SOUND+READ 7.9, SHIP YES, STAKES PASS.
+- Fixed after r3 (no 4th critic round; max 3): m3a PETTIGREW / TRIMBLE tags (same offsets as m3b/m3c; both critics' #1) and m2a trail rays
+  (trail false, dust only; critic A #2). Re-rendered m3a + m2a locally, then a final assembly + gate.
+- Not done (logged in README open issues): m2a conifer map swap (map re-bake risk), m2c tag W, salient markers, m1f clock "That night",
+  m3e static 4.7 s, hook pacing, re-voice items, kit name-plate size, locked audio holes.

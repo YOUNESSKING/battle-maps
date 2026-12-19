@@ -55,14 +55,16 @@ const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.
   if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
   let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
   const n = Math.max(8, Math.min(22, Math.round(18 * L * s / 320))), span = o.span ?? Math.max(0.2, n / 70); const { span: _sp, ...oo } = o;
-  BW.musketVolley(pts, t0, span, n, oo); };
+  // fix r1 (critic A 11: white V/Y curls = the auto-aimed jets converging on the nearest box): every musket fires straight ahead, square to the front
+  BW.musketVolley(pts, t0, span, n, { ...oo, aim: (x, y) => [x + d[0] * 60, y + d[1] * 60] }); };
 // ---------------------------------------------------------------------------------------------------------------------------------
 // title card (alone on the opening words), plaque
 const TITLE = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(14,12,10);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">MOVE 2</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">THE FIVE MINUTES</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
 slam(TITLE, 0.15, { from: 1.6, shake: 4, until: T_HAN - 0.1 });
-BW.date("SUMMER 1863", T_SUM + 0.6); SFX("tick", T_SUM + 0.7);
+// fix r1 (critic A): the plaque's own year / day lines (was one overflowing line "SUMMER 1863")
+BW.date("SUMMER 1863", T_SUM + 0.6, null, true, { month: "1863", day: "Summer", note: "x" }); SFX("tick", T_SUM + 0.7);
 BW.date("1 JULY 1863", T_1ST + 0.5); SFX("tick", T_1ST + 0.6);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "Hancock commanded the Second Corps, about eleven thousand men": three blue boxes on the Taneytown road (marching up from Taneytown) + his banner
@@ -79,8 +81,9 @@ const RD0 = { h1: [640, 520], h2: [628, 610], h3: [650, 700], e1: [900, 330], e2
 Object.entries(RD0).forEach(([id, p], i) => UNIT(id, "british", p, "infantry", { ech: "XX", t: T_LEE + 0.05 + i * 0.1 }));
 const LEE = BANNER("lee", "Robert E. Lee", "gb", "h2", T_LEE + 0.2, { side: "sw" });
 // "struck": the red boxes close in (end >= 0.35 s before the first volley)
-const RD1 = { h1: [770, 532], h2: [762, 612], h3: [786, 692], e1: [948, 410], e2: [1100, 396], e3: [1214, 420] };
-Object.entries(RD1).forEach(([id, p], i) => march(id, [RD0[id], p], T_STRUCK + 0.2 + i * 0.08, V1 - 0.4 - (T_STRUCK + 0.2 + i * 0.08), { trail: true, dustSize: 18, dustOp: 0.45 }));
+// fix r1: each red box closes to ~42-47 map px (~80 screen px at x1.8) square in front of its blue box, so the volley reads as one band
+const RD1 = { h1: [800, 536], h2: [794, 612], h3: [818, 690], e1: [1002, 432], e2: [1094, 420], e3: [1180, 442] };
+Object.entries(RD1).forEach(([id, p], i) => march(id, [RD0[id], p], T_STRUCK + 0.2 + i * 0.08, V1 - 0.4 - (T_STRUCK + 0.2 + i * 0.08), { trail: false, dustSize: 18, dustOp: 0.45 }));
 // red volleys in the pause after "and broke them.": the blue lines are hit and fall back through the town onto the hill
 VFRONT([RD1.h1, RD1.h2, RD1.h3], [840, 612], V1, { seed: 211, shake: ["i1", "i2", "i3"] });
 VFRONT([RD1.e1, RD1.e2, RD1.e3], [1092, 470], V2, { seed: 212, shake: ["x1", "x2", "x3"] });
@@ -103,9 +106,16 @@ tl.to(RING, { autoAlpha: 0, duration: 0.5 }, T_IF + 2.6);
 PULSE(LEE.firstElementChild, T_IF + 0.4, 1.1);
 // "before the rest of the Union army arrived": the Second Corps marches north up the Taneytown road toward the hill
 const IIN = { c1: [1102, 1040], c2: [1096, 1104], c3: [1092, 1168] };
-Object.entries(IIN).forEach(([id, p], i) => march(id, [II[id], p], T_REST - 0.1 + i * 0.1, 2.5, { trail: true, dustSize: 16, dustOp: 0.45 }));
-// (under the photo, from "In other words,"): the focus light on the hill, the camera eases in (= m2b frame 0)
+Object.entries(IIN).forEach(([id, p], i) => march(id, [II[id], p], T_REST - 0.1 + i * 0.1, 2.5, { trail: false, dustSize: 16, dustOp: 0.45 }));
+// (from "In other words," - r2: on the map, the photo ends at "arrived."): the focus light on the hill, the camera eases in (= m2b frame 0)
 focus([1090, 768], 120, T_OW + 0.1, END);
+// r2 fix (critic B r2 N2): the insert now ends at "arrived." -> "Cemetery Hill" is spoken on the map: the gold ring comes back and the carved label
+// lands on its word ("whoever held Cemetery Hill by nightfall")
+{ const T_CH = at(P, "Cemetery Hill");
+  tl.fromTo(RING, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_CH - 0.05);
+  tl.fromTo(RING.firstElementChild, { scale: 0.6 }, { scale: 1, duration: 0.5, ease: "back.out(2)", immediateRender: false }, T_CH - 0.05);
+  tl.to(RING, { autoAlpha: 0, duration: 0.5 }, T_CH + 3.2);
+  PLACE_LABEL("Cemetery Hill", [1097, 753], T_CH + 0.05, { dx: 0, dy: 112, size: 30 }); }
 // THE ARMIES (after both sides are on the map); stays to the cut (m2b opens with it up)
 BW.legend(T_LEE + 1.4, END + 1, [{ name: "Union", sub: "Meade's army", color: "#2c57b7" }, { name: "Confederates", sub: "Lee's army", color: "#bc2528" }]);
 if (GD.var.audit) LABEL_AUDIT([3, 7, 10, 13, 16, 18.5], { show: true });

@@ -66,7 +66,7 @@ const EW = { e1: [1548, 600], e2: [1556, 632], e3: [1564, 664], e4: [1572, 696] 
 const ES = { e1: [CREST.h1[0] + NV[0] * 32, CREST.h1[1] + NV[1] * 32], e2: [CREST.h2[0] + NV[0] * 32, CREST.h2[1] + NV[1] * 32],
   e3: [CREST.h3[0] + NV[0] * 32, CREST.h3[1] + NV[1] * 32], e4: [CREST.h4[0] + NV[0] * 32, CREST.h4[1] + NV[1] * 32] };
 // the pocket-watch plaque already showing a time at frame 0 (as the scene before ends)
-const CLOCK0 = (hands) => { BW.time(0, { hands, header: "5 MAY 1862" }); const pc = [...BW.O.root.querySelectorAll(".pclock")].pop(); [pc, pc.previousElementSibling].forEach(NOW0); };
+const CLOCK0 = (hands) => { BW.time(0, { hands, header: "5 MAY 1862" }); const pc = [...BW.O.root.querySelectorAll(".pclock")].pop(); let w = [...BW.O.root.querySelectorAll(".hh")].pop(); while (w && w.parentElement !== pc.parentElement) w = w.parentElement; [pc, w].filter(Boolean).forEach(NOW0); };   // r2 fix (critic A r2): the watch itself (as m2e), not the date plate before it
 const ARMIES = [{ name: "Union", sub: "Hancock's men", color: "#2c57b7" }, { name: "Confederates", sub: "the rearguard", color: "#bc2528" }];
 // ---- end WBURG COMMON ----
 {
@@ -79,7 +79,7 @@ const T_OVER = at(P, "It was over"), T_23 = at(P, "twenty-three minutes"), T_HL 
 const T_YEAR = at(Q, "A year later");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.06, light: "morning", lightK: 0.85 });
-LIGHT("night", T_NIGHT + 0.05, 2.2);   // "That night" (start value above: the rain light as m1e ends)
+LIGHT("dusk", T_NIGHT + 0.05, 2.2, 0.5);   // "That night": a dusk grade (r1 critic A: the night ramp snapped the units black; Stuart m1d fix)
 const C0 = [1680, 575, 2.9], CW = [1600, 700, 1.6];   // C0 = m1e's last framing
 camera([[0, ...C0], [T_OVER + 0.3, 1682, 575, 2.9], [T_NIGHT - 0.2, 1680, 585, 2.6, "sine.inOut"], [T_ABAN + 1.4, ...CW, "power2.inOut"], [T_SUP, ...CW],
   [T_RULE + 0.4, 1640, 660, 1.75, "sine.inOut"], [END, 1645, 640, 1.78, "sine.inOut"]]);
@@ -122,7 +122,7 @@ arw({ pts: [[1716, 566], [1650, 610], [1585, 668], [1530, 735], [1490, 790]], si
 // "and the papers had a new name for him: Hancock the Superb": a newspaper headline card; his banner pulses
 const NEWS = scr0(`<div style="padding:16px 52px 20px;background:linear-gradient(#efe7d3,#ddd1b3);border:1.5px solid #5d5236;box-shadow:0 22px 44px rgba(0,0,0,.55);text-align:center;transform:rotate(-1deg)">
   <div style="border-top:2px solid #2a2418;border-bottom:1px solid #2a2418;padding:4px 0 6px;font-family:Georgia,serif;font-size:58px;font-weight:700;color:#1d1810;letter-spacing:.04em">HANCOCK THE SUPERB</div></div>`,
-  "left:0;right:0;top:160px;display:flex;justify-content:center;");
+  "left:0;right:0;top:56px;display:flex;justify-content:center;");   // fix r1 (critic A): up at the top edge, clear of Hancock's banner (its top ~y 275)
 tl.fromTo(NEWS, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, T_SUP + 0.05);
 tl.to(NEWS, { autoAlpha: 0, duration: 0.35 }, T_RULE - 0.15); SFX("tick", T_SUP + 0.1);
 PULSE(HB.firstElementChild, T_SUP + 0.3, 1.14);

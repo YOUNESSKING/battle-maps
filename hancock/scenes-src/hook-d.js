@@ -77,12 +77,13 @@ const MP = [1074, 1182];
 BANNER("meade", "George Meade", "us", MP, W_.meade + 0.05, { side: "left", pop: 1.3, bright: 1.1, until: W_.ahead - 0.15 });   // gone as the rider sets off from his edge
 SFX("hit", W_.meade + 0.1);
 arw({ pts: [[1096, 1112], [1096, 1150], [1096, 1190]], side: "carth", t: W_.miles + 0.05, dur: 0.7, width: 9, until: W_.ahead + 0.1 });
-wstampL("MILES AWAY", 1215, 1150, W_.miles + 0.05, W_.ahead - 0.2, null, 36);
+wstampL("MILES AWAY", 1225, 1150, W_.miles + 0.05, W_.ahead - 0.2, null, 54);   // fix r1 (critic B 9): 1.5x for phone readability
 // "So he sent one general ahead": a blue rider with the "?" banner rides north up the Taneytown Road to the hill
-const RIDE = [[1084, 1110], [1080, 1100], [1078, 1040], [1080, 990], [1083, 930], [1086, 870], [1090, 832]], CLIMB = [[1090, 832], [1093, 800], [1097, 772]];
+// fix r1 (critic B 3): the rider waits lower on the road and makes his last approach ON "rode up the hill" (17.6 -> 19.0), so 48-50 s moves
+const RIDE = [[1084, 1110], [1080, 1100], [1078, 1040], [1080, 990], [1083, 930], [1085, 900]], CLIMB = [[1085, 900], [1086, 870], [1090, 832], [1093, 800], [1097, 772]];
 UNITF("rider", "allies", RIDE[0], "cavalry", { ech: "", t: W_.ahead + 0.2, fade: 0.3 });
 march("rider", RIDE, W_.ahead + 0.4, W_.senior - W_.ahead - 0.2, { ...DUST, dustSize: 6 });
-march("rider", CLIMB, 17.9, W_.uphill - 17.9, { ...DUST, dustSize: 6 });
+march("rider", CLIMB, W_.rode + 0.07, 19.0 - W_.rode - 0.07, { ...DUST, dustSize: 6 });
 BANNER("hancock", "Winfield Scott Hancock", "us", "rider", W_.ahead + 0.25, { myst: END + 60, mystName: "?", side: [-70, 200], pop: 1.3, bright: 1.12 });   // fix1: stake below-left, clear of the line on the hill
 SFX("hit", W_.ahead + 0.3);
 // "the troops on the field": the blue boxes on the hill pulse; "a more senior general": a gold ring on the reserve box
@@ -93,16 +94,17 @@ const RING = (id, t, hold = 1.0) => { const blk = B.units[id].el.querySelector("
 ["b0", "b1", "b2", "b3", "v0"].forEach((id, i) => RING(id, W_.troops + 0.05 * i, 0.8));
 RING("v0", W_.senior + 0.05, 1.3);
 // hook-3b: "rode up the hill" (the rider arrives: hit); "rallied the broken regiments": the loose boxes step into one line, one by one
-SFX("hit", W_.uphill + 0.05);
-Object.keys(BLL).forEach((id, i) => march(id, [BLS[id], BLL[id]], W_.rally + 0.05 + 0.25 * i, 0.55, { ...DUST, dustOp: 0.3 }));
+SFX("hit", 19.05);
+// fix r1 (critic B 3): one by one on "rallied the broken regiments" (19.51-20.75), each box flashes a gold ring as it takes its place in the line
+Object.keys(BLL).forEach((id, i) => { const t0 = W_.rally + 0.05 + 0.3 * i; march(id, [BLS[id], BLL[id]], t0, 0.5, { ...DUST, dustOp: 0.35 }); RING(id, t0 + 0.45, 0.45); });
 // "looked at the ground": the fish-hook he saw (Culp's Hill, Cemetery Hill, Cemetery Ridge, the Round Tops) traced in ink
 goldTrace([[1232, 850], [1214, 806], [1192, 778], [1160, 752], [1118, 742], [1080, 752], [1058, 790], [1044, 840], [1028, 888], [1021, 960], [1020, 1040], [1022, 1130], [1026, 1215]], W_.looked + 0.25, END + 1, 2.0);
-// "fight here": the parchment note card (his 5:25 pm dispatch: "... if not, we can fight here")
+// "fight here": the parchment note card (fix r1: held to ~0.3 s before the cut) (his 5:25 pm dispatch: "... if not, we can fight here")
 { const el = scr(`<div style="box-sizing:border-box;min-width:560px;padding:18px 34px 16px;background:linear-gradient(170deg,#E9E1C8,#D2C6A3);border:1.5px solid #4E4532;border-radius:3px;box-shadow:inset 0 0 0 4px #DED5BA,inset 0 0 0 5px #7D7158,0 12px 28px rgba(0,0,0,.5);text-align:center;color:#1E180E">
     <div style="font-family:'GM Cinzel',serif;font-weight:700;font-size:22px;letter-spacing:.32em;color:#5D5640">TO MEADE</div>
     <div class="q" style="font-family:'GM Cinzel',serif;font-weight:700;font-size:54px;letter-spacing:.06em;line-height:1.15;margin-top:4px">COULD FIGHT HERE</div></div>`,
     "left:0;right:0;bottom:120px;display:flex;justify-content:center;transform-origin:50% 50%;", W_.meade2, null, { autoAlpha: 0 });
-  slam(el, W_.meade2, { from: 1.3, shake: false, until: END - 0.4 }); const q = el.querySelector(".q"); gsap.set(q, { autoAlpha: 0 });
+  slam(el, W_.meade2, { from: 1.3, shake: false, until: END - 0.3 }); const q = el.querySelector(".q"); gsap.set(q, { autoAlpha: 0 });
   tl.fromTo(q, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, W_.could); }
 // ---------------------------------------------------------------------------------------------------------------------------------
 // camera: the town + the hill; south to Meade; up the road with the rider; the hill; pulled back over the whole fish-hook

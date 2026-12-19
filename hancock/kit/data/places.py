@@ -401,7 +401,17 @@ B_TROST = L("gburg/trostle_lane", [(39.8043, -77.2480), TROSTLE, (39.8022, -77.2
 B_GRANITE = L("gburg/granite_schoolhouse_lane", [(39.8047, -77.2301), (39.8071, -77.2167)]); B_GRANITE[0] = NEAR(B_TANEY, B_GRANITE[0]); B_GRANITE = B_GRANITE + [NEAR(B_BALT, B_GRANITE[-1])]
 B_RR = L("gburg/rr_gettysburg", [DEPOT, (39.8350, -77.2200), (39.8600, -77.1000)])
 B_GRADE = L("gburg/rr_grade_west", [DEPOT, (39.8418, -77.2556)])
-WOODS_GB = [L(k) for k, v in _G.get("lines", {}).items() if k.startswith("gburg/woods_")] + [(*BRT, 380), (39.7905, -77.2328, 160)]   # + Big Round Top (all wooded in 1863) + Little Round Top's E slope (its W face was cleared)
+# r2 (critic A fix 3): ONLY the real 1863 woodlots the story needs (the rest of the OSM park woods were left out: modern regrowth / off-stage):
+#   Seminary Ridge (McMillan + Spangler's / Pitzer's woods, Warfield Ridge woods), Ziegler's Grove, the copse of trees at the Angle (small),
+#   the Rose woods + the Wheatfield / Stony Hill woods, Culp's Hill (the OSM polygon clipped to the hill W of Rock Creek, summit -> Spangler's Spring),
+#   Big Round Top (all wooded) + Little Round Top's E slope. The Pickett's Charge field between the ridges stays open (only the grove + the copse, on the crest).
+_WK = lambda *ids: [L("gburg/woods_" + i) for i in ids if L("gburg/woods_" + i)]
+CULPS_CLIP = [(39.8232, -77.2252), (39.8236, -77.2190), (39.8178, -77.2160), (39.8128, -77.2158), (39.8122, -77.2196), (39.8170, -77.2246)]   # Culp's Hill W of Rock Creek
+WOODS_GB = (_WK("299875961", "299883497", "299872684", "795888904", "795888901")                       # Seminary Ridge: Spangler's / Pitzer's, McMillan, Warfield Ridge
+            + _WK("299869581", "299869632", "299869631")                                                   # Rose woods, Stony Hill, the Wheatfield woods
+            + [{"and": [w, CULPS_CLIP]} for w in _WK("299881139", "299888560")]                            # Culp's Hill (clipped W of Rock Creek)
+            + [(*ZIEG, 85), (*COPSE2, 52)]                                                                 # Ziegler's Grove, the copse of trees (small)
+            + [(*BRT, 380), (39.7905, -77.2328, 160)])   # Big Round Top (all wooded in 1863) + Little Round Top's E slope (its W face was cleared)
 
 # ================================================================ Hancock #26: Williamsburg, 5 May 1862 (wburg z14)
 WB = lambda k, d: G("wburg/" + k, d)
@@ -430,8 +440,12 @@ MAPS_HC = {
         s=1.6, ferry_scale=2.2, label_k=1.0, relief_ex=4.0,
         water=dict(blur=6.0, pier=4, chan=4, island=3000, lake=40000, nosea=True),
         nhd=["Rock Creek", "Marsh Creek", "Willoughby Run", "Plum Run", "White Run", "Stevens Run", "Rose Run", "Pitzer Run", "Guinn Run"],
-        rivers=[(n, w, (39.70, 39.95, -77.40, -77.05)) for n, w in (("Rock Creek", 3.0), ("Marsh Creek", 3.0), ("Willoughby Run", 2.0), ("Plum Run", 1.6), ("White Run", 1.6),
-                                                                    ("Stevens Run", 1.4), ("Rose Run", 1.3), ("Pitzer Run", 1.3), ("Guinn Run", 1.3))],
+        rivers=[(n, w, (39.70, 39.95, -77.40, -77.05)) for n, w in (("Rock Creek", 3.0), ("Marsh Creek", 3.0), ("Willoughby Run", 2.0), ("White Run", 1.6),
+                                                                    ("Rose Run", 1.3), ("Pitzer Run", 1.3), ("Guinn Run", 1.3))]
+               # r2 (critic A fix 9): no water in front of the wall at the Angle. Plum Run (the 1st Minnesota's run) ends just N of the 1st Minnesota
+               # point (its upper swale toward the Codori farm was a dry draw, not a stream); the E Plum Run (near Benner's Hill) is kept whole;
+               # Stevens Run is cut N of 39.8215 (its headwater swale in the charge field is gone; the run through the town stays).
+               + [("Plum Run", 1.6, (39.70, 39.8062, -77.40, -77.05)), ("Plum Run", 1.6, (39.812, 39.95, -77.215, -77.05)), ("Stevens Run", 1.4, (39.8215, 39.95, -77.40, -77.05))],
         creeks=0, swamp=None,
         towns={"gettysburg": ("Gettysburg", *GBTOWN, 150, True, "E", 1786)},
         roads=[("baltpike", B_BALT), ("emmits", B_EMMIT), ("taney", B_TANEY), ("fairfield", B_FAIRF), ("chamb", B_CHAMB), ("mumm", B_MUMM), ("carlisle", B_CARL),

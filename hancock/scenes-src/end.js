@@ -6,6 +6,7 @@
 //   "Gettysburg" at the top (town 1597,150: kept above the frame).
 // The script names no question here (no E.final card: its "WHICH WAS HIS GREATEST MOVE?" / "1, 2 OR 3?" would be unspoken text); the end card is
 //   the method recap (THE HANCOCK METHOD: TAKE WHAT THEY LEAVE · BUY THE MINUTES · STAND WHERE IT HITS) + NEXT · JAMES LONGSTREET on its words.
+// r2: the CTA was re-voiced (see W_ below); the old voice notes that follow are superseded for the last sentence.
 // Voice (voice.wav silences, scene s = film s - 689.04): "Three moves." 0.00-0.93 | "At Williamsburg, he took what the enemy left him." 1.36-3.86
 //   ("took what the enemy left him" ~2.4) | "On the second day at Gettysburg, he bought five minutes with one regiment." 4.52-8.55 ("bought five
 //   minutes" ~6.6) | "And on the third, he stood where the blow landed." 9.08-11.67 ("stood where the blow landed" ~10.35) | "If you want to see
@@ -19,8 +20,10 @@
 {
 const P = "end";
 const _p = [at(P, "Three moves"), at(P, "took what the enemy left him"), at(P, "bought five minutes"), at(P, "stood where the blow landed"),
-  at(P, "Pickett's Charge from the other side"), at(P, "James Longstreet")];
-const W_ = { three: 0.05, took: 2.4, bought: 6.6, stood: 10.35, pick: 13.1, other: 14.2, long: 16.7 };
+  at(P, "argued against Pickett's Charge"), at(P, "James Longstreet")];
+// r2 (re-voice "If you want to meet the general who, by his own account, argued against Pickett's Charge, watch our film on James Longstreet
+// next."): word times from voice.wav (silences + a word-level check): "argued" ~15.3, "Pickett's Charge" ~16.1, "James Longstreet" ~18.7
+const W_ = { three: 0.05, took: 2.4, bought: 6.6, stood: 10.35, pick: 15.35, long: 18.75 };
 LIVING({ clouds: 0.08, light: "dusk", lightK: 0.35 });
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");
@@ -43,7 +46,7 @@ GG.METHOD = ["TAKE WHAT THEY LEAVE", "BUY THE MINUTES", "STAND WHERE IT HITS"]; 
 Object.keys(UL).forEach((id, i) => PULSE(BLK(id), W_.took + 0.2 + 0.05 * i, 1.12));
 PULSE(BLK("u4"), W_.bought + 0.2, 1.3);
 PULSE(BLK("u2"), W_.stood + 0.2, 1.3); PULSE(HB.firstElementChild, W_.stood + 0.3, 1.12);
-// "Pickett's Charge from the other side": a red line forms on Seminary Ridge; "James Longstreet": his banner (red) + the next-film card
+// "argued against Pickett's Charge": a red line forms on Seminary Ridge; "James Longstreet": his banner (red) + the next-film card
 const RL = { r0: [1215, 455], r1: [1188, 548], r2: [1160, 645], r3: [1140, 735], r4: [1095, 805], r5: [1050, 875] };
 Object.entries(RL).forEach(([id, p], i) => { UNIT(id, "british", [p[0] - 30, p[1]], "infantry", { ech: "XX", t: W_.pick + 0.05 + 0.08 * i });
   B.move(id, W_.pick + 0.4 + 0.08 * i, 1.6, p[0], p[1]); });
@@ -54,5 +57,5 @@ BW.legend(W_.pick + 0.3, END + 1, [{ name: "Union", sub: "Hancock", color: "#2c5
   el.innerHTML = `<div style="text-align:center;font-family:Oswald;font-weight:700;padding:14px 56px 18px;background:rgba(18,16,12,0.95);border-top:6px solid #c9b48a;box-shadow:0 20px 44px rgba(0,0,0,.55)">
     <div style="font-size:24px;letter-spacing:0.36em;color:#c9b48a">NEXT</div><div style="font-size:72px;letter-spacing:0.08em;line-height:1.08;color:#f7f3ea">JAMES LONGSTREET</div></div>`;
   SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 });
-  tl.fromTo(el, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, W_.long); tl.to(el, { autoAlpha: 0, duration: 0.5 }, END - 1.5); SFX("tick", W_.long + 0.1); }
+  tl.fromTo(el, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, W_.long); tl.to(el, { autoAlpha: 0, duration: 0.5 }, END - 1.0); SFX("tick", W_.long + 0.1); }
 }

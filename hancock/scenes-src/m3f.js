@@ -29,15 +29,16 @@ camera([[0, ...C0], [T_OVER + 0.3, 1448, 705, 2.08], [T_HALF + 0.6, 1360, 690, 1
 // ---------------------------------------------------------------------------------------------------------------------------------
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 const PULSE = (el, t, k = 1.2, b = 1) => tl.fromTo(el, { scale: b }, { scale: b * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
+const HIT0 = (id, o) => { BW.hit(id, 0, o); const blk = B.units[id].el.querySelector(".blk"), fl = blk.parentElement.lastElementChild;   // r2: a unit already hit
+  if (fl !== blk) { tl.getTweensOf(fl).forEach((tw) => tw.kill()); gsap.set(fl, { opacity: 0 }); }                                          // in the previous scene:
+  tl.getTweensOf(blk).filter((tw) => tw.startTime() < 0.6).forEach((tw) => { tw.startTime(0); tw.duration(0.001); }); };                  // its state at frame 0, no flash
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 const TRACE = (pts, o = {}) => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
   p.setAttribute("d", "M" + pts.map((q) => q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" L")); p.__w = o.w || 3.4;
   Object.entries({ fill: "none", stroke: o.col, "stroke-width": (o.w || 3.4) / 1.2, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: o.op ?? 0.75 }).forEach(([k, v]) => p.setAttribute(k, v));
   OVL.appendChild(p); INKS.push(p); return p; };
-// plaque (the watch at 1:00 from m3b; 4 JULY 1863 on "The next day"), THE ARMIES (out for the ledger, the note and the method card)
-BW.time(0, { hands: "13:00", header: "3 JULY 1863" });
-{ const pc = BW.O.root.querySelector(".pclock"); let w = BW.O.root.querySelector(".hh"); while (w && w.parentElement !== pc.parentElement) w = w.parentElement;
-  [pc, w].filter(Boolean).forEach((el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, y: 0 }); }); }
+// plaque (r2: 3 JULY 1863 date only, as m3c leaves it; 4 JULY 1863 on "The next day"), THE ARMIES (out for the ledger, the note and the method card)
+BW.dateNow("3 JULY 1863");   // r2: date only (m3c dropped the 1:00 time on "Then the guns stopped")
 BW.date("4 JULY 1863", T_NEXT + 0.3); SFX("tick", T_NEXT + 0.4);
 const ARMIES = [{ name: "Union", sub: "Hancock's corps", color: "#2c57b7" }, { name: "Confederates", sub: "Lee's army", color: "#bc2528" }];
 BW.legend(0, 0.1, ARMIES); { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }
@@ -51,28 +52,28 @@ const OFF = (pts, d) => pts.map((q, i) => { const a = pts[Math.max(0, i - 1)], b
 const BU = { h1: [1534, 590, "X"], h2: [1528, 668, "X"], g1: [1530, 732, "XX"], g2: [1502, 752, "X"], vt: [1426, 840, "X"], s2: [1498, 960, "X"], s3: [1500, 1050, "X"],
   xi1: [1590, 425, "XX"], xi2: [1700, 425, "XX"], c1: [1833, 483, "XX"], c2: [1886, 590, "XX"], so1: [1470, 1170, "XX"], so2: [1440, 1210, "XX"] };
 Object.entries(BU).forEach(([id, [x, y, e]]) => UNIT(id, "allies", [x, y], "infantry", { ech: e }));
-BW.hit("g1", 0, { loss: 0.06, until: END + 1 }); BW.hit("h2", 0, { loss: 0.06, until: END + 1 });
+HIT0("g1", { loss: 0.06, until: END + 1 }); HIT0("h2", { loss: 0.06, until: END + 1 });
 UNIT("s1", "allies", [1486, 890], "infantry", { ech: "II" }); gsap.set(BLK("s1"), { scale: 0.85 });
-BW.hit("s1", 0, { from: [1386, 942], at: [1486, 890], loss: 0.28, marks: 0, until: END + 1 });
+HIT0("s1", { from: [1386, 942], at: [1486, 890], loss: 0.28, marks: 0, until: END + 1 });
 const UG = { cg: [1484, 676], ug1: [1590, 668], ug2: [1585, 800], ug3: [1575, 930] };
 Object.entries(UG).forEach(([id, p]) => UNIT(id, "allies", p, "artillery", { ech: "" }));
 const HQ = [1494, 846];
-UNIT("hq", "allies", HQ, "cavalry", { ech: "" }); BW.hit("hq", 0, { loss: 0.05, until: END + 1 });
+UNIT("hq", "allies", HQ, "cavalry", { ech: "" }); HIT0("hq", { loss: 0.05, until: END + 1 });
 const HAN = BANNER("hancock", "Winfield Scott Hancock", "us", "hq", 0, { side: "east" });
 gsap.set(HAN.firstElementChild, { rotation: 58, transformOrigin: "50% 100%", opacity: 0.85 });
 // the captured Virginians at the guns (grey), Armistead's banner greyed on the ground
 UNIT("armistead", "british", [1468, 712], "infantry", { ech: "" }); gsap.set(BLK("armistead"), { scale: 0.8 });
-BW.hit("armistead", 0, { loss: 0.15, shaken: true, until: END + 1 }); BW.captured("armistead", 0, 0.01);
+HIT0("armistead", { loss: 0.15, shaken: true, until: END + 1 }); BW.captured("armistead", 0, 0.01);
 const ARMB = BANNER("armistead", "Lewis Armistead", "gb", "armistead", 0, { side: "sw", until: T_OVER + 1.2 });
 gsap.set(ARMB.firstElementChild, { rotation: -32, transformOrigin: "0% 100%", opacity: 0.6, filter: "grayscale(1) brightness(0.85)" });
 const C = { t1: [1402, 590], p3: [1428, 644], t2: [1376, 644], garnett: [1408, 740], kemper: [1404, 790] };
 const ECH = { p3: "XX", t1: "X", t2: "X", garnett: "", kemper: "" };
 Object.entries(C).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: ECH[id] }));
-[["p3", 0.2], ["garnett", 0.2], ["kemper", 0.2], ["t1", 0.12], ["t2", 0.08]].forEach(([id, k]) => BW.hit(id, 0, { loss: k, shaken: true, until: END + 1 }));
+[["p3", 0.2], ["garnett", 0.2], ["kemper", 0.2], ["t1", 0.12], ["t2", 0.08]].forEach(([id, k]) => HIT0(id, { loss: k, shaken: true, until: END + 1 }));
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "Pickett's Charge was over in less than an hour": the red boxes fall back across the fields; the ledger, each row on its words
 const BK = { t1: [1190, 500], p3: [1210, 580], t2: [1160, 620], garnett: [1190, 720], kemper: [1180, 800] };
-Object.entries(BK).forEach(([id, p], i) => march(id, [C[id], p], T_OVER + 0.2 + i * 0.12, T_KWC + 0.6 - T_OVER, { trail: true, dust: false }));
+Object.entries(BK).forEach(([id, p], i) => march(id, [C[id], p], T_OVER + 0.2 + i * 0.12, T_KWC + 0.6 - T_OVER, { trail: false, dust: true, dustSize: 12, dustOp: 0.4 }));
 BW.O.ledger.show(T_OVER + 0.3, { title: "PICKETT'S CHARGE", sub: "3 July 1863 · killed, wounded or captured" });
 BW.rowParts("red", [["under an hour", T_HOUR + 0.3]]);
 BW.rowParts("red", [["about half lost", T_HALF + 0.3]]);

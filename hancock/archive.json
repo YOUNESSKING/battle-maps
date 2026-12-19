@@ -1,7 +1,7 @@
 {
  "5": [
   {
-   "photo": "assets/media/headline_peninsula.jpg",
+   "photo": "assets/media/headline_friends1861.jpg",
    "move": "in",
    "focus": [
     0.5,
@@ -14,12 +14,16 @@
    "move": "in",
    "focus": [
     0.5,
-    0.3
+    0.27
    ],
    "dur": 6.0,
    "depth": true,
    "frame": true,
-   "label": "WINFIELD SCOTT HANCOCK \u00b7 PHOTOGRAPH, 1860s"
+   "label": "WINFIELD SCOTT HANCOCK · PHOTOGRAPH, 1860s",
+   "start": [
+    0.5,
+    0.28
+   ]
   },
   {
    "photo": "assets/media/arch_los_angeles.jpg",
@@ -28,22 +32,26 @@
     0.5,
     0.5
    ],
-   "dur": 10.2,
+   "dur": 7.4,
    "depth": true,
    "frame": true,
-   "label": "LOS ANGELES \u00b7 LITHOGRAPH, 1857"
+   "label": "LOS ANGELES · LITHOGRAPH, 1857"
   },
   {
    "photo": "assets/media/arch_armistead.jpg",
    "move": "in",
    "focus": [
     0.5,
-    0.3
+    0.28
    ],
-   "dur": 6.59,
+   "dur": 9.39,
    "depth": true,
    "frame": true,
-   "label": "LEWIS A. ARMISTEAD \u00b7 PHOTOGRAPH"
+   "label": "LEWIS A. ARMISTEAD · PHOTOGRAPH",
+   "start": [
+    0.5,
+    0.26
+   ]
   }
  ]
 }

@@ -1,0 +1,12 @@
+not locked (superseded / open): superseded: SUPERSEDED in v2 (not for films): the r13g dive / r13 engine + sprite clouds, --paint (r16), --cloud3d (r17), the r15-only smoke (--smoke-r15); kept in unhashed 'pending' regions for the reference test scenes; soldiers_vs_boxes: open owner decision for the 3D films (v14 soldiers vs the professional boxes); Style W uses unit boxes, not affected
+LOOK LOCK OK (v2: r22, owner 2026-11-30 (clouds + opening dive approved))
+dark-frame detector: 11 / 21911 frames with > 15 % of the centre at (26,20,16): [(8819, 0.257), (8820, 0.29), (14456, 0.163), (14457, 0.336), (14458, 0.254), (14612, 0.321), (19474, 0.204), (19475, 0.405), (20795, 0.385), (20796, 0.544), (21225, 0.286)]
+flash sync: 161 / 167 shot frames with their flash on the frame (41 isolated / ripple-first checked for no early flash)
+MP4 FAIL: 11 dark (compositor) frames, first [(8819, 0.257), (8820, 0.29), (14456, 0.163), (14457, 0.336), (14458, 0.254)]: re-render those windows (fewer workers)
+MP4 FAIL: flash sync: frame 12139 (m2d cannon) new warm px [2906] (frame before [89])
+MP4 FAIL: flash sync: frame 15897 (m3b cannon) new warm px [2976] (frame before [34])
+MP4 FAIL: flash sync: frame 16000 (m3b cannon) new warm px [3104] (frame before [45])
+MP4 FAIL: flash sync: frame 16315 (m3b cannon) new warm px [3128] (frame before [33])
+MP4 FAIL: flash sync: frame 16351 (m3b cannon) new warm px [3391] (frame before [57])
+MP4 FAIL: flash sync: frame 16356 (m3b cannon) new warm px [3368] (frame before [28])
+render checks: FAIL

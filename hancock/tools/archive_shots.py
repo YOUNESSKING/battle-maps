@@ -57,7 +57,7 @@ def cover(img, W, H, scale=1.0):
     return img.resize((max(1, int(img.width * k)), max(1, int(img.height * k))), Image.LANCZOS)
 
 
-def boxes(move, focus, iw, ih, W, H):
+def boxes(move, focus, iw, ih, W, H, start=(0.5, 0.5)):
     """start/end crop boxes (x0, y0, w, h) in source pixels for a camera move"""
     ar = W / H
     w_full = min(iw, ih * ar); h_full = w_full / ar
@@ -66,8 +66,9 @@ def boxes(move, focus, iw, ih, W, H):
         w, h = w_full / zoom, h_full / zoom
         x0 = min(max(cx * iw - w / 2, 0), iw - w); y0 = min(max(cy * ih - h / 2, 0), ih - h)
         return np.array([x0, y0, w, h], float)
-    if move == "in":  return box(1.0, 0.5, 0.5), box(1.22, fx, fy)
-    if move == "out": return box(1.22, fx, fy), box(1.0, 0.5, 0.5)
+    sx, sy = start   # hc r2: optional "start" (default centre = unchanged) so a tall portrait can open on the face, not the chest
+    if move == "in":  return box(1.0, sx, sy), box(1.22, fx, fy)
+    if move == "out": return box(1.22, fx, fy), box(1.0, sx, sy)
     pan = {"left": (0.62, 0.38, 0.5, 0.5), "right": (0.38, 0.62, 0.5, 0.5), "up": (0.5, 0.5, 0.62, 0.38), "down": (0.5, 0.5, 0.38, 0.62)}[move]
     return box(1.14, pan[0], pan[2]), box(1.14, pan[1], pan[3])
 
@@ -120,7 +121,7 @@ def photo_shot(sh, dur, out, W, H, enc):
     if src.width < W * 1.25:  # upscale small photos once so sub-pixel crops stay smooth
         src = src.resize((int(src.width * W * 1.25 / src.width), int(src.height * W * 1.25 / src.width)), Image.LANCZOS)
     move, focus = sh.get("move", "in"), sh.get("focus", [0.5, 0.42])
-    b0, b1 = boxes(move, focus, src.width, src.height, W, H)
+    b0, b1 = boxes(move, focus, src.width, src.height, W, H, sh.get("start", (0.5, 0.5)))
     fg = None
     if sh.get("parallax"):
         cut = sh["photo"].rsplit(".", 1)[0] + "_cut.png"

@@ -19,19 +19,21 @@
 //   of it under Hancock's banner, a blue arrow into the apex; "the Mule Shoe": stamp; "at dawn": a morning light; "in the fog" (no fog drawn: only the
 //   words): the blue boxes storm in; "three thousand prisoners": the red box captured + card 3,000 PRISONERS, + 2 GENERALS on its words; "eighteen
 //   eighty": 1880, units gone, the banner alone near Washington; "ran for president": stamp; "lost to James Garfield": stamp; "eighteen eighty-six":
-//   1886, the banner lowers; "Ulysses Grant wrote": Grant's words as the centred quote over the darkened map.
+//   1886, the banner lowers; "Ulysses Grant wrote": the banner rises again; "never mentioned": Grant's words (exactly as voiced, the Memoirs
+//   wording) as the centred quote, two lines ~42 px, over the darkened map while the camera pushes in on the banner (r2).
 {
 const P = "e-1";
 const _p = [at(P, "The wound kept Hancock"), at(P, "eighteen sixty-four"), at(P, "at Spotsylvania"), at(P, "his corps stormed"), at(P, "the Mule Shoe"),
   at(P, "three thousand prisoners"), at(P, "two generals"), at(P, "In eighteen eighty,"), at(P, "he ran for president"), at(P, "lost to James Garfield"),
-  at(P, "eighteen eighty-six"), at(P, "Ulysses Grant wrote")];
+  at(P, "eighteen eighty-six"), at(P, "Ulysses Grant wrote"), at(P, "never mentioned as having committed in battle a blunder")];
 const W_ = { wound: 0.0, d64: 3.75, spot: 5.07, storm: 7.2, mule: 9.5, dawn: 10.3, fog: 11.16, pris: 13.1, gens: 14.6, d80: 15.78, pres: 17.04, garf: 18.7,
-  marg: 21.2, d86: 25.7, grant: 27.38 };
+  marg: 21.2, d86: 25.7, grant: 27.38, never: 30.1 };   // r2: "never mentioned" ~30.1 (re-voiced Grant line, word-level check)
 LIVING({ clouds: 0.08 });
 const DUST = { trail: false, dustSize: 6, dustOp: 0.35 };
 const MS = [1404, 934];
 camera([[0, 1468, 590, 2.4], [W_.d64 - 0.3, 1468, 590, 2.45], [W_.spot + 0.1, 1400, 928, 2.4, "power2.inOut"], [W_.pris, 1402, 928, 2.5, "sine.inOut"],
-  [W_.d80 - 0.1, 1402, 928, 2.5], [W_.d80 + 1.3, 1545, 735, 1.6, "power2.inOut"], [W_.grant, 1552, 730, 1.7, "sine.inOut"], [END, 1556, 728, 1.75, "sine.inOut"]]);
+  [W_.d80 - 0.1, 1402, 928, 2.5], [W_.d80 + 1.3, 1545, 735, 1.6, "power2.inOut"], [W_.grant - 0.6, 1556, 728, 1.7, "sine.inOut"],
+  [W_.never - 0.2, 1612, 650, 1.85, "sine.inOut"], [END, 1622, 640, 2.25, "sine.inOut"]]);   // r2: a slow push-in onto Hancock's banner under the quote
 // ---------------------------------------------------------------------------------------------------------------------------------
 // plaque: JULY 1863 -> MAY 1864 -> 1880 -> 1886
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -79,7 +81,12 @@ wstampL("LOST TO GARFIELD", 1640, 765, W_.garf + 0.05, W_.marg - 0.15, null, 22)
 wstampL("ONE OF THE SMALLEST MARGINS", 1640, 765, W_.marg + 0.05, W_.d86 - 0.3, null, 22);
 // "He died in eighteen eighty-six": the banner lowers and fades
 tl.to(HB, { autoAlpha: 0.35, y: 14, duration: 1.2, ease: "sine.inOut" }, W_.d86 + 0.2);
-tl.to(HB, { autoAlpha: 0, duration: 0.8 }, W_.grant - 0.4);
+// r2: Grant's verdict: the banner comes back up (his name) and stays under the quote while the camera pushes in (no static hold)
+tl.to(HB, { autoAlpha: 1, y: 0, duration: 1.4, ease: "sine.inOut" }, W_.grant + 0.2);
 // "Ulysses Grant wrote ...": Grant's own words (Memoirs), the centred quote over the darkened map
-BW.O.quote(W_.grant + 0.1, END + 1, { en: "His name was never mentioned as having committed in battle a blunder for which he was responsible.", attr: "ULYSSES S. GRANT, MEMOIRS", y: 420 });
+// r2: exactly the spoken (Memoirs) words, ~42 px, two balanced lines, attribution ~20 px; on "never mentioned"
+BW.O.quote(W_.never, END + 1, { en: "never mentioned as having committed in battle a blunder for which he was responsible.", attr: "ULYSSES S. GRANT, MEMOIRS", y: 210 });
+{ const cq = [...BW.O.root.querySelectorAll(".cq")].pop(), q = cq.querySelector(".q"), a = cq.querySelector(".a");
+  q.innerHTML = "&ldquo;never mentioned as having committed in battle<br>a blunder for which he was responsible.&rdquo;";
+  Object.assign(q.style, { fontSize: "42px", lineHeight: "1.32" }); Object.assign(a.style, { fontSize: "20px", marginTop: "18px" }); }
 }

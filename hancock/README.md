@@ -1,56 +1,69 @@
-# Stuart #25: "Jeb Stuart's Top 3 Legendary Tactical Moves"
+# Hancock #26: "Winfield Scott Hancock's Top 3 Legendary Tactical Moves"
 
-Finished 2026-12-10 (brief: `research/START_BATTLE_25_STUART.md`). Style W borrow look lock v2 (r22), voice A, 12:51 (12:35 narration + 16 s
-clean end-screen tail), 1080p30, -14.1 LUFS, TP -1.7 dBTP.
+Finished 2026-12-19 (brief: `research/START_BATTLE_26_HANCOCK.md`; every decision in `OWNER_DECISIONS.md`). Style W borrow look lock v2
+(r22), voice A, 12:10 (714.4 s narration + 16 s clean end-screen tail), 1080p30, -14.1 LUFS, TP -1.8 dBTP.
 
-**Gofile:** https://gofile.io/d/X9UXrjrt (stuart.mp4 1080p 776 MB md5 2c9540fbda26213a4f0517c25a0a1943; stuart-720p.mp4 md5
-38af529c851469043be1d059d660bbbf; Stuart-publishing-guide.pdf; Stuart-thumb_A.jpg; Stuart-thumb_B.jpg).
+**Gofile:** see the final report / `OWNER_DECISIONS.md` (last item) for the link and md5s.
 
 ## Moves
-1. THE RIDE: around McClellan, 12-15 Jun 1862 (set-up: Lee's "do not unnecessarily risk the command" -> Stuart goes on, one man killed).
-2. THE GUNS: Chancellorsville, 3 May 1863 (chosen over Catlett's Station, decision 5): Stuart takes Jackson's corps, Hazel Grove, ~30 guns.
-3. THE HILL: Brandy Station, 9 Jun 1863: surprised at dawn, the single gun on Fleetwood Hill, the brigades turned back, the hill held.
-Ending: the Gettysburg ride (balanced, consistent with Custer #23) and Yellow Tavern (11 May 1864). Method card THE STUART METHOD: KEEP GOING ·
-MASS THE GUNS · HOLD THE HILL. Facts: `research/FACT_NOTES.md` (+ FACTS_A/B, FACTCHECK_C, GEO.json).
+1. THE DAM: Williamsburg, 5 May 1862. Hancock crosses a narrow dam on the far end of the line and takes an unguarded redoubt (Custer rides
+   with him); ordered to fall back, he holds on in the rain, then turns his men about and Early's brigade breaks (23 minutes; ~130 vs ~500).
+2. THE FIVE MINUTES: Gettysburg, 1-2 July 1863. 1 July: Meade sends him to decide whether to fight there; he rallies the line on Cemetery Hill
+   ("one hill away"). 2 July: the 1st Minnesota charge buys the minutes.
+3. THE WALL: Pickett's Charge, 3 July 1863. Hancock rides the line under the guns, the angle holds, the flank fire, Armistead (one sourced
+   beat: the message as remembered, "a grievous injury, which he would always regret"), Hancock wounded. Mule Shoe / Spotsylvania as one line.
+Method card THE HANCOCK METHOD: TAKE WHAT THEY LEAVE · BUY THE MINUTES · STAND WHERE IT HITS. End CTA -> Longstreet #22. Consistent with
+Longstreet #22, Custer #23 and Stuart #25.
 
-**Stakes line (critic B PASS in the pilot and all 3 rounds):** "In June eighteen sixty-two, the Confederacy was close to losing its capital."
+**Stakes line (critic B PASS in every round):** "On the first of July, eighteen sixty-three, the Union army was one hill away from losing the
+battle of Gettysburg."
 
 ## Critics
 | Round | Critic A (look vs r22 / realism) | Critic B (story+sync / sound+readability) |
 |---|---|---|
-| pilot | 7.5 / 6.5 YES (fixes) | 7.5 / 7.5 YES (fixes) |
-| 1 | 7.8 / 7.6 NO | 8.0 / 8.0 NO |
-| 2 | 8.6 / 8.4 NO | 8.7 / 8.5 YES |
-| 3 | **8.7 / 8.6 YES** | **8.8 / 8.6 YES** |
-Drift sheets vs r22: `build/drift_pilot.jpg`, `build/drift_full_r1..r3.jpg`. Reports: `critics/`. Owner backlog: `critics/full_r3_critic*.md`.
+| pilot | 6.5 / 4.5 | 6.0 / 6.0 |
+| 1 | 7.4 / 6.8 | 7.5 / 7.0 |
+| 2 | 8.1 / 8.2 YES (fixes) | 8.1 / 7.6 YES (fixes) |
+| 3 | **8.5 / 8.3 YES (fixes)** | **8.6 / 7.9 SHIP YES** |
+After round 3 the top fix from both critics (m3a PETTIGREW / TRIMBLE tags) and critic A's m2a trail rays were fixed and re-rendered (final
+build). Reports: `critics/`. Drift sheets vs r22: `build/drift_full_r2.jpg`, `build/drift_full_r3.jpg`.
 
 ## Gate (final film)
-LOOK LOCK OK + lint; flash sync 101 / 101; dark-frame hits (9) = the name-slam dim and the method-card panels (checked by eye, as Longstreet /
-Custer / Wayne); SOUND LOCK OK; -14.1 LUFS; TP -1.7 dBTP (final true-peak limiter on the master audio, video stream-copied).
+LOOK LOCK OK + lint on every scene; SOUND LOCK OK; -14.1 LUFS; TP -1.8 dBTP (true-peak limiter on the master audio, video stream-copied).
+Flash sync 161 / 167: the 6 fails (m2d 12139, m3b 15897-16356) are camera-pan false positives (real muzzle flash on the frame, checked by
+eye). Dark-frame hits (11) = the method-card panels (checked by eye).
 
-## Packaging
-Titles (vidIQ): A "Jeb Stuart's Top 3 Legendary Tactical Moves | The Raider McClellan's Army Couldn't Catch" 90 (MAIN); B "Brandy Station: How
-Jeb Stuart Held Fleetwood Hill in the Civil War's Biggest Cavalry Fight" 93; C "Jeb Stuart Before Gettysburg: The Ride, the Guns of Hazel Grove
-and the Fight for Fleetwood Hill" 89 (alt "Everyone Knows Where Jeb Stuart Was at Gettysburg..." 93). Word: **ONE MAN LOST.** Thumbnails A (Back
-Door) / B (Grand Maneuver), 3 critic rounds: final A 8.2 / 8.5, B 8.2 / 8.6 (references / competitors); vidIQ A 81, B 56. `youtube/` holds the
-description (no links), tags, chapters, metadata and the PDF guide. Recommended publish: Wed 2026-12-16 14:00 UTC (if Wayne/Custer/Longstreet did not flop).
+## Open issues (owner backlog, not fixed: locked or would need a re-voice / kit change)
+- Audio holes at cuts, section gaps and the 16 s tail (SOUND LOCK; music bed in gaps needs the owner).
+- Hook: 0-4 s static, the promise at 17.8 s, the plaque shows no day; 1.06 s pause after "1863".
+- Move 3 has no "But... instead" line; "Seminary Ridge" can be heard as "Cemetery Ridge" on the mix (re-voice).
+- Banner name plates ~5 px on a phone; Grant quote small (kit change for the next film).
+- m2a conifer stands (map), ridge east shading, Round Tops not framed, Emmitsburg Road hugs the wall, short charge advance.
+- m2c blue box over the W of Hancock's tag (376-386 s); grey markers in the salient (412 s); m1f clock 5:10 under "That night".
+- m3e 4.7 s static close-up before the Armistead note; LA lithograph held 7.5 s; faint rain in m1e; e1 Grant card size.
+
+## Packaging (`youtube/`)
+Titles (vidIQ): A "Winfield Scott Hancock's Top 3 Legendary Tactical Moves | The Ridge Where Pickett's Charge Died" 88 (MAIN, locked
+format); B "Who Really Stopped Pickett's Charge? Hancock at Gettysburg, the General Lee Aimed At" 91; C "Pickett's Charge Was Aimed at
+Hancock's Line. Here's How He Broke It" 93. Word: **HE CHOSE IT.** Thumbnails A (Back Door, critics 8.1 / 6.6) and B (Grand Maneuver, 8.6 /
+8.3, RECOMMENDED MAIN). A competitor "Hancock's 3 Greatest Tactical Moves" exists (decision 15). Description (no links), tags, chapters,
+metadata (AI disclosure) and `Hancock-publishing-guide.pdf`. Recommended publish: Sun 2026-12-27 14:00 UTC (only if the previous films did
+not flop).
 
 ## RunPod
-Start $1.382 -> end $0.508: **$0.874 spent** (pilot + full render on 3 pods + one fix pod, WORKERS=1); pod list empty. Round-2/3 fixes rendered LOCALLY.
+Not used: every render was LOCAL (SwiftShader). Balance untouched (~$0.50), no pods started.
 
-## Pipeline (from `stuart/`; = wayne/ + these)
-- Maps: `tools/bake_st.sh` (penwide, rich, ride, chanc, brandy, east; slots `tools/map_slots.py`), final `_m*` force-added; dive copies in marion/assets.
-- Scenes: build line in each `scenes-src/<scene>.js` header (`--borrow`). Pod render: `tools/render_st.sh OUT scene ...` (WORKERS=1, retry on
-  SUPPLY_CONSTRAINT, ABSOLUTE OUT). Local render: `tools/render_local.sh OUT scene ...` (SwiftShader, ~11x real time, same look).
-- Opening: `dive/films/stuart.json` (SW 7.4, K 2.0) -> make_assets -> frames18.mjs (local, ~6 min) -> plate_track_r22.py -> PLQ re-render >= 192 ->
-  opening_seam_r22.py -> tools/splice_opening.py.
-- Finish: `bash tools/finalize_st.sh`, then the true-peak limiter, 720p. Gate: `make_shots.py` with `scene:<round(start*30)>:0` (the third field is
-  the scene's own time at the window start = 0), `check_look_lock.py --mp4 --film --shots`, `tools/check_sound_lock.py`.
+## Pipeline (from `hancock/`; = stuart/ + these)
+- Maps: `tools/bake_hc.sh` (wburg, gettys, gburg; hills `tools/hills_hc.py`).
+- Scenes: `python3 kit/build_scene.py SCENE MAP FIRST LAST --borrow`; lint `check_look_lock.py --lint`; stills via hyperframes snapshot.
+- Local render: `tools/render_local.sh renders_full scene ...` (detached, at most 2 queues on 4 cores).
+- Opening: `tools/opening_chain.sh` (dive SW 8.0) -> `tools/opening_seam_hc.py` -> `tools/splice_opening.py`.
+- Finish: `bash tools/finalize_hc.sh`, then the true-peak limiter, 720p. Gate as Stuart (make_shots `scene:<round(start*30)>:0`).
 
 ## Lessons
-1. `render_pod_bw.sh` downloads with paths relative to research/runpod: pass an ABSOLUTE output folder (the first pilot download failed).
-2. `make_shots.py`: the third field is the scene time at the window start (0), not the film time (a wrong value checked shots inside the dive).
-3. Local SwiftShader renders are ~11x real time on this box and match the pod look: once the pod budget is spent, fix rounds can render locally.
-4. A container restart kills background renders: the queue tool skips nothing, so restart it from the last finished scene.
-5. Red boxes with a white X read as the Confederate battle flag when the Union is red: no X on red blocks in thumbnails.
-6. Night LIGHT tweens still need explicit start values (m1d black snap again; Longstreet lesson 5).
+1. The seam plate mask must keep only the largest component (the plaque): a cream place label next to it inflated the box (dark box + stray "G").
+2. Archive insert timing is by character position: move the `from` phrase, not the duration, to clear a volley from under a photo.
+3. A tag fix must go where the tag first appears (m3a), not only in later scenes that reuse it.
+4. `march(..., {trail: true})` leaves long rays from off-screen start points: use dust only.
+5. A scene that uses `scr0` must define it (m3e crashed silently after the note: no camera, no light).
+6. A single local render queue is ~4-5x faster per scene than two parallel queues on this box.
