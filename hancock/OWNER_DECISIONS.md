@@ -60,3 +60,4 @@ video."); these are logged so he can overrule any of them.
     Corps trefoil seal instead of sabres, labels off the timestamp corner). **Recommendation: B as MAIN** for Test & Compare (owner picks; 0c
     names A main by default). Publish: Sun 2026-12-27 14:00 UTC if the previous films did not flop.
 17. **Container restart** mid-render (lost the queue; hook-c, hook-d, m1a, the spliced opening survived): restarted the other 21 scenes in two detached local queues (Stuart lesson 4).
+18. Second container restart (00:00 UTC 19 Dec): 12/25 scenes done; the other 13 restarted in two queues.
