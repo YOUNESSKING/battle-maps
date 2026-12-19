@@ -90,3 +90,7 @@ video."); these are logged so he can overrule any of them.
       cream "Gettysburg" label in r2 -> a dark box under the plaque + a stray "G" at ~9.2 s. opening_seam_hc.py now keeps only the largest
       cream component (the plaque). Fixed (seam re-run, no re-render). Left as is: a ~0.2 s ghost of the plaque text and a doubled
       "Gettysburg" during the locked 8.4-8.6 (+1 s SW) crossfade (the locked dissolve itself, as in r22).
+    - R2 gate: LOOK LOCK OK, SOUND LOCK OK, -14.1 LUFS / TP -1.8 dBTP (limiter as r1), drift sheet matches r22 (build/drift_full_r2.jpg).
+      The m2a red volley ripple (frames 9979-9983) fell under the m2-1 archive photo -> the insert now starts at "south of the town"
+      (+1.7 s: the volley, the blue fall-back and the gold ring on the hill finish on the map). Re-assembled. Other flash-sync fails = the r1
+      camera-pan false positives (m2d 12139, m3b 15897..16356); dark frames = method-card panels (checked by eye).
