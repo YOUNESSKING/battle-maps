@@ -133,7 +133,7 @@ Object.entries(R2).forEach(([id, p], i) => march(id, [R1[id], p], T_WROTE + i * 
 const NOTE = scr0(`<div style="padding:20px 46px 24px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);text-align:center;transform:rotate(-1.2deg)">
   <div style="font-family:Oswald;font-weight:700;font-size:21px;letter-spacing:.32em;color:#7a2f1c">HANCOCK'S ORDER &middot; 2 JULY 1863</div>
   <div style="font-family:Georgia,serif;font-style:italic;font-size:46px;color:#2a2014;margin-top:8px;letter-spacing:.01em">advance, and take those colors</div></div>`,
-  "left:0;right:0;top:170px;display:flex;justify-content:center;");
+  "left:0;right:240px;top:170px;display:flex;justify-content:center;");   // r2 (critic A r2): 120 px west, clear of Hancock's banner
 tl.fromTo(NOTE, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, T_ADV + 0.05);
 tl.to(NOTE, { autoAlpha: 0, duration: 0.4 }, T_CHG + 0.3); SFX("tick", T_ADV + 0.1);
 tl.fromTo(FLG, { scale: 1 }, { scale: 1.35, duration: 0.25, yoyo: true, repeat: 3, ease: "power2.out", transformOrigin: "0% 100%", immediateRender: false }, T_COLORS + 0.2);

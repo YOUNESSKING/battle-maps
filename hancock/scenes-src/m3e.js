@@ -98,7 +98,7 @@ Object.entries(C).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech:
 PLACE_LABEL("The Angle", [1466, 670], T_ANGLE + 0.1, { dx: -10, dy: -46, size: 24 });
 tl.to(BLK("armistead"), { scale: 0.8, duration: 0.4 }, T_FEW);
 const AR = [[1362, 722], [1404, 712], [1430, 708], [1450, 708]];
-march("armistead", AR, T_FEW + 0.1, V1 - 0.35 - T_FEW - 0.1, { trail: true, dustSize: 12, dustOp: 0.45 });
+march("armistead", AR, T_FEW + 0.1, V1 - 0.35 - T_FEW - 0.1, { trail: false, dustSize: 12, dustOp: 0.45 });
 march("g1", [BU.g1.slice(0, 2), [1530, 732]], Math.min(T_BROKE, V1 - 1.2), 0.8, { trail: false, dust: false });
 VFRONT([BU.h2.slice(0, 2), UG.cg, BU.g2.slice(0, 2)], [1400, 700], V1, { seed: 361, shake: ["p3", "p4", "garnett"] });
 // "At their head ... was Lewis Armistead": his banner on the small box
@@ -122,6 +122,16 @@ VFRONT([[1528, 668], UG.cg, [1530, 732], [1502, 752]], [1420, 700], V4, { seed: 
 ["p3", "p4", "garnett"].forEach((id, k) => BW.hit(id, V4 + 0.4 + k * 0.05, { from: [1500, 700], at: C[id], loss: 0.1, marks: 2, until: END + 1 }));
 BW.wipe("p4", T_WITHIN + 0.5, { from: UG.cg, at: C.p4, marks: 2, until: END + 1 });
 BW.captured("armistead", T_KILLED + 0.1);
+// r2 fix (critic B r2 N1): the insert now ends at "back to Hancock," -> the message as a parchment note on "a grievous injury" (the spoken
+// words, as the staff officer remembered them), out just before "Armistead died two days later"
+const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
+{ const T_GRIEV = at(Q, "a grievous injury");
+  const NOTE = scr0(`<div style="padding:20px 46px 24px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);text-align:center;transform:rotate(-1.2deg)">
+  <div style="font-family:Oswald;font-weight:700;font-size:21px;letter-spacing:.32em;color:#7a2f1c">ARMISTEAD'S MESSAGE &middot; AS REMEMBERED</div>
+  <div style="font-family:Georgia,serif;font-style:italic;font-size:44px;color:#2a2014;margin-top:8px;letter-spacing:.01em">a grievous injury, which he would always regret</div></div>`,
+    "left:0;right:0;top:170px;display:flex;justify-content:center;");
+  tl.fromTo(NOTE, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, T_GRIEV + 0.05);
+  tl.to(NOTE, { autoAlpha: 0, duration: 0.4 }, T_DIED - 0.3); SFX("tick", T_GRIEV + 0.1); }
 // m3-7: under the archive photo nothing new (the camera only drifts); "Armistead died two days later": his banner greys
 tl.to(ARMB.firstElementChild, { filter: "grayscale(1) brightness(0.85)", duration: 0.8 }, T_DIED + 0.2);
 focus(AV, 60, T_DIED + 0.1, END + 1);

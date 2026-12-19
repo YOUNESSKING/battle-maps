@@ -69,9 +69,9 @@ Object.entries(FL).forEach(([id, p]) => UNIT(id, "allies", p, "infantry", { ech:
 // "Lee's attacks on both Union flanks had failed": red boxes press on Culp's Hill and below Little Round Top, are hit and fall back
 const RF0 = { e1: [2000, 470], e2: [2010, 560] }, RF1 = { e1: [1906, 480], e2: [1946, 560] }, RF2 = { e1: [2040, 440], e2: [2060, 560] };
 Object.entries(RF0).forEach(([id, p], i) => UNIT(id, "british", p, "infantry", { ech: "XX", t: T_FLANKS - 0.1 + i * 0.1 }));
-Object.entries(RF1).forEach(([id, p], i) => march(id, [RF0[id], p], T_FLANKS + 0.1 + i * 0.08, 1.2, { trail: true, dustSize: 16, dustOp: 0.45 }));
-march("l3", [RD0.l3, [1360, 1250]], T_FLANKS + 0.1, 1.2, { trail: true, dustSize: 16, dustOp: 0.45 });
-march("l1", [RD0.l1, [1280, 1300]], T_FLANKS + 0.2, 1.2, { trail: true, dustSize: 16, dustOp: 0.45 });
+Object.entries(RF1).forEach(([id, p], i) => march(id, [RF0[id], p], T_FLANKS + 0.1 + i * 0.08, 1.2, { trail: false, dustSize: 16, dustOp: 0.45 }));   // r2 (critic A r2): no lingering trail
+march("l3", [RD0.l3, [1360, 1250]], T_FLANKS + 0.1, 1.2, { trail: false, dustSize: 16, dustOp: 0.45 });
+march("l1", [RD0.l1, [1280, 1300]], T_FLANKS + 0.2, 1.2, { trail: false, dustSize: 16, dustOp: 0.45 });
 ["c1", "c2", "lr1", "lr2"].forEach((id, i) => PULSE(BLK(id), T_FLANKS + 0.6 + i * 0.07, 1.18));
 ["e1", "e2", "l3", "l1"].forEach((id, i) => BW.hit(id, T_FAILED + 0.05 + i * 0.07, { loss: 0.06, marks: 1, shaken: true, until: END + 1 }));
 Object.entries(RF2).forEach(([id, p], i) => march(id, [RF1[id], p], T_FAILED + 0.6 + i * 0.1, 1.6, { trail: false, dustSize: 14, dustOp: 0.4 }));

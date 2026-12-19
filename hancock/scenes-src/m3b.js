@@ -60,7 +60,7 @@ const RR = { p1: [1230, 430, "XX"], p2: [1212, 494, "X"], p3: [1194, 558, "XX"],
 Object.entries(RR).forEach(([id, [x, y, e]]) => UNIT(id, "british", [x, y], "infantry", { ech: e, name: id === "p2" ? "PETTIGREW" : id === "t2" ? "TRIMBLE" : undefined, nameAt: 0 }));
 const BIGTAG = (id, k = 1.4) => { const tg = B.units[id].el.querySelector(".tag"); if (!tg) return; const f = parseFloat(tg.style.fontSize) || 19, pd = parseFloat((tg.style.padding || "0 4px").split(" ")[1]) || 4;
   tg.style.fontSize = (f * k).toFixed(1) + "px"; tg.style.padding = `${(f * k * 0.08).toFixed(1)}px ${(pd * k).toFixed(1)}px`; };   // phone-readable unit tag (scene-level)
-BIGTAG("p2"); BIGTAG("t2"); gsap.set(B.units.p2.el.querySelector(".tag"), { x: 40 });   // (the bigger PETTIGREW tag clears the box to its west)
+BIGTAG("p2"); BIGTAG("t2"); gsap.set(B.units.p2.el.querySelector(".tag"), { x: -16 }); gsap.set(B.units.t2.el.querySelector(".tag"), { x: -34 }); ["p2", "t2"].forEach((id) => { B.units[id].el.style.zIndex = 60; });   // r2 (critic A/B r2): the tags sit above the neighbouring boxes   // (the bigger PETTIGREW tag clears the box to its west)
 const RG = { a1: [1300, 440], a2: [1284, 520], a3: [1268, 600], a4: [1256, 680], a5: [1256, 760], a6: [1246, 840] };
 Object.entries(RG).forEach(([id, p]) => UNIT(id, "british", p, "artillery", { ech: "" }));
 BANNER("pickett", "George Pickett", "gb", [1100, 830], 0, { side: "sw" });

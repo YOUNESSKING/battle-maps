@@ -67,7 +67,7 @@ PLACE_LABEL("Round Tops", [1450, 1420], T_RT + 0.05, { dx: -150, dy: -16, size: 
 // "Meade had left the choice to him": Meade's banner small at the south edge (Taneytown: off the map, his road comes in there)
 // the whole fish-hook held in gold as the camera pulls back over it (a real curve: Culp's Hill, round Cemetery Hill, down the ridge to the Round Tops)
 TRACE(HOOK, T_MEADE + 0.2, T_MEADE + 1.5, { col: "#e8c25a", w: 5.0, op: 0.85, until: T_COULD - 0.4 });
-const MDB = BANNER("meade", "George G. Meade", "us", [1640, 1440], T_MEADE + 0.3, { side: "up", until: T_COULD - 0.2 });
+const MDB = BANNER("meade", "George G. Meade", "us", [1662, 1466], T_MEADE + 0.3, { side: "up", until: T_COULD - 0.2 });
 // "fall back": a thin blue arrow away to the south-east; "or fight here": the hill's boxes pulse
 arw({ pts: [[1700, 560], [1820, 760], [1960, 960], [2080, 1120]], side: "carth", t: T_FALL + 0.05, dur: 1.0, width: AW(0.95, 9) });
 ["xi1", "xi2", "i1", "i2", "c1", "g1"].forEach((id, i) => PULSE(BLK(id), T_FIGHT + 0.15 + i * 0.07, 1.18));

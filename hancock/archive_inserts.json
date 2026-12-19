@@ -8,11 +8,15 @@
     "move": "in",
     "focus": [
      0.5,
-     0.2
+     0.28
     ],
     "depth": true,
     "frame": true,
-    "label": "LEWIS A. ARMISTEAD \u00b7 PHOTOGRAPH"
+    "label": "LEWIS A. ARMISTEAD · PHOTOGRAPH",
+    "start": [
+     0.5,
+     0.26
+    ]
    }
   ]
  },
@@ -29,7 +33,7 @@
     ],
     "depth": true,
     "frame": true,
-    "label": "HANCOCK AND ENGLISH \u00b7 CAMPAIGN POSTER, 1880"
+    "label": "HANCOCK AND ENGLISH · CAMPAIGN POSTER, 1880"
    }
   ]
  },
@@ -46,7 +50,7 @@
     ],
     "depth": true,
     "frame": true,
-    "label": "HANCOCK'S CHARGE, WILLIAMSBURG, 5 MAY 1862 \u00b7 LITHOGRAPH, c. 1893"
+    "label": "HANCOCK'S CHARGE, WILLIAMSBURG, 5 MAY 1862 · LITHOGRAPH, c. 1893"
    }
   ]
  },
@@ -63,7 +67,7 @@
     ],
     "depth": true,
     "frame": true,
-    "label": "CEMETERY HILL GATEHOUSE, GETTYSBURG \u00b7 PHOTOGRAPH, JULY 1863"
+    "label": "CEMETERY HILL GATEHOUSE, GETTYSBURG · PHOTOGRAPH, JULY 1863"
    }
   ]
  }

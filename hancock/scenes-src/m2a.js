@@ -107,8 +107,15 @@ PULSE(LEE.firstElementChild, T_IF + 0.4, 1.1);
 // "before the rest of the Union army arrived": the Second Corps marches north up the Taneytown road toward the hill
 const IIN = { c1: [1102, 1040], c2: [1096, 1104], c3: [1092, 1168] };
 Object.entries(IIN).forEach(([id, p], i) => march(id, [II[id], p], T_REST - 0.1 + i * 0.1, 2.5, { trail: true, dustSize: 16, dustOp: 0.45 }));
-// (under the photo, from "In other words,"): the focus light on the hill, the camera eases in (= m2b frame 0)
+// (from "In other words," - r2: on the map, the photo ends at "arrived."): the focus light on the hill, the camera eases in (= m2b frame 0)
 focus([1090, 768], 120, T_OW + 0.1, END);
+// r2 fix (critic B r2 N2): the insert now ends at "arrived." -> "Cemetery Hill" is spoken on the map: the gold ring comes back and the carved label
+// lands on its word ("whoever held Cemetery Hill by nightfall")
+{ const T_CH = at(P, "Cemetery Hill");
+  tl.fromTo(RING, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_CH - 0.05);
+  tl.fromTo(RING.firstElementChild, { scale: 0.6 }, { scale: 1, duration: 0.5, ease: "back.out(2)", immediateRender: false }, T_CH - 0.05);
+  tl.to(RING, { autoAlpha: 0, duration: 0.5 }, T_CH + 3.2);
+  PLACE_LABEL("Cemetery Hill", [1097, 753], T_CH + 0.05, { dx: 0, dy: 112, size: 30 }); }
 // THE ARMIES (after both sides are on the map); stays to the cut (m2b opens with it up)
 BW.legend(T_LEE + 1.4, END + 1, [{ name: "Union", sub: "Meade's army", color: "#2c57b7" }, { name: "Confederates", sub: "Lee's army", color: "#bc2528" }]);
 if (GD.var.audit) LABEL_AUDIT([3, 7, 10, 13, 16, 18.5], { show: true });

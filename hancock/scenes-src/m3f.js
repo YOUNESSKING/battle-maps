@@ -73,7 +73,7 @@ Object.entries(C).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech:
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "Pickett's Charge was over in less than an hour": the red boxes fall back across the fields; the ledger, each row on its words
 const BK = { t1: [1190, 500], p3: [1210, 580], t2: [1160, 620], garnett: [1190, 720], kemper: [1180, 800] };
-Object.entries(BK).forEach(([id, p], i) => march(id, [C[id], p], T_OVER + 0.2 + i * 0.12, T_KWC + 0.6 - T_OVER, { trail: true, dust: false }));
+Object.entries(BK).forEach(([id, p], i) => march(id, [C[id], p], T_OVER + 0.2 + i * 0.12, T_KWC + 0.6 - T_OVER, { trail: false, dust: true, dustSize: 12, dustOp: 0.4 }));
 BW.O.ledger.show(T_OVER + 0.3, { title: "PICKETT'S CHARGE", sub: "3 July 1863 · killed, wounded or captured" });
 BW.rowParts("red", [["under an hour", T_HOUR + 0.3]]);
 BW.rowParts("red", [["about half lost", T_HALF + 0.3]]);

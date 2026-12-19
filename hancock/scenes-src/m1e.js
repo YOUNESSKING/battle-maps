@@ -68,7 +68,7 @@ const ES = { e1: [CREST.h1[0] + NV[0] * 40, CREST.h1[1] + NV[1] * 40], e2: [CRES
 // fix1: shaken by the volleys, the red line gives ground as the bayonets come (keeps the gap ~40 px: never interleaved)
 const ES2 = Object.fromEntries(Object.keys(ES).map((k, i) => [k, [CREST["h" + (i + 1)][0] + NV[0] * 54, CREST["h" + (i + 1)][1] + NV[1] * 54]]));
 // the pocket-watch plaque already showing a time at frame 0 (as the scene before ends)
-const CLOCK0 = (hands) => { BW.time(0, { hands, header: "5 MAY 1862" }); const pc = [...BW.O.root.querySelectorAll(".pclock")].pop(); [pc, pc.previousElementSibling].forEach(NOW0); };
+const CLOCK0 = (hands) => { BW.time(0, { hands, header: "5 MAY 1862" }); const pc = [...BW.O.root.querySelectorAll(".pclock")].pop(); let w = [...BW.O.root.querySelectorAll(".hh")].pop(); while (w && w.parentElement !== pc.parentElement) w = w.parentElement; [pc, w].filter(Boolean).forEach(NOW0); };   // r2 fix (critic A r2): the watch itself (as m2e), not the date plate before it
 const ARMIES = [{ name: "Union", sub: "Hancock's men", color: "#2c57b7" }, { name: "Confederates", sub: "the rearguard", color: "#bc2528" }];
 // ---- end WBURG COMMON ----
 {
