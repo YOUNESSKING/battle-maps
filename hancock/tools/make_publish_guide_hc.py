@@ -46,7 +46,7 @@ assert len(tags) <= 500
 titles = [(k, v["title"], str(v["vidiq_score"]), v["role"]) for k, v in M["titles"].items()]
 assert len(titles) == 3
 TA, TB, FEED = "youtube/thumb_A.jpg", "youtube/thumb_B.jpg", "youtube/thumb_sheet.jpg"
-LEN = "12:04 (708.5 s narration + 16 s end-screen tail)"
+LEN = "12:10 (714.4 s narration + 16 s end-screen tail)"
 DATE = M["recommended_publish_date"]
 claims = [["Claim", "Verdict", "Source"],
  ["Top 3 Legendary Tactical Moves (A)", "OK, channel format; moves: the Dam (Williamsburg), the Five Minutes (1st Minnesota), the Wall (Pickett's Charge)", "script.md"],
@@ -73,11 +73,11 @@ story += [P("1. The finished video", "h1"),
           Spacer(1, 5 * mm), P("Chapters (from audio/timing.json; identical to the description)", "h2"), table([["Starts", "Chapter"]] + [[c.split(" ", 1)[0], c.split(" ", 1)[1]] for c in chapters], [20, 150]), PageBreak()]
 story += [P("2. Titles and thumbnails (Test &amp; compare)", "h1"),
           table([["", "Title", "Chars", "vidIQ score"]] + [[("A  MAIN" if k == "A" else k), esc(t), str(len(t)), sc] for (k, t, sc, _) in titles], [18, 108, 14, 30]),
-          P("Main: title A + thumbnail A ('HE CHOSE IT.', Back Door style). Test &amp; compare: titles B and C and thumbnail B (Grand Maneuver style, same word). Title A names the famous result (Pickett's Charge died on that ridge) and the word gives the surprising how: Hancock chose that ground. Judge on CTR and impressions on days 1-3, SEPARATELY from retention at 0:30 and 1:00.", "warn"),
+          P("Main: title A + thumbnail B ('HE CHOSE IT.', Grand Maneuver style; it beat A with both thumbnail critics). Test &amp; compare: titles B and C and thumbnail A (Back Door style, same word). Title A names the famous result (Pickett's Charge died on that ridge) and the word gives the surprising how: Hancock chose that ground. Judge on CTR and impressions on days 1-3, SEPARATELY from retention at 0:30 and 1:00.", "warn"),
           Table([[img(TA, 82), img(TB, 82)], [P("<b>A (MAIN)</b>", "cell"), P("<b>B (Test &amp; compare)</b>", "cell")]], colWidths=[85 * mm, 85 * mm]),
           P("The thumbnail word: HE CHOSE IT.", "h2"), P("Viewers know Pickett's Charge as Lee's and Pickett's story. Few know that on 1 July 1863 Meade's order let Hancock decide whether to fight at Gettysburg, and he chose Cemetery Hill and Ridge, the ground where the charge died two days later. B adds the twist line WHERE PICKETT’S CHARGE DIED."),
           PageBreak(), P("Thumbnail sheet and feed-size check", "h1"), img(FEED, 170),
-          P("Both thumbnails at 168x94 and 360x202 next to the published references and the live competitors. No battle flag, no stray insignia. Critic notes: youtube/thumb_critic*.md. The two harsh critic agents still have to be run on thumbnails A and B before upload.", "warn"), PageBreak()]
+          P("Both thumbnails at 168x94 and 360x202 next to the published references and the live competitors. No battle flag, no stray insignia. Critic notes: youtube/thumb_critic*.md. Two harsh critic agents, 3 rounds: final A 8.1 / 6.6, B 8.6 / 8.3 (references / competitor feed). B is the stronger thumbnail: RECOMMENDED to upload B as the main thumbnail and test A against it.", "warn"), PageBreak()]
 story += [P("3. Description (copy and paste)", "h1"), P("NO links (channel rule). Keep the credit lines and the AI disclosure. The chapters match youtube/chapters.txt.", "warn"), Preformatted(desc, S["mono"], maxLineLength=100), PageBreak()]
 story += [P("4. Upload settings", "h1"),
           table([["Setting", "Value"], ["Tags", esc(tags)], ["Category", "Education"], ["Audience", "Not made for kids"],
