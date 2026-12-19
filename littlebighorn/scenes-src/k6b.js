@@ -29,9 +29,9 @@ const T_LBM = at(Q, "Little Big Man"), T_ARMS = at(Q, "grabbed his arms"), T_STR
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.05, light: "afternoon" });
 LIGHT("dusk", 0.2, 6.0, 0.45);
-const C = [1434, 1350], GH = [1442, 1370], ADJ = [1431, 1370], HQ = [1434, 1330];
-camera([[0, 1434, 1346, 2.4], [T_POST, 1434, 1348, 2.6, "sine.inOut"], [T_GH + 0.4, 1437, 1362, 4.4, "power2.inOut"], [T_STR, 1440, 1366, 4.6, "sine.inOut"],
-  [T_DIED + 0.3, 1434, 1366, 4.6, "sine.inOut"], [T_37, 1433, 1366, 4.8, "sine.inOut"], [END, 1433, 1366, 4.85, "sine.inOut"]]);
+const C = [1434, 1318], GH = [1454, 1368], ADJ = [1426.5, 1368], HQ = [1434, 1268];
+camera([[0, 1434, 1308, 1.5], [T_POST, 1434, 1313, 1.7, "sine.inOut"], [T_GH + 0.4, 1442, 1348, 3.0, "power2.inOut"], [T_STR, 1449, 1358, 3.2, "sine.inOut"],
+  [T_DIED + 0.3, 1434, 1358, 3.2, "sine.inOut"], [T_37, 1432, 1358, 4.8, "sine.inOut"], [END, 1432, 1358, 4.85, "sine.inOut"]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 BW.dateNow("6 MAY 1877");
@@ -44,58 +44,58 @@ BW.date("5 SEPTEMBER 1877", T_5 + 0.05); SFX("tick", T_5 + 0.15);
   [-9, 0, 9].forEach((y) => { g += R(-28, y, 4, 6); g += R(28, y, 4, 6); });
   g += R(-14, 20, 7, 4); g += R(-3, 20, 7, 4, "#4e3b2a"); g += R(8, 20, 7, 4, "#4a3626"); g += R(18, 20, 6, 4);
   g += `<line x1="0" y1="-13" x2="0" y2="-9" stroke="#3a2a18" stroke-width=".5"/><circle cx="0" cy="-8.6" r=".6" fill="#3a2a18"/>`;   // flagstaff
-  const el = GG.pin(`<svg width="64" height="48" viewBox="-32 -24 64 48" style="display:block;overflow:visible">${g}</svg>`, C[0], C[1], {}); gsap.set(el, { autoAlpha: 1 }); }
+  const el = GG.pin(`<svg width="160" height="120" viewBox="-32 -24 64 48" style="display:block;overflow:visible">${g}</svg>`, C[0], C[1], {}); gsap.set(el, { autoAlpha: 1 }); }
 // marks (map px, they scale with the map) + name tags (constant size)
-const MARK = (col, p, t) => { const el = GG.pin(`<div style="width:3.2px;height:3.2px;border-radius:50%;background:${col};border:.6px solid #f3e6c8;box-shadow:0 .4px 1px rgba(0,0,0,.6)"></div>`, p[0], p[1], {});
+const MARK = (col, p, t) => { const el = GG.pin(`<div style="width:8px;height:8px;border-radius:50%;background:${col};border:1.5px solid #f3e6c8;box-shadow:0 .4px 1px rgba(0,0,0,.6)"></div>`, p[0], p[1], {});
   gsap.set(el, { autoAlpha: 0 }); tl.to(el, { autoAlpha: 1, duration: 0.4 }, t); return el; };
-const TAG = (txt, p, t, until, col = "#9e1f1a", dy = -26) => { const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:0;top:${dy}px;transform:translateX(-50%);white-space:nowrap;font-family:Oswald;font-weight:700;font-size:17px;letter-spacing:.12em;color:#f7f3ea;background:${col};padding:2px 10px;border:1.5px solid #f3e6c8;box-shadow:0 2px 6px rgba(0,0,0,.5)">${txt}</div></div>`, p[0], p[1], {}));
+const TAG = (txt, p, t, until, col = "#9e1f1a", dy = -32) => { const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:0;top:${dy}px;transform:translateX(-50%);white-space:nowrap;font-family:Oswald;font-weight:700;font-size:17px;letter-spacing:.12em;color:#f7f3ea;background:${col};padding:2px 10px;border:1.5px solid #f3e6c8;box-shadow:0 2px 6px rgba(0,0,0,.5)">${txt}</div></div>`, p[0], p[1], {}));
   gsap.set(el, { autoAlpha: 0 }); tl.to(el, { autoAlpha: 1, duration: 0.3 }, t); tl.to(el, { autoAlpha: 0, duration: 0.4 }, until); return el; };
 const MOVE = (el, from, pts, t, dur) => tl.to(el, { keyframes: pts.map((p) => ({ x: p[0] - from[0], y: p[1] - from[1], duration: dur / pts.length, ease: "sine.inOut" })) }, t);
 // "Crazy Horse was brought to the post": the red mark between two blue marks, in from the north
-const CH0 = [1436, 1300], B10 = [1432, 1298], B20 = [1440, 1298];
+const CH0 = [1439, 1193], B10 = [1432, 1298], B20 = [1440, 1298];
 const CH = MARK("#bc2528", CH0, T_POST - 0.1), E1 = MARK("#2c57b7", B10, T_POST - 0.05), E2 = MARK("#2c57b7", B20, T_POST);
 TAG("CRAZY HORSE", CH0, T_POST + 0.05, T_GH + 0.3);
-const WALK1 = [[1436, 1316], [1436, 1336]], OFF = (pts, dx) => pts.map((p) => [p[0] + dx, p[1] - 1.5]);
-MOVE(CH, CH0, WALK1, T_POST + 0.2, T_CO - T_POST); MOVE(E1, B10, OFF(WALK1, -3.5), T_POST + 0.2, T_CO - T_POST); MOVE(E2, B20, OFF(WALK1, 3.5), T_POST + 0.2, T_CO - T_POST);
-PLACE_LABEL("Camp Robinson", [1434, 1316], T_POST + 0.1, { size: 26, dy: -46 });
+const WALK1 = [[1439, 1233], [1439, 1283]], OFF = (pts, dx) => pts.map((p) => [p[0] + dx, p[1] - 3.75]);
+MOVE(CH, CH0, WALK1, T_POST + 0.2, T_CO - T_POST); MOVE(E1, B10, OFF(WALK1, -8.75), T_POST + 0.2, T_CO - T_POST); MOVE(E2, B20, OFF(WALK1, 8.75), T_POST + 0.2, T_CO - T_POST);
+PLACE_LABEL("Camp Robinson", [1434, 1396], T_POST + 0.1, { size: 26, dy: 0 });
 // "He thought he was going to talk to the commanding officer": a blue mark at headquarters (north row) pulses
-const COM = MARK("#2c57b7", [1434, 1328], T_CO); tl.fromTo(COM, { scale: 1 }, { scale: 1.8, duration: 0.3, yoyo: true, repeat: 1, immediateRender: false }, T_CO + 0.2);
+const COM = MARK("#2c57b7", [1434, 1263], T_CO); tl.fromTo(COM, { scale: 1 }, { scale: 1.8, duration: 0.3, yoyo: true, repeat: 1, immediateRender: false }, T_CO + 0.2);
 // "Instead, he was walked toward the guardhouse": they turn south-east to it; label; night falls
-const WALK2 = [[1438, 1350], [1442, 1364]];
-MOVE(CH, CH0, WALK2, T_INST + 0.1, T_CELLS - T_INST - 0.2); MOVE(E1, B10, OFF(WALK2, -3.5), T_INST + 0.1, T_CELLS - T_INST - 0.2); MOVE(E2, B20, OFF(WALK2, 3.5), T_INST + 0.1, T_CELLS - T_INST - 0.2);
+const WALK2 = [[1444, 1318], [1454, 1353]];
+MOVE(CH, CH0, WALK2, T_INST + 0.1, T_CELLS - T_INST - 0.2); MOVE(E1, B10, OFF(WALK2, -8.75), T_INST + 0.1, T_CELLS - T_INST - 0.2); MOVE(E2, B20, OFF(WALK2, 8.75), T_INST + 0.1, T_CELLS - T_INST - 0.2);
 tl.to(COM, { autoAlpha: 0, duration: 0.6 }, T_INST + 0.3);
-PLACE_LABEL("Guardhouse", [1442, 1374], T_GH + 0.25, { size: 24, dy: 22 });
-LIGHT("night", T_GH + 0.3, 3.0);
+PLACE_LABEL("Guardhouse", [1454, 1378], T_GH + 0.25, { size: 24, dy: 22 });
+LIGHT("dusk", T_GH + 0.3, 3.0, 0.7);   // deepening dusk (a night switch flashed the post black mid-ramp)
 // "when he saw the cells, and the men in chains inside": cell bars glow inside the guardhouse
-{ const el = GG.pin(`<svg width="7" height="4" viewBox="-3.5 -2 7 4" style="display:block;overflow:visible">${[-2.4, -1.2, 0, 1.2, 2.4].map((x) => `<line x1="${x}" y1="-1.6" x2="${x}" y2="1.6" stroke="#f0cf6e" stroke-width=".35"/>`).join("")}</svg>`, GH[0], GH[1], {});
+{ const el = GG.pin(`<svg width="17.5" height="10" viewBox="-3.5 -2 7 4" style="display:block;overflow:visible">${[-2.4, -1.2, 0, 1.2, 2.4].map((x) => `<line x1="${x}" y1="-1.6" x2="${x}" y2="1.6" stroke="#f0cf6e" stroke-width=".35"/>`).join("")}</svg>`, GH[0], GH[1], {});
   gsap.set(el, { autoAlpha: 0 }); tl.to(el, { autoAlpha: 0.95, duration: 0.5 }, T_CELLS + 0.05); tl.to(el, { autoAlpha: 0.5, duration: 0.6 }, T_UND); tl.to(el, { autoAlpha: 0, duration: 1.0 }, T_DIED); }
-focus([1442, 1368], 46, T_CELLS + 0.1, T_DIED + 0.2);
+focus([1454, 1363], 46, T_CELLS + 0.1, T_DIED + 0.2);
 // "he understood, and he pulled a knife": he stops short of the door; a small glint
-const DOOR = [1442, 1366];
-{ const el = GG.pin(`<svg width="4" height="4" viewBox="-2 -2 4 4" style="display:block;overflow:visible"><path d="M-1.6 1.6 L1.6 -1.6" stroke="#fff6d8" stroke-width=".5" stroke-linecap="round"/></svg>`, DOOR[0] - 2.4, DOOR[1] - 2.6, {});
+const DOOR = [1454, 1358];
+{ const el = GG.pin(`<svg width="10" height="10" viewBox="-2 -2 4 4" style="display:block;overflow:visible"><path d="M-1.6 1.6 L1.6 -1.6" stroke="#fff6d8" stroke-width=".5" stroke-linecap="round"/></svg>`, DOOR[0] - 2.4, DOOR[1] - 2.6, {});
   gsap.set(el, { autoAlpha: 0 }); tl.to(el, { autoAlpha: 1, duration: 0.12 }, T_KNIFE + 0.2); tl.to(el, { autoAlpha: 0, duration: 0.5 }, T_KNIFE + 0.9); }
 // "A Lakota named Little Big Man ... grabbed his arms": his mark (tag) comes in from the west and holds him; the marks jostle (no camera shake)
-const LB0 = [1430, 1362], LBM = MARK("#bc2528", LB0, T_LBM);
-TAG("LITTLE BIG MAN", LB0, T_LBM + 0.05, T_BAY + 0.4, "#9e1f1a", 14);
-MOVE(LBM, LB0, [[1439.5, 1363.5]], T_ARMS - 0.2, 0.6);
-[CH, LBM].forEach((el, i) => tl.to(el, { keyframes: [0, 1, 2, 3, 4, 5].map((k) => ({ x: `+=${(k % 2 ? 0.8 : -0.8) * (i ? -1 : 1)}`, duration: 0.12 })) }, T_STR + 0.1));
+const LB0 = [1424, 1348], LBM = MARK("#bc2528", LB0, T_LBM);
+TAG("LITTLE BIG MAN", LB0, T_LBM + 0.05, T_BAY + 0.4, "#9e1f1a", 20);
+MOVE(LBM, LB0, [[1447.8, 1351.8]], T_ARMS - 0.2, 0.6);
+[CH, LBM].forEach((el, i) => tl.to(el, { keyframes: [0, 1, 2, 3, 4, 5].map((k) => ({ x: `+=${(k % 2 ? 2 : -2) * (i ? -1 : 1)}`, duration: 0.12 })) }, T_STR + 0.1));
 // "a soldier's bayonet went into his side": one small blue flash at the mark; "Private William Gentles": tag on the sentry's mark
-{ const el = GG.pin(`<div style="width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#e6f0ff 0%,#6e9cff 45%,rgba(60,110,255,0) 72%)"></div>`, DOOR[0] + 1.8, DOOR[1] + 0.6, {});
+{ const el = GG.pin(`<div style="width:15px;height:15px;border-radius:50%;background:radial-gradient(circle,#e6f0ff 0%,#6e9cff 45%,rgba(60,110,255,0) 72%)"></div>`, DOOR[0] + 1.8, DOOR[1] + 0.6, {});
   gsap.set(el, { autoAlpha: 0 }); tl.to(el, { autoAlpha: 1, duration: 0.08 }, T_BAY + 0.1); tl.to(el, { autoAlpha: 0, duration: 0.5 }, T_BAY + 0.25); }
-TAG("PVT. WILLIAM GENTLES", [1445.5, 1365], T_GEN + 0.05, T_DIED + 0.6, "#1f3f8f", 14);
+TAG("PVT. WILLIAM GENTLES", [1462.8, 1355.5], T_GEN + 0.05, T_DIED + 0.6, "#1f3f8f", 20);
 // the red mark falls and dims (restrained: no slam, no shake)
 tl.to(CH, { scale: 0.75, opacity: 0.55, duration: 1.2, ease: "sine.in" }, T_GEN - 0.3);
 tl.to([LBM, E1, E2], { autoAlpha: 0.5, duration: 1.0 }, T_DIED);
 // "Crazy Horse died around midnight, in the adjutant's office, with his father beside him": carried next door; label; the light narrows there
-MOVE(CH, CH0, [[1436, 1367], [1431, 1369]], T_DIED + 0.1, 1.6);
-PLACE_LABEL("Adjutant's office", [1431, 1374], T_ADJ + 0.1, { size: 24, dy: 22 });
-focus([1431, 1369], 30, T_ADJ + 0.2, END + 1);
-const FA = MARK("#bc2528", [1428, 1367], T_FATH + 0.05);
+MOVE(CH, CH0, [[1439, 1360.5], [1426.5, 1365.5]], T_DIED + 0.1, 1.6);
+PLACE_LABEL("Adjutant's office", [1426.5, 1378], T_ADJ + 0.1, { size: 24, dy: 22 });
+focus([1426.5, 1365.5], 30, T_ADJ + 0.2, END + 1);
+const FA = MARK("#bc2528", [1419, 1360.5], T_FATH + 0.05);
 // "He was about thirty-seven.": caption
 B.caption("HE WAS ABOUT 37", T_37 + 0.05, T_WROTE - 0.05);
 // "the Minneconjou chief Touch the Clouds said over his body": his mark at the door, tag
-const TTC = MARK("#bc2528", [1434, 1366.5], T_TTC);
-TAG("TOUCH THE CLOUDS", [1434, 1366.5], T_TTC + 0.05, T_GOOD - 0.1, "#9e1f1a", -30);
+const TTC = MARK("#bc2528", [1434, 1359.2], T_TTC);
+TAG("TOUCH THE CLOUDS", [1434, 1359.2], T_TTC + 0.05, T_GOOD - 0.1, "#9e1f1a", -36);
 // "It is good. He has looked for death, and it has come.": the parchment quote card
 { const NOTE = scr0(`<div style="padding:22px 54px 24px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);text-align:center;transform:rotate(-1deg)">
     <div style="font-family:Georgia,serif;font-style:italic;font-size:48px;line-height:1.25;color:#2a2014">&ldquo;It is good.<span class="q2"> He has looked for death, and it has come.&rdquo;</span></div>
