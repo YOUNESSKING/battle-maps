@@ -107,3 +107,8 @@ video."); these are logged so he can overrule any of them.
       open and end on the face (were chest / chin crops).
     Not done (time / locked / voice): music bed in gaps (SOUND LOCK); gap trims (voice timing); move 3 "But... instead" (re-voice);
     banner name plates (kit, every scene); Emmitsburg Road position + a longer charge advance (map + m3c rework); hook-a static 0-4 s.
+
+## 23. Round-3 build + gate (2026-12-19)
+- All 12 round-3 scenes re-rendered locally (rc=0); finalize OK; TP limiter (-1.3 -> -1.8 dBTP), -14.1 LUFS. Copy: build/hancock_r3.mp4.
+- Gate: LOOK LOCK OK; SOUND LOCK OK; drift_full_r3.jpg matches r22; flash sync 161/167 (r2 156): the m2a volley now plays on the map. Remaining fails = the known m2d/m3b camera-pan false positives. The 11 "dark" frames are all method-card panels (checked by eye, same as r2).
+- Critics A + B round 3 (final) launched on hancock_r3.mp4.
