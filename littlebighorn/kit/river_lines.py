@@ -1,28 +1,30 @@
 """River centre-lines for the carved river names (RIVER(...) in the kit): chains the fetched segments of each story river into one ordered
 polyline (longest chain), resampled to ~60 points -> kit/data/river_lines.json (read by places.py RIVER_LINES).
-usage (from hancock/): python3 kit/river_lines.py   (after kit/fetch_rivers.py for the maps below)"""
+usage (from littlebighorn/): python3 kit/river_lines.py   (after kit/fetch_rivers.py for the maps below)"""
 import json, math
-SRC = {   # key: (rivers_<map>.json, name, keep box lat0, lat1, lon0, lon1)   (Hancock #26: penwide + east from Stuart #25, gettys from Custer #23, gburg + wburg new)
-    "james_w": ("penwide", "James River", 37.20, 37.60, -77.50, -76.60), "york": ("penwide", "York River", 37.10, 37.60, -76.85, -76.30),
-    "mattaponi": ("penwide", "Mattaponi River", 37.50, 37.90, -77.20, -76.75), "pamunkey_p": ("penwide", "Pamunkey River", 37.52, 37.80, -77.40, -76.80),
-    "chickahominy_p": ("penwide", "Chickahominy River", 37.25, 37.66, -77.45, -76.75),
-    "potomac": ("east", "Potomac River", 38.2, 39.7, -78.3, -76.2), "susquehanna": ("east", "Susquehanna River", 39.5, 41.0, -77.1, -76.0),
-    "rappahannock_e": ("east", "Rappahannock River", 37.6, 38.9, -78.2, -76.3), "james_e": ("east", "James River", 37.0, 37.8, -79.2, -76.4),
-    "shenandoah": ("east", "Shenandoah River", 38.9, 39.4, -78.2, -77.7),
-    "rock_creek": ("gettys", "Rock Creek", 39.75, 39.88, -77.25, -77.17),
-    "rock_creek_g": ("gburg", "Rock Creek", 39.77, 39.85, -77.25, -77.17), "plum_run": ("gburg", "Plum Run", 39.78, 39.82, -77.25, -77.225),
-    "willoughby_run": ("gburg", "Willoughby Run", 39.78, 39.85, -77.30, -77.24), "white_run": ("gburg", "White Run", 39.77, 39.82, -77.24, -77.17),
-    "queens_creek": ("wburg", "Queen Creek", 37.27, 37.33, -76.72, -76.60), "college_creek": ("wburg", "College Creek", 37.20, 37.30, -76.76, -76.68),
-    "cub_creek": ("wburg", "Cub Creek", 37.27, 37.30, -76.66, -76.63), "kings_creek": ("wburg", "Kings Creek", 37.24, 37.30, -76.66, -76.58),
+SRC = {   # key: (rivers_<map>.json, name, keep box lat0, lat1, lon0, lon1[, max chaining gap deg])   (Battle 27: lbh from Custer #23, lbwide / plains / hills / usa new)
+    "little_bighorn": ("lbh", "Little Bighorn River", 45.45, 45.62, -107.50, -107.30),
+    "little_bighorn_w": ("lbwide", "Little Bighorn River", 45.00, 45.75, -107.70, -107.20), "bighorn_w": ("lbwide", "Bighorn River", 45.10, 45.80, -108.10, -107.50),
+    "rosebud_w": ("lbwide", "Rosebud Creek", 45.00, 45.80, -107.10, -106.50), "tongue_w": ("lbwide", "Tongue River", 45.00, 45.80, -106.90, -106.20),
+    "reno_creek_w": ("lbwide", "Reno Creek", 45.40, 45.56, -107.40, -107.15),
+    "missouri_p": ("plains", "Missouri River", 42.5, 48.5, -110.5, -97.5, 0.08), "yellowstone_p": ("plains", "Yellowstone River", 45.5, 48.2, -110.0, -103.9, 0.08),
+    "powder_p": ("plains", "Powder River", 44.0, 46.8, -106.8, -105.0, 0.08), "tongue_p": ("plains", "Tongue River", 44.8, 46.5, -107.2, -105.8, 0.08),
+    "bighorn_p": ("plains", "Bighorn River", 44.0, 46.2, -108.5, -107.2, 0.08), "rosebud_p": ("plains", "Rosebud Creek", 45.0, 46.3, -107.0, -106.4, 0.08),
+    "little_missouri_p": ("plains", "Little Missouri River", 44.6, 47.6, -104.8, -102.2, 0.08), "cheyenne_p": ("plains", "Cheyenne River", 43.2, 45.0, -104.5, -100.6, 0.08),
+    "belle_fourche_p": ("plains", "Belle Fourche River", 44.3, 44.9, -104.5, -102.4, 0.08), "white_p": ("plains", "White River", 43.0, 44.0, -103.5, -99.5, 0.08),
+    "north_platte_p": ("plains", "North Platte River", 41.0, 42.9, -106.0, -101.0, 0.08), "niobrara_p": ("plains", "Niobrara River", 42.3, 43.0, -103.5, -98.3, 0.08),
+    "milk_p": ("plains", "Milk River", 47.9, 49.0, -112.0, -106.2, 0.08),
+    "cheyenne_h": ("hills", "Cheyenne River", 43.0, 44.8, -104.5, -101.0, 0.04), "belle_fourche_h": ("hills", "Belle Fourche River", 44.3, 45.0, -104.5, -102.0, 0.04),
+    "white_h": ("hills", "White River", 42.8, 44.0, -103.6, -100.5, 0.04), "french_creek_h": ("hills", "French Creek", 43.55, 43.85, -103.85, -103.10, 0.03),
+    "rapid_creek_h": ("hills", "Rapid Creek", 43.95, 44.20, -103.90, -102.90, 0.03), "niobrara_h": ("hills", "Niobrara River", 42.0, 43.0, -104.2, -100.5, 0.04),
+    "missouri_u": ("usa", "NE Missouri", 38.5, 48.5, -112.0, -90.0, 0.15), "mississippi_u": ("usa", "NE Mississippi", 29.0, 47.5, -96.0, -88.5, 0.15),
+    "ohio_u": ("usa", "NE Ohio", 36.8, 40.8, -89.3, -80.0, 0.15), "yellowstone_u": ("usa", "NE Yellowstone", 45.5, 48.2, -110.0, -103.9, 0.15),
 }
-# hand centre-lines where the river is an AREA with no named line: the tidal James and York on wburg (LOW, mid-channel by eye on the TIGER areas)
-HAND = {
-    "james_wb": [[37.2050, -76.7950], [37.2080, -76.7600], [37.2150, -76.7200], [37.2160, -76.6900], [37.2120, -76.6600], [37.2050, -76.6300], [37.1980, -76.6000]],
-    "york_wb": [[37.3200, -76.6150], [37.3050, -76.5950], [37.2900, -76.5750], [37.2750, -76.5550]],
-}
+HAND = {}
 D = lambda a, b: math.hypot(a[0] - b[0], (a[1] - b[1]) * 0.83)
 out = {}
-for key, (m, nm, la0, la1, lo0, lo1) in SRC.items():
+for key, (m, nm, la0, la1, lo0, lo1, *gap) in SRC.items():
+    GAP = gap[0] if gap else 0.02
     segs = [[tuple(p) for p in s if la0 <= p[0] <= la1 and lo0 <= p[1] <= lo1] for s in json.load(open(f"kit/data/rivers_{m}.json")).get(nm, [])]
     segs = [s for s in segs if len(s) > 1]
     if not segs: print("none", key); continue
@@ -36,7 +38,7 @@ for key, (m, nm, la0, la1, lo0, lo1) in SRC.items():
                 for end in ("head", "tail"):
                     d = D(chain[-1], q[0]) if end == "tail" else D(chain[0], q[-1])
                     if best is None or d < best[0]: best = (d, i, q, end)
-        if best[0] > 0.02: break
+        if best[0] > GAP: break
         _, i, q, end = best; segs.pop(i); chain = chain + list(q) if end == "tail" else list(q) + chain
     tot = L(chain); step = tot / 60; res = [chain[0]]; acc = 0
     for a, b in zip(chain, chain[1:]):

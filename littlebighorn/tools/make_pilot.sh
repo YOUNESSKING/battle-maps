@@ -1,7 +1,7 @@
 #!/bin/bash
 # Pilot (hook-a opening + hook-c + hook-d + hook-b): frame-exact concat (each scene cut to round(end*30)-round(start*30) frames), the locked film
 # mix over WIN 0-82.05 (make_film_audio.py), mux -> build/pilot.mp4. usage: bash tools/make_pilot.sh
-set -e; cd /home/user/battle-maps/hancock; R=renders_pilot
+set -e; cd /home/user/battle-maps/littlebighorn; R=renders_pilot
 declare -A S=( [hook-a_open]="0 13.81" [hook-c]="13.81 31.32" [hook-d]="31.32 57.33" [hook-b]="57.33 82.05" )
 : > build/pilot_list.txt
 for s in hook-a_open hook-c hook-d hook-b; do set -- ${S[$s]}; n=$(python3 -c "print(round($2*30)-round($1*30))")

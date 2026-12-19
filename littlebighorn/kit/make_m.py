@@ -59,12 +59,16 @@ def relief(img, close):
     for poly in C["relief"]: d.polygon([(P(la, lo)[0] / 4, P(la, lo)[1] / 4) for la, lo in poly], fill=255)
     for la, lo, rm, hm in C.get("mounds", []):
         cx, cy = P(la, lo); rr = rm * 2.2 / mpp0 / 4; d.ellipse([cx / 4 - rr, cy / 4 - rr, cx / 4 + rr, cy / 4 + rr], fill=255)
-    mk = cv2.resize(cv2.GaussianBlur(np.asarray(mask).astype(np.float32) / 255, (0, 0), 18 * RS), (W, H)) * (~WATER)
+    # BATTLE 27 (optional, additive): relief_feather = mask feather (default 18, on the /4 grid; small-scale maps need a tighter edge),
+    # relief_gain = opacity multiplier of the lit / shaded paint (default 1; the z7 / z9 DEM is smooth at 100-430 m per image px)
+    mk = cv2.resize(cv2.GaussianBlur(np.asarray(mask).astype(np.float32) / 255, (0, 0), C.get('relief_feather', 18) * RS), (W, H)) * (~WATER)
+    mk = np.clip(mk * C.get('relief_gain', 1.0), 0, 1.3)
 
     lit = np.clip(sh, 0, None)[..., None] * mk[..., None]; shd = np.clip(-sh, 0, None)[..., None] * mk[..., None]
     base_bl = cv2.GaussianBlur(img, (0, 0), 20 * RS)
     LITC = np.clip(base_bl * 0.55 + np.array([168, 156, 104], np.float32) * 0.45, 0, 255)      # olive-tan lit crest (colours from the grass)
     SHDC = np.clip(base_bl * 0.45 + np.array([40, 42, 22], np.float32) * 0.55, 0, 255)        # olive-charcoal shade
+    lit = np.clip(lit, 0, 1 / 0.75); shd = np.clip(shd, 0, 1 / 0.85)
     out = img * (1 - lit * 0.75) + LITC * lit * 0.75
     out = out * (1 - shd * 0.85) + SHDC * shd * 0.85
     return out

@@ -536,6 +536,15 @@
    ],
    "src": "= lbh/last_stand_hill",
    "acc_m": 40
+  },
+  "lbw/lbh_mouth": {
+   "ll": [
+    45.73865,
+    -107.56845
+   ],
+   "src": "derived: NHD flowlines (rivers_lbwide.json) shared end vertex of Little Bighorn River and Bighorn River",
+   "acc_m": 150,
+   "note": "Mouth of the Little Bighorn on the Bighorn, ~3 km NW of today's Hardin (not baked). Terry/Gibbon reached it 26 Jun 1876."
   }
  },
  "lines": {
