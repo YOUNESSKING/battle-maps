@@ -15,15 +15,18 @@
 //   warriors drew off." 12.46-16.01 ("fighting in the snow" ~13.9, "the warriors drew off" ~15.2) | pause 16.01-16.76 (CANNON 2) | "Few men died
 //   on either side." 16.76-18.38 | pause | "But Crazy Horse's people were cold," 19.07-21.13 | "short of ammunition," 21.41-22.48 | "and running
 //   out of places to go." 22.68-24.27 | silence to 25.07.
-// Beats: frame 0 = the Tongue close (Fort Keogh at the top); plaque 25 NOVEMBER 1876 (= ch5-4's) -> JANUARY 1877 on "In January"; "Colonel Nelson
-//   Miles": his banner on the lead infantry box; the column (3 infantry boxes + the kit gun box) marches up the Tongue; "Tongue River": the carved
-//   river name; "two cannon": the gun box pulses; "On the eighth": plaque 8 JANUARY 1877; "in a blizzard": snow falls (cold light); the column takes
-//   its ground at the bend (gun on the knoll); "Crazy Horse's warriors": five red boxes come off the ridges (W, S, SE), CRAZY HORSE tag; they halt
-//   ~40 px short; "Wolf Mountain": the place label; CANNON 1 (12.06, auto-aimed at the nearest red box) -> the red boxes hit; "fighting in the snow":
-//   the warriors lunge and fall back; "the warriors drew off": they withdraw south-west into the snow; CANNON 2 (16.05, at open ground behind them);
-//   "Few men died on either side": card; "But Crazy Horse's people were cold": the camera pulls back to their lodges in the snow up the valley;
-//   "short of ammunition": the red boxes shrink and dim; "running out of places to go": a blue box at Fort Keogh and thin blue arrows close in
-//   from the north and the south-east.
+// Beats (fix r2: critics A 5-8, B 4/5/7/12): frame 0 = the Tongue close (Fort Keogh at the top), Miles's hill (ink hachure mark) on the east bank
+//   above the river bend; plaque 25 NOVEMBER 1876 (= ch5-4's) -> JANUARY 1877 on "In January"; "Colonel Nelson Miles": his banner on the lead
+//   infantry box; the column (3 infantry boxes + the kit gun box) marches up the Tongue; "Tongue River": the carved river name; "two cannon": the gun
+//   box pulses; "On the eighth": plaque 8 JANUARY 1877; "in a blizzard": the blizzard (sourced): the kit snow at full strength + two wind-driven streak
+//   layers + a cold grey snow light on the ground (under units/labels/cards); the column takes the hilltop (gun on the top, infantry round it);
+//   "Crazy Horse's warriors": five red boxes come off the ridges (W across the river, SW, S, SE, E), CRAZY HORSE tag; they halt outside the hill
+//   (>= ~45 screen px edge to edge, never inside the position); "Wolf Mountain": the label on the hill; CANNON 1 (12.1, right after "The guns opened
+//   up," in the pause 12.07-12.46; gun report only, no impact boom cue under the next words) -> r1, r2 shaken; "fighting in the snow": a short
+//   push and fall back, still outside; "the warriors drew off": they withdraw south-west into the snow; CANNON 2 (16.23, the pause 16.21-16.75, at open
+//   ground behind them); "Few men died on either side": card; the snow thins; "But Crazy Horse's people were cold": the camera pulls back to their
+//   lodges in the snow up the valley; "short of ammunition": the red boxes shrink and dim; "running out of places to go": the light narrows on the
+//   people in the snow (no loose arrows, no lone box). THE ARMIES subs neutral ("the column" / "the warriors": no name before its word).
 {
 const P = "ch5-5";
 const _p = [at(P, "In January"), at(P, "Colonel Nelson Miles"), at(P, "Tongue River"), at(P, "two cannon"), at(P, "On the eighth"), at(P, "in a blizzard"),
@@ -31,12 +34,12 @@ const _p = [at(P, "In January"), at(P, "Colonel Nelson Miles"), at(P, "Tongue Ri
   at(P, "Few men died on either side"), at(P, "But Crazy Horse's people were cold"), at(P, "short of ammunition"), at(P, "running out of places to go")];   // (the phrases, checked to exist)
 const W_ = { jan: 0.02, miles: 0.97, tongue: 3.6, cannon: 4.4, eighth: 5.62, bliz: 6.4, ch: 7.36, wolf: 9.6, guns: 10.99, fight: 13.9, drew: 15.2,
   few: 16.76, cold: 19.07, ammo: 21.41, run: 22.68 };
-const G1 = 12.07, G2 = 16.07;   // the voice pauses 12.04-12.46 and 16.01-16.76
+const G1 = 12.08, G2 = 16.23;   // fix r2: the voice pauses 12.07-12.46 (right after "The guns opened up,") and 16.21-16.75 (after "drew off.")
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08 });
-const C0 = [1242, 768, 3.0], CB = [1212, 858, 3.3], CF = [1205, 870, 3.15], CP = [1185, 860, 2.0];
-camera([[0, ...C0], [W_.eighth, 1228, 812, 3.1, "sine.inOut"], [W_.ch, ...CB, "sine.inOut"], [G1 - 0.15, 1212, 858, 3.34, "sine.inOut"], [G1 + 0.03, 1212, 858, 3.34, "none"],
-  [W_.drew, ...CF, "sine.inOut"], [G2 - 0.15, 1205, 870, 3.14, "sine.inOut"], [G2 + 0.03, 1205, 870, 3.14, "none"], [W_.cold + 1.4, ...CP, "power2.inOut"], [END, 1188, 858, 1.95, "sine.inOut"]]);
+const C0 = [1242, 768, 3.0], CB = [1230, 864, 3.3], CF = [1225, 880, 3.15], CP = [1195, 866, 2.0];
+camera([[0, ...C0], [W_.eighth, 1228, 812, 3.1, "sine.inOut"], [W_.ch, ...CB, "sine.inOut"], [G1 - 0.15, 1230, 864, 3.34, "sine.inOut"], [G1 + 0.03, 1230, 864, 3.34, "none"],
+  [W_.drew, ...CF, "sine.inOut"], [G2 - 0.15, 1225, 880, 3.14, "sine.inOut"], [G2 + 0.03, 1225, 880, 3.14, "none"], [W_.cold + 1.4, ...CP, "power2.inOut"], [END, 1198, 864, 1.95, "sine.inOut"]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 const PULSE = (el, t, k = 1.25) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
@@ -46,15 +49,28 @@ BW.dateNow("25 November 1876");
 BW.date("January 1877", W_.jan + 0.1); SFX("tick", W_.jan + 0.2);
 BW.date("8 JANUARY 1877", W_.eighth + 0.05); SFX("tick", W_.eighth + 0.15);
 // THE ARMIES (from frame 0; out for the card, back after it)
-const ARMIES = [{ name: "US Army", sub: "Miles's infantry", color: "#2c57b7" }, { name: "Lakota · Northern Cheyenne", sub: "Crazy Horse's warriors", color: "#bc2528" }];
+const ARMIES = [{ name: "US Army", sub: "the column", color: "#2c57b7" }, { name: "Lakota · Northern Cheyenne", sub: "the warriors", color: "#bc2528" }];   // fix r2 (critic B 5/7): no names before their words
 BW.legend(0, W_.few - 0.2, ARMIES); NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
 BW.legend(W_.cold + 0.3, END + 1, ARMIES);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the column up the Tongue (river path from Fort Keogh to the bend), then its ground at the bend: gun on the knoll, the infantry round it
 const RIV = [[1277, 737], [1271, 745], [1263, 752], [1255, 759], [1246, 769], [1238, 778], [1236, 785], [1234, 789], [1233, 797], [1232, 803], [1233, 809],
   [1232, 818], [1228, 823], [1223, 829], [1217, 834], [1212, 842], [1208, 849]];
+const HILL = [1236, 853];
+// the hill (ink hachure mark, old-map style): Miles's hilltop above the Tongue, on the map from frame 0 (ground, not a label): a soft shadowed
+//   knoll, short hachures falling away from its rim (longer and darker on the south-east, shadow side), a pale top where the guns stand
+{ const rx = 50, ry = 35, N = 120; let h = "";
+  for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2, j = Math.sin(i * 12.9898 + 3.1) * 43758.5453, q = j - Math.floor(j), c = Math.cos(a), sn = Math.sin(a);
+    const sh = Math.max(0, Math.cos(a - 0.7)), r0 = 0.66 + 0.06 * q, L = 0.16 + 0.10 * q + 0.14 * sh, w = (0.55 + 0.45 * sh).toFixed(2);
+    h += `<line x1="${(c * rx * r0).toFixed(1)}" y1="${(sn * ry * r0).toFixed(1)}" x2="${(c * rx * (r0 + L)).toFixed(1)}" y2="${(sn * ry * (r0 + L)).toFixed(1)}" stroke-width="${w}" opacity="${(0.45 + 0.4 * sh).toFixed(2)}"/>`; }
+  const HM = GG.pin(`<svg width="120" height="86" viewBox="-60 -43 120 86" style="display:block;overflow:visible"><defs><radialGradient id="hmG" cx="42%" cy="38%" r="62%">
+      <stop offset="0" stop-color="#f1ead8" stop-opacity=".34"/><stop offset=".55" stop-color="#cfc6b0" stop-opacity=".16"/><stop offset="1" stop-color="#2b2218" stop-opacity=".26"/></radialGradient></defs>
+    <ellipse cx="4" cy="4" rx="${rx * 0.98}" ry="${ry * 0.98}" fill="#2b2218" opacity=".16"/><ellipse rx="${rx * 0.86}" ry="${ry * 0.86}" fill="url(#hmG)"/>
+    <g stroke="#3e3226" stroke-linecap="round">${h}</g></svg>`, HILL[0], HILL[1], {}); gsap.set(HM, { autoAlpha: 1 }); }
 const OFFR = (p) => [p[0] + 9, p[1] + 2];   // the column rides the east bank (off the carved river line)
-const COLS = { i1: [9, [1196, 846]], i2: [6, [1228, 856]], i3: [3, [1206, 868]], gun: [0, [1222, 832]] };   // [start index on RIV (gaps ~27 px = ~80 screen px), final spot]
+// fix r2 (critic A 6): Miles's position = a hilltop on the east bank above the Tongue (ink hill mark HILL below): the gun on the top, the infantry
+//   round it facing west / south (gaps ~19-21 map px = ~62-70 screen px at 3.3x)
+const COLS = { i1: [9, [1219, 852]], i2: [6, [1253, 852]], i3: [3, [1236, 865]], gun: [0, [1236, 843]] };   // [start index on RIV (gaps ~27 px = ~80 screen px), final spot]
 Object.entries(COLS).forEach(([id, [k, q]]) => UNIT(id, "allies", OFFR(RIV[k]), id === "gun" ? "artillery" : "infantry", { ech: "" }));
 const MB = BANNER("miles", "Nelson A. Miles", "us", "i1", W_.miles + 0.05, { side: [270, -40] });   // stake well east of the lead box: off the column, the gun, the labels and the attack
 SFX("hit", W_.miles + 0.1);
@@ -66,27 +82,53 @@ const SPD = Math.max(...Object.values(CPATH).map(LEN)) / (TM1 - TM0);   // one s
 Object.entries(CPATH).forEach(([id, pp]) => march(id, pp, TM0, LEN(pp) / SPD, { trail: false, dustSize: 3.2, dustOp: 0.35 }));
 RIVER("tongue_p", "Tongue River", W_.tongue + 0.02, { near: [1255, 760], side: "below", s: 3.05 });
 PULSE(BLK("gun"), W_.cannon + 0.1, 1.3); SFX("tick", W_.cannon + 0.15);
-// "in a blizzard": snow (sourced: the blizzard at Wolf Mountain), from its word to the end
-WXI(); W.snow({ t0: W_.bliz, t1: END + 2, intensity: 0.62, ground: false, fadeIn: 1.4 });
+// "in a blizzard": snow (sourced: the blizzard at Wolf Mountain), from its word to the end: a dense wind-driven fall during the fight, thinning after
+//   the warriors draw off; a cold grey snow light on the ground layer (under the units, labels and cards: desaturate + whiten toward snow)
+WXI(); W.snow({ t0: W_.bliz, t1: W_.drew + 1.6, intensity: 1.0, ground: false, fadeIn: 1.2, fadeOut: 1.8, wind: 62 });
+W.snow({ t0: W_.bliz, t1: END + 2, intensity: 0.55, ground: false, fadeIn: 1.2, wind: 40 });
+{ const WO = document.getElementById("world"), OV = document.getElementById("overlay");
+  const lay = (css, op) => { const el = document.createElement("div"); el.style.cssText = `position:absolute;left:0;top:0;width:2880px;height:1620px;pointer-events:none;${css}`;
+    if (OV && OV.parentNode === WO) WO.insertBefore(el, OV); else WO.appendChild(el); gsap.set(el, { autoAlpha: 0 }); tl.to(el, { autoAlpha: op, duration: 1.6, ease: "sine.inOut" }, W_.bliz); return el; };
+  lay("background:rgb(128,128,128);mix-blend-mode:saturation", 0.62);      // cold: most of the summer green goes
+  lay("background:rgb(156,164,178);mix-blend-mode:screen", 0.55);          // snow-whitened ground, blue-grey light
+  lay("background:rgb(196,202,212);mix-blend-mode:multiply", 0.35); }      // overcast: no bright highlights
+// the blizzard's driven snow: two tiled streak layers (far = fine, slow; near = longer streaks, fast) blowing west-south-west over the screen,
+//   dense in the fight, thinning once the warriors draw off (deterministic: timeline transforms only, no clocks)
+{ const TILE = 512, FX = document.getElementById("fx");
+  const tile = (n, len, wd, op, seed) => { let g = ""; for (let i = 0; i < n; i++) { const r = (k) => { const v = Math.sin((i * 7.13 + k * 3.7 + seed) * 12.9898) * 43758.5453; return v - Math.floor(v); };
+      const x = r(1) * TILE, y = r(2) * TILE, l = len * (0.6 + 0.8 * r(3)), o = op * (0.5 + 0.5 * r(4));
+      [[0, 0], [-TILE, 0], [0, -TILE], [-TILE, -TILE]].forEach(([dx, dy]) => { g += `<line x1="${(x + dx).toFixed(1)}" y1="${(y + dy).toFixed(1)}" x2="${(x + dx + l * 0.894).toFixed(1)}" y2="${(y + dy - l * 0.447).toFixed(1)}" stroke-opacity="${o.toFixed(2)}"/>`; }); }
+    return `url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${TILE}' height='${TILE}'><g stroke='#f6f8fb' stroke-width='${wd}' stroke-linecap='round'>${g}</g></svg>`)}")`; };
+  const layer = (n, len, wd, op, seed, per, opIn, opOut) => { const el = document.createElement("div");
+    el.style.cssText = `position:absolute;left:0;top:0;width:${1920 + 2 * TILE}px;height:${1080 + TILE}px;pointer-events:none;background-image:${tile(n, len, wd, op, seed)};background-size:${TILE}px ${TILE}px`;
+    if (FX && FX.parentNode) FX.parentNode.insertBefore(el, FX); else SCN.appendChild(el);
+    gsap.set(el, { autoAlpha: 0, x: 0, y: -TILE });
+    const reps = Math.ceil((END - W_.bliz + 1) / per);
+    tl.fromTo(el, { x: 0, y: -TILE }, { x: -2 * TILE, y: 0, duration: per, ease: "none", repeat: reps, immediateRender: false }, W_.bliz - 0.2);
+    tl.to(el, { autoAlpha: opIn, duration: 1.4, ease: "sine.inOut" }, W_.bliz); tl.to(el, { autoAlpha: opOut, duration: 1.8, ease: "sine.inOut" }, W_.drew + 0.4); return el; };
+  layer(90, 7, 1.3, 0.75, 11, 3.2, 0.85, 0.35);     // far: fine flakes
+  layer(38, 16, 2.0, 0.7, 29, 1.7, 0.8, 0.25); }    // near: driven streaks
 // "Crazy Horse's warriors": five red boxes off the ridges (W, S, SE); they halt ~40 screen px short of the blue
-const RED = { r1: [[1112, 826], [1170, 838]], r2: [[1110, 884], [1176, 866]], r3: [[1158, 946], [1190, 890]], r4: [[1240, 952], [1228, 888]], r5: [[1302, 912], [1252, 876]] };
+// fix r2 (critic A 6): from the west (across the river), south-west, south, south-east and east; they halt outside the hill, >= ~25 map px (~85 screen
+//   px centre to centre, ~45 px edge to edge) off the nearest blue box; never inside Miles's position
+const RED = { r1: [[1140, 830], [1193, 846]], r2: [[1150, 905], [1207, 878]], r3: [[1225, 952], [1236, 893]], r4: [[1302, 935], [1267, 881]], r5: [[1336, 872], [1280, 850]] };
 Object.entries(RED).forEach(([id, r], i) => { UNIT(id, "british", r[0], "cavalry", { ech: "", t: W_.ch + 0.05 + 0.06 * i, ...(id === "r3" ? { name: "CRAZY HORSE", nameAt: W_.ch + 0.1 } : {}) });
   march(id, [r[0], [(r[0][0] * 2 + r[1][0]) / 3, (r[0][1] * 2 + r[1][1]) / 3], r[1]], W_.ch + 0.3 + 0.08 * i, W_.wolf + 0.4 - W_.ch - 0.08 * i, { trail: false, dustSize: 3.4, dustOp: 0.4 }); });
-PLACE_LABEL("Wolf Mountain", [1140, 800], W_.wolf + 0.02, { size: 30, dy: 0 });
+PLACE_LABEL("Wolf Mountain", [1236, 818], W_.wolf + 0.02, { size: 30, dy: 0 });   // on the hill (above the gun)
 // CANNON 1 in the pause after "The guns opened up" (impact dust on open ground beside the target); the red boxes reel
 const SHOT = (from, tw, tgt, off, unit) => { const t = Math.ceil(tw * 30 - 1e-6) / 30, l = Math.hypot(tgt[0] - from[0], tgt[1] - from[1]), m = [from[0] + (tgt[0] - from[0]) / l * 3, from[1] + (tgt[1] - from[1]) / l * 3];
-  SFX("fire", t); SFX("impact", t + 0.5); BW.cannon(m, t, tgt, { unit, impact: 0.5, target: tgt, impactOff: off }); return t; };
+  SFX("fire", t); BW.cannon(m, t, tgt, { unit, impact: 0.5, target: tgt, impactOff: off }); return t; };   // fix r2 (critic B 5b): no "impact" boom cue (its tail ran under "and after a few hours"); the gun report sits in the pause
 const TS1 = SHOT(COLS.gun[1], G1, RED.r1[1], [-8, 5], "gun");
 ["r1", "r2"].forEach((id, i) => BW.hit(id, TS1 + 0.5 + 0.06 * i, { from: COLS.gun[1], at: RED[id][1], loss: 0.06, marks: 0, shaken: true, until: END + 1 }));
 // "fighting in the snow": the warriors lunge and fall back
-const LUNGE = { r3: [1196, 882], r4: [1226, 880], r5: [1245, 870] };
+const LUNGE = { r3: [1236, 886], r4: [1261, 875], r5: [1273, 849] };   // a short push, still outside the hill
 Object.entries(LUNGE).forEach(([id, p], i) => { march(id, [RED[id][1], p], W_.fight - 0.3 + 0.12 * i, 0.6, { trail: false, dustSize: 3, dustOp: 0.35 });
   march(id, [p, RED[id][1]], W_.fight + 0.5 + 0.12 * i, 0.7, { trail: false, dustSize: 3, dustOp: 0.35 }); });
 // "the warriors drew off": south-west into the snow (each keeps its side: no paths cross)
-const AWAY = { r1: [1110, 870], r2: [1118, 900], r3: [1146, 930], r4: [1180, 948], r5: [1214, 948] };
+const AWAY = { r1: [1150, 862], r2: [1162, 906], r3: [1206, 936], r4: [1252, 942], r5: [1296, 916] };
 Object.entries(AWAY).forEach(([id, p], i) => march(id, [RED[id][1], p], W_.drew + 0.1 + 0.08 * i, G2 - 0.35 - W_.drew - 0.1 - 0.08 * i, { trail: false, dustSize: 3.4, dustOp: 0.35 }));
 // CANNON 2 at the open ground behind them (no hit)
-SHOT(COLS.gun[1], G2, [1176, 912], [-6, 8], "gun");
+SHOT(COLS.gun[1], G2, [1212, 902], [-6, 8], "gun");
 // "Few men died on either side": the card (alone: THE ARMIES out)
 { const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:64px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">FEW MEN DIED ON EITHER SIDE</div>`, "", 860, W_.few + 0.05, W_.cold - 0.2);
   GC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; }
@@ -96,16 +138,14 @@ const LODGES = [[1040, 905], [1056, 898], [1050, 918], [1066, 914], [1034, 924],
 const LODGE_EL = LODGES.map(([x, y]) => { const el = GG.pin(`<svg width="7" height="8" viewBox="-5 -9 10 11" style="display:block;overflow:visible"><path d="M0 -8 L4.6 1.6 L-4.6 1.6 Z" fill="#e9dfc6" stroke="#6b2a1e" stroke-width="0.9"/>
   <path d="M0 -8 L1.6 1.6 L-1.6 1.6 Z" fill="#bc2528" opacity=".85"/></svg>`, x, y, {}); gsap.set(el, { autoAlpha: 0 }); return el; });
 tl.to(LODGE_EL, { autoAlpha: 1, duration: 0.5, stagger: 0.03 }, W_.cold + 0.2);
-const HOME = { r1: [1065, 862], r2: [1105, 900], r3: [1100, 955], r4: [1160, 975], r5: [1212, 992] };   // round the lodges (W) and hanging back (SE); each moves a short way west/south: no crossings
+const HOME = { r1: [1078, 866], r2: [1110, 905], r3: [1150, 950], r4: [1205, 975], r5: [1258, 990] };   // round the lodges (W) and hanging back (SE); each moves a short way west/south: no crossings
 Object.entries(HOME).forEach(([id, p], i) => march(id, [AWAY[id], p], W_.cold + 0.4 + 0.1 * i, 1.8, { trail: false, dustSize: 3, dustOp: 0.3 }));
 hideU(["i2", "i3"], W_.cold + 0.3);
 // "short of ammunition": the red boxes shrink and dim
 Object.keys(HOME).forEach((id, i) => tl.to(BLK(id), { scale: 0.78, opacity: 0.72, duration: 0.6 }, W_.ammo + 0.05 + 0.05 * i));
-// "running out of places to go": Fort Keogh (blue box) and thin blue arrows closing in from the north and the south-east
-UNIT("keogh", "allies", [1272, 712], "infantry", { ech: "", t: W_.run + 0.0 });
-arw({ pts: [[1262, 728], [1220, 800], [1150, 870]], side: "carth", t: W_.run + 0.1, dur: 1.3, width: AW(2.0, 9) });
-arw({ pts: [[1330, 1010], [1240, 975], [1160, 950]], side: "carth", t: W_.run + 0.3, dur: 1.3, width: AW(2.0, 9) });
+// "running out of places to go": the light narrows on the people in the snow (fix r2, critic A 7: the two loose blue strokes and the lone box are gone)
+focus([1080, 920], 120, W_.run + 0.05, END + 1);
 // gun smoke: ONE preset (cannon); K = 1 / the camera scale at the shots; the cloud drifts east, away from the targets
-BW.gl({ mpu: 16, volley: BW.smoke("cannon", { K: 1 / 3.3, cwind: [14, -5], capBoxes: [BW.capBox("target", [1160, 828, 1186, 876], TS1 + 0.4, END + 1)] }) });
+BW.gl({ mpu: 16, volley: BW.smoke("cannon", { K: 1 / 3.3, cwind: [14, -5], capBoxes: [BW.capBox("target", [1182, 836, 1218, 890], TS1 + 0.4, END + 1)] }) });
 if (GD.var.audit) LABEL_AUDIT([2, 5, 8, 11, 14, 17, 20, 23], { show: true });
 }

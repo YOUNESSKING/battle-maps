@@ -14,38 +14,39 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
     BW.musketShot(pts[0], f0, o.aim ? { aim: o.aim(pts[0][0], pts[0][1]) } : {}); return _mv(pts, f0 + 2 / 30, span, Math.max(1, n - 1), o); }; }
 // C2 (c-2), Battle 27 "After the Little Bighorn". Style W borrow look (LOCK v2 = r22), content only, ONE smoke preset (musket.day).
 // Build (from littlebighorn/): python3 kit/build_scene.py c2 lbh c-2 c-2 --borrow
-// Map `lbh` (z14, no roads, no baked names). Map px: Last Stand Hill 1182,224; Calhoun Hill 1295,329; Keogh ridge 1249,279; Ford B 1306,603;
-//   Deep Ravine 1142,309; Reno Hill 1766,1050; village lodges on the west bank (= custer end.js LODGE_LINES).
-// FACTS (FACT_NOTES part1, Custer #23 figures kept): 25 June 1876; Custer's five companies, about 210 men, none survived; 268 US dead by the evening
-//   of the 26th (the whole regiment's dead incl. Reno's and Benteen's); the worst Army defeat of the Indian Wars. Respect: no "massacre", the
-//   warriors defend their village and win; deaths = boxes breaking up (BW.wipe, no marks), no slam on the deaths.
-// Voice (voice_kokoro.wav silences, scene s = film s - 18.93): "On the twenty-fifth of June," 0.13-1.50 | pause | "warriors defending their village
-//   wiped out George Armstrong Custer" 1.87-5.79 ("George Armstrong Custer" ~4.3) | pause 5.79-6.18 (VOLLEY 1) | "and every man in his five
-//   companies." 6.18-8.06 | pause 8.06-8.94 (VOLLEY 2) | "By the next evening," 8.94-9.83 | pause | "two hundred and sixty-eight Americans were
-//   dead." 10.34-12.80 | pause 12.80-13.56 | "It was the worst defeat" 13.56-14.64 | "the United States Army ever suffered in the Indian Wars."
-//   14.87-18.17 | silence to 19.13.
-// Beats: frame 0 = the ridge (Calhoun Hill .. Last Stand Hill) close: Custer's five companies (blue cavalry boxes) on the ridge, the village lodges
-//   below to the south-west, plaque JUNE 1876 -> 25 JUNE 1876 on "On the twenty-fifth of June"; "warriors defending their village": red boxes ride
-//   out from the village side (SW), round the north end and up the coulees (NE, S) and close round the ridge (stop ~85 screen px off), the blue
-//   line edges north toward Last Stand Hill; "George Armstrong Custer": his banner; VOLLEY 1 (5.8, the SW warriors); VOLLEY 2 (8.1, NE + the
-//   ends); the blue boxes break up one after another (BW.wipe, no marks), the banner fades; "By the next evening": plaque 26 JUNE 1876;
-//   "two hundred and sixty-eight": THE ARMIES steps out, the ledger LITTLE BIGHORN / 25-26 June 1876 (rows 268 US DEAD, CUSTER AND ABOUT 210 MEN,
-//   NOT ONE LEFT ALIVE); "It was the worst defeat": the camera pulls back over the whole field (Reno Hill: the surviving companies dug in, warriors
-//   round them), stamp THE WORST DEFEAT; "Indian Wars": the warriors draw off from Reno Hill and the ridge toward the village, the village leaves
-//   (lodges fade).
+// Map `lbh` (z14, no roads, no baked names). Map px (kit/PLACES.md): Battle Ridge runs NW-SE: Last Stand Hill 1182,224 (NW end) .. Battle ridge 1229,268
+//   .. Keogh 1249,279 .. Calhoun Hill 1295,329 (SE end); Deep Ravine 1142,309 (W, down to the river); Ford B 1306,603; Reno Hill 1766,1050;
+//   village lodges on the west bank (= custer end.js LODGE_LINES; the north end 1250..1290, 616..712 is in the frame).
+// FACTS (FACT_NOTES part1; FACTCHECK_A, critic B 4): 25 June 1876; Custer and every man of his five companies killed; "In all, two hundred and
+//   sixty-eight Americans were killed" (the regiment's dead incl. scouts/civilians and the later dead); "the worst defeat the United States Army ever
+//   suffered in the wars on the Great Plains". Respect: no "massacre", the warriors defend their village and win; deaths = boxes fading (BW.wipe, no
+//   marks, no hit wash), no slam on the deaths.
+// Voice (RE-VOICED c-2, voice_kokoro.wav silences, scene s = film s - 18.93): "On the twenty-fifth of June," 0.13-1.45 | pause | "warriors defending
+//   their village wiped out George Armstrong Custer" 1.82-5.71 ("George Armstrong Custer" ~4.2) | pause 5.71-6.12 | "and every man in his five
+//   companies." 6.12-8.27 | pause 8.27-8.83 (THE VOLLEY) | "In all," 8.83-9.33 | pause | "two hundred and sixty-eight Americans were killed."
+//   9.75-12.44 | pause 12.44-13.09 | "It was the worst defeat" 13.09-14.23 ("worst defeat" ~13.45) | "the United States Army ever suffered in the
+//   wars on the Great Plains." 14.45-18.59 ("Great Plains" ~17.7) | silence to 19.13.
+// Beats (fix r2, critic A 3 / B 3, 5a, 9): frame 0 = Battle Ridge with the village's north end in the bottom of the frame: Custer's five companies
+//   (blue cavalry boxes) along the ridge, Calhoun Hill (SE) .. Last Stand Hill (NW); plaque 1876 -> 25 JUNE 1876 on "On the twenty-fifth of June";
+//   "warriors defending their village": the warriors come in loose groups, staggered: from the village across Ford B and up the coulees (S), up Deep
+//   Ravine from the river (W), round the north end (N, NE); each stops >= ~40 screen px short of the blue boxes; "George Armstrong Custer": his
+//   banner on Last Stand Hill with his company, inside the ring; ONE volley in the clean pause 8.27-8.83 (the 0.41 s gap 5.71-6.12 is too short: its
+//   ripple tail ran under "every man"); the blue boxes fade one after another (BW.wipe, no marks), the banner fades; "In all": THE ARMIES steps out,
+//   the ledger LITTLE BIGHORN / 25-26 June 1876, rows CUSTER AND HIS FIVE COMPANIES, then 268 AMERICANS KILLED IN ALL on "two hundred and sixty-eight";
+//   "It was the worst defeat": the camera pulls back over the whole field (Reno Hill: the surviving companies dug in, warriors round them), stamp THE
+//   WORST DEFEAT; "Great Plains": the warriors draw off, the village leaves (lodges fade).
 {
 const P = "c-2";
 const _p = [at(P, "On the twenty-fifth of June"), at(P, "warriors defending their village"), at(P, "George Armstrong Custer"), at(P, "every man in his five companies"),
-  at(P, "By the next evening"), at(P, "two hundred and sixty-eight"), at(P, "It was the worst defeat"), at(P, "Indian Wars")];   // (the phrases, checked to exist)
-const W_ = { d25: 0.13, war: 1.87, custer: 4.3, every: 6.18, next: 8.94, n268: 10.34, dead: 11.8, worst: 13.56, army: 14.87, wars: 17.3 };   // measured onsets
-const V1 = 5.82, V2 = 8.1;   // the voice pauses 5.79-6.18 and 8.06-8.94
+  at(P, "In all"), at(P, "two hundred and sixty-eight"), at(P, "It was the worst defeat"), at(P, "Great Plains")];   // (the phrases, checked to exist)
+const W_ = { d25: 0.13, war: 1.82, custer: 4.2, every: 6.12, inall: 8.83, n268: 9.75, worst: 13.45, army: 14.45, plains: 17.7 };   // measured onsets
+const V2 = 8.29;   // the voice pause 8.27-8.83
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
-const C0 = [1245, 300, 2.0], C1 = [1240, 292, 2.08], CW = [1470, 740, 1.12], CE = [1462, 744, 1.1];
-const KEYS = [[0, ...C0], [V1 - 0.2, ...C1, "sine.inOut"], [W_.worst - 0.1, 1238, 290, 2.1, "sine.inOut"], [W_.army + 0.6, ...CW, "power2.inOut"], [END, ...CE, "sine.inOut"]];
+const C0 = [1262, 405, 1.7], C1 = [1255, 386, 1.78], CW = [1470, 740, 1.12], CE = [1462, 744, 1.1];
+const KEYS = [[0, ...C0], [V2 - 0.2, ...C1, "sine.inOut"], [W_.worst - 0.15, 1254, 384, 1.8, "sine.inOut"], [W_.army + 0.6, ...CW, "power2.inOut"], [END, ...CE, "sine.inOut"]];
 CAM_KEYS = KEYS;   // CAM_AT (VFRONT, BW.wipe) reads the path before camera() at the end (after the volleys fill _VT)
 // ---------------------------------------------------------------------------------------------------------------------------------
-const BLK = (id) => B.units[id].el.querySelector(".blk");
 const NOW0 = (el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, opacity: 1, y: 0 }); };
 const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.length, c = boxes.reduce((a, p) => [a[0] + p[0] / m, a[1] + p[1] / m], [0, 0]);
   const l = Math.hypot(foe[0] - c[0], foe[1] - c[1]) || 1, d = [(foe[0] - c[0]) / l, (foe[1] - c[1]) / l], q = [-d[1], d[0]], e = (o.wide ?? 26) / s;
@@ -56,17 +57,16 @@ const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.
   const n = Math.max(8, Math.min(22, Math.round(18 * L * s / 320))), span = o.span ?? Math.max(0.2, n / 70); const { span: _sp, wide: _wd, ...oo } = o;
   BW.musketVolley(pts, t0, span, n, oo); };
 const LEN = (pts) => pts.reduce((a, p, i) => (i ? a + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0);
-const ADD = (p, v, k) => [p[0] + v[0] * k, p[1] + v[1] * k];
-// plaque (c1 ends on JUNE 1876): the day on its words, the next day on "By the next evening"
-BW.dateNow("June 1876");
+const MEAN = (ps) => ps.reduce((a, p) => [a[0] + p[0] / ps.length, a[1] + p[1] / ps.length], [0, 0]);
+// plaque (c1 ends on 1876): the day on its words
+BW.dateNow("1876");
 BW.date("25 JUNE 1876", W_.d25 + 0.05); SFX("tick", W_.d25 + 0.15);
-BW.date("26 JUNE 1876", W_.next + 0.05); SFX("tick", W_.next + 0.15);
 // THE ARMIES (on from frame 0 = c1's end; out for the ledger, back after it)
-const ARMIES = [{ name: "7th Cavalry", sub: "US Army", color: "#2c57b7" }, { name: "Lakota · Cheyenne · Arapaho", sub: "defending the village", color: "#bc2528" }];
-BW.legend(0, W_.n268 - 0.25, ARMIES); NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
+const ARMIES = [{ name: "7th Cavalry", sub: "US Army", color: "#2c57b7" }, { name: "Lakota · Cheyenne · Arapaho", sub: "the village", color: "#bc2528" }];
+BW.legend(0, W_.inall - 0.25, ARMIES); NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
 BW.legend(W_.worst + 0.2, END + 1, ARMIES);
 // ---------------------------------------------------------------------------------------------------------------------------------
-// the village (lodges, west bank) from frame 0; it leaves on the last words
+// the village (lodges, west bank) from frame 0 (its north end in the bottom of the ridge frame); it leaves on the last words
 const LODGE_LINES = [[[1652, 1286], [1630, 1186], [1590, 1112], [1530, 1062], [1460, 1052], [1408, 980], [1380, 906], [1344, 870]], [[1290, 712], [1268, 660], [1250, 616]]];
 const LODGES = [];
 LODGE_LINES.forEach((L, li) => { const tot = LEN(L), n = Math.round(tot / 13); for (let k = 0; k <= n; k++) { let d = tot * k / n, i = 1;
@@ -76,53 +76,52 @@ LODGE_LINES.forEach((L, li) => { const tot = LEN(L), n = Math.round(tot / 13); f
     LODGES.push([a[0] + (b[0] - a[0]) * q + nx * side * (10 + 8 * j) + (j - 0.5) * 6, a[1] + (b[1] - a[1]) * q + ny * side * (10 + 8 * j)]); }); } });
 const LODGE_EL = LODGES.map(([x, y]) => { const el = GG.pin(`<svg width="15" height="17" viewBox="-5 -9 10 11" style="display:block;overflow:visible"><path d="M0 -8 L4.6 1.6 L-4.6 1.6 Z" fill="#e9dfc6" stroke="#6b2a1e" stroke-width="0.9"/>
   <path d="M0 -8 L1.6 1.6 L-1.6 1.6 Z" fill="#bc2528" opacity=".85"/><path d="M-1.2 -9.6 L0 -7.6 L1.2 -9.6" stroke="#3a2a18" stroke-width=".6" fill="none"/></svg>`, x, y, {}); gsap.set(el, { autoAlpha: 1 }); return el; });
-tl.to(LODGE_EL, { autoAlpha: 0, duration: 1.4, stagger: 0.004 }, W_.wars - 0.3);
+tl.to(LODGE_EL, { autoAlpha: 0, duration: 1.4, stagger: 0.004 }, W_.plains - 0.3);
 // ---------------------------------------------------------------------------------------------------------------------------------
-// Custer's five companies on the ridge (Calhoun Hill -> Last Stand Hill); they edge north while the warriors close in
-const D = [-0.737, -0.676], NSW = [-0.676, 0.737], NNE = [0.676, -0.737];   // the ridge direction (to Last Stand Hill) and its two sides
-const BB0 = [[1300, 335], [1272, 305], [1246, 280], [1220, 256], [1188, 229]], BB1 = BB0.map((p) => ADD(p, D, 10));
-const BLUE = ["c1", "c2", "c3", "c4", "c5"];
-BLUE.forEach((id, i) => { const p0 = ADD(BB0[i], D, -55); UNIT(id, "allies", p0, "cavalry", { ech: "" });   // riding up onto the ridge from frame 0
-  march(id, [p0, BB0[i]], 0.0, 1.75, { trail: false, dustSize: 10, dustOp: 0.4 }); B.move(id, W_.war + 0.3 + i * 0.05, 2.6, ...BB1[i]); });
-const CUS = BANNER("custer", "George A. Custer", "us", "c5", W_.custer + 0.05, { side: [-230, -60] });
-// the warriors: SW side from the village (Deep Ravine / Greasy Grass Ridge), NE side round the north end, the ends from the coulees
-const MID = BB1.slice(1).map((p, i) => [(p[0] + BB1[i][0]) / 2, (p[1] + BB1[i][1]) / 2]);
-const RSW = MID.map((p) => ADD(p, NSW, 42)), RNE = MID.map((p) => ADD(p, NNE, 42)), RS = ADD(BB1[0], D, -46), RN = ADD(BB1[4], D, 46);
-const RED = {};
-RSW.forEach((p, i) => { RED["s" + i] = [ADD(p, NSW, 165), p]; });
-RNE.forEach((p, i) => { RED["n" + i] = [ADD(p, NNE, 160), p]; });
-RED.e0 = [[RS[0] + 110, RS[1] + 120], RS]; RED.e1 = [[RN[0] - 120, RN[1] - 110], RN];
-const TRIDE = W_.war + 0.05, TARR = V1 - 0.4;   // every ride ends >= 0.3 s before volley 1
-Object.entries(RED).forEach(([id, [a, b]], i) => { UNIT(id, "british", a, "cavalry", { ech: "", t: TRIDE + 0.04 * i });
-  march(id, [a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], b], TRIDE + 0.15 + 0.06 * (i % 4), TARR - TRIDE - 0.15 - 0.06 * (i % 4), { trail: false, dustSize: 10, dustOp: 0.45 }); });
-// VOLLEY 1 (the SW warriors), VOLLEY 2 (the NE warriors + the ends) in the voice pauses; auto-aim at the nearest blue box
-const BC = BB1.reduce((a, p) => [a[0] + p[0] / 5, a[1] + p[1] / 5], [0, 0]);
-VFRONT(RSW, BC, V1, { seed: 71, shake: BLUE, span: 0.3 });
-VFRONT([RN, ...RNE, RS], BC, V2, { seed: 72, shake: BLUE, span: 0.45 });
-BLUE.forEach((id, i) => BW.hit(id, V1 + 0.3 + 0.05 * i, { from: RSW[Math.min(i, 3)], at: BB1[i], loss: 0.1, marks: 0 }));
-// "every man in his five companies": the blue boxes break up one after another (no marks), Custer's banner fades last
-["c1", "c2", "c3", "c4", "c5"].forEach((id, i) => BW.wipe(id, V2 + 0.45 + i * 0.22, { at: BB1[i], marks: 0 }));
-tl.to(CUS, { autoAlpha: 0, duration: 1.2 }, V2 + 1.2);
+// Custer's five companies along Battle Ridge (Calhoun Hill SE .. Last Stand Hill NW; gaps 36-52 map px = 61-88 screen px at 1.7)
+const BB = { c1: [1298, 333], c2: [1274, 292], c3: [1243, 266], c4: [1209, 249], c5: [1182, 222] };   // L (Calhoun Hill), I (Keogh), C, E, F (Last Stand Hill)
+const BLUE = Object.keys(BB);
+BLUE.forEach((id) => UNIT(id, "allies", BB[id], "cavalry", { ech: "" }));
+const CUS = BANNER("custer", "George A. Custer", "us", "c5", W_.custer + 0.05, { side: [0, -16] });   // on Last Stand Hill with his men, inside the ring (the north warriors stand NW / NE of it: the banner never covers a box)
+// the warriors: loose groups, staggered, from below and from the north; each halts >= 46 map px (~80 screen px centre to centre) off the nearest blue box
+const RED = {
+  // Gall's warriors: out of the village, across Ford B and up the coulees toward Calhoun Hill (S)
+  s0: [[1310, 562], [1322, 470], [1318, 378]], s1: [[1352, 540], [1366, 440], [1352, 352]], s2: [[1266, 578], [1262, 470], [1270, 374]],
+  // up Deep Ravine from the river (W)
+  w0: [[1150, 408], [1190, 362], [1222, 322]], w1: [[1098, 344], [1140, 314], [1170, 292]], w2: [[1066, 290], [1104, 262], [1136, 246]],
+  // round the north end (N, NE)
+  n0: [[1080, 150], [1104, 172], [1128, 192]], n1: [[1196, 96], [1230, 130], [1240, 176]], e0: [[1232, 128], [1266, 168], [1262, 222]],
+};
+const T0 = { s0: 1.9, s1: 2.15, s2: 2.4, w0: 2.7, w1: 2.95, w2: 3.2, n0: 3.6, n1: 3.9, e0: 4.3 }, TARR = V2 - 0.35;   // every ride ends >= 0.3 s before the volley
+Object.entries(RED).forEach(([id, pp]) => { UNIT(id, "british", pp[0], "cavalry", { ech: "", t: T0[id] - 0.1 });
+  march(id, pp, T0[id] + 0.1, TARR - T0[id] - 0.1 - (id < "s" ? 0.4 : 0), { trail: false, dustSize: 9, dustOp: 0.45 }); });
+// THE VOLLEY in the clean pause after "five companies." (three groups along their whole fronts, auto-aim at the nearest blue box)
+const FIN = (ids) => ids.map((id) => RED[id][2]);
+VFRONT(FIN(["s2", "s0", "s1"]), MEAN([BB.c1, BB.c2]), V2, { seed: 71, shake: BLUE, span: 0.3 });
+VFRONT(FIN(["w0", "w1", "w2"]), MEAN([BB.c3, BB.c4, BB.c5]), V2 + 0.07, { seed: 72, shake: BLUE, span: 0.3 });
+VFRONT(FIN(["n0", "n1", "e0"]), MEAN([BB.c5, BB.c4, BB.c3]), V2 + 0.13, { seed: 73, shake: BLUE, span: 0.3 });
+// "every man in his five companies": the blue boxes fade one after another (no marks, no hit wash), Custer's banner fades last
+["c1", "c2", "c3", "c4", "c5"].forEach((id, i) => BW.wipe(id, V2 + 0.4 + i * 0.16, { at: BB[id], marks: 0 }));
+tl.to(CUS, { autoAlpha: 0, duration: 1.0 }, V2 + 1.05);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // Reno Hill (off screen until the pull-back): the surviving companies dug in, warriors round them
 const RH = { h0: [1735, 1065], h1: [1805, 1045], h2: [1768, 990] };
 Object.entries(RH).forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech: "" }));
 const RHR = { q0: [[1655, 1030], [1560, 1060]], q1: [[1700, 1145], [1610, 1180]], q2: [[1860, 1115], [1700, 1240]] };
 Object.entries(RHR).forEach(([id, r]) => UNIT(id, "british", r[0], "cavalry", { ech: "" }));
-// "two hundred and sixty-eight": the ledger alone (THE ARMIES out), the rows on their words
-BW.O.ledger.show(W_.n268 + 0.05, { title: "LITTLE BIGHORN", sub: "25-26 June 1876" });
-BW.rowParts("blue", [["268 US dead", W_.n268 + 0.3]]);
-BW.rowParts("blue", [["Custer and about 210 men", W_.dead - 0.4]]);
-BW.rowParts("blue", [["not one left alive", W_.dead + 0.5]]);
-BW.O.ledger.hide(W_.worst - 0.3);
+// "In all": the ledger alone (THE ARMIES out); the rows = only spoken things
+BW.O.ledger.show(W_.inall + 0.05, { title: "LITTLE BIGHORN", sub: "25-26 June 1876" });
+BW.rowParts("blue", [["Custer and his five companies", W_.inall + 0.3]]);
+BW.rowParts("blue", [["268 Americans killed in all", W_.n268 + 0.1]]);
+BW.O.ledger.hide(W_.worst - 0.45);
 // "It was the worst defeat": the pull-back over the whole field, the stamp
-wstampL("THE WORST DEFEAT", 1450, 470, W_.worst + 0.1, W_.wars - 0.4, null, 30);
-// "Indian Wars": the warriors draw off from Reno Hill and the ridge toward the village; the village leaves
+wstampL("THE WORST DEFEAT", 1520, 620, W_.worst + 0.05, W_.worst + 3.4, null, 30);
+// "the United States Army ever suffered ...": the warriors draw off from Reno Hill and the ridge toward the village; the village leaves
 Object.entries(RHR).forEach(([id, r], i) => march(id, r, W_.army + 0.8 + 0.15 * i, 2.6, { trail: false, dustSize: 12, dustOp: 0.4 }));
-const OFF = { s0: [1215, 470], s1: [1160, 455], s2: [1105, 440], s3: [1050, 425], n0: [1190, 410], n1: [1135, 395], n2: [1080, 380], n3: [1025, 365], e0: [1270, 485], e1: [970, 350] };   // back toward the village (SW), never through each other
-Object.entries(OFF).forEach(([id, p], i) => march(id, [RED[id][1], p], W_.army + 1.0 + 0.08 * i, 2.8, { trail: false, dustSize: 12, dustOp: 0.4 }));
-// gun smoke: ONE preset (musket day); K = 1 / the camera scale at the volleys
-BW.gl({ mpu: 8, volley: BW.smoke("musket.day", { K: 1 / 2.08, wind: [30, -30] }) });
+const OFF = { s0: [1312, 520], s1: [1356, 500], s2: [1262, 530], w0: [1170, 430], w1: [1120, 380], w2: [1080, 330], n0: [1060, 150], n1: [1215, 95], e0: [1268, 130] };   // back down the coulees / away north; never through each other
+Object.entries(OFF).forEach(([id, p], i) => march(id, [RED[id][2], p], W_.army + 1.0 + 0.08 * i, 2.8, { trail: false, dustSize: 12, dustOp: 0.4 }));
+// gun smoke: ONE preset (musket day); K = 1 / the camera scale at the volley
+BW.gl({ mpu: 8, volley: BW.smoke("musket.day", { K: 1 / 1.78, wind: [30, -30] }) });
 camera(_camH(KEYS));
 if (GD.var.audit) LABEL_AUDIT([2, 5, 8, 11, 14, 17], { show: true });
 }
