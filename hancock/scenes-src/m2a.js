@@ -83,7 +83,7 @@ const LEE = BANNER("lee", "Robert E. Lee", "gb", "h2", T_LEE + 0.2, { side: "sw"
 // "struck": the red boxes close in (end >= 0.35 s before the first volley)
 // fix r1: each red box closes to ~42-47 map px (~80 screen px at x1.8) square in front of its blue box, so the volley reads as one band
 const RD1 = { h1: [800, 536], h2: [794, 612], h3: [818, 690], e1: [1002, 432], e2: [1094, 420], e3: [1180, 442] };
-Object.entries(RD1).forEach(([id, p], i) => march(id, [RD0[id], p], T_STRUCK + 0.2 + i * 0.08, V1 - 0.4 - (T_STRUCK + 0.2 + i * 0.08), { trail: true, dustSize: 18, dustOp: 0.45 }));
+Object.entries(RD1).forEach(([id, p], i) => march(id, [RD0[id], p], T_STRUCK + 0.2 + i * 0.08, V1 - 0.4 - (T_STRUCK + 0.2 + i * 0.08), { trail: false, dustSize: 18, dustOp: 0.45 }));
 // red volleys in the pause after "and broke them.": the blue lines are hit and fall back through the town onto the hill
 VFRONT([RD1.h1, RD1.h2, RD1.h3], [840, 612], V1, { seed: 211, shake: ["i1", "i2", "i3"] });
 VFRONT([RD1.e1, RD1.e2, RD1.e3], [1092, 470], V2, { seed: 212, shake: ["x1", "x2", "x3"] });
@@ -106,7 +106,7 @@ tl.to(RING, { autoAlpha: 0, duration: 0.5 }, T_IF + 2.6);
 PULSE(LEE.firstElementChild, T_IF + 0.4, 1.1);
 // "before the rest of the Union army arrived": the Second Corps marches north up the Taneytown road toward the hill
 const IIN = { c1: [1102, 1040], c2: [1096, 1104], c3: [1092, 1168] };
-Object.entries(IIN).forEach(([id, p], i) => march(id, [II[id], p], T_REST - 0.1 + i * 0.1, 2.5, { trail: true, dustSize: 16, dustOp: 0.45 }));
+Object.entries(IIN).forEach(([id, p], i) => march(id, [II[id], p], T_REST - 0.1 + i * 0.1, 2.5, { trail: false, dustSize: 16, dustOp: 0.45 }));
 // (from "In other words," - r2: on the map, the photo ends at "arrived."): the focus light on the hill, the camera eases in (= m2b frame 0)
 focus([1090, 768], 120, T_OW + 0.1, END);
 // r2 fix (critic B r2 N2): the insert now ends at "arrived." -> "Cemetery Hill" is spoken on the map: the gold ring comes back and the carved label
