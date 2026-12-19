@@ -39,7 +39,7 @@ const T_ANGLE = at(P, "angle of the wall"), T_FEW = at(P, "a few hundred Virgini
   T_ARM = at(P, "Lewis Armistead"), T_FRIEND = at(P, "Hancock's old friend"), T_REACH = at(P, "He reached the Union guns"), T_SHOT = at(P, "shot down"),
   T_WITHIN = at(P, "Within minutes"), T_KILLED = at(P, "killed or captured");
 const T_STAFF = at(Q, "One of Hancock's staff officers"), T_DIED = at(Q, "Armistead died two days later");
-const V1 = 3.62, V2 = 8.56, V3 = 11.48, V4 = 15.12;
+const V1 = 3.62, V2 = 8.58, V3 = 11.50, V4 = 15.19;   // r2: re-checked against the current voice.wav pauses
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.06, light: "day" });
 const C0 = [1455, 705, 2.0], CEND = [1450, 705, 2.1];
@@ -48,6 +48,9 @@ const _CK = [[0, ...C0], [T_ANGLE + 1.2, 1470, 690, 2.5, "power2.inOut"], [T_HEA
   [T_STAFF + 0.2, 1478, 706, 2.42], [T_DIED - 0.4, 1470, 706, 2.3, "sine.inOut"], [END - 0.3, ...CEND, "sine.inOut"], [END, ...CEND, "none"]];
 // ---------------------------------------------------------------------------------------------------------------------------------
 const PULSE = (el, t, k = 1.2, b = 1) => tl.fromTo(el, { scale: b }, { scale: b * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
+const HIT0 = (id, o) => { BW.hit(id, 0, o); const blk = B.units[id].el.querySelector(".blk"), fl = blk.parentElement.lastElementChild;   // r2: a unit already hit
+  if (fl !== blk) { tl.getTweensOf(fl).forEach((tw) => tw.kill()); gsap.set(fl, { opacity: 0 }); }                                          // in the previous scene:
+  tl.getTweensOf(blk).filter((tw) => tw.startTime() < 0.6).forEach((tw) => { tw.startTime(0); tw.duration(0.001); }); };                  // its state at frame 0, no flash
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 const NOW0 = (el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, opacity: 1, y: 0 }); };
 const TRACE = (pts, o = {}) => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -62,10 +65,8 @@ const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.
   let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
   const n = Math.max(8, Math.min(22, Math.round(18 * L * s / 320))), span = o.span ?? Math.max(0.2, n / 70); const { span: _sp, ...oo } = o;
   BW.musketVolley(pts, t0, span, n, oo); };
-// plaque (the watch at 1:00 from m3b), THE ARMIES
-BW.time(0, { hands: "13:00", header: "3 JULY 1863" });
-{ const pc = BW.O.root.querySelector(".pclock"); let w = BW.O.root.querySelector(".hh"); while (w && w.parentElement !== pc.parentElement) w = w.parentElement;
-  [pc, w].filter(Boolean).forEach((el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, y: 0 }); }); }
+// plaque (r2: 3 JULY 1863, date only, as m3c leaves it), THE ARMIES
+BW.dateNow("3 JULY 1863");   // r2: date only (m3c dropped the 1:00 time on "Then the guns stopped")
 BW.legend(0, END + 1, [{ name: "Union", sub: "Hancock's corps", color: "#2c57b7" }, { name: "Confederates", sub: "Lee's army", color: "#bc2528" }]);
 NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -77,13 +78,13 @@ const OFF = (pts, d) => pts.map((q, i) => { const a = pts[Math.max(0, i - 1)], b
 const BU = { h1: [1534, 590, "X"], h2: [1516, 640, "X"], g1: [1502, 724, "XX"], g2: [1494, 774, "X"], vt: [1426, 840, "X"], s2: [1498, 960, "X"], s3: [1500, 1050, "X"],
   xi1: [1590, 425, "XX"], xi2: [1700, 425, "XX"], c1: [1833, 483, "XX"], c2: [1886, 590, "XX"] };
 Object.entries(BU).forEach(([id, [x, y, e]]) => UNIT(id, "allies", [x, y], "infantry", { ech: e }));
-BW.hit("g1", 0, { loss: 0.06, until: END + 1 }); BW.hit("h2", 0, { loss: 0.06, until: END + 1 });
+HIT0("g1", { loss: 0.06, until: END + 1 }); HIT0("h2", { loss: 0.06, until: END + 1 });
 UNIT("s1", "allies", [1486, 890], "infantry", { ech: "II" }); gsap.set(BLK("s1"), { scale: 0.85 });
-BW.hit("s1", 0, { from: [1386, 942], at: [1486, 890], loss: 0.28, marks: 0, until: END + 1 });
+HIT0("s1", { from: [1386, 942], at: [1486, 890], loss: 0.28, marks: 0, until: END + 1 });
 const UG = { cg: [1484, 676], ug1: [1590, 668], ug2: [1585, 800], ug3: [1575, 930] };
 Object.entries(UG).forEach(([id, p]) => UNIT(id, "allies", p, "artillery", { ech: "" }));
 const HQ = [1494, 846];
-UNIT("hq", "allies", HQ, "cavalry", { ech: "" }); BW.hit("hq", 0, { loss: 0.05, until: END + 1 });
+UNIT("hq", "allies", HQ, "cavalry", { ech: "" }); HIT0("hq", { loss: 0.05, until: END + 1 });
 const HAN = BANNER("hancock", "Winfield Scott Hancock", "us", "hq", 0, { side: "east" });
 gsap.set(HAN.firstElementChild, { rotation: 58, transformOrigin: "50% 100%", opacity: 0.85 });
 const CR = { cr1: [1530, 790], cr2: [1538, 730], cr3: [1552, 650] };
@@ -91,7 +92,7 @@ Object.entries(CR).forEach(([id, p], i) => { UNIT(id, "allies", p, "cavalry", { 
 const C = { t1: [1402, 590], p3: [1428, 644], t2: [1376, 644], p4: [1404, 692], garnett: [1408, 740], armistead: [1362, 722], kemper: [1404, 790] };
 const ECH = { p3: "XX", p4: "XX", t1: "X", t2: "X", garnett: "", armistead: "", kemper: "" };
 Object.entries(C).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: ECH[id] }));
-[["p3", 0.12], ["p4", 0.12], ["garnett", 0.12], ["kemper", 0.2], ["t1", 0.12], ["t2", 0.08]].forEach(([id, k]) => BW.hit(id, 0, { loss: k, shaken: true, until: END + 1 }));
+[["p3", 0.12], ["p4", 0.12], ["garnett", 0.12], ["kemper", 0.2], ["t1", 0.12], ["t2", 0.08]].forEach(([id, k]) => HIT0(id, { loss: k, shaken: true, until: END + 1 }));
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "At the angle of the wall": label; "a few hundred Virginians broke through": a small red box crosses the wall at the angle; the blue box bends back
 PLACE_LABEL("The Angle", [1466, 670], T_ANGLE + 0.1, { dx: -10, dy: -46, size: 24 });

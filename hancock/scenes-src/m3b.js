@@ -13,7 +13,8 @@
 //   it, the blue guns shaken; "shells crashed onto the ridge": the camera eases toward the blue line; "low stone wall": the wall drawn (a thin
 //   grey line in front of the blue boxes), "lay flat": the blue infantry boxes flatten; "Hancock did not": his banner pulses, he rides north to
 //   the end of the line, then "He rode slowly along his line": slowly south behind the wall; "One of his officers begged him": a small blue rider
-//   comes alongside, "He kept riding": the rider falls back, Hancock rides on. Last frame (1420,720 x1.5) = m3c frame 0.
+//   comes alongside, "He kept riding": the rider falls back, Hancock rides on. r2: Lee's banner leaves before the camera move (no ghost under
+//   the plaque); "lay flat" keeps full boxes (scale 0.88, no slivers); PETTIGREW / TRIMBLE tags x1.4. Last frame (1420,720 x1.5) = m3c frame 0.
 {
 const P = "m3-2";
 const T_ONE = at(P, "one o'clock"), T_150 = at(P, "a hundred and fifty"), T_OPEN = at(P, "opened fire"), T_HOUR = at(P, "For more than an hour"),
@@ -26,6 +27,9 @@ camera([[0, ...C0], [T_HOUR, 1370, 690, 1.34, "sine.inOut"], [T_FLAT + 0.6, 1440
   [T_STILL + 0.5, 1460, 760, 1.7, "sine.inOut"], [T_BEG + 1.0, 1450, 760, 1.6, "sine.inOut"], [END, ...CEND, "sine.inOut"]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const PULSE = (el, t, k = 1.2, b = 1) => tl.fromTo(el, { scale: b }, { scale: b * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
+const HIT0 = (id, o) => { BW.hit(id, 0, o); const blk = B.units[id].el.querySelector(".blk"), fl = blk.parentElement.lastElementChild;   // r2: a unit already hit
+  if (fl !== blk) { tl.getTweensOf(fl).forEach((tw) => tw.kill()); gsap.set(fl, { opacity: 0 }); }                                          // in the previous scene:
+  tl.getTweensOf(blk).filter((tw) => tw.startTime() < 0.6).forEach((tw) => { tw.startTime(0); tw.duration(0.001); }); };                  // its state at frame 0, no flash
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 const NOW0 = (el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, opacity: 1, y: 0 }); };
 const CARD = (txt, t0, t1) => { const C = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:68px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">${txt}</div>`, "", 820, t0, t1);
@@ -46,7 +50,7 @@ const BU = { h1: [1534, 590, "X"], h2: [1516, 640, "X"], g1: [1502, 724, "XX"], 
   xi1: [1590, 425, "XX"], xi2: [1700, 425, "XX"], c1: [1833, 483, "XX"], c2: [1886, 590, "XX"], so1: [1470, 1170, "XX"], so2: [1440, 1210, "XX"] };
 Object.entries(BU).forEach(([id, [x, y, e]]) => UNIT(id, "allies", [x, y], "infantry", { ech: e }));
 UNIT("s1", "allies", [1486, 890], "infantry", { ech: "II" }); gsap.set(BLK("s1"), { scale: 0.85 });
-BW.hit("s1", 0, { from: [1386, 942], at: [1486, 890], loss: 0.28, marks: 0, until: END + 1 });
+HIT0("s1", { from: [1386, 942], at: [1486, 890], loss: 0.28, marks: 0, until: END + 1 });
 const UG = { cg: [1484, 676], ug1: [1590, 668], ug2: [1585, 800], ug3: [1575, 930] };
 Object.entries(UG).forEach(([id, p]) => UNIT(id, "allies", p, "artillery", { ech: "" }));
 UNIT("hq", "allies", [1592, 720], "cavalry", { ech: "" });
@@ -54,10 +58,13 @@ const HAN = BANNER("hancock", "Winfield Scott Hancock", "us", "hq", 0, { side: "
 const RR = { p1: [1230, 430, "XX"], p2: [1212, 494, "X"], p3: [1194, 558, "XX"], p4: [1176, 622, "XX"], t1: [1140, 520, "X"], t2: [1122, 590, "X"],
   garnett: [1180, 740, ""], armistead: [1112, 760, ""], kemper: [1168, 830, ""], l2: [1200, 1120, "XX"] };
 Object.entries(RR).forEach(([id, [x, y, e]]) => UNIT(id, "british", [x, y], "infantry", { ech: e, name: id === "p2" ? "PETTIGREW" : id === "t2" ? "TRIMBLE" : undefined, nameAt: 0 }));
+const BIGTAG = (id, k = 1.4) => { const tg = B.units[id].el.querySelector(".tag"); if (!tg) return; const f = parseFloat(tg.style.fontSize) || 19, pd = parseFloat((tg.style.padding || "0 4px").split(" ")[1]) || 4;
+  tg.style.fontSize = (f * k).toFixed(1) + "px"; tg.style.padding = `${(f * k * 0.08).toFixed(1)}px ${(pd * k).toFixed(1)}px`; };   // phone-readable unit tag (scene-level)
+BIGTAG("p2"); BIGTAG("t2"); gsap.set(B.units.p2.el.querySelector(".tag"), { x: 40 });   // (the bigger PETTIGREW tag clears the box to its west)
 const RG = { a1: [1300, 440], a2: [1284, 520], a3: [1268, 600], a4: [1256, 680], a5: [1256, 760], a6: [1246, 840] };
 Object.entries(RG).forEach(([id, p]) => UNIT(id, "british", p, "artillery", { ech: "" }));
 BANNER("pickett", "George Pickett", "gb", [1100, 830], 0, { side: "sw" });
-BANNER("lee", "Robert E. Lee", "gb", [1060, 560], 0, { side: "west", until: T_FLAT });
+BANNER("lee", "Robert E. Lee", "gb", [1060, 560], 0, { side: "west", until: T_HOUR - 0.6 });   // r2: gone before the camera move brings it under the plaque
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "about a hundred and fifty Confederate guns opened fire": card; the red guns fire in the voice pauses (impact boom only where it lands in a pause)
 CARD("150 GUNS", T_150 + 0.05, T_OPEN + 0.9);
@@ -73,12 +80,13 @@ const TS = [
   SHOT("a4", 13.00, [1620, 690], [8, -20], false, "ug1"),
   SHOT("a5", 18.88, [1548, 800], [16, 12], true),
   SHOT("a3", 19.05, [1610, 620], [10, 16], false),
-  SHOT("a6", 21.72, [1612, 900], [12, -16], false, "ug3"),
+  SHOT("a6", 21.78, [1612, 900], [12, -16], false, "ug3"),
   SHOT("a2", 22.99, [1546, 660], [14, 14], true),
   SHOT("a4", 23.16, [1560, 760], [16, -12], false)];
 // "low stone wall": the wall in front of the blue boxes; "lay flat": the infantry boxes flatten behind it
 TRACE([[1496, 580], [1494, 654], [1466, 670], [1468, 720], [1464, 772], [1456, 830], [1458, 890]], T_WALL + 0.05, T_WALL + 1.2, { col: "#3e372c", w: 9.0, op: 0.95 });
-["h1", "h2", "g1", "g2", "vt", "s2"].forEach((id, i) => tl.to(BLK(id), { scaleY: 0.55, duration: 0.35, ease: "power2.out" }, T_FLAT + 0.1 + i * 0.06));
+// r2: the boxes stay full boxes with their symbol (no flat slivers): they settle a little lower and smaller behind the wall
+["h1", "h2", "g1", "g2", "vt", "s2"].forEach((id, i) => tl.to(BLK(id), { scale: 0.88, y: 3, duration: 0.35, ease: "power2.out" }, T_FLAT + 0.1 + i * 0.06));
 // "Hancock did not. He rode slowly along his line, on horseback, in full view": north to the end of the line, then slowly south behind the wall
 PULSE(HAN.firstElementChild, T_DID + 0.1, 1.12);
 march("hq", [[1592, 720], [1628, 690], [1622, 610], [1585, 565], [1566, 556]], T_DID + 0.2, T_RODE - T_DID + 0.2, { trail: false, dustSize: 12, dustOp: 0.35 });
