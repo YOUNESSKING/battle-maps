@@ -60,10 +60,17 @@ KEEP = np.asarray(KEEPI.resize((W, H), Image.NEAREST)) > 0
 WOODS = None
 if CFG.get("woods"):
     _WI = Image.new("L", (W // 4, H // 4), 0); _wd = ImageDraw.Draw(_WI); _mpp = __import__("json").load(open(f"assets/{base}.json"))["meters_per_px"]
-    for _w in CFG["woods"]:
+    def _wdraw(_dd, _w):
         if len(_w) == 3 and not isinstance(_w[0], (list, tuple)):
-            _x, _y = ll2px(base, _w[0], _w[1]); _r = _w[2] / _mpp * IW / 4; _x, _y = _x * IW / 4, _y * IW / 4; _wd.ellipse([_x - _r, _y - _r, _x + _r, _y + _r], fill=255)
-        else: _wd.polygon([(ll2px(base, la, lo)[0] * IW / 4, ll2px(base, la, lo)[1] * IW / 4) for la, lo in _w], fill=255)
+            _x, _y = ll2px(base, _w[0], _w[1]); _r = _w[2] / _mpp * IW / 4; _x, _y = _x * IW / 4, _y * IW / 4; _dd.ellipse([_x - _r, _y - _r, _x + _r, _y + _r], fill=255)
+        else: _dd.polygon([(ll2px(base, la, lo)[0] * IW / 4, ll2px(base, la, lo)[1] * IW / 4) for la, lo in _w], fill=255)
+    for _w in CFG["woods"]:
+        if isinstance(_w, dict) and "and" in _w:   # r2: {"and": [A, B, ...]} = the intersection (e.g. an OSM wood clipped to one hill)
+            _acc = None
+            for _p in _w["and"]:
+                _t = Image.new("L", (W // 4, H // 4), 0); _wdraw(ImageDraw.Draw(_t), _p); _t = np.asarray(_t) > 0; _acc = _t if _acc is None else (_acc & _t)
+            _WI.paste(255, mask=Image.fromarray((_acc * 255).astype(np.uint8)))
+        else: _wdraw(_wd, _w)
     WOODS = np.asarray(_WI.resize((W, H), Image.NEAREST)) > 0
     WOODS_IN = ndimage.binary_erosion(WOODS[::4, ::4], iterations=3); WOODS_IN = cv2.resize(WOODS_IN.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0
     print('woods polygons %.1f%% of the map' % (100 * WOODS.mean()), flush=True)
@@ -296,6 +303,13 @@ def pine(x, y, s):                                   # plain A-frame ~15x24 scre
     d.line([(x, y), (x, y + 2.5 * s)], fill=INK, width=max(1, round(1.6 * s)))
 # clump centres by dart throwing inside the woods field; one tree type per clump
 clumps = []; tries = 0
+if WOODS is not None:   # r2: one clump seeded in every woodlot first (a small grove / the copse is too small for the dart throwing to find)
+    _lab, _nl = ndimage.label(WOODS[::4, ::4])
+    for _i in range(1, _nl + 1):
+        _ys, _xs = np.nonzero(_lab == _i); _cy, _cx = _ys.mean() * 4 + 2, _xs.mean() * 4 + 2
+        _k = int(np.argmin((_ys * 4 - _cy) ** 2 + (_xs * 4 - _cx) ** 2)); _cx, _cy = _xs[_k] * 4 + 2.0, _ys[_k] * 4 + 2.0   # nearest woodlot px to its centroid
+        _rr = min(rng.uniform(30, 60) * K, max(12.0, np.sqrt(len(_ys) * 16 / np.pi) * 1.1))
+        clumps.append((_cx, _cy, _rr, 'dome'))
 while tries < 60000:
     tries += 1; x, y = rng.uniform(30, W - 30), rng.uniform(60, H - 20)
     if fn[int(y), int(x)] < thr or wdist(x, y) < 10 * K or KEEP[int(y), int(x)] or SWP[int(y), int(x)]: continue   # MARION: swamp woods are placed below
