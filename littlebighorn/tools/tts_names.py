@@ -1,8 +1,8 @@
 """How the TTS says this video's names (tts/PRONUNCIATION.md). Used by narrate.py and narrate_changed.py.
-Hancock #26, 2026-12-18 (copy of Stuart #25). PHON = exact Kokoro phonemes."""
+Little Bighorn #27, 2026-12-19 (copy of Hancock #26). PHON = exact Kokoro phonemes."""
 import re
 PRON = {}
-PHON = {"Magruder": "məɡɹˈuːdɚ"}
+PHON = {"Lakota": "ləkˈoʊtə", "Minneconjou": "mˌɪnɪkˈɑːnʒuː", "Rehnquist": "ɹˈɛnkwɪst", "Whittaker": "wˈɪtəkɚ", "Oglala": "oʊɡlˈɑːlə", "Anheuser-Busch": "ˈænhaɪzɚ bˈʊʃ"}
 
 
 def speak(k, text, voice, speed):

@@ -34,11 +34,11 @@ CHAPTERS = [("hook-1", "Intro: One Hill From Losing Gettysburg"), ("m1-1", "Move
             ("m3-1", "Move 3: The Wall (Pickett's Charge, 3 July 1863)"), ("e-1", "Spotsylvania, 1880 and the End"), ("end", "Hancock's Method")]
 ARCH_FILE = os.environ.get("ARCHIVE", "archive.json")  # FRONTLINES test: build/frontlines/archive_frontlines.json
 ARCH = json.load(open(ARCH_FILE)) if os.path.exists(ARCH_FILE) else {}
-NAME = os.environ.get("NAME", "hancock")  # output name: build/<NAME>.mp4 (+ its own video-only track and segment folder)
+NAME = os.environ.get("NAME", "littlebighorn")  # output name: build/<NAME>.mp4 (+ its own video-only track and segment folder)
 FLY = json.loads(os.environ.get("FLY", "{}"))  # {"move1-1": "scenes/fly1/renders/fly1.mp4", ...}: 3D flyover for the first 9.5 s, 1 s dissolve into the map
 starts = [p["start"] for p in paras] + [total]
 enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", str(FPS), "-an"]
-SEG = "build/seg" if NAME == "hancock" else f"build/seg_{NAME}"
+SEG = "build/seg" if NAME == "littlebighorn" else f"build/seg_{NAME}"
 os.makedirs(SEG, exist_ok=True)
 FONT = "tools/oswald-latin-700-normal.ttf"
 
@@ -76,7 +76,7 @@ def still(src, dur, out, n):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", src, "-vf", vf, "-frames:v", str(frames), *enc, out], check=True)
 
 
-VONLY = f"build/video_only_{H}p.mp4" if NAME == "hancock" else f"build/{NAME}_video_only_{H}p.mp4"
+VONLY = f"build/video_only_{H}p.mp4" if NAME == "littlebighorn" else f"build/{NAME}_video_only_{H}p.mp4"
 ARCH_EVENTS = []   # (absolute time, duration, shot) of archive shots: paper sound on headline cards, projector loop under framed shots
 INSERTS = json.load(open('archive_inserts.json')) if os.path.exists('archive_inserts.json') else {}
 segs, i = [], 0
