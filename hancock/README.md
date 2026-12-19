@@ -3,7 +3,8 @@
 Finished 2026-12-19 (brief: `research/START_BATTLE_26_HANCOCK.md`; every decision in `OWNER_DECISIONS.md`). Style W borrow look lock v2
 (r22), voice A, 12:10 (714.4 s narration + 16 s clean end-screen tail), 1080p30, -14.1 LUFS, TP -1.8 dBTP.
 
-**Gofile:** see the final report / `OWNER_DECISIONS.md` (last item) for the link and md5s.
+**Gofile:** https://gofile.io/d/QDtDW5jl (hancock.mp4 1080p 784 MB md5 a473789d4ab908c8974b73ae5711c5d0; hancock-720p.mp4 md5
+4ef673a566eea5c0cccd0d5fe2a304fc; Hancock-publishing-guide.pdf; Hancock-thumb_A.jpg; Hancock-thumb_B.jpg).
 
 ## Moves
 1. THE DAM: Williamsburg, 5 May 1862. Hancock crosses a narrow dam on the far end of the line and takes an unguarded redoubt (Custer rides
