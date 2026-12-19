@@ -80,6 +80,10 @@ const T_HELD = at(Q, "Hancock held on"), T_HOURS = at(Q, "for hours"), T_RAIN = 
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "morning", lightK: 0.62 });
 LIGHT("morning", T_RAIN + 0.05, 2.5, 0.85);   // "drenching rain" (Hancock's report, ~5:10 pm): the cool grey light deepens
+// fix r1 (critic B 14): "drenching rain" read as a dry sunny map: the kit's sanctioned weather (2f.6, RAIN; FACT_NOTES / FACTS_A 1.x: "the rain was
+//   drenching the troops" [OR11 pp.538-541]) from the word on: screen rain + the cool grey rain grade, easing to a drizzle under the caption and
+//   faded out before the cut so m1e (its own cool light) does not jump
+RAIN(T_RAIN + 0.05, END - 0.15, 0.55).to(T_MEAL + 2.0, 0.32, 2.5);
 const C0 = [1715, 570, 2.6], CEND = [1675, 590, 2.7];   // C0 = m1c's last framing; CEND = m1e frame 0
 camera([[0, ...C0], [T_KEY + 0.2, 1700, 600, 2.2, "sine.inOut"], [T_DO - 0.3, 1700, 600, 2.2], [T_TELL + 1.5, 1705, 590, 2.35, "sine.inOut"],
   [T_HELD + 0.2, 1705, 590, 2.35], [T_MEAL + 0.6, 1715, 575, 2.6, "sine.inOut"], [T_NOANS, 1712, 578, 2.6], [T_CREST + 0.8, 1690, 585, 2.7, "sine.inOut"],

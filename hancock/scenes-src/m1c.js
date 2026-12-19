@@ -101,11 +101,12 @@ Object.entries(RDG).forEach(([id, p], i) => UNIT(id, "british", p, "infantry", {
 ["h1", "h2", "h3", "h4"].forEach((id, i) => march(id, [DEP0[id], FWD[id]], T_PUSH + 0.1 + i * 0.1, T_SHELL - T_PUSH - 0.4, { trail: false, dustSize: 22, dustOp: 0.45 }));
 march("hg", [DEP0.hg, [1760, 560], FWD.hg], T_SET - 0.4, 1.3, { trail: false, dustSize: 22, dustOp: 0.45 });
 PULSE(BLK("hg"), T_SET + 1.0, 1.25);
+// fix r1 (critic B 10): shot 1 at film ~187.10 (scene 3.567, was 3.86) and shot 4 at ~198.20 (scene 14.667, was 14.85): the gun tails clear "and shelled" / "and he asked"
 // "and shelled the next redoubts until their defenders ran": shots in the voice pauses (impact only inside a pause), the garrisons run
 const SHOT = (tw, tgt, off, imp, hitId) => { const g = FWD.hg, t = Math.ceil(tw * 30 - 1e-6) / 30, l = Math.hypot(tgt[0] - g[0], tgt[1] - g[1]), m = [g[0] + (tgt[0] - g[0]) / l * 8, g[1] + (tgt[1] - g[1]) / l * 8];
   SFX("fire", t); if (imp) SFX("impact", t + 0.5); BW.cannon(m, t, tgt, { unit: "hg", impact: 0.5, target: tgt, impactOff: off });
   if (hitId) BW.hit(hitId, t + 0.5, { from: g, at: tgt, loss: 0.08, marks: 2, until: END + 1 }); return t; };
-const TS1 = SHOT(3.86, RDG.rd9, [-16, 14], false, "rd9");
+const TS1 = SHOT(3.555, RDG.rd9, [-16, 14], false, "rd9");
 BW.rout("rd9", T_RAN + 0.4, { dir: [-0.6, 0.8], n: 4 });
 const TS2 = SHOT(7.10, RDG.rd8, [-18, 12], true, "rd8");
 BW.rout("rd8", TS2 + 0.7, { dir: [-0.6, 0.8], n: 4 });
@@ -117,12 +118,12 @@ inkTrace(LINEPTS, T_WHOLE + 0.1, T_WHOLE + 2.0, 2.6).setAttribute("stroke", "#bc
 focus([1700, 590], 90, T_WHOLE + 0.8, T_ASK + 1.6);
 // "and he asked for reinforcements to finish the job": his banner pulses; one more shell into the fort in the pause before "and he asked" (14.85)
 PULSE(HB.firstElementChild, T_ASK + 0.2, 1.12);
-const TS4 = SHOT(14.85, FG.g1, [-14, -16], true, "g1");
+const TS4 = SHOT(14.64, FG.g1, [-14, -16], true, "g1");
 // m1-5 "the order came back: fall back to your first position": the parchment note (the spoken words), alone
 const NOTE = (t, until) => { const el = scr0(`<div style="padding:20px 46px 24px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);text-align:center;transform:rotate(-1.2deg)">
   <div style="font-family:Oswald;font-weight:700;font-size:21px;letter-spacing:.32em;color:#7a2f1c">THE ORDER &middot; 5 MAY 1862</div>
   <div style="font-family:Georgia,serif;font-style:italic;font-size:46px;color:#2a2014;margin-top:8px;letter-spacing:.01em">fall back to your first position</div></div>`,
-  "left:0;right:0;top:170px;display:flex;justify-content:center;");
+  "left:70px;top:190px;");   // fix r1 (critic A): upper left under the plaque, on empty ground clear of Hancock's banner/boxes and the fort
   tl.fromTo(el, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, t); tl.to(el, { autoAlpha: 0, duration: 0.4 }, until); SFX("tick", t + 0.05); return el; };
 NOTE(T_FALL + 0.05, T_SUM - 0.2);
 // "The general over him, Edwin Sumner": tag SUMNER on the centre box; "did not want to weaken the centre": the centre boxes pulse (they stay put)

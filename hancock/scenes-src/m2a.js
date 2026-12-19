@@ -55,14 +55,16 @@ const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.
   if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
   let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
   const n = Math.max(8, Math.min(22, Math.round(18 * L * s / 320))), span = o.span ?? Math.max(0.2, n / 70); const { span: _sp, ...oo } = o;
-  BW.musketVolley(pts, t0, span, n, oo); };
+  // fix r1 (critic A 11: white V/Y curls = the auto-aimed jets converging on the nearest box): every musket fires straight ahead, square to the front
+  BW.musketVolley(pts, t0, span, n, { ...oo, aim: (x, y) => [x + d[0] * 60, y + d[1] * 60] }); };
 // ---------------------------------------------------------------------------------------------------------------------------------
 // title card (alone on the opening words), plaque
 const TITLE = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(14,12,10);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">MOVE 2</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">THE FIVE MINUTES</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
 slam(TITLE, 0.15, { from: 1.6, shake: 4, until: T_HAN - 0.1 });
-BW.date("SUMMER 1863", T_SUM + 0.6); SFX("tick", T_SUM + 0.7);
+// fix r1 (critic A): the plaque's own year / day lines (was one overflowing line "SUMMER 1863")
+BW.date("SUMMER 1863", T_SUM + 0.6, null, true, { month: "1863", day: "Summer", note: "x" }); SFX("tick", T_SUM + 0.7);
 BW.date("1 JULY 1863", T_1ST + 0.5); SFX("tick", T_1ST + 0.6);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "Hancock commanded the Second Corps, about eleven thousand men": three blue boxes on the Taneytown road (marching up from Taneytown) + his banner
@@ -79,7 +81,8 @@ const RD0 = { h1: [640, 520], h2: [628, 610], h3: [650, 700], e1: [900, 330], e2
 Object.entries(RD0).forEach(([id, p], i) => UNIT(id, "british", p, "infantry", { ech: "XX", t: T_LEE + 0.05 + i * 0.1 }));
 const LEE = BANNER("lee", "Robert E. Lee", "gb", "h2", T_LEE + 0.2, { side: "sw" });
 // "struck": the red boxes close in (end >= 0.35 s before the first volley)
-const RD1 = { h1: [770, 532], h2: [762, 612], h3: [786, 692], e1: [948, 410], e2: [1100, 396], e3: [1214, 420] };
+// fix r1: each red box closes to ~42-47 map px (~80 screen px at x1.8) square in front of its blue box, so the volley reads as one band
+const RD1 = { h1: [800, 536], h2: [794, 612], h3: [818, 690], e1: [1002, 432], e2: [1094, 420], e3: [1180, 442] };
 Object.entries(RD1).forEach(([id, p], i) => march(id, [RD0[id], p], T_STRUCK + 0.2 + i * 0.08, V1 - 0.4 - (T_STRUCK + 0.2 + i * 0.08), { trail: true, dustSize: 18, dustOp: 0.45 }));
 // red volleys in the pause after "and broke them.": the blue lines are hit and fall back through the town onto the hill
 VFRONT([RD1.h1, RD1.h2, RD1.h3], [840, 612], V1, { seed: 211, shake: ["i1", "i2", "i3"] });

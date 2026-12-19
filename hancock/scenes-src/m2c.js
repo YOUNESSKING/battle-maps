@@ -1,5 +1,5 @@
 // M2C (m2-3), Hancock #26, MOVE 2 THE FIVE MINUTES: evening 1 July 1863, Hancock reads the ground: the fish-hook from Culp's Hill round
-// Cemetery Hill and down Cemetery Ridge to the Round Tops; "fall back, or fight here"; he wrote they could fight here; Meade arrives after
+// Cemetery Hill and down Cemetery Ridge to the Round Tops; "fall back, or fight here"; he wrote that the position could not easily be taken from the front (v1.3); Meade arrives after
 // midnight and keeps the ground; by the next day most of the army is on it. Style W borrow look (LOCK v2 = r22), content only. No fire (no
 // smoke preset; BW.gl not called). Build (from hancock/): python3 kit/build_scene.py m2c gburg m2-3 m2-3 --borrow
 // Map `gburg` (z15, 272 px/km). Map px (PLACES): Cemetery Hill 1638,424; East Cemetery Hill 1676,424; Culp's Hill 1833,483; Spangler's Spring
@@ -11,17 +11,17 @@
 //   (brief: evening light only for m2-3); "the next day" = morning light.
 // Voice (voice.wav pauses, scene s): 1.06-1.59, 7.28-7.77, 9.30-9.60, 11.15-11.73, 15.40-15.71, 16.90-17.52, 21.50-22.09, 24.43-25.14 (end).
 // Beats: frame 0 the gburg close on Cemetery Hill (a cut from m2b's gettys): the hill's boxes, Culp's Hill (its label carried from m2b ~1.6 s),
-//   Hancock's banner; "looked at the ground": his banner pulses, evening light; "A fish-hook of hills": the camera runs south along the ridge and
+//   Hancock's banner; "he could see the whole position": his banner pulses, evening light; "A fish-hook of hills": the camera runs south along the ridge and
 //   the ink trace draws from Spangler's Spring round Culp's and Cemetery Hill; "Cemetery Ridge": label; "the Round Tops": label; "Meade had left
 //   the choice": the camera pulls back over the whole hook, Meade's banner (small, at the south edge where his road comes in); "fall back": a
 //   thin blue arrow away south-east; "or fight here": the hill boxes pulse; "taken from the front": red boxes on Seminary Ridge and a red arrow
-//   that stops short of the hill; "they could fight here": parchment note (we can fight here); "Meade arrived after midnight": Meade's rider up
+//   that stops short of the hill; "could not easily be taken from the front": parchment note COULD NOT EASILY / BE TAKEN; "Meade arrived after midnight": Meade's rider up
 //   the Taneytown road to his HQ; "kept the ground Hancock had chosen": the hook trace again + both banners pulse; "By the next day": morning
 //   light, the blue corps stream in from the south and south-east and fill the hook. Last frame (1520,880 x1.1) = m2d frame 0.
 {
 const P = "m2-3";
-const T_LOOK = at(P, "Then he looked"), T_HOOK = at(P, "A fish-hook"), T_RIDGE = at(P, "Cemetery Ridge"), T_RT = at(P, "Round Tops"), T_MEADE = at(P, "Meade had left"),
-  T_FALL = at(P, "fall back"), T_FIGHT = at(P, "or fight here"), T_WROTE = at(P, "Hancock wrote"), T_FRONT = at(P, "taken from the front"), T_COULD = at(P, "they could fight here"),
+const T_LOOK = at(P, "he could see the whole position"), T_HOOK = at(P, "A fish-hook"), T_RIDGE = at(P, "Cemetery Ridge"), T_RT = at(P, "Round Tops"), T_MEADE = at(P, "Meade had left"),
+  T_FALL = at(P, "fall back"), T_FIGHT = at(P, "or fight here"), T_WROTE = at(P, "Hancock wrote"), T_FRONT = at(P, "taken from the front"), T_COULD = at(P, "could not easily be taken from the front"), T_BETAKEN = at(P, "be taken from the front"),
   T_ARR = at(P, "Meade arrived after midnight"), T_KEPT = at(P, "kept the ground"), T_NEXT = at(P, "By the next day"), T_MOST = at(P, "most of his army");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
@@ -54,7 +54,7 @@ UNIT("g1", "allies", [1652, 482], "artillery", { ech: "" });
 UNIT("hq", "allies", [1600, 532], "cavalry", { ech: "" });
 const HAN = BANNER("hancock", "Winfield Scott Hancock", "us", "hq", 0, { side: "se" });
 NOW0(PLACE_LABEL("Culp's Hill", [1833, 483], 0, { dx: 0, dy: 28, size: 26, until: 1.7 }));
-// "Then he looked at the ground": his banner pulses
+// "From the hill he could see the whole position": his banner pulses
 PULSE(HAN.firstElementChild, T_LOOK + 0.3, 1.12);
 // "A fish-hook of hills ran from there, down Cemetery Ridge, to two rocky hills called the Round Tops": the trace runs with the camera
 const HOOK = [[1923, 643], [1890, 570], [1846, 500], [1800, 455], [1740, 432], [1676, 424], [1638, 424], [1604, 470], [1570, 560], [1535, 623], [1505, 680],
@@ -75,16 +75,20 @@ arw({ pts: [[1700, 560], [1820, 760], [1960, 960], [2080, 1120]], side: "carth",
 const RD = { r1: [1270, 330], r2: [1222, 440], r3: [1182, 552], r4: [1150, 662], r5: [1962, 318] };
 Object.entries(RD).forEach(([id, p], i) => UNIT(id, "british", p, "infantry", { ech: "XX", t: T_WROTE + 0.6 + i * 0.12 }));
 arw({ pts: [[1260, 480], [1360, 486], [1450, 478]], side: "rome", t: T_FRONT + 0.1, dur: 1.0, width: AW(0.95, 9) });
-// "and that they could fight here": the parchment note (Hancock's 5:25 pm dispatch words)
+// r1 re-voice (m2-3 v1.3): "the position could not easily be taken from the front": the parchment note (his 5:25 pm dispatch: "cannot well be
+//   taken"), COULD NOT EASILY on "could not easily", BE TAKEN on "be taken" (the old "could fight here" note is gone: the hook carries it)
 const NOTE = scr0(`<div style="padding:20px 46px 24px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);text-align:center;transform:rotate(-1.2deg)">
   <div style="font-family:Oswald;font-weight:700;font-size:21px;letter-spacing:.32em;color:#7a2f1c">HANCOCK TO MEADE &middot; 1 JULY 1863</div>
-  <div style="font-family:Georgia,serif;font-style:italic;font-size:46px;color:#2a2014;margin-top:8px;letter-spacing:.01em">could fight here</div></div>`,
+  <div style="font-family:Georgia,serif;font-style:italic;font-size:46px;color:#2a2014;margin-top:8px;letter-spacing:.01em">COULD NOT EASILY <span class="bt">BE TAKEN</span></div></div>`,
   "left:0;right:0;top:600px;display:flex;justify-content:center;");
 tl.fromTo(NOTE, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, T_COULD + 0.05);
 tl.to(NOTE, { autoAlpha: 0, duration: 0.4 }, T_ARR + 0.35); SFX("tick", T_COULD + 0.1);
+{ const bt = NOTE.querySelector(".bt"); gsap.set(bt, { opacity: 0 }); tl.to(bt, { opacity: 1, duration: 0.25 }, T_BETAKEN + 0.03); }
 // "Meade arrived after midnight": his rider up the Taneytown road to his headquarters behind the ridge, his banner
 UNIT("md", "allies", [1622, 1460], "cavalry", { ech: "", t: T_ARR + 0.5 });
-march("md", [[1622, 1460], [1618, 1200], [1612, 960], [1600, 780], [1600, 668]], T_ARR + 0.7, 2.6, { trail: false, dustSize: 14, dustOp: 0.4 });
+// fix r1 (critic A): his rider stops SE of Hancock, clear of Hancock's banner (banner stakes: Hancock "se" = +120,+135 screen px, Meade "east" = +92,+18;
+//   his rider ~200,140 screen px SE of Hancock at x0.91 keeps the two banners ~170 px apart)
+march("md", [[1622, 1460], [1618, 1200], [1612, 960], [1700, 820], [1820, 686]], T_ARR + 0.7, 2.6, { trail: false, dustSize: 14, dustOp: 0.4 });
 const MD2 = BANNER("meade", "George G. Meade", "us", "md", T_ARR + 0.8, { side: "east" });
 // "and kept the ground Hancock had chosen": the hook drawn again, both banners pulse
 inkTrace(HOOK, T_KEPT + 0.1, T_NEXT + 1.2, 5.0).setAttribute("stroke", "#2c57b7");
@@ -98,10 +102,11 @@ const IN = {   // id: [start, ...via, end]  (each column on its own lane: no cro
   iii2: [[1470, 1500], [1500, 1090]],
   iii3: [[1430, 1500], [1492, 1220]],
   v1: [[2300, 1300], [2000, 1120], [1720, 960]],
-  c2: [[2380, 700], [2100, 640], [1886, 590]] };
+  c2: [[2380, 640], [2100, 540], [1915, 466]] };   // fix r1: north of Meade's banner
 Object.entries(IN).forEach(([id, pts], i) => { UNIT(id, "allies", pts[0], "infantry", { ech: id.startsWith("v") || id.startsWith("c") ? "XXX" : "XX", t: T_NEXT + 0.1 + i * 0.08 });
   march(id, pts, T_NEXT + 0.35 + i * 0.08, END - 0.35 - (T_NEXT + 0.35 + i * 0.08), { trail: false, dustSize: 16, dustOp: 0.45 }); });
-march("i2", [BL.i2, [1650, 560], [1770, 520]], T_NEXT + 0.3, 2.4, { trail: false, dustSize: 14, dustOp: 0.4 });   // the I Corps box over to the saddle by Culp's Hill
-march("hq", [[1600, 532], [1660, 620], [1640, 720], [1556, 772]], T_MOST, END - T_MOST - 0.2, { trail: false, dustSize: 12, dustOp: 0.35 });   // Hancock to his own corps, mid-ridge
+march("i2", [BL.i2, [1640, 548], [1770, 506]], T_NEXT + 0.3, 2.4, { trail: false, dustSize: 14, dustOp: 0.4 });   // the I Corps box over to the saddle by Culp's Hill
+march("hq", [[1600, 532], [1572, 610], [1550, 700], [1556, 772]],   // fix r1: west of Meade's banner
+   T_MOST, END - T_MOST - 0.2, { trail: false, dustSize: 12, dustOp: 0.35 });   // Hancock to his own corps, mid-ridge
 if (GD.var.audit) LABEL_AUDIT([1, 4, 7, 10, 14, 18, 22, 24.8], { show: true });
 }

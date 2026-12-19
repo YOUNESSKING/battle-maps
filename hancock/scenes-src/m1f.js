@@ -122,7 +122,7 @@ arw({ pts: [[1716, 566], [1650, 610], [1585, 668], [1530, 735], [1490, 790]], si
 // "and the papers had a new name for him: Hancock the Superb": a newspaper headline card; his banner pulses
 const NEWS = scr0(`<div style="padding:16px 52px 20px;background:linear-gradient(#efe7d3,#ddd1b3);border:1.5px solid #5d5236;box-shadow:0 22px 44px rgba(0,0,0,.55);text-align:center;transform:rotate(-1deg)">
   <div style="border-top:2px solid #2a2418;border-bottom:1px solid #2a2418;padding:4px 0 6px;font-family:Georgia,serif;font-size:58px;font-weight:700;color:#1d1810;letter-spacing:.04em">HANCOCK THE SUPERB</div></div>`,
-  "left:0;right:0;top:160px;display:flex;justify-content:center;");
+  "left:0;right:0;top:56px;display:flex;justify-content:center;");   // fix r1 (critic A): up at the top edge, clear of Hancock's banner (its top ~y 275)
 tl.fromTo(NEWS, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, T_SUP + 0.05);
 tl.to(NEWS, { autoAlpha: 0, duration: 0.35 }, T_RULE - 0.15); SFX("tick", T_SUP + 0.1);
 PULSE(HB.firstElementChild, T_SUP + 0.3, 1.14);

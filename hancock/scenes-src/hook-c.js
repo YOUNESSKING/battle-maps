@@ -63,7 +63,8 @@ BW.legend(0, W_.k125 - 0.2, [{ name: "Union", sub: "defending", color: "#2c57b7"
 { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }
 // "from that hill and the ridge beside it": the fish-hook traced in ink + the gold ring on Cemetery Hill
 // fix1: "that hill" = the ring; "the ridge beside it" = the ridge line traced from the hill down to the Round Tops, then pulsed (no unspoken labels)
-{ const g = goldTrace([[1090, 768], [1062, 795], [1046, 840], [1026, 885], [1020, 960], [1020, 1040], [1022, 1120], [1026, 1215]], W_.ridge, W_.broke + 1.4, 2.4);
+// fix r1 (critic A 10): the trace runs ~40 px east of the boxes (behind the line, on the ridge crest), not through them; ink width 1.6
+{ const g = goldTrace([[1118, 795], [1094, 822], [1078, 860], [1064, 902], [1060, 960], [1061, 1040], [1063, 1120], [1067, 1215]], W_.ridge, W_.broke + 1.4, 1.6);
   tl.to(g, { opacity: 0.35, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 3 }, W_.ridge + 0.85); }
 { const C = [1097, 753], c = document.createElementNS(NSs, "circle"); c.setAttribute("cx", C[0]); c.setAttribute("cy", C[1]); c.setAttribute("r", 30);
   Object.entries({ fill: "none", stroke: "#f3cf5a", "stroke-width": 3.5, opacity: 0 }).forEach(([k, v]) => c.setAttribute(k, v));
@@ -77,7 +78,7 @@ wstampL("PICKETT'S CHARGE", 870, 735, W_.pick + 0.05, W_.pick + 3.0, null, 36);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const FR = (t) => Math.ceil(t * 30 - 1e-6) / 30;
 const SHOTS = [[GN.g0, G1, 2], [GN.g1, G2, 4], [GN.g0, G3, 3]].map(([g, t, ri]) => ({ g, t: FR(t), ri, aim: rAt(ri, FR(t) + 0.5) }));
-SHOTS.forEach((s, k) => { SFX("fire", s.t); BW.cannon([s.g[0] - 12, s.g[1] - 4], s.t, s.aim, { unit: s.g === GN.g0 ? "g0" : "g1", impact: 0.5, target: s.aim, impactOff: k === 2 ? [-22, 14] : [22, k === 1 ? -16 : 16] }); });
+SHOTS.forEach((s, k) => { SFX("fire", s.t); BW.cannon([s.g[0] - 12, s.g[1] - 4], s.t, s.aim, { unit: s.g === GN.g0 ? "g0" : "g1", impact: 0.5, target: s.aim, impactOff: [30, k === 1 ? -8 : 8] }); });   // fix r1 (critic A 12): the dust on the open ground in FRONT (east) of the red line, between the lines
 // ---------------------------------------------------------------------------------------------------------------------------------
 // cards: 12,500 / MEN (+ ACROSS 1 MILE on "a mile"), then ABOUT HALF LOST (lower third) on "did not come back"
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -96,5 +97,5 @@ RID.forEach((id, i) => BW.hit(id, W_.half + 0.1 + 0.07 * i, { from: i < 4 ? GN.g
 [1, 3, 5].forEach((i, k) => BW.wipe("r" + i, W_.back + 0.05 + 0.1 * k, { from: GN.g0, at: R1[i] }));
 [0, 2, 4, 6].forEach((i, k) => BW.rout("r" + i, W_.back + 0.1 + 0.08 * k, { dir: [-1, 0.05 * (k - 1.5)], n: 4 }));
 // gun smoke: ONE preset (cannon); K = 1 / the camera scale at the shots; the cloud drifts east, away from the red line
-BW.gl({ mpu: 8, volley: BW.smoke("cannon", { K: 1 / 2.05, cwind: [16, -5], capBoxes: SHOTS.map((s) => BW.capBox("target", [s.aim[0] - 14, s.aim[1] - 10, s.aim[0] + 14, s.aim[1] + 10], s.t + 0.4, END + 1)) }) });
+BW.gl({ mpu: 8, volley: BW.smoke("cannon", { K: 1 / 2.05, cwind: [16, -5], capBoxes: SHOTS.map((s) => BW.capBox("target", [s.aim[0] - 14, s.aim[1] - 10, s.aim[0] + 14, s.aim[1] + 10], s.t + 0.4, END + 1)).concat(Object.values(GN).map((g) => BW.capBox("target", [g[0] - 14, g[1] - 10, g[0] + 14, g[1] + 10], G1 - 0.1, END + 1))) }) });
 }
