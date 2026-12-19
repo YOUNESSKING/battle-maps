@@ -22,6 +22,7 @@ mask = np.full((270, 480), 255, np.uint8); mask[:45, :120] = 0
 dive = lambda f: cv2.resize(cv2.imread(f"{DV}/f{f:04d}.jpg"), (1920, 1080), interpolation=cv2.INTER_LANCZOS4)
 # the scene's plate: the cream box top-left of the frame at 8.6 s
 ref = scene(258 + SH); b, gch, r = [ref[..., k].astype(int) for k in range(3)]; pm = (r > 195) & (gch > 185) & (b > 150); pm[300:] = False; pm[:, 500:] = False
+n_, lab, st, _ = cv2.connectedComponentsWithStats(pm.astype(np.uint8), 8); pm = lab == (1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA])))   # hc: the plaque only (r2: the cream 'Gettysburg' label sat inside the search box)
 ys, xs = np.nonzero(pm); y0, y1, x0, x1 = ys.min() - 3, ys.max() + 4, xs.min() - 3, xs.max() + 4
 PA = np.zeros((1080, 1920), np.float32); PA[y0:y1, x0:x1] = 1; PA = cv2.GaussianBlur(PA, (0, 0), 1.5); print("plate box", x0, y0, x1, y1)
 fits = {}

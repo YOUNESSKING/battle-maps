@@ -85,3 +85,8 @@ video."); these are logged so he can overrule any of them.
     - Archive: headline JUNE 1861 · LOS ANGELES (was MAY 1862 Peninsula), LA 7.4 s, Armistead on his name, faces in frame (focus 0.2); m2-1 insert
       moved off the stakes line ("Lee wanted the high ground" .. "arrived."); m3-7 insert ends at "back to Hancock," (the map + REGRET note carry the rest).
     - Not changed (locked): the music bed level in voice gaps / tail (critic B fix 1: SOUND LOCK; music level is locked), the engine cannon cloud.
+21. R2 BUILD (2026-12-19): the 17 changed scenes re-rendered locally (all rc=0; dark-scan hits = method-card panels, checked by eye).
+    - Opening chain re-run with the new gburg/dive art. The seam's plate box (cream pixels top-left of the scene frame at SW+1.6 s) caught the
+      cream "Gettysburg" label in r2 -> a dark box under the plaque + a stray "G" at ~9.2 s. opening_seam_hc.py now keeps only the largest
+      cream component (the plaque). Fixed (seam re-run, no re-render). Left as is: a ~0.2 s ghost of the plaque text and a doubled
+      "Gettysburg" during the locked 8.4-8.6 (+1 s SW) crossfade (the locked dissolve itself, as in r22).
