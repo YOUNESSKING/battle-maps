@@ -115,7 +115,7 @@ Object.entries(RN).forEach(([id, p], i) => UNIT(id, "british", p, "infantry", { 
 ["r2", "p2", "r3", "r4", "t1", "t2", "w1", "w2", "w3"].forEach((id, i) => PULSE(BLK(id), T_125 + 0.6 + i * 0.06, 1.18));
 const BIGTAG = (id, k = 1.4) => { const tg = B.units[id].el.querySelector(".tag"); if (!tg) return; const f = parseFloat(tg.style.fontSize) || 19, pd = parseFloat((tg.style.padding || "0 4px").split(" ")[1]) || 4;
   tg.style.fontSize = (f * k).toFixed(1) + "px"; tg.style.padding = `${(f * k * 0.08).toFixed(1)}px ${(pd * k).toFixed(1)}px`; };   // r1: phone-readable tags, = m3b (no jump at the cut)
-BIGTAG("p2"); BIGTAG("t2"); gsap.set(B.units.p2.el.querySelector(".tag"), { x: 40 });
+BIGTAG("p2"); BIGTAG("t2"); gsap.set(B.units.p2.el.querySelector(".tag"), { x: -16 }); gsap.set(B.units.t2.el.querySelector(".tag"), { x: -34 }); ["p2", "t2"].forEach((id) => { B.units[id].el.style.zIndex = 60; });   // r3 (critic B r3): same tag offsets as m3b/m3c
 const PIK = BANNER("pickett", "George Pickett", "gb", [1100, 830], T_PICK + 0.05, { side: "sw" });
 tl.to(LEE, { autoAlpha: 0, duration: 0.5 }, T_125 - 0.3);
 // "First, his artillery would smash the Union guns": the row of red guns along Seminary Ridge; the blue guns pulse
