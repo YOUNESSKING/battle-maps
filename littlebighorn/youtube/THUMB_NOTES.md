@@ -1,0 +1,31 @@
+# Little Bighorn #27 thumbnails: sources, AI disclosure, checks (2026-12-19)
+Caption (both, 0c "same words" rule): **THEY WON / THEN LOST IT ALL** (red: LOST IT ALL, the twist); A line 3: **WHAT HISTORY LEFT OUT · 1876-1980** (plain hyphen, as in OWNER_DECISIONS 0).
+Files: `thumb_A.jpg` (MAIN, In The Margins merge), `thumb_B.jpg` (Test & Compare, Grand Maneuver navy), `thumb_sheet.jpg` (A+B, 360x202 and 168x94 feed strips next to generic dark mock tiles, 2x zoom of the 168 px versions).
+
+## Sources (nothing AI-made)
+- Portrait (A and B): the real photograph *Sitting Bull*, D. F. Barry, Bismarck, Dakota Territory, c.1883 (LoC dates the same image 1885, item 94506170), Wikimedia Commons, public domain -> `assets/media/arch_sitting_bull_barry1883.jpg`.
+  - Background removed with rembg isnet-general-use (`tools/make_thumb_cut_lb.py` -> `youtube/thumb/sb_barry_cut.png`). The model drops the two pale feathers standing above his head (they sit on the backdrop), and they are left out: the frame crops them anyway. A hand-traced feather mask was tried (`tools/make_thumb_feathers_lb.py` -> `sb_barry_cut2.png`, NOT used: at feed size the cropped feathers read as a pale blob).
+  - Tone only: greyscale -> warm sepia, small contrast lift. No repaint, no colourization, no AI retouch; face and features are the photo's pixels.
+- Map A: our own painted Style W map `assets/lbwide_m.jpg` (Little Bighorn valley, river from `lbwide_m_water.png`) + relief `lbwide_hd_lift.jpg` (Mapzen/AWS terrain, open data), graded to night tones in code.
+- Map B: the same lbwide river mask + relief lines on navy.
+- Drawn in code: route line, glowing dot, unit blocks, red circle, caption strips (Anton), wax seal (plain wax, embossed "1876", no symbol), glowing arrow, the Black Hills island (pine silhouette + mist + glow), labels (DejaVu Serif Bold on A, Cinzel on B).
+- Scripts: `tools/make_thumb_margins_lb.py` (A), `tools/make_thumb_v10_lb.py` (B), `tools/make_thumb_sheet_lb.py` (sheet). Run from `littlebighorn/`.
+
+## What the pictures claim (all true; FACT_NOTES)
+- Blue cavalry blocks on the ridge (Custer's battalion) and on Reno Hill, red blocks at the village: the battle positions on our map (positions approximate, from the map's GEO points).
+- The red route = the village's trail after the battle, south up the valley then east toward the Black Hills. **Symbolic** (the Black Hills are ~300 km east, off this map); no label on A says where it ends.
+- B: seal "1876" at LITTLE BIGHORN -> BLACK HILLS: the Black Hills were taken by the Act of 28 Feb 1877 (19 Stat. 254; FACT_NOTES line 95). The island is a stylised icon, not a map.
+- No Crazy Horse image anywhere (no authentic photograph exists). No flags, no insignia, no tribal symbols.
+
+## Checks (3 rounds, looked at full size and at 360/168 px)
+- Spelling: THEY WON / THEN LOST IT ALL / WHAT HISTORY LEFT OUT / LITTLE BIGHORN / BLACK HILLS / 1876 / 1876-1980.
+- Face readable at 168x94 on both (A face ~272 px hairline-chin = 38% of height, ~45% with hair; B ~300 px).
+- Caption legible at 168 px (line 3 on A is small at 168, as on the Margins thumbnails; readable at 360).
+- Nothing clipped except intentional bleed (portrait shoulders off the bottom/left; the circle runs off the bottom on A).
+- Bottom-right timestamp corner: A = portrait shirt only (no text, no key detail); B = empty navy.
+- Round fixes: r1 -> smaller head, bigger visible red circle, removed the misleading "BLACK HILLS" label at the route end on A, thicker route; feathers faded then dropped; B seal/arrow/island regrouped away from the portrait, island redrawn as a forested massif, twist line bigger and bolder.
+
+## Open / doubts
+- The 2 harsh critic agents (0c) have NOT been run (no sub-agent tool here): the caller should run them on `thumb_sheet.jpg`.
+- B's island is a generic forested massif (the real Black Hills dome shape was tried from `hills_hd_lift.jpg` but read worse).
+- A shows Sitting Bull without the feathers he wore in this sitting (cut-out choice, not a change to the photo's subject).
