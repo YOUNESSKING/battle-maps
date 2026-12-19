@@ -30,8 +30,9 @@ for f in range(FIT0, F1 + 1):
     M = np.eye(2, 3, dtype=np.float32)
     _, M = cv2.findTransformECC(g(scene(f)), g(dive(f)), M, cv2.MOTION_AFFINE, (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6), mask, 5); M[:, 2] *= 4; fits[f] = M
 bad = lambda M: abs(M[0, 0] - 1) > 0.15 or abs(M[1, 1] - 1) > 0.15 or abs(M[0, 1]) > 0.1 or abs(M[1, 0]) > 0.1 or abs(M[0, 2]) > 120 or abs(M[1, 2]) > 120
-for f in range(F1 - 1, FIT0 - 1, -1):
-    if bad(fits[f]): print("hc: fit", f, "rejected, using", f + 1); fits[f] = fits[f + 1]
+for f in range(F1, FIT0 - 1, -1):   # lb (Battle 27): a rejected fit -> the identity (the dive's landKey already matches the 2D framing; the
+    # ECC fit diverged on the scene's lodges/units, and the old fallback copied frame F1's own bad fit = mirrored plaque + kaleidoscope clouds)
+    if bad(fits[f]): print("lb: fit", f, "rejected -> identity"); fits[f] = np.eye(2, 3, dtype=np.float32)
 for f in range(F0, F1 + 1):
     t = f / 30; d = dive(f); M = fits[max(f, FIT0)]; w = ss(7.0 + DT, 8.4 + DT, t); Mw = (1 - w) * np.eye(2, 3, dtype=np.float32) + w * M
     out = cv2.warpAffine(d, Mw, (1920, 1080), flags=cv2.INTER_LANCZOS4 | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT).astype(float)

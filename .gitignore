@@ -72,3 +72,6 @@ washington/audio/*.log
 
 # r1 backups of replaced map art (originals are in git history)
 hancock/assets/_r1_backup/
+littlebighorn/dive/seam/
+littlebighorn/dive/frames_v2/
+littlebighorn/renders_full/
