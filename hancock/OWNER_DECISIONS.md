@@ -112,3 +112,10 @@ video."); these are logged so he can overrule any of them.
 - All 12 round-3 scenes re-rendered locally (rc=0); finalize OK; TP limiter (-1.3 -> -1.8 dBTP), -14.1 LUFS. Copy: build/hancock_r3.mp4.
 - Gate: LOOK LOCK OK; SOUND LOCK OK; drift_full_r3.jpg matches r22; flash sync 161/167 (r2 156): the m2a volley now plays on the map. Remaining fails = the known m2d/m3b camera-pan false positives. The 11 "dark" frames are all method-card panels (checked by eye, same as r2).
 - Critics A + B round 3 (final) launched on hancock_r3.mp4.
+
+## 24. Critics round 3 (final) + last fixes (2026-12-19)
+- Critic A r3: LOOK 8.5 / REALISM 8.3, SHIP YES-with-fixes. Critic B r3: STORY+SYNC 8.6 / SOUND+READ 7.9, SHIP YES, STAKES PASS.
+- Fixed after r3 (no 4th critic round; max 3): m3a PETTIGREW / TRIMBLE tags (same offsets as m3b/m3c; both critics' #1) and m2a trail rays
+  (trail false, dust only; critic A #2). Re-rendered m3a + m2a locally, then a final assembly + gate.
+- Not done (logged in README open issues): m2a conifer map swap (map re-bake risk), m2c tag W, salient markers, m1f clock "That night",
+  m3e static 4.7 s, hook pacing, re-voice items, kit name-plate size, locked audio holes.
