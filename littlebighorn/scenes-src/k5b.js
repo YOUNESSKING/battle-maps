@@ -53,7 +53,7 @@ const BL0 = { b1: [1440, 1236], b2: [1470, 1262], b3: [1826, 958], b4: [1810, 79
 Object.entries(BL0).forEach(([id, p], i) => UNIT(id, "allies", p, "cavalry", { ech: "", t: 0.25 + i * 0.12 }));
 BW.legend(0.9, END + 1, [{ name: "US Army", sub: "the agency troops", color: "#2c57b7" }, { name: "Lakota", sub: "the agency bands", color: "#bc2528" }]);
 // "who had never left the agencies at all": red boxes at the agencies, gold rings (Red Cloud's camp north-east of his agency)
-const RD = { rc1: RCC, rc2: [1552, 1124], a3: [1722, 902], a4: [1716, 722] };
+const RD = { rc1: RCC, rc2: [1564, 1110], a3: [1722, 902], a4: [1716, 722] };
 Object.entries(RD).forEach(([id, p], i) => UNIT(id, "british", p, "cavalry", { ech: "", t: T_NEVER + 0.05 + i * 0.12, ...(id === "rc1" ? { name: "RED CLOUD", nameAt: T_RC + 0.3 } : {}) }));
 TAGOUT("rc1", T_MSG + 0.6);
 [AG.rc, AG.st, AG.cr, AG.sr].forEach((p, i) => RING(p, 22, T_NEVER + 0.1 + i * 0.12, T_AUT + 0.6));
@@ -61,7 +61,7 @@ TAGOUT("rc1", T_MSG + 0.6);
 const SURR = { b1: [1490, 1154], b2: [1532, 1182], b3: [1790, 932], b4: [1772, 704] };
 Object.entries(SURR).forEach(([id, q], i) => march(id, [BL0[id], q], T_SURR + 0.1 + i * 0.1, T_RC + 1.0 - T_SURR, { trail: false, dustSize: 6, dustOp: 0.4 }));
 // a third blue box comes round the north of Red Cloud's camp (the ring closes)
-UNIT("b5", "allies", [1580, 1080], "cavalry", { ech: "", t: T_SURR + 0.2 }); march("b5", [[1600, 1080], [1584, 1112]], T_SURR + 0.4, T_RC + 0.8 - T_SURR, { trail: false, dustSize: 6, dustOp: 0.4 });
+UNIT("b5", "allies", [1580, 1080], "cavalry", { ech: "", t: T_SURR + 0.2 }); march("b5", [[1620, 1060], [1604, 1084]], T_SURR + 0.4, T_RC + 0.8 - T_SURR, { trail: false, dustSize: 6, dustOp: 0.4 });
 // "the camps of Red Cloud": tag on his name
 PLACE_LABEL("Red Cloud Agency", AG.rc, T_RC + 0.6, { size: 22, dy: 30 });
 // "men who had not fought at the Little Bighorn": caption
@@ -72,7 +72,7 @@ const GUN = `<svg width="10" height="4" viewBox="-5 -2 10 4"><line x1="-4.5" y1=
 const TAKE = (svg, from, to, t) => { const el = GG.pin(svg, from[0], from[1], {}); gsap.set(el, { autoAlpha: 0 });
   tl.to(el, { autoAlpha: 1, duration: 0.2 }, t); tl.to(el, { x: to[0] - from[0], y: to[1] - from[1], duration: 1.4, ease: "power1.inOut" }, t + 0.1); tl.to(el, { autoAlpha: 0, duration: 0.4 }, t + 1.4); };
 for (let k = 0; k < 10; k++) { const h = (n) => { const v = Math.sin((k * 5 + n) * 12.9898) * 43758.5453; return v - Math.floor(v); };
-  const src = k % 2 ? RD.rc2 : RCC, dst = [SURR.b1, SURR.b2, [1584, 1112]][k % 3];
+  const src = k % 2 ? RD.rc2 : RCC, dst = [SURR.b1, SURR.b2, [1604, 1084]][k % 3];
   TAKE(HORSE, [src[0] + 12 * (h(1) - 0.5), src[1] + 10 * (h(2) - 0.5)], [dst[0] + 6 * (h(3) - 0.5), dst[1] + 6 * (h(4) - 0.5)], T_TOOK + 0.05 + 0.1 * k);
   TAKE(GUN, [src[0] + 12 * (h(5) - 0.5), src[1] + 10 * (h(6) - 0.5)], [dst[0] + 6 * (h(7) - 0.5), dst[1] + 6 * (h(8) - 0.5)], T_GUNS + 0.05 + 0.1 * k); }
 ["rc1", "rc2", "a3", "a4"].forEach((id, i) => tl.to(BLK(id), { scale: 0.8, opacity: 0.75, duration: 0.6 }, T_GUNS + 0.5 + 0.06 * i));

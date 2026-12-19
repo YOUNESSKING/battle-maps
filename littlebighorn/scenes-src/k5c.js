@@ -65,7 +65,7 @@ BW.date("NOV. 1876", T_NOV + 0.05); SFX("tick", T_NOV + 0.15);
 BW.date("25 NOVEMBER 1876", T_25 + 0.05); SFX("tick", T_25 + 0.15);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "Colonel Ranald Mackenzie's cavalry": the column rides west in the dark (one speed, the gaps stay)
-const MC = { k1: [[1262, 1030], [1208, 1024]], k2: [[1284, 1058], [1216, 1054]], k3: [[1306, 1086], [1210, 1084]] };
+const MC = { k1: [[1262, 1020], [1208, 1012]], k2: [[1284, 1058], [1216, 1054]], k3: [[1306, 1096], [1210, 1094]] };
 Object.entries(MC).forEach(([id, [a, b]], i) => { UNIT(id, "allies", a, "cavalry", { ech: "", t: T_MAC + 0.1 * i });
   march(id, [a, b], T_MAC + 0.3, T_BHM - T_MAC + 0.4, { trail: false, dustSize: 3.2, dustOp: 0.3 }); });
 const MB = BANNER("mackenzie", "Ranald S. Mackenzie", "us", "k1", T_MAC + 0.1, { side: [150, -150], until: T_NIGHT }); SFX("hit", T_MAC + 0.15);
@@ -76,7 +76,7 @@ for (let k = 0; k < 22; k++) { const h = (n) => { const v = Math.sin((k * 9 + n)
 const LOD = LODGES.map(([x, y]) => { const el = GG.pin(`<svg width="7" height="8" viewBox="-5 -9 10 11" style="display:block;overflow:visible"><path d="M0 -8 L4.6 1.6 L-4.6 1.6 Z" fill="#e9dfc6" stroke="#6b2a1e" stroke-width="0.9"/>
   <path d="M0 -8 L1.6 1.6 L-1.6 1.6 Z" fill="#bc2528" opacity=".85"/></svg>`, x, y, {}); gsap.set(el, { autoAlpha: 0 }); return el; });
 tl.to(LOD, { autoAlpha: 1, duration: 0.4, stagger: 0.03 }, T_VIL + 0.05);
-const RV = { dk: [1164, 1022], lw: [1158, 1052], r3: [1166, 1082] };
+const RV = { dk: [1164, 1012], lw: [1158, 1052], r3: [1166, 1092] };
 UNIT("dk", "british", RV.dk, "cavalry", { ech: "", t: T_DK - 0.05, name: "DULL KNIFE", nameAt: T_DK + 0.05 });
 UNIT("lw", "british", RV.lw, "cavalry", { ech: "", t: T_LW - 0.05, name: "LITTLE WOLF", nameAt: T_LW + 0.05 });
 UNIT("r3", "british", RV.r3, "cavalry", { ech: "", t: T_LW + 0.3 });
@@ -85,14 +85,14 @@ PLACE_LABEL("Bighorn Mountains", [1120, 960], T_BHM + 0.05, { size: 28, dy: 0 })
 BW.legend(T_BHM + 0.6, T_40 + 0.1, [{ name: "US Army", sub: "Mackenzie's 4th Cavalry", color: "#2c57b7" }, { name: "Northern Cheyenne", sub: "the village", color: "#bc2528" }]);
 // "At dawn on the twenty-fifth": the dawn light and the charge (stops ~45 screen px short)
 LIGHT("morning", T_DAWN + 0.05, 1.4, 0.4);
-const CH = { k1: [1190, 1022], k2: [1192, 1052], k3: [1190, 1082] };
+const CH = { k1: [1190, 1012], k2: [1192, 1052], k3: [1190, 1092] };
 Object.keys(MC).forEach((id, i) => march(id, [MC[id][1], CH[id]], T_DAWN + 0.2 + 0.05 * i, V1 - T_DAWN - 0.55 - 0.05 * i, { trail: false, dustSize: 3.2, dustOp: 0.4 }));
 VFRONT([CH.k1, CH.k2, CH.k3], [1166, 1052], V1, S, { seed: 541, shake: ["dk", "lw", "r3"] });
 ["dk", "lw", "r3"].forEach((id, k) => BW.hit(id, V1 + 0.35 + k * 0.06, { from: CH.k2, at: RV[id], loss: 0.06, marks: 0, shaken: true, until: END + 1 }));
 // "his men drove the people out into the snow": the red boxes driven west up the mountain; the cavalry rides into the camp
-const UP = { dk: [1128, 1010], lw: [1120, 1046], r3: [1130, 1084] };
+const UP = { dk: [1128, 1004], lw: [1120, 1046], r3: [1130, 1092] };
 Object.entries(UP).forEach(([id, p], i) => march(id, [RV[id], p], T_DROVE + 0.1 + 0.08 * i, 1.8, { trail: false, dustSize: 3, dustOp: 0.35 }));
-const IN = { k1: [1182, 1022], k2: [1184, 1052], k3: [1182, 1082] };
+const IN = { k1: [1182, 1012], k2: [1184, 1052], k3: [1182, 1092] };
 Object.entries(IN).forEach(([id, p], i) => march(id, [CH[id], p], T_DROVE + 0.5 + 0.06 * i, 1.2, { trail: false, dustSize: 2.5, dustOp: 0.3 }));
 // "and burned all one hundred and seventy-three lodges, with their winter food and robes": the lodges glow, dark smoke, then char
 LOD.forEach((el, i) => { tl.to(el, { filter: "brightness(0.55) sepia(0.5)", duration: 1.2 }, T_BURN + 0.4 + 0.05 * i); tl.to(el, { autoAlpha: 0.45, duration: 1.0 }, T_40 + 0.5 + 0.02 * i); });
@@ -105,7 +105,7 @@ BW.rowParts("red", [["about 40 Cheyenne killed", T_40 + 0.05]]);
 BW.wipe("r3", T_40 + 0.3, { from: IN.k3, at: UP.r3, marks: 0, until: END + 1 });
 // "That night, in the bitter cold": night again; the people huddle up the mountain (the soldiers stay in the camp below)
 LIGHT("night", T_NIGHT + 0.05, 1.6);
-march("dk", [UP.dk, [1116, 1018]], T_COLD, 1.4, { trail: false, dustSize: 2, dustOp: 0.2 }); march("lw", [UP.lw, [1114, 1048]], T_COLD + 0.1, 1.4, { trail: false, dustSize: 2, dustOp: 0.2 });
+march("dk", [UP.dk, [1114, 1008]], T_COLD, 1.4, { trail: false, dustSize: 2, dustOp: 0.2 }); march("lw", [UP.lw, [1114, 1048]], T_COLD + 0.1, 1.4, { trail: false, dustSize: 2, dustOp: 0.2 });
 ["dk", "lw"].forEach((id, i) => tl.to(BLK(id), { scale: 0.82, opacity: 0.8, duration: 0.8 }, T_COLD + 0.3 + 0.1 * i));
 // "eleven babies froze to death, according to the historian Robert Utley": the row (restrained: no effect, no sound)
 BW.rowParts("red", [["11 babies froze to death (Utley)", T_11 + 0.05]]);

@@ -14,7 +14,7 @@
 //   19.50-19.70, 20.46-21.26, 24.16-24.70, 27.76-28.34, 32.72-33.28, 34.56-35.20, 40.10-40.52, 41.06-41.72, 42.58-42.84, 43.44-end 44.23.
 // Beats: frame 0 the post at dusk (plaque 6 MAY 1877 from k6a); "fifth of September": plaque 5 SEPTEMBER 1877; "brought to the post": the red mark
 //   (CRAZY HORSE tag) walks in between two blue marks, label CAMP ROBINSON; "the commanding officer": a blue mark at headquarters pulses;
-//   "walked toward the guardhouse": they turn to it, label GUARDHOUSE, the camera closes in, night falls; "the cells, and the men in chains":
+//   "walked toward the guardhouse": they turn to it, label GUARDHOUSE, the camera closes in, the dusk deepens; "the cells, and the men in chains":
 //   cell bars glow in the guardhouse; "pulled a knife": a small glint; "Little Big Man": his mark (tag) seizes him; "bayonet": one small blue
 //   flash; "Private William Gentles": tag; the red mark falls and dims; "died around midnight, in the adjutant's office": he is carried next
 //   door, label, the light narrows on the office; "his father beside him": a red mark beside; "about thirty-seven": caption; "Touch the Clouds":
@@ -31,7 +31,7 @@ LIVING({ clouds: 0.05, light: "afternoon" });
 LIGHT("dusk", 0.2, 6.0, 0.45);
 const C = [1434, 1318], GH = [1454, 1368], ADJ = [1426.5, 1368], HQ = [1434, 1268];
 camera([[0, 1434, 1308, 1.5], [T_POST, 1434, 1313, 1.7, "sine.inOut"], [T_GH + 0.4, 1442, 1348, 3.0, "power2.inOut"], [T_STR, 1449, 1358, 3.2, "sine.inOut"],
-  [T_DIED + 0.3, 1434, 1358, 3.2, "sine.inOut"], [T_37, 1432, 1358, 4.8, "sine.inOut"], [END, 1432, 1358, 4.85, "sine.inOut"]]);
+  [T_DIED + 0.3, 1434, 1358, 3.2, "sine.inOut"], [T_37, 1432, 1358, 3.4, "sine.inOut"], [END, 1432, 1358, 3.45, "sine.inOut"]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 BW.dateNow("6 MAY 1877");
@@ -54,30 +54,30 @@ const MOVE = (el, from, pts, t, dur) => tl.to(el, { keyframes: pts.map((p) => ({
 // "Crazy Horse was brought to the post": the red mark between two blue marks, in from the north
 const CH0 = [1439, 1193], B10 = [1432, 1298], B20 = [1440, 1298];
 const CH = MARK("#bc2528", CH0, T_POST - 0.1), E1 = MARK("#2c57b7", B10, T_POST - 0.05), E2 = MARK("#2c57b7", B20, T_POST);
-TAG("CRAZY HORSE", CH0, T_POST + 0.05, T_GH + 0.3);
+const CHT = TAG("CRAZY HORSE", CH0, T_POST + 0.05, T_GH + 0.3);
 const WALK1 = [[1439, 1233], [1439, 1283]], OFF = (pts, dx) => pts.map((p) => [p[0] + dx, p[1] - 3.75]);
-MOVE(CH, CH0, WALK1, T_POST + 0.2, T_CO - T_POST); MOVE(E1, B10, OFF(WALK1, -8.75), T_POST + 0.2, T_CO - T_POST); MOVE(E2, B20, OFF(WALK1, 8.75), T_POST + 0.2, T_CO - T_POST);
+MOVE(CH, CH0, WALK1, T_POST + 0.2, T_CO - T_POST); MOVE(CHT, CH0, WALK1, T_POST + 0.2, T_CO - T_POST); MOVE(E1, B10, OFF(WALK1, -8.75), T_POST + 0.2, T_CO - T_POST); MOVE(E2, B20, OFF(WALK1, 8.75), T_POST + 0.2, T_CO - T_POST);
 PLACE_LABEL("Camp Robinson", [1434, 1396], T_POST + 0.1, { size: 26, dy: 0 });
 // "He thought he was going to talk to the commanding officer": a blue mark at headquarters (north row) pulses
 const COM = MARK("#2c57b7", [1434, 1263], T_CO); tl.fromTo(COM, { scale: 1 }, { scale: 1.8, duration: 0.3, yoyo: true, repeat: 1, immediateRender: false }, T_CO + 0.2);
 // "Instead, he was walked toward the guardhouse": they turn south-east to it; label; night falls
 const WALK2 = [[1444, 1318], [1454, 1353]];
-MOVE(CH, CH0, WALK2, T_INST + 0.1, T_CELLS - T_INST - 0.2); MOVE(E1, B10, OFF(WALK2, -8.75), T_INST + 0.1, T_CELLS - T_INST - 0.2); MOVE(E2, B20, OFF(WALK2, 8.75), T_INST + 0.1, T_CELLS - T_INST - 0.2);
+MOVE(CH, CH0, WALK2, T_INST + 0.1, T_CELLS - T_INST - 0.2); MOVE(CHT, CH0, WALK2, T_INST + 0.1, T_CELLS - T_INST - 0.2); MOVE(E1, B10, OFF(WALK2, -8.75), T_INST + 0.1, T_CELLS - T_INST - 0.2); MOVE(E2, B20, OFF(WALK2, 8.75), T_INST + 0.1, T_CELLS - T_INST - 0.2);
 tl.to(COM, { autoAlpha: 0, duration: 0.6 }, T_INST + 0.3);
 PLACE_LABEL("Guardhouse", [1454, 1378], T_GH + 0.25, { size: 24, dy: 22 });
 LIGHT("dusk", T_GH + 0.3, 3.0, 0.7);   // deepening dusk (a night switch flashed the post black mid-ramp)
 // "when he saw the cells, and the men in chains inside": cell bars glow inside the guardhouse
 { const el = GG.pin(`<svg width="17.5" height="10" viewBox="-3.5 -2 7 4" style="display:block;overflow:visible">${[-2.4, -1.2, 0, 1.2, 2.4].map((x) => `<line x1="${x}" y1="-1.6" x2="${x}" y2="1.6" stroke="#f0cf6e" stroke-width=".35"/>`).join("")}</svg>`, GH[0], GH[1], {});
   gsap.set(el, { autoAlpha: 0 }); tl.to(el, { autoAlpha: 0.95, duration: 0.5 }, T_CELLS + 0.05); tl.to(el, { autoAlpha: 0.5, duration: 0.6 }, T_UND); tl.to(el, { autoAlpha: 0, duration: 1.0 }, T_DIED); }
-focus([1454, 1363], 46, T_CELLS + 0.1, T_DIED + 0.2);
+focus([1454, 1363], 110, T_CELLS + 0.1, T_DIED + 0.2);
 // "he understood, and he pulled a knife": he stops short of the door; a small glint
 const DOOR = [1454, 1358];
 { const el = GG.pin(`<svg width="10" height="10" viewBox="-2 -2 4 4" style="display:block;overflow:visible"><path d="M-1.6 1.6 L1.6 -1.6" stroke="#fff6d8" stroke-width=".5" stroke-linecap="round"/></svg>`, DOOR[0] - 2.4, DOOR[1] - 2.6, {});
   gsap.set(el, { autoAlpha: 0 }); tl.to(el, { autoAlpha: 1, duration: 0.12 }, T_KNIFE + 0.2); tl.to(el, { autoAlpha: 0, duration: 0.5 }, T_KNIFE + 0.9); }
 // "A Lakota named Little Big Man ... grabbed his arms": his mark (tag) comes in from the west and holds him; the marks jostle (no camera shake)
 const LB0 = [1424, 1348], LBM = MARK("#bc2528", LB0, T_LBM);
-TAG("LITTLE BIG MAN", LB0, T_LBM + 0.05, T_BAY + 0.4, "#9e1f1a", 20);
-MOVE(LBM, LB0, [[1447.8, 1351.8]], T_ARMS - 0.2, 0.6);
+const LBT = TAG("LITTLE BIG MAN", LB0, T_LBM + 0.05, T_BAY + 0.4, "#9e1f1a", 20);
+MOVE(LBM, LB0, [[1447.8, 1351.8]], T_ARMS - 0.2, 0.6); MOVE(LBT, LB0, [[1447.8, 1351.8]], T_ARMS - 0.2, 0.6);
 [CH, LBM].forEach((el, i) => tl.to(el, { keyframes: [0, 1, 2, 3, 4, 5].map((k) => ({ x: `+=${(k % 2 ? 2 : -2) * (i ? -1 : 1)}`, duration: 0.12 })) }, T_STR + 0.1));
 // "a soldier's bayonet went into his side": one small blue flash at the mark; "Private William Gentles": tag on the sentry's mark
 { const el = GG.pin(`<div style="width:15px;height:15px;border-radius:50%;background:radial-gradient(circle,#e6f0ff 0%,#6e9cff 45%,rgba(60,110,255,0) 72%)"></div>`, DOOR[0] + 1.8, DOOR[1] + 0.6, {});
@@ -89,7 +89,7 @@ tl.to([LBM, E1, E2], { autoAlpha: 0.5, duration: 1.0 }, T_DIED);
 // "Crazy Horse died around midnight, in the adjutant's office, with his father beside him": carried next door; label; the light narrows there
 MOVE(CH, CH0, [[1439, 1360.5], [1426.5, 1365.5]], T_DIED + 0.1, 1.6);
 PLACE_LABEL("Adjutant's office", [1426.5, 1378], T_ADJ + 0.1, { size: 24, dy: 22 });
-focus([1426.5, 1365.5], 30, T_ADJ + 0.2, END + 1);
+focus([1426.5, 1365.5], 75, T_ADJ + 0.2, END + 1);
 const FA = MARK("#bc2528", [1419, 1360.5], T_FATH + 0.05);
 // "He was about thirty-seven.": caption
 B.caption("HE WAS ABOUT 37", T_37 + 0.05, T_WROTE - 0.05);
