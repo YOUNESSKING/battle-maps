@@ -69,3 +69,6 @@ yorktown/logs/
 ajackson/build/*
 !ajackson/build/troop_stem_log.json
 washington/audio/*.log
+
+# r1 backups of replaced map art (originals are in git history)
+hancock/assets/_r1_backup/
