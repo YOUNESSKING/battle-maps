@@ -46,3 +46,17 @@ Each decision: what, why. The owner pre-approved everything; logged so the owner
    0 dark frames, flash sync 22/22 + 2/2, SOUND LOCK OK, -14.0 LUFS. Drift sheet `build/drift_pilot.jpg`. Full render queue started in parallel.
 10. **Thumbnails** A (Margins merge: night lbwide map, red route, real D. F. Barry c.1883 Sitting Bull photo on a red circle, THEY WON / THEN LOST
     IT ALL / WHAT HISTORY LEFT OUT · 1876-1980) and B (navy Grand Maneuver, same words, seal -> arrow -> Black Hills). Nothing AI-made.
+11. **Pilot critics:** A LOOK 6 / REALISM 5 YES-with-fixes; B STORY+SYNC 7 / SOUND+READ 6.5 YES-with-fixes, **STAKES PASS** ("In the summer of
+    eighteen seventy-six, the Lakota and Cheyenne were about to win one of the greatest victories any Native people ever won over the United
+    States Army, and within a year, lose the land they were fighting for."). Fixes: painted 2e relief on lbh + lbwide (bluffs, Battle Ridge,
+    Weir Point, Reno Hill, coulees; Wolf Mountains) incl. the dive art (`tools/relief_lb.py`); all lbh/lbwide scenes rebuilt (scenes hard-link the
+    art at build time); c1 sw 9.6 -> 8.25 (camera moves from ~0.9 s, dive by ~6.5 s, village pins + route trace + stamp spread over 0-7 s); c2
+    companies on Battle Ridge, loose warrior groups, Custer's banner on Last Stand Hill, spoken-only ledger; c3 real Black Hills outline red ->
+    blue; k5d blizzard + guns on a hill + shots in pauses; THE ARMIES subs never name people before they are spoken; plaque tracker identity fix.
+    Kept: no roads on the 1876 maps (none existed; critic A's "no roads" is the historical truth).
+12. **c-2 re-voice (critic B #3, truth):** "In all, two hundred and sixty-eight Americans were killed. It was the worst defeat the United States
+    Army ever suffered in the wars on the Great Plains." (St. Clair's defeat, 1791, was worse than the Little Bighorn, so "the Indian Wars" was
+    dropped.) Fixed-slot re-voice (`tools/revoice_fixed.py`, 18.67 s in its 18.78 s slot; no other timing moved) + voice A splice of that paragraph
+    only (`tools/splice_fixed_A.py`).
+13. **Voice A** complete: `audio/voice_owner.wav` 1668.94 s (Chatterbox conversion of the Kokoro narration, ref test_A_chatterbox.mp3).
+14. **Packaging** text + PDF guide (`youtube/`): description with chapters, sources as plain text (no links), AI-narration disclosure, music credit.
