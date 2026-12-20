@@ -93,6 +93,15 @@ while i < len(paras):
     tag = paras[i]["tag"]
     scene, t0 = scene_of(i)
     render = f"scenes/{scene}/renders/{scene}.mp4" if scene else None
+    # lb: segment cache (a segment is reused when its inputs are unchanged); ARCH_ONLY=1 pre-builds only the archive paragraphs
+    _st = os.stat(render) if render and os.path.exists(render) else None
+    _ph = sorted({s.get("photo") for s in (ARCH.get(str(i)) or []) if isinstance(s, dict) and s.get("photo")} | {s.get("photo") for s in (INSERTS.get(key(paras[i]), {}).get("shots", []))})
+    _pm = [[f, int(os.stat(f).st_mtime), os.stat(f).st_size] for f in _ph if f and os.path.exists(f)]   # lb r3: photo files in the key (a re-cropped photo must rebuild)
+    _ck = json.dumps([_pm, tag, round(starts[i], 3), round(starts[i + 1], 3), ARCH.get(str(i)), INSERTS.get(key(paras[i])), t0,
+                      [_st.st_size, int(_st.st_mtime)] if _st and not tag.startswith("ARCHIVE") else None, W, H], sort_keys=True, default=str)
+    if os.environ.get("ARCH_ONLY") and not tag.startswith("ARCHIVE"): i += 1; continue
+    if os.path.exists(out) and os.path.exists(out[:-4] + ".key") and open(out[:-4] + ".key").read() == _ck:
+        print("cached", i); segs.append(out); i += 1; continue
     if tag.startswith("ARCHIVE") and ARCH.get(str(i)) and isinstance(ARCH[str(i)][0], dict):  # shot lists: film + moving photos (archive_shots.py)
         import archive_shots
         for (ts, dd, sh) in archive_shots.build(ARCH[str(i)], dur, out, W, H, enc): ARCH_EVENTS.append((starts[i] + ts, dd, sh))
@@ -137,8 +146,10 @@ while i < len(paras):
         fx = out[:-4] + "_fx.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-vf", f"fps={FPS},tpad=stop_mode=clone:stop_duration=1", "-frames:v", str(nf), *enc, fx], check=True)
         os.replace(fx, out)
+    open(out[:-4] + ".key", "w").write(_ck)
     segs.append(out); i += 1
     print(f"{starts[i - 1]:7.1f}s  {tag[:60]}", flush=True)
+if os.environ.get("ARCH_ONLY"): print("archive segments pre-built"); sys.exit(0)
 
 if not AUDIO_ONLY:
     open(f"{SEG}/list.txt", "w").write("".join(f"file '{os.path.abspath(s)}'\n" for s in segs))

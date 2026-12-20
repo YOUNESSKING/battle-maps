@@ -10,6 +10,7 @@ QUOTES = {
     "twomoons": ("\u201cWe circled all around him, swirling like water around a stone.\u201d", "TWO MOONS, NORTHERN CHEYENNE · TO HAMLIN GARLAND, 1898"),
     "treaty12": ("\u201c... unless executed and signed by at least three-fourths of all the adult male Indians, occupying or interested in the same.\u201d", "TREATY OF FORT LARAMIE, 1868 · ARTICLE XII"),
     "renoverdict": ("\u201c... there was nothing in his conduct which requires animadversion from this Court.\u201d", "RENO COURT OF INQUIRY · CHICAGO, 1879"),
+    "slaughter": ("\u201cThe greatest slaughter of United States troops by Indians on record.\u201d", "A NEWSPAPER EDITORIAL · JULY 1876"),
     "riperank": ("\u201cA more ripe and rank case of dishonorable dealings will never, in all probability, be found in our history.\u201d", "U.S. COURT OF CLAIMS, 1975 · QUOTED BY THE SUPREME COURT, 1980"),
 }
 DARK = {
@@ -31,7 +32,7 @@ for i, (k, (q, src)) in enumerate(QUOTES.items()):
     d.text((PW / 2, y + 70), src, font=ImageFont.truetype(SR, 46), fill=(70, 55, 40), anchor="mm")
     im.save(M + f"quote_{k}.jpg", quality=92); print("quote", k)
 for k, lines in DARK.items():
-    im = Image.new("RGB", (PW, PH), (24, 21, 18)); d = ImageDraw.Draw(im); gold = (201, 170, 100); ivory = (240, 232, 214)
+    im = Image.new("RGB", (PW, PH), (38, 32, 26)); d = ImageDraw.Draw(im); gold = (201, 170, 100); ivory = (240, 232, 214)
     d.text((PW / 2, PH / 2 - 120), lines[0], font=ImageFont.truetype(CZ, 150), fill=ivory, anchor="mm")
     d.line((PW / 2 - 380, PH / 2 - 20, PW / 2 + 380, PH / 2 - 20), fill=gold, width=4)
     d.text((PW / 2, PH / 2 + 60), lines[1], font=ImageFont.truetype(CZ, 64), fill=gold, anchor="mm")

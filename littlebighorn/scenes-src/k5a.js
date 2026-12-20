@@ -13,12 +13,12 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
     BW.musketShot(pts[0], f0, o.aim ? { aim: o.aim(pts[0][0], pts[0][1]) } : {}); return _mv(pts, f0 + 2 / 30, span, Math.max(1, n - 1), o); }; }
 const VFRONT = (boxes, foe, t0, s, o = {}) => { const m = boxes.length, c = boxes.reduce((a, p) => [a[0] + p[0] / m, a[1] + p[1] / m], [0, 0]);
   const l = Math.hypot(foe[0] - c[0], foe[1] - c[1]) || 1, d = [(foe[0] - c[0]) / l, (foe[1] - c[1]) / l], q = [-d[1], d[0]], e = 26 / s;
-  const pts = boxes.slice().sort((a, b) => a[0] * q[0] + a[1] * q[1] - b[0] * q[0] - b[1] * q[1]).map((p) => [p[0] + d[0] * 22 / s, p[1] + d[1] * 22 / s]);
+  const pts = boxes.slice().sort((a, b) => a[0] * q[0] + a[1] * q[1] - b[0] * q[0] - b[1] * q[1]).map((p) => [p[0] + d[0] * 34 / s, p[1] + d[1] * 34 / s]);   // fix r1 (critic A 12): the muzzles clear of the box (the first flash visible)
   const a = pts[0], b = pts[pts.length - 1]; pts.splice(0, 1, [a[0] - q[0] * e, a[1] - q[1] * e]);
   if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
   let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
   const n = Math.max(8, Math.min(28, Math.round(28 * L * s / 300))), span = o.span ?? Math.max(0.2, n / 70); const { span: _sp, ...oo } = o;
-  BW.musketVolley(pts, t0, span, n, { ...oo, aim: (x, y) => [x + d[0] * 60, y + d[1] * 60] }); };
+  BW.musketVolley(pts, t0, span, n, { ...oo, aim: (x, y) => [x + d[0] * 75 / s, y + d[1] * 75 / s] }); };   // fix r1: muzzle-to-target ~75 screen px
 // ---- end common ----
 // K5A (ch5-1, ch5-2), Battle 27 "After the Little Bighorn", CHAPTER 5 THE WINTER WAR: the Army changes the season; Crook's "horsemeat march"
 // toward the Black Hills (September 1876); Slim Buttes, 9 September 1876: Mills's advance party charges American Horse's ~35 lodges at dawn;
@@ -106,13 +106,13 @@ Object.entries(ADV).forEach(([id, pp], i) => { UNIT(id, "allies", pp[0], "cavalr
 hideU(Object.keys(COL0), 23.75);
 LIGHT("morning", 23.8, 1.6, 0.45);
 // red boxes in the village (warriors), American Horse's tag on his name
-const RV = { r1: [1514, 796], ah: [1518, 822], r2: [1494, 812] };
+const RV = { r1: [1506, 794], ah: [1504, 820], r2: [1476, 804] };   // fix r1 (critic A 4): the warriors on the WEST side of the lodges; AMERICAN HORSE tag (under his box) covers no box
 Object.entries(RV).forEach(([id, p], i) => UNIT(id, "british", p, "cavalry", { ech: "", t: (id === "ah" ? T_AH : T_DAWN + 0.4) + i * 0.08, ...(id === "ah" ? { name: "AMERICAN HORSE", nameAt: T_AH + 0.05 } : {}) }));
 // "the soldiers charged about thirty-five lodges": the two boxes charge from the north-east and stop ~45 screen px short
-const CH = { m1: [1544, 798], m2: [1548, 826] };
+const CH = { m1: [1548, 796], m2: [1558, 826] };   // fix r1: >= ~45 screen px of clear ground to the red boxes and the tag
 march("m1", [ADV.m1[2], CH.m1], T_CHG + 0.05, V1 - T_CHG - 0.4, { trail: false, dustSize: 3.2, dustOp: 0.4 });
 march("m2", [ADV.m2[2], CH.m2], T_CHG + 0.15, V1 - T_CHG - 0.5, { trail: false, dustSize: 3.2, dustOp: 0.4 });
-arw({ pts: [[1566, 800], [1556, 808], [1548, 812]], side: "carth", t: T_CHG + 0.1, dur: 0.8, width: AW(S, 9) });
+arw({ pts: [[1600, 812], [1585, 811], [1572, 811]], side: "carth", t: T_CHG + 0.1, dur: 0.8, width: AW(S, 9) });
 tl.fromTo(LOD, { scale: 1 }, { scale: 1.35, duration: 0.25, yoyo: true, repeat: 1, stagger: 0.02, immediateRender: false }, T_35 + 0.05); SFX("tick", T_35 + 0.1);
 // BLUE VOLLEY in the pause (dawn charge), then the warriors break into the hills (west)
 VFRONT([CH.m1, CH.m2], [1516, 810], V1, S, { seed: 551, shake: ["r1", "ah", "r2"] });
@@ -122,8 +122,8 @@ march("r2", [RV.r2, [1470, 832], [1452, 848]], V1 + 0.8, 1.8, { trail: false, du
 // "He was mortally wounded and died the next day": his box fades (restrained, no slam)
 BW.wipe("ah", T_MORT + 0.2, { from: CH.m2, at: RV.ah, marks: 0, until: END + 1 });
 // "In the lodges the soldiers found things taken at the Little Bighorn": the soldiers move in, gold rings on the lodges
-march("m1", [CH.m1, [1530, 806]], T_LODGE - 0.1, 1.0, { trail: false, dustSize: 2.5, dustOp: 0.3 });
-march("m2", [CH.m2, [1534, 830]], T_LODGE + 0.0, 1.0, { trail: false, dustSize: 2.5, dustOp: 0.3 });
+march("m1", [CH.m1, [1532, 804]], T_LODGE + 0.3, 1.0, { trail: false, dustSize: 2.5, dustOp: 0.3 });
+march("m2", [CH.m2, [1540, 834]], T_LODGE + 0.4, 1.0, { trail: false, dustSize: 2.5, dustOp: 0.3 });
 RING([1512, 816], 40, T_LBH + 0.05, T_FLAG + 0.2); SFX("tick", T_LBH + 0.1);
 // "among them a Seventh Cavalry company flag": the parchment card with the swallowtail guidon (stars and stripes, the 1876 pattern)
 { const G = `<svg width="170" height="86" viewBox="-6 -8 160 86"><line x1="-3" y1="-6" x2="-3" y2="78" stroke="#5a3e22" stroke-width="4"/>

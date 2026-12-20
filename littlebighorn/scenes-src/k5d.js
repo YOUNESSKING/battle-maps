@@ -8,7 +8,7 @@
 //   drew off; few dead (Miles 2 killed, 9 wounded; ~3 Native dead); Crazy Horse's people cold, short of ammunition. Miles = banner with portrait
 //   (assets/media/miles_head*.png, made here from the Brady-Handy LOC photograph cwpbh 01143 = arch_miles_portrait.jpg; the old arch_miles.jpg
 //   is an 1898 stereo card with a tiny full figure). Crazy Horse = a name TAG on a red box only (no portrait, no banner).
-// Voice (voice_kokoro.wav silences + the builder's sentence anchors, scene s = film s - 914.71): "In January," 0.02-0.74 | "Colonel Nelson Miles
+// Voice (OLD timing, before the fix r3 re-voice; the current onsets are in W_ below; "Few men died on either side" is gone): "In January," 0.02-0.74 | "Colonel Nelson Miles
 //   took his infantry up the Tongue River, with two cannon." 0.97-4.93 ("Tongue River" ~3.6, "two cannon" ~4.4) | pause | "On the eighth, in a
 //   blizzard," 5.62-7.01 ("in a blizzard" ~6.4) | pause | "Crazy Horse's warriors attacked them at Wolf Mountain." 7.36-10.30 ("Wolf Mountain"
 //   ~9.6) | pause | "The guns opened up," 10.99-12.04 | pause 12.04-12.46 (CANNON 1) | "and after a few hours of fighting in the snow, the
@@ -24,17 +24,20 @@
 //   (>= ~45 screen px edge to edge, never inside the position); "Wolf Mountain": the label on the hill; CANNON 1 (12.1, right after "The guns opened
 //   up," in the pause 12.07-12.46; gun report only, no impact boom cue under the next words) -> r1, r2 shaken; "fighting in the snow": a short
 //   push and fall back, still outside; "the warriors drew off": they withdraw south-west into the snow; CANNON 2 (16.23, the pause 16.21-16.75, at open
-//   ground behind them); "Few men died on either side": card; the snow thins; "But Crazy Horse's people were cold": the camera pulls back to their
+//   ground behind them; fix r3: in the pause after "drew off."); the snow thins; "But Crazy Horse's people were cold": the camera pulls back to their
 //   lodges in the snow up the valley; "short of ammunition": the red boxes shrink and dim; "running out of places to go": the light narrows on the
 //   people in the snow (no loose arrows, no lone box). THE ARMIES subs neutral ("the column" / "the warriors": no name before its word).
 {
 const P = "ch5-5";
 const _p = [at(P, "In January"), at(P, "Colonel Nelson Miles"), at(P, "Tongue River"), at(P, "two cannon"), at(P, "On the eighth"), at(P, "in a blizzard"),
   at(P, "Crazy Horse's warriors"), at(P, "Wolf Mountain"), at(P, "The guns opened up"), at(P, "fighting in the snow"), at(P, "the warriors drew off"),
-  at(P, "Few men died on either side"), at(P, "But Crazy Horse's people were cold"), at(P, "short of ammunition"), at(P, "running out of places to go")];   // (the phrases, checked to exist)
-const W_ = { jan: 0.02, miles: 0.97, tongue: 3.6, cannon: 4.4, eighth: 5.62, bliz: 6.4, ch: 7.36, wolf: 9.6, guns: 10.99, fight: 13.9, drew: 15.2,
-  few: 16.76, cold: 19.07, ammo: 21.41, run: 22.68 };
-const G1 = 12.08, G2 = 16.23;   // fix r2: the voice pauses 12.07-12.46 (right after "The guns opened up,") and 16.21-16.75 (after "drew off.")
+  at(P, "But Crazy Horse's people were cold"), at(P, "short of ammunition"), at(P, "running out of places to go")];   // (the phrases, checked to exist)
+// fix r3 (ch5-5 RE-VOICED, fixed slot: "Few men died on either side." removed, a 1.2 s pause after "The guns opened up,"): onsets measured on the new
+//   audio/voice_kokoro.wav (voice A = the same timing): pauses 0.86-1.11, 4.29-4.60, 5.42-6.14, 7.59-7.85, 10.99-11.60, 12.78-14.00 (CANNON 1),
+//   16.40-16.72, 18.02-18.58 (CANNON 2), 20.77-21.13, 22.28-22.58, 24.30-end
+const W_ = { jan: 0.02, miles: 1.11, tongue: 3.49, cannon: 4.77, eighth: 6.14, bliz: 6.92, ch: 7.85, wolf: 9.86, guns: 11.6, fight: 15.3, drew: 16.72,
+  cold: 18.58, ammo: 21.13, run: 22.58 };
+const G1 = 12.82, G2 = 18.05;   // CANNON 1 right after "The guns opened up," (the new pause 12.78-14.00); CANNON 2 after "drew off." (18.02-18.58)
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08 });
 const C0 = [1242, 768, 3.0], CB = [1230, 864, 3.3], CF = [1225, 880, 3.15], CP = [1195, 866, 2.0];
@@ -50,8 +53,7 @@ BW.date("January 1877", W_.jan + 0.1); SFX("tick", W_.jan + 0.2);
 BW.date("8 JANUARY 1877", W_.eighth + 0.05); SFX("tick", W_.eighth + 0.15);
 // THE ARMIES (from frame 0; out for the card, back after it)
 const ARMIES = [{ name: "US Army", sub: "the column", color: "#2c57b7" }, { name: "Lakota · Northern Cheyenne", sub: "the warriors", color: "#bc2528" }];   // fix r2 (critic B 5/7): no names before their words
-BW.legend(0, W_.few - 0.2, ARMIES); NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
-BW.legend(W_.cold + 0.3, END + 1, ARMIES);
+BW.legend(0, END + 1, ARMIES); NOW0([...BW.O.root.querySelectorAll(".legend")].pop());   // fix r3: no card any more: the key stays
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the column up the Tongue (river path from Fort Keogh to the bend), then its ground at the bend: gun on the knoll, the infantry round it
 const RIV = [[1277, 737], [1271, 745], [1263, 752], [1255, 759], [1246, 769], [1238, 778], [1236, 785], [1234, 789], [1233, 797], [1232, 803], [1233, 809],
@@ -72,7 +74,7 @@ const OFFR = (p) => [p[0] + 9, p[1] + 2];   // the column rides the east bank (o
 //   round it facing west / south (gaps ~19-21 map px = ~62-70 screen px at 3.3x)
 const COLS = { i1: [9, [1219, 852]], i2: [6, [1253, 852]], i3: [3, [1236, 865]], gun: [0, [1236, 843]] };   // [start index on RIV (gaps ~27 px = ~80 screen px), final spot]
 Object.entries(COLS).forEach(([id, [k, q]]) => UNIT(id, "allies", OFFR(RIV[k]), id === "gun" ? "artillery" : "infantry", { ech: "" }));
-const MB = BANNER("miles", "Nelson A. Miles", "us", "i1", W_.miles + 0.05, { side: [270, -40] });   // stake well east of the lead box: off the column, the gun, the labels and the attack
+const MB = BANNER("miles", "Nelson A. Miles", "us", "i1", W_.miles + 0.05, { side: [290, -115] });   // fix r3: higher, clear of the east warriors   // stake well east of the lead box: off the column, the gun, the labels and the attack
 SFX("hit", W_.miles + 0.1);
 const TM0 = W_.miles + 0.3, TM1 = W_.ch - 0.1;   // the march ends before the warriors come
 const LEN = (pts) => pts.reduce((a, p, i) => (i ? a + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0);
@@ -111,7 +113,9 @@ W.snow({ t0: W_.bliz, t1: END + 2, intensity: 0.55, ground: false, fadeIn: 1.2, 
 // "Crazy Horse's warriors": five red boxes off the ridges (W, S, SE); they halt ~40 screen px short of the blue
 // fix r2 (critic A 6): from the west (across the river), south-west, south, south-east and east; they halt outside the hill, >= ~25 map px (~85 screen
 //   px centre to centre, ~45 px edge to edge) off the nearest blue box; never inside Miles's position
-const RED = { r1: [[1140, 830], [1193, 846]], r2: [[1150, 905], [1207, 878]], r3: [[1225, 952], [1236, 893]], r4: [[1302, 935], [1267, 881]], r5: [[1336, 872], [1280, 850]] };
+// fix r3 (critic A 4 / 6): every red halt OFF the hill mark (ellipse ~50 x 35 map px round 1236,853) and >= ~40 map px (~130 screen px centre,
+//   ~75 px edge to edge) from the nearest blue box
+const RED = { r1: [[1110, 832], [1176, 850]], r2: [[1132, 925], [1190, 897]], r3: [[1225, 968], [1236, 908]], r4: [[1330, 945], [1286, 897]], r5: [[1360, 860], [1300, 852]] };
 Object.entries(RED).forEach(([id, r], i) => { UNIT(id, "british", r[0], "cavalry", { ech: "", t: W_.ch + 0.05 + 0.06 * i, ...(id === "r3" ? { name: "CRAZY HORSE", nameAt: W_.ch + 0.1 } : {}) });
   march(id, [r[0], [(r[0][0] * 2 + r[1][0]) / 3, (r[0][1] * 2 + r[1][1]) / 3], r[1]], W_.ch + 0.3 + 0.08 * i, W_.wolf + 0.4 - W_.ch - 0.08 * i, { trail: false, dustSize: 3.4, dustOp: 0.4 }); });
 PLACE_LABEL("Wolf Mountain", [1236, 818], W_.wolf + 0.02, { size: 30, dy: 0 });   // on the hill (above the gun)
@@ -121,17 +125,14 @@ const SHOT = (from, tw, tgt, off, unit) => { const t = Math.ceil(tw * 30 - 1e-6)
 const TS1 = SHOT(COLS.gun[1], G1, RED.r1[1], [-8, 5], "gun");
 ["r1", "r2"].forEach((id, i) => BW.hit(id, TS1 + 0.5 + 0.06 * i, { from: COLS.gun[1], at: RED[id][1], loss: 0.06, marks: 0, shaken: true, until: END + 1 }));
 // "fighting in the snow": the warriors lunge and fall back
-const LUNGE = { r3: [1236, 886], r4: [1261, 875], r5: [1273, 849] };   // a short push, still outside the hill
+const LUNGE = { r3: [1236, 900], r4: [1279, 890], r5: [1292, 852] };   // a short push, still outside the hill (>= ~30 map px = ~100 screen px off the blue)
 Object.entries(LUNGE).forEach(([id, p], i) => { march(id, [RED[id][1], p], W_.fight - 0.3 + 0.12 * i, 0.6, { trail: false, dustSize: 3, dustOp: 0.35 });
-  march(id, [p, RED[id][1]], W_.fight + 0.5 + 0.12 * i, 0.7, { trail: false, dustSize: 3, dustOp: 0.35 }); });
+  march(id, [p, RED[id][1]], W_.fight + 0.35 + 0.12 * i, 0.55, { trail: false, dustSize: 3, dustOp: 0.35 }); });
 // "the warriors drew off": south-west into the snow (each keeps its side: no paths cross)
 const AWAY = { r1: [1150, 862], r2: [1162, 906], r3: [1206, 936], r4: [1252, 942], r5: [1296, 916] };
-Object.entries(AWAY).forEach(([id, p], i) => march(id, [RED[id][1], p], W_.drew + 0.1 + 0.08 * i, G2 - 0.35 - W_.drew - 0.1 - 0.08 * i, { trail: false, dustSize: 3.4, dustOp: 0.35 }));
+Object.entries(AWAY).forEach(([id, p], i) => march(id, [RED[id][1], p], W_.drew + 0.05 + 0.06 * i, G2 - 0.35 - W_.drew - 0.05 - 0.06 * i, { trail: false, dustSize: 3.4, dustOp: 0.35 }));
 // CANNON 2 at the open ground behind them (no hit)
 SHOT(COLS.gun[1], G2, [1212, 902], [-6, 8], "gun");
-// "Few men died on either side": the card (alone: THE ARMIES out)
-{ const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:64px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">FEW MEN DIED ON EITHER SIDE</div>`, "", 860, W_.few + 0.05, W_.cold - 0.2);
-  GC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; }
 tl.to(MB, { autoAlpha: 0, duration: 0.5 }, W_.cold + 0.2);   // the banner leaves with the pull-back (one per side, the focus moves to Crazy Horse's people)
 // "But Crazy Horse's people were cold": their lodges in the snow up the valley (west), the warriors ride back to them
 const LODGES = [[1040, 905], [1056, 898], [1050, 918], [1066, 914], [1034, 924], [1072, 902], [1060, 930], [1044, 936]];
@@ -146,6 +147,6 @@ Object.keys(HOME).forEach((id, i) => tl.to(BLK(id), { scale: 0.78, opacity: 0.72
 // "running out of places to go": the light narrows on the people in the snow (fix r2, critic A 7: the two loose blue strokes and the lone box are gone)
 focus([1080, 920], 120, W_.run + 0.05, END + 1);
 // gun smoke: ONE preset (cannon); K = 1 / the camera scale at the shots; the cloud drifts east, away from the targets
-BW.gl({ mpu: 16, volley: BW.smoke("cannon", { K: 1 / 3.3, cwind: [14, -5], capBoxes: [BW.capBox("target", [1182, 836, 1218, 890], TS1 + 0.4, END + 1)] }) });
+BW.gl({ mpu: 16, volley: BW.smoke("cannon", { K: 1 / 3.3, cwind: [14, -5], capBoxes: [BW.capBox("target", [1160, 834, 1206, 911], TS1 + 0.4, END + 1)] }) });
 if (GD.var.audit) LABEL_AUDIT([2, 5, 8, 11, 14, 17, 20, 23], { show: true });
 }

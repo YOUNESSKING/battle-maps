@@ -16,7 +16,8 @@
 {
 const P = "ch8-1";
 const T_SUB = at(P, "Hit subscribe"), T_NOW = at(P, "Now."), T_SIX = at(P, "Within six months"), T_FW = at(P, "Frederick Whittaker"), T_PUB = at(P, "published"),
-  T_BIO = at(P, "first big biography"), T_LET = at(P, "Libbie's letters"), T_GREAT = at(P, "one of the few really great men"), T_BLAME = at(P, "somebody had to be blamed"),
+  T_BIO = at(P, "first big biography"), T_LET = (at(P, "Libbie's letters"), 16.85),   // fix full r2 (critic B 10): the measured "Libbie's letters" (film 1314.98 = scene 16.85; at() was ~2 s late)
+  T_GREAT = at(P, "one of the few really great men"), T_BLAME = at(P, "somebody had to be blamed"),
   T_RENO = at(P, "Major Reno");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });

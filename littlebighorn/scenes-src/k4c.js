@@ -25,8 +25,10 @@ const T_CONG = at(P, "Congress made"), T_AUG = at(P, "In August"), T_BILL = at(P
   T_NOAP = at(P, "no appropriation"), T_BH = at(P, "Black Hills"), T_MOST = at(P, "most Lakota lived"), T_AGEN = at(P, "at the agencies"),
   T_EAT = at(P, "those rations to eat"), T_BUFF = at(P, "the buffalo were going"), T_HIST = at(P, "Historians"), T_SOS = at(P, "Sell or starve");
 const T_SEPT = at(Q, "In September"), T_COMM = at(Q, "a new commission"), T_A2A = at(Q, "from agency to agency"), T_DOC = at(Q, "a document already written"),
-  T_CHIEF = at(Q, "Chiefs and headmen"), T_MANY = at(Q, "Many did"), T_SB = at(Q, "Sitting Bull"), T_CH = at(Q, "Crazy Horse"), T_STILL = at(Q, "still out on the plains"),
-  T_NEVER = at(Q, "never asked"), T_REM = at(Q, "Remember the treaty's"), T_34 = at(Q, "three-fourths"), T_SC = at(Q, "The Supreme Court"), T_10 = at(Q, "about ten percent");
+  T_CHIEF = at(Q, "Chiefs and headmen"), T_TOLD = at(Q, "told to sign it"), T_MANY = at(Q, "Many did"), T_SB = at(Q, "Sitting Bull"), T_CH = at(Q, "Crazy Horse"), T_STILL_ = at(Q, "still out on the plains"),
+  T_NEVER_ = at(Q, "never asked"), T_REM_ = at(Q, "Remember the treaty's"), T_34_ = at(Q, "three-fourths"), T_SC = at(Q, "The Supreme Court"), T_10 = at(Q, "about ten percent");
+// fix full r1 (critic B 8, ~12:24): the end of ch4-6 on MEASURED word starts (faster-whisper on voice_owner.wav); the estimate ran 0.6-1.5 s early
+const T_STILL = 42.52, T_NEVER = 44.32, T_REM = 45.64, T_34 = 46.7;
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
 const BH = [1480, 1010], AG = { rc: [1492, 1182], st: [1555, 1160], cr: [1764, 921], sr: [1747, 747] };
@@ -91,10 +93,13 @@ march("cm", CROUTE, T_A2A - 0.1, T_SB - T_A2A - 0.4, { trail: false, dustSize: 1
 const ARRV = [0.14, 0.24, 0.6, 1.0].map((f) => T_A2A - 0.1 + f * (T_SB - T_A2A - 0.4));
 [AG.rc, AG.st, AG.cr, AG.sr].forEach((p, i) => { RING(p, 24, ARRV[i], ARRV[i] + 1.6); SFX("tick", ARRV[i]); });
 // "a document already written": the parchment sheet (screen, right)
-const DOC = scr0(`<div style="width:320px;height:180px;padding:22px 30px;box-sizing:border-box;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);transform:rotate(1.4deg);position:relative">
-  ${[0, 1, 2, 3].map((i) => `<div style="height:7px;margin:8px 0;background:rgba(70,58,30,.32);width:${[100, 94, 97, 60][i]}%"></div>`).join("")}
-  <div style="position:absolute;left:30px;right:30px;bottom:30px;border-bottom:2px solid rgba(60,48,24,.7)"></div></div>`, "left:1420px;top:250px;");
+const DOC = scr0(`<div style="width:340px;height:190px;padding:22px 30px;box-sizing:border-box;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);transform:rotate(1.4deg);position:relative">
+  <div style="font-family:Georgia,serif;font-style:italic;font-size:34px;line-height:1.15;color:#2a2014;text-align:center">a document<br>already written</div>
+  <div style="position:absolute;left:30px;right:30px;bottom:34px;border-bottom:2px solid rgba(60,48,24,.7)"></div>
+  <svg width="260" height="50" viewBox="0 0 280 60" style="position:absolute;left:30px;bottom:28px;overflow:visible"><path class="sig" d="M6 40 C30 10 44 52 66 30 S100 8 112 34 S150 50 168 22 S212 26 236 30" fill="none" stroke="#2a2014" stroke-width="3.2" stroke-linecap="round"/></svg></div>`, "left:1420px;top:250px;");
 tl.fromTo(DOC, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, T_DOC + 0.05);
+{ const sg = DOC.querySelector(".sig"); gsap.set(sg, { attr: { "stroke-dasharray": 300, "stroke-dashoffset": 300 } });
+  tl.to(sg, { attr: { "stroke-dashoffset": 0 }, duration: 0.9, ease: "sine.inOut" }, T_TOLD + 0.05); SFX("tick", T_TOLD + 0.1); }
 tl.to(DOC, { autoAlpha: 0, duration: 0.4 }, T_SB - 0.2);
 // "Many did": an ink mark beside each red box at the agencies the commission has reached
 Object.values(RD).forEach((p, i) => { const el = pinS(GG.pin(`<svg width="22" height="22" viewBox="-11 -11 22 22" style="overflow:visible"><path d="M-7 -7 L7 7 M7 -7 L-7 7" stroke="#1d160c" stroke-width="3.2" stroke-linecap="round"/></svg>`, p[0] + 34, p[1] - 4, {}));

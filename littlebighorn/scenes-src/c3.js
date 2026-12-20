@@ -42,11 +42,21 @@ BW.date("1877", W_.later + 0.3); SFX("tick", W_.later + 0.4);
 //   ~103.25-104.06 W, 43.42-44.60 N (west side on the Dakota line, the 1868 reservation's edge): an organic oval, no rectangle
 const BH_LL = [[44.60, -103.88], [44.56, -103.66], [44.45, -103.48], [44.27, -103.34], [44.07, -103.27], [43.86, -103.29], [43.66, -103.35], [43.50, -103.46],
   [43.42, -103.61], [43.45, -103.80], [43.58, -103.95], [43.80, -104.04], [44.05, -104.06], [44.30, -104.05], [44.50, -104.00]];
+// territory hatch (fix full r2, critic A 5: lines 5.6/13 px at full opacity + a 14 px band so a 720p crop samples locked red; fix full r1, critic A 8; the SAME helper in c3, k3c, k4a, k4b, k4c-free, k4d, k6a, p2): the kit's HATCH_LAYER in the locked side colour
+//   (#bc2528 red / #2c57b7 blue), lines wide enough to read RED (not brown) over the green map, a side-colour band inside the edge and a thin gold boundary
+//   line on the edge (proper polygons only: no clipping rectangles). TERR_T(polys, side, t, { out, fin, fout }) = in at t (t <= 0: up at frame 0), out at o.out.
+const TERR = (polys, side) => { const col = side === "allies" ? "#2c57b7" : "#bc2528", d = HATCH_LAYER(polys, col, 5.6, 13, 1), sv = d.querySelector("svg"), NS = "http://www.w3.org/2000/svg", E = [];
+  (Array.isArray(polys[0][0]) ? polys : [polys]).forEach((pl, i) => { const pts = pl.map((q) => q.join(",")).join(" "), id = `${sv.querySelector("pattern").id}c${i}`;
+    const cp = document.createElementNS(NS, "clipPath"), cq = document.createElementNS(NS, "polygon"); cp.setAttribute("id", id); cq.setAttribute("points", pts); cp.appendChild(cq); sv.querySelector("defs").appendChild(cp);
+    [[col, 14, 0.95, `url(#${id})`], ["#ecc762", 2.2, 0.95, null]].forEach(([c, w, op, clip]) => { const e = document.createElementNS(NS, "polygon"); e.setAttribute("points", pts);
+      Object.entries({ fill: "none", stroke: c, "stroke-linejoin": "round", opacity: op, "stroke-width": w }).forEach(([k, v]) => e.setAttribute(k, v)); if (clip) e.setAttribute("clip-path", clip);
+      e.dataset.w = w; sv.appendChild(e); E.push(e); }); });
+  onCam((s) => E.forEach((e) => e.setAttribute("stroke-width", (e.dataset.w / s).toFixed(3)))); return d; };
+const TERR_T = (polys, side, t, o = {}) => { const d = TERR(polys, side); if (t <= 0) gsap.set(d, { autoAlpha: 1 }); else tl.to(d, { autoAlpha: 1, duration: o.fin ?? 0.5, ease: "sine.inOut" }, t);
+  if (o.out != null) tl.to(d, { autoAlpha: 0, duration: o.fout ?? 0.8, ease: "sine.inOut" }, o.out); return d; };
 const BHILLS = LLYT(BH_LL);
-const HR = HATCH(BHILLS, "british", 0, { hold: 99 });
-tl.getTweensOf(HR).forEach((tw) => tw.kill()); gsap.set(HR, { autoAlpha: 1 }); tl.to(HR, { autoAlpha: 0, duration: 1.6, ease: "sine.inOut" }, W_.took + 0.2);
-const HB = HATCH(BHILLS, "allies", W_.took, { hold: 99 });
-tl.getTweensOf(HB).forEach((tw) => tw.kill()); tl.fromTo(HB, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.6, ease: "sine.inOut", immediateRender: false }, W_.took);
+const HR = TERR_T(BHILLS, "british", 0, { out: W_.took + 0.2, fout: 1.6 });
+const HB = TERR_T(BHILLS, "allies", W_.took, { fin: 1.6 });
 SFX("hit", W_.took + 0.1);
 PLACE_LABEL("Black Hills", [1470, 1012], W_.bh, { size: 30, dy: -14 });
 // "act of Congress": the wax seal (screen, right of the hills)

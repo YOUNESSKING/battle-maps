@@ -15,10 +15,19 @@ for sec in open(f"{R}/script.md").read().split("\n## ")[1:]:
             tag = re.match(r"^\[([^\]]*)\]", p).group(1); new[tag.split("|")[0].strip()] = re.sub(r"^\[[^\]]*\]\s*", "", p).strip()
 key = lambda p: p["tag"].split("|")[0].strip()
 k = Kokoro("/home/user/battle-maps/tts/kokoro-v1.0.onnx", "/home/user/battle-maps/tts/voices-v1.0.bin"); changed = []
+FORCE = set(os.environ.get("FORCE", "").split(","))   # tags to re-voice although their text is unchanged (e.g. a PHON fix)
+PAUSE = json.loads(os.environ.get("PAUSE", "{}"))     # {"ch5-5": ["The guns opened up,", 0.9]}: insert silence after that phrase
+def say(tag, text):
+    if tag in PAUSE:
+        ph, sil = PAUSE[tag]; c = text.index(ph) + len(ph)
+        a1, _ = speak(k, text[:c].strip(), T["voice"], T["speed"]); a2, _ = speak(k, text[c:].strip(), T["voice"], T["speed"])
+        return np.concatenate([a1, np.zeros(int(sr * sil), np.float32), a2])
+    return speak(k, text, T["voice"], T["speed"])[0]
 for i, p in enumerate(P):
-    if new[key(p)] == p["text"]: continue
+    tg = key(p).replace("MAP:", "").replace("ARCHIVE:", "").strip()
+    if new[key(p)] == p["text"] and tg not in FORCE: continue
     slot = (P[i + 1]["start"] if i + 1 < len(P) else T["duration"]) - p["start"] - 0.35
-    a, _ = speak(k, new[key(p)], T["voice"], T["speed"]); d = len(a) / sr
+    a = say(tg, new[key(p)]); d = len(a) / sr
     if d > slot:
         tempo = d / slot; assert tempo <= 1.06, (key(p), d, slot)
         tmp = "/tmp/claude-0/_rv.wav"; sf.write(tmp, a, sr)

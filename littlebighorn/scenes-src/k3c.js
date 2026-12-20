@@ -34,7 +34,8 @@ const T_REV = at(Q, "The country wanted revenge"), T_CONG = at(Q, "Congress"), T
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "night" });
 const FAL = [1728, 659], BIS = [1733, 652], LSH = [1129, 815], BH = [1480, 1010];
-camera([[0, 1712, 668, 3.3], [T_DIED - 0.2, 1708, 670, 3.45, "sine.inOut"], [T_YEARS, 1440, 742, 1.5, "power2.inOut"], [T_REV, 1450, 745, 1.48, "sine.inOut"],
+// fix full r2 (critic B 6): no 7.5 s static hold at the fort: a slow push in on Fort Abraham Lincoln from frame 0 (2.25 -> 3.5)
+camera([[0, 1698, 677, 2.25], [T_HOUSE + 0.4, 1707, 671, 2.95, "sine.inOut"], [T_DIED - 0.2, 1710, 669, 3.5, "sine.inOut"], [T_YEARS, 1440, 742, 1.5, "power2.inOut"], [T_REV, 1450, 745, 1.48, "sine.inOut"],
   [T_CONG + 0.6, 1480, 740, 1.32, "power2.inOut"], [T_GOV, 1440, 760, 1.32, "sine.inOut"], [T_QUICK + 1.4, 1530, 990, 1.95, "power2.inOut"], [END, 1520, 1000, 2.05, "sine.inOut"]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
@@ -43,6 +44,18 @@ const BLK = (id) => B.units[id].el.querySelector(".blk");
 const RING = (p, r, t, until, col = "#e9c46a") => { const el = GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:-${r}px;top:-${r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;border:4px solid ${col};box-shadow:0 0 14px ${col}, inset 0 0 8px ${col}"></div></div>`, p[0], p[1], {});
   pinS(el); gsap.set(el, { autoAlpha: 0 }); tl.fromTo(el, { autoAlpha: 0, scale: 1.8 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, t);
   tl.to(el, { autoAlpha: 0, duration: 0.5 }, until); return el; };
+// territory hatch (fix full r2, critic A 5: lines 5.6/13 px at full opacity + a 14 px band so a 720p crop samples locked red; fix full r1, critic A 8; the SAME helper in c3, k3c, k4a, k4b, k4c-free, k4d, k6a, p2): the kit's HATCH_LAYER in the locked side colour
+//   (#bc2528 red / #2c57b7 blue), lines wide enough to read RED (not brown) over the green map, a side-colour band inside the edge and a thin gold boundary
+//   line on the edge (proper polygons only: no clipping rectangles). TERR_T(polys, side, t, { out, fin, fout }) = in at t (t <= 0: up at frame 0), out at o.out.
+const TERR = (polys, side) => { const col = side === "allies" ? "#2c57b7" : "#bc2528", d = HATCH_LAYER(polys, col, 5.6, 13, 1), sv = d.querySelector("svg"), NS = "http://www.w3.org/2000/svg", E = [];
+  (Array.isArray(polys[0][0]) ? polys : [polys]).forEach((pl, i) => { const pts = pl.map((q) => q.join(",")).join(" "), id = `${sv.querySelector("pattern").id}c${i}`;
+    const cp = document.createElementNS(NS, "clipPath"), cq = document.createElementNS(NS, "polygon"); cp.setAttribute("id", id); cq.setAttribute("points", pts); cp.appendChild(cq); sv.querySelector("defs").appendChild(cp);
+    [[col, 14, 0.95, `url(#${id})`], ["#ecc762", 2.2, 0.95, null]].forEach(([c, w, op, clip]) => { const e = document.createElementNS(NS, "polygon"); e.setAttribute("points", pts);
+      Object.entries({ fill: "none", stroke: c, "stroke-linejoin": "round", opacity: op, "stroke-width": w }).forEach(([k, v]) => e.setAttribute(k, v)); if (clip) e.setAttribute("clip-path", clip);
+      e.dataset.w = w; sv.appendChild(e); E.push(e); }); });
+  onCam((s) => E.forEach((e) => e.setAttribute("stroke-width", (e.dataset.w / s).toFixed(3)))); return d; };
+const TERR_T = (polys, side, t, o = {}) => { const d = TERR(polys, side); if (t <= 0) gsap.set(d, { autoAlpha: 1 }); else tl.to(d, { autoAlpha: 1, duration: o.fin ?? 0.5, ease: "sine.inOut" }, t);
+  if (o.out != null) tl.to(d, { autoAlpha: 0, duration: o.fout ?? 0.8, ease: "sine.inOut" }, o.out); return d; };
 BW.dateNow("JULY 1876");
 BW.date("6 JULY 1876", T_SIXTH + 0.1); SFX("tick", T_SIXTH + 0.2);
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -51,8 +64,15 @@ RING(FAL, 30, T_FAL + 0.05, T_DIED);
 PLACE_LABEL("Fort Abraham Lincoln", FAL, T_FAL + 0.1, { size: 26, dy: 34 });
 PLACE_LABEL("Bismarck", BIS, T_BIS + 0.05, { size: 24, dy: -58 });
 // "house to house before dawn": lamp glints at the fort's houses, one after another
-[[-14, -6], [-4, 10], [9, -10], [16, 6], [-18, 12]].forEach(([dx, dy], i) => { const el = pinS(GG.pin(`<div style="width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#fff4c2 0%,#ffc24a 45%,rgba(255,170,40,0) 72%)"></div>`, FAL[0] + dx, FAL[1] + dy, {}));
+[[-14, -6], [-4, 10], [9, -10], [16, 6], [-18, 12]].forEach(([dx, dy], i) => { const el = pinS(GG.pin(`<div style="width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff4c2 0%,#ffc24a 45%,rgba(255,170,40,0) 72%)"></div>`, FAL[0] + dx, FAL[1] + dy, {}));
   gsap.set(el, { autoAlpha: 0 }); tl.to(el, { autoAlpha: 1, duration: 0.25 }, T_HOUSE + 0.15 + i * 0.32); tl.to(el, { autoAlpha: 0, duration: 0.8 }, T_EARLY + 1.4 + i * 0.1); });
+// fix full r2 (critic B 6): "the officers had gone from house to house": two small blue officer marks walk the fort's row, lamp to lamp
+{ const OR = [[[-20, 2], [-14, -6], [-4, 10], [9, -10], [16, 6]], [[22, -2], [16, 6], [9, -10], [-4, 10], [-18, 12]]];
+  OR.forEach((pts, j) => { const p0 = [FAL[0] + pts[0][0], FAL[1] + pts[0][1]];
+    const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#2c57b7;border:2px solid #f3e6c8;box-shadow:0 1px 2px rgba(0,0,0,.65)"></div></div>`, p0[0], p0[1], {}));
+    gsap.set(el, { autoAlpha: 0 }); tl.to(el, { autoAlpha: 1, duration: 0.3 }, T_HOUSE - 0.1 + j * 0.25);
+    pts.slice(1).forEach((q, k) => tl.to(el, { x: q[0] - pts[0][0], y: q[1] - pts[0][1], duration: 0.62, ease: "sine.inOut" }, T_HOUSE + 0.05 + j * 0.25 + k * 0.7));
+    tl.to(el, { autoAlpha: 0, duration: 0.6 }, T_EARLY + 1.2 + j * 0.15); }); }
 LIGHT("morning", T_EARLY + 0.1, 2.4);
 // "Custer's wife, Elizabeth, whom everyone called Libbie": the parchment name tag at the fort
 const LTAG = GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:46px;top:-64px;white-space:nowrap;padding:8px 18px 10px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 10px 20px rgba(0,0,0,.5);transform:rotate(-1.5deg)">
@@ -103,8 +123,14 @@ const NC1 = { n1: [1520, 690], n2: [1580, 706], n3: [1530, 746] };
 Object.keys(NC).forEach((id, i) => march(id, [NC[id], NC1[id]], T_YS + 0.2 + i * 0.1, 3.2, { trail: false, dustSize: 14, dustOp: 0.4 }));
 BW.legend(T_YS + 0.4, T_QUICK + 1.0, [{ name: "US Army", sub: "new cavalry, new posts", color: "#2c57b7" }, { name: "Lakota · Cheyenne", sub: "the great village", color: "#bc2528" }]);
 // "in the heart of Lakota hunting ground": a light red wash over the hunting grounds the treaty left open
-{ const UNC = [[1436, 726], [1313, 719], [1204, 722], [1154, 739], [1149, 863], [1163, 965], [1177, 1067], [1222, 1160], [1331, 1166], [1436, 1164]];
-  const W = HATCH_LAYER(UNC, "#bc2528", 2, 9, 0.45); tl.to(W, { autoAlpha: 1, duration: 0.8 }, T_HUNT + 0.05); tl.to(W, { autoAlpha: 0, duration: 1.2, ease: "sine.inOut" }, T_SCAT + 2.4); }
+// the 1868 unceded hunting grounds as a proper polygon (fix full r1, critic A 8: no clipping rectangle): north of the North Platte, east of the Bighorn
+//   summits, up to the Yellowstone, west of the reservation's 104.05 W line (river courses from kit/data/river_lines.json; LOW, schematic)
+const UNC_LL = [[42.85, -106.32], [42.86, -105.99], [42.84, -105.8], [42.85, -105.59], [42.83, -105.44], [42.7, -105.39], [42.64, -105.24], [42.6, -105.06], [42.48, -104.98],
+  [42.39, -104.91], [42.33, -104.83], [42.25, -104.69], [42.21, -104.54], [42.13, -104.38], [42.05, -104.2], [41.99, -104.05], [47.72, -104.05], [47.52, -104.27], [47.36, -104.39],
+  [47.26, -104.6], [47.1, -104.73], [46.92, -104.88], [46.85, -105.14], [46.78, -105.42], [46.63, -105.56], [46.48, -105.77], [46.34, -105.97], [46.29, -106.22], [46.27, -106.48],
+  [46.26, -106.76], [46.31, -107.0], [46.32, -107.22], [46.17, -107.45], [45.75, -107.62], [45.3, -107.92], [45.0, -107.85], [44.7, -107.5], [44.38, -107.2], [44.0, -107.0],
+  [43.6, -106.85], [43.2, -106.6]];
+TERR_T(LLYT(UNC_LL), "british", T_HUNT + 0.05, { fin: 0.8, out: T_SCAT + 2.4, fout: 1.2 });
 // "The great village had already broken up and scattered": red boxes at the Little Bighorn break apart in all directions
 const RV = { v1: [1129, 770], v2: [1172, 800], v3: [1158, 852], v4: [1100, 852], v5: [1086, 800] };
 const RV1 = { v1: [1150, 645], v2: [1340, 830], v3: [1250, 965], v4: [1080, 990], v5: [985, 760] };
@@ -119,8 +145,8 @@ Object.keys(RV).forEach((id, i) => tl.to(B.units[id].el, { autoAlpha: 0, duratio
 ["k1", "k2", "n1", "n2", "n3"].forEach((id, i) => tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_QUICK + 0.4 + i * 0.06));
 focus(BH, 100, T_QUICK + 0.2, T_BEAT + 2.6);
 // "It only needed them to sign": a parchment sheet; an ink stroke runs along its signature line on "sign"
-const DOC = scr0(`<div style="width:340px;height:190px;padding:22px 30px;box-sizing:border-box;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);transform:rotate(1.4deg);position:relative">
-  ${[0, 1, 2].map((i) => `<div style="height:7px;margin:8px 0;background:rgba(70,58,30,.28);width:${[100, 92, 70][i]}%"></div>`).join("")}
+const DOC = scr0(`<div style="width:360px;height:200px;padding:20px 30px;box-sizing:border-box;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);transform:rotate(1.4deg);position:relative">
+  <div style="font-family:Georgia,serif;font-style:italic;font-size:34px;line-height:1.15;color:#2a2014;text-align:center">It only needed them<br>to sign.</div>
   <div style="position:absolute;left:30px;right:30px;bottom:38px;border-bottom:2px solid rgba(60,48,24,.7)"></div>
   <svg width="280" height="60" viewBox="0 0 280 60" style="position:absolute;left:30px;bottom:30px;overflow:visible"><path class="sig" d="M6 40 C30 10 44 52 66 30 S100 8 112 34 S150 50 168 22 S212 26 236 30" fill="none" stroke="#2a2014" stroke-width="3.2" stroke-linecap="round"/></svg></div>`,
   "left:1380px;top:300px;");

@@ -27,15 +27,20 @@
 //   "turned down the money": they pulse; THE ARMIES out; "What would you have done": E.final; clean map after the last word.
 {
 const P = "p-2", Q = "p-3";
-const T_BH = at(P, "value of the Black Hills"), T_1877 = at(P, "eighteen seventy-seven"), T_17 = at(P, "seventeen point one million"), T_5 = at(P, "five percent"),
-  T_105 = at(P, "a hundred and five million"), T_ORD = at(P, "ordered to pay"), T_LAK = at(P, "And the Lakota"), T_REF = at(P, "refused"),
-  T_SELL = at(P, "selling the Black Hills"), T_BROKE = at(P, "the broken treaty"), T_OGL = at(P, "As one Oglala leader"), T_2011 = at(P, "two thousand and eleven"),
-  T_WEACC = at(P, "we accept the money"), T_ANS = at(P, "Their answer"), T_NFS = at(P, "not for sale");
-const T_TRUST = at(Q, "federal trust account"), T_INT = at(Q, "earning interest"), T_13 = at(Q, "one point three billion"), T_NOTPUB = at(Q, "has not published"),
-  T_NOW = at(Q, "it is now worth"), T_CENT = at(Q, "spent a cent"), T_FC = at(Q, "French Creek"), T_GOLD = at(Q, "found gold"), T_RUSH = at(Q, "Mount Rushmore"),
-  T_PROM = at(Q, "the hills the treaty promised"), T_WON = at(Q, "The Lakota won the battle"), T_LOST = at(Q, "They lost the Black Hills"),
-  T_NEVER = at(Q, "They never agreed"), T_1980 = at(Q, "And in nineteen eighty"), T_WHAT = at(Q, "What would you have done"), T_TELL = at(Q, "Tell us in the comments"),
-  T_CUST = at(Q, "how Custer got to that ridge"), T_HERE = at(Q, "right here");
+const _p = [at(P, "value of the Black Hills"), at(P, "eighteen seventy-seven"), at(P, "seventeen point one million"), at(P, "five percent"), at(P, "a hundred and five million"),
+  at(P, "ordered to pay"), at(P, "And the Lakota"), at(P, "refused"), at(P, "selling the Black Hills"), at(P, "the broken treaty"), at(P, "As one Oglala leader"),
+  at(P, "two thousand and eleven"), at(P, "we accept the money"), at(P, "Their answer"), at(P, "not for sale"), at(Q, "federal trust account"), at(Q, "earning interest"),
+  at(Q, "one point three billion"), at(Q, "has not published"), at(Q, "it is now worth"), at(Q, "well over a billion"), at(Q, "spent a cent"), at(Q, "French Creek"),
+  at(Q, "found gold"), at(Q, "Mount Rushmore"), at(Q, "the hills the treaty promised"), at(Q, "The Lakota won the battle"), at(Q, "They lost the Black Hills"),
+  at(Q, "They never agreed"), at(Q, "And in nineteen eighty"), at(Q, "turned down the money"), at(Q, "What would you have done"), at(Q, "Tell us in the comments"),
+  at(Q, "how Custer got to that ridge"), at(Q, "right here")];   // (the phrases, checked to exist)
+// fix full r1 (critic B 1 + 8): every cue on the MEASURED word start (faster-whisper small.en on voice_owner.wav, scene s); the at() estimate ran
+//   1-2.7 s ahead in p-3's long sentences
+const T_BH = 0.9, T_1877 = 2.4, T_17 = 4.0, T_5 = 6.84, T_105 = 10.0, T_ORD = 13.92, T_LAK = 15.4, T_REF = 16.06, T_SELL = 19.32, T_BROKE = 21.0,
+  T_OGL = 23.1, T_2011 = 25.02, T_WEACC = 26.78, T_ANS = 31.0, T_NFS = 36.3;
+const T_TRUST = 39.22, T_INT = 41.22, T_13 = 45.78, T_NOTPUB = 49.36, T_NOW = 54.62, T_WELL = 55.18, T_CENT = 58.18, T_FC = 60.08, T_GOLD = 61.72,
+  T_RUSH = 64.8, T_PROM = 65.82, T_WON = 67.88, T_LOST = 70.46, T_NEVER = 72.76, T_1980 = 74.78, T_TURN = 75.88, T_WHAT = 77.28, T_TELL = 79.14,
+  T_CUST = 81.56, T_HERE = 85.66;
 const T_LASTW = 86.24;   // the last word ends (voice silence); the card leaves just after it
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
@@ -46,9 +51,10 @@ const BHP = [[1220, 306], [1232, 319], [1248, 314], [1256, 324], [1269, 334], [1
   [1378, 1047], [1370, 1058], [1343, 1059], [1329, 1039], [1298, 1028], [1272, 1003], [1248, 976]];
 const CLP = (p) => [Math.max(120, Math.min(2760, p[0])), Math.max(90, Math.min(1530, p[1]))];
 const RES = { pr: CLP([1760, 1200]), rb: CLP([2250, 1190]), cr: CLP([2080, 430]) };   // schematic: Pine Ridge (round Wounded Knee), Rosebud, Cheyenne River
-camera([[0, 1400, 700, 1.3], [T_1877, 1395, 700, 1.36, "sine.inOut"], [T_ORD, 1400, 705, 1.32, "sine.inOut"], [T_LAK + 0.2, 1880, 820, 0.95, "power2.inOut"],
-  [T_SELL, 1600, 800, 1.05, "sine.inOut"], [T_2011 + 0.3, 1450, 720, 1.25, "power2.inOut"], [T_TRUST, 1440, 720, 1.25, "sine.inOut"], [T_FC - 0.4, 1420, 760, 1.6, "power2.inOut"],
-  [T_RUSH + 0.6, 1420, 770, 2.0, "power2.inOut"], [T_WON - 0.2, 1415, 765, 1.95, "sine.inOut"], [T_WHAT, 1560, 820, 1.0, "power1.inOut"], [END, 1580, 830, 0.95, "sine.inOut"]]);
+// fix full r3 (critic A 4): a slow continuous push (linear keys) through the ledger (T_1877-T_ORD) and through p-2/p-3 (T_2011-T_FC): no static stretch
+camera([[0, 1400, 700, 1.3], [T_1877, 1395, 700, 1.36, "sine.inOut"], [T_ORD, 1405, 712, 1.46, "none"], [T_LAK + 0.2, 1880, 820, 0.95, "power2.inOut"],
+  [T_SELL, 1600, 800, 1.05, "sine.inOut"], [T_2011 + 0.3, 1450, 720, 1.25, "power2.inOut"], [T_TRUST, 1438, 736, 1.41, "none"], [T_FC - 0.4, 1420, 760, 1.6, "none"],
+  [T_RUSH + 0.6, 1420, 770, 2.0, "power2.inOut"], [T_WON - 0.1, 1415, 765, 1.95, "sine.inOut"], [T_LOST + 0.4, 1405, 700, 1.32, "power2.inOut"], [T_TURN, 1440, 740, 1.2, "sine.inOut"], [T_WHAT, 1560, 820, 1.0, "power1.inOut"], [END, 1580, 830, 0.95, "sine.inOut"]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
@@ -67,12 +73,24 @@ const PLQ = BW.dateNow("1980");
 BW.date("1877", T_1877 + 0.1); SFX("tick", T_1877 + 0.2);
 BW.date("1980", T_ORD + 0.05);
 BW.date("2011", T_2011 + 0.1); SFX("tick", T_2011 + 0.2);
-BW.date("2026", T_NOW + 0.1); SFX("tick", T_NOW + 0.2);
+BW.date("2026", T_NOW + 0.05); SFX("tick", T_NOW + 0.15);
+BW.date("1980", T_1980 + 0.15); SFX("tick", T_1980 + 0.25);
 tl.to(PLQ, { autoAlpha: 0, duration: 0.5 }, T_WHAT - 0.3);
 // ---------------------------------------------------------------------------------------------------------------------------------
+// territory hatch (fix full r2, critic A 5: lines 5.6/13 px at full opacity + a 14 px band so a 720p crop samples locked red; fix full r1, critic A 8; the SAME helper in c3, k3c, k4a, k4b, k4c-free, k4d, k6a, p2): the kit's HATCH_LAYER in the locked side colour
+//   (#bc2528 red / #2c57b7 blue), lines wide enough to read RED (not brown) over the green map, a side-colour band inside the edge and a thin gold boundary
+//   line on the edge (proper polygons only: no clipping rectangles). TERR_T(polys, side, t, { out, fin, fout }) = in at t (t <= 0: up at frame 0), out at o.out.
+const TERR = (polys, side) => { const col = side === "allies" ? "#2c57b7" : "#bc2528", d = HATCH_LAYER(polys, col, 5.6, 13, 1), sv = d.querySelector("svg"), NS = "http://www.w3.org/2000/svg", E = [];
+  (Array.isArray(polys[0][0]) ? polys : [polys]).forEach((pl, i) => { const pts = pl.map((q) => q.join(",")).join(" "), id = `${sv.querySelector("pattern").id}c${i}`;
+    const cp = document.createElementNS(NS, "clipPath"), cq = document.createElementNS(NS, "polygon"); cp.setAttribute("id", id); cq.setAttribute("points", pts); cp.appendChild(cq); sv.querySelector("defs").appendChild(cp);
+    [[col, 14, 0.95, `url(#${id})`], ["#ecc762", 2.2, 0.95, null]].forEach(([c, w, op, clip]) => { const e = document.createElementNS(NS, "polygon"); e.setAttribute("points", pts);
+      Object.entries({ fill: "none", stroke: c, "stroke-linejoin": "round", opacity: op, "stroke-width": w }).forEach(([k, v]) => e.setAttribute(k, v)); if (clip) e.setAttribute("clip-path", clip);
+      e.dataset.w = w; sv.appendChild(e); E.push(e); }); });
+  onCam((s) => E.forEach((e) => e.setAttribute("stroke-width", (e.dataset.w / s).toFixed(3)))); return d; };
+const TERR_T = (polys, side, t, o = {}) => { const d = TERR(polys, side); if (t <= 0) gsap.set(d, { autoAlpha: 1 }); else tl.to(d, { autoAlpha: 1, duration: o.fin ?? 0.5, ease: "sine.inOut" }, t);
+  if (o.out != null) tl.to(d, { autoAlpha: 0, duration: o.fout ?? 0.8, ease: "sine.inOut" }, o.out); return d; };
 // frame 0: the Black Hills in BLUE hatching (taken by the 1877 act, ch4); it stays blue
-const HB = HATCH(BHP, "allies", 0, { hold: 999 });
-tl.getTweensOf(HB).forEach((tw) => tw.kill()); gsap.set(HB, { autoAlpha: 1 });
+const HB = TERR_T(BHP, "allies", 0);
 const HPULSE = (t) => tl.fromTo(HB, { autoAlpha: 1 }, { autoAlpha: 0.45, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t);
 PLACE_LABEL("Black Hills", BHC, T_BH + 0.4, { size: 32, dy: -14 });
 // "in eighteen seventy-seven at seventeen point one million dollars, plus five percent ... about a hundred and five million dollars in all": the ledger
@@ -85,7 +103,7 @@ SEAL("1980", "ORDERED TO PAY", "left:1250px;top:240px;", T_ORD + 0.3, T_REF - 0.
 // "And the Lakota refused.": red boxes on today's reservations; the stamp
 Object.entries(RES).forEach(([id, p], i) => UNIT(id, "british", p, "cavalry", { ech: "", t: T_LAK + 0.05 + i * 0.12 }));
 B.move("pr", T_LAK + 0.6, 3.0, RES.pr[0] + 6, RES.pr[1] - 4); B.move("rb", T_LAK + 0.7, 3.0, RES.rb[0] - 6, RES.rb[1] - 3); B.move("cr", T_LAK + 0.8, 3.0, RES.cr[0] - 5, RES.cr[1] + 5);
-BW.legend(T_LAK + 0.5, T_WHAT - 0.3, [{ name: "United States", sub: "holds the Black Hills", color: "#2c57b7" }, { name: "Lakota", sub: "the claim", color: "#bc2528" }]);
+BW.legend(T_LAK + 0.5, T_OGL - 0.2, [{ name: "United States", sub: "holds the Black Hills", color: "#2c57b7" }, { name: "Lakota", sub: "the claim", color: "#bc2528" }]);
 SEAL("1980", "REFUSED", "left:300px;top:300px;", T_REF + 0.02, T_BROKE + 1.0);
 Object.keys(RES).forEach((id, i) => PULSE(BLK(id), T_REF + 0.3 + i * 0.07, 1.25));
 // "would mean selling the Black Hills, and making the broken treaty legal": the hatching pulses; a gold line round the hills
@@ -104,14 +122,13 @@ const NOTE = scr0(`<div style="padding:20px 46px 24px;background:linear-gradient
 tl.fromTo(NOTE, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, T_WEACC - 0.1);
 tl.to(NOTE, { autoAlpha: 0, duration: 0.4 }, T_ANS + 0.2); SFX("tick", T_WEACC);
 // "the Black Hills are not for sale": the wax seal (their own words)
-SEAL("1980", "THE BLACK HILLS ARE NOT FOR SALE", "left:0;right:0;top:330px;display:flex;justify-content:center;", T_NFS - 0.05, T_INT);
-Object.keys(RES).forEach((id, i) => PULSE(BLK(id), T_NFS + 0.4 + i * 0.07, 1.2));
+SEAL("1980", "THE BLACK HILLS ARE NOT FOR SALE", "left:0;right:0;top:330px;display:flex;justify-content:center;", T_NFS + 0.02, T_INT);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // p-3: evening light
 LIGHT("dusk", T_TRUST - 0.5, 8.0);
 B.caption("A FEDERAL TRUST ACCOUNT", T_TRUST + 0.02, T_13 - 0.2);
 CARD("$1,300,000,000 IN 2011", T_13 + 0.05, T_NOW - 0.15);
-B.caption("NOW: WELL OVER A BILLION", T_NOW + 0.1, T_CENT - 0.1);
+B.caption("NOW: WELL OVER A BILLION", T_WELL + 0.05, T_CENT - 0.1);
 B.caption("NOT ONE CENT SPENT", T_CENT + 0.05, T_FC - 0.2);
 // "Not far from French Creek, where Custer's miners found gold": carved name + a gold glint
 RIVER("french_creek_h", "French Creek", T_FC + 0.05, { near: [1470, 832], side: "below", size: 34 });
@@ -124,12 +141,28 @@ PLACE_LABEL("Mount Rushmore", [1437, 745], T_RUSH + 0.05, { size: 30, dy: -40 })
 { const c = document.createElementNS(NSs, "circle"); c.setAttribute("cx", 1437); c.setAttribute("cy", 745); c.setAttribute("r", 9);
   Object.entries({ fill: "none", stroke: "#f3cf5a", "stroke-width": 2, opacity: 0 }).forEach(([k, v]) => c.setAttribute(k, v)); OVL.appendChild(c); onCam((s) => c.setAttribute("stroke-width", (3 / s).toFixed(3)));
   tl.to(c, { attr: { opacity: 0.95 }, duration: 0.4 }, T_RUSH + 0.05); tl.to(c, { attr: { opacity: 0 }, duration: 0.6 }, T_WON); }
-// "in the hills the treaty promised": the hatching pulses; the recap: pulses on its words
+// "in the hills the treaty promised": the hatching pulses; the reservation boxes step out before the recap (critic B 1: no stray edge boxes)
 HPULSE(T_PROM + 0.1);
+hideU(Object.keys(RES), T_OGL - 0.4);   // fix full r3 (critic A 4): they step out as the camera pushes back onto the hills (no stray corner box)
+// the recap, ONE visual beat per line, each on its word (one big card at a time):
+// "The Lakota won the battle at the Little Bighorn.": a ghost of the cold open's red stamp
+{ const ST = scr0(`<div style="font-family:Oswald;font-weight:700;font-size:70px;letter-spacing:.16em;color:#b3221c;border:6px solid #b3221c;padding:2px 28px;transform:rotate(-7deg);background:rgba(240,228,200,.14);text-shadow:0 0 1px #b3221c;white-space:nowrap">THEY WON THE BATTLE &middot; 1876</div>`,
+    "left:0;right:0;top:330px;display:flex;justify-content:center;");
+  tl.fromTo(ST, { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.92, scale: 1, duration: 0.3, ease: "power4.in", immediateRender: false }, T_WON + 0.4);
+  tl.to(ST, { autoAlpha: 0, duration: 0.4 }, T_LOST - 0.1); SFX("hit", T_WON + 0.7); }
+// "They lost the Black Hills within a year.": the blue hatch flashes, a gold line runs round the hills, the 1877 act's seal
 HPULSE(T_LOST + 0.1);
-Object.keys(RES).forEach((id, i) => PULSE(BLK(id), T_NEVER + 0.2 + i * 0.07, 1.2));
-Object.keys(RES).forEach((id, i) => PULSE(BLK(id), T_1980 + 0.6 + i * 0.07, 1.2));
-hideU(Object.keys(RES), T_WHAT - 0.3);
+{ const G = document.createElementNS(NSs, "path"); G.setAttribute("d", "M" + BHP.map((q) => q.join(" ")).join(" L") + " Z");
+  Object.entries({ fill: "none", stroke: "#f0cf6e", "stroke-linejoin": "round", opacity: 0, "stroke-width": 2 }).forEach(([k, v]) => G.setAttribute(k, v));
+  G.style.filter = "drop-shadow(0 0 3px rgba(255,214,120,.85))"; OVL.appendChild(G); onCam((s) => G.setAttribute("stroke-width", (3.2 / s).toFixed(3)));
+  const L = G.getTotalLength(); gsap.set(G, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } });
+  tl.to(G, { opacity: 0.95, duration: 0.2 }, T_LOST + 0.2); tl.to(G, { attr: { "stroke-dashoffset": 0 }, duration: 1.6, ease: "sine.inOut" }, T_LOST + 0.2);
+  tl.to(G, { opacity: 0, duration: 0.8 }, T_NEVER + 0.4); }
+SEAL("1877", "ACT OF CONGRESS", "left:1250px;top:250px;", T_LOST + 0.9, T_NEVER - 0.15);
+// "They never agreed to sell them,": the NOT FOR SALE seal
+SEAL("1868", "NOT FOR SALE", "left:0;right:0;top:300px;display:flex;justify-content:center;", T_NEVER + 0.25, T_TURN - 0.2);
+// "and in nineteen eighty, they turned down the money.": plaque 1980 (above), the $ card
+CARD("$105,000,000 &middot; TURNED DOWN", T_TURN + 0.1, T_WHAT - 0.25, 70);
 // "What would you have done with that money? Tell us in the comments.": the locked engage.final card (no numbered cards); the next-film line;
 // the card + dim leave just after the last word: a clean map for the end screen
 BW.O.engage.final({ moves: [], tShow: T_WHAT, q: "WHAT WOULD YOU HAVE DONE WITH THAT MONEY?", ask: "\u00a0", tAsk: T_TELL, sub: "TELL US IN THE COMMENTS",
