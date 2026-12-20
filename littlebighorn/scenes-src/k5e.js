@@ -68,6 +68,7 @@ BW.date("MAY 1877", T_MAY + 0.05); SFX("tick", T_MAY + 0.15);
 const BND = { tm: [1262, 800], ld: [1178, 812], b3: [1330, 930], b4: [1410, 860], sb: [1330, 610], chx: [1186, 950] };
 const NM = { tm: ["TWO MOONS", T_TM + 0.05], ld: ["LAME DEER", T_LD + 0.05], sb: ["SITTING BULL", T_SB + 0.05], chx: ["CRAZY HORSE", T_CH + 0.05] };
 Object.entries(BND).forEach(([id, p]) => UNIT(id, "british", p, "cavalry", { ech: "", t: 0, ...(NM[id] ? { name: NM[id][0], nameAt: NM[id][1] } : {}) }));
+{ const g = B.units.ld.el.querySelector(".tag"); if (g) gsap.set(g, { x: 20, y: 46 }); }   // fix full r3 (critic A 3): the LAME DEER tag sits below the lodge cluster, fully readable
 TAGOUT("tm", T_MAY + 0.2); TAGOUT("ld", T_SB); TAGOUT("sb", T_CH + 0.5);
 const LD2 = [1150, 858];   // fix r1 (critic A 4): west of the lodges, clear of the LAME DEER tag (under his box) and of the blue line
 UNIT("ld2", "british", LD2, "cavalry", { ech: "", t: T_MAY + 0.2 });

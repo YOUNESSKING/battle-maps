@@ -51,8 +51,9 @@ const BHP = [[1220, 306], [1232, 319], [1248, 314], [1256, 324], [1269, 334], [1
   [1378, 1047], [1370, 1058], [1343, 1059], [1329, 1039], [1298, 1028], [1272, 1003], [1248, 976]];
 const CLP = (p) => [Math.max(120, Math.min(2760, p[0])), Math.max(90, Math.min(1530, p[1]))];
 const RES = { pr: CLP([1760, 1200]), rb: CLP([2250, 1190]), cr: CLP([2080, 430]) };   // schematic: Pine Ridge (round Wounded Knee), Rosebud, Cheyenne River
-camera([[0, 1400, 700, 1.3], [T_1877, 1395, 700, 1.36, "sine.inOut"], [T_ORD, 1400, 705, 1.32, "sine.inOut"], [T_LAK + 0.2, 1880, 820, 0.95, "power2.inOut"],
-  [T_SELL, 1600, 800, 1.05, "sine.inOut"], [T_2011 + 0.3, 1450, 720, 1.25, "power2.inOut"], [T_TRUST, 1440, 720, 1.25, "sine.inOut"], [T_FC - 0.4, 1420, 760, 1.6, "power2.inOut"],
+// fix full r3 (critic A 4): a slow continuous push (linear keys) through the ledger (T_1877-T_ORD) and through p-2/p-3 (T_2011-T_FC): no static stretch
+camera([[0, 1400, 700, 1.3], [T_1877, 1395, 700, 1.36, "sine.inOut"], [T_ORD, 1405, 712, 1.46, "none"], [T_LAK + 0.2, 1880, 820, 0.95, "power2.inOut"],
+  [T_SELL, 1600, 800, 1.05, "sine.inOut"], [T_2011 + 0.3, 1450, 720, 1.25, "power2.inOut"], [T_TRUST, 1438, 736, 1.41, "none"], [T_FC - 0.4, 1420, 760, 1.6, "none"],
   [T_RUSH + 0.6, 1420, 770, 2.0, "power2.inOut"], [T_WON - 0.1, 1415, 765, 1.95, "sine.inOut"], [T_LOST + 0.4, 1405, 700, 1.32, "power2.inOut"], [T_TURN, 1440, 740, 1.2, "sine.inOut"], [T_WHAT, 1560, 820, 1.0, "power1.inOut"], [END, 1580, 830, 0.95, "sine.inOut"]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
@@ -102,7 +103,7 @@ SEAL("1980", "ORDERED TO PAY", "left:1250px;top:240px;", T_ORD + 0.3, T_REF - 0.
 // "And the Lakota refused.": red boxes on today's reservations; the stamp
 Object.entries(RES).forEach(([id, p], i) => UNIT(id, "british", p, "cavalry", { ech: "", t: T_LAK + 0.05 + i * 0.12 }));
 B.move("pr", T_LAK + 0.6, 3.0, RES.pr[0] + 6, RES.pr[1] - 4); B.move("rb", T_LAK + 0.7, 3.0, RES.rb[0] - 6, RES.rb[1] - 3); B.move("cr", T_LAK + 0.8, 3.0, RES.cr[0] - 5, RES.cr[1] + 5);
-BW.legend(T_LAK + 0.5, T_FC - 0.2, [{ name: "United States", sub: "holds the Black Hills", color: "#2c57b7" }, { name: "Lakota", sub: "the claim", color: "#bc2528" }]);
+BW.legend(T_LAK + 0.5, T_OGL - 0.2, [{ name: "United States", sub: "holds the Black Hills", color: "#2c57b7" }, { name: "Lakota", sub: "the claim", color: "#bc2528" }]);
 SEAL("1980", "REFUSED", "left:300px;top:300px;", T_REF + 0.02, T_BROKE + 1.0);
 Object.keys(RES).forEach((id, i) => PULSE(BLK(id), T_REF + 0.3 + i * 0.07, 1.25));
 // "would mean selling the Black Hills, and making the broken treaty legal": the hatching pulses; a gold line round the hills
@@ -122,7 +123,6 @@ tl.fromTo(NOTE, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45, e
 tl.to(NOTE, { autoAlpha: 0, duration: 0.4 }, T_ANS + 0.2); SFX("tick", T_WEACC);
 // "the Black Hills are not for sale": the wax seal (their own words)
 SEAL("1980", "THE BLACK HILLS ARE NOT FOR SALE", "left:0;right:0;top:330px;display:flex;justify-content:center;", T_NFS + 0.02, T_INT);
-Object.keys(RES).forEach((id, i) => PULSE(BLK(id), T_NFS + 0.4 + i * 0.07, 1.2));
 // ---------------------------------------------------------------------------------------------------------------------------------
 // p-3: evening light
 LIGHT("dusk", T_TRUST - 0.5, 8.0);
@@ -143,7 +143,7 @@ PLACE_LABEL("Mount Rushmore", [1437, 745], T_RUSH + 0.05, { size: 30, dy: -40 })
   tl.to(c, { attr: { opacity: 0.95 }, duration: 0.4 }, T_RUSH + 0.05); tl.to(c, { attr: { opacity: 0 }, duration: 0.6 }, T_WON); }
 // "in the hills the treaty promised": the hatching pulses; the reservation boxes step out before the recap (critic B 1: no stray edge boxes)
 HPULSE(T_PROM + 0.1);
-hideU(Object.keys(RES), T_FC - 0.2);
+hideU(Object.keys(RES), T_OGL - 0.4);   // fix full r3 (critic A 4): they step out as the camera pushes back onto the hills (no stray corner box)
 // the recap, ONE visual beat per line, each on its word (one big card at a time):
 // "The Lakota won the battle at the Little Bighorn.": a ghost of the cold open's red stamp
 { const ST = scr0(`<div style="font-family:Oswald;font-weight:700;font-size:70px;letter-spacing:.16em;color:#b3221c;border:6px solid #b3221c;padding:2px 28px;transform:rotate(-7deg);background:rgba(240,228,200,.14);text-shadow:0 0 1px #b3221c;white-space:nowrap">THEY WON THE BATTLE &middot; 1876</div>`,

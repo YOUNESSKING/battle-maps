@@ -32,7 +32,7 @@ for i, (k, (q, src)) in enumerate(QUOTES.items()):
     d.text((PW / 2, y + 70), src, font=ImageFont.truetype(SR, 46), fill=(70, 55, 40), anchor="mm")
     im.save(M + f"quote_{k}.jpg", quality=92); print("quote", k)
 for k, lines in DARK.items():
-    im = Image.new("RGB", (PW, PH), (24, 21, 18)); d = ImageDraw.Draw(im); gold = (201, 170, 100); ivory = (240, 232, 214)
+    im = Image.new("RGB", (PW, PH), (38, 32, 26)); d = ImageDraw.Draw(im); gold = (201, 170, 100); ivory = (240, 232, 214)
     d.text((PW / 2, PH / 2 - 120), lines[0], font=ImageFont.truetype(CZ, 150), fill=ivory, anchor="mm")
     d.line((PW / 2 - 380, PH / 2 - 20, PW / 2 + 380, PH / 2 - 20), fill=gold, width=4)
     d.text((PW / 2, PH / 2 + 60), lines[1], font=ImageFont.truetype(CZ, 64), fill=gold, anchor="mm")
