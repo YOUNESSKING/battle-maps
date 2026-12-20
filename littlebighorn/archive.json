@@ -1,0 +1,720 @@
+{
+ "3": [
+  {
+   "photo": "assets/media/headline_court1980.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 4.85
+  },
+  {
+   "photo": "assets/media/arch_supreme_court.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "THE SUPREME COURT \u00b7 WASHINGTON",
+   "dur": 6.09
+  },
+  {
+   "photo": "assets/media/arch_expedition_1874_camp.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "THE BLACK HILLS \u00b7 PHOTOGRAPH BY W. H. ILLINGWORTH, 1874",
+   "dur": 10.2
+  }
+ ],
+ "7": [
+  {
+   "photo": "assets/media/headline_greasygrass.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 3.8
+  },
+  {
+   "photo": "assets/media/arch_sitting_bull_barry1883.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "SITTING BULL \u00b7 HUNKPAPA LAKOTA \u00b7 PHOTOGRAPH, c. 1883",
+   "start": [
+    0.5,
+    0.28
+   ],
+   "dur": 8.22
+  },
+  {
+   "photo": "assets/media/arch_gall_loc.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.2
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GALL \u00b7 HUNKPAPA LAKOTA \u00b7 PHOTOGRAPH, c. 1880s",
+   "start": [
+    0.5,
+    0.18
+   ],
+   "dur": 2.6
+  },
+  {
+   "photo": "assets/media/arch_two_moons.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "TWO MOONS \u00b7 NORTHERN CHEYENNE \u00b7 PHOTOGRAPH, c. 1910",
+   "dur": 2.6
+  },
+  {
+   "photo": "assets/media/dark_crazyhorse.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "dur": 6.72
+  }
+ ],
+ "10": [
+  {
+   "photo": "assets/media/arch_two_moons.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "TWO MOONS \u00b7 TO HAMLIN GARLAND, 1898",
+   "start": [
+    0.5,
+    0.3
+   ],
+   "dur": 5.38
+  },
+  {
+   "photo": "assets/media/quote_twomoons.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "dur": 9.5
+  }
+ ],
+ "17": [
+  {
+   "photo": "assets/media/arch_terry.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "BRIG. GEN. ALFRED TERRY",
+   "start": [
+    0.5,
+    0.28
+   ],
+   "dur": 2.6
+  },
+  {
+   "photo": "assets/media/arch_terry_report.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "TERRY'S FIRST REPORT, 27 JUNE 1876 \u00b7 NATIONAL ARCHIVES",
+   "dur": 10.73
+  },
+  {
+   "photo": "assets/media/arch_custer_battlefield_1894.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "CUSTER'S RIDGE \u00b7 PHOTOGRAPH, 1894",
+   "dur": 5.75
+  },
+  {
+   "photo": "assets/media/arch_last_stand_hill.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "THE GRAVES ON THE RIDGE \u00b7 STEREOGRAPH, c. 1905",
+   "dur": 7.59
+  }
+ ],
+ "20": [
+  {
+   "photo": "assets/media/arch_far_west_uw.jpg",
+   "move": "right",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "THE STEAMER FAR WEST \u00b7 DRAWING",
+   "dur": 2.6
+  },
+  {
+   "photo": "assets/media/arch_newspaper_1876.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.2
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "BISMARCK WEEKLY TRIBUNE \u00b7 12 JULY 1876 \u00b7 LIBRARY OF CONGRESS",
+   "start": [
+    0.5,
+    0.15
+   ],
+   "dur": 9.67
+  },
+  {
+   "photo": "assets/media/arch_newspaper_1876.jpg",
+   "move": "down",
+   "focus": [
+    0.3,
+    0.45
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "BISMARCK WEEKLY TRIBUNE \u00b7 12 JULY 1876",
+   "dur": 12.61
+  }
+ ],
+ "22": [
+  {
+   "photo": "assets/media/headline_centennial.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 2.6
+  },
+  {
+   "photo": "assets/media/arch_centennial_main_building.jpg",
+   "move": "right",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "MAIN BUILDING \u00b7 CENTENNIAL EXPOSITION, PHILADELPHIA, 1876",
+   "dur": 7.03
+  },
+  {
+   "photo": "assets/media/arch_newspaper_1876.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "NEWSPAPER \u00b7 JULY 1876",
+   "dur": 10.48
+  },
+  {
+   "photo": "assets/media/arch_sheridan.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "LT. GEN. PHILIP SHERIDAN \u00b7 PHOTOGRAPH, 1860s",
+   "start": [
+    0.5,
+    0.28
+   ],
+   "dur": 8.65
+  }
+ ],
+ "26": [
+  {
+   "photo": "assets/media/arch_treaty_1868.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "TREATY OF FORT LARAMIE, 1868 \u00b7 NATIONAL ARCHIVES",
+   "dur": 11.06
+  },
+  {
+   "photo": "assets/media/quote_treaty12.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "dur": 4.47
+  }
+ ],
+ "35": [
+  {
+   "photo": "assets/media/arch_slim_buttes_stretcher.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "SLIM BUTTES, DAKOTA TERRITORY \u00b7 PHOTOGRAPH BY S. J. MORROW, 1876",
+   "dur": 9.33
+  },
+  {
+   "photo": "assets/media/arch_starvation_march.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "CROOK'S COLUMN \u00b7 PHOTOGRAPH BY S. J. MORROW, 1876",
+   "dur": 7.31
+  }
+ ],
+ "40": [
+  {
+   "photo": "assets/media/headline_robinson.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 5.45
+  },
+  {
+   "photo": "assets/media/arch_red_cloud_agency.jpg",
+   "move": "right",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "LAKOTA CAMP NEAR THE AGENCIES \u00b7 1870s \u00b7 NATIONAL ARCHIVES",
+   "dur": 10.55
+  },
+  {
+   "photo": "assets/media/dark_crazyhorse.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "dur": 5.6
+  },
+  {
+   "photo": "assets/media/arch_red_cloud_agency.jpg",
+   "move": "left",
+   "focus": [
+    0.3,
+    0.55
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "LAKOTA CAMP \u00b7 1870s",
+   "dur": 13.71
+  },
+  {
+   "photo": "assets/media/arch_crook.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "BRIG. GEN. GEORGE CROOK",
+   "start": [
+    0.5,
+    0.28
+   ],
+   "dur": 3.0
+  }
+ ],
+ "43": [
+  {
+   "photo": "assets/media/arch_red_cloud_agency.jpg",
+   "move": "left",
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "NORTHWEST NEBRASKA \u00b7 1870s",
+   "dur": 6.64
+  },
+  {
+   "photo": "assets/media/dark_crazyhorse_end.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "dur": 16.82
+  }
+ ],
+ "46": [
+  {
+   "photo": "assets/media/arch_red_cloud_agency.jpg",
+   "move": "right",
+   "focus": [
+    0.6,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "LAKOTA LODGES \u00b7 1870s",
+   "dur": 4.02
+  },
+  {
+   "photo": "assets/media/arch_buffalo_skulls.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "BUFFALO SKULLS \u00b7 PHOTOGRAPH, c. 1892",
+   "dur": 11.58
+  },
+  {
+   "photo": "assets/media/arch_buffalo_skulls.jpg",
+   "move": "up",
+   "focus": [
+    0.5,
+    0.2
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "BUFFALO SKULLS \u00b7 c. 1892",
+   "dur": 6.53
+  },
+  {
+   "photo": "assets/media/arch_sitting_bull_1881_calumet.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "SITTING BULL \u00b7 PHOTOGRAPH, c. 1881",
+   "start": [
+    0.5,
+    0.28
+   ],
+   "dur": 4.63
+  }
+ ],
+ "48": [
+  {
+   "photo": "assets/media/headline_buford.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 2.6
+  },
+  {
+   "photo": "assets/media/arch_sitting_bull_1881_calumet.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "SITTING BULL \u00b7 PHOTOGRAPH, c. 1881",
+   "dur": 9.53
+  },
+  {
+   "photo": "assets/media/arch_sitting_bull_buffalo_bill1885.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.25
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "SITTING BULL AND BUFFALO BILL \u00b7 MONTREAL, 1885",
+   "start": [
+    0.5,
+    0.3
+   ],
+   "dur": 16.3
+  },
+  {
+   "photo": "assets/media/arch_sitting_bull_notman1885.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "SITTING BULL \u00b7 PHOTOGRAPH BY W. NOTMAN, 1885",
+   "start": [
+    0.5,
+    0.28
+   ],
+   "dur": 3.46
+  }
+ ],
+ "51": [
+  {
+   "photo": "assets/media/headline_reno1879.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 2.6
+  },
+  {
+   "photo": "assets/media/arch_reno.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "MAJ. MARCUS A. RENO \u00b7 7TH CAVALRY",
+   "start": [
+    0.5,
+    0.3
+   ],
+   "dur": 10.9
+  },
+  {
+   "photo": "assets/media/arch_reno_inquiry.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "RECORD OF THE RENO COURT OF INQUIRY \u00b7 1879",
+   "dur": 5.36
+  },
+  {
+   "photo": "assets/media/quote_renoverdict.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "dur": 14.12
+  },
+  {
+   "photo": "assets/media/arch_reno.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "MAJ. MARCUS A. RENO",
+   "start": [
+    0.5,
+    0.35
+   ],
+   "dur": 4.97
+  }
+ ],
+ "52": [
+  {
+   "photo": "assets/media/arch_libbie_custer_1865.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "ELIZABETH BACON CUSTER \u00b7 PHOTOGRAPH, c. 1865",
+   "start": [
+    0.5,
+    0.28
+   ],
+   "dur": 4.7
+  },
+  {
+   "photo": "assets/media/arch_boots_and_saddles.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "\"BOOTS AND SADDLES\" \u00b7 1885",
+   "dur": 11.96
+  },
+  {
+   "photo": "assets/media/arch_custer_libbie_1864.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GEORGE AND ELIZABETH CUSTER \u00b7 1864",
+   "dur": 11.18
+  }
+ ],
+ "53": [
+  {
+   "photo": "assets/media/arch_becker_lithograph.jpg",
+   "move": "right",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "\"CUSTER'S LAST FIGHT\" \u00b7 ANHEUSER-BUSCH LITHOGRAPH, 1896",
+   "dur": 16.97
+  },
+  {
+   "photo": "assets/media/arch_becker_lithograph.jpg",
+   "move": "left",
+   "focus": [
+    0.6,
+    0.6
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "\"CUSTER'S LAST FIGHT\" \u00b7 1896",
+   "dur": 2.86
+  },
+  {
+   "photo": "assets/media/arch_becker_lithograph.jpg",
+   "move": "in",
+   "focus": [
+    0.42,
+    0.4
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "\"CUSTER'S LAST FIGHT\" \u00b7 1896",
+   "dur": 8.33
+  },
+  {
+   "photo": "assets/media/arch_comanche.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "COMANCHE \u00b7 PHOTOGRAPH, 1887",
+   "dur": 14.61
+  }
+ ],
+ "56": [
+  {
+   "photo": "assets/media/headline_court1980.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 5.92
+  },
+  {
+   "photo": "assets/media/arch_usv_sioux_nation.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.25
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "UNITED STATES v. SIOUX NATION OF INDIANS \u00b7 448 U.S. 371",
+   "start": [
+    0.5,
+    0.2
+   ],
+   "dur": 16.56
+  },
+  {
+   "photo": "assets/media/arch_supreme_court.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "THE SUPREME COURT \u00b7 WASHINGTON",
+   "dur": 9.39
+  },
+  {
+   "photo": "assets/media/quote_riperank.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "dur": 11.97
+  }
+ ]
+}
