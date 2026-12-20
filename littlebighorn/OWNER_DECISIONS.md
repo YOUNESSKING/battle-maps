@@ -60,3 +60,9 @@ Each decision: what, why. The owner pre-approved everything; logged so the owner
     only (`tools/splice_fixed_A.py`).
 13. **Voice A** complete: `audio/voice_owner.wav` 1668.94 s (Chatterbox conversion of the Kokoro narration, ref test_A_chatterbox.mp3).
 14. **Packaging** text + PDF guide (`youtube/`): description with chapters, sources as plain text (no links), AI-narration disclosure, music credit.
+15. **Thumbnails final** (3 critic rounds + one unscored nit pass): critic 1 (references) A **8.6** / B 8.3; critic 2 (feed) A 8.0 / B **8.7**.
+    A stays MAIN (the owner's choice: the Margins merge with the real Sitting Bull photo). Critic 2 recommends B as the Test & Compare default
+    (it stands out most in the real feed; A's layout reads close to In The Margins: copy risk 7.5/10): flagged to the owner, not applied.
+    Changes for truth: the Black Hills mound was removed from A's map (the real hills are ~300 km away); the red route now runs east-south-east
+    off the map to a "TO THE BLACK HILLS" tag. A: warm painted lbwide map, big unit blocks, oxblood circle with a gold ring. B: navy, LOST IT ALL
+    in heavy red Anton, 1876 seal -> gold arc -> greyed Black Hills with an 1877 seal.

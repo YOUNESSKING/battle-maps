@@ -1,7 +1,7 @@
 """Little Bighorn thumbnail A (MAIN) = the In The Margins merge, round 2 (critic r1: less Margins copy, more OUR look).
 OUR warm painted Style W map of the real valley (assets/lbwide_m.jpg + lbwide_hd_lift relief + carved river from lbwide_m_water.png), darkened but warm;
 big unit blocks in our film's style (blue cavalry on the east bluffs + Reno Hill, red along the village on the west bank) with soft drop shadows;
-ONE red hand-drawn wobbly route (~10 px) with a glowing dot, running off the top edge to a cream tag TO THE BLACK HILLS -> (round 3: no Black Hills on the valley map);
+ONE red hand-drawn wobbly route (~10 px) with a glowing dot, heading east-south-east behind the portrait, with a cream tag TO THE BLACK HILLS -> along it (no Black Hills on the valley map);
 the REAL D. F. Barry c.1883 photograph of Sitting Bull (public domain; rembg cut, tools/make_thumb_cut_lb.py; tone only) on an oxblood circle with a thick gold ring (brand mark),
 head breaking out of the top; caption THEY WON / THEN LOST IT ALL / WHAT HISTORY LEFT OUT · 1876-1980 on cream strips with our gold hairline (date-plate brand mark).
 usage (from littlebighorn/): python3 tools/make_thumb_margins_lb.py  -> youtube/thumb_A.jpg"""
@@ -57,7 +57,7 @@ def carved(im, xy, text, size, fill=(244, 222, 160), anchor="la"):
     im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(5))); ImageDraw.Draw(im).text(xy, text, font=f, fill=fill + (255,), anchor=anchor, stroke_width=1, stroke_fill=(60, 36, 12)); return im, f.getbbox(text, anchor=anchor)
 # ---------------- ONE red hand-drawn route, glowing dot -> Black Hills ----------------
 v0 = along(970, -70)[0]
-route = [v0, (v0[0] + 34, v0[1] + 62), (v0[0] + 120, v0[1] + 96), (v0[0] + 225, v0[1] + 82), (v0[0] + 320, v0[1] + 20), (620, 120), (700, 40), (748, -40)]   # off the top edge: the Black Hills lie ~300 km away
+route = [v0, (v0[0] + 34, v0[1] + 62), (v0[0] + 120, v0[1] + 96), (v0[0] + 225, v0[1] + 82), (v0[0] + 330, v0[1] + 58), (620, 280), (760, 294), (900, 312), (1010, 326)]   # east-south-east, behind the portrait: the Black Hills lie ~300 km SE
 def catmull(P, n=40):
     P = [P[0]] + P + [P[-1]]; out = []
     for i in range(1, len(P) - 2):
@@ -87,12 +87,18 @@ gx, gy = pts[0]
 for rr, al in [(38, 50), (24, 90), (14, 170)]:
     g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([gx - rr, gy - rr, gx + rr, gy + rr], fill=(255, 130, 80, al)); im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(rr * 0.5)))
 ImageDraw.Draw(im).ellipse([gx - 10, gy - 10, gx + 10, gy + 10], fill=(255, 238, 222, 255), outline=(228, 32, 26, 255), width=4)
-im, _tb = carved(im, (770, 22), "TO THE BLACK HILLS", 30)
-_tx = 770 + _tb[2] + 12; _ty = 22 + (_tb[1] + _tb[3]) / 2
-_ar = [(_tx, _ty - 6), (_tx + 18, _ty - 6), (_tx + 18, _ty - 13), (_tx + 34, _ty), (_tx + 18, _ty + 13), (_tx + 18, _ty + 6), (_tx, _ty + 6)]
-_g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(_g).polygon([(x + 2, y + 3) for x, y in _ar], fill=(0, 0, 0, 230)); im = Image.alpha_composite(im, _g.filter(ImageFilter.GaussianBlur(3)))
-ImageDraw.Draw(im).polygon(_ar, fill=(244, 222, 160, 255), outline=(60, 36, 12, 255))
-print("tag", 770, _tx + 34)
+# tag along the route, arrow pointing the same way (ESE), rotated to the route's angle
+_ang = math.degrees(math.atan2(312 - 280, 900 - 620))
+_f = ImageFont.truetype(CIN, 31); _txt = "TO THE BLACK HILLS"; _tl = Image.new("RGBA", (760, 120), (0, 0, 0, 0)); _td = ImageDraw.Draw(_tl)
+_tw = _td.textlength(_txt, font=_f); _x0 = 20; _yc = 60
+_ar = [(_x0 + _tw + 14, _yc - 7), (_x0 + _tw + 34, _yc - 7), (_x0 + _tw + 34, _yc - 16), (_x0 + _tw + 54, _yc), (_x0 + _tw + 34, _yc + 16), (_x0 + _tw + 34, _yc + 7), (_x0 + _tw + 14, _yc + 7)]
+_sh = Image.new("RGBA", _tl.size, (0, 0, 0, 0)); _sd = ImageDraw.Draw(_sh); _sd.text((_x0, _yc), _txt, font=_f, fill=(0, 0, 0, 255), anchor="lm", stroke_width=6, stroke_fill=(0, 0, 0, 255)); _sd.polygon(_ar, fill=(0, 0, 0, 255), outline=(0, 0, 0, 255), width=6)
+_td.text((_x0, _yc), _txt, font=_f, fill=(248, 226, 160, 255), anchor="lm", stroke_width=2, stroke_fill=(248, 226, 160, 255)); _td.polygon(_ar, fill=(248, 226, 160, 255))
+_tl = Image.alpha_composite(_sh.filter(ImageFilter.GaussianBlur(4)), _tl).rotate(-_ang, resample=Image.BICUBIC, expand=True)
+TX, TY = 392, 220   # left end of the tag, just above the route
+im.alpha_composite(_tl, (TX, TY - _tl.height // 2 + 30))
+_tx = TX + _tl.width
+print("tag", TX, _tx)
 # dark glow behind the head so the sepia hair separates from the brighter map
 _dg = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(_dg).ellipse([800, 110, 1200, 470], fill=(14, 9, 4, 200)); im = Image.alpha_composite(im, _dg.filter(ImageFilter.GaussianBlur(45)))
 # ---------------- portrait on a deep red circle (bleeds off right + bottom), head breaking out ----------------

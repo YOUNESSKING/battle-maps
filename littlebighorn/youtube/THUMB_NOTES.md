@@ -43,3 +43,7 @@ Files: `thumb_A.jpg` (MAIN, In The Margins merge), `thumb_B.jpg` (Test & Compare
 - A map ~13 % brighter (warm painted map), with a soft dark glow behind the head so the sepia hair separates.
 - B: the arrow is one smooth tapered glowing gold arc (cubic, ~1.6x longer, from the top of the 1876 seal to the island); the LITTLE BIGHORN label is dropped (the seal says 1876); BLACK HILLS label bigger (58 px, bottom ~y 605, clear of the timestamp zone); seal + island ~1.1-1.2x; the 1877 seal smaller and dulled so 1876 (bright) -> 1877 (dark) reads; portrait gets a warm top/left rim light and a stronger soft drop shadow.
 - Still nothing AI-made; the portrait is the real Barry photo, tone only. Critics have not re-scored round 3.
+
+## Final nit (A only; final critic scores: A 8.6 / 8.0, B 8.3 / 8.7); r3 A kept as thumb_A_r3.jpg
+- The route now leaves the village heading east-south-east (the Black Hills lie SE) and runs behind the portrait at the circle's left edge (y ~300-330), never over the face; it no longer exits through the top edge.
+- The tag "TO THE BLACK HILLS" + arrow is rotated to the route's angle (~6°), sits just above it with its arrow pointing the same way, and is bolder (Cinzel 31 px with a 2 px same-colour stroke + dark halo) so it reads at 360 px.
