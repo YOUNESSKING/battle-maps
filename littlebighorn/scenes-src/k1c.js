@@ -19,7 +19,7 @@ const VFRONT = (boxes, foe, t0, s, o = {}) => { const m = boxes.length, c = boxe
   if (m > 1) pts.splice(pts.length - 1, 1, [b[0] + q[0] * e, b[1] + q[1] * e]); else pts.push([b[0] + q[0] * e, b[1] + q[1] * e]);
   let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
   const n = Math.max(8, Math.min(28, Math.round(28 * L * s / 300))), span = o.span ?? Math.max(0.2, n / 70); const { span: _sp, ...oo } = o;
-  BW.musketVolley(pts, t0, span, n, { ...oo, aim: (x, y) => [x + d[0] * 60, y + d[1] * 60] }); };
+  BW.musketVolley(pts, t0, span, n, { ...oo, aim: (x, y) => [x + d[0] * 75 / s, y + d[1] * 75 / s] }); };   // fix r1: muzzle-to-target ~75 screen px
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 const TAGOUT = (id, t) => { const g = B.units[id].el.querySelector(".tag"); if (g) tl.to(g, { autoAlpha: 0, duration: 0.4 }, t); };
@@ -50,7 +50,7 @@ const RENO_HILL = [1766, 1050];
 //   the north; Lame White Man, Southern Cheyenne (lived with the Northern Cheyenne), his words as remembered: "Come. We can kill all of them."
 //   (quote card = the spoken words, verbatim); he was killed; under an hour; no survivors with Custer.
 // Voice pauses (scene s): 2.87-3.08, 4.58-5.27, 8.76-9.07, 10.59-11.25, 16.12-16.57, 16.84-17.42, 18.59-19.08, 20.21-20.87, 24.24-24.66,
-//   27.13-end 27.82.
+//   27.13-end 27.82. Fix r1: volleys only in 10.63-11.24 and 20.28-20.86 (the quote "Come. We can kill all of them." stays dry).
 // Beats: frame 0 Custer's five boxes ride up from the Medicine Tail side onto the ridge, his banner (spoken at 0); "about two hundred and ten men":
 //   caption; "Warriors crossed the river": red mounted boxes out of the north lodges over Ford B and up the coulees ("from below"); "and from the
 //   north": more from the north-west / north; "Lakota and Cheyenne together": THE ARMIES; red fire from below in the pause 10.59; the blue boxes
@@ -63,7 +63,7 @@ const P = "ch1-5";
 const T_210 = at(P, "about two hundred and ten men"), T_CROSS = at(P, "Warriors crossed the river"), T_BELOW = at(P, "from below"), T_NORTH = at(P, "and from the north"),
   T_TOG = at(P, "Lakota and Cheyenne together"), T_LWM = at(P, "Lame White Man"), T_COME = at(P, "Come. We can"), T_HE = at(P, "He was killed"),
   T_HOUR = at(P, "In less than an hour"), T_DEAD = at(P, "were dead"), T_LSH = at(P, "Last Stand Hill");
-const V1 = 10.63, V2 = 16.15, V3 = 16.88, V4 = 18.63, V5 = 20.25;
+const V1 = 10.65, V5 = 20.30;   // fix r1 (critic B 2a): only the voice pauses 10.63-11.24 and 20.28-20.86 (voice_owner.wav); no shots under the quote
 const S = 1.6;
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.3 });
@@ -82,45 +82,44 @@ CIDS.forEach((id, k) => { const j = 4 - k, p0 = [TRK[0][0] + j * 40, TRK[0][1] +
 const CUS = BANNER("custer", "George A. Custer", "us", "c5", 0.1, { side: "nw" });
 B.caption("5 COMPANIES &middot; ABOUT 210 MEN", T_210 + 0.1, T_CROSS + 1.2);
 // the warriors: from below (out of the north lodges over Ford B, up the coulees) and from the north
-const R = { r1: [[1330, 640], [1370, 480], [1360, 380]], r2: [[1300, 680], [1290, 520], [1276, 430]], r3: [[1270, 640], [1200, 500], [1160, 410]],
+const R = { r1: [[1330, 640], [1380, 490], [1374, 394]], r2: [[1300, 680], [1290, 520], [1276, 430]], r3: [[1270, 640], [1200, 500], [1160, 410]],
   r4: [[1150, 560], [1060, 430], [1060, 330]], r5: [[960, 200], [1010, 190], [1060, 186]], r7: [[1320, 40], [1300, 100], [1270, 150]] };
 const RIDS = Object.keys(R);
 RIDS.forEach((id, i) => { const tIn = i < 4 ? T_CROSS + 0.05 + i * 0.12 : T_NORTH + 0.05 + (i - 4) * 0.12; const p = R[id];
   UNIT(id, "british", p[0], "cavalry", { ech: "", t: tIn, ...(id === "r1" ? { name: "LAME WHITE MAN", nameAt: T_LWM + 0.1 } : {}) });
   march(id, p, tIn + 0.2, V1 - tIn - 0.6, { trail: false, dustSize: 22, dustOp: 0.5 }); });
 BW.legend(T_TOG + 0.1, END + 1, ARMIES);
-// red fire from below in the pause; the blue boxes are hit and pull together on the hill
+// red fire from below in the pause 10.63-11.24; the blue boxes are hit and pull together on the hill
 const RE = (id) => R[id][2];
-VFRONT([RE("r3"), RE("r2"), RE("r1")], [1240, 300], V1, S, { seed: 151, shake: ["c1", "c2", "c3"] });
+VFRONT([RE("r3"), RE("r2"), RE("r1")], [1240, 300], V1, S, { seed: 151, shake: ["c1", "c2", "c3"], span: 0.32 });
 ["c1", "c2", "c3"].forEach((id, k) => BW.hit(id, V1 + 0.35 + k * 0.06, { from: RE("r2"), at: RIDGE[id], loss: 0.08, marks: 2, shaken: true, until: END + 1 }));
-const HILL = { c5: [1182, 214], c4: [1238, 236], c3: [1138, 262], c2: [1268, 290], c1: [1206, 284] };
+// fix r1 (critic A 4): a tight hill position (centres 39-49 map px apart), the red ring kept well outside it (>= ~55 map px = ~90 screen px of
+//   clear ground edge to edge); the warriors only close in AFTER the blue boxes have faded
+const HILL = { c5: [1182, 222], c4: [1228, 232], c3: [1168, 268], c2: [1240, 280], c1: [1204, 298] };
 CIDS.forEach((id, k) => march(id, [RIDGE[id], HILL[id]], V1 + 0.8 + k * 0.1, 3.0, { trail: false, dustSize: 18, dustOp: 0.45 }));
-// the ring tightens (~105 map px round the hill; stops ~45 px short of the blue boxes)
 const RC = [1205, 258], RING = {};
-RIDS.forEach((id, i) => { const p = RE(id), a = Math.atan2(p[1] - RC[1], p[0] - RC[0]); RING[id] = [RC[0] + 112 * Math.cos(a), RC[1] + 100 * Math.sin(a)];
-  march(id, [p, RING[id]], V1 + 1.2 + i * 0.1, V2 - V1 - 1.8 - i * 0.1, { trail: false, dustSize: 20, dustOp: 0.45 }); });
+const ANG = { r1: 0.44, r2: 1.32 };   // (radians) Lame White Man east of r2: his tag (under his box) clear of every box
+RIDS.forEach((id, i) => { const p = RE(id), a = ANG[id] ?? Math.atan2(p[1] - RC[1], p[0] - RC[0]); RING[id] = [RC[0] + 128 * Math.cos(a), RC[1] + 112 * Math.sin(a)];
+  march(id, [p, RING[id]], V1 + 1.2 + i * 0.1, 3.4, { trail: false, dustSize: 20, dustOp: 0.45 }); });
 TAGOUT("r1", T_LWM + 3.4);
-// "Come. We can kill all of them.": the parchment note (the spoken words, as remembered)
+// "Come. We can kill all of them.": the parchment note (the spoken words, as remembered); fix r1 (critic B 2a): NO gunfire under the quote
 const NOTE = scr0(`<div style="padding:20px 46px 24px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);text-align:center;transform:rotate(-1.2deg)">
   <div style="font-family:Oswald;font-weight:700;font-size:21px;letter-spacing:.32em;color:#7a2f1c">LAME WHITE MAN &middot; AS REMEMBERED</div>
   <div style="font-family:Georgia,serif;font-style:italic;font-size:50px;color:#2a2014;margin-top:8px;letter-spacing:.01em">&ldquo;Come. We can kill all of them.&rdquo;</div></div>`,
   "left:0;right:0;top:640px;display:flex;justify-content:center;");
 tl.fromTo(NOTE, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, T_COME - 0.05);
 tl.to(NOTE, { autoAlpha: 0, duration: 0.4 }, T_HE + 0.5); SFX("tick", T_COME);
-// blue fire outward (south), red fire from the north and the west, in the pauses
-VFRONT([HILL.c3, HILL.c1, HILL.c2], RING.r2, V2, S, { seed: 152 });
-VFRONT([RING.r5, RING.r7], RC, V3, S, { seed: 153, shake: ["c5", "c4"] });
-VFRONT([RING.r3, RING.r4, RING.r5], RC, V4, S, { seed: 154, shake: ["c3"] });
-["c5", "c4", "c3"].forEach((id, k) => BW.hit(id, V3 + 0.35 + k * 0.4, { from: RC, at: HILL[id], loss: 0.08, marks: 2, shaken: true, until: END + 1 }));
 // "He was killed in the fight": Lame White Man's box fades (no slam)
 BW.wipe("r1", T_HE + 0.6, { from: HILL.c2, at: RING.r1, marks: 0, until: END + 1 });
-// "In less than an hour": red fire, the ring closes, the blue boxes fade one by one; "were dead": Custer's banner fades
-VFRONT([RING.r2, RING.r3], RC, V5, S, { seed: 155, shake: ["c1", "c2"] });
+// the pause after "He was killed in the fight." (20.28-20.86): red fire from the south and the west; "In less than an hour": the blue boxes fade
+//   one by one; the warriors close in only after the last one has gone (fallen units fade before the attackers move up)
+VFRONT([RING.r2, RING.r3, RING.r4], RC, V5, S, { seed: 155, shake: ["c1", "c2", "c3"], span: 0.3 });
 ["c1", "c2", "c3", "c4", "c5"].forEach((id, k) => BW.wipe(id, V5 + 0.5 + k * 0.6, { from: RC, at: HILL[id], marks: 2, until: END + 1 }));
-["r2", "r3", "r4", "r5", "r7"].forEach((id, i) => { const p = RING[id]; march(id, [p, [p[0] + (RC[0] - p[0]) * 0.22, p[1] + (RC[1] - p[1]) * 0.22]], V5 + 0.6 + i * 0.1, 2.6, { trail: false, dustSize: 18, dustOp: 0.4 }); });
+const TCL = Math.max(T_DEAD + 0.3, V5 + 0.5 + 4 * 0.6 + 2.2);
+["r2", "r3", "r4", "r5", "r7"].forEach((id, i) => { const p = RING[id]; march(id, [p, [p[0] + (RC[0] - p[0]) * 0.16, p[1] + (RC[1] - p[1]) * 0.16]], TCL + i * 0.1, 2.2, { trail: false, dustSize: 18, dustOp: 0.4 }); });
 tl.to(CUS, { autoAlpha: 0, duration: 1.4 }, T_DEAD + 0.1);
 // "on the ridge that would be called Last Stand Hill": the label + the light
-PLACE_LABEL("Last Stand Hill", [1182, 224], T_LSH + 0.05, { dx: 0, dy: 55, size: 30 });
+PLACE_LABEL("Last Stand Hill", [1200, 246], T_LSH + 0.05, { dx: 0, dy: -12, size: 30 });   // on the emptied hill, inside the red ring (clear of every box)
 focus([1190, 240], 80, T_LSH + 0.1, END + 1);
 if (GD.var.audit) LABEL_AUDIT([2, 6, 10, 14, 18, 22, 26], { show: true });
 camera(_camH(_CK));

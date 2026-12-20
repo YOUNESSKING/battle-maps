@@ -43,6 +43,18 @@ const SEAL = (year, txt, css, t, until) => { let p = ""; for (let i = 0; i <= 40
     <div style="font-family:Oswald;font-weight:700;font-size:26px;letter-spacing:.28em;color:#f4eedd;background:rgba(27,25,20,.92);padding:4px 16px;border:2px solid #efe6cc;white-space:nowrap">${txt}</div></div>`, css);
   tl.fromTo(el, { autoAlpha: 0, scale: 1.9, rotation: -14 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.32, ease: "power4.in", immediateRender: false }, t);
   tl.to(el, { autoAlpha: 0, duration: 0.4 }, until); SFX("hit", t + 0.32); K.shake(t + 0.32, 3, 0.25); return el; };
+// territory hatch (fix full r1, critic A 8; the SAME helper in c3, k3c, k4a, k4b, k4c-free, k4d, k6a, p2): the kit's HATCH_LAYER in the locked side colour
+//   (#bc2528 red / #2c57b7 blue), lines wide enough to read RED (not brown) over the green map, a side-colour band inside the edge and a thin gold boundary
+//   line on the edge (proper polygons only: no clipping rectangles). TERR_T(polys, side, t, { out, fin, fout }) = in at t (t <= 0: up at frame 0), out at o.out.
+const TERR = (polys, side) => { const col = side === "allies" ? "#2c57b7" : "#bc2528", d = HATCH_LAYER(polys, col, 3.4, 12, 0.95), sv = d.querySelector("svg"), NS = "http://www.w3.org/2000/svg", E = [];
+  (Array.isArray(polys[0][0]) ? polys : [polys]).forEach((pl, i) => { const pts = pl.map((q) => q.join(",")).join(" "), id = `${sv.querySelector("pattern").id}c${i}`;
+    const cp = document.createElementNS(NS, "clipPath"), cq = document.createElementNS(NS, "polygon"); cp.setAttribute("id", id); cq.setAttribute("points", pts); cp.appendChild(cq); sv.querySelector("defs").appendChild(cp);
+    [[col, 9, 0.85, `url(#${id})`], ["#ecc762", 2.2, 0.95, null]].forEach(([c, w, op, clip]) => { const e = document.createElementNS(NS, "polygon"); e.setAttribute("points", pts);
+      Object.entries({ fill: "none", stroke: c, "stroke-linejoin": "round", opacity: op, "stroke-width": w }).forEach(([k, v]) => e.setAttribute(k, v)); if (clip) e.setAttribute("clip-path", clip);
+      e.dataset.w = w; sv.appendChild(e); E.push(e); }); });
+  onCam((s) => E.forEach((e) => e.setAttribute("stroke-width", (e.dataset.w / s).toFixed(3)))); return d; };
+const TERR_T = (polys, side, t, o = {}) => { const d = TERR(polys, side); if (t <= 0) gsap.set(d, { autoAlpha: 1 }); else tl.to(d, { autoAlpha: 1, duration: o.fin ?? 0.5, ease: "sine.inOut" }, t);
+  if (o.out != null) tl.to(d, { autoAlpha: 0, duration: o.fout ?? 0.8, ease: "sine.inOut" }, o.out); return d; };
 // the chapter title card (alone from frame 0)
 const TITLE = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(14,12,10);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">CHAPTER 4</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">SELL OR STARVE</div></div>`,
@@ -56,7 +68,7 @@ RING(FLR, 28, T_FLT + 0.05, T_GSR);
 PLACE_LABEL("Fort Laramie", FLR, T_FLT + 0.1, { size: 28, dy: 34 });
 SEAL("1868", "TREATY OF FORT LARAMIE", "left:1250px;top:240px;", T_TREATY + 0.05, T_GSR - 0.3);
 // "a Great Sioux Reservation": the red hatching (Lakota land by the treaty) + its label; it stays
-const HR = HATCH(RES, "british", T_GSR + 0.05, { hold: 99 }); SFX("tick", T_GSR + 0.1);
+const HR = TERR_T(RES, "british", T_GSR + 0.05); SFX("tick", T_GSR + 0.1);
 PLACE_LABEL("Great Sioux Reservation", [1700, 850], T_GSR + 0.2, { size: 30, dy: 0 });
 // "all of what is now western South Dakota": an ink trace down the Missouri, the reservation's east edge
 inkTrace(RES.slice(1, 19), T_SD + 0.05, T_BH + 1.2, 2.6);

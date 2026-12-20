@@ -42,6 +42,18 @@ camera([[0, 1290, 420, 1.55], [T_EXP, 1280, 440, 1.6, "sine.inOut"], [T_GC, 1320
   [T_WORD, 1388, 795, 2.6, "sine.inOut"], [T_THOU + 0.6, 1520, 820, 0.95, "power2.inOut"], [T_1875, 1530, 820, 0.97, "sine.inOut"],
   [T_COMM + 1.0, 1500, 1000, 1.25, "power2.inOut"], [T_BROKE, 1480, 960, 1.22, "sine.inOut"], [T_BAND + 0.8, 1300, 820, 0.85, "power2.inOut"],
   [T_FIELD, 1320, 800, 0.82, "sine.inOut"], [END, 1440, 740, 0.78, "sine.inOut"]]);
+// territory hatch (fix full r1, critic A 8; the SAME helper in c3, k3c, k4a, k4b, k4c-free, k4d, k6a, p2): the kit's HATCH_LAYER in the locked side colour
+//   (#bc2528 red / #2c57b7 blue), lines wide enough to read RED (not brown) over the green map, a side-colour band inside the edge and a thin gold boundary
+//   line on the edge (proper polygons only: no clipping rectangles). TERR_T(polys, side, t, { out, fin, fout }) = in at t (t <= 0: up at frame 0), out at o.out.
+const TERR = (polys, side) => { const col = side === "allies" ? "#2c57b7" : "#bc2528", d = HATCH_LAYER(polys, col, 3.4, 12, 0.95), sv = d.querySelector("svg"), NS = "http://www.w3.org/2000/svg", E = [];
+  (Array.isArray(polys[0][0]) ? polys : [polys]).forEach((pl, i) => { const pts = pl.map((q) => q.join(",")).join(" "), id = `${sv.querySelector("pattern").id}c${i}`;
+    const cp = document.createElementNS(NS, "clipPath"), cq = document.createElementNS(NS, "polygon"); cp.setAttribute("id", id); cq.setAttribute("points", pts); cp.appendChild(cq); sv.querySelector("defs").appendChild(cp);
+    [[col, 9, 0.85, `url(#${id})`], ["#ecc762", 2.2, 0.95, null]].forEach(([c, w, op, clip]) => { const e = document.createElementNS(NS, "polygon"); e.setAttribute("points", pts);
+      Object.entries({ fill: "none", stroke: c, "stroke-linejoin": "round", opacity: op, "stroke-width": w }).forEach(([k, v]) => e.setAttribute(k, v)); if (clip) e.setAttribute("clip-path", clip);
+      e.dataset.w = w; sv.appendChild(e); E.push(e); }); });
+  onCam((s) => E.forEach((e) => e.setAttribute("stroke-width", (e.dataset.w / s).toFixed(3)))); return d; };
+const TERR_T = (polys, side, t, o = {}) => { const d = TERR(polys, side); if (t <= 0) gsap.set(d, { autoAlpha: 1 }); else tl.to(d, { autoAlpha: 1, duration: o.fin ?? 0.5, ease: "sine.inOut" }, t);
+  if (o.out != null) tl.to(d, { autoAlpha: 0, duration: o.fout ?? 0.8, ease: "sine.inOut" }, o.out); return d; };
 // ---------------------------------------------------------------------------------------------------------------------------------
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
@@ -95,8 +107,8 @@ const MIN = []; for (let k = 0; k < 34; k++) { const h = (n) => { const v = Math
   tl.to(el, { left: b[0], top: b[1], duration: dur, ease: "sine.out" }, t0); tl.to(el, { autoAlpha: 0, duration: 0.8 }, T_WINT + 0.2 + 0.02 * k); MIN.push(el); }
 SFX("whoosh", T_THOU + 0.2);
 // "onto treaty land": the reservation (Lakota land by the 1868 treaty), red hatching for a while
-HATCH([[1222, -314], [2514, -314], [2578, -210], [2546, -93], [2603, 40], [2568, 156], [2508, 282], [2466, 328], [2491, 442], [2598, 516], [2735, 561], [2821, 633],
-  [2850, 631], [2930, 735], [2892, 851], [2957, 959], [3069, 1059], [3167, 1145], [3225, 1186], [1222, 1186]], "british", T_TREATY + 0.05, { hold: 3.4 });
+TERR_T([[1222, -314], [2514, -314], [2578, -210], [2546, -93], [2603, 40], [2568, 156], [2508, 282], [2466, 328], [2491, 442], [2598, 516], [2735, 561], [2821, 633],
+  [2850, 631], [2930, 735], [2892, 851], [2957, 959], [3069, 1059], [3167, 1145], [3225, 1186], [1222, 1186]], "british", T_TREATY + 0.05, { out: T_TREATY + 3.95 });
 // "the Army made only half-hearted attempts to keep them out": one blue box rides out east of the hills, stops; the miners pass it
 UNIT("ha", "allies", [1820, 560], "cavalry", { ech: "", t: T_HALF + 0.1 });
 march("ha", [[1820, 560], [1900, 610]], T_HALF + 0.6, 1.4, { trail: false, dustSize: 16, dustOp: 0.35 });

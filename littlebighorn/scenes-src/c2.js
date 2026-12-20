@@ -76,7 +76,7 @@ LODGE_LINES.forEach((L, li) => { const tot = LEN(L), n = Math.round(tot / 13); f
     LODGES.push([a[0] + (b[0] - a[0]) * q + nx * side * (10 + 8 * j) + (j - 0.5) * 6, a[1] + (b[1] - a[1]) * q + ny * side * (10 + 8 * j)]); }); } });
 const LODGE_EL = LODGES.map(([x, y]) => { const el = GG.pin(`<svg width="15" height="17" viewBox="-5 -9 10 11" style="display:block;overflow:visible"><path d="M0 -8 L4.6 1.6 L-4.6 1.6 Z" fill="#e9dfc6" stroke="#6b2a1e" stroke-width="0.9"/>
   <path d="M0 -8 L1.6 1.6 L-1.6 1.6 Z" fill="#bc2528" opacity=".85"/><path d="M-1.2 -9.6 L0 -7.6 L1.2 -9.6" stroke="#3a2a18" stroke-width=".6" fill="none"/></svg>`, x, y, {}); gsap.set(el, { autoAlpha: 1 }); return el; });
-tl.to(LODGE_EL, { autoAlpha: 0, duration: 1.4, stagger: 0.004 }, W_.plains - 0.3);
+tl.to(LODGE_EL, { autoAlpha: 0, duration: 1.0, stagger: 0.003 }, W_.plains - 0.5);   // fix r1 (critic B 8): the village leaves on "Great Plains", not after it
 // ---------------------------------------------------------------------------------------------------------------------------------
 // Custer's five companies along Battle Ridge (Calhoun Hill SE .. Last Stand Hill NW; gaps 36-52 map px = 61-88 screen px at 1.7)
 const BB = { c1: [1298, 333], c2: [1274, 292], c3: [1243, 266], c4: [1209, 249], c5: [1182, 222] };   // L (Calhoun Hill), I (Keogh), C, E, F (Last Stand Hill)
@@ -97,9 +97,9 @@ Object.entries(RED).forEach(([id, pp]) => { UNIT(id, "british", pp[0], "cavalry"
   march(id, pp, T0[id] + 0.1, TARR - T0[id] - 0.1 - (id < "s" ? 0.4 : 0), { trail: false, dustSize: 9, dustOp: 0.45 }); });
 // THE VOLLEY in the clean pause after "five companies." (three groups along their whole fronts, auto-aim at the nearest blue box)
 const FIN = (ids) => ids.map((id) => RED[id][2]);
-VFRONT(FIN(["s2", "s0", "s1"]), MEAN([BB.c1, BB.c2]), V2, { seed: 71, shake: BLUE, span: 0.3 });
-VFRONT(FIN(["w0", "w1", "w2"]), MEAN([BB.c3, BB.c4, BB.c5]), V2 + 0.07, { seed: 72, shake: BLUE, span: 0.3 });
-VFRONT(FIN(["n0", "n1", "e0"]), MEAN([BB.c5, BB.c4, BB.c3]), V2 + 0.13, { seed: 73, shake: BLUE, span: 0.3 });
+VFRONT(FIN(["s2", "s0", "s1"]), MEAN([BB.c1, BB.c2]), V2, { seed: 71, shake: BLUE, span: 0.24 });
+VFRONT(FIN(["w0", "w1", "w2"]), MEAN([BB.c3, BB.c4, BB.c5]), V2 + 0.05, { seed: 72, shake: BLUE, span: 0.24 });
+VFRONT(FIN(["n0", "n1", "e0"]), MEAN([BB.c5, BB.c4, BB.c3]), V2 + 0.1, { seed: 73, shake: BLUE, span: 0.24 });   // fix r1: the ripple ends ~0.1 s before "In all"
 // "every man in his five companies": the blue boxes fade one after another (no marks, no hit wash), Custer's banner fades last
 ["c1", "c2", "c3", "c4", "c5"].forEach((id, i) => BW.wipe(id, V2 + 0.4 + i * 0.16, { at: BB[id], marks: 0 }));
 tl.to(CUS, { autoAlpha: 0, duration: 1.0 }, V2 + 1.05);
@@ -111,14 +111,15 @@ const RHR = { q0: [[1655, 1030], [1560, 1060]], q1: [[1700, 1145], [1610, 1180]]
 Object.entries(RHR).forEach(([id, r]) => UNIT(id, "british", r[0], "cavalry", { ech: "" }));
 // "In all": the ledger alone (THE ARMIES out); the rows = only spoken things
 BW.O.ledger.show(W_.inall + 0.05, { title: "LITTLE BIGHORN", sub: "25-26 June 1876" });
-BW.rowParts("blue", [["Custer and his five companies", W_.inall + 0.3]]);
-BW.rowParts("blue", [["268 Americans killed in all", W_.n268 + 0.1]]);
+BW.rowParts("blue", [["Custer + 5 companies", W_.inall + 0.3]]);   // fix r1 (critic B 9): short rows, no wrap onto the divider
+BW.rowParts("blue", [["268 killed in all", W_.n268 + 0.1]]);
 BW.O.ledger.hide(W_.worst - 0.45);
 // "It was the worst defeat": the pull-back over the whole field, the stamp
-wstampL("THE WORST DEFEAT", 1520, 620, W_.worst + 0.05, W_.worst + 3.4, null, 30);
+wstampL("THE WORST DEFEAT", 1520, 620, W_.worst + 0.05, W_.worst + 3.4, null, 42);   // fix r1 (critic B 9): phone size (>= 36 px caps)
 // "the United States Army ever suffered ...": the warriors draw off from Reno Hill and the ridge toward the village; the village leaves
 Object.entries(RHR).forEach(([id, r], i) => march(id, r, W_.army + 0.8 + 0.15 * i, 2.6, { trail: false, dustSize: 12, dustOp: 0.4 }));
-const OFF = { s0: [1312, 520], s1: [1356, 500], s2: [1262, 530], w0: [1170, 430], w1: [1120, 380], w2: [1080, 330], n0: [1060, 150], n1: [1215, 95], e0: [1268, 130] };   // back down the coulees / away north; never through each other
+const OFF = { s0: [1310, 548], s1: [1384, 520], s2: [1236, 540],   // fix r1: the south group spread (~70 map px), no box on another
+  w0: [1170, 430], w1: [1120, 380], w2: [1080, 330], n0: [1060, 150], n1: [1215, 95], e0: [1268, 130] };   // back down the coulees / away north; never through each other
 Object.entries(OFF).forEach(([id, p], i) => march(id, [RED[id][2], p], W_.army + 1.0 + 0.08 * i, 2.8, { trail: false, dustSize: 12, dustOp: 0.4 }));
 // gun smoke: ONE preset (musket day); K = 1 / the camera scale at the volley
 BW.gl({ mpu: 8, volley: BW.smoke("musket.day", { K: 1 / 1.78, wind: [30, -30] }) });

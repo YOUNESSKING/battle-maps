@@ -77,14 +77,18 @@ tl.fromTo(CAPML, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.4, i
 Object.keys(BS).forEach((id, i) => PULSE(BLK(id), T_MAGIC + 0.5 + i * 0.08, 1.15));
 hideU(Object.keys(BS), T_SB + 1.2);
 // "Sitting Bull crossed it to Wood Mountain": red boxes cross the line north to the camp (tag on the lead box)
-const RC = { sb: [[1250, 560], [1236, 330]], r2: [[1340, 600], [1310, 300]], r3: [[1160, 600], [1160, 300]] };
+// fix full r1 (critic A 10): the camp boxes sit ~40 px south of the carved "Wood Mountain" name (name above the post, boxes on the row below it,
+//   north of the dashed line): nothing covers the name
+const RC = { sb: [[1250, 560], [1236, 334]], r2: [[1330, 600], [1304, 310]], r3: [[1170, 600], [1168, 310]] };
 UNIT("sb", "british", RC.sb[0], "cavalry", { ech: "", t: T_SB - 0.1, name: "SITTING BULL", nameAt: T_SB + 0.05 });
 UNIT("r2", "british", RC.r2[0], "cavalry", { ech: "", t: T_SB + 0.1 }); UNIT("r3", "british", RC.r3[0], "cavalry", { ech: "", t: T_SB + 0.2 });
 Object.entries(RC).forEach(([id, r], i) => march(id, r, T_SB + 0.2 + i * 0.15, T_WM - T_SB + 1.0, DUST));
-PLACE_LABEL("Wood Mountain", WM, T_WM + 0.1, { size: 28, dy: -52 }); SFX("tick", T_WM + 0.1);
-PLACE_LABEL("Saskatchewan", [1225, 150], T_SASK + 0.15, { size: 34, dy: 0 });
+PLACE_LABEL("Wood Mountain", WM, T_WM + 0.1, { size: 28, dy: -66 }); SFX("tick", T_WM + 0.1);
+// "southern Saskatchewan": a region name (spaced ink capitals over the land, not a river name), fades after ~3.5 s
+{ const RG = pinS(GG.pin(`<div style="font-family:'GM Cinzel',Georgia,serif;font-weight:700;font-size:34px;letter-spacing:.55em;color:rgba(46,34,18,.78);text-shadow:0 0 6px rgba(240,228,196,.55);white-space:nowrap">SASKATCHEWAN</div>`, 1236, 200, {}));
+  gsap.set(RG, { autoAlpha: 0 }); tl.to(RG, { autoAlpha: 1, duration: 0.5 }, T_SASK + 0.15); tl.to(RG, { autoAlpha: 0, duration: 0.6 }, T_SASK + 3.6); }
 // "where other Lakota were already camped": more red boxes at the camp
-const RO = { r4: [1390, 262], r5: [1085, 270], r6: [1236, 228] };
+const RO = { r4: [1372, 330], r5: [1100, 330], r6: [1440, 308] };
 Object.entries(RO).forEach(([id, p], i) => UNIT(id, "british", p, "cavalry", { ech: "", t: T_CAMP + 0.05 + i * 0.12 }));
 BW.legend(T_CAMP + 0.6, END + 1, [{ name: "US Army", sub: "stopped at the line", color: "#2c57b7" }, { name: "Lakota", sub: "Sitting Bull's people", color: "#bc2528" },
   { name: "North-West Mounted Police", sub: "Canada", color: "#7d8a99" }]);
@@ -96,7 +100,7 @@ BW.legend(T_CAMP + 0.6, END + 1, [{ name: "US Army", sub: "stopped at the line",
 const MT = MOUNTIE([905, 300], T_NWMP + 0.1);
 tl.fromTo(MT.querySelector(".tg"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_JW + 0.05);
 RIDE(MT, [[905, 300], [1010, 318], [1100, 334], [1166, 348]], T_RODE - 0.6, 2.6); SFX("whoosh", T_RODE - 0.4);
-RING([1236, 290], 120, T_STAY, T_RAID - 0.1);
+RING([1270, 320], 140, T_STAY, T_RAID - 0.1);
 B.caption("THE QUEEN'S LAW", T_QL + 0.02, T_RAID + 1.6);
 // "and made no raids across the line": the line pulses red
 { const R = BLINE("#d8443c", 3.4); tl.to(R, { opacity: 0.9, duration: 0.25 }, T_RAID + 0.3); tl.to(R, { opacity: 0.3, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" }, T_RAID + 0.6);
@@ -115,7 +119,7 @@ RIDE(MT, [[1166, 348], [1060, 356], [940, 372]], T_SAME - 0.2, T_FW - T_SAME);
 march("tr", [TC.tr[2], [930, 340], [920, 306]], T_FW + 0.5, 1.8, DUST); RIDE(MT, [[940, 372], [962, 330], [968, 300]], T_FW + 0.5, 1.8);
 PULSE(BLK("te1"), T_FW + 0.8, 1.15); PULSE(BLK("te2"), T_FW + 0.9, 1.15);
 // "to talk Sitting Bull into coming home": the SITTING BULL box rides west to the fort
-march("sb", [RC.sb[1], [1140, 330], [1070, 332], [1022, 330]], T_TALK, 2.8, DUST);
+march("sb", [RC.sb[1], [1140, 338], [1070, 336], [1022, 330]], T_TALK, 2.8, DUST);
 // "He offered a pardon, if the Lakota gave up their guns and their horses": the caption
 B.caption("A PARDON &middot; FOR THEIR GUNS AND HORSES", T_PARD + 0.02, T_ANS - 0.1);
 // "The answer, as it was reported, was short.": the SITTING BULL box pulses; the parchment note line by line

@@ -30,7 +30,14 @@ const BHP = [[1220, 306], [1232, 319], [1248, 314], [1256, 324], [1269, 334], [1
   [1416, 346], [1431, 351], [1449, 361], [1468, 360], [1485, 358], [1507, 358], [1514, 376], [1527, 389], [1539, 395], [1548, 407], [1549, 422], [1564, 434], [1568, 450],
   [1576, 465], [1586, 475], [1583, 902], [1575, 937], [1545, 958], [1514, 970], [1491, 992], [1473, 995], [1459, 1001], [1449, 1030], [1413, 1048], [1384, 1030],
   [1378, 1047], [1370, 1058], [1343, 1059], [1329, 1039], [1298, 1028], [1272, 1003], [1248, 976]];
-const UNC = [[1222, -100], [730, -100], [293, -100], [93, -100], [75, 71], [129, 481], [184, 886], [366, 1261], [803, 1286], [1222, 1276]];
+// the 1868 unceded hunting grounds as a proper polygon (fix full r1, critic A 8: no clipping rectangle): north of the North Platte, east of the Bighorn
+//   summits, up to the Yellowstone, west of the reservation's 104.05 W line (river courses from kit/data/river_lines.json; LOW, schematic)
+const UNC_LL = [[42.85, -106.32], [42.86, -105.99], [42.84, -105.8], [42.85, -105.59], [42.83, -105.44], [42.7, -105.39], [42.64, -105.24], [42.6, -105.06], [42.48, -104.98],
+  [42.39, -104.91], [42.33, -104.83], [42.25, -104.69], [42.21, -104.54], [42.13, -104.38], [42.05, -104.2], [41.99, -104.05], [47.72, -104.05], [47.52, -104.27], [47.36, -104.39],
+  [47.26, -104.6], [47.1, -104.73], [46.92, -104.88], [46.85, -105.14], [46.78, -105.42], [46.63, -105.56], [46.48, -105.77], [46.34, -105.97], [46.29, -106.22], [46.27, -106.48],
+  [46.26, -106.76], [46.31, -107.0], [46.32, -107.22], [46.17, -107.45], [45.75, -107.62], [45.3, -107.92], [45.0, -107.85], [44.7, -107.5], [44.38, -107.2], [44.0, -107.0],
+  [43.6, -106.85], [43.2, -106.6]];
+const UNC = LLYT(UNC_LL);
 camera([[0, 1400, 690, 1.28], [T_ACT, 1400, 690, 1.32, "sine.inOut"], [T_HUNT - 0.2, 1400, 690, 1.3, "sine.inOut"], [T_HUNT + 1.4, 1060, 740, 0.86, "power2.inOut"],
   [T_8M + 0.4, 1080, 740, 0.86, "sine.inOut"], [T_LAND, 1390, 690, 1.3, "power2.inOut"], [T_BUT, 1395, 690, 1.34, "sine.inOut"], [T_MEN + 0.3, 960, 660, 0.86, "power2.inOut"],
   [T_ARMY + 0.6, 1020, 780, 0.76, "power2.inOut"], [END, 1030, 790, 0.76, "sine.inOut"]]);
@@ -46,14 +53,24 @@ const SEAL = (year, txt, css, t, until) => { let p = ""; for (let i = 0; i <= 40
     <div style="font-family:Oswald;font-weight:700;font-size:26px;letter-spacing:.28em;color:#f4eedd;background:rgba(27,25,20,.92);padding:4px 16px;border:2px solid #efe6cc;white-space:nowrap">${txt}</div></div>`, css);
   tl.fromTo(el, { autoAlpha: 0, scale: 1.9, rotation: -14 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.32, ease: "power4.in", immediateRender: false }, t);
   tl.to(el, { autoAlpha: 0, duration: 0.4 }, until); SFX("hit", t + 0.32); K.shake(t + 0.32, 3, 0.25); return el; };
+// territory hatch (fix full r1, critic A 8; the SAME helper in c3, k3c, k4a, k4b, k4c-free, k4d, k6a, p2): the kit's HATCH_LAYER in the locked side colour
+//   (#bc2528 red / #2c57b7 blue), lines wide enough to read RED (not brown) over the green map, a side-colour band inside the edge and a thin gold boundary
+//   line on the edge (proper polygons only: no clipping rectangles). TERR_T(polys, side, t, { out, fin, fout }) = in at t (t <= 0: up at frame 0), out at o.out.
+const TERR = (polys, side) => { const col = side === "allies" ? "#2c57b7" : "#bc2528", d = HATCH_LAYER(polys, col, 3.4, 12, 0.95), sv = d.querySelector("svg"), NS = "http://www.w3.org/2000/svg", E = [];
+  (Array.isArray(polys[0][0]) ? polys : [polys]).forEach((pl, i) => { const pts = pl.map((q) => q.join(",")).join(" "), id = `${sv.querySelector("pattern").id}c${i}`;
+    const cp = document.createElementNS(NS, "clipPath"), cq = document.createElementNS(NS, "polygon"); cp.setAttribute("id", id); cq.setAttribute("points", pts); cp.appendChild(cq); sv.querySelector("defs").appendChild(cp);
+    [[col, 9, 0.85, `url(#${id})`], ["#ecc762", 2.2, 0.95, null]].forEach(([c, w, op, clip]) => { const e = document.createElementNS(NS, "polygon"); e.setAttribute("points", pts);
+      Object.entries({ fill: "none", stroke: c, "stroke-linejoin": "round", opacity: op, "stroke-width": w }).forEach(([k, v]) => e.setAttribute(k, v)); if (clip) e.setAttribute("clip-path", clip);
+      e.dataset.w = w; sv.appendChild(e); E.push(e); }); });
+  onCam((s) => E.forEach((e) => e.setAttribute("stroke-width", (e.dataset.w / s).toFixed(3)))); return d; };
+const TERR_T = (polys, side, t, o = {}) => { const d = TERR(polys, side); if (t <= 0) gsap.set(d, { autoAlpha: 1 }); else tl.to(d, { autoAlpha: 1, duration: o.fin ?? 0.5, ease: "sine.inOut" }, t);
+  if (o.out != null) tl.to(d, { autoAlpha: 0, duration: o.fout ?? 0.8, ease: "sine.inOut" }, o.out); return d; };
 BW.dateNow("1876");
 BW.date("28 FEBRUARY 1877", T_28 + 0.1); SFX("tick", T_28 + 0.2);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the Black Hills: red hatching from frame 0; "took the Black Hills": it turns blue (FORM 1, slow) and stays
-const HR = HATCH(BHP, "british", 0, { hold: 99 });
-tl.getTweensOf(HR).forEach((tw) => tw.kill()); gsap.set(HR, { autoAlpha: 1 }); tl.to(HR, { autoAlpha: 0, duration: 1.8, ease: "sine.inOut" }, T_TOOK + 0.2);
-const HB = HATCH(BHP, "allies", T_TOOK, { hold: 99 });
-tl.getTweensOf(HB).forEach((tw) => tw.kill()); tl.fromTo(HB, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.8, ease: "sine.inOut", immediateRender: false }, T_TOOK);
+const HR = TERR_T(BHP, "british", 0, { out: T_TOOK + 0.2, fout: 1.8 });
+const HB = TERR_T(BHP, "allies", T_TOOK, { fin: 1.8 });
 SFX("hit", T_TOOK + 0.1);
 PLACE_LABEL("Black Hills", BHC, T_BH + 0.05, { size: 32, dy: -14 });
 // "Congress passed an act": the wax seal
@@ -62,7 +79,7 @@ SEAL("1877", "ACT OF CONGRESS", "left:1250px;top:250px;", T_ACT + 0.02, T_7M - 0
 { const C = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:68px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">MORE THAN 7,000,000 ACRES</div>`, "", 860, T_7M + 0.05, T_HUNT - 0.1);
   C.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; }
 // "along with the hunting grounds the treaty had left open": the camera widens west; a red wash over them, then it fades away
-{ const W = HATCH_LAYER(UNC, "#bc2528", 2, 9, 0.5); tl.to(W, { autoAlpha: 1, duration: 0.6 }, T_HUNT + 0.05); tl.to(W, { autoAlpha: 0, duration: 1.6, ease: "sine.inOut" }, T_OPEN + 0.4); }
+TERR_T(UNC, "british", T_HUNT + 0.05, { fin: 0.6, out: T_OPEN + 0.4, fout: 1.6 });
 // "Eight months after one of the greatest Native victories of the Plains wars": the caption
 B.caption("EIGHT MONTHS", T_8M + 0.05, T_LAND - 0.2);
 // "the land the Lakota had fought for belonged, on paper, to the United States": the light on the hills; a parchment sheen over them; ON PAPER

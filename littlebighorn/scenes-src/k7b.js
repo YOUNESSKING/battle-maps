@@ -16,7 +16,7 @@
 const P = "ch7-4";
 const T_19 = at(P, "nineteenth of July"), T_SB = at(P, "Sitting Bull rode into"), T_FB = at(P, "Fort Buford"), T_DT = at(P, "Dakota Territory"),
   T_LAST = at(P, "the last of his people"), T_187 = at(P, "one hundred and eighty-seven"), T_HUN = at(P, "hungry and in rags"), T_NEXT = at(P, "The next morning"),
-  T_RIF = at(P, "hand his rifle"), T_CO = at(P, "commanding officer"), T_WISH = at(P, "I wish it to be remembered"), T_BOY = at(P, "This boy has given it"),
+  T_RIF = at(P, "hand his rifle"), T_CO = at(P, "commanding officer"), T_WISH = at(P, "I wish it to be remembered") + 1.15, T_BOY = at(P, "This boy has given it") + 1.0,   // r1 critic B: the char estimate ran 1.2 s early (measured "I wish" film 1218.6)
   T_LIV = at(P, "make a living");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
