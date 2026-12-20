@@ -1,57 +1,78 @@
-"""Little Bighorn thumbnail A (MAIN) = the In The Margins merge (research/study/11_competitors... section 6; owner choice OWNER_DECISIONS 0):
-OUR painted Style W map of the real valley (assets/lbwide_m.jpg + relief from lbwide_hd_lift.jpg + river mask), graded to night tones;
-ONE red hand-drawn wobbly route line with a glowing dot (the village's trail after the battle, south up the valley then east toward the Black Hills: symbolic);
-a few small blue cavalry blocks (Reno Hill / Custer ridge) + red blocks (the village warriors) in our film's unit style;
-the REAL D. F. Barry c.1883 photograph of Sitting Bull (public domain), rembg cut (tools/make_thumb_cut_lb.py; the two pale feathers above his head are left out with the backdrop), warm sepia tone only,
-on a SOLID RED circle, head breaking out of the top; bottom-left 2+1 caption (Anton): THEY WON / THEN LOST IT ALL / WHAT HISTORY LEFT OUT · 1876-1980.
+"""Little Bighorn thumbnail A (MAIN) = the In The Margins merge, round 2 (critic r1: less Margins copy, more OUR look).
+OUR warm painted Style W map of the real valley (assets/lbwide_m.jpg + lbwide_hd_lift relief + carved river from lbwide_m_water.png), darkened but warm;
+big unit blocks in our film's style (blue cavalry on the east bluffs + Reno Hill, red along the village on the west bank) with soft drop shadows;
+ONE red hand-drawn wobbly route (~10 px) with a glowing dot, ending on a dark pine dome + carved "BLACK HILLS" label (symbolic destination);
+the REAL D. F. Barry c.1883 photograph of Sitting Bull (public domain; rembg cut, tools/make_thumb_cut_lb.py; tone only) on a deep red circle with a thin cream rim,
+head breaking out of the top; caption THEY WON / THEN LOST IT ALL / WHAT HISTORY LEFT OUT · 1876-1980 on cream strips with our gold hairline (date-plate brand mark).
 usage (from littlebighorn/): python3 tools/make_thumb_margins_lb.py  -> youtube/thumb_A.jpg"""
 import math, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageChops
-W, H = 1280, 720; AN = "tools/Anton-Regular.ttf"
-SERB = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
+W, H = 1280, 720; AN = "tools/Anton-Regular.ttf"; CIN = "../research/style_tests/roads_towns/towns/fonts/cinzel-latin-600-normal.ttf"
 rng = np.random.default_rng(27)
-# ---------------- background: our painted map, night grade ----------------
-X0, Y0, CW = 2050, 760, 1600          # crop of the 5760x3240 map (full-res px); battle ridge ~ (2366, 914)
-CH = CW * H // W
-sc = W / CW
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+# ---------------- background: our painted map, warm but darkened ----------------
+X0, Y0, CW = 2090, 775, 1300; CH = CW * H // W; sc = W / CW
 def m2t(x, y): return ((x - X0) * sc, (y - Y0) * sc)
 paint = Image.open("assets/lbwide_m.jpg").convert("RGB").crop((X0, Y0, X0 + CW, Y0 + CH)).resize((W, H), Image.LANCZOS)
 rel = Image.open("assets/lbwide_hd_lift.jpg").convert("L").crop((X0, Y0, X0 + CW, Y0 + CH)).resize((W, H), Image.LANCZOS)
-wat = Image.open("assets/lbwide_m_water.png").split()[3].crop((X0 // 2, Y0 // 2, (X0 + CW) // 2, (Y0 + CH) // 2)).resize((W, H), Image.LANCZOS)
+watA = Image.open("assets/lbwide_m_water.png").split()[3]
+wat = watA.crop((X0 // 2, Y0 // 2, (X0 + CW) // 2, (Y0 + CH) // 2)).resize((W, H), Image.LANCZOS)
 p = np.array(paint).astype(np.float32) / 255; r = np.array(rel).astype(np.float32) / 255; wm = np.array(wat).astype(np.float32) / 255
-lum = p @ np.array([0.3, 0.55, 0.15], np.float32)
 r = (r - r.mean()) / (r.std() + 1e-6)
-night = np.array([0.20, 0.27, 0.30], np.float32)                      # cool dark slate-teal night
-base = lum[..., None] * night * 1.9
-base = base * (1 + 0.16 * r[..., None])                               # faint relief
-base = base * (0.75 + 0.25 * (p / (p.mean(axis=(0, 1)) + 1e-6)).mean(axis=2, keepdims=True))   # keep the painted texture (woods darker)
-wm_s = cv2.GaussianBlur(wm, (0, 0), 0.8)
-river = np.array([0.42, 0.58, 0.68], np.float32)
-base = base * (1 - wm_s[..., None] * 0.9) + river * wm_s[..., None] * 0.9
-glow = cv2.GaussianBlur(wm, (0, 0), 6)[..., None]; base = base + glow * np.array([0.05, 0.09, 0.12], np.float32)
-yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-vig = 1 - 0.55 * np.clip(((xx - 420) / 900) ** 2 + ((yy - 260) / 560) ** 2, 0, 1)
-base = base * vig[..., None]
+base = p * np.array([1.02, 0.92, 0.70], np.float32) * 0.62                # warm (olive -> ochre), darkened
+base = base * (1 + 0.20 * r[..., None])                                   # painted relief, a little stronger
+wm_s = cv2.GaussianBlur(wm, (0, 0), 0.9)
+bank = cv2.GaussianBlur(wm, (0, 0), 3.0)[..., None]; base = base * (1 - 0.35 * np.clip(bank * 2.2, 0, 1))   # carved dark banks
+base = base * (1 - wm_s[..., None]) + np.array([0.30, 0.47, 0.56], np.float32) * wm_s[..., None]
+vig = 1 - 0.60 * np.clip(((xx - 380) / 820) ** 2 + ((yy - 240) / 520) ** 2, 0, 1); base = base * vig[..., None]
 im = Image.fromarray(np.clip(base * 255, 0, 255).astype(np.uint8)).convert("RGBA")
-# ---------------- unit blocks (our film's style: flat box, dark outline, light top edge, cavalry slash) ----------------
+# river centre line (full-res map px) for placing the blocks
+wfull = np.array(watA)
+def rx(y):
+    row = np.nonzero(wfull[int(y // 2), 1050:1350] > 128)[0]
+    return (row.mean() + 1050) * 2 if len(row) else None
+# ---------------- unit blocks: our style, big, aligned to the river, soft shadows ----------------
 def block(im, c, col, w, h, ang=0, cav=False):
-    S = 4; B = int(max(w, h) * 2.2); lay = Image.new("RGBA", (B * S, B * S), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); cx = cy = B * S / 2
+    S = 4; B = int(max(w, h) * 1.8); lay = Image.new("RGBA", (B * S, B * S), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); cx = cy = B * S / 2
     x0, y0, x1, y1 = cx - w * S / 2, cy - h * S / 2, cx + w * S / 2, cy + h * S / 2
-    d.rectangle([x0, y0, x1, y1], fill=col + (255,), outline=(14, 10, 8, 255), width=2 * S)
-    d.line([x0 + 2 * S, y0 + 2 * S, x1 - 2 * S, y0 + 2 * S], fill=tuple(min(255, v + 70) for v in col) + (255,), width=S)
-    if cav: d.line([x0 + 2 * S, y1 - 2 * S, x1 - 2 * S, y0 + 2 * S], fill=(240, 236, 226, 255), width=int(1.6 * S))
+    d.rectangle([x0, y0, x1, y1], fill=col + (255,), outline=(16, 10, 8, 255), width=int(2.5 * S))
+    d.line([x0 + 3 * S, y0 + 3.5 * S, x1 - 3 * S, y0 + 3.5 * S], fill=tuple(min(255, v + 60) for v in col) + (255,), width=int(1.5 * S))
+    if cav: d.line([x0 + 3 * S, y1 - 3 * S, x1 - 3 * S, y0 + 3 * S], fill=(244, 238, 226, 255), width=int(2.6 * S))
     lay = lay.rotate(ang, resample=Image.BICUBIC).resize((B, B), Image.LANCZOS)
-    sh = Image.new("RGBA", lay.size, (0, 0, 0, 0)); sh.putalpha(lay.split()[3].point(lambda v: int(v * 0.7)))
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(2.5)), (int(c[0] - B / 2 + 3), int(c[1] - B / 2 + 4)))
+    sh = Image.new("RGBA", lay.size, (0, 0, 0, 0)); sh.putalpha(lay.split()[3].point(lambda v: int(v * 0.6)))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4)), (int(c[0] - B / 2 + 5), int(c[1] - B / 2 + 6)))
     im.alpha_composite(lay, (int(c[0] - B / 2), int(c[1] - B / 2))); return im
-BLUE, RED = (52, 96, 196), (200, 38, 34)
-ridge = m2t(2372, 905); reno = m2t(2420, 1022); vill = m2t(2312, 985)
-for dx, dy, a in [(-14, -10, -60), (0, 4, -60), (13, 18, -60), (24, 34, -62)]: im = block(im, (ridge[0] + dx, ridge[1] + dy), BLUE, 26, 15, a, True)   # Custer's companies on the ridge
-for dx, dy, a in [(-12, -4, 10), (12, 4, 10)]: im = block(im, (reno[0] + dx, reno[1] + dy), BLUE, 26, 15, a, True)                               # Reno Hill
-for dx, dy, a in [(-26, -22, 75), (-12, 10, 70), (-30, 30, 80), (4, -40, 60), (12, -12, 65), (-6, 50, 80), (22, 22, 70)]: im = block(im, (vill[0] + dx, vill[1] + dy), RED, 26, 15, a)
-# ---------------- ONE red hand-drawn route with a glowing dot ----------------
-route = [vill, (vill[0] + 18, vill[1] + 70), (vill[0] + 42, vill[1] + 150), (vill[0] + 110, vill[1] + 205), (vill[0] + 220, vill[1] + 215),
-         (vill[0] + 330, vill[1] + 185), (vill[0] + 420, vill[1] + 150), (vill[0] + 490, vill[1] + 135)]
+BLUE, RED = (54, 100, 204), (204, 40, 34)
+_ys = np.arange(800, 1110, 10); _xs = np.array([rx(y) for y in _ys], float); _k = np.polyfit(_ys, _xs, 1)   # straight fit of the river's course
+RANG = math.degrees(math.atan2(1.0, _k[0]))                                # river direction in image space (deg from +x, y down)
+def along(y, off):
+    x = np.polyval(_k, y); nx, ny = math.cos(math.radians(RANG + 90)), math.sin(math.radians(RANG + 90))   # unit normal (points west/left)
+    return m2t(x - off * nx, y - off * ny), -RANG
+for y in [860, 915, 970, 1025]:                                      # the village, strung along the west bank
+    c, a = along(y, -70); im = block(im, c, RED, 50, 27, a)
+for y in [880, 935, 990]:                                                  # Custer's battalion on the east bluffs
+    c, a = along(y, 95); im = block(im, c, BLUE, 50, 27, a, True)
+for y in [1080]:                                                            # Reno Hill
+    c, a = along(y, 105); im = block(im, c, BLUE, 50, 27, a, True)
+# ---------------- Black Hills: small dark pine dome + carved label (route destination) ----------------
+DX, DY, DW, DH = 610, 210, 190, 104                                         # dome centre-bottom, width, height
+S = 3; dl = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0)); dd = ImageDraw.Draw(dl)
+us = np.linspace(-1, 1, 160); prof = np.sqrt(np.clip(1 - us ** 2, 0, 1)) ** 1.25 * (1 + 0.07 * np.sin(us * 9))
+poly = [((DX + u * DW / 2) * S, (DY - pf * DH) * S) for u, pf in zip(us, prof)]
+dd.polygon(poly + [((DX + DW / 2) * S, DY * S), ((DX - DW / 2) * S, DY * S)], fill=(14, 24, 16, 255))
+for _ in range(260):
+    u = rng.uniform(-0.97, 0.97); t = np.interp(u, us, prof); y = DY - rng.uniform(0, t) * DH; x = DX + u * DW / 2; h_ = rng.uniform(9, 15)
+    lv = rng.uniform(0.6, 1); dd.polygon([((x - h_ * 0.35) * S, y * S), (x * S, (y - h_) * S), ((x + h_ * 0.35) * S, y * S)], fill=(int(16 * lv), int(38 * lv), int(24 * lv), 255))
+    dd.polygon([(x * S, (y - h_) * S), ((x + h_ * 0.35) * S, y * S), ((x + h_ * 0.05) * S, y * S)], fill=(int(46 * lv), int(70 * lv), int(44 * lv), 255))
+dl = dl.resize((W, H), Image.LANCZOS)
+sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sh.paste(Image.new("RGBA", (W, H), (0, 0, 0, 170)), (5, 7), dl.split()[3]); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(6))); im = Image.alpha_composite(im, dl)
+def carved(im, xy, text, size, fill=(244, 228, 186)):
+    f = ImageFont.truetype(CIN, size); g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).text(xy, text, font=f, fill=(0, 0, 0, 255), anchor="mt", stroke_width=4, stroke_fill=(0, 0, 0, 255))
+    im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(4))); ImageDraw.Draw(im).text(xy, text, font=f, fill=fill + (255,), anchor="mt", stroke_width=1, stroke_fill=(60, 36, 12)); return im
+im = carved(im, (DX, DY - DH - 52), "BLACK HILLS", 36)
+# ---------------- ONE red hand-drawn route, glowing dot -> Black Hills ----------------
+v0 = along(970, -70)[0]
+route = [v0, (v0[0] + 34, v0[1] + 62), (v0[0] + 120, v0[1] + 96), (v0[0] + 225, v0[1] + 82), (v0[0] + 300, v0[1] + 30), (DX - 120, DY + 30), (DX - DW / 2 - 4, DY - 10)]
 def catmull(P, n=40):
     P = [P[0]] + P + [P[-1]]; out = []
     for i in range(1, len(P) - 2):
@@ -60,75 +81,68 @@ def catmull(P, n=40):
             out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
     out.append(np.array(P[-2], float)); return np.array(out)
 pts = catmull(route); L = len(pts)
-wob = np.cumsum(rng.normal(0, 0.55, (L, 2)), axis=0); wob -= np.linspace(0, 1, L)[:, None] * wob[-1]; wob = cv2.GaussianBlur(wob.astype(np.float32), (1, 0), 6).reshape(L, 2) if False else wob
-k = np.ones(15) / 15; wob = np.stack([np.convolve(wob[:, 0], k, "same"), np.convolve(wob[:, 1], k, "same")], 1); pts = pts + wob * 0.9
+wob = np.cumsum(rng.normal(0, 1.1, (L, 2)), axis=0); wob -= np.linspace(0, 1, L)[:, None] * wob[-1]
+k = np.ones(9) / 9; wob = np.stack([np.convolve(wob[:, 0], k, "same"), np.convolve(wob[:, 1], k, "same")], 1); wob[:8] *= np.linspace(0, 1, 8)[:, None]; wob[-8:] *= np.linspace(1, 0, 8)[:, None]
+pts = pts + wob * 1.3
 S = 3; lay = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-seq = [tuple(q * S) for q in pts[:-6]]
+seq = [tuple(q * S) for q in pts[:-8]]
 for i in range(len(seq) - 1):
-    wdt = int(S * (8.0 + 1.2 * math.sin(i * 0.21) + 0.8 * rng.random()))
-    d.line([seq[i], seq[i + 1]], fill=(226, 30, 26, 255), width=wdt); d.ellipse([seq[i][0] - wdt / 2, seq[i][1] - wdt / 2, seq[i][0] + wdt / 2, seq[i][1] + wdt / 2], fill=(226, 30, 26, 255))
-ex, ey = pts[-1]; bx, by = pts[-14]; ang = math.atan2(ey - by, ex - bx); hl, hw = 30, 17
-head = [(ex + math.cos(ang) * 6, ey + math.sin(ang) * 6), (bx + math.cos(ang + 2.2) * 2 + (ex - bx) * 0.0 - math.cos(ang) * 0 + math.cos(ang + math.pi / 2) * hw - math.cos(ang) * (hl - math.hypot(ex - bx, ey - by)), 0)]
-tip = (ex + math.cos(ang) * 8, ey + math.sin(ang) * 8); back = (ex - math.cos(ang) * hl, ey - math.sin(ang) * hl)
-head = [tip, (back[0] + math.cos(ang + math.pi / 2) * hw, back[1] + math.sin(ang + math.pi / 2) * hw), (ex - math.cos(ang) * hl * 0.62, ey - math.sin(ang) * hl * 0.62),
+    wdt = S * (9.5 + 1.6 * math.sin(i * 0.17) + 1.2 * rng.random())
+    d.line([seq[i], seq[i + 1]], fill=(228, 32, 26, 255), width=int(wdt)); d.ellipse([seq[i][0] - wdt / 2, seq[i][1] - wdt / 2, seq[i][0] + wdt / 2, seq[i][1] + wdt / 2], fill=(228, 32, 26, 255))
+ex, ey = pts[-1]; bx, by = pts[-12]; ang = math.atan2(ey - by, ex - bx); hl, hw = 34, 20
+back = (ex - math.cos(ang) * hl, ey - math.sin(ang) * hl)
+head = [(ex, ey), (back[0] + math.cos(ang + math.pi / 2) * hw, back[1] + math.sin(ang + math.pi / 2) * hw), (ex - math.cos(ang) * hl * 0.6, ey - math.sin(ang) * hl * 0.6),
         (back[0] - math.cos(ang + math.pi / 2) * hw, back[1] - math.sin(ang + math.pi / 2) * hw)]
-d.polygon([(x * S, y * S) for x, y in head], fill=(226, 30, 26, 255))
-lay = lay.resize((W, H), Image.LANCZOS)
-a_ = lay.split()[3]
-sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sh.paste(Image.new("RGBA", (W, H), (0, 0, 0, 170)), (3, 5), a_); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(4)))
-gl = Image.new("RGBA", (W, H), (255, 60, 40, 0)); gl.putalpha(a_.filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * 0.55))); im = Image.alpha_composite(im, gl)
+d.polygon([(x * S, y * S) for x, y in head], fill=(228, 32, 26, 255))
+lay = lay.resize((W, H), Image.LANCZOS); a_ = lay.split()[3]
+sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sh.paste(Image.new("RGBA", (W, H), (0, 0, 0, 180)), (4, 6), a_); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(4)))
+gl = Image.new("RGBA", (W, H), (255, 70, 40, 0)); gl.putalpha(a_.filter(ImageFilter.GaussianBlur(10)).point(lambda v: int(v * 0.5))); im = Image.alpha_composite(im, gl)
 im = Image.alpha_composite(im, lay)
 gx, gy = pts[0]
-for rr, al in [(34, 40), (22, 80), (13, 160)]:
-    g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([gx - rr, gy - rr, gx + rr, gy + rr], fill=(255, 120, 80, al)); im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(rr * 0.5)))
-d = ImageDraw.Draw(im); d.ellipse([gx - 8, gy - 8, gx + 8, gy + 8], fill=(255, 236, 220, 255), outline=(226, 30, 26, 255), width=3)
-# small place labels (white serif caps on the dark map)
-def label(im, xy, text, size, anchor="la", fill=(240, 232, 214)):
-    f = ImageFont.truetype(SERB, size); g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).text(xy, text, font=f, fill=(0, 0, 0, 230), anchor=anchor)
-    im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(3))); ImageDraw.Draw(im).text(xy, text, font=f, fill=fill + (255,), anchor=anchor); return im
-im = label(im, (ridge[0] + 40, ridge[1] - 34), "LITTLE BIGHORN", 24)
-# ---------------- portrait on a solid red circle, head breaking out of the top ----------------
-CX, CY, CR = 995, 505, 272
+for rr, al in [(38, 50), (24, 90), (14, 170)]:
+    g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([gx - rr, gy - rr, gx + rr, gy + rr], fill=(255, 130, 80, al)); im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(rr * 0.5)))
+ImageDraw.Draw(im).ellipse([gx - 10, gy - 10, gx + 10, gy + 10], fill=(255, 238, 222, 255), outline=(228, 32, 26, 255), width=4)
+# ---------------- portrait on a deep red circle (bleeds off right + bottom), head breaking out ----------------
+CX, CY, CR = 1000, 548, 305
+shc = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(shc).ellipse([CX - CR - 4, CY - CR + 10, CX + CR, CY + CR + 10], fill=(0, 0, 0, 210)); im = Image.alpha_composite(im, shc.filter(ImageFilter.GaussianBlur(18)))
 circ = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cd = ImageDraw.Draw(circ)
-shc = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(shc).ellipse([CX - CR + 6, CY - CR + 12, CX + CR + 6, CY + CR + 12], fill=(0, 0, 0, 200)); im = Image.alpha_composite(im, shc.filter(ImageFilter.GaussianBlur(16)))
-cd.ellipse([CX - CR, CY - CR, CX + CR, CY + CR], fill=(196, 26, 24, 255)); im = Image.alpha_composite(im, circ)
+cd.ellipse([CX - CR - 5, CY - CR - 5, CX + CR + 5, CY + CR + 5], fill=(238, 226, 200, 255))   # thin cream rim
+cd.ellipse([CX - CR, CY - CR, CX + CR, CY + CR], fill=(168, 16, 20, 255)); im = Image.alpha_composite(im, circ)
+cg = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(cg).ellipse([CX - CR * 0.7, CY - CR * 0.75, CX + CR * 0.5, CY + CR * 0.2], fill=(220, 40, 34, 120)); im = Image.alpha_composite(im, cg.filter(ImageFilter.GaussianBlur(60)))   # subtle lift behind the head
 cut = Image.open("youtube/thumb/sb_barry_cut.png").convert("RGBA")
-FT, FB, FXc = 905, 1395, 1085          # source: hairline ~905, chin ~1395, face centre x ~1085 (2176x3000 photo)
-FACE = 272                              # hairline-to-chin height in the thumbnail (~38% of 720; with hair ~45%)
-s_ = FACE / (FB - FT); cut = cut.resize((int(cut.width * s_), int(cut.height * s_)), Image.LANCZOS)
-rgb = np.array(cut.convert("RGB")).astype(np.float32) / 255; al = np.array(cut.split()[3])
-g_ = rgb @ np.array([0.3, 0.59, 0.11], np.float32); g_ = np.clip((g_ - 0.04) * 1.12, 0, 1) ** 0.95
-sep = np.stack([g_ * 1.06 + 0.03, g_ * 0.90 + 0.015, g_ * 0.70], -1)  # warm sepia (tone only, features unchanged)
+FT, FB, FXc = 905, 1395, 1085; FACE = 305; s_ = FACE / (FB - FT)            # hairline-to-chin 305 px = 42 % of 720
+cut = cut.resize((int(cut.width * s_), int(cut.height * s_)), Image.LANCZOS)
+al = np.array(cut.split()[3]); al = cv2.erode(al, np.ones((3, 3), np.uint8))   # trim the pale matte line on the hair edge
+rgb = np.array(cut.convert("RGB")).astype(np.float32) / 255
+g_ = rgb @ np.array([0.3, 0.59, 0.11], np.float32)
+g_ = np.clip((g_ - 0.06) * 1.22, 0, 1); g_ = 0.5 + (g_ - 0.5) * 1.08; g_ = np.clip(g_, 0, 1) ** 0.92      # lifted contrast so the face pops on red
+sep = np.stack([g_ * 1.07 + 0.035, g_ * 0.91 + 0.018, g_ * 0.70], -1)
 cut = Image.fromarray(np.clip(sep * 255, 0, 255).astype(np.uint8)).convert("RGBA"); cut.putalpha(Image.fromarray(al))
-cut = ImageEnhance.Contrast(cut).enhance(1.10)
-px0 = int(CX - FXc * s_); py0 = int(212 - FT * s_)                  # hairline at y~212, circle top at 233: the head breaks out of the circle
-lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); lay.alpha_composite(cut, (px0, py0)) if px0 >= 0 else None
-if px0 < 0 or py0 < 0:
-    big = Image.new("RGBA", (W + 4000, H + 4000), (0, 0, 0, 0)); big.alpha_composite(cut, (px0 + 2000, py0 + 2000)); lay = big.crop((2000, 2000, 2000 + W, 2000 + H))
-mk = Image.new("L", (W, H), 0); md = ImageDraw.Draw(mk); md.ellipse([CX - CR, CY - CR, CX + CR, CY + CR], fill=255); md.rectangle([CX - 200, 0, CX + 200, CY - 60], fill=255)
-mk = mk.filter(ImageFilter.GaussianBlur(0.8))
-fade = Image.fromarray((np.clip((yy - 40) / 150.0, 0, 1) * 0.75 + 0.25).clip(0, 1).__mul__(255).astype(np.uint8)) if False else Image.fromarray((np.clip((yy - 115) / 100.0, 0, 1) ** 1.3 * 255).astype(np.uint8))
-mk = ImageChops.multiply(mk, fade)   # feathers fade into the night sky toward the top edge (no hard clipped block)
-lay.putalpha(ImageChops.multiply(lay.split()[3], mk))
-shp = Image.new("RGBA", (W, H), (0, 0, 0, 0)); shp.paste(Image.new("RGBA", (W, H), (40, 0, 0, 160)), (-8, 8), lay.split()[3]); im = Image.alpha_composite(im, shp.filter(ImageFilter.GaussianBlur(10)))
-im = Image.alpha_composite(im, lay)
-# ---------------- caption: 2 cream strips + small black line ----------------
-def strip_line(im, x, y, parts, size, pad=(16, 6), bg=(244, 236, 216)):
+px0 = int(CX - FXc * s_); py0 = int(186 - FT * s_)                         # hairline y~186, circle top y 243
+big = Image.new("RGBA", (W + 4000, H + 4000), (0, 0, 0, 0)); big.alpha_composite(cut, (px0 + 2000, py0 + 2000)); lay = big.crop((2000, 2000, 2000 + W, 2000 + H))
+mk = Image.new("L", (W, H), 0); md = ImageDraw.Draw(mk); md.ellipse([CX - CR, CY - CR, CX + CR, CY + CR], fill=255); md.rectangle([CX - 230, 0, CX + 230, CY - 40], fill=255)
+lay.putalpha(ImageChops.multiply(lay.split()[3], mk.filter(ImageFilter.GaussianBlur(0.8))))
+a2 = lay.split()[3]; rim = Image.new("RGBA", (W, H), (255, 214, 150, 0)); rim.putalpha(ImageChops.subtract(a2, a2.filter(ImageFilter.MinFilter(5))).point(lambda v: int(v * 0.45)))
+shp = Image.new("RGBA", (W, H), (0, 0, 0, 0)); shp.paste(Image.new("RGBA", (W, H), (30, 0, 0, 170)), (-9, 9), a2); im = Image.alpha_composite(im, shp.filter(ImageFilter.GaussianBlur(10)))
+im = Image.alpha_composite(im, lay); im = Image.alpha_composite(im, rim)
+# ---------------- caption: cream strips with our gold hairline + black line 3 ----------------
+GOLD = (196, 152, 64)
+def strip_line(im, x, y, parts, size, pad=(16, 7), bg=(244, 236, 216)):
     f = ImageFont.truetype(AN, size); d = ImageDraw.Draw(im)
-    tw = sum(d.textlength(t, font=f) for t, _ in parts); asc, desc = f.getmetrics(); bb = f.getbbox("THENLOSTITALLWY")
-    hgt = bb[3] - bb[1]; x1 = x + tw + 2 * pad[0]; y1 = y + hgt + 2 * pad[1]
-    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle([x + 5, y + 7, x1 + 5, y1 + 7], fill=(0, 0, 0, 170)); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(5)))
-    d = ImageDraw.Draw(im); d.rectangle([x, y, x1, y1], fill=bg + (255,))
+    tw = sum(d.textlength(t, font=f) for t, _ in parts); bb = f.getbbox("THENLOSTITALLWY"); hgt = bb[3] - bb[1]; x1 = x + tw + 2 * pad[0]; y1 = y + hgt + 2 * pad[1]
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle([x + 5, y + 7, x1 + 5, y1 + 7], fill=(0, 0, 0, 180)); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(5)))
+    d = ImageDraw.Draw(im); d.rectangle([x, y, x1, y1], fill=bg + (255,)); d.rectangle([x + 4, y + 4, x1 - 4, y1 - 4], outline=GOLD + (255,), width=2)
     cx = x + pad[0]
     for t, col in parts: d.text((cx, y + pad[1] - bb[1]), t, font=f, fill=col + (255,)); cx += d.textlength(t, font=f)
     return im, (x, y, x1, y1)
-INK, CRED = (18, 14, 12), (200, 22, 20)
-im, b1 = strip_line(im, 34, 402, [("THEY WON", INK)], 118)
-im, b2 = strip_line(im, 34, b1[3] + 10, [("THEN ", INK), ("LOST IT ALL", CRED)], 96)
-f3 = ImageFont.truetype(AN, 34); d = ImageDraw.Draw(im); t3 = "WHAT HISTORY LEFT OUT · 1876-1980"; w3 = d.textlength(t3, font=f3); bb3 = f3.getbbox(t3)
-y3 = b2[3] + 10; d.rectangle([34, y3, 34 + w3 + 28, y3 + (bb3[3] - bb3[1]) + 16], fill=(10, 8, 8, 255)); d.text((48, y3 + 8 - bb3[1]), t3, font=f3, fill=(246, 242, 232, 255))
-print("caption boxes", b1, b2, (34, y3, 34 + w3 + 28, y3 + (bb3[3] - bb3[1]) + 16))
-# film grain
-gr = (rng.normal(0, 5, (H, W, 1))).astype(np.float32); a = np.array(im.convert("RGB")).astype(np.float32) + gr
-out = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
-out.save("youtube/thumb_A.jpg", quality=93); out.resize((168, 94), Image.LANCZOS).save("youtube/thumb/A_168.png"); out.resize((360, 202), Image.LANCZOS).save("youtube/thumb/A_360.png")
+INK, CRED = (18, 14, 12), (196, 20, 18)
+im, b1 = strip_line(im, 34, 412, [("THEY WON", INK)], 116)
+im, b2 = strip_line(im, 34, b1[3] + 9, [("THEN ", INK), ("LOST IT ALL", CRED)], 94)
+t3 = "WHAT HISTORY LEFT OUT · 1876-1980"; f3 = ImageFont.truetype(AN, 37); d = ImageDraw.Draw(im)
+target = b2[2] - b2[0] - 28; ws = [d.textlength(c, font=f3) for c in t3]; trk = max(0, (target - sum(ws)) / (len(t3) - 1)); bb3 = f3.getbbox(t3)
+y3 = b2[3] + 9; y3b = y3 + (bb3[3] - bb3[1]) + 16; d.rectangle([34, y3, b2[2], y3b], fill=(12, 9, 8, 255)); d.line([34, y3b - 3, b2[2], y3b - 3], fill=GOLD + (255,), width=2)
+x = 48
+for c, w_ in zip(t3, ws): d.text((x, y3 + 8 - bb3[1]), c, font=f3, fill=(246, 242, 232, 255)); x += w_ + trk
+print("caption", b1, b2, (34, y3, b2[2], y3b))
+gr = rng.normal(0, 4.5, (H, W, 1)).astype(np.float32); a = np.array(im.convert("RGB")).astype(np.float32) + gr
+out = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); out.save("youtube/thumb_A.jpg", quality=93)

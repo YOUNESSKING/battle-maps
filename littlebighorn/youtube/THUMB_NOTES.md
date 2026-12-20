@@ -1,4 +1,4 @@
-# Little Bighorn #27 thumbnails: sources, AI disclosure, checks (2026-12-19)
+# Little Bighorn #27 thumbnails: sources, AI disclosure, checks (2026-12-19; round 2 2026-12-20)
 Caption (both, 0c "same words" rule): **THEY WON / THEN LOST IT ALL** (red: LOST IT ALL, the twist); A line 3: **WHAT HISTORY LEFT OUT · 1876-1980** (plain hyphen, as in OWNER_DECISIONS 0).
 Files: `thumb_A.jpg` (MAIN, In The Margins merge), `thumb_B.jpg` (Test & Compare, Grand Maneuver navy), `thumb_sheet.jpg` (A+B, 360x202 and 168x94 feed strips next to generic dark mock tiles, 2x zoom of the 168 px versions).
 
@@ -29,3 +29,10 @@ Files: `thumb_A.jpg` (MAIN, In The Margins merge), `thumb_B.jpg` (Test & Compare
 - The 2 harsh critic agents (0c) have NOT been run (no sub-agent tool here): the caller should run them on `thumb_sheet.jpg`.
 - B's island is a generic forested massif (the real Black Hills dome shape was tried from `hills_hd_lift.jpg` but read worse).
 - A shows Sitting Bull without the feathers he wore in this sitting (cut-out choice, not a change to the photo's subject).
+
+## Round 2 (critics r1: A 7.6/6.9, B 6.5/7.3); r1 files kept as thumb_A_r1.jpg / thumb_B_r1.jpg. Caption words unchanged (owner's choice).
+- A, less In The Margins copy / more our look: background is now our warm painted lbwide map (ochre, darkened, painted relief, carved river with dark banks), not blue-grey relief; unit blocks ~2x longer (50x27 px, i.e. 3-4x area) in clean lines parallel to the fitted river course with soft shadows (4 red on the west bank = the village, 3 blue on the east bluffs = Custer, 1 blue = Reno Hill), no confetti; our gold hairline (date-plate brand mark) on the caption strips and under line 3; line 3 tracked to the line-2 width.
+- A portrait: 1.12x (face 305 px hairline-chin = 42%), hairline ~25 px higher, deeper red circle (168,16,20) with a thin cream rim, bleeding off the right and bottom (no wedge, no map sliver); contrast lifted, matte eroded 1 px, faint warm edge light. Still the real Barry photo, tone only.
+- A route: ~10 px, wobblier, now ends on a small dark pine dome with a carved Cinzel "BLACK HILLS" label (symbolic destination, drawn in code); kept >= 45 px above the caption.
+- B: hierarchy swapped: THEY WON smaller cream Anton, THEN LOST IT ALL full-width Anton with LOST IT ALL bright red + dark outline (reads at 168 px); seal/arrow/island 1.3x; arrow now cool blue (not gold); island greyed and cold with a small "1877" wax seal (the 1877 Act), no warm halo; BLACK HILLS label bottom ~y 598.
+- Still open: critic 2's idea to make line 1 "THEY BEAT CUSTER" was NOT applied (owner's words kept). The critics have not re-scored round 2.
