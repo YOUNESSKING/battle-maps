@@ -34,7 +34,8 @@ const T_REV = at(Q, "The country wanted revenge"), T_CONG = at(Q, "Congress"), T
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "night" });
 const FAL = [1728, 659], BIS = [1733, 652], LSH = [1129, 815], BH = [1480, 1010];
-camera([[0, 1712, 668, 3.3], [T_DIED - 0.2, 1708, 670, 3.45, "sine.inOut"], [T_YEARS, 1440, 742, 1.5, "power2.inOut"], [T_REV, 1450, 745, 1.48, "sine.inOut"],
+// fix full r2 (critic B 6): no 7.5 s static hold at the fort: a slow push in on Fort Abraham Lincoln from frame 0 (2.25 -> 3.5)
+camera([[0, 1698, 677, 2.25], [T_HOUSE + 0.4, 1707, 671, 2.95, "sine.inOut"], [T_DIED - 0.2, 1710, 669, 3.5, "sine.inOut"], [T_YEARS, 1440, 742, 1.5, "power2.inOut"], [T_REV, 1450, 745, 1.48, "sine.inOut"],
   [T_CONG + 0.6, 1480, 740, 1.32, "power2.inOut"], [T_GOV, 1440, 760, 1.32, "sine.inOut"], [T_QUICK + 1.4, 1530, 990, 1.95, "power2.inOut"], [END, 1520, 1000, 2.05, "sine.inOut"]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
@@ -63,8 +64,15 @@ RING(FAL, 30, T_FAL + 0.05, T_DIED);
 PLACE_LABEL("Fort Abraham Lincoln", FAL, T_FAL + 0.1, { size: 26, dy: 34 });
 PLACE_LABEL("Bismarck", BIS, T_BIS + 0.05, { size: 24, dy: -58 });
 // "house to house before dawn": lamp glints at the fort's houses, one after another
-[[-14, -6], [-4, 10], [9, -10], [16, 6], [-18, 12]].forEach(([dx, dy], i) => { const el = pinS(GG.pin(`<div style="width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#fff4c2 0%,#ffc24a 45%,rgba(255,170,40,0) 72%)"></div>`, FAL[0] + dx, FAL[1] + dy, {}));
+[[-14, -6], [-4, 10], [9, -10], [16, 6], [-18, 12]].forEach(([dx, dy], i) => { const el = pinS(GG.pin(`<div style="width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff4c2 0%,#ffc24a 45%,rgba(255,170,40,0) 72%)"></div>`, FAL[0] + dx, FAL[1] + dy, {}));
   gsap.set(el, { autoAlpha: 0 }); tl.to(el, { autoAlpha: 1, duration: 0.25 }, T_HOUSE + 0.15 + i * 0.32); tl.to(el, { autoAlpha: 0, duration: 0.8 }, T_EARLY + 1.4 + i * 0.1); });
+// fix full r2 (critic B 6): "the officers had gone from house to house": two small blue officer marks walk the fort's row, lamp to lamp
+{ const OR = [[[-20, 2], [-14, -6], [-4, 10], [9, -10], [16, 6]], [[22, -2], [16, 6], [9, -10], [-4, 10], [-18, 12]]];
+  OR.forEach((pts, j) => { const p0 = [FAL[0] + pts[0][0], FAL[1] + pts[0][1]];
+    const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#2c57b7;border:2px solid #f3e6c8;box-shadow:0 1px 2px rgba(0,0,0,.65)"></div></div>`, p0[0], p0[1], {}));
+    gsap.set(el, { autoAlpha: 0 }); tl.to(el, { autoAlpha: 1, duration: 0.3 }, T_HOUSE - 0.1 + j * 0.25);
+    pts.slice(1).forEach((q, k) => tl.to(el, { x: q[0] - pts[0][0], y: q[1] - pts[0][1], duration: 0.62, ease: "sine.inOut" }, T_HOUSE + 0.05 + j * 0.25 + k * 0.7));
+    tl.to(el, { autoAlpha: 0, duration: 0.6 }, T_EARLY + 1.2 + j * 0.15); }); }
 LIGHT("morning", T_EARLY + 0.1, 2.4);
 // "Custer's wife, Elizabeth, whom everyone called Libbie": the parchment name tag at the fort
 const LTAG = GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:46px;top:-64px;white-space:nowrap;padding:8px 18px 10px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 10px 20px rgba(0,0,0,.5);transform:rotate(-1.5deg)">

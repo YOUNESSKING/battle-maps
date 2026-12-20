@@ -61,7 +61,8 @@ const RENO_HILL = [1766, 1050];
 {
 const P = "ch1-5";
 const T_210 = at(P, "about two hundred and ten men"), T_CROSS = at(P, "Warriors crossed the river"), T_BELOW = at(P, "from below"), T_NORTH = at(P, "and from the north"),
-  T_TOG = at(P, "Lakota and Cheyenne together"), T_LWM = at(P, "Lame White Man"), T_COME = at(P, "Come. We can"), T_HE = at(P, "He was killed"),
+  T_TOG = at(P, "Lakota and Cheyenne together"), T_LWM = at(P, "Lame White Man"), T_COME = (at(P, "Come. We can"), 16.5),   // fix full r2 (critic B 3): the measured "Come" (film 220.75-220.80 = scene 16.5), not the at() estimate (+0.9 s)
+  T_HE = at(P, "He was killed"),
   T_HOUR = at(P, "In less than an hour"), T_DEAD = at(P, "were dead"), T_LSH = at(P, "Last Stand Hill");
 const V1 = 10.65, V5 = 20.30;   // fix r1 (critic B 2a): only the voice pauses 10.63-11.24 and 20.28-20.86 (voice_owner.wav); no shots under the quote
 const S = 1.6;

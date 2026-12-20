@@ -1,6 +1,6 @@
 // K7C (ch7-6), Battle 27 "After the Little Bighorn", CHAPTER 7 THE MEDICINE LINE: Sitting Bull killed at his cabin (15 Dec 1890); Wounded Knee
 // (29 Dec 1890), two sentences only, restrained; then the turn to the battle over memory. Style W borrow look (LOCK v2 = r22), content only.
-// NO shots, NO gunfire, no smoke preset (BW.gl not called). Fix full r1 (critic A 3): units at both places, the camera keeps moving.
+// NO shots, NO gunfire, no smoke preset (BW.gl not called). Fix full r2 (critic A 13): the police marks in the blue side colour (THE ARMIES). Fix full r1 (critic A 3): units at both places, the camera keeps moving.
 // Build (from littlebighorn/): python3 kit/build_scene.py k7c plains ch7-6 ch7-6 --borrow
 // Map `plains` (z7). Map px (kit/PLACES.md): Standing Rock 1747,747; Sitting Bull's cabin on the Grand River (45.68N 100.85W, LYT, LOW);
 //   Wounded Knee 1590,1124; the Little Bighorn 1129,815. Painted towns (Bismarck 1733,652) kept clear of the marks and labels.
@@ -62,7 +62,7 @@ const SB = MK("#bc2528", [CAB[0] + 9, CAB[1] + 1], T_FARM + 0.3, 16);
 LIGHT("dusk", T_15 + 0.3, 1.6, 0.6);
 // "Indian police came to his cabin at dawn to arrest him": five blue-grey marks ride from the agency to the cabin (no shots)
 const PO = [[-26, -16], [-18, -26], [-6, -28], [6, -26], [14, -18]].map(([dx, dy], i) => { const s = [SR[0] - 4 + i * 4, SR[1] + 10 + (i % 2) * 6], e = [CAB[0] + dx * 0.55 + 4, CAB[1] + dy * 0.55 + 2];
-  const el = MK("#6f86a3", s, T_POL + 0.05 + i * 0.1, 15, false); MV(el, [[(s[0] + e[0]) / 2 + 6, (s[1] + e[1]) / 2], e], T_POL + 0.2 + i * 0.1, T_DAWN + 0.9 - T_POL); el.__e = e; return el; });
+  const el = MK("#2c57b7", s, T_POL + 0.05 + i * 0.1, 15, false); MV(el, [[(s[0] + e[0]) / 2 + 6, (s[1] + e[1]) / 2], e], T_POL + 0.2 + i * 0.1, T_DAWN + 0.9 - T_POL); el.__e = e; return el; });
 BW.legend(T_POL + 0.5, T_KLD - 0.3, [{ name: "Agency police · US Army", sub: "Standing Rock · the 7th Cavalry", color: "#2c57b7" }, { name: "Lakota", sub: "Sitting Bull · Big Foot's band", color: "#bc2528" }]);
 { const TG = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:14px;top:-12px;white-space:nowrap;font-family:Oswald;font-weight:700;font-size:18px;letter-spacing:.12em;color:#f7f3ea;background:#9e1f1a;padding:2px 10px;border:1.5px solid #f3e6c8;box-shadow:0 2px 6px rgba(0,0,0,.5)">SITTING BULL</div></div>`, CAB[0] + 9, CAB[1] + 1, {}));
   gsap.set(TG, { autoAlpha: 0 }); tl.to(TG, { autoAlpha: 1, duration: 0.3 }, T_CAB + 0.1); tl.to(TG, { autoAlpha: 0, duration: 0.6 }, T_KILL + 1.2); }

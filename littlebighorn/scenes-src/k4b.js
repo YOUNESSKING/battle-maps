@@ -138,7 +138,7 @@ BW.date("1876", T_JAN + 0.1); SFX("tick", T_JAN + 0.2);
 Object.keys(BANDS).forEach((id, i) => PULSE(BLK(id), T_PLW + 0.1 + i * 0.07, 1.15));
 // "or be treated as hostile": the red stamp over the bands
 { const ST = scr0(`<div style="font-family:Oswald;font-weight:700;font-size:92px;letter-spacing:.18em;color:#b3221c;border:7px solid #b3221c;padding:2px 30px;transform:rotate(-8deg);background:rgba(240,228,200,.12);text-shadow:0 0 1px #b3221c">HOSTILE</div>`,
-    "left:470px;top:360px;");
+    "left:1240px;top:640px;");   // fix full r2 (critic A 12): on clear ground east of the hills, off the red boxes
   slam(ST, T_HOST + 0.05, { from: 2.0, shake: 3, until: T_FIELD + 0.4 }); }
 // "That order is what sent the Army into the field": columns from the south-west (Crook) and the north-east (Terry, the 7th); thin arrows
 const SW = { a1: [800, 1480], a2: [870, 1530] }, SW1 = { a1: [860, 1230], a2: [930, 1280] };

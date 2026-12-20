@@ -51,9 +51,9 @@ const scr0 = (html, css) => { const el = document.createElement("div"); el.style
 BW.dateNow("6 MAY 1877");
 BW.date("5 SEPTEMBER 1877", T_5 + 0.05); SFX("tick", T_5 + 0.15);
 // ---------------------------------------------------------------------------------------------------------------------------------
-// the painted post (map px round PC; 1 svg unit = 1 map px): a worn pale clearing, the parade ground, maroon roofs with a pale ridge line,
+// the painted post (map px round PC; 1 svg unit = 1 map px): a worn pale clearing, the parade ground, tan/brown roofs with a pale ridge line (fix full r2, critic A 1: no red: red = the Lakota marks only),
 // soft shadows, the flagstaff; the guardhouse roof a shade darker
-{ const BLD = (x, y, w, h, roof = "#7a3029") => { const v = w >= h, r = `<rect x="${x - w / 2 + 1.1}" y="${y - h / 2 + 1.2}" width="${w}" height="${h}" rx=".5" fill="rgba(20,14,8,.42)" filter="url(#pbl)"/>`
+{ const BLD = (x, y, w, h, roof = "#8e7049") => { const v = w >= h, r = `<rect x="${x - w / 2 + 1.1}" y="${y - h / 2 + 1.2}" width="${w}" height="${h}" rx=".5" fill="rgba(20,14,8,.42)" filter="url(#pbl)"/>`
       + `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx=".4" fill="${roof}" stroke="#2a170f" stroke-width=".35"/>`
       + (v ? `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${h / 2}" fill="rgba(0,0,0,.18)"/><line x1="${x - w / 2 + .6}" y1="${y}" x2="${x + w / 2 - .6}" y2="${y}" stroke="#ecd9b4" stroke-width=".7" opacity=".9"/>`
            : `<rect x="${x}" y="${y - h / 2}" width="${w / 2}" height="${h}" fill="rgba(0,0,0,.18)"/><line x1="${x}" y1="${y - h / 2 + .6}" x2="${x}" y2="${y + h / 2 - .6}" stroke="#ecd9b4" stroke-width=".7" opacity=".9"/>`); return r; };
@@ -62,9 +62,9 @@ BW.date("5 SEPTEMBER 1877", T_5 + 0.05); SFX("tick", T_5 + 0.15);
     <ellipse cx="0" cy="2" rx="68" ry="50" fill="#c9b98a" opacity=".55" filter="url(#pcl)"/>
     <rect x="-40" y="-24" width="80" height="47" rx="6" fill="#d9c99c" opacity=".7" filter="url(#ppg)"/>`;
   [-38, -21, 21, 38].forEach((x) => { g += BLD(x, -34, 11, 7); });   // officers' quarters
-  g += BLD(0, -34, 16, 8, "#6c2a24");                                  // headquarters
-  [[-55, -10], [-55, 16], [55, -10], [55, 16]].forEach(([x, y]) => { g += BLD(x, y, 9, 22, "#743028"); });   // barracks
-  g += BLD(-34, 36, 12, 8); g += BLD(-12, 36, 13, 8); g += BLD(7, 36, 14, 9, "#4e2019"); g += BLD(30, 36, 12, 8);   // store, adjutant, guardhouse, bakery
+  g += BLD(0, -34, 16, 8, "#77593a");                                  // headquarters
+  [[-55, -10], [-55, 16], [55, -10], [55, 16]].forEach(([x, y]) => { g += BLD(x, y, 9, 22, "#806446"); });   // barracks
+  g += BLD(-34, 36, 12, 8); g += BLD(-12, 36, 13, 8); g += BLD(7, 36, 14, 9, "#4f3e2c"); g += BLD(30, 36, 12, 8);   // store, adjutant, guardhouse, bakery
   g += `<line x1="0" y1="-18" x2="0" y2="-8" stroke="#2a1a10" stroke-width=".7"/><circle cx="0" cy="-7.6" r="1" fill="#2a1a10"/><path d="M0 -18 L5 -16.6 L0 -15.2 Z" fill="#c9b48a" stroke="#2a1a10" stroke-width=".25"/>`;
   const el = GG.pin(`<svg width="180" height="140" viewBox="-90 -70 180 140" style="display:block;overflow:visible">${g}</svg>`, PC[0], PC[1], {}); gsap.set(el, { autoAlpha: 1 }); }
 // window glows (map px): headquarters, the adjutant's office lamp
