@@ -32,7 +32,7 @@ A = {
          ("had ridden with Custer", P("arch_custer_1865.jpg", "GEORGE A. CUSTER · PHOTOGRAPH, 1865", (0.5, 0.3), (0.5, 0.28)))],
  "ch3-4": [(None, H("headline_centennial.jpg")),
          ("The Army's two top generals", P("arch_centennial_main_building.jpg", "MAIN BUILDING · CENTENNIAL EXPOSITION, PHILADELPHIA, 1876", (0.5, 0.5), move="right")),
-         ("Within days", CARD("quote_slaughter.jpg")),
+         (("Within days", 1.8), CARD("quote_slaughter.jpg")),
          ("Sheridan blamed", P("arch_sheridan.jpg", "LT. GEN. PHILIP SHERIDAN · PHOTOGRAPH, 1860s", (0.5, 0.38), (0.5, 0.4), move="out"))],
  "ch4-2": [(None, P("arch_treaty_1868.jpg", "TREATY OF FORT LARAMIE, 1868 · NATIONAL ARCHIVES", (0.5, 0.35))),
          ("Remember that number", CARD("quote_treaty12.jpg"))],
@@ -48,11 +48,11 @@ A = {
          ("And there was one great leader", P("arch_sitting_bull_barry1883.jpg", "SITTING BULL · PHOTOGRAPH, c. 1883", (0.5, 0.3), (0.5, 0.28)))],
  "ch7-3": [(None, P("arch_sitting_bull_1881_calumet.jpg", "SITTING BULL · PHOTOGRAPH, c. 1881", (0.5, 0.3), (0.5, 0.28), move="out")),
          ("And the buffalo were disappearing", P("arch_buffalo_skulls.jpg", "BUFFALO SKULLS · PHOTOGRAPH, c. 1892", (0.5, 0.5), move="out")),
-         ("In July of that year", P("arch_red_cloud_agency.jpg", "LAKOTA LODGES · 1870s · NATIONAL ARCHIVES", (0.5, 0.5), move="right")),
-         ("Walsh, who had become", P("arch_sitting_bull_notman1885.jpg", "SITTING BULL · PHOTOGRAPH BY W. NOTMAN, 1885", (0.5, 0.36), (0.5, 0.36)))],
+         (("In July of that year", 1.6), P("arch_red_cloud_agency.jpg", "LAKOTA LODGES · 1870s · NATIONAL ARCHIVES", (0.5, 0.5), move="right")),
+         ("Sitting Bull's friend", P("arch_sitting_bull_notman1885.jpg", "SITTING BULL · PHOTOGRAPH BY W. NOTMAN, 1885", (0.5, 0.36), (0.5, 0.36)))],
  "ch7-5": [(None, H("headline_buford.jpg")),
          ("He had been promised", P("arch_sitting_bull_1881_calumet.jpg", "SITTING BULL · PHOTOGRAPH, c. 1881", (0.5, 0.35))),
-         ("In eighteen eighty-five", P("arch_sitting_bull_buffalo_bill1885.jpg", "SITTING BULL AND BUFFALO BILL · MONTREAL, 1885", (0.5, 0.22), (0.5, 0.22), move="out")),
+         ("In eighteen eighty-five", P("arch_sitting_bull_buffalo_bill1885.jpg", "SITTING BULL AND BUFFALO BILL · MONTREAL, 1885", (0.5, 0.16), (0.5, 0.16), move="out")),
          ("He hadn't.", P("arch_sitting_bull_notman1885.jpg", "SITTING BULL · PHOTOGRAPH BY W. NOTMAN, 1885", (0.5, 0.36), (0.5, 0.36), move="out"))],
  "ch8-2": [(None, H("headline_reno1879.jpg")),
          ("Reno asked for an inquiry", P("arch_reno.jpg", "MAJ. MARCUS A. RENO · 7TH CAVALRY", (0.5, 0.35), (0.5, 0.3))),
@@ -61,7 +61,7 @@ A = {
          ("In other words", P("arch_reno.jpg", "MAJ. MARCUS A. RENO", (0.5, 0.3), (0.5, 0.35)))],
  "ch8-3": [(None, P("arch_libbie_custer_1865.jpg", "ELIZABETH BACON CUSTER · PHOTOGRAPH, c. 1865", (0.5, 0.3), (0.5, 0.28))),
          ("wrote three books", P("arch_boots_and_saddles.jpg", "\"BOOTS AND SADDLES\" · 1885", (0.5, 0.4))),
-         ("While she was alive", P("arch_custer_libbie_1864.jpg", "GEORGE AND ELIZABETH CUSTER · 1864", (0.5, 0.3), (0.5, 0.3), move="out"))],
+         ("While she was alive", P("arch_custer_libbie_1864.jpg", "GEORGE AND ELIZABETH CUSTER · 1864", (0.5, 0.22), (0.5, 0.22), move="out"))],
  "ch8-4": [(None, P("arch_becker_lithograph.jpg", "\"CUSTER'S LAST FIGHT\" · ANHEUSER-BUSCH LITHOGRAPH, 1896", (0.5, 0.45), move="right")),
          ("and for decades", P("arch_becker_lithograph.jpg", "\"CUSTER'S LAST FIGHT\" · 1896", (0.6, 0.6), move="left")),
          ("It is pure legend", P("arch_becker_lithograph.jpg", "\"CUSTER'S LAST FIGHT\" · 1896", (0.42, 0.4))),
@@ -78,16 +78,18 @@ for k, shots in A.items():
     ts = []
     for cue, sh in shots:
         if cue is None: ts.append(0.0); continue
+        off = 0.0
+        if isinstance(cue, tuple): cue, off = cue
         c = text.find(cue); assert c >= 0, (k, cue)
-        ts.append(max(round(speak * c / len(text) - 0.15, 2), ts[-1] + 2.6))
+        ts.append(max(round(speak * c / len(text) - 0.15 + off, 2), ts[-1] + 2.6))
     lst = []
     for j, (cue, sh) in enumerate(shots):
         d = (ts[j + 1] if j + 1 < len(shots) else slot) - ts[j]
         lst.append(dict(sh, dur=round(d, 2)))
     sp = []
     for s in lst:
-        if s["dur"] > 11 and s.get("frame") and "headline_" not in s["photo"] and "quote_" not in s["photo"] and "dark_" not in s["photo"]:
-            a = dict(s, dur=round(s["dur"] / 2, 2)); b = dict(s, dur=round(s["dur"] - a["dur"], 2)); b.pop("label", None); b.pop("start", None)
+        if s["dur"] > 11 and "headline_" not in s["photo"] and "dark_" not in s["photo"] and (s.get("frame") or "quote_" in s["photo"]):
+            a = dict(s, dur=round(s["dur"] / 2, 2)); b = dict(s, dur=round(s["dur"] - a["dur"], 2)); b.pop("label", None)
             b["move"] = {"in": "out", "out": "in", "left": "right", "right": "left", "up": "down", "down": "up"}[s["move"]]; sp += [a, b]
         else: sp.append(s)
     out[str(i)] = sp

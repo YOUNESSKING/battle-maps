@@ -66,3 +66,18 @@ Each decision: what, why. The owner pre-approved everything; logged so the owner
     Changes for truth: the Black Hills mound was removed from A's map (the real hills are ~300 km away); the red route now runs east-south-east
     off the map to a "TO THE BLACK HILLS" tag. A: warm painted lbwide map, big unit blocks, oxblood circle with a gold ring. B: navy, LOST IT ALL
     in heavy red Anton, 1876 seal -> gold arc -> greyed Black Hills with an 1877 seal.
+16. **Full-film critics:**
+    | Round | Critic A (look vs r22 / realism) | Critic B (story+sync / sound+readability) |
+    |---|---|---|
+    | pilot | 6 / 5 | 7 / 6.5 (STAKES PASS) |
+    | 1 | 7.5 / 7.0 YES-with-fixes | 8.0 / 7.5 YES-with-fixes (STAKES PASS) |
+    | 2 | 8.3 / 8.2 SHIP YES-with-fixes | 8.6 / 8.5 SHIP YES-with-fixes (STAKES PASS) |
+    | 3 (final) | **8.7 / 8.6 SHIP YES-with-fixes** | **8.9 / 8.6 SHIP YES-with-fixes (STAKES PASS)** |
+    Round fixes: r1 = re-voice ch5-5 (pause for the cannon, "Few men died on either side." cut) + ch7-1 (Saskatchewan), archive re-cut
+    (headlines on their words, no 1876 "MASSACRED" page on screen, fewer repeats), 17 scenes (sides never touch, Camp Robinson painted post,
+    Wounded Knee + Standing Rock without gunfire, payoff cues on words, red hatch, fire band). r2 = hatch redder, tan buildings, timing beats,
+    ch7-3 restructured, masthead crop + editorial quote card. Post-r3 (no 4th round, max 3): Buffalo Bill / Custer 1864 framing, ch3-4 + ch7-3
+    cue offsets, Reno card split, segment cache keyed on photo files (r3's ch3-2 reused a stale segment), k5e tag, p2 slow push.
+    Not done (locked / owner backlog): ~0.2 s doubled "1876" plaque in the locked seam dissolve (~9.4 s); frame 0 = the locked dive fade-in;
+    c1 tipi rows; no roads on the 1876 maps (none existed); no Walsh photo (Commons throttled all session); hook stamp / carved labels small on
+    a phone (kit sizes); "animadversion" not re-voiced (heard correctly by critic A).

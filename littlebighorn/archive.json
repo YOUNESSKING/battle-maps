@@ -256,7 +256,7 @@
    "depth": true,
    "frame": true,
    "label": "MAIN BUILDING \u00b7 CENTENNIAL EXPOSITION, PHILADELPHIA, 1876",
-   "dur": 7.03
+   "dur": 8.83
   },
   {
    "photo": "assets/media/quote_slaughter.jpg",
@@ -265,7 +265,7 @@
     0.5,
     0.5
    ],
-   "dur": 10.48
+   "dur": 8.68
   },
   {
    "photo": "assets/media/arch_sheridan.jpg",
@@ -471,7 +471,7 @@
    "depth": true,
    "frame": true,
    "label": "BUFFALO SKULLS \u00b7 PHOTOGRAPH, c. 1892",
-   "dur": 5.79
+   "dur": 6.59
   },
   {
    "photo": "assets/media/arch_buffalo_skulls.jpg",
@@ -482,7 +482,7 @@
    ],
    "depth": true,
    "frame": true,
-   "dur": 5.79
+   "dur": 6.59
   },
   {
    "photo": "assets/media/arch_red_cloud_agency.jpg",
@@ -494,7 +494,7 @@
    "depth": true,
    "frame": true,
    "label": "LAKOTA LODGES \u00b7 1870s \u00b7 NATIONAL ARCHIVES",
-   "dur": 6.53
+   "dur": 6.22
   },
   {
    "photo": "assets/media/arch_sitting_bull_notman1885.jpg",
@@ -510,7 +510,7 @@
     0.5,
     0.36
    ],
-   "dur": 4.63
+   "dur": 3.34
   }
  ],
  "48": [
@@ -540,14 +540,14 @@
    "move": "out",
    "focus": [
     0.5,
-    0.22
+    0.16
    ],
    "depth": true,
    "frame": true,
    "label": "SITTING BULL AND BUFFALO BILL \u00b7 MONTREAL, 1885",
    "start": [
     0.5,
-    0.22
+    0.16
    ],
    "dur": 8.15
   },
@@ -556,10 +556,14 @@
    "move": "in",
    "focus": [
     0.5,
-    0.22
+    0.16
    ],
    "depth": true,
    "frame": true,
+   "start": [
+    0.5,
+    0.16
+   ],
    "dur": 8.15
   },
   {
@@ -624,7 +628,16 @@
     0.5,
     0.5
    ],
-   "dur": 14.12
+   "dur": 7.06
+  },
+  {
+   "photo": "assets/media/quote_renoverdict.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "dur": 7.06
   },
   {
    "photo": "assets/media/arch_reno.jpg",
@@ -688,14 +701,14 @@
    "move": "out",
    "focus": [
     0.5,
-    0.3
+    0.22
    ],
    "depth": true,
    "frame": true,
    "label": "GEORGE AND ELIZABETH CUSTER \u00b7 1864",
    "start": [
     0.5,
-    0.3
+    0.22
    ],
    "dur": 5.59
   },
@@ -704,10 +717,14 @@
    "move": "in",
    "focus": [
     0.5,
-    0.3
+    0.22
    ],
    "depth": true,
    "frame": true,
+   "start": [
+    0.5,
+    0.22
+   ],
    "dur": 5.59
   }
  ],
@@ -840,7 +857,16 @@
     0.5,
     0.5
    ],
-   "dur": 11.97
+   "dur": 5.99
+  },
+  {
+   "photo": "assets/media/quote_riperank.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "dur": 5.98
   }
  ]
 }

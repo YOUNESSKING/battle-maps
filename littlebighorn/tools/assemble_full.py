@@ -95,7 +95,9 @@ while i < len(paras):
     render = f"scenes/{scene}/renders/{scene}.mp4" if scene else None
     # lb: segment cache (a segment is reused when its inputs are unchanged); ARCH_ONLY=1 pre-builds only the archive paragraphs
     _st = os.stat(render) if render and os.path.exists(render) else None
-    _ck = json.dumps([tag, round(starts[i], 3), round(starts[i + 1], 3), ARCH.get(str(i)), INSERTS.get(key(paras[i])), t0,
+    _ph = sorted({s.get("photo") for s in (ARCH.get(str(i)) or []) if isinstance(s, dict) and s.get("photo")} | {s.get("photo") for s in (INSERTS.get(key(paras[i]), {}).get("shots", []))})
+    _pm = [[f, int(os.stat(f).st_mtime), os.stat(f).st_size] for f in _ph if f and os.path.exists(f)]   # lb r3: photo files in the key (a re-cropped photo must rebuild)
+    _ck = json.dumps([_pm, tag, round(starts[i], 3), round(starts[i + 1], 3), ARCH.get(str(i)), INSERTS.get(key(paras[i])), t0,
                       [_st.st_size, int(_st.st_mtime)] if _st and not tag.startswith("ARCHIVE") else None, W, H], sort_keys=True, default=str)
     if os.environ.get("ARCH_ONLY") and not tag.startswith("ARCHIVE"): i += 1; continue
     if os.path.exists(out) and os.path.exists(out[:-4] + ".key") and open(out[:-4] + ".key").read() == _ck:
