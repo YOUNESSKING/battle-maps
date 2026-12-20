@@ -5,7 +5,7 @@ Our first **In The Margins-format** film (owner 2026-12-19; brief `research/STAR
 as the open loop. Style W borrow look lock v2 (r22), voice A, **28:05** (27:49 narration + 16 s clean end-screen tail), 1080p30,
 -14.1 LUFS, true peak -2.0 dBTP.
 
-**Gofile:** GOFILE_LINK (littlebighorn.mp4 1080p, littlebighorn-720p.mp4, LittleBighorn-publishing-guide.pdf, LittleBighorn-thumb_A.jpg,
+**Gofile:** https://gofile.io/d/cp7GMPFw (1080p md5 3c2f4844c146d402be4b4239fa753dde; 720p md5 f8586961710eec21352ec5dd5809dacc) (littlebighorn.mp4 1080p, littlebighorn-720p.mp4, LittleBighorn-publishing-guide.pdf, LittleBighorn-thumb_A.jpg,
 LittleBighorn-thumb_B.jpg).
 
 ## Structure (named chapters, `youtube/chapters.txt`)
@@ -37,7 +37,7 @@ owner. Nothing AI-made in either. Description (no links, sources as text, AI-nar
 
 ## Gate (final film)
 LOOK LOCK OK + lint on every scene; SOUND LOCK OK; -14.1 LUFS / TP -2.0 (true-peak limiter on the audio, video stream-copied); flash sync
-190/191 (the miss, frame 24631 k5a, is visible on screen: critic A checked); dark-frame hits = the intentional cards only.
+190/191 (the miss, frame 24631 k5a, is visible on screen: critic A checked); dark-frame hits: 1 frame = the CHAPTER 5 title-card panel (intentional; the Crazy Horse cards were lifted off the detector colour).
 
 ## RunPod
 Not used. Every render ran LOCALLY (SwiftShader). Balance untouched (~$0.50), no pods started.
