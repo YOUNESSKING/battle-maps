@@ -1,31 +1,44 @@
 {
- "m3-7": {
-  "from": "One of Hancock's staff officers",
-  "to": "carried his belongings back to Hancock,",
+ "m1-9": {
+  "from": "The next time Buford",
+  "to": "a general who would act on it.",
   "shots": [
    {
-    "photo": "assets/media/arch_armistead.jpg",
-    "move": "in",
+    "photo": "assets/media/arch_manassas.jpg",
+    "move": "right",
     "focus": [
-     0.5,
-     0.28
+     0.3,
+     0.5
     ],
     "depth": true,
     "frame": true,
-    "label": "LEWIS A. ARMISTEAD · PHOTOGRAPH",
-    "start": [
-     0.5,
-     0.26
-    ]
+    "label": "SECOND BULL RUN, 30 AUGUST 1862 \u00b7 SKETCH BY EDWIN FORBES"
    }
   ]
  },
- "e-1": {
-  "from": "In eighteen eighty,",
-  "to": "in American history.",
+ "m2-8": {
+  "from": "Three weeks later,",
+  "to": "ahead of the whole Union army,",
   "shots": [
    {
-    "photo": "assets/media/arch_hancock_1880.jpg",
+    "photo": "assets/media/arch_brandy.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "BRANDY STATION \u00b7 SKETCHED BY A. WAUD, JUNE 1863"
+   }
+  ]
+ },
+ "m3-9": {
+  "from": "Buford watched from the cupola",
+  "to": "of the Lutheran Seminary.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_seminary.jpg",
     "move": "in",
     "focus": [
      0.5,
@@ -33,16 +46,16 @@
     ],
     "depth": true,
     "frame": true,
-    "label": "HANCOCK AND ENGLISH · CAMPAIGN POSTER, 1880"
+    "label": "LUTHERAN SEMINARY, GETTYSBURG \u00b7 PHOTOGRAPH, 1863"
    }
   ]
  },
- "m1-10": {
-  "from": "A year later,",
-  "to": "on ground he had never seen.",
+ "m3-10": {
+  "from": "Within the hour,",
+  "to": "on McPherson's Ridge.",
   "shots": [
    {
-    "photo": "assets/media/arch_fort_magruder.jpg",
+    "photo": "assets/media/arch_mcpherson.jpg",
     "move": "in",
     "focus": [
      0.5,
@@ -50,24 +63,28 @@
     ],
     "depth": true,
     "frame": true,
-    "label": "HANCOCK'S CHARGE, WILLIAMSBURG, 5 MAY 1862 · LITHOGRAPH, c. 1893"
+    "label": "McPHERSON'S WOODS, GETTYSBURG \u00b7 PHOTOGRAPH, 1863"
    }
   ]
  },
- "m2-1": {
-  "from": "south of the town",
-  "to": "before the rest of the Union army arrived.",
+ "e-1": {
+  "from": "Buford never got to see",
+  "to": "fell sick with typhoid.",
   "shots": [
    {
-    "photo": "assets/media/arch_cemetery_hill.jpg",
+    "photo": "assets/media/arch_buford.jpg",
     "move": "in",
     "focus": [
      0.5,
-     0.5
+     0.3
     ],
     "depth": true,
     "frame": true,
-    "label": "CEMETERY HILL GATEHOUSE, GETTYSBURG · PHOTOGRAPH, JULY 1863"
+    "label": "JOHN BUFORD \u00b7 PHOTOGRAPH",
+    "start": [
+     0.5,
+     0.3
+    ]
    }
   ]
  }

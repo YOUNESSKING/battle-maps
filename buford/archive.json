@@ -1,7 +1,7 @@
 {
  "5": [
   {
-   "photo": "assets/media/headline_friends1861.jpg",
+   "photo": "assets/media/headline_buford.jpg",
    "move": "in",
    "focus": [
     0.5,
@@ -10,48 +10,74 @@
    "dur": 2.0
   },
   {
-   "photo": "assets/media/arch_hancock_1862.jpg",
+   "photo": "assets/media/arch_buford.jpg",
    "move": "in",
    "focus": [
     0.5,
-    0.27
+    0.3
    ],
-   "dur": 6.0,
    "depth": true,
    "frame": true,
-   "label": "WINFIELD SCOTT HANCOCK · PHOTOGRAPH, 1860s",
+   "label": "JOHN BUFORD \u00b7 PHOTOGRAPH, BRADY STUDIO",
+   "dur": 5.6,
    "start": [
     0.5,
-    0.28
+    0.3
    ]
   },
   {
-   "photo": "assets/media/arch_los_angeles.jpg",
+   "photo": "assets/media/arch_buford.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.22
+   ],
+   "depth": true,
+   "frame": true,
+   "dur": 6.1,
+   "start": [
+    0.5,
+    0.22
+   ]
+  },
+  {
+   "photo": "assets/media/heth_src.jpg",
    "move": "in",
    "focus": [
     0.5,
-    0.5
+    0.3
    ],
+   "depth": true,
+   "frame": true,
+   "label": "HENRY HETH \u00b7 PHOTOGRAPH",
+   "dur": 3.6
+  },
+  {
+   "photo": "assets/media/arch_buford.jpg",
+   "move": "up",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "depth": true,
+   "frame": true,
    "dur": 7.4,
-   "depth": true,
-   "frame": true,
-   "label": "LOS ANGELES · LITHOGRAPH, 1857"
-  },
-  {
-   "photo": "assets/media/arch_armistead.jpg",
-   "move": "in",
-   "focus": [
-    0.5,
-    0.28
-   ],
-   "dur": 9.39,
-   "depth": true,
-   "frame": true,
-   "label": "LEWIS A. ARMISTEAD · PHOTOGRAPH",
    "start": [
     0.5,
-    0.26
+    0.35
    ]
+  },
+  {
+   "photo": "assets/media/arch_pope_retreat.jpg",
+   "move": "right",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "POPE'S ARMY \u00b7 SKETCHED BY A. WAUD, 1862",
+   "dur": 9.09
   }
  ]
 }
