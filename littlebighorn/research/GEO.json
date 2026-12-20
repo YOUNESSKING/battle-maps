@@ -1,0 +1,1341 @@
+{
+ "points": {
+  "lbh/last_stand_hill": {
+   "ll": [
+    45.57027,
+    -107.42712
+   ],
+   "src": "osm node 11367655387 (hill, NPS)",
+   "acc_m": 40,
+   "note": "Custer's Last Stand Hill with the 7th Cavalry Memorial (way 1217666271 at 45.57037,-107.42742)."
+  },
+  "lbh/seventh_cavalry_memorial": {
+   "ll": [
+    45.57037,
+    -107.42742
+   ],
+   "src": "osm way 1217666271 (Seventh Cavalry Memorial)",
+   "acc_m": 30
+  },
+  "lbh/calhoun_hill": {
+   "ll": [
+    45.56393,
+    -107.41744
+   ],
+   "src": "osm node 11282592430 (peak)",
+   "acc_m": 60,
+   "note": "Lt Calhoun's company line; Gall's attack from the south."
+  },
+  "lbh/keogh_crazy_horse_fight": {
+   "ll": [
+    45.56696,
+    -107.42144
+   ],
+   "src": "osm node 11282592407 (NPS locality)",
+   "acc_m": 60,
+   "note": "Keogh's position on the ridge; Crazy Horse crossed here."
+  },
+  "lbh/battle_ridge": {
+   "ll": [
+    45.56759,
+    -107.42314
+   ],
+   "src": "osm node 357986694 (peak)",
+   "acc_m": 150,
+   "note": "Ridge N of Last Stand Hill, line of Custer's final approach."
+  },
+  "lbh/deep_ravine": {
+   "ll": [
+    45.56517,
+    -107.4306
+   ],
+   "src": "osm node 11282579304 (NPS locality)",
+   "acc_m": 100,
+   "note": "Deep Ravine where ~28 troopers were found; stream way 1217667313 runs 45.5673,-107.4263 -> 45.5604,-107.4338."
+  },
+  "lbh/greasy_grass_ridge": {
+   "ll": [
+    45.55915,
+    -107.42344
+   ],
+   "src": "osm node 5484721211 (saddle)",
+   "acc_m": 150
+  },
+  "lbh/wooden_leg_hill": {
+   "ll": [
+    45.57286,
+    -107.42864
+   ],
+   "src": "osm node 6847406285 (peak)",
+   "acc_m": 150,
+   "note": "Hill N of the Custer ridge; Indian vantage."
+  },
+  "lbh/nye_cartwright_ridge": {
+   "ll": [
+    45.55627,
+    -107.39674
+   ],
+   "src": "osm node 5484710380 (peak)",
+   "acc_m": 150,
+   "note": "Ridge on Custer's approach, S/E of Calhoun Hill, above the Medicine Tail drainage."
+  },
+  "lbh/luce_ridge": {
+   "ll": [
+    45.55616,
+    -107.38196
+   ],
+   "src": "osm node 6847310944 (peak)",
+   "acc_m": 150,
+   "note": "Ridge on Custer's approach from the Reno Creek side."
+  },
+  "lbh/weir_point": {
+   "ll": [
+    45.53414,
+    -107.39286
+   ],
+   "src": "osm node 357932098 (viewpoint) + Weir Hill peak 45.53471,-107.39288",
+   "acc_m": 60,
+   "note": "Capt Weir's advance to see Custer's fight; 20 m from OSM peak node."
+  },
+  "lbh/sharpshooter_ridge": {
+   "ll": [
+    45.52697,
+    -107.38173
+   ],
+   "src": "osm node 5484699940 (peak)",
+   "acc_m": 150
+  },
+  "lbh/reno_hill": {
+   "ll": [
+    45.52062,
+    -107.37699
+   ],
+   "src": "osm node 5483328463 (peak)",
+   "acc_m": 100,
+   "note": "Reno-Benteen defense site (hilltop entrenchments, 25-27 June)."
+  },
+  "lbh/reno_benteen_defense_site": {
+   "ll": [
+    45.52058,
+    -107.37704
+   ],
+   "src": "osm Reno Hill peak (centre of the perimeter)",
+   "acc_m": 150,
+   "note": "Perimeter ~250 m across; Water Carrier Ravine (stream way 731056767) runs 45.5197,-107.3777 -> 45.5180,-107.3831."
+  },
+  "lbh/timber_reno_retreat": {
+   "ll": [
+    45.5216,
+    -107.38803
+   ],
+   "src": "osm node 5489280934 (NPS wood \"Timber\")",
+   "acc_m": 150,
+   "note": "Reno's timber on the river, where his valley line withdrew."
+  },
+  "lbh/retread_ford": {
+   "ll": [
+    45.52081,
+    -107.38552
+   ],
+   "src": "osm node 5489287274 (NPS \"Retread Ford\")",
+   "acc_m": 100,
+   "note": "Reno's retreat crossing back across the river (E bank, near the foot of Reno Hill)."
+  },
+  "lbh/ford_a_reno_crossing": {
+   "ll": [
+    45.5016,
+    -107.38029
+   ],
+   "src": "osm node 5489258535 (NPS \"Ford A\")",
+   "acc_m": 100,
+   "note": "Reno crossed the Little Bighorn at Ford A (S end of the valley) to attack the village from the south."
+  },
+  "lbh/ford_b_medicine_tail": {
+   "ll": [
+    45.54748,
+    -107.41649
+   ],
+   "src": "osm node 6847428016 (NPS \"Ford B (Medicine Tail Ford)\")",
+   "acc_m": 60,
+   "note": "Custer/Yates' wing reached the river here; the Medicine Tail Coulee ends at the ford (coulee way 571061396 end node 45.5471,-107.4164)."
+  },
+  "lbh/ford_c_deep_coulee": {
+   "ll": [
+    45.54868,
+    -107.41999
+   ],
+   "src": "osm node 8954395607 (NPS \"Ford C (Deep Coulee Ford)\")",
+   "acc_m": 60,
+   "note": "Deep Coulee runs from NE to here; Custer's other wing could approach the river here."
+  },
+  "lbh/garryowen": {
+   "ll": [
+    45.52679,
+    -107.4166
+   ],
+   "src": "osm node 151455755 (hamlet)",
+   "acc_m": 250,
+   "note": "Garryowen post office at 45.52683,-107.41694. Named for the 7th Cavalry's tune; modern hamlet, not a battle feature."
+  },
+  "lbh/crow_agency": {
+   "ll": [
+    45.60148,
+    -107.46114
+   ],
+   "src": "nominatim Crow Agency",
+   "acc_m": 500,
+   "note": "Modern town N of the field."
+  },
+  "lbh/crows_nest_approx": {
+   "ll": [
+    45.472,
+    -107.275
+   ],
+   "src": "UNVERIFIED approximation: Wolf Mountains divide E of Reno Creek; NPS \"Ridge A/B/C\" peaks at 45.4813,-107.2847 / 45.4825,-107.2803 / 45.4842,-107.2744 in OSM are on the same divide",
+   "acc_m": 5000,
+   "note": "Crow's Nest is not tagged in OSM and no Nominatim hit; ~13-14 km ESE of Ford A on the divide between Rosebud and Little Bighorn drainages. Only use as a loose \"far horizon\" marker; do not map to the pixel."
+  },
+  "lbh/village_south_hunkpapa_approx": {
+   "ll": [
+    45.50955,
+    -107.38391
+   ],
+   "src": "derived: river centreline at ~150th vertex of osm way 49286979, ~1.3 km N of Ford A",
+   "acc_m": 700,
+   "note": "APPROXIMATE. The Hunkpapa circle at the S end of the camp stood on the W-bank flat here, within ~300 m of the water."
+  },
+  "lbh/village_centre_approx": {
+   "ll": [
+    45.52362,
+    -107.40309
+   ],
+   "src": "derived: river centreline vertex 250 of way 49286979",
+   "acc_m": 800,
+   "note": "APPROXIMATE. Mid village (Oglala/Minneconjou area); camps stood on the left (W) bank flats along ~4 km of the river."
+  },
+  "lbh/village_north_cheyenne_approx": {
+   "ll": [
+    45.54535,
+    -107.41403
+   ],
+   "src": "derived: river centreline vertex 375 of way 49286979, just S of Ford B",
+   "acc_m": 800,
+   "note": "APPROXIMATE. The Cheyenne circle at the N end of the camp, near Medicine Tail ford (W bank)."
+  },
+  "lbw/crows_nest": {
+   "ll": [
+    45.44594,
+    -107.13959
+   ],
+   "src": "Google Maps historical landmark 'Crow's Nest' (Crow Reservation); LOW: not surveyed, fits Wikipedia 'Wolf Mountains' (S of the Davis/Reno Creek divide) and LIBI '14 mi E of the Little Bighorn'",
+   "acc_m": 1500,
+   "note": "Replaces Custer's GEO lbh/crows_nest_approx (45.472,-107.275, UNVERIFIED, acc 5 km). Brief guessed ~45.50,-107.18."
+  },
+  "lbw/rosebud_battlefield": {
+   "ll": [
+    45.22031,
+    -106.9759
+   ],
+   "src": "Montana FWP, Rosebud Battlefield State Park lat/lon",
+   "acc_m": 800,
+   "note": "17 Jun 1876 (Crook vs Crazy Horse). The brief's 45.09,-106.98 is ~14 km too far S; the park (NHL) is used."
+  },
+  "lbw/wolf_mountains": {
+   "ll": [
+    45.19611,
+    -107.14083
+   ],
+   "src": "Wikipedia 'Wolf Mountains' (highest point coordinates)",
+   "acc_m": 3000,
+   "note": "Range runs N-S ~35 mi from the Reno/Davis Creek divide to the WY line; label point."
+  },
+  "lbw/davis_reno_divide": {
+   "ll": [
+    45.475,
+    -107.17
+   ],
+   "src": "derived: Wikipedia Wolf Mountains (Davis Creek / Reno Creek divide at the N end of the range) + NHD Reno Creek head; LOW",
+   "acc_m": 3000,
+   "note": "Custer's night crossing of the divide, 24-25 Jun 1876."
+  },
+  "pl/fort_abraham_lincoln": {
+   "ll": [
+    46.756,
+    -100.845
+   ],
+   "src": "brief (Fort Abraham Lincoln State Park)",
+   "acc_m": 500
+  },
+  "pl/bismarck": {
+   "ll": [
+    46.8083,
+    -100.7837
+   ],
+   "src": "Wikipedia Bismarck ND (founded 1872)",
+   "acc_m": 1500
+  },
+  "pl/fort_buford": {
+   "ll": [
+    47.9864,
+    -104.0003
+   ],
+   "src": "Wikipedia Fort Buford State Historic Site",
+   "acc_m": 400
+  },
+  "pl/fort_keogh": {
+   "ll": [
+    46.38,
+    -105.85
+   ],
+   "src": "brief (Fort Keogh / Tongue River Cantonment, est. Aug 1876, mouth of the Tongue at Miles City)",
+   "acc_m": 2500,
+   "note": "The 1876 cantonment stood at the Tongue's mouth; Fort Keogh (1877) ~2 mi W."
+  },
+  "pl/slim_buttes": {
+   "ll": [
+    45.54342,
+    -103.12475
+   ],
+   "src": "Wikipedia 'Battle of Slim Buttes' (Gap Creek, Harding Co. SD)",
+   "acc_m": 1000,
+   "note": "9-10 Sep 1876. Brief's 45.62,-103.15 is ~9 km N."
+  },
+  "pl/wolf_mountain_battle_butte": {
+   "ll": [
+    45.28587,
+    -106.5806
+   ],
+   "src": "Wikipedia 'Battle of Wolf Mountain' (NHL nomination; ~3 mi SW of Birney on the Tongue)",
+   "acc_m": 500,
+   "note": "8 Jan 1877. Brief's 45.21,-106.63 replaced."
+  },
+  "pl/lame_deer_fight": {
+   "ll": [
+    45.615,
+    -106.678
+   ],
+   "src": "NPS Reconnaissance Survey (SW edge of Lame Deer village, Lame Deer Creek) + Wikipedia 45.617,-106.667",
+   "acc_m": 1000,
+   "note": "7 May 1877."
+  },
+  "pl/dull_knife_fight": {
+   "ll": [
+    43.76,
+    -106.94861
+   ],
+   "src": "Wikipedia / NRHP 'Dull Knife Battlefield' (Red Fork of Powder River, Johnson Co. WY)",
+   "acc_m": 800,
+   "note": "25 Nov 1876. Brief's 43.88 was ~13 km N."
+  },
+  "pl/fort_robinson": {
+   "ll": [
+    42.6667,
+    -103.4667
+   ],
+   "src": "brief / Wikipedia Fort Robinson (Camp Robinson, est. 1874)",
+   "acc_m": 500
+  },
+  "pl/red_cloud_agency": {
+   "ll": [
+    42.6708,
+    -103.43674
+   ],
+   "src": "HMDB m223441 (Red Cloud Agency marker, 1873-77 site, ~1.5 mi E of the fort)",
+   "acc_m": 300
+  },
+  "pl/spotted_tail_agency": {
+   "ll": [
+    42.85198,
+    -102.74421
+   ],
+   "src": "Wikipedia 'Camp Sheridan (Nebraska)' = Camp Sheridan & Spotted Tail Agency NRHP (Beaver Creek)",
+   "acc_m": 1500,
+   "note": "The agency stood beside the post (1874-77)."
+  },
+  "pl/standing_rock": {
+   "ll": [
+    46.087,
+    -100.63
+   ],
+   "src": "brief (Standing Rock Agency / Fort Yates)",
+   "acc_m": 800
+  },
+  "pl/fort_randall": {
+   "ll": [
+    43.04,
+    -98.56
+   ],
+   "src": "brief (Fort Randall, Missouri River, SD)",
+   "acc_m": 1000
+  },
+  "pl/wood_mountain": {
+   "ll": [
+    49.3158,
+    -106.3789
+   ],
+   "src": "Wikipedia 'Wood Mountain Post Provincial Park' (the NWMP post site, Walsh-Sitting Bull 1877)",
+   "acc_m": 3000,
+   "note": "The park interprets the 1887-1918 post on/near the 1870s NWMP camp; MED accuracy for 1877."
+  },
+  "pl/fort_walsh": {
+   "ll": [
+    49.57275,
+    -109.88146
+   ],
+   "src": "Wikipedia 'Fort Walsh' NHS",
+   "acc_m": 200
+  },
+  "pl/wounded_knee": {
+   "ll": [
+    43.1425,
+    -102.3647
+   ],
+   "src": "Wounded Knee Massacre site (NHL, Pine Ridge), common reference coordinates",
+   "acc_m": 600
+  },
+  "pl/black_hills": {
+   "ll": [
+    44.0,
+    -103.75
+   ],
+   "src": "label point (centre of the Black Hills uplift)",
+   "acc_m": 10000
+  },
+  "pl/deadwood": {
+   "ll": [
+    44.3767,
+    -103.7296
+   ],
+   "src": "Wikipedia Deadwood SD (founded 1876)",
+   "acc_m": 800
+  },
+  "pl/mount_rushmore": {
+   "ll": [
+    43.8791,
+    -103.4591
+   ],
+   "src": "Wikipedia Mount Rushmore (carved 1927-41; the mountain existed: 'Six Grandfathers')",
+   "acc_m": 200
+  },
+  "pl/powder_river": {
+   "ll": [
+    46.3,
+    -105.2
+   ],
+   "src": "label point on NHD Powder River (lower course, MT)",
+   "acc_m": 5000
+  },
+  "pl/bighorn_mountains": {
+   "ll": [
+    44.6,
+    -107.3
+   ],
+   "src": "label point (Bighorn Mountains crest)",
+   "acc_m": 15000
+  },
+  "hl/harney_peak": {
+   "ll": [
+    43.86583,
+    -103.5315
+   ],
+   "src": "Wikipedia Black Elk Peak (Harney Peak until 2016)",
+   "acc_m": 100
+  },
+  "hl/bear_butte": {
+   "ll": [
+    44.47528,
+    -103.42694
+   ],
+   "src": "Wikipedia Bear Butte",
+   "acc_m": 200
+  },
+  "hl/french_creek_gold": {
+   "ll": [
+    43.765,
+    -103.605
+   ],
+   "src": "LOW: 1874 Custer Expedition gold find on French Creek near Custer SD (Permanent Camp ~ 1.5 mi E of today's Custer); approx",
+   "acc_m": 3000
+  },
+  "hl/custer_stockade": {
+   "ll": [
+    43.7434,
+    -103.5612
+   ],
+   "src": "LOW: Gordon Stockade (1874-75 miners' stockade on French Creek), approx reference coordinates",
+   "acc_m": 1500
+  },
+  "us/st_paul": {
+   "ll": [
+    44.9537,
+    -93.09
+   ],
+   "src": "Wikipedia Saint Paul MN",
+   "acc_m": 2000
+  },
+  "us/chicago": {
+   "ll": [
+    41.8781,
+    -87.6298
+   ],
+   "src": "Wikipedia Chicago",
+   "acc_m": 3000
+  },
+  "us/washington": {
+   "ll": [
+    38.8951,
+    -77.0364
+   ],
+   "src": "Wikipedia Washington DC",
+   "acc_m": 2000
+  },
+  "us/philadelphia": {
+   "ll": [
+    39.9526,
+    -75.1652
+   ],
+   "src": "Wikipedia Philadelphia",
+   "acc_m": 2000
+  },
+  "us/centennial_expo": {
+   "ll": [
+    39.979,
+    -75.209
+   ],
+   "src": "Fairmount Park (1876 Centennial Exposition grounds, Memorial Hall)",
+   "acc_m": 1000
+  },
+  "us/new_york": {
+   "ll": [
+    40.7128,
+    -74.006
+   ],
+   "src": "Wikipedia New York City",
+   "acc_m": 2000
+  },
+  "us/salt_lake_city": {
+   "ll": [
+    40.7608,
+    -111.891
+   ],
+   "src": "Wikipedia Salt Lake City",
+   "acc_m": 2000
+  },
+  "us/helena": {
+   "ll": [
+    46.5891,
+    -112.0391
+   ],
+   "src": "Wikipedia Helena MT (Helena Herald)",
+   "acc_m": 2000
+  },
+  "us/little_bighorn": {
+   "ll": [
+    45.5703,
+    -107.4271
+   ],
+   "src": "= lbh/last_stand_hill",
+   "acc_m": 40
+  },
+  "lbw/lbh_mouth": {
+   "ll": [
+    45.73865,
+    -107.56845
+   ],
+   "src": "derived: NHD flowlines (rivers_lbwide.json) shared end vertex of Little Bighorn River and Bighorn River",
+   "acc_m": 150,
+   "note": "Mouth of the Little Bighorn on the Bighorn, ~3 km NW of today's Hardin (not baked). Terry/Gibbon reached it 26 Jun 1876."
+  }
+ },
+ "lines": {
+  "lbh/little_bighorn_river": {
+   "ll": [
+    [
+     45.49417,
+     -107.39376
+    ],
+    [
+     45.49572,
+     -107.38026
+    ],
+    [
+     45.49879,
+     -107.38299
+    ],
+    [
+     45.49978,
+     -107.37889
+    ],
+    [
+     45.50258,
+     -107.37941
+    ],
+    [
+     45.50877,
+     -107.38406
+    ],
+    [
+     45.51175,
+     -107.37904
+    ],
+    [
+     45.51622,
+     -107.38872
+    ],
+    [
+     45.51829,
+     -107.38314
+    ],
+    [
+     45.52522,
+     -107.39268
+    ],
+    [
+     45.52434,
+     -107.40468
+    ],
+    [
+     45.52954,
+     -107.40777
+    ],
+    [
+     45.53304,
+     -107.40504
+    ],
+    [
+     45.53393,
+     -107.4148
+    ],
+    [
+     45.53599,
+     -107.40829
+    ],
+    [
+     45.54456,
+     -107.41229
+    ],
+    [
+     45.54855,
+     -107.4213
+    ],
+    [
+     45.55847,
+     -107.42996
+    ],
+    [
+     45.55589,
+     -107.43396
+    ],
+    [
+     45.56039,
+     -107.43361
+    ],
+    [
+     45.55753,
+     -107.43636
+    ],
+    [
+     45.5582,
+     -107.44104
+    ],
+    [
+     45.56317,
+     -107.43951
+    ],
+    [
+     45.56191,
+     -107.43461
+    ],
+    [
+     45.56472,
+     -107.43757
+    ],
+    [
+     45.56359,
+     -107.44292
+    ],
+    [
+     45.56958,
+     -107.44685
+    ],
+    [
+     45.56828,
+     -107.45226
+    ]
+   ],
+   "src": "osm Little Bighorn River way 49286979 (S, to Crow Agency) clipped",
+   "note": "River S -> N from 45.494,-107.394 to Crow Agency; NOTE the river is only 15-30 m wide, meanders between low bluffs; the village lay on the W (left) bank flats between Ford A and Ford B."
+  },
+  "lbh/reno_creek": {
+   "ll": [
+    [
+     45.49519,
+     -107.32906
+    ],
+    [
+     45.49759,
+     -107.32908
+    ],
+    [
+     45.49844,
+     -107.33086
+    ],
+    [
+     45.49641,
+     -107.33045
+    ],
+    [
+     45.49699,
+     -107.3365
+    ],
+    [
+     45.4992,
+     -107.33575
+    ],
+    [
+     45.49687,
+     -107.33777
+    ],
+    [
+     45.49505,
+     -107.33601
+    ],
+    [
+     45.49508,
+     -107.33813
+    ],
+    [
+     45.49744,
+     -107.34051
+    ],
+    [
+     45.49672,
+     -107.34307
+    ],
+    [
+     45.4975,
+     -107.34345
+    ],
+    [
+     45.49647,
+     -107.34455
+    ],
+    [
+     45.49477,
+     -107.34363
+    ],
+    [
+     45.49511,
+     -107.34603
+    ],
+    [
+     45.49686,
+     -107.34719
+    ],
+    [
+     45.49636,
+     -107.35004
+    ],
+    [
+     45.49824,
+     -107.35202
+    ],
+    [
+     45.49809,
+     -107.35401
+    ],
+    [
+     45.49871,
+     -107.35444
+    ],
+    [
+     45.49887,
+     -107.3521
+    ],
+    [
+     45.50128,
+     -107.35734
+    ],
+    [
+     45.50059,
+     -107.3603
+    ],
+    [
+     45.49959,
+     -107.35933
+    ],
+    [
+     45.50072,
+     -107.36079
+    ],
+    [
+     45.50026,
+     -107.36272
+    ],
+    [
+     45.50247,
+     -107.36386
+    ],
+    [
+     45.50253,
+     -107.36553
+    ],
+    [
+     45.5052,
+     -107.3654
+    ],
+    [
+     45.50191,
+     -107.3703
+    ],
+    [
+     45.50331,
+     -107.37224
+    ],
+    [
+     45.5018,
+     -107.37296
+    ],
+    [
+     45.5016,
+     -107.38029
+    ]
+   ],
+   "src": "osm Reno Creek ways 570493498 + 570469877",
+   "note": "Reno Creek valley (the 25 Jun approach of Custer and Reno from the E); end node 45.5016,-107.3803 on the river at Ford A. Flows W."
+  },
+  "lbh/medicine_tail_coulee": {
+   "ll": [
+    [
+     45.53658,
+     -107.33749
+    ],
+    [
+     45.53584,
+     -107.34023
+    ],
+    [
+     45.53398,
+     -107.34178
+    ],
+    [
+     45.53346,
+     -107.34515
+    ],
+    [
+     45.53426,
+     -107.34708
+    ],
+    [
+     45.53468,
+     -107.3536
+    ],
+    [
+     45.53718,
+     -107.35755
+    ],
+    [
+     45.53782,
+     -107.36163
+    ],
+    [
+     45.53752,
+     -107.36555
+    ],
+    [
+     45.53817,
+     -107.3692
+    ],
+    [
+     45.54017,
+     -107.37253
+    ],
+    [
+     45.54075,
+     -107.38124
+    ],
+    [
+     45.54141,
+     -107.38163
+    ],
+    [
+     45.5418,
+     -107.38331
+    ],
+    [
+     45.54355,
+     -107.3835
+    ],
+    [
+     45.54338,
+     -107.38473
+    ],
+    [
+     45.54397,
+     -107.38509
+    ],
+    [
+     45.54352,
+     -107.38767
+    ],
+    [
+     45.54447,
+     -107.39037
+    ],
+    [
+     45.54379,
+     -107.39183
+    ],
+    [
+     45.54529,
+     -107.39176
+    ],
+    [
+     45.54678,
+     -107.39503
+    ],
+    [
+     45.54621,
+     -107.39539
+    ],
+    [
+     45.54678,
+     -107.39591
+    ],
+    [
+     45.54606,
+     -107.39668
+    ],
+    [
+     45.54637,
+     -107.39732
+    ],
+    [
+     45.54559,
+     -107.40022
+    ],
+    [
+     45.54686,
+     -107.3996
+    ],
+    [
+     45.54693,
+     -107.40159
+    ],
+    [
+     45.54807,
+     -107.40316
+    ],
+    [
+     45.54701,
+     -107.40558
+    ],
+    [
+     45.54774,
+     -107.40558
+    ],
+    [
+     45.54719,
+     -107.40809
+    ],
+    [
+     45.5475,
+     -107.40927
+    ],
+    [
+     45.54813,
+     -107.40852
+    ],
+    [
+     45.54878,
+     -107.41303
+    ],
+    [
+     45.54863,
+     -107.41399
+    ],
+    [
+     45.54725,
+     -107.41382
+    ],
+    [
+     45.54768,
+     -107.41478
+    ],
+    [
+     45.54706,
+     -107.41643
+    ]
+   ],
+   "src": "osm way 571061396 (stream, flows W)",
+   "note": "Medicine Tail Coulee from Medicine Tail Hollow (45.5366,-107.3375) to the ford (45.5471,-107.4164)."
+  },
+  "lbh/deep_coulee": {
+   "ll": [
+    [
+     45.56639,
+     -107.39257
+    ],
+    [
+     45.56624,
+     -107.39343
+    ],
+    [
+     45.56678,
+     -107.39534
+    ],
+    [
+     45.56689,
+     -107.39831
+    ],
+    [
+     45.5676,
+     -107.39966
+    ],
+    [
+     45.56797,
+     -107.40151
+    ],
+    [
+     45.56831,
+     -107.40239
+    ],
+    [
+     45.56844,
+     -107.40441
+    ],
+    [
+     45.56828,
+     -107.40556
+    ],
+    [
+     45.5679,
+     -107.4061
+    ],
+    [
+     45.56745,
+     -107.40872
+    ],
+    [
+     45.5667,
+     -107.40984
+    ],
+    [
+     45.56601,
+     -107.41057
+    ],
+    [
+     45.56533,
+     -107.41103
+    ],
+    [
+     45.564,
+     -107.4113
+    ],
+    [
+     45.56231,
+     -107.4114
+    ],
+    [
+     45.56211,
+     -107.41101
+    ],
+    [
+     45.56173,
+     -107.41119
+    ],
+    [
+     45.56105,
+     -107.41111
+    ],
+    [
+     45.56014,
+     -107.41166
+    ],
+    [
+     45.55925,
+     -107.41252
+    ],
+    [
+     45.55869,
+     -107.41374
+    ],
+    [
+     45.55778,
+     -107.41491
+    ],
+    [
+     45.55705,
+     -107.41457
+    ],
+    [
+     45.55544,
+     -107.41534
+    ],
+    [
+     45.55527,
+     -107.41532
+    ],
+    [
+     45.55539,
+     -107.41491
+    ],
+    [
+     45.55511,
+     -107.41493
+    ],
+    [
+     45.55511,
+     -107.41545
+    ],
+    [
+     45.55426,
+     -107.41586
+    ],
+    [
+     45.55344,
+     -107.41557
+    ],
+    [
+     45.55198,
+     -107.41591
+    ],
+    [
+     45.55071,
+     -107.41646
+    ],
+    [
+     45.54934,
+     -107.41657
+    ],
+    [
+     45.54899,
+     -107.41715
+    ],
+    [
+     45.54917,
+     -107.41888
+    ],
+    [
+     45.54899,
+     -107.41939
+    ],
+    [
+     45.54881,
+     -107.41941
+    ]
+   ],
+   "src": "osm Deep Coulee ways 731062591-93",
+   "note": "Deep Coulee from NE (45.5664,-107.3926) to Ford C (45.5488,-107.4194)."
+  },
+  "lbh/deep_ravine_stream": {
+   "ll": [
+    [
+     45.56726,
+     -107.42633
+    ],
+    [
+     45.56719,
+     -107.42673
+    ],
+    [
+     45.56647,
+     -107.42785
+    ],
+    [
+     45.56576,
+     -107.42829
+    ],
+    [
+     45.56532,
+     -107.42902
+    ],
+    [
+     45.56522,
+     -107.42942
+    ],
+    [
+     45.56511,
+     -107.43052
+    ],
+    [
+     45.56498,
+     -107.43105
+    ],
+    [
+     45.5649,
+     -107.43118
+    ],
+    [
+     45.56403,
+     -107.43156
+    ],
+    [
+     45.56324,
+     -107.4313
+    ],
+    [
+     45.56306,
+     -107.43179
+    ],
+    [
+     45.56241,
+     -107.43252
+    ],
+    [
+     45.56201,
+     -107.43286
+    ],
+    [
+     45.56115,
+     -107.43326
+    ],
+    [
+     45.56061,
+     -107.43359
+    ],
+    [
+     45.56041,
+     -107.43383
+    ]
+   ],
+   "src": "osm way 1217667313 \"Deep Ravine\"",
+   "note": "S of the monument, drains W to the river."
+  },
+  "lbh/calhoun_coulee": {
+   "ll": [
+    [
+     45.56334,
+     -107.41972
+    ],
+    [
+     45.56328,
+     -107.42061
+    ],
+    [
+     45.56289,
+     -107.42138
+    ],
+    [
+     45.56256,
+     -107.42219
+    ],
+    [
+     45.56256,
+     -107.42299
+    ],
+    [
+     45.56247,
+     -107.42408
+    ],
+    [
+     45.56212,
+     -107.425
+    ],
+    [
+     45.56173,
+     -107.42549
+    ],
+    [
+     45.5624,
+     -107.42798
+    ],
+    [
+     45.56263,
+     -107.42854
+    ],
+    [
+     45.56273,
+     -107.42964
+    ],
+    [
+     45.56298,
+     -107.43035
+    ],
+    [
+     45.56319,
+     -107.43136
+    ]
+   ],
+   "src": "osm way 731069472 \"Calhoun Coulee\"",
+   "note": "At the S end of the Custer ridge (from Calhoun Hill W)."
+  },
+  "lbh/custer_ridge_approx": {
+   "ll": [
+    [
+     45.55627,
+     -107.39674
+    ],
+    [
+     45.56,
+     -107.408
+    ],
+    [
+     45.56393,
+     -107.41744
+    ],
+    [
+     45.56696,
+     -107.42144
+    ],
+    [
+     45.57027,
+     -107.42712
+    ]
+   ],
+   "src": "derived waypoints through NPS peaks/localities (Nye-Cartwright Ridge, Calhoun Hill, Keogh, Last Stand Hill); NOT OSM geometry",
+   "note": "Approximate line of the Custer battalion's last march along the ridge. Only 5 waypoints (the 2nd is interpolated); road/trail geometry on the ridge is not in OSM."
+  },
+  "lbh/water_carrier_ravine": {
+   "ll": [
+    [
+     45.51966,
+     -107.37766
+    ],
+    [
+     45.51978,
+     -107.37815
+    ],
+    [
+     45.51971,
+     -107.37838
+    ],
+    [
+     45.51938,
+     -107.3788
+    ],
+    [
+     45.51902,
+     -107.37996
+    ],
+    [
+     45.51876,
+     -107.38036
+    ],
+    [
+     45.51868,
+     -107.38077
+    ],
+    [
+     45.51873,
+     -107.38111
+    ],
+    [
+     45.51869,
+     -107.38142
+    ],
+    [
+     45.51797,
+     -107.38307
+    ]
+   ],
+   "src": "osm way 731056767",
+   "note": "Below Reno Hill to the river; the water carriers' route on 26 Jun."
+  }
+ },
+ "meta": {
+  "lat_lon_order": "[lat, lon]",
+  "generated": "2026-12-19",
+  "sources": "lbh/*: Custer #23 GEO.json verbatim (OSM / NPS). lbw/ pl/ hl/ us/: Wikipedia, HMDB, Montana FWP, NRHP, NPS reconnaissance survey (web, 2026-12-19). LBH mouth derived from NHD flowlines (lbw/lbh_mouth)."
+ }
+}
