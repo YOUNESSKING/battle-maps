@@ -2,7 +2,7 @@
 Little Bighorn #27, 2026-12-19 (copy of Hancock #26). PHON = exact Kokoro phonemes."""
 import re
 PRON = {}
-PHON = {"Lakota": "ləkˈoʊtə", "Minneconjou": "mˌɪnɪkˈɑːnʒuː", "Rehnquist": "ɹˈɛnkwɪst", "Whittaker": "wˈɪtəkɚ", "Oglala": "oʊɡlˈɑːlə", "Anheuser-Busch": "ˈænhaɪzɚ bˈʊʃ"}
+PHON = {"Saskatchewan": "sæskˈætʃəwən", "Lakota": "ləkˈoʊtə", "Minneconjou": "mˌɪnɪkˈɑːnʒuː", "Rehnquist": "ɹˈɛnkwɪst", "Whittaker": "wˈɪtəkɚ", "Oglala": "oʊɡlˈɑːlə", "Anheuser-Busch": "ˈænhaɪzɚ bˈʊʃ"}
 
 
 def speak(k, text, voice, speed):

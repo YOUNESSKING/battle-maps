@@ -1,13 +1,25 @@
 {
  "3": [
   {
+   "photo": "assets/media/arch_expedition_1874_camp.jpg",
+   "move": "right",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "THE BLACK HILLS \u00b7 PHOTOGRAPH BY W. H. ILLINGWORTH, 1874",
+   "dur": 4.85
+  },
+  {
    "photo": "assets/media/headline_court1980.jpg",
    "move": "in",
    "focus": [
     0.5,
     0.45
    ],
-   "dur": 4.85
+   "dur": 6.09
   },
   {
    "photo": "assets/media/arch_supreme_court.jpg",
@@ -19,18 +31,6 @@
    "depth": true,
    "frame": true,
    "label": "THE SUPREME COURT \u00b7 WASHINGTON",
-   "dur": 6.09
-  },
-  {
-   "photo": "assets/media/arch_expedition_1874_camp.jpg",
-   "move": "in",
-   "focus": [
-    0.5,
-    0.5
-   ],
-   "depth": true,
-   "frame": true,
-   "label": "THE BLACK HILLS \u00b7 PHOTOGRAPH BY W. H. ILLINGWORTH, 1874",
    "dur": 10.2
   }
  ],
@@ -81,11 +81,15 @@
    "move": "in",
    "focus": [
     0.5,
-    0.35
+    0.24
    ],
    "depth": true,
    "frame": true,
    "label": "TWO MOONS \u00b7 NORTHERN CHEYENNE \u00b7 PHOTOGRAPH, c. 1910",
+   "start": [
+    0.5,
+    0.22
+   ],
    "dur": 2.6
   },
   {
@@ -101,17 +105,17 @@
  "10": [
   {
    "photo": "assets/media/arch_two_moons.jpg",
-   "move": "in",
+   "move": "out",
    "focus": [
     0.5,
-    0.3
+    0.24
    ],
    "depth": true,
    "frame": true,
-   "label": "TWO MOONS \u00b7 TO HAMLIN GARLAND, 1898",
+   "label": "TWO MOONS \u00b7 NORTHERN CHEYENNE \u00b7 PHOTOGRAPH, c. 1910",
    "start": [
     0.5,
-    0.3
+    0.22
    ],
    "dur": 5.38
   },
@@ -193,32 +197,43 @@
    "dur": 2.6
   },
   {
-   "photo": "assets/media/arch_newspaper_1876.jpg",
-   "move": "in",
+   "photo": "assets/media/arch_newspaper_masthead.jpg",
+   "move": "right",
    "focus": [
     0.5,
-    0.2
+    0.5
    ],
    "depth": true,
    "frame": true,
    "label": "BISMARCK WEEKLY TRIBUNE \u00b7 12 JULY 1876 \u00b7 LIBRARY OF CONGRESS",
-   "start": [
-    0.5,
-    0.15
-   ],
-   "dur": 9.67
+   "dur": 6.51
   },
   {
-   "photo": "assets/media/arch_newspaper_1876.jpg",
-   "move": "down",
+   "photo": "assets/media/arch_newspaper_masthead.jpg",
+   "move": "left",
    "focus": [
-    0.3,
-    0.45
+    0.5,
+    0.5
    ],
    "depth": true,
    "frame": true,
-   "label": "BISMARCK WEEKLY TRIBUNE \u00b7 12 JULY 1876",
-   "dur": 12.61
+   "dur": 6.51
+  },
+  {
+   "photo": "assets/media/arch_custer_1865.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GEORGE A. CUSTER \u00b7 PHOTOGRAPH, 1865",
+   "start": [
+    0.5,
+    0.28
+   ],
+   "dur": 9.26
   }
  ],
  "22": [
@@ -244,30 +259,30 @@
    "dur": 7.03
   },
   {
-   "photo": "assets/media/arch_newspaper_1876.jpg",
-   "move": "in",
+   "photo": "assets/media/arch_newspaper_masthead.jpg",
+   "move": "left",
    "focus": [
     0.5,
-    0.35
+    0.5
    ],
    "depth": true,
    "frame": true,
-   "label": "NEWSPAPER \u00b7 JULY 1876",
+   "label": "BISMARCK WEEKLY TRIBUNE \u00b7 12 JULY 1876",
    "dur": 10.48
   },
   {
    "photo": "assets/media/arch_sheridan.jpg",
-   "move": "in",
+   "move": "out",
    "focus": [
     0.5,
-    0.3
+    0.38
    ],
    "depth": true,
    "frame": true,
    "label": "LT. GEN. PHILIP SHERIDAN \u00b7 PHOTOGRAPH, 1860s",
    "start": [
     0.5,
-    0.28
+    0.4
    ],
    "dur": 8.65
   }
@@ -283,7 +298,18 @@
    "depth": true,
    "frame": true,
    "label": "TREATY OF FORT LARAMIE, 1868 \u00b7 NATIONAL ARCHIVES",
-   "dur": 11.06
+   "dur": 5.53
+  },
+  {
+   "photo": "assets/media/arch_treaty_1868.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "depth": true,
+   "frame": true,
+   "dur": 5.53
   },
   {
    "photo": "assets/media/quote_treaty12.jpg",
@@ -350,19 +376,23 @@
     0.5,
     0.5
    ],
-   "dur": 5.6
+   "dur": 10.75
   },
   {
-   "photo": "assets/media/arch_red_cloud_agency.jpg",
-   "move": "left",
+   "photo": "assets/media/arch_sitting_bull_1881_calumet.jpg",
+   "move": "in",
    "focus": [
-    0.3,
-    0.55
+    0.5,
+    0.3
    ],
    "depth": true,
    "frame": true,
-   "label": "LAKOTA CAMP \u00b7 1870s",
-   "dur": 13.71
+   "label": "SITTING BULL \u00b7 PHOTOGRAPH, c. 1881",
+   "start": [
+    0.5,
+    0.28
+   ],
+   "dur": 8.56
   },
   {
    "photo": "assets/media/arch_crook.jpg",
@@ -383,43 +413,44 @@
  ],
  "43": [
   {
-   "photo": "assets/media/arch_red_cloud_agency.jpg",
-   "move": "left",
-   "focus": [
-    0.5,
-    0.6
-   ],
-   "depth": true,
-   "frame": true,
-   "label": "NORTHWEST NEBRASKA \u00b7 1870s",
-   "dur": 6.64
-  },
-  {
    "photo": "assets/media/dark_crazyhorse_end.jpg",
    "move": "in",
    "focus": [
     0.5,
     0.5
    ],
-   "dur": 16.82
+   "dur": 7.83
+  },
+  {
+   "photo": "assets/media/dark_crazyhorse.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "dur": 7.42
+  },
+  {
+   "photo": "assets/media/arch_sitting_bull_barry1883.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "SITTING BULL \u00b7 PHOTOGRAPH, c. 1883",
+   "start": [
+    0.5,
+    0.28
+   ],
+   "dur": 8.21
   }
  ],
  "46": [
   {
-   "photo": "assets/media/arch_red_cloud_agency.jpg",
-   "move": "right",
-   "focus": [
-    0.6,
-    0.5
-   ],
-   "depth": true,
-   "frame": true,
-   "label": "LAKOTA LODGES \u00b7 1870s",
-   "dur": 4.02
-  },
-  {
    "photo": "assets/media/arch_buffalo_skulls.jpg",
-   "move": "in",
+   "move": "out",
    "focus": [
     0.5,
     0.5
@@ -427,7 +458,30 @@
    "depth": true,
    "frame": true,
    "label": "BUFFALO SKULLS \u00b7 PHOTOGRAPH, c. 1892",
-   "dur": 11.58
+   "dur": 4.02
+  },
+  {
+   "photo": "assets/media/arch_buffalo_skulls.jpg",
+   "move": "right",
+   "focus": [
+    0.35,
+    0.55
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "BUFFALO SKULLS \u00b7 c. 1892",
+   "dur": 5.79
+  },
+  {
+   "photo": "assets/media/arch_buffalo_skulls.jpg",
+   "move": "left",
+   "focus": [
+    0.35,
+    0.55
+   ],
+   "depth": true,
+   "frame": true,
+   "dur": 5.79
   },
   {
    "photo": "assets/media/arch_buffalo_skulls.jpg",
@@ -494,21 +548,32 @@
     0.5,
     0.3
    ],
-   "dur": 16.3
+   "dur": 8.15
+  },
+  {
+   "photo": "assets/media/arch_sitting_bull_buffalo_bill1885.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.25
+   ],
+   "depth": true,
+   "frame": true,
+   "dur": 8.15
   },
   {
    "photo": "assets/media/arch_sitting_bull_notman1885.jpg",
-   "move": "in",
+   "move": "out",
    "focus": [
     0.5,
-    0.3
+    0.36
    ],
    "depth": true,
    "frame": true,
    "label": "SITTING BULL \u00b7 PHOTOGRAPH BY W. NOTMAN, 1885",
    "start": [
     0.5,
-    0.28
+    0.36
    ],
    "dur": 3.46
   }
@@ -604,7 +669,18 @@
    "depth": true,
    "frame": true,
    "label": "\"BOOTS AND SADDLES\" \u00b7 1885",
-   "dur": 11.96
+   "dur": 5.98
+  },
+  {
+   "photo": "assets/media/arch_boots_and_saddles.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "depth": true,
+   "frame": true,
+   "dur": 5.98
   },
   {
    "photo": "assets/media/arch_custer_libbie_1864.jpg",
@@ -616,7 +692,18 @@
    "depth": true,
    "frame": true,
    "label": "GEORGE AND ELIZABETH CUSTER \u00b7 1864",
-   "dur": 11.18
+   "dur": 5.59
+  },
+  {
+   "photo": "assets/media/arch_custer_libbie_1864.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "depth": true,
+   "frame": true,
+   "dur": 5.59
   }
  ],
  "53": [
@@ -630,7 +717,18 @@
    "depth": true,
    "frame": true,
    "label": "\"CUSTER'S LAST FIGHT\" \u00b7 ANHEUSER-BUSCH LITHOGRAPH, 1896",
-   "dur": 16.97
+   "dur": 8.48
+  },
+  {
+   "photo": "assets/media/arch_becker_lithograph.jpg",
+   "move": "left",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "depth": true,
+   "frame": true,
+   "dur": 8.49
   },
   {
    "photo": "assets/media/arch_becker_lithograph.jpg",
@@ -666,10 +764,33 @@
    "depth": true,
    "frame": true,
    "label": "COMANCHE \u00b7 PHOTOGRAPH, 1887",
-   "dur": 14.61
+   "dur": 7.3
+  },
+  {
+   "photo": "assets/media/arch_comanche.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "dur": 7.31
   }
  ],
  "56": [
+  {
+   "photo": "assets/media/arch_treaty_1868.jpg",
+   "move": "up",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "TREATY OF FORT LARAMIE, 1868 \u00b7 NATIONAL ARCHIVES",
+   "dur": 5.92
+  },
   {
    "photo": "assets/media/headline_court1980.jpg",
    "move": "in",
@@ -677,7 +798,7 @@
     0.5,
     0.45
    ],
-   "dur": 5.92
+   "dur": 8.8
   },
   {
    "photo": "assets/media/arch_usv_sioux_nation.jpg",
@@ -693,7 +814,7 @@
     0.5,
     0.2
    ],
-   "dur": 16.56
+   "dur": 7.76
   },
   {
    "photo": "assets/media/arch_supreme_court.jpg",
