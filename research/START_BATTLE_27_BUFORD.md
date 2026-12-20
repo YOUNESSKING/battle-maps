@@ -1,5 +1,7 @@
 # START HERE: Battle 27, John Buford: the first LONG hybrid (owner 2026-12-19)
 
+> **PAUSED (owner 2026-12-19):** the owner chose the In The Margins format instead of a Top 3 hybrid for Battle 27; see `research/START_BATTLE_27_LITTLEBIGHORN.md`. Buford stays in the backlog for a later Top 3 film.
+
 You are the session **"Battle 27 Buford"**. Read this whole file first, then every file in section 1 in the order listed, before you write anything.
 Where this file conflicts with older rules, THIS FILE WINS.
 
