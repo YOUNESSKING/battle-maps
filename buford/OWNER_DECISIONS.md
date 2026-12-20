@@ -34,3 +34,4 @@ Each decision: what, why. The owner pre-approved everything; these are logged so
 9. **Narration:** 774.6 s (12:55) + 16 s tail. Voice A = Chatterbox conversion (`tts/convert_voice.py`, ref `tts/voices/test_A_chatterbox.mp3`).
    Pronunciation (PHON, `tools/tts_names.py`): Heth = HEETH, Pleasonton = PLEZ-en-ton, cupola = KYOO-puh-luh, Carlisle = car-LILE.
 10. **Rendering:** local SwiftShader by default (RunPod balance ~$0.50).
+11. **Thumbnails:** word HE DISMOUNTED. on both. A tag "2,700 ON FOOT" kept (the whole division dismounted; the 1 in 4 horse-holders were on foot too, just behind the line), B twist "AND HELD OFF 7,000 INFANTRY", B arrow note "2 HOURS" (conservative: ~7:30 first shot to ~10:15 Reynolds). B icon labelled "THE SEMINARY" (not "HELD GETTYSBURG": the town fell that afternoon). Art = vidIQ image generation -> AI disclosure. Critic rounds in youtube/THUMB_NOTES.md.
