@@ -259,15 +259,12 @@
    "dur": 7.03
   },
   {
-   "photo": "assets/media/arch_newspaper_masthead.jpg",
-   "move": "left",
+   "photo": "assets/media/quote_slaughter.jpg",
+   "move": "in",
    "focus": [
     0.5,
     0.5
    ],
-   "depth": true,
-   "frame": true,
-   "label": "BISMARCK WEEKLY TRIBUNE \u00b7 12 JULY 1876",
    "dur": 10.48
   },
   {
@@ -449,55 +446,8 @@
  ],
  "46": [
   {
-   "photo": "assets/media/arch_buffalo_skulls.jpg",
-   "move": "out",
-   "focus": [
-    0.5,
-    0.5
-   ],
-   "depth": true,
-   "frame": true,
-   "label": "BUFFALO SKULLS \u00b7 PHOTOGRAPH, c. 1892",
-   "dur": 4.02
-  },
-  {
-   "photo": "assets/media/arch_buffalo_skulls.jpg",
-   "move": "right",
-   "focus": [
-    0.35,
-    0.55
-   ],
-   "depth": true,
-   "frame": true,
-   "label": "BUFFALO SKULLS \u00b7 c. 1892",
-   "dur": 5.79
-  },
-  {
-   "photo": "assets/media/arch_buffalo_skulls.jpg",
-   "move": "left",
-   "focus": [
-    0.35,
-    0.55
-   ],
-   "depth": true,
-   "frame": true,
-   "dur": 5.79
-  },
-  {
-   "photo": "assets/media/arch_buffalo_skulls.jpg",
-   "move": "up",
-   "focus": [
-    0.5,
-    0.2
-   ],
-   "depth": true,
-   "frame": true,
-   "label": "BUFFALO SKULLS \u00b7 c. 1892",
-   "dur": 6.53
-  },
-  {
    "photo": "assets/media/arch_sitting_bull_1881_calumet.jpg",
-   "move": "in",
+   "move": "out",
    "focus": [
     0.5,
     0.3
@@ -508,6 +458,57 @@
    "start": [
     0.5,
     0.28
+   ],
+   "dur": 4.02
+  },
+  {
+   "photo": "assets/media/arch_buffalo_skulls.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "BUFFALO SKULLS \u00b7 PHOTOGRAPH, c. 1892",
+   "dur": 5.79
+  },
+  {
+   "photo": "assets/media/arch_buffalo_skulls.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "dur": 5.79
+  },
+  {
+   "photo": "assets/media/arch_red_cloud_agency.jpg",
+   "move": "right",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "LAKOTA LODGES \u00b7 1870s \u00b7 NATIONAL ARCHIVES",
+   "dur": 6.53
+  },
+  {
+   "photo": "assets/media/arch_sitting_bull_notman1885.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.36
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "SITTING BULL \u00b7 PHOTOGRAPH BY W. NOTMAN, 1885",
+   "start": [
+    0.5,
+    0.36
    ],
    "dur": 4.63
   }
@@ -536,26 +537,26 @@
   },
   {
    "photo": "assets/media/arch_sitting_bull_buffalo_bill1885.jpg",
-   "move": "in",
+   "move": "out",
    "focus": [
     0.5,
-    0.25
+    0.22
    ],
    "depth": true,
    "frame": true,
    "label": "SITTING BULL AND BUFFALO BILL \u00b7 MONTREAL, 1885",
    "start": [
     0.5,
-    0.3
+    0.22
    ],
    "dur": 8.15
   },
   {
    "photo": "assets/media/arch_sitting_bull_buffalo_bill1885.jpg",
-   "move": "out",
+   "move": "in",
    "focus": [
     0.5,
-    0.25
+    0.22
    ],
    "depth": true,
    "frame": true,
@@ -684,22 +685,26 @@
   },
   {
    "photo": "assets/media/arch_custer_libbie_1864.jpg",
-   "move": "in",
+   "move": "out",
    "focus": [
     0.5,
-    0.35
+    0.3
    ],
    "depth": true,
    "frame": true,
    "label": "GEORGE AND ELIZABETH CUSTER \u00b7 1864",
+   "start": [
+    0.5,
+    0.3
+   ],
    "dur": 5.59
   },
   {
    "photo": "assets/media/arch_custer_libbie_1864.jpg",
-   "move": "out",
+   "move": "in",
    "focus": [
     0.5,
-    0.35
+    0.3
    ],
    "depth": true,
    "frame": true,
@@ -789,7 +794,7 @@
    "depth": true,
    "frame": true,
    "label": "TREATY OF FORT LARAMIE, 1868 \u00b7 NATIONAL ARCHIVES",
-   "dur": 5.92
+   "dur": 8.72
   },
   {
    "photo": "assets/media/headline_court1980.jpg",
@@ -798,7 +803,7 @@
     0.5,
     0.45
    ],
-   "dur": 8.8
+   "dur": 6.0
   },
   {
    "photo": "assets/media/arch_usv_sioux_nation.jpg",

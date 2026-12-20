@@ -10,6 +10,7 @@ QUOTES = {
     "twomoons": ("\u201cWe circled all around him, swirling like water around a stone.\u201d", "TWO MOONS, NORTHERN CHEYENNE · TO HAMLIN GARLAND, 1898"),
     "treaty12": ("\u201c... unless executed and signed by at least three-fourths of all the adult male Indians, occupying or interested in the same.\u201d", "TREATY OF FORT LARAMIE, 1868 · ARTICLE XII"),
     "renoverdict": ("\u201c... there was nothing in his conduct which requires animadversion from this Court.\u201d", "RENO COURT OF INQUIRY · CHICAGO, 1879"),
+    "slaughter": ("\u201cThe greatest slaughter of United States troops by Indians on record.\u201d", "A NEWSPAPER EDITORIAL · JULY 1876"),
     "riperank": ("\u201cA more ripe and rank case of dishonorable dealings will never, in all probability, be found in our history.\u201d", "U.S. COURT OF CLAIMS, 1975 · QUOTED BY THE SUPREME COURT, 1980"),
 }
 DARK = {
