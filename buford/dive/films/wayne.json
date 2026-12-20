@@ -1,0 +1,215 @@
+{
+ "name": "Wayne #24 hook (dive onto Stony Point, King's Ferry)",
+ "_content": "DRAFT (scene agent A, 2026-12-09). map / target / times / overlays of ONE film (map px of hwide; film seconds). Everything else is the locked v6 dive (lock v2). K 2.2: at 2.3+ the v6 opening view (tilt 46, dist 640) reaches past hwide's top edge (void); 2.2 keeps West Point in and the baked names small. landKey = hook-a's camera at SW+1.5 (stony 1615,715 x3.2 = hwide x25.6; dist = 1080 / (25.6 * K * 2 tan 16 deg)). gradeMatch = Custer's values, measured OK (landed dive 88/103/85 vs hook-a 90/102/86) (landed 3D frame vs hook-a frame, centre 900x600). Flag pins have no start time in the locked dive (visible from frame 0, gone at SW-0.2). Asset files the coordinator must place in dive/assets: gb_flag_1606.png, us_flag_13star.png (wayne/assets/media), blue_box.png (= wayne/assets/media/dive_blue_box.png); make_assets.py reads hwide_m*/stony_m* from marion/assets (copy stony_m_close as stony_m2 like Custer decision 19). | pilot critic A F2: KF trace t1 7.25 -> 6.6 (it floated over solid cloud).",
+ "maps": {
+  "wide": "hwide",
+  "wideSize": [
+   2880,
+   1620
+  ],
+  "close": "stony",
+  "closeBox": [
+   1166.75,
+   685.875,
+   360,
+   202.5
+  ]
+ },
+ "K": 2.2,
+ "target": [
+  1368.625,
+  775.25
+ ],
+ "sw": 7.4,
+ "landDur": 1.4,
+ "dur": 9.6,
+ "landKey": {
+  "at": [
+   1518.0,
+   706.0
+  ],
+  "dist": 33.44,
+  "tilt": 7,
+  "yaw": 0,
+  "fov": 32
+ },
+ "gradeMatch": {
+  "M3": [
+   107.4,
+   110.8,
+   66.2
+  ],
+  "S3": [
+   9.1,
+   8.3,
+   7.3
+  ],
+  "M2": [
+   109.1,
+   112.9,
+   60.8
+  ],
+  "S2": [
+   9.7,
+   9.2,
+   8.0
+  ]
+ },
+ "plaque": {
+  "t": 1.05,
+  "month": "Summer 1779"
+ },
+ "roads": {
+  "KF": [
+   [
+    1340,
+    782
+   ],
+   [
+    1352,
+    779
+   ],
+   [
+    1362,
+    776
+   ],
+   [
+    1372,
+    772
+   ],
+   [
+    1378,
+    768
+   ],
+   [
+    1384,
+    760
+   ],
+   [
+    1391,
+    750
+   ],
+   [
+    1398,
+    741
+   ],
+   [
+    1406,
+    737
+   ],
+   [
+    1416,
+    733
+   ],
+   [
+    1428,
+    729
+   ]
+  ]
+ },
+ "pins": [
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "X",
+   "p": [
+    1360,
+    778
+   ],
+   "t0": 0,
+   "t1": 7.1,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "X",
+   "p": [
+    1414,
+    734
+   ],
+   "t0": 3.85,
+   "t1": 7.1,
+   "region": "wide",
+   "fade": 0.3,
+   "drop": true
+  },
+  {
+   "kind": "flag",
+   "src": "assets/gb_flag_1606.png",
+   "p": [
+    1446,
+    712
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/us_flag_13star.png",
+   "p": [
+    1352,
+    252
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1395,
+    205
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1462,
+    238
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1290,
+    330
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1322,
+    440
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1238,
+    560
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Hudson",
+   "p": [
+    1465,
+    870
+   ],
+   "dy": 0,
+   "t0": 5.15,
+   "size": 26,
+   "fade": 0.6
+  }
+ ],
+ "flagsOffBeforeSwap": 0.2,
+ "trace": {
+  "roads": [
+   "KF"
+  ],
+  "t0": 6.15,
+  "t1": 6.6
+ }
+}

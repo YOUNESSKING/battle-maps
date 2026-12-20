@@ -1,0 +1,21 @@
+{
+ "name": "east_m",
+ "center": [
+  38.75,
+  -77.4
+ ],
+ "zoom": 8,
+ "origin_world_px": [
+  17237,
+  24294
+ ],
+ "size": [
+  2880,
+  1620
+ ],
+ "meters_per_px": 476.9,
+ "sea_below": 0.5,
+ "credit": "Terrain: Mapzen / AWS Terrain Tiles (open data)",
+ "hd_scale": 2,
+ "baked_for_scale": 0.8
+}

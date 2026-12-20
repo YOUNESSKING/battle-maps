@@ -1,0 +1,74 @@
+{
+ "m3-7": {
+  "from": "One of Hancock's staff officers",
+  "to": "carried his belongings back to Hancock,",
+  "shots": [
+   {
+    "photo": "assets/media/arch_armistead.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.28
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "LEWIS A. ARMISTEAD · PHOTOGRAPH",
+    "start": [
+     0.5,
+     0.26
+    ]
+   }
+  ]
+ },
+ "e-1": {
+  "from": "In eighteen eighty,",
+  "to": "in American history.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_hancock_1880.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "HANCOCK AND ENGLISH · CAMPAIGN POSTER, 1880"
+   }
+  ]
+ },
+ "m1-10": {
+  "from": "A year later,",
+  "to": "on ground he had never seen.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_fort_magruder.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "HANCOCK'S CHARGE, WILLIAMSBURG, 5 MAY 1862 · LITHOGRAPH, c. 1893"
+   }
+  ]
+ },
+ "m2-1": {
+  "from": "south of the town",
+  "to": "before the rest of the Union army arrived.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_cemetery_hill.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "CEMETERY HILL GATEHOUSE, GETTYSBURG · PHOTOGRAPH, JULY 1863"
+   }
+  ]
+ }
+}
