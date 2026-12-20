@@ -1,8 +1,8 @@
 """Little Bighorn thumbnail A (MAIN) = the In The Margins merge, round 2 (critic r1: less Margins copy, more OUR look).
 OUR warm painted Style W map of the real valley (assets/lbwide_m.jpg + lbwide_hd_lift relief + carved river from lbwide_m_water.png), darkened but warm;
 big unit blocks in our film's style (blue cavalry on the east bluffs + Reno Hill, red along the village on the west bank) with soft drop shadows;
-ONE red hand-drawn wobbly route (~10 px) with a glowing dot, ending on a dark pine dome + carved "BLACK HILLS" label (symbolic destination);
-the REAL D. F. Barry c.1883 photograph of Sitting Bull (public domain; rembg cut, tools/make_thumb_cut_lb.py; tone only) on a deep red circle with a thin cream rim,
+ONE red hand-drawn wobbly route (~10 px) with a glowing dot, running off the top edge to a cream tag TO THE BLACK HILLS -> (round 3: no Black Hills on the valley map);
+the REAL D. F. Barry c.1883 photograph of Sitting Bull (public domain; rembg cut, tools/make_thumb_cut_lb.py; tone only) on an oxblood circle with a thick gold ring (brand mark),
 head breaking out of the top; caption THEY WON / THEN LOST IT ALL / WHAT HISTORY LEFT OUT · 1876-1980 on cream strips with our gold hairline (date-plate brand mark).
 usage (from littlebighorn/): python3 tools/make_thumb_margins_lb.py  -> youtube/thumb_A.jpg"""
 import math, numpy as np, cv2
@@ -19,7 +19,7 @@ watA = Image.open("assets/lbwide_m_water.png").split()[3]
 wat = watA.crop((X0 // 2, Y0 // 2, (X0 + CW) // 2, (Y0 + CH) // 2)).resize((W, H), Image.LANCZOS)
 p = np.array(paint).astype(np.float32) / 255; r = np.array(rel).astype(np.float32) / 255; wm = np.array(wat).astype(np.float32) / 255
 r = (r - r.mean()) / (r.std() + 1e-6)
-base = p * np.array([1.02, 0.92, 0.70], np.float32) * 0.62                # warm (olive -> ochre), darkened
+base = p * np.array([1.02, 0.92, 0.70], np.float32) * 0.70                # warm (olive -> ochre), darkened
 base = base * (1 + 0.20 * r[..., None])                                   # painted relief, a little stronger
 wm_s = cv2.GaussianBlur(wm, (0, 0), 0.9)
 bank = cv2.GaussianBlur(wm, (0, 0), 3.0)[..., None]; base = base * (1 - 0.35 * np.clip(bank * 2.2, 0, 1))   # carved dark banks
@@ -52,27 +52,12 @@ for y in [860, 915, 970, 1025]:                                      # the villa
     c, a = along(y, -70); im = block(im, c, RED, 50, 27, a)
 for y in [880, 935, 990]:                                                  # Custer's battalion on the east bluffs
     c, a = along(y, 95); im = block(im, c, BLUE, 50, 27, a, True)
-for y in [1080]:                                                            # Reno Hill
-    c, a = along(y, 105); im = block(im, c, BLUE, 50, 27, a, True)
-# ---------------- Black Hills: small dark pine dome + carved label (route destination) ----------------
-DX, DY, DW, DH = 610, 210, 190, 104                                         # dome centre-bottom, width, height
-S = 3; dl = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0)); dd = ImageDraw.Draw(dl)
-us = np.linspace(-1, 1, 160); prof = np.sqrt(np.clip(1 - us ** 2, 0, 1)) ** 1.25 * (1 + 0.07 * np.sin(us * 9))
-poly = [((DX + u * DW / 2) * S, (DY - pf * DH) * S) for u, pf in zip(us, prof)]
-dd.polygon(poly + [((DX + DW / 2) * S, DY * S), ((DX - DW / 2) * S, DY * S)], fill=(14, 24, 16, 255))
-for _ in range(260):
-    u = rng.uniform(-0.97, 0.97); t = np.interp(u, us, prof); y = DY - rng.uniform(0, t) * DH; x = DX + u * DW / 2; h_ = rng.uniform(9, 15)
-    lv = rng.uniform(0.6, 1); dd.polygon([((x - h_ * 0.35) * S, y * S), (x * S, (y - h_) * S), ((x + h_ * 0.35) * S, y * S)], fill=(int(16 * lv), int(38 * lv), int(24 * lv), 255))
-    dd.polygon([(x * S, (y - h_) * S), ((x + h_ * 0.35) * S, y * S), ((x + h_ * 0.05) * S, y * S)], fill=(int(46 * lv), int(70 * lv), int(44 * lv), 255))
-dl = dl.resize((W, H), Image.LANCZOS)
-sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sh.paste(Image.new("RGBA", (W, H), (0, 0, 0, 170)), (5, 7), dl.split()[3]); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(6))); im = Image.alpha_composite(im, dl)
-def carved(im, xy, text, size, fill=(244, 228, 186)):
-    f = ImageFont.truetype(CIN, size); g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).text(xy, text, font=f, fill=(0, 0, 0, 255), anchor="mt", stroke_width=4, stroke_fill=(0, 0, 0, 255))
-    im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(4))); ImageDraw.Draw(im).text(xy, text, font=f, fill=fill + (255,), anchor="mt", stroke_width=1, stroke_fill=(60, 36, 12)); return im
-im = carved(im, (DX, DY - DH - 52), "BLACK HILLS", 36)
+def carved(im, xy, text, size, fill=(244, 222, 160), anchor="la"):
+    f = ImageFont.truetype(CIN, size); g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).text(xy, text, font=f, fill=(0, 0, 0, 255), anchor=anchor, stroke_width=5, stroke_fill=(0, 0, 0, 255))
+    im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(5))); ImageDraw.Draw(im).text(xy, text, font=f, fill=fill + (255,), anchor=anchor, stroke_width=1, stroke_fill=(60, 36, 12)); return im, f.getbbox(text, anchor=anchor)
 # ---------------- ONE red hand-drawn route, glowing dot -> Black Hills ----------------
 v0 = along(970, -70)[0]
-route = [v0, (v0[0] + 34, v0[1] + 62), (v0[0] + 120, v0[1] + 96), (v0[0] + 225, v0[1] + 82), (v0[0] + 300, v0[1] + 30), (DX - 120, DY + 30), (DX - DW / 2 - 4, DY - 10)]
+route = [v0, (v0[0] + 34, v0[1] + 62), (v0[0] + 120, v0[1] + 96), (v0[0] + 225, v0[1] + 82), (v0[0] + 320, v0[1] + 20), (620, 120), (700, 40), (748, -40)]   # off the top edge: the Black Hills lie ~300 km away
 def catmull(P, n=40):
     P = [P[0]] + P + [P[-1]]; out = []
     for i in range(1, len(P) - 2):
@@ -85,7 +70,7 @@ wob = np.cumsum(rng.normal(0, 1.1, (L, 2)), axis=0); wob -= np.linspace(0, 1, L)
 k = np.ones(9) / 9; wob = np.stack([np.convolve(wob[:, 0], k, "same"), np.convolve(wob[:, 1], k, "same")], 1); wob[:8] *= np.linspace(0, 1, 8)[:, None]; wob[-8:] *= np.linspace(1, 0, 8)[:, None]
 pts = pts + wob * 1.3
 S = 3; lay = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-seq = [tuple(q * S) for q in pts[:-8]]
+seq = [tuple(q * S) for q in pts]
 for i in range(len(seq) - 1):
     wdt = S * (9.5 + 1.6 * math.sin(i * 0.17) + 1.2 * rng.random())
     d.line([seq[i], seq[i + 1]], fill=(228, 32, 26, 255), width=int(wdt)); d.ellipse([seq[i][0] - wdt / 2, seq[i][1] - wdt / 2, seq[i][0] + wdt / 2, seq[i][1] + wdt / 2], fill=(228, 32, 26, 255))
@@ -93,7 +78,7 @@ ex, ey = pts[-1]; bx, by = pts[-12]; ang = math.atan2(ey - by, ex - bx); hl, hw 
 back = (ex - math.cos(ang) * hl, ey - math.sin(ang) * hl)
 head = [(ex, ey), (back[0] + math.cos(ang + math.pi / 2) * hw, back[1] + math.sin(ang + math.pi / 2) * hw), (ex - math.cos(ang) * hl * 0.6, ey - math.sin(ang) * hl * 0.6),
         (back[0] - math.cos(ang + math.pi / 2) * hw, back[1] - math.sin(ang + math.pi / 2) * hw)]
-d.polygon([(x * S, y * S) for x, y in head], fill=(228, 32, 26, 255))
+pass   # no arrowhead: the line runs off the map
 lay = lay.resize((W, H), Image.LANCZOS); a_ = lay.split()[3]
 sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sh.paste(Image.new("RGBA", (W, H), (0, 0, 0, 180)), (4, 6), a_); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(4)))
 gl = Image.new("RGBA", (W, H), (255, 70, 40, 0)); gl.putalpha(a_.filter(ImageFilter.GaussianBlur(10)).point(lambda v: int(v * 0.5))); im = Image.alpha_composite(im, gl)
@@ -102,12 +87,20 @@ gx, gy = pts[0]
 for rr, al in [(38, 50), (24, 90), (14, 170)]:
     g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([gx - rr, gy - rr, gx + rr, gy + rr], fill=(255, 130, 80, al)); im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(rr * 0.5)))
 ImageDraw.Draw(im).ellipse([gx - 10, gy - 10, gx + 10, gy + 10], fill=(255, 238, 222, 255), outline=(228, 32, 26, 255), width=4)
+im, _tb = carved(im, (770, 22), "TO THE BLACK HILLS", 30)
+_tx = 770 + _tb[2] + 12; _ty = 22 + (_tb[1] + _tb[3]) / 2
+_ar = [(_tx, _ty - 6), (_tx + 18, _ty - 6), (_tx + 18, _ty - 13), (_tx + 34, _ty), (_tx + 18, _ty + 13), (_tx + 18, _ty + 6), (_tx, _ty + 6)]
+_g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(_g).polygon([(x + 2, y + 3) for x, y in _ar], fill=(0, 0, 0, 230)); im = Image.alpha_composite(im, _g.filter(ImageFilter.GaussianBlur(3)))
+ImageDraw.Draw(im).polygon(_ar, fill=(244, 222, 160, 255), outline=(60, 36, 12, 255))
+print("tag", 770, _tx + 34)
+# dark glow behind the head so the sepia hair separates from the brighter map
+_dg = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(_dg).ellipse([800, 110, 1200, 470], fill=(14, 9, 4, 200)); im = Image.alpha_composite(im, _dg.filter(ImageFilter.GaussianBlur(45)))
 # ---------------- portrait on a deep red circle (bleeds off right + bottom), head breaking out ----------------
 CX, CY, CR = 1000, 548, 305
 shc = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(shc).ellipse([CX - CR - 4, CY - CR + 10, CX + CR, CY + CR + 10], fill=(0, 0, 0, 210)); im = Image.alpha_composite(im, shc.filter(ImageFilter.GaussianBlur(18)))
 circ = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cd = ImageDraw.Draw(circ)
-cd.ellipse([CX - CR - 5, CY - CR - 5, CX + CR + 5, CY + CR + 5], fill=(238, 226, 200, 255))   # thin cream rim
-cd.ellipse([CX - CR, CY - CR, CX + CR, CY + CR], fill=(168, 16, 20, 255)); im = Image.alpha_composite(im, circ)
+cd.ellipse([CX - CR - 12, CY - CR - 12, CX + CR + 12, CY + CR + 12], fill=(110, 76, 22, 255)); cd.ellipse([CX - CR - 10, CY - CR - 10, CX + CR + 10, CY + CR + 10], fill=(222, 176, 78, 255)); cd.ellipse([CX - CR - 2, CY - CR - 2, CX + CR + 2, CY + CR + 2], fill=(110, 76, 22, 255))   # thick gold ring (brand mark)
+cd.ellipse([CX - CR, CY - CR, CX + CR, CY + CR], fill=(140, 14, 18, 255)); im = Image.alpha_composite(im, circ)   # oxblood
 cg = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(cg).ellipse([CX - CR * 0.7, CY - CR * 0.75, CX + CR * 0.5, CY + CR * 0.2], fill=(220, 40, 34, 120)); im = Image.alpha_composite(im, cg.filter(ImageFilter.GaussianBlur(60)))   # subtle lift behind the head
 cut = Image.open("youtube/thumb/sb_barry_cut.png").convert("RGBA")
 FT, FB, FXc = 905, 1395, 1085; FACE = 305; s_ = FACE / (FB - FT)            # hairline-to-chin 305 px = 42 % of 720

@@ -36,3 +36,10 @@ Files: `thumb_A.jpg` (MAIN, In The Margins merge), `thumb_B.jpg` (Test & Compare
 - A route: ~10 px, wobblier, now ends on a small dark pine dome with a carved Cinzel "BLACK HILLS" label (symbolic destination, drawn in code); kept >= 45 px above the caption.
 - B: hierarchy swapped: THEY WON smaller cream Anton, THEN LOST IT ALL full-width Anton with LOST IT ALL bright red + dark outline (reads at 168 px); seal/arrow/island 1.3x; arrow now cool blue (not gold); island greyed and cold with a small "1877" wax seal (the 1877 Act), no warm halo; BLACK HILLS label bottom ~y 598.
 - Still open: critic 2's idea to make line 1 "THEY BEAT CUSTER" was NOT applied (owner's words kept). The critics have not re-scored round 2.
+
+## Round 3 (final; critics r2: A 7.9/7.8, B 7.6/8.2); r2 files kept as thumb_A_r2.jpg / thumb_B_r2.jpg. Caption words unchanged.
+- A truth fix: the Black Hills mound and its label are deleted from the valley map. The red route now runs off the top edge (east/upper right) and ends on a small cream Cinzel edge tag "TO THE BLACK HILLS" + a drawn arrow (top band, clear of the face and the timestamp corner). The lone Reno Hill block is dropped (it sat on the route, in the wrong spot).
+- A brand mark: oxblood circle with a thick gold ring (~8 px gold between dark hairlines) instead of the thin cream rim.
+- A map ~13 % brighter (warm painted map), with a soft dark glow behind the head so the sepia hair separates.
+- B: the arrow is one smooth tapered glowing gold arc (cubic, ~1.6x longer, from the top of the 1876 seal to the island); the LITTLE BIGHORN label is dropped (the seal says 1876); BLACK HILLS label bigger (58 px, bottom ~y 605, clear of the timestamp zone); seal + island ~1.1-1.2x; the 1877 seal smaller and dulled so 1876 (bright) -> 1877 (dark) reads; portrait gets a warm top/left rim light and a stronger soft drop shadow.
+- Still nothing AI-made; the portrait is the real Barry photo, tone only. Critics have not re-scored round 3.

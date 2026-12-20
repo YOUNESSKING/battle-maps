@@ -1,7 +1,7 @@
 """Little Bighorn thumbnail B (Test & Compare) in the Grand Maneuver recipe (after hancock/tools/make_thumb_v10_hc.py; reference reference/thumbnails/example-B-*):
 navy map (our lbwide map: river mask + faint relief), the REAL D. F. Barry c.1883 photograph of Sitting Bull on the LEFT (tighter crop than A, warm tone only, no repaint),
 round 2: THEY WON (cream Anton, smaller) over the twist THEN LOST IT ALL (big Anton, LOST IT ALL bright red, dark outline); same words as A, red wax seal (plain wax, embossed 1876) at LITTLE BIGHORN ->
-ONE cool blue arrow -> the BLACK HILLS as a greyed pine island with a small 1877 seal (the land lost; drawn in code).
+round 3: ONE smooth tapered glowing gold arc -> the BLACK HILLS as a greyed pine island with a small dark 1877 seal; no LITTLE BIGHORN label (the land lost; drawn in code).
 usage (from littlebighorn/): python3 tools/make_thumb_v10_lb.py  -> youtube/thumb_B.jpg"""
 import math, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageChops
@@ -30,8 +30,11 @@ cut = Image.fromarray(np.clip(sep * 255, 0, 255).astype(np.uint8)).convert("RGBA
 PX, PY = 200, 228                                                      # face centre x, hairline y in the thumbnail
 big = Image.new("RGBA", (W + 4000, H + 4000), (0, 0, 0, 0)); big.alpha_composite(cut, (int(PX - FXc * s_) + 2000, int(PY - FT * s_) + 2000)); lay = big.crop((2000, 2000, 2000 + W, 2000 + H))
 fade = Image.fromarray((np.clip((yy - 125) / 100.0, 0, 1) ** 1.3 * 255).astype(np.uint8)); lay.putalpha(ImageChops.multiply(lay.split()[3], fade))
-sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sh.paste(Image.new("RGBA", (W, H), (0, 0, 0, 190)), (12, 10), lay.split()[3]); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(14)))
+sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sh.paste(Image.new("RGBA", (W, H), (0, 0, 0, 235)), (16, 12), lay.split()[3]); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(16)))
 im = Image.alpha_composite(im, lay)
+_a = lay.split()[3]; _e = ImageChops.subtract(_a, _a.filter(ImageFilter.MinFilter(5))).filter(ImageFilter.GaussianBlur(1))
+_side = Image.fromarray((np.clip(1.2 - xx / 520.0, 0.25, 1) * np.clip(1.3 - yy / 600.0, 0.3, 1) * 255).astype(np.uint8))   # warm rim strongest on the top/left (hair) edge
+_rim = Image.new("RGBA", (W, H), (242, 215, 160, 0)); _rim.putalpha(ImageChops.multiply(_e, _side).point(lambda v: int(v * 0.75))); im = Image.alpha_composite(im, _rim)
 # ---------------- word + twist ----------------
 def fit(font_path, text, width, start):
     s = start
@@ -51,7 +54,7 @@ im = outlined(im, (x2, y2), [("THEN ", (246, 238, 220)), ("LOST IT ALL", (255, 4
 twist_bot = y2 + bb2[3]
 print("line1", (x1 + bb1[0], 22, RIGHT, 22 + bb1[3] - bb1[1]), "line2", (x2 + bb2[0], y2 + bb2[1], x2 + bb2[2], twist_bot))
 # ---------------- Black Hills island: a dark pine-covered massif drawn in code, floating on mist, warm glow behind ----------------
-IX, IY = 1062, 528; ww, ih = 390, 215; base_y = int(ih * 0.80)
+IX, IY = 1070, 540; ww, ih = 410, 230; base_y = int(ih * 0.80)
 xs = np.arange(ww, dtype=np.float32); u = (xs - ww / 2) / (ww / 2)
 prof = (0.70 * np.exp(-((u + 0.02) / 0.62) ** 2) + 0.22 * np.exp(-((u + 0.38) / 0.20) ** 2) + 0.20 * np.exp(-((u - 0.30) / 0.18) ** 2) + 0.12 * np.exp(-((u - 0.02) / 0.10) ** 2))
 prof = prof * np.clip(1 - u ** 8, 0, 1); prof = prof / prof.max()
@@ -99,6 +102,8 @@ def seal(im, c, R, txt="1876", dull=1.0):
     d.text((sx + 2, sy + 3), t, font=f, fill=(70, 4, 8, 255), anchor="mm"); d.text((sx, sy), t, font=f, fill=(238, 214, 150, 255), anchor="mm")
     hl = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(hl).ellipse([sx - R * 0.75, sy - R * 0.85, sx - R * 0.05, sy - R * 0.35], fill=(255, 210, 210, 80))
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([sx - R + 6, sy - R + 11, sx + R + 6, sy + R + 11], fill=(0, 0, 0, 180))
+    if dull < 1:   # a darker, dulled seal for the land taken in 1877
+        la = np.array(lay).astype(np.float32); la[..., :3] *= dull; lay = Image.fromarray(la.astype(np.uint8)); hl = Image.new("RGBA", im.size, (0, 0, 0, 0))
     im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(9))); im = Image.alpha_composite(im, lay); return Image.alpha_composite(im, hl.filter(ImageFilter.GaussianBlur(10)))
 def glow_arrow(im, pts, w0, w1, S=3):
     Wb, Hb = W * S, H * S; (a, b, c, e) = [(x * S, y * S) for x, y in pts]; N = 220
@@ -116,21 +121,20 @@ def glow_arrow(im, pts, w0, w1, S=3):
     nb = lambda f, s: (bx + math.cos(ang) * hl * f + math.cos(ang + math.pi / 2) * hw * s, by + math.sin(ang) * hl * f + math.sin(ang + math.pi / 2) * hw * s)
     poly = Lf + [nb(-0.12, 1.0), (ex, ey), nb(-0.12, -1.0)] + Rt[::-1]
     m = Image.new("L", (Wb, Hb), 0); ImageDraw.Draw(m).polygon(poly, fill=255)
-    gl = Image.new("RGBA", (Wb, Hb), (110, 180, 255, 0)); gl.putalpha(m.filter(ImageFilter.GaussianBlur(12 * S)).point(lambda v: int(min(255, v * 1.6) * 0.55)))
+    gl = Image.new("RGBA", (Wb, Hb), (255, 196, 110, 0)); gl.putalpha(m.filter(ImageFilter.GaussianBlur(12 * S)).point(lambda v: int(min(255, v * 1.6) * 0.65)))
     sh = Image.new("RGBA", (Wb, Hb), (0, 0, 0, 0)); sh.paste(Image.new("RGBA", (Wb, Hb), (0, 0, 0, 150)), (5 * S, 8 * S), m)
-    rim = Image.new("RGBA", (Wb, Hb), (40, 92, 170, 255)); rim.putalpha(m)
-    body = Image.new("RGBA", (Wb, Hb), (140, 196, 250, 255)); body.putalpha(m.filter(ImageFilter.MinFilter(2 * S + 1)))
+    rim = Image.new("RGBA", (Wb, Hb), (176, 124, 40, 255)); rim.putalpha(m)
+    body = Image.new("RGBA", (Wb, Hb), (246, 214, 132, 255)); body.putalpha(m.filter(ImageFilter.MinFilter(2 * S + 1)))
     lay = Image.alpha_composite(Image.alpha_composite(Image.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6 * S)), gl), rim), body)
     return Image.alpha_composite(im, lay.resize((W, H), Image.LANCZOS))
-SX, SY = 628, 485
-im = seal(im, (SX, SY), 90)
-im = seal(im, (IX + 92, oy + base_y - 92), 42, "1877")
-im = glow_arrow(im, [(SX + 100, SY - 20), (SX + 160, SY - 80), (IX - ww / 2 - 120, SY - 86), (IX - ww / 2 - 6, SY - 30)], 20, 30)
+SX, SY = 625, 505
+im = seal(im, (SX, SY), 98)
+im = seal(im, (IX + 96, oy + base_y - 100), 32, "1877", 0.55)
+im = glow_arrow(im, [(SX + 52, SY - 96), (SX + 120, SY - 175), (IX - ww / 2 - 90, SY - 175), (IX - ww / 2 + 8, SY - 62)], 10, 24)
 def label(im, xy, text, size, fill=(246, 230, 190)):
     f = ImageFont.truetype(CIN, size); g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).text(xy, text, font=f, fill=(0, 0, 0, 255), anchor="mt")
     im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(5))); ImageDraw.Draw(im).text(xy, text, font=f, fill=fill + (255,), anchor="mt", stroke_width=1, stroke_fill=(40, 26, 10)); return im
-im = label(im, (SX + 22, SY + 112), "LITTLE BIGHORN", 40)
-im = label(im, (IX, ih_lab), "BLACK HILLS", 48)
+im = label(im, (IX, ih_lab), "BLACK HILLS", 58)
 gr = rng.normal(0, 4, (H, W, 1)).astype(np.float32); a = np.array(im.convert("RGB")).astype(np.float32) + gr
 out = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); out.save("youtube/thumb_B.jpg", quality=93)
 print("island", ox, oy, ww, ih, "label y", ih_lab)
