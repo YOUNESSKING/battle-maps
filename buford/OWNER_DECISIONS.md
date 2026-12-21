@@ -112,3 +112,14 @@ Each decision: what, why. The owner pre-approved everything; these are logged so
     timing, not scene work); Gettysburg 2D tree overlays (new art); hook-d sweep arrows; banner name tags 1.4x / hook-5 tags (locked banner kit); audio
     nice-to-haves (609.73 tail fade, 612 cue -4 dB, 675.87 ripple, promise/hook-end pauses: voice/audio work for the coordinator).
     LOOK LOCK OK; lint ok on every scene + the dive film.
+
+21. **Full build r3 + critic round 3 (the last round) + final fixes.** r3 build (round-3 voice + scene fixes): 13:10.6 (790.57 s), -14.2 LUFS,
+    TP -2.5 dBTP, LRA 2.7; SOUND LOCK OK; LOOK LOCK OK + lint; seam 7.3-8.5 s: one Gettysburg label / town / roads (flow align p99 14 px).
+    Gate MP4: 13 dark frames = the method-card panels (checked by eye, as r2); flash sync 6 fails (m1d 6528/6957/7039, m3e 19111/19294/19302;
+    r2 had 10), all audibly in sync per critic B r2/r3 = camera-pan / smoke false positives.
+    Critics r3: A LOOK 8.6, REALISM 8.7, COOL 8.4, OVERALL **8.5**; B STAKES PASS, STORY+SYNC 8.8, SOUND 8.7, READABILITY 8.4, OVERALL **8.7**.
+    Both at or above the 8.5 target. Applied after r3 (quick, one scene): m1c gold road to Pope rerouted east of McDowell's banner and north to the
+    frame edge toward Pope (critic A #1: it speared the portrait); the courier's grey tween is a fromTo (critic B: one black frame at 190.23 s).
+    m1c re-rendered, final finalize + limiter + 720p (`tools/queue_r5.sh`).
+    Declined: gold ring over "urg" at 8.1-8.5 s (hook-c re-render for a nice-to-have); THE ARMIES on the clean end map 771-773 s (by design: the key
+    is shown only on the clean map after the cards and leaves 2 s before the cut); promise at 16.06 s (1 s late, re-voice of the hook).

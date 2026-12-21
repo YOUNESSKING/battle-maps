@@ -109,12 +109,13 @@ OVL.appendChild(NOTE); const NP0 = [MCD[0] - 2, MCD[1] - 26];
 gsap.set(NOTE, { attr: { transform: `translate(${NP0[0]} ${NP0[1]})` }, opacity: 0 });
 tl.to(NOTE, { opacity: 1, duration: 0.3 }, W_.mcd + 0.6);
 tl.to(NOTE.querySelector("rect"), { attr: { fill: "#a9a59b" }, duration: 0.6 }, W_.held + 0.2);
-tl.to(B.units.cr.el.querySelector(".blk"), { filter: "grayscale(1) brightness(.75)", duration: 0.6 }, W_.held + 0.2);
+tl.fromTo(B.units.cr.el.querySelector(".blk"), { filter: "grayscale(0) brightness(1)" }, { filter: "grayscale(1) brightness(.75)", duration: 0.6, immediateRender: false }, W_.held + 0.2);   // full r3 (critic B): no 1-frame black
 SFX("tick", W_.held + 0.25);
 // full r1 (critic B #5, STYLE_LOCK 1d "But... instead"): "But instead": the note's road on to Pope (NE, off frame) starts to draw in gold and stops
 //   short (it fades), the note gives a halt pulse: it is NOT going on up the chain
 // full r2: the road draws on "of sending it on to Pope" (reaches its stop on "Pope"), fades; the halt pulse on "McDowell held on to it"
-{ const A = [NP0[0] + 8, NP0[1] - 6], Bp = [A[0] + (POPE0[0] - A[0]) * 0.36, A[1] + (POPE0[1] - A[1]) * 0.36], g = document.createElementNS(NSs, "g"), d = `M${A[0]} ${A[1]} L${Bp[0].toFixed(1)} ${Bp[1].toFixed(1)}`;
+// full r3 (critic A #1): the road no longer spears the portrait: east from the note, clear of the banner, then north to the frame edge toward Pope
+{ const A = [NP0[0] + 10, NP0[1] + 2], g = document.createElementNS(NSs, "g"), d = `M${A[0]} ${A[1]} C1790 ${A[1] + 4} 1818 ${A[1] - 4} 1832 900 S1868 800 1888 745`;
   g.innerHTML = `<path d="${d}" fill="none" stroke="rgba(30,22,8,.7)" stroke-width="3.4" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#e8c463" stroke-width="1.6" stroke-linecap="round"/>`;
   OVL.appendChild(g); const ps = [...g.querySelectorAll("path")], L = ps[0].getTotalLength(); gsap.set(ps, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }); gsap.set(g, { opacity: 0 });
   tl.to(g, { opacity: 1, duration: 0.12 }, W_.inst + 0.45); tl.to(ps, { attr: { "stroke-dashoffset": 0 }, duration: W_.topo - W_.inst - 0.45, ease: "sine.inOut" }, W_.inst + 0.45);
