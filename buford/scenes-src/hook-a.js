@@ -8,7 +8,7 @@
 // Voice (voice.wav silences): "In eighteen sixty-three," 0.00-1.45 ("eighteen" ~0.25) | "whoever held the ten roads of one small town would hold the
 //   ground for the biggest battle of the war:" 1.92-7.45 ("ten roads" ~3.0) | "Gettysburg." 8.01-8.66 | silence to 9.47.
 // Beats: under the dive (films/buford.json): red columns advancing from frame 0 (Heth / Hill down the Chambersburg Pike from Cashtown, Ewell down the
-//   Carlisle Road from the north), Buford's cavalry at the town (blue); plaque JUNE 1863 on "eighteen sixty-three" (0.30, hit + shake); "ten roads":
+//   Carlisle Road from the north), Buford's cavalry at the town (blue); plaque 1863 (year only) on "eighteen sixty-three" (0.30, hit + shake); "ten roads":
 //   stamp TEN ROADS + the ten roads traced into the town as spokes (3.0); push 5.9, deck, white-out 6.6, landing 8.0 on "Gettysburg".
 //   2D (gettys close look from the hand-off): Heth's column (6 red boxes) on the baked Pike to the west, coming on; Buford's thin blue line of
 //   cavalry boxes on McPherson's Ridge across the Pike + one box north of the town; "Gettysburg": a gold ring pulses on the town (its baked name is
@@ -40,9 +40,9 @@ const CEND = [...TGT, SP(2.3)];   // landed (= landKey = hook-c frame 0): the Pi
   seg(SW, TZ1, [AD[0], AD[1], 16.5], CEND, "power2.out"); }
 seg(TZ1 + 0.02, END + 0.1, CEND, CEND, "none");   // the hand-off hold (the seam warps the dive onto this framing) to the cut
 // ---------------------------------------------------------------------------------------------------------------------------------
-// the plaque: "eighteen sixty-three" -> JUNE 1863 lands with a hit + shake (= the dive's plaque)
+// the plaque: "eighteen sixty-three" -> 1863 lands with a hit + shake (= the dive's plaque)
 // ---------------------------------------------------------------------------------------------------------------------------------
-{ const TP = W_.date, d = B.date("June 1863", TP);
+{ const TP = W_.date, d = B.date("1863", TP);   // year only until a day is spoken (A10)
   tl.fromTo(d, { scale: 1.7, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.22, ease: "power4.in", immediateRender: false }, TP);
   SFX("hit", TP + 0.24); K.shake(TP + 0.24, 3, 0.25); }
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -64,14 +64,17 @@ const UNITF = (id, side, p, type, o = {}) => { UNIT(id, side, p, type, { ...o, t
   tl.to(el, { autoAlpha: o.op ?? 1, duration: o.fade ?? 0.4 }, o.t); return id; };
 const DUST = { dustSize: 4.5, dustOp: 0.45, trail: false };   // gwide px: ~60 screen px at the landed scale
 const TIN = SW + 0.9;    // under the last stratus
-// Heth's column: 6 boxes 40 px apart along the Pike; head at d 540 -> 600 by the cut (= hook-c frame 0: head d 600)
-const COL = [0, 1, 2, 3, 4, 5].map((i) => "h" + i), D0 = 540, D1 = 600, GAP = 40;
-COL.forEach((id, i) => UNITF(id, "british", PP(...onPike(D0 - GAP * i)), "infantry", { ech: "X", t: TIN + 0.04 * i, fade: 0.3 }));
-COL.forEach((id, i) => march(id, pikeSub(D0 - GAP * i, D1 - GAP * i).map((q) => PP(...q)), TIN, END - TIN + 0.05, DUST));
-// Buford's thin line on McPherson's Ridge (= hook-c frame 0) + Devin's box north of the town
-const BLUE = { b0: [826, 455], b1: [830, 507], b2: [836, 560], b3: [842, 612], n0: [1105, 440] };
-Object.entries(BLUE).forEach(([id, p], i) => UNITF(id, "allies", PP(...p), "cavalry", { ech: "X", t: TIN + 0.05 + 0.04 * i, fade: 0.3 }));
-SIDEFLAG("us", PP(935, 480), SW + 1.65); SIDEFLAG("gb", PP(470, 560), SW + 1.65);
+const TIN0 = SW + 0.2;   // the 2D landed boxes are ON from the camera's landing (the seam uses this scene from SW + 1.0: nothing fades in at the hand-off)
+// Heth's column: 6 boxes 40 px apart along the Pike, HELD at d 562 through the seam (= the dive's close-region red pins, films/buford.json,
+//   so the boxes carry over from the emerge frame), then on at hook-c's pace (31 px/s) to d 600 by the cut (= hook-c frame 0: head d 600)
+const COL = [0, 1, 2, 3, 4, 5].map((i) => "h" + i), D0 = 562, D1 = 600, GAP = 40, TMV = 8.25;
+COL.forEach((id, i) => UNITF(id, "british", PP(...onPike(D0 - GAP * i)), "infantry", { ech: "X", t: TIN0, fade: 0.2 }));
+COL.forEach((id, i) => march(id, pikeSub(D0 - GAP * i, D1 - GAP * i).map((q) => PP(...q)), TMV, END - TMV + 0.05, DUST));
+// Buford's thin line on the McPherson's Ridge crest, ~50 px EAST of the baked Willoughby Run (the creek in front of it; A3) (= hook-c frame 0)
+//   + Devin's box north of the town
+const BLUE = { b0: [870, 440], b1: [876, 492], b2: [882, 544], b3: [884, 596], n0: [1105, 440] };
+Object.entries(BLUE).forEach(([id, p], i) => UNITF(id, "allies", PP(...p), "cavalry", { ech: "X", t: TIN0, fade: 0.2 }));
+SIDEFLAG("us", PP(975, 445), SW + 1.65); SIDEFLAG("gb", PP(700, 640), SW + 1.65);
 // "Gettysburg": a gold ring pulses on the town (its baked name is the label)
 { const C = PP(1077, 616), c = document.createElementNS(NSs, "circle"); c.setAttribute("cx", C[0]); c.setAttribute("cy", C[1]); c.setAttribute("r", 3.8);
   Object.entries({ fill: "none", stroke: "#f3cf5a", "stroke-width": 0.45, opacity: 0 }).forEach(([k, v]) => c.setAttribute(k, v));
@@ -82,7 +85,8 @@ SIDEFLAG("us", PP(935, 480), SW + 1.65); SIDEFLAG("gb", PP(470, 560), SW + 1.65)
   tl.to(c, { attr: { r: 5.2 }, duration: 0.4, ease: "sine.inOut" }, T + 0.58);
   tl.to(c, { attr: { opacity: 0 }, duration: 0.4 }, END - 0.35); SFX("hit", T + 0.04); }
 // THE ARMIES (both sides on screen from the landing)
-BW.legend(SW + 1.5, END + 1, [{ name: "Union", sub: "cavalry", color: "#2c57b7" }, { name: "Confederates", sub: "infantry division", color: "#bc2528" }]);
+// names only: "cavalry" / "infantry division" are not spoken yet (B2: they fill on their words in hook-c)
+BW.legend(SW + 1.5, END + 1, [{ name: "Union", color: "#2c57b7" }, { name: "Confederates", color: "#bc2528" }]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 camera(camKeys());
 document.documentElement.setAttribute("data-landkey", JSON.stringify({ t: SW + 1.5, cam: camAt(SW + 1.5), tgt: TGT }));   // for films/buford.json landKey

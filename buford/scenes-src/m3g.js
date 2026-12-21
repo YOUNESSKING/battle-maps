@@ -16,12 +16,17 @@
 //   "Willoughby Run"; "to McPherson's Ridge": they take their places in the main line, the McPherson ink pulses; "Heth": his banner; "bring up his
 //   brigades": two more red boxes come east on the pike; "deploy all over again": the red boxes cross Herr Ridge and form a new line W of the creek,
 //   one by one (~45 map px short of the blue line). Last frame (800,520 x1.8) = m3e frame 0.
+// r2 (pilot critics 2026-12-21): A5 / B9: Calef had ONE battery of six guns: three gun boxes (sections) slide apart along the McPherson crest on
+//   "spread", the firing section forward ON the Chambersburg Pike at the crest; BW.cannon aimed west at Heth's lead box (rc1, on the Pike) with the
+//   impact dust on open ground beside it; B6: the gun fires at 9.80 (pause 9.78-10.42) with the impact at +0.3 = 10.10, clear of "Then" (10.42);
+//   the fall-back across Willoughby Run made visible (a blue kit arrow Herr -> McPherson + the carved creek name larger); A4: the reinforcing red
+//   boxes wait on the Pike until the line has left (no overlapping red boxes). NOTE for m3e: its frame 0 still has the old six-gun layout (GS).
 {
 const P = "m3-8";
 const T_SIX = at(P, "six guns"), T_SPREAD = at(P, "spread along the ridge"), T_FAR = at(P, "far apart"), T_MORE = at(P, "think he had more"), T_ONE = at(P, "One of them fired"),
   T_FIRST = at(P, "first Union cannon shot"), T_FELL = at(P, "fell back"), T_HERR = at(P, "from Herr Ridge"), T_CREEK = at(P, "across a creek"), T_MCP = at(P, "to McPherson's Ridge"),
   T_HETH = at(P, "Heth had to"), T_BRING = at(P, "bring up his brigades"), T_AGAIN = at(P, "deploy all over again");
-const TG = Math.ceil(9.87 * 30 - 1e-6) / 30;   // the gun, in the pause after "of the battle." (9.84-10.42); impact +0.5 = 10.37 (still in the pause)
+const TG = Math.ceil(9.80 * 30 - 1e-6) / 30, TI = 0.3;   // the gun, in the pause after "of the battle." (voice_owner 9.78-10.42); impact +0.3 = 10.10
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
 const PULSE = (el, t, k = 1.2, b = 1) => tl.fromTo(el, { scale: b }, { scale: b * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
@@ -58,36 +63,40 @@ const HIT0 = (id, o) => { BW.hit(id, 0, o); const blk = BLK(id), fl = blk.parent
 HIT0("rc1", { loss: 0.06, until: END + 1 }); HIT0("rc2", { loss: 0.05, until: END + 1 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "His battery's six guns were spread along the ridge, far apart": five more guns join, then slide apart to six spots behind the line
-const GS = { gA: [866, 385], gB: [872, 440], gC: [878, 492], g1: [884, 545], gD: [890, 602], gE: [892, 680] };
-const GSTART = Object.fromEntries(["gA", "gB", "gC", "gD", "gE"].map((k) => [k, [GS[k][0] + (862 - GS[k][0]) * 0.45, GS[k][1] + (548 - GS[k][1]) * 0.45]]));   // a closer group behind the pike gun, then spread out
-Object.entries(GSTART).forEach(([id, p], i) => UNIT(id, "allies", p, "artillery", { ech: "", t: T_SIX + 0.05 + i * 0.1 }));
-march("c1", [[848, 615], [856, 650]], T_SIX + 0.2, 1.2, { trail: false, dust: false });
-Object.entries(GS).forEach(([id, p], i) => { const p0 = id === "g1" ? [862, 548] : GSTART[id]; march(id, [p0, p], T_SPREAD + 0.15 + i * 0.12, T_MORE - T_SPREAD - 0.3, { trail: false, dustSize: 9, dustOp: 0.35 }); });
+// three sections of two guns: N end of the crest, ON the Pike at the crest (the firing section, forward), S end
+const GS = { gA: [834, 368], g1: [846, 566], gB: [864, 716] };
+const GSTART = { gA: [858, 520], gB: [866, 590] };   // the battery together behind the pike gun, then spread far apart
+Object.entries(GSTART).forEach(([id, p], i) => UNIT(id, "allies", p, "artillery", { ech: "", t: T_SIX + 0.05 + i * 0.12 }));
+Object.entries(GS).forEach(([id, p], i) => { const p0 = id === "g1" ? [862, 548] : GSTART[id]; march(id, [p0, p], T_SPREAD + 0.15 + i * 0.12, Math.max(0.8, T_FAR + 0.3 - T_SPREAD - 0.15 - i * 0.12), { trail: false, dustSize: 9, dustOp: 0.35 }); });
 // "so the enemy would think he had more": the guns pulse
 Object.keys(GS).forEach((id, i) => PULSE(BLK(id), T_MORE + 0.3 + i * 0.08, 1.2));
 // "One of them fired the first Union cannon shot of the battle": the gun on the pike pulses, then fires in the pause
 PULSE(BLK("g1"), T_FIRST + 0.2, 1.25);
-const AIM = [672, 512];
-SFX("fire", TG); SFX("impact", TG + 0.5);
-BW.cannon([GS.g1[0] - 12, GS.g1[1] - 3], TG, AIM, { unit: "g1", impact: 0.5, target: AIM, impactOff: [-34, 22] });
-BW.hit("rc1", TG + 0.5, { from: GS.g1, at: RL.rc1, loss: 0.05, marks: 1, until: END + 1 });
+const AIM = RL.rc1;   // Heth's lead box, on the Pike in front of Herr Ridge
+SFX("fire", TG); SFX("impact", TG + TI);
+BW.cannon([GS.g1[0] - 12, GS.g1[1] - 3], TG, AIM, { unit: "g1", impact: TI, target: AIM, impactOff: [-30, 30] });
+BW.hit("rc1", TG + TI, { from: GS.g1, at: RL.rc1, loss: 0.05, marks: 1, until: END + 1 });
 // "Then his troopers fell back, slowly, from Herr Ridge, across a creek, to McPherson's Ridge": the holders bring the horses up, the troopers
 //   mount (full boxes) and ride back east across Willoughby Run into the main line
-const HM = { h1: [826, 398], h2: [838, 505], h3: [845, 570] };
+const HM = { h1: [826, 412], h2: [838, 505], h3: [854, 662] };   // into the main line between c2 / the pike guns / c1
 Object.keys(HF).forEach((id, i) => { const hh = "hh" + (i + 1);
   march(hh, [HH[hh], [HF[id][0] + 6, HF[id][1] + 2]], T_FELL + 0.05, 0.5, { trail: false, dust: false }); tl.to(B.units[hh].el, { autoAlpha: 0, duration: 0.3 }, T_FELL + 0.5);
   tl.to(BLK(id), { scaleX: 1, scaleY: 1, duration: 0.35 }, T_FELL + 0.45);
   march(id, [HF[id], [HF[id][0] + 50, HF[id][1] + 4], HM[id]], T_FELL + 0.8 + i * 0.15, T_MCP + 0.5 - (T_FELL + 0.8 + i * 0.15), { trail: false, dustSize: 11, dustOp: 0.4 }); });
 tl.to(HI, { attr: { opacity: 0.35 }, duration: 0.3, yoyo: true, repeat: 1 }, T_HERR + 0.1);
-RIVER("willoughby_run", "Willoughby Run", T_CREEK + 0.05, { s: 1.75, near: [790, 470], side: "right" });
+arw({ pts: [[724, 520], [760, 518], [800, 514], [828, 510]], side: "carth", t: T_FELL + 0.8, dur: 1.4, width: AW(1.75, 13) });   // the fall-back, across the creek
+RIVER("willoughby_run", "Willoughby Run", T_CREEK + 0.05, { s: 1.25, near: [790, 470], side: "right" });   // B8: larger on a phone
 tl.to(MI, { attr: { opacity: 0.35 }, duration: 0.3, yoyo: true, repeat: 1 }, T_MCP + 0.1);
 // "and Heth had to bring up his brigades and deploy all over again": his banner; two more red boxes come up the pike; the line re-forms W of the creek
 const HETH = BANNER("heth", "Henry Heth", "gb", [600, 600], T_HETH + 0.05, { side: "sw" });
 const CHP = [[396, 450], [435, 460], [476, 469], [516, 478], [556, 489], [596, 498], [636, 507]];
 UNIT("rc6", "british", CHP[0], "infantry", { ech: "X", t: T_BRING });
 UNIT("rc7", "british", [355, 438], "infantry", { ech: "X", t: T_BRING + 0.15 });
-march("rc6", CHP.concat([[700, 470], [762, 334]]), T_BRING + 0.2, END - T_BRING - 0.6, { trail: false, dustSize: 9, dustOp: 0.4 });
-march("rc7", [[355, 438], ...CHP, [700, 640], [790, 712]], T_BRING + 0.35, END - T_BRING - 0.75, { trail: false, dustSize: 9, dustOp: 0.4 });
+// A4: they wait on the Pike behind the line until it has moved off, then take their places (no box on top of another)
+march("rc6", CHP.slice(0, 6), T_BRING + 0.2, T_AGAIN + 0.5 - T_BRING - 0.2, { trail: false, dustSize: 9, dustOp: 0.4 });
+march("rc7", [[355, 438], ...CHP.slice(0, 5)], T_BRING + 0.35, T_AGAIN + 0.6 - T_BRING - 0.35, { trail: false, dustSize: 9, dustOp: 0.4 });
+march("rc6", [CHP[5], [660, 450], [712, 390], [762, 334]], T_AGAIN + 1.0, END - T_AGAIN - 1.3, { trail: false, dustSize: 9, dustOp: 0.4 });
+march("rc7", [CHP[4], [610, 560], [690, 690], [790, 712]], T_AGAIN + 1.2, END - T_AGAIN - 1.5, { trail: false, dustSize: 9, dustOp: 0.4 });
 const RN = { rc4: [776, 392], rc2: [786, 455], rc1: [792, 510], rc3: [800, 572], rc5: [808, 648] };
 Object.entries(RN).forEach(([id, p], i) => march(id, [RL[id], [(RL[id][0] + p[0]) / 2, (RL[id][1] + p[1]) / 2 + 6], p], T_AGAIN + 0.05 + i * 0.22, 1.8, { trail: false, dustSize: 9, dustOp: 0.4 }));
 if (GD.var.audit) LABEL_AUDIT([2, 5, 8, 11, 14, 17, 20.5], { show: true });

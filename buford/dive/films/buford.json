@@ -1,6 +1,6 @@
 {
  "name": "Buford #28 hook (dive onto the Chambersburg Pike west of Gettysburg, the ten roads, 1863)",
- "_content": "DRAFT (scene agent S1, 2026-12-20). Content of ONE film (gwide map px; film seconds); everything else is the locked v6 dive (lock v2). Same two maps as Hancock #26 / Custer #23 (gwide -> gettys, closeBox = gettys inside gwide, 8x), K 2.0, gradeMatch = Hancock's values (the coordinator re-measures). Voice (voice.wav silences): 'In eighteen sixty-three,' 0.00-1.45 | 'whoever held the ten roads of one small town would hold the ground for the biggest battle of the war:' 1.92-7.45 ('ten roads' ~3.0) | 'Gettysburg.' 8.01-8.66. sw 6.6 -> landing SW + 1.4 = 8.0 = ON 'Gettysburg' (LOCK 3: SW near 7 s; v6's first key is not held). target = gettys (820, 540) = the Chambersburg Pike between Herr and McPherson's Ridges, west of the town = hook-a's landed centre (CEND, gettys x2.3 = gwide x18.4; dist = 1080 / (18.4 * K * 2 tan 16 deg)). Pins: Lee's army in red box pins advancing from frame 0 (stepped, 3 steps of ~28 px): Hill / Heth from Cashtown down the Chambersburg Pike (W), Ewell down the Carlisle Road (N, not baked on gwide: the trace draws it); Buford's cavalry at the town = 2 blue_box flag pins (W on McPherson's Ridge, N of the town). Plaque 'June 1863' on 'eighteen' (0.30). On 'ten roads' (3.0): stamp TEN ROADS (the narrator's words) south of the town 3.0-5.6, and the trace = the ten roads into the town drawn as spokes (out-and-back polylines, one path: Chambersburg, Mummasburg, Carlisle, Harrisburg, York, Hanover, Baltimore, Taneytown, Emmitsburg, Fairfield; the 3 roads not baked on gwide are straight spokes) 3.0-4.8, before the deck. The 2D scene lands on the Pike with Heth's column coming down it from the W and Buford's thin blue line on McPherson's Ridge; the town's baked name is the label (no label pin).",
+ "_content": "DRAFT (scene agent S1, 2026-12-20). Content of ONE film (gwide map px; film seconds); everything else is the locked v6 dive (lock v2). Same two maps as Hancock #26 / Custer #23 (gwide -> gettys, closeBox = gettys inside gwide, 8x), K 2.0, gradeMatch = Hancock's values (the coordinator re-measures). Voice (voice.wav silences): 'In eighteen sixty-three,' 0.00-1.45 | 'whoever held the ten roads of one small town would hold the ground for the biggest battle of the war:' 1.92-7.45 ('ten roads' ~3.0) | 'Gettysburg.' 8.01-8.66. sw 6.6 -> landing SW + 1.4 = 8.0 = ON 'Gettysburg' (LOCK 3: SW near 7 s; v6's first key is not held). target = gettys (820, 540) = the Chambersburg Pike between Herr and McPherson's Ridges, west of the town = hook-a's landed centre (CEND, gettys x2.3 = gwide x18.4; dist = 1080 / (18.4 * K * 2 tan 16 deg)). Pins: Lee's army in red box pins advancing from frame 0 (stepped, 3 steps of ~28 px): Hill / Heth from Cashtown down the Chambersburg Pike (W), Ewell down the Carlisle Road (N, not baked on gwide: the trace draws it); Buford's cavalry at the town = 2 blue_box flag pins (W on McPherson's Ridge, N of the town). Plaque 'June 1863' on 'eighteen' (0.30). On 'ten roads' (3.0): stamp TEN ROADS (the narrator's words) south of the town 3.0-5.6, and the trace = the ten roads into the town drawn as spokes (out-and-back polylines, one path: Chambersburg, Mummasburg, Carlisle, Harrisburg, York, Hanover, Baltimore, Taneytown, Emmitsburg, Fairfield; the 3 roads not baked on gwide are straight spokes) 3.0-4.8, before the deck. The 2D scene lands on the Pike with Heth's column coming down it from the W and Buford's thin blue line on McPherson's Ridge; the town's baked name is the label (no label pin). | r2 (pilot critic A2/A10, 2026-12-21): plaque year only '1863' until a day is spoken; Heth's column = 6 red brigade box pins (ech X) in the CLOSE region on the baked Pike at exactly hook-a's 2D positions (gettys onPike(562 - 40 i), held static until 8.25 s), visible from the emerge frame through the seam crossfade (t0 = SW, t1 = dur). Blue boxes cannot be carried: the locked dive draws box pins red only and flag pins leave before the swap.",
  "maps": {
   "wide": "gwide",
   "wideSize": [
@@ -57,7 +57,7 @@
  },
  "plaque": {
   "t": 0.3,
-  "month": "June 1863"
+  "month": "1863"
  },
  "roads": {
   "chamb": [
@@ -676,6 +676,84 @@
    "t0": 4.8,
    "t1": 6.4,
    "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "X",
+   "p": [
+    1183.48,
+    697.47
+   ],
+   "t0": 6.6,
+   "t1": 8.8,
+   "region": "close",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "X",
+   "p": [
+    1178.66,
+    696.16
+   ],
+   "t0": 6.6,
+   "t1": 8.8,
+   "region": "close",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "X",
+   "p": [
+    1173.75,
+    695.2
+   ],
+   "t0": 6.6,
+   "t1": 8.8,
+   "region": "close",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "X",
+   "p": [
+    1168.89,
+    694.07
+   ],
+   "t0": 6.6,
+   "t1": 8.8,
+   "region": "close",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "X",
+   "p": [
+    1164.06,
+    692.77
+   ],
+   "t0": 6.6,
+   "t1": 8.8,
+   "region": "close",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "X",
+   "p": [
+    1159.29,
+    691.29
+   ],
+   "t0": 6.6,
+   "t1": 8.8,
+   "region": "close",
    "fade": 0.3
   },
   {
