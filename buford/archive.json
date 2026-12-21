@@ -1,0 +1,100 @@
+{
+ "5": [
+  {
+   "photo": "assets/media/headline_buford.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "dur": 2.0
+  },
+  {
+   "photo": "assets/media/arch_buford.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "JOHN BUFORD \u00b7 PHOTOGRAPH, BRADY STUDIO",
+   "dur": 5.6,
+   "start": [
+    0.5,
+    0.34
+   ]
+  },
+  {
+   "photo": "assets/media/arch_buford.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "depth": true,
+   "frame": true,
+   "dur": 6.1,
+   "start": [
+    0.5,
+    0.34
+   ]
+  },
+  {
+   "photo": "assets/media/heth_src.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "HENRY HETH \u00b7 PHOTOGRAPH",
+   "dur": 3.6
+  },
+  {
+   "photo": "assets/media/arch_pope.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.22
+   ],
+   "start": [
+    0.5,
+    0.27
+   ],
+   "trim": 0.05,
+   "depth": true,
+   "frame": true,
+   "label": "JOHN POPE \u00b7 PHOTOGRAPH, BRADY STUDIO",
+   "dur": 7.4
+  },
+  {
+   "photo": "assets/media/arch_pope_retreat.jpg",
+   "move": "right",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "POPE'S ARMY \u00b7 SKETCHED BY A. WAUD, 1862",
+   "dur": 4.6
+  },
+  {
+   "photo": "assets/media/arch_pope_retreat.jpg",
+   "move": "in",
+   "focus": [
+    0.62,
+    0.5
+   ],
+   "start": [
+    0.45,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "dur": 4.49
+  }
+ ]
+}

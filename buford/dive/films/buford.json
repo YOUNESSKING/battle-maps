@@ -1,0 +1,804 @@
+{
+ "name": "Buford #28 hook (dive onto the Chambersburg Pike west of Gettysburg, the ten roads, 1863)",
+ "_content": "DRAFT (scene agent S1, 2026-12-20). Content of ONE film (gwide map px; film seconds); everything else is the locked v6 dive (lock v2). Same two maps as Hancock #26 / Custer #23 (gwide -> gettys, closeBox = gettys inside gwide, 8x), K 2.0, gradeMatch = Hancock's values (the coordinator re-measures). Voice (voice.wav silences): 'In eighteen sixty-three,' 0.00-1.45 | 'whoever held the ten roads of one small town would hold the ground for the biggest battle of the war:' 1.92-7.45 ('ten roads' ~3.0) | 'Gettysburg.' 8.01-8.66. sw 6.6 -> landing SW + 1.4 = 8.0 = ON 'Gettysburg' (LOCK 3: SW near 7 s; v6's first key is not held). target = gettys (820, 540) = the Chambersburg Pike between Herr and McPherson's Ridges, west of the town = hook-a's landed centre (CEND, gettys x2.3 = gwide x18.4; dist = 1080 / (18.4 * K * 2 tan 16 deg)). Pins: Lee's army in red box pins advancing from frame 0 (stepped, 3 steps of ~28 px): Hill / Heth from Cashtown down the Chambersburg Pike (W), Ewell down the Carlisle Road (N, not baked on gwide: the trace draws it); Buford's cavalry at the town = 2 blue_box flag pins (W on McPherson's Ridge, N of the town). Plaque 'June 1863' on 'eighteen' (0.30). On 'ten roads' (3.0): stamp TEN ROADS (the narrator's words) south of the town 3.0-5.6, and the trace = the ten roads into the town drawn as spokes (out-and-back polylines, one path: Chambersburg, Mummasburg, Carlisle, Harrisburg, York, Hanover, Baltimore, Taneytown, Emmitsburg, Fairfield; the 3 roads not baked on gwide are straight spokes) 3.0-4.8, before the deck. The 2D scene lands on the Pike with Heth's column coming down it from the W and Buford's thin blue line on McPherson's Ridge; the town's baked name is the label (no label pin). | r2 (pilot critic A2/A10, 2026-12-21): plaque year only '1863' until a day is spoken; Heth's column = 6 red brigade box pins (ech X) in the CLOSE region on the baked Pike at exactly hook-a's 2D positions (gettys onPike(562 - 40 i), held static until 8.25 s), visible from the emerge frame through the seam crossfade (t0 = SW, t1 = dur). Blue boxes cannot be carried: the locked dive draws box pins red only and flag pins leave before the swap.",
+ "maps": {
+  "wide": "gwide",
+  "wideSize": [
+   2880,
+   1620
+  ],
+  "close": "gettys",
+  "closeBox": [
+   1115.25,
+   636.75,
+   360,
+   202.5
+  ]
+ },
+ "K": 2.0,
+ "target": [
+  1217.75,
+  704.25
+ ],
+ "sw": 6.6,
+ "landDur": 1.4,
+ "dur": 8.8,
+ "landKey": {
+  "at": [
+   1518.0,
+   706.0
+  ],
+  "dist": 51.17,
+  "tilt": 7,
+  "yaw": 0,
+  "fov": 32
+ },
+ "gradeMatch": {
+  "M3": [
+   107.4,
+   110.8,
+   66.2
+  ],
+  "S3": [
+   9.1,
+   8.3,
+   7.3
+  ],
+  "M2": [
+   109.1,
+   112.9,
+   60.8
+  ],
+  "S2": [
+   9.7,
+   9.2,
+   8.0
+  ]
+ },
+ "plaque": {
+  "t": 0.3,
+  "month": "1863"
+ },
+ "roads": {
+  "chamb": [
+   [
+    1249.8,
+    713.8
+   ],
+   [
+    1236.0,
+    709.9
+   ],
+   [
+    1222.2,
+    706.2
+   ],
+   [
+    1208.2,
+    703.0
+   ],
+   [
+    1194.4,
+    699.3
+   ],
+   [
+    1180.7,
+    695.2
+   ],
+   [
+    1194.4,
+    699.3
+   ],
+   [
+    1208.2,
+    703.0
+   ],
+   [
+    1222.2,
+    706.2
+   ],
+   [
+    1236.0,
+    709.9
+   ],
+   [
+    1249.8,
+    713.8
+   ]
+  ],
+  "mummas": [
+   [
+    1249.8,
+    713.8
+   ],
+   [
+    1240.8,
+    702.0
+   ],
+   [
+    1231.9,
+    690.3
+   ],
+   [
+    1222.9,
+    678.5
+   ],
+   [
+    1214.0,
+    666.8
+   ],
+   [
+    1205.0,
+    655.0
+   ],
+   [
+    1214.0,
+    666.8
+   ],
+   [
+    1222.9,
+    678.5
+   ],
+   [
+    1231.9,
+    690.3
+   ],
+   [
+    1240.8,
+    702.0
+   ],
+   [
+    1249.8,
+    713.8
+   ]
+  ],
+  "carlisle": [
+   [
+    1249.8,
+    713.8
+   ],
+   [
+    1250.5,
+    699.4
+   ],
+   [
+    1251.3,
+    685.1
+   ],
+   [
+    1252.2,
+    670.7
+   ],
+   [
+    1253.1,
+    656.4
+   ],
+   [
+    1254.0,
+    642.0
+   ],
+   [
+    1253.1,
+    656.4
+   ],
+   [
+    1252.2,
+    670.7
+   ],
+   [
+    1251.3,
+    685.1
+   ],
+   [
+    1250.5,
+    699.4
+   ],
+   [
+    1249.8,
+    713.8
+   ]
+  ],
+  "harris": [
+   [
+    1249.8,
+    713.8
+   ],
+   [
+    1252.1,
+    699.8
+   ],
+   [
+    1258.1,
+    686.8
+   ],
+   [
+    1264.1,
+    673.9
+   ],
+   [
+    1270.0,
+    660.9
+   ],
+   [
+    1276.0,
+    648.0
+   ],
+   [
+    1270.0,
+    660.9
+   ],
+   [
+    1264.1,
+    673.9
+   ],
+   [
+    1258.1,
+    686.8
+   ],
+   [
+    1252.1,
+    699.8
+   ],
+   [
+    1249.8,
+    713.8
+   ]
+  ],
+  "york": [
+   [
+    1249.8,
+    713.8
+   ],
+   [
+    1262.9,
+    708.6
+   ],
+   [
+    1276.0,
+    703.2
+   ],
+   [
+    1289.0,
+    697.6
+   ],
+   [
+    1302.0,
+    692.1
+   ],
+   [
+    1315.1,
+    686.7
+   ],
+   [
+    1302.0,
+    692.1
+   ],
+   [
+    1289.0,
+    697.6
+   ],
+   [
+    1276.0,
+    703.2
+   ],
+   [
+    1262.9,
+    708.6
+   ],
+   [
+    1249.8,
+    713.8
+   ]
+  ],
+  "hanover": [
+   [
+    1249.8,
+    713.8
+   ],
+   [
+    1263.2,
+    717.7
+   ],
+   [
+    1276.6,
+    721.5
+   ],
+   [
+    1290.1,
+    724.8
+   ],
+   [
+    1303.6,
+    728.3
+   ],
+   [
+    1317.1,
+    731.8
+   ],
+   [
+    1303.6,
+    728.3
+   ],
+   [
+    1290.1,
+    724.8
+   ],
+   [
+    1276.6,
+    721.5
+   ],
+   [
+    1263.2,
+    717.7
+   ],
+   [
+    1249.8,
+    713.8
+   ]
+  ],
+  "baltpike": [
+   [
+    1249.8,
+    713.8
+   ],
+   [
+    1258.2,
+    725.0
+   ],
+   [
+    1266.3,
+    736.4
+   ],
+   [
+    1274.4,
+    747.7
+   ],
+   [
+    1283.1,
+    758.7
+   ],
+   [
+    1292.0,
+    769.4
+   ],
+   [
+    1283.1,
+    758.7
+   ],
+   [
+    1274.4,
+    747.7
+   ],
+   [
+    1266.3,
+    736.4
+   ],
+   [
+    1258.2,
+    725.0
+   ],
+   [
+    1249.8,
+    713.8
+   ]
+  ],
+  "taney": [
+   [
+    1249.8,
+    713.8
+   ],
+   [
+    1253.1,
+    727.4
+   ],
+   [
+    1256.5,
+    740.9
+   ],
+   [
+    1260.2,
+    754.4
+   ],
+   [
+    1263.6,
+    767.9
+   ],
+   [
+    1266.8,
+    781.5
+   ],
+   [
+    1263.6,
+    767.9
+   ],
+   [
+    1260.2,
+    754.4
+   ],
+   [
+    1256.5,
+    740.9
+   ],
+   [
+    1253.1,
+    727.4
+   ],
+   [
+    1249.8,
+    713.8
+   ]
+  ],
+  "emmits": [
+   [
+    1249.8,
+    713.8
+   ],
+   [
+    1242.6,
+    725.7
+   ],
+   [
+    1235.0,
+    737.3
+   ],
+   [
+    1227.0,
+    748.7
+   ],
+   [
+    1219.2,
+    760.2
+   ],
+   [
+    1211.4,
+    771.7
+   ],
+   [
+    1219.2,
+    760.2
+   ],
+   [
+    1227.0,
+    748.7
+   ],
+   [
+    1235.0,
+    737.3
+   ],
+   [
+    1242.6,
+    725.7
+   ],
+   [
+    1249.8,
+    713.8
+   ]
+  ],
+  "fairfield": [
+   [
+    1249.8,
+    713.8
+   ],
+   [
+    1236.5,
+    718.5
+   ],
+   [
+    1223.1,
+    722.8
+   ],
+   [
+    1209.5,
+    726.6
+   ],
+   [
+    1196.0,
+    730.6
+   ],
+   [
+    1182.6,
+    734.9
+   ],
+   [
+    1196.0,
+    730.6
+   ],
+   [
+    1209.5,
+    726.6
+   ],
+   [
+    1223.1,
+    722.8
+   ],
+   [
+    1236.5,
+    718.5
+   ],
+   [
+    1249.8,
+    713.8
+   ]
+  ]
+ },
+ "pins": [
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XX",
+   "p": [
+    1124,
+    680
+   ],
+   "t0": 0,
+   "t1": 2.55,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XX",
+   "p": [
+    1150,
+    687
+   ],
+   "t0": 2.4,
+   "t1": 4.95,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XX",
+   "p": [
+    1176,
+    694
+   ],
+   "t0": 4.8,
+   "t1": 6.4,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XX",
+   "p": [
+    1072,
+    664
+   ],
+   "t0": 0,
+   "t1": 2.55,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XX",
+   "p": [
+    1098,
+    672
+   ],
+   "t0": 2.4,
+   "t1": 4.95,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XX",
+   "p": [
+    1124,
+    680
+   ],
+   "t0": 4.8,
+   "t1": 6.4,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XX",
+   "p": [
+    1264,
+    532
+   ],
+   "t0": 0,
+   "t1": 2.55,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XX",
+   "p": [
+    1261,
+    560
+   ],
+   "t0": 2.4,
+   "t1": 4.95,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XX",
+   "p": [
+    1258,
+    588
+   ],
+   "t0": 4.8,
+   "t1": 6.4,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XX",
+   "p": [
+    1268,
+    476
+   ],
+   "t0": 0,
+   "t1": 2.55,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XX",
+   "p": [
+    1266,
+    504
+   ],
+   "t0": 2.4,
+   "t1": 4.95,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XX",
+   "p": [
+    1264,
+    532
+   ],
+   "t0": 4.8,
+   "t1": 6.4,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "X",
+   "p": [
+    1183.48,
+    697.47
+   ],
+   "t0": 6.6,
+   "t1": 8.8,
+   "region": "close",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "X",
+   "p": [
+    1178.66,
+    696.16
+   ],
+   "t0": 6.6,
+   "t1": 8.8,
+   "region": "close",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "X",
+   "p": [
+    1173.75,
+    695.2
+   ],
+   "t0": 6.6,
+   "t1": 8.8,
+   "region": "close",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "X",
+   "p": [
+    1168.89,
+    694.07
+   ],
+   "t0": 6.6,
+   "t1": 8.8,
+   "region": "close",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "X",
+   "p": [
+    1164.06,
+    692.77
+   ],
+   "t0": 6.6,
+   "t1": 8.8,
+   "region": "close",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "X",
+   "p": [
+    1159.29,
+    691.29
+   ],
+   "t0": 6.6,
+   "t1": 8.8,
+   "region": "close",
+   "fade": 0.3
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1216,
+    703
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1256,
+    688
+   ]
+  },
+  {
+   "kind": "stamp",
+   "text": "TEN ROADS",
+   "p": [
+    1245,
+    790
+   ],
+   "t0": 3.0,
+   "t1": 5.6,
+   "fade": 0.25
+  }
+ ],
+ "flagsOffBeforeSwap": 0.2,
+ "trace": {
+  "roads": [
+   "chamb",
+   "mummas",
+   "carlisle",
+   "harris",
+   "york",
+   "hanover",
+   "baltpike",
+   "taney",
+   "emmits",
+   "fairfield"
+  ],
+  "t0": 3.0,
+  "t1": 4.8
+ }
+}

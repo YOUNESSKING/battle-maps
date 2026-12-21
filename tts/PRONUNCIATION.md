@@ -46,3 +46,7 @@ Web check 2026-10-31 confirmed only Bastogne (Merriam-Webster ba-STONE); the res
 | Maham (Hezekiah) | `mˈeɪhæm` (MAY-ham) | `mˈæhæm` → `mˈeɪhæm` | Marion |
 | Edisto / Eutaw | `ˈɛdɪstoʊ` (ED-is-toe), `jˈuːtɔː` (YOO-taw) | `ɛdˈɪstoʊ` → fixed | Marion |
 | Kingstree, Black Mingo, Tearcoat, Benbow's, Motte, Rawdon, Pickens, Charlestown | (as written) | fine | Marion |
+| Heth | exact phonemes `hˈiːθ` (HEETH) | `hˈɛθ` → `hˈiːθ` | Buford |
+| Pleasonton | exact phonemes `plˈɛzəntən` (PLEZ-en-ton) | `plˈiːzəntən` → `plˈɛzəntən` | Buford |
+| cupola | exact phonemes `kjˈuːpələ` (KYOO-puh-luh) | `kjuːpˈoʊlə` → `kjˈuːpələ` | Buford |
+| Carlisle | exact phonemes `kɑːɹlˈaɪl` (car-LILE) | `kˈɑːɹlaɪəl` → `kɑːɹlˈaɪl` | Buford |

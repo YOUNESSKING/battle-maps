@@ -1,0 +1,95 @@
+{
+ "m1-9": {
+  "from": "The next time Buford",
+  "to": "a general who would act on it.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_manassas.jpg",
+    "move": "right",
+    "focus": [
+     0.3,
+     0.5
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "SECOND BULL RUN, 30 AUGUST 1862 \u00b7 SKETCH BY EDWIN FORBES"
+   }
+  ]
+ },
+ "m2-8": {
+  "from": "Three weeks later,",
+  "to": "ahead of the whole Union army,",
+  "shots": [
+   {
+    "photo": "assets/media/arch_brandy_lift.jpg",
+    "move": "in",
+    "focus": [
+     0.4,
+     0.68
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "BRANDY STATION \u00b7 SKETCHED BY A. WAUD, JUNE 1863",
+    "start": [
+     0.45,
+     0.62
+    ]
+   }
+  ]
+ },
+ "m3-9": {
+  "from": "Buford watched from the cupola",
+  "to": "of the Lutheran Seminary.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_seminary.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "LUTHERAN SEMINARY, GETTYSBURG \u00b7 PHOTOGRAPH, 1863"
+   }
+  ]
+ },
+ "m3-10": {
+  "from": "Within the hour,",
+  "to": "on McPherson's Ridge.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_mcpherson.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "McPHERSON'S WOODS, GETTYSBURG \u00b7 PHOTOGRAPH, 1863"
+   }
+  ]
+ },
+ "e-1": {
+  "from": "Buford never got to see",
+  "to": "fell sick with typhoid.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_buford.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "JOHN BUFORD \u00b7 PHOTOGRAPH",
+    "start": [
+     0.5,
+     0.3
+    ]
+   }
+  ]
+ }
+}
