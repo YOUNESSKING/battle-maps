@@ -78,3 +78,5 @@ littlebighorn/renders_full/
 littlebighorn/build/*.log
 littlebighorn/build/*.txt
 littlebighorn/logs/
+buford/dive/seam/
+buford/dive/frames_v2/
