@@ -94,7 +94,7 @@ const HIT0 = (id, o) => { BW.hit(id, 0, o); const blk = BLK(id), fl = blk.parent
   tl.getTweensOf(blk).filter((tw) => tw.startTime() < 0.6).forEach((tw) => { tw.startTime(0); tw.duration(0.001); }); };
 HIT0("ry", { loss: 0.1, until: END + 1 });
 const REY = BANNER("reynolds", "John Reynolds", "us", "ry", 0, { side: "ne", until: T_GREW + 0.8 });
-BANNER("buford", "John Buford", "us", [934, 586], 0, { side: "ne", until: T_RAN + 0.2 });   // as m3e ends (at the seminary)
+BANNER("buford", "John Buford", "us", [934, 586], T_WROTE + 0.05, { side: "ne", until: T_RAN + 0.2 });   // back at the seminary on "Buford wrote"
 gsap.set(REY.firstElementChild, { rotation: 62, transformOrigin: "50% 100%", opacity: 0.85, filter: "grayscale(1) brightness(0.85)" });
 tl.to(B.units.ry.el, { autoAlpha: 0, duration: 0.5 }, T_GREW + 0.8);
 const RN = { rc6: [762, 334], rc4: [776, 392], rc2: [786, 455], rc1: [792, 510], rc3: [800, 572], rc5: [808, 648], rc7: [790, 712] };
@@ -117,35 +117,41 @@ march("rc9", [[650, 600], [738, 600]], T_GREW + 1.1, 2.0, { trail: false, dustSi
 // "In the afternoon, Ewell's corps came down from the north": the Carlisle Road (live ink), four red boxes onto the XI Corps / the I Corps' right
 const CARL = INKL([[1078, 612], [1078, 474], [1077, 325], [1077, 160]], "#3e3324", 2.6, 0.85); gsap.set(CARL, { opacity: 0 }); tl.to(CARL, { opacity: 0.85, duration: 0.5 }, T_EWELL - 0.2);
 tl.to(CARL, { opacity: 0, duration: 0.8 }, T_FIRST);
-const EW0 = { e1: [880, 250], e2: [1077, 190], e3: [1188, 250], e4: [1260, 300] };
-const EW1 = { e1: [930, 380], e2: [1040, 420], e3: [1120, 410], e4: [1200, 440] };
+// Devin's brigade (north-west of the town at frame 0) shifts to the north-east flank while the fight grows (out of Ewell's path)
+const DV = { h1: [1236, 520], c2: [1290, 560], h2: [1250, 625] };
+Object.entries(DV).forEach(([id, p], i) => march(id, [CV[id], [CV[id][0] + 90, 300 + i * 20], [p[0] - 40, p[1] - 70], p], T_GREW + 0.8 + i * 0.25, 5.5, { trail: false, dust: i === 1, dustSize: 10, dustOp: 0.35 }));
+const EW0 = { e2: [1077, 190], e3: [1188, 250], e4: [1260, 300] };
+const EW1 = { e2: [1040, 420], e3: [1120, 410], e4: [1196, 440] };
 Object.entries(EW0).forEach(([id, p], i) => { UNIT(id, "british", p, "infantry", { ech: "XX", t: T_EWELL + 0.05 + i * 0.12 });
-  march(id, [p, EW1[id]], T_EWELL + 0.3 + i * 0.12, VR1 - 0.35 - (T_EWELL + 0.3 + i * 0.12), { trail: false, dustSize: 14, dustOp: 0.45 }); });
+  march(id, [p, EW1[id]], T_EWELL + 0.3 + i * 0.12, VR1 - 0.35 - (T_EWELL + 0.3 + i * 0.12), { trail: false, dust: i !== 1, dustSize: 12, dustOp: 0.4 }); });
 arw({ pts: [[1060, 160], [1060, 250], [1058, 330]], side: "rome", t: T_EWELL + 0.3, dur: 1.2, width: AW(1.3, 12) });
 // red volleys in the pause (Ewell on the XI Corps; Heth on the I Corps)
-VFRONT(Object.values(EW1).slice(1), [1092, 470], VR1, 1.3, { seed: 601, shake: ["x1", "x2", "x3"] });
+VFRONT(Object.values(EW1), [1092, 470], VR1, 1.3, { seed: 601, shake: ["x1", "x2", "x3"] });
 VFRONT([RN.rc4, RN.rc2, RN.rc1, RN.rc3, RN.rc5], [840, 520], VR2, 1.3, { seed: 602, shake: ["i1", "i2", "i3", "i4"] });
-// "and the two Union corps broke, and ran back through the town": hit, then back through the town onto Cemetery Hill
+// "and the two Union corps broke, and ran back through the town": hit, then back onto Cemetery Hill, one corridor per corps, staggered
+//   (no two boxes on the same stretch; the I Corps passes SOUTH of the baked town name, the XI Corps through the square EAST of it)
 ["x1", "x2", "x3", "i1", "i2", "i3", "i4", "i5"].forEach((id, k) => BW.hit(id, T_BROKE + 0.2 + k * 0.05, { loss: 0.08, marks: 1, shaken: true, until: END + 1 }));
-const HILL = { x1: [1098, 734], x2: [1160, 748], x3: [1124, 806], i1: [1036, 742], i2: [996, 792], i3: [1058, 806], i4: [1006, 690], i5: [1180, 812] };
-const VIA = { x1: [[1092, 560], [1092, 680]], x2: [[1120, 560], [1110, 680]], x3: [[1150, 590], [1110, 700]], i1: [[960, 520], [1090, 570], [1090, 690]],
-  i2: [[930, 560], [1000, 580], [1086, 600], [1060, 700]], i3: [[920, 660], [1000, 680], [1050, 760]], i4: [[930, 680]], i5: [[960, 700], [1120, 780]] };
-const TR = T_RAN - 0.2;
-Object.keys(HILL).forEach((id, i) => march(id, [id[0] === "x" ? XI[id] : IL[id], ...VIA[id], HILL[id]], TR + i * 0.14, 3.2, { trail: false, dustSize: 16, dustOp: 0.45 }));
-march("g1", [[884, 545], [930, 680], [1060, 770]], TR + 0.3, 3.0, { trail: false, dustSize: 12, dustOp: 0.4 });
-// the red boxes follow to the edges of the town and over the ridges; red hatching on the ground lost (W ridges + the town)
-const RF = { rc6: [860, 330], rc4: [905, 445], rc2: [915, 520], rc8: [870, 590], rc1: [940, 690], rc9: [850, 700], e1: [990, 470], e2: [1060, 520], e3: [1140, 500], e4: [1210, 540] };
-Object.entries(RF).forEach(([id, p], i) => march(id, [id in RN ? RN[id] : id in EW1 ? EW1[id] : id === "rc8" ? [720, 420] : [738, 600], p], TR + 1.2 + i * 0.08, 3.0, { trail: false, dustSize: 12, dustOp: 0.4 }));
-["rc3", "rc5", "rc7"].forEach((id, i) => march(id, [RN[id], [RN[id][0] + 50, RN[id][1] + 10]], TR + 1.4 + i * 0.1, 2.6, { trail: false, dustSize: 10, dustOp: 0.35 }));
-HATCH([[760, 280], [1290, 280], [1290, 580], [1150, 650], [1080, 680], [960, 700], [880, 780], [760, 780]], "british", T_RAN + 1.2, { hold: END });
-// "Buford's troopers covered their flanks to the end": Gamble W / SW of the town, Devin NE; carbine volleys in the pauses
-const CF = { h3: [920, 760], c1: [930, 830], h1: [1240, 600], c2: [1290, 640], h2: [1250, 680] };
-Object.entries(CF).forEach(([id, p], i) => march(id, [CV[id], p], T_RAN + 0.3 + i * 0.1, VC1 - 0.4 - (T_RAN + 0.3 + i * 0.1), { trail: false, dustSize: 12, dustOp: 0.4 }));
+const HILL = { x1: [1098, 734], x2: [1160, 748], x3: [1124, 806], i1: [1036, 742], i2: [996, 792], i3: [1058, 806], i4: [1004, 688], i5: [1180, 812] };
+const TR = T_RAN - 0.4;
+const ICOR = [[905, 700], [960, 712]], XCOR = [[1100, 560], [1100, 650]];
+const ORDI = ["i5", "i4", "i3", "i2", "i1"], ORDX = ["x2", "x1", "x3"];
+ORDI.forEach((id, k) => march(id, [IL[id], ...(id === "i4" ? [ICOR[0]] : ICOR), HILL[id]], TR + k * 0.55, 3.0, { trail: false, dust: k % 2 === 0, dustSize: 14, dustOp: 0.4 }));
+ORDX.forEach((id, k) => march(id, [XI[id], ...XCOR, HILL[id]], TR + 0.1 + k * 0.95, 2.6, { trail: false, dust: k === 1, dustSize: 14, dustOp: 0.4 }));
+march("g1", [[884, 545], [905, 700], [960, 712], [1060, 700]], TR + 3.0, 2.4, { trail: false, dust: false });
+// the red boxes follow to the edges of the town and over the ridges (after the blue boxes are gone); red hatching on the ground lost
+const RF = { rc6: [860, 330], rc4: [905, 445], rc2: [915, 520], rc8: [870, 590], rc1: [930, 690], rc9: [850, 700], e2: [1040, 500], e3: [1160, 500], e4: [1186, 560] };
+const RF0 = (id) => id in RN ? RN[id] : id in EW1 ? EW1[id] : id === "rc8" ? [720, 420] : [738, 600];
+Object.entries(RF).forEach(([id, p], i) => march(id, [RF0(id), p], TR + 2.4 + i * 0.1, 2.6, { trail: false, dust: i % 3 === 0, dustSize: 10, dustOp: 0.35 }));
+["rc3", "rc5", "rc7"].forEach((id, i) => PULSE(BLK(id), TR + 2.6 + i * 0.1, 1.15));   // they hold on the ridge (the boxes ahead of them take the ground)
+HATCH([[740, 300], [900, 266], [1100, 296], [1262, 380], [1282, 500], [1190, 585], [1110, 650], [1000, 690], [930, 716], [860, 756], [760, 740], [720, 560]], "british", T_RAN + 3.3, { hold: END });
+// "Buford's troopers covered their flanks to the end": Gamble W / SW of the town, Devin NE; carbine volleys in the pause after "to the end,"
+const CF = { h3: [920, 760], c1: [930, 830], h1: [1236, 520], c2: [1290, 560], h2: [1250, 625] };
+["h3", "c1"].forEach((id, i) => march(id, [CV[id], CF[id]], T_RAN + 0.3 + i * 0.1, VC1 - 0.4 - (T_RAN + 0.3 + i * 0.1), { trail: false, dust: false }));
 VFRONT([CF.h3, CF.c1], [870, 700], VC1, 1.25, { seed: 603 });
-VFRONT([CF.h1, CF.c2, CF.h2], [1200, 560], VC1 + 0.1, 1.25, { seed: 604 });
+VFRONT([CF.h1, CF.c2, CF.h2], [1186, 560], VC1 + 0.1, 1.25, { seed: 604 });
 // "and fell back with them, onto the high ground south of the town": to the hill's flanks
 const CH = { h3: [950, 870], c1: [960, 950], h1: [1285, 730], c2: [1290, 820], h2: [1270, 900] };
-Object.entries(CH).forEach(([id, p], i) => march(id, [CF[id], p], Math.max(T_FELL + 0.1, VC1 + 0.55) + i * 0.1, 2.2, { trail: false, dustSize: 12, dustOp: 0.4 }));
+Object.entries(CH).forEach(([id, p], i) => march(id, [CF[id], p], Math.max(T_FELL + 0.1, VC1 + 0.55) + i * 0.1, 2.2, { trail: false, dust: i === 0 || i === 3, dustSize: 12, dustOp: 0.4 }));
 // "Cemetery Hill": the gold ring + the carved label; the boxes on the hill pulse
 const RING = GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:-64px;top:-64px;width:128px;height:128px;border-radius:50%;border:5px solid #e8c25a;box-shadow:0 0 18px 4px rgba(232,194,90,.55)"></div></div>`, 1090, 768, {});
 gsap.set(RING, { autoAlpha: 0 }); tl.fromTo(RING, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_CH - 0.05);

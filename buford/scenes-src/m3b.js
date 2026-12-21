@@ -44,8 +44,8 @@ const NOTE = (head, txt, t, until, top = 150) => { const el = scr0(`<div style="
   tl.fromTo(el, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, t); tl.to(el, { autoAlpha: 0, duration: 0.4 }, until); SFX("tick", t + 0.05); return el; };
 // ---------------------------------------------------------------------------------------------------------------------------------
 // camera: m3a's end -> wide over the whole field (W edge .. the south end of the Emmitsburg Road) -> north (Ewell) -> wide for the decision
-const C0 = [870, 580, 1.42];
-camera([[0, ...C0], [T_NIGHT + 0.3, 870, 580, 1.4], [T_PAT + 1.8, 900, 560, 1.22, "sine.inOut"], [T_STR + 0.2, 900, 600, 1.2, "sine.inOut"],
+const C0 = [790, 560, 1.38];   // = m3a END
+camera([[0, ...C0], [T_NIGHT + 0.3, 800, 565, 1.38], [T_PAT + 1.8, 900, 560, 1.22, "sine.inOut"], [T_STR + 0.2, 900, 600, 1.2, "sine.inOut"],
   [T_REY + 1.0, 960, 780, 1.12, "power2.inOut"], [T_HILL + 0.2, 900, 690, 1.08, "power2.inOut"], [T_CASH + 1.4, 885, 650, 1.1, "sine.inOut"],
   [T_EWELL + 0.3, 960, 560, 1.15, "power2.inOut"], [T_CARL + 1.6, 960, 560, 1.15, "sine.inOut"], [T_PUT + 0.6, 960, 720, 1.0, "power2.inOut"], [END, 970, 720, 1.02, "sine.inOut"]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -101,8 +101,8 @@ const GLOW = GG.pin(`<div style="position:relative;width:0;height:0"><div style=
 gsap.set(GLOW, { autoAlpha: 0 }); tl.to(GLOW, { autoAlpha: 1, duration: 0.6 }, T_CASH + 0.05);
 tl.to(GLOW.firstElementChild.firstElementChild, { opacity: 0.6, duration: 0.6, yoyo: true, repeat: 9, ease: "sine.inOut" }, T_CASH + 0.7);
 arw({ pts: [[300, 423], [237, 405], [157, 383], [75, 363], [10, 347]], side: "rome", t: T_CASH + 0.1, dur: 1.0, width: AW(1.1, 12) });
-PLACE_LABEL("Cashtown", [150, 368], T_CASH + 0.15, { dy: -86, size: 30 });
-PLACE_LABEL("about 9 miles", [200, 395], T_9 + 0.05, { dy: 26, size: 24, rot: 14 });
+PLACE_LABEL("Cashtown", [190, 395], T_CASH + 0.15, { dy: 34, size: 30 });
+PLACE_LABEL("about 9 miles", [330, 430], T_9 + 0.05, { dy: 30, size: 24, rot: 14 });
 // "and Ewell's corps was crossing the mountains from Carlisle": the live Carlisle Road at the north edge, two red boxes, they come south
 SPOKE([[1077, 325], [1077, 250], [1077, 160], [1076, 60]], "#3e3324", T_EWELL - 0.1, 0.6, null, 2.6);
 UNIT("e1", "british", [1077, 215], "infantry", { ech: "XX", t: T_EWELL + 0.05 });

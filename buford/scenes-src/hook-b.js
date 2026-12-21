@@ -92,7 +92,7 @@ const HD = { g0: [862, 544], g1: [905, 470], d0: [1062, 452], d1: [1170, 500] };
 Object.entries(HD).forEach(([id, p]) => UNITF(id, "allies", p, "cavalry", { ech: "X", t: 0, until: T1 - 0.01 }));
 UNITF("gun", "allies", [960, 548], "artillery", { ech: "", t: 0, until: T1 - 0.01 });
 UNITF("hq", "allies", [990, 705], "cavalry", { ech: "", t: 0, until: T1 - 0.01 });
-{ const SF = SIDEFLAG("us", [1185, 640], 0); tl.set(SF, { autoAlpha: 0 }, T1 - 0.02); tl.set(SF, { autoAlpha: 1 }, T3 - 0.01); }   // off in the two layer cuts
+// no side flag: Buford's banner is up in every shot of this scene (one flag per side), and a world-pinned flag would show on the layer maps
 BANNER("buford", "John Buford", "us", "hq", 0, { myst: W_.name, mystName: "?", side: "sw", pop: 1.4, bright: 1.18, until: T1 - 0.02 });
 SFX("hit", W_.name + 0.05);
 const TG1 = W_.name + 1.5;

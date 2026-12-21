@@ -88,7 +88,7 @@ BANNER("heth", "Henry Heth", "gb", [600, 600], 0, { side: "sw", until: 0.6 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // (under the seminary photo) Buford's banner at the seminary
 const SEM = [934, 590];
-const BUF = BANNER("buford", "John Buford", "us", [934, 586], 0.4, { side: "ne" });
+const BUF = BANNER("buford", "John Buford", "us", [934, 586], 0.4, { side: "ne", until: T_HOUR + 0.6 });   // leaves under the woods photo (Reynolds's banner falls behind the line, where Buford's stood)
 // after the photo: the gold ring on the cupola + the label
 { const R = GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;border:3.5px solid #e8c25a;box-shadow:0 0 14px 3px rgba(232,194,90,.55)"></div></div>`, SEM[0], SEM[1] - 2, {});
   gsap.set(R, { autoAlpha: 0 }); tl.fromTo(R, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, TPH1 + 0.05);
@@ -113,7 +113,7 @@ const REY = BANNER("reynolds", "John Reynolds", "us", "ry", T_REY + 0.1, { side:
 const IST = { i1: [915, 840], i2: [945, 800], i3: [900, 775], i4: [940, 735], i5: [905, 705] };
 const IS0 = { i1: [906, 944], i2: [923, 908], i3: [887, 980], i4: [941, 871], i5: [960, 835] };
 Object.keys(IST).forEach((id, i) => { UNIT(id, "allies", IS0[id], "infantry", { ech: "XX", t: T_REY + 0.5 + i * 0.15 });
-  march(id, [IS0[id], IST[id]], T_REY + 0.7 + i * 0.15, T_CHOSE - T_REY - 0.3, { trail: false, dustSize: 14, dustOp: 0.45 }); });
+  march(id, [IS0[id], IST[id]], T_REY + 0.7 + i * 0.15, T_CHOSE - T_REY - 0.3, { trail: false, dust: i % 2 === 0, dustSize: 14, dustOp: 0.45 }); });
 // "saw the fight": a red volley on the cavalry line in the pause (19.87)
 VFRONT([RN.rc4, RN.rc2, RN.rc1, RN.rc3, RN.rc5], [840, 500], VR1, { seed: 501, shake: ["h1", "c2", "h2", "h3"] });
 // "and chose to make his stand at Gettysburg": Reynolds pulses, the I Corps boxes pulse
@@ -129,8 +129,8 @@ const FLANK = { h1: [846, 315], c2: [900, 336], h2: [946, 386], h3: [866, 738], 
 const IL = { i1: [830, 400], i2: [836, 458], i3: [841, 515], i4: [847, 580], i5: [856, 652] };
 const IVIA = { i1: [[905, 650], [902, 470]], i2: [[905, 650], [905, 500]], i3: [[905, 650], [900, 560]], i4: [[905, 650]], i5: [] };
 const TIN = T_CAME + 0.2, TFL = T_CAME + 0.3;
-Object.entries(FLANK).forEach(([id, p], i) => march(id, [CAV[id], p], TFL + i * 0.1, 1.6, { trail: false, dustSize: 11, dustOp: 0.4 }));
-["i5", "i4", "i3", "i2", "i1"].forEach((id, k) => march(id, [IST[id], ...IVIA[id], IL[id]], TIN + 0.4 + k * 0.3, VB2 - 0.4 - (TIN + 0.4 + k * 0.3), { trail: false, dustSize: 14, dustOp: 0.45 }));
+Object.entries(FLANK).forEach(([id, p], i) => march(id, [CAV[id], p], TFL + i * 0.1, 1.6, { trail: false, dust: false }));
+["i5", "i4", "i3", "i2", "i1"].forEach((id, k) => march(id, [IST[id], ...IVIA[id], IL[id]], TIN + 0.4 + k * 0.3, VB2 - 0.4 - (TIN + 0.4 + k * 0.3), { trail: false, dust: k % 2 === 0, dustSize: 14, dustOp: 0.45 }));
 // volleys in the pause after "troopers." (blue infantry 27.69, red 27.93)
 VFRONT(Object.values(IL), [790, 510], VB2, { seed: 503, shake: ["rc4", "rc2", "rc1", "rc3", "rc5"] });
 VFRONT([RN.rc4, RN.rc2, RN.rc1, RN.rc3, RN.rc5], [845, 520], VR2, { seed: 504, shake: ["i2", "i3", "i4"] });

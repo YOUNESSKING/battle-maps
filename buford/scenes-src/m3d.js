@@ -114,7 +114,8 @@ VFRONT(HFP, [640, 505], V4, { seed: 304, shake: ["rc1", "rc2", "rc3"] });
 // "and Heth had to stop his column and deploy it into lines of battle": the column becomes a N-S red line, one box at a time (~40 map px short)
 const RL = { rc1: [658, 513], rc2: [668, 436], rc3: [648, 590], rc4: [680, 366], rc5: [636, 660] };
 const VIA = { rc1: [], rc2: [[640, 470]], rc3: [[610, 550]], rc4: [[600, 430], [650, 390]], rc5: [[560, 560], [610, 630]] };
-Object.keys(RL).forEach((id, i) => march(id, [RC1[id], ...VIA[id], RL[id]], T_DEP + 0.1 + i * 0.25, 1.6, { trail: false, dustSize: 9, dustOp: 0.4 }));
+Object.keys(RL).filter((id) => id !== "rc1").forEach((id, i) => march(id, [RC1[id], ...VIA[id], RL[id]], T_DEP + 0.1 + i * 0.3, 1.6, { trail: false, dustSize: 9, dustOp: 0.4 }));   // rc1 (the head) is already in place
+PULSE(BLK("rc1"), T_DEP + 0.1, 1.15);
 if (GD.var.audit) LABEL_AUDIT([2, 6, 10, 14, 18, 22, 25], { show: true });
 camera(_camH(CAM_K));
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 2.1, wind: [42, -6] }) });

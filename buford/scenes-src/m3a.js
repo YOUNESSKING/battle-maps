@@ -2,7 +2,7 @@
 // battery, ~2,700 men); Pettigrew's brigade had come up the Chambersburg Pike that morning and turned back; ten roads met in the town.
 // Lee's orders (no battle until concentrated); Heth asks leave to march in next morning, expecting cavalry at most with a brigade or two;
 // "In other words" the ten roads could belong to Lee by noon. Style W borrow look (LOCK v2 = r22), content only. No gunfire (BW.gl not called).
-// Build (from buford/): python3 kit/build_scene.py m3a santee m3-1 m3-2 --borrow
+// Build (from buford/): python3 kit/build_scene.py m3a gettys m3-1 m3-2 --borrow   (BASE = the real map name; the slot name santee has no images)
 // Map `gettys` (slot santee, z14). Baked: Gettysburg (1077,616; carved name box 916-1057 x 612-640: keep off), the Chambersburg Pike (W,
 //   `chamb` in kit/data/gettys_bake.json; NOTE it runs 300-600 m S of the real pike W of the Seminary: Pettigrew / Heth march ON THE BAKED ROAD),
 //   the Harrisburg (NNE), York (NE), Hanover (E), Baltimore Pike (SE), Taneytown (S) and Emmitsburg (SSW) roads. Live (thin ink, only for the
@@ -43,7 +43,7 @@ const SPOKE = (pts, col, t, dur, until, w = 3.0) => { const p = document.createE
 // camera: the southern approaches -> the town -> west along the pike (Pettigrew) -> the town (spokes) -> wide west (Lee, Heth) -> the town
 const _CK = [[0, 1010, 800, 1.45], [T_BUF + 0.4, 1010, 760, 1.5, "sine.inOut"], [T_2700, 1020, 660, 1.75, "sine.inOut"], [T_BRIG + 0.1, 960, 620, 1.65, "power2.inOut"],
   [T_ROAD + 0.8, 840, 570, 1.6, "sine.inOut"], [T_TURN + 1.2, 820, 560, 1.55, "sine.inOut"], [T_TEN + 0.2, 1060, 620, 1.62, "power2.inOut"], [T_WAY + 1.0, 1060, 620, 1.55, "sine.inOut"],
-  [T_LEE + 0.5, 800, 560, 1.32, "power2.inOut"], [T_ASK + 0.6, 770, 520, 1.34, "sine.inOut"], [T_OW + 0.2, 830, 560, 1.36, "sine.inOut"], [END, 870, 580, 1.42, "sine.inOut"]];
+  [T_LEE + 0.5, 800, 560, 1.32, "power2.inOut"], [T_ASK + 0.6, 770, 520, 1.34, "sine.inOut"], [T_OW + 0.2, 800, 560, 1.36, "sine.inOut"], [END, 790, 560, 1.38, "sine.inOut"]];
 camera(_CK);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // title card (alone on the opening words), plaque

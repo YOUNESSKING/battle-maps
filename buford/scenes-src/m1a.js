@@ -72,8 +72,9 @@ Object.entries(PB1).forEach(([id, p], i) => march(id, [p, [p[0] - 6, p[1]]], T_H
 const ROAD = [[1092, 902], [1095, 883], [1115, 865], [1147, 880], [1174, 896], [1190, 904], [1207, 908], [1240, 913], [1265, 930]];
 const SLOTS = { l0: [1281, 918], l1: [1274, 938], l2: [1258, 954], l3: [1288, 958], l4: [1242, 942] };
 const IDS = Object.keys(SLOTS), T_GO = T_LW + 0.15, T_ARR = T_BES + 1.1;
-IDS.forEach((id, i) => { const t0 = T_GO + i * 0.35; UNITF(id, "british", ROAD[0], "infantry", { ech: "XX", t: t0, fade: 0.3 });
-  march(id, [...ROAD, SLOTS[id]], t0 + 0.2, T_ARR - t0 - 0.2 - (IDS.length - 1 - i) * 0.25, DUST); });
+const STG = 0.8, DMARCH = T_ARR - (T_GO + STG * (IDS.length - 1)) - 0.2;   // same speed for every box: the 0.8 s stagger keeps them ~35 px apart on the road
+IDS.forEach((id, i) => { const t0 = T_GO + i * STG; UNITF(id, "british", ROAD[0], "infantry", { ech: "XX", t: t0, fade: 0.3 });
+  march(id, [...ROAD, SLOTS[id]], t0 + 0.2, DMARCH, DUST); });
 BANNER("longstreet", "James Longstreet", "gb", "l0", T_LW + 0.3, { side: "ne", until: END + 1 }); SFX("hit", T_LW + 0.35);
 PLACE_LABEL("Thoroughfare Gap", PLACE("thoroughfare_gap"), T_TG + 0.05, { dy: 30, size: 26 });
 // the twenty-five thousand: a parchment card on its words (THE ARMIES steps out for it)
