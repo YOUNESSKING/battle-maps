@@ -13,7 +13,7 @@ usage: python3 tools/make_assets.py [films/<film>.json]   (run from dive_v6copy/
 import json, os, sys
 from PIL import Image
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-M = "/home/user/battle-maps/marion/assets"
+M = "/home/user/battle-maps/buford/assets"
 FILM = json.load(open(os.path.join(HERE, sys.argv[1] if len(sys.argv) > 1 else "films/marion_r22.json")))
 K = FILM["K"]              # our map px per v6 unit
 ANCHOR = (1518.0, 706.0)   # v6's dive target (its deck centre / landing look-at)
