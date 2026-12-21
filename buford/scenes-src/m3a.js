@@ -24,7 +24,7 @@ const T_30 = at(P, "thirtieth of June"), T_BUF = at(P, "Buford rode into"), T_NO
   T_2700 = at(P, "twenty-seven hundred"), T_MORN = at(P, "That morning"), T_BRIG = at(P, "Confederate infantry brigade"), T_ROAD = at(P, "come up the road"),
   T_SEEN = at(P, "seen his cavalry"), T_TURN = at(P, "turned back"), T_TEN = at(P, "Ten roads met"), T_WHO = at(P, "Whoever held them"), T_WAY = at(P, "the way in"),
   T_LEE = at(Q, "Lee's orders"), T_WHOLE = at(Q, "whole army was together"), T_ONE = at(Q, "one of his division commanders"), T_HETH = at(Q, "Henry Heth"),
-  T_ASH = at(Q, "Ash Hollow"), T_ASK = at(Q, "asked leave"), T_NEXT = at(Q, "the next morning"), T_EXP = at(Q, "He expected to meet cavalry"),
+  T_ASH = at(Q, "Ash Hollow"), T_ASK = at(Q, "asked permission"), T_NEXT = at(Q, "the next morning"), T_EXP = at(Q, "He expected to meet cavalry"),
   T_BRG2 = at(Q, "a brigade or two"), T_OW = at(Q, "In other words"), T_BELONG = at(Q, "could belong to Lee");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.1, light: "day" });
@@ -114,7 +114,7 @@ UNIT("r5", "british", HC2.r5, "infantry", { ech: "X", t: T_HETH + 0.3 });
 UNIT("r6", "british", HC2.r6, "infantry", { ech: "X", t: T_HETH + 0.45 });
 const HETH = BANNER("heth", "Henry Heth", "gb", "r4", T_HETH + 0.1, { side: "se" });
 PULSE(HETH.firstElementChild, T_ASH + 0.1, 1.12);
-// "asked leave to march into Gettysburg the next morning": a red arrow along the baked pike toward the town
+// "asked permission to march into Gettysburg the next morning": a red arrow along the baked pike toward the town
 arw({ pts: CH.slice(10, 25), side: "rome", t: T_ASK + 0.2, dur: 1.6, width: AW(1.35, 12) });
 // "He expected to meet cavalry, at most with a brigade or two of infantry behind it": the blue cavalry pulses; two red boxes pulse
 ["c1", "c2"].forEach((id, i) => PULSE(BLK(id), T_EXP + 0.3 + i * 0.1, 1.25));

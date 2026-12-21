@@ -78,7 +78,8 @@ for (a, b_real, name) in SEGS:
     d = b - a; n = int(round(d * SR)); t0, cues, shots, bwt = scene(name)
     vo = voice(a, d); vo = np.pad(vo, ((0, max(0, n - len(vo))), (0, 0)))[:n]
     mu = rd(f"{M}/assets/media/music.wav", s=a, d=d); mu = np.pad(mu, ((0, max(0, n - len(mu))), (0, 0)))[:n]
-    kit = [[t + t0 - a, k, name] for k, t in cues if a <= t + t0 < b_real and k not in ("mg", "musket")]
+    SH = float(os.environ.get("SFX_SHIFT", str(-1 / 30)))   # bf r2 (critic A): the flash peaks one frame before the logged shot frame -> every gun / musket sound 1 frame earlier
+    kit = [[t + t0 - a + SH, k, name] for k, t in cues if a <= t + t0 < b_real and k not in ("mg", "musket")]
     # r10 (owner: "the artillery should be like the film 3D, I like that sound"): the cannon shot is mixed as in the 3D films (Andrew Jackson v4,
     # ajackson/tools/assemble.py + OWNER_DECISIONS row 14): the 3D films' gun sound (goosegreen candidates/cand1_hit.wav at -15 dB) +4 dB,
     # ducked only 25 % under the voice, its onset (0.115 s into the file) on the flash frame. The locked kit files are untouched.
@@ -90,7 +91,7 @@ for (a, b_real, name) in SEGS:
     kitg = [c for c in kit if c[1] in KEEPK]; kit = [c for c in kit if c[1] not in KEEPK]   # r14h: the kit impact joins the cannon stem
     K.render(kit, d, TMPP + "_kit.wav"); fx = rd(TMPP + "_kit.wav"); fx = np.pad(fx, ((0, max(0, n - len(fx))), (0, 0)))[:n]; os.remove(TMPP + "_kit.wav")
     # musket shots: [t, screen x, screen y] (scene time), grouped into ripples
-    sh = sorted([[t + t0 - a, x, y] for t, x, y in shots if a <= t + t0 < b_real - 0.05])
+    sh = sorted([[max(0, t + t0 - a + SH), x, y] for t, x, y in shots if a <= t + t0 < b_real - 0.05])
     st = np.zeros((n + SR * 3, 2), np.float32); groups = []
     for s in sh:
         if groups and s[0] - groups[-1][-1][0] < 0.9: groups[-1].append(s)
