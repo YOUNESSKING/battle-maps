@@ -66,8 +66,8 @@ const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.
 // camera: the whole field (m1-6), then close on Lewis Ford (m1-7)
 // ---------------------------------------------------------------------------------------------------------------------------------
 const C0 = [1700, 800, 1.9], CW = [1745, 805, 1.8], CF = [1950, 790, 2.6];
-camera(_camH([[0, ...C0], [V1 - 0.2, 1695, 798, 1.95, "sine.inOut"], [W_.woods, 1700, 820, 1.85, "sine.inOut"], [W_.fall, ...CW, "power2.inOut"], [T7 - 0.3, CW[0] + 10, CW[1], 1.82, "sine.inOut"],
-  [T7 + 1.2, ...CF, "power2.inOut"], [W_.cav, CF[0] - 10, CF[1] + 4, 2.62, "sine.inOut"], [W_.knee, CF[0], CF[1] - 6, 2.7, "sine.inOut"], [END, CF[0] - 8, CF[1] - 12, 2.66, "sine.inOut"]]));
+camera(_camH([[0, ...C0], [V1 - 0.2, 1695, 798, 1.95, "sine.inOut"], [W_.woods, 1700, 820, 1.85, "sine.inOut"], [W_.fall, ...CW, "power2.inOut"], [T7 + 0.2, CW[0] + 10, CW[1], 1.82, "sine.inOut"],
+  [T7 + 1.5, ...CF, "power2.inOut"], [W_.cav, CF[0] - 10, CF[1] + 4, 2.62, "sine.inOut"], [W_.knee, CF[0], CF[1] - 6, 2.7, "sine.inOut"], [END, CF[0] - 8, CF[1] - 12, 2.66, "sine.inOut"]]));
 // ---------------------------------------------------------------------------------------------------------------------------------
 // plaque, light (start value), THE ARMIES
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -75,8 +75,9 @@ camera(_camH([[0, ...C0], [V1 - 0.2, 1695, 798, 1.95, "sine.inOut"], [W_.woods, 
 B.date("30 AUGUST 1862", W_.next + 0.08); SFX("tick", W_.next + 0.18);
 gsap.set(["pins", "overlay"].map((i) => document.getElementById(i)), { filter: "brightness(1) saturate(1)" });
 LIGHT("dusk", T7 + 0.05, 1.8, 0.45);
-BW.legend(0.5, T7 - 0.2, [{ name: "Union", sub: "Pope's army", color: "#2c57b7" }, { name: "Confederates", sub: "Jackson and Longstreet", color: "#bc2528" }]);
-BW.legend(W_.bb + 0.6, END + 1, [{ name: "Union", sub: "Buford's brigade", color: "#2c57b7" }, { name: "Confederates", sub: "cavalry", color: "#bc2528" }]);
+BW.legend(0.5, W_.bb + 0.05, [{ name: "Union", sub: "Pope's army", color: "#2c57b7" }, { name: "Confederates", sub: "Jackson and Longstreet", color: "#bc2528" }]);
+BW.legend(W_.bb + 0.1, END + 1, [   // full r1: no 1.5 s gap without the key over the slide
+{ name: "Union", sub: "Buford's brigade", color: "#2c57b7" }, { name: "Confederates", sub: "cavalry", color: "#bc2528" }]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // m1-6: Jackson (grade), Longstreet (dimmed, woods), Pope's boxes; the pursuit; Longstreet's surge; the fall back
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -106,10 +107,11 @@ VFRONT([SURGE.c4, SURGE.c2, SURGE.c1, SURGE.c0], FL.f2, V2, { seed: 102, shake: 
 const BACK = { a1: [1838, 742], a2: [1862, 708], a3: [1888, 676], hh: [1850, 786] };
 Object.entries(BACK).forEach(([id, p], i) => { const p0 = id === "hh" ? FL.hh : PU[id][1]; march(id, [p0, p], W_.fall + 0.1 + 0.12 * i, 2.4, DUST); });
 Object.entries(SURGE).forEach(([id, p], i) => march(id, [p, [p[0] + 40, p[1] - 10]], W_.fall + 0.6 + 0.08 * i, 2.2, DUST));
-HATCH([[[1620, 700], [1720, 676], [1790, 720], [1800, 800], [1780, 880], [1720, 950], [1630, 930]]], "british", W_.fall + 0.6);
+HATCH([[[1620, 700], [1720, 676], [1790, 720], [1800, 800], [1780, 880], [1720, 950], [1630, 930]]], "british", W_.fall + 0.6, { hold: Math.max(0.9, T7 - 0.75 - W_.fall - 1.1) });   // full r1: gone before the slide
 RIVER("bull_run", "Bull Run", W_.br, { near: [1916, 700], s: 1.0 });
 // hand-off to m1-7: the field units step out under the push in
-hideU([...JIDS, ...Object.keys(SLOT), "a1", "a2", "a3", "hh", "f1", "f2"], T7 + 0.4);
+// full r1 (critic A nice 3): they faded at ~50 % DURING the slide (a ghosted half-dissolve 222.8-223.8): now out before the camera moves (the slide starts T7 + 0.2)
+hideU([...JIDS, ...Object.keys(SLOT), "a1", "a2", "a3", "hh", "f1", "f2"], T7 - 0.25);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // m1-7: Lewis Ford at dusk
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -122,6 +124,7 @@ RIVER("bull_run", "Bull Run", W_.onbr, { near: [2045, 900], s: 1.0 });
 const RC = { r0: [[1790, 800], [1898, 822]], r1: [[1810, 860], [1921, 845]], r2: [[1840, 915], [1948, 868]], r3: [[1768, 860], [1873, 850]] };   // halt ~40 screen px short
 const RCF = { r0: [1928, 800], r1: [1952, 822], r2: [1972, 850], r3: [1900, 832] };   // each straight on to the ford (no crossing paths)
 Object.entries(RC).forEach(([id, r], i) => { UNITF(id, "british", r[0], "cavalry", { ech: "X", t: W_.cav - 0.15 + 0.1 * i, fade: 0.3, name: i === 0 ? "ROBERTSON" : undefined, nameAt: i === 0 ? W_.cav + 0.05 : undefined });
+  if (i === 0) { const tg = B.units[id].el.querySelector(".tag"); if (tg) tg.style.fontSize = (parseFloat(tg.style.fontSize) * 1.35).toFixed(1) + "px"; }   // full r1 (critic B #8)
   gsap.set(B.units[id].el.querySelector(".blk"), { scale: 1.15, transformOrigin: "50% 50%" });
   march(id, r, W_.cav + 0.2 + 0.12 * i, V3 - 0.35 - W_.cav - 0.2 - 0.12 * i, DUST); });
 VFRONT(Object.values(BU0), RC.r1[1], V3, { seed: 33, shake: ["r0", "r1", "r2"] });

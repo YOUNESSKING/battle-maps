@@ -53,8 +53,8 @@ const TITLE = scr0(`<div style="text-align:center;font-family:Oswald;font-weight
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">MOVE 2</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">THE FORD</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
 slam(TITLE, 0.15, { from: 1.6, shake: 4, until: T_LEE - 0.3 });
-BW.dateNow("1863");
-BW.date("JUNE 1863", T_JUNE + 0.3); SFX("tick", T_JUNE + 0.4);
+BW.dateNow("1862");   // = sub's end (full r1)
+BW.date("June", T_JUNE + 0.3, null, true, { month: "1863", day: "June", note: "x" }); SFX("tick", T_JUNE + 0.4);   // full r1 (critic A nice 4 / B nice): "1863 / June" on "In June eighteen sixty-three"
 const ARMIES = [{ name: "Union", sub: "Pleasonton's cavalry", color: "#2c57b7" }, { name: "Confederates", sub: "Lee's army, Stuart's cavalry", color: "#bc2528" }];
 BW.legend(T_HIS + 0.4, END + 1, ARMIES);
 // ---------------------------------------------------------------------------------------------------------------------------------

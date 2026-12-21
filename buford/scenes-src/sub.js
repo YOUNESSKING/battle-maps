@@ -24,7 +24,7 @@ const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, durati
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 const DUST = { trail: false, dustSize: 12, dustOp: 0.35 };
 BW.dateNow("1862");
-BW.date("1863", T_SO + 0.1); SFX("tick", T_SO + 0.2);
+// full r1 (critic B nice): the plaque stays 1862 through the bridge; it rolls to 1863 on "In June eighteen sixty-three" (m2a)
 BW.legend(0.3, T_SUBS - 0.5, [{ name: "Union", sub: "the Union army", color: "#2c57b7" }, { name: "Confederates", sub: "Lee's army", color: "#bc2528" }]);
 // frame 0: Pope's beaten army falls back NE (off Washington's baked name), Lee's army at Manassas
 const UA = { u1: [[1468, 822], [1492, 812]], u2: [[1440, 842], [1468, 840]] };

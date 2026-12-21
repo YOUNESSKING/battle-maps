@@ -21,7 +21,10 @@ const T_EXP = at(P, "Heth's men expected"), T_RUN = at(P, "or to run"), T_NEI = 
   T_OTHER = at(P, "the other three"), T_CARB = at(P, "breech-loading carbines"), T_QUICK = at(P, "quick to reload"), T_VOL = at(P, "a volume of fire"),
   T_STOP = at(P, "stop his column"), T_DEP = at(P, "deploy it into lines of battle");
 const FR = (t) => Math.round(t * 30) / 30;
-const V1 = FR(11.02), V2 = FR(15.58), V3 = FR(16.78), V4 = FR(20.58);
+// full r1 (critic B #2): V1 (11.02 = film 585.70) and V4 (20.58 = film 595.26) sat in 0.36 / 0.38 s TTS gaps and ran under "and the other three" /
+//   "and Heth had": V1 dropped (the carbines now open on their words, V2 "with breech-loading carbines"), V4 moved to the 0.80 s pause after "lines of
+//   battle." (film 599.16-599.96)
+const V2 = FR(15.58), V3 = FR(16.78), V4 = FR(24.50);
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
 const _VT = [];
@@ -78,8 +81,9 @@ Object.entries(RC0).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ec
 // "Heth's men expected the cavalry to charge them, or to run": the column crosses the creek and comes east on the baked pike; the pickets ride
 //   back to Herr Ridge and join the skirmish line; the skirmish boxes edge forward as if to charge
 const CHP = [[161, 384], [202, 394], [241, 406], [281, 418], [326, 430], [355, 438], [396, 450], [435, 460], [476, 469], [516, 478], [556, 489], [596, 498], [636, 507], [658, 513]];
-const RC1 = { rc1: [658, 513], rc2: [618, 503], rc3: [578, 494], rc4: [538, 484], rc5: [498, 474] };
-const TARR = V1 - 0.5;
+// full r1 (critic A #3): the whole red line ~30 map px (~1 box) further west, so the sides stand at carbine range, not in melee (= m3e)
+const RC1 = { rc1: [628, 505], rc2: [588, 495], rc3: [548, 486], rc4: [508, 476], rc5: [468, 467] };
+const TARR = FR(11.02) - 0.5;   // (the column arrives where V1 used to fire)
 Object.keys(RC1).forEach((id, i) => {
   march(id, [RC0[id], ...CHP.filter((q) => q[0] > RC0[id][0] + 4 && q[0] < RC1[id][0] - 4), RC1[id]], T_EXP + 0.2 + i * 0.1, TARR - T_EXP - 0.2 - i * 0.1, { trail: false, dustSize: 9, dustOp: 0.4 }); });
 Object.entries(PK).forEach(([id, p], i) => { march(id, [p, [p[0] + 90, p[1] + 18], [HR["h" + (i + 1)][0] + 30, HR["h" + (i + 1)][1] + 6]], T_EXP + 0.1 + i * 0.1, 2.6, { trail: false, dustSize: 8, dustOp: 0.35 });
@@ -103,17 +107,16 @@ Object.keys(HR).forEach((id, i) => { const p = HF[id], hid = "hh" + (i + 1);
 Object.keys(HR).forEach((id, i) => tl.fromTo(BLK(id), { scaleX: 1.3, scaleY: 0.72 }, { scaleX: 1.45, scaleY: 0.8, duration: 0.25, yoyo: true, repeat: 1, immediateRender: false }, T_CARB + 0.1 + i * 0.08));
 // carbine volleys along the whole blue front in the pauses; the red lead is hit (V1), the column shaken (V3 / V4)
 const HFP = Object.values(HF);
-VFRONT(HFP, [640, 505], V1, { seed: 301, shake: ["rc1", "rc2"] });
-BW.hit("rc1", V1 + 0.35, { from: HF.h2, at: RC1.rc1, loss: 0.06, marks: 2, until: END + 1 });
-VFRONT(HFP, [640, 505], V2, { seed: 302, shake: ["rc1", "rc2"] });
-VFRONT(HFP, [640, 505], V3, { seed: 303, shake: ["rc1", "rc2", "rc3"] });
+VFRONT(HFP, [612, 500], V2, { seed: 302, shake: ["rc1", "rc2"] });
+BW.hit("rc1", V2 + 0.35, { from: HF.h2, at: RC1.rc1, loss: 0.06, marks: 2, until: END + 1 });
+VFRONT(HFP, [612, 500], V3, { seed: 303, shake: ["rc1", "rc2", "rc3"] });
 BW.hit("rc2", V3 + 0.35, { from: HF.h2, at: RC1.rc2, loss: 0.05, marks: 1, until: END + 1 });
 // "They put out a volume of fire far bigger than their numbers": the red column pulses (pinned under the fire)
 Object.keys(RC1).forEach((id, i) => PULSE(BLK(id), T_VOL + 0.3 + i * 0.08, 1.15));
-VFRONT(HFP, [640, 505], V4, { seed: 304, shake: ["rc1", "rc2", "rc3"] });
-// "and Heth had to stop his column and deploy it into lines of battle": the column becomes a N-S red line, one box at a time (~40 map px short)
-const RL = { rc1: [658, 513], rc2: [668, 436], rc3: [648, 590], rc4: [680, 366], rc5: [636, 660] };
-const VIA = { rc1: [], rc2: [[640, 470]], rc3: [[610, 550]], rc4: [[600, 430], [650, 390]], rc5: [[560, 560], [610, 630]] };
+VFRONT(HFP, [612, 500], V4, { seed: 304, shake: ["rc1", "rc2", "rc3"] });
+// "and Heth had to stop his column and deploy it into lines of battle": the column becomes a N-S red line, one box at a time (~70 map px short since full r1)
+const RL = { rc1: [628, 505], rc2: [638, 436], rc3: [618, 590], rc4: [650, 366], rc5: [606, 660] };   // full r1: ~30 px W (A#3)
+const VIA = { rc1: [], rc2: [[612, 470]], rc3: [[582, 550]], rc4: [[572, 430], [622, 390]], rc5: [[535, 560], [582, 630]] };
 Object.keys(RL).filter((id) => id !== "rc1").forEach((id, i) => march(id, [RC1[id], ...VIA[id], RL[id]], T_DEP + 0.1 + i * 0.3, 1.6, { trail: false, dustSize: 9, dustOp: 0.4 }));   // rc1 (the head) is already in place
 PULSE(BLK("rc1"), T_DEP + 0.1, 1.15);
 if (GD.var.audit) LABEL_AUDIT([2, 6, 10, 14, 18, 22, 25], { show: true });

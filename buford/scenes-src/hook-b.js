@@ -33,7 +33,7 @@ const _p = [at(H5, "His name was John Buford"), at(H5, "a quiet Kentuckian"), at
   at(H5, "At Brandy Station"), at(H5, "cross a river at dawn"), at(H5, "straight into the camps"), at(H5, "the camps"), at(H5, "And at Gettysburg"), at(H5, "hold the roads"),
   at(H5, "These are his three greatest tactical moves")];
 const W_ = { straight: 14.56, name: 0.67, quiet: 1.96, pipe: 4.9, count: 10.2, river: 13.3, camps: 15.3, roads: 20.1, these: 22.52, moves: 23.4 };
-const T1 = 7.28, T2 = 11.40, T3 = 18.43, T4 = W_.these;     // snap-cut times (each a hair before its sentence)
+const T1 = 6.99, T2 = 11.09, T3 = 18.14, T4 = W_.these;     // snap-cut times; full r1 (critic B #4): each ~0.29 s earlier, inside the silent hole (film 65.05 / 69.15 / 76.20), so the hit lands BEFORE "At / At / And", not on it
 const V1 = 21.82;                                            // the pause 21.80-22.52 (voice_owner.wav 79.86-80.58 film s)
 LIVING({ clouds: 0.1 });
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -49,11 +49,13 @@ const camKeys = () => { const ts = new Set(); for (let t = 0; t <= END + 1e-6; t
   SEGS.forEach((g) => { ts.add(g.t0); if (g.t0 > 0.003) ts.add(+(g.t0 - 0.002).toFixed(4)); ts.add(Math.min(END, g.t1)); });
   [...new Set(_VTB)].forEach((tv) => { ts.add(+(tv - 0.13).toFixed(3)); ts.add(+(tv + 0.03).toFixed(3)); });
   return [...ts].filter((t) => t >= 0 && t <= END).sort((a, b) => a - b).map((t) => [t, ...camAt(t), "none"]); };
-const CF0 = [995, 640, 2.3], CF1 = [993, 660, 2.55];        // = hook-d's end (CE), a push onto the banner through the slam
+const CF0 = [990, 570, 2.45], CF1 = [988, 580, 2.72];        // = hook-d's end (CE), a push onto the banner through the slam (full r1: hq NW of the town)
 const C1 = [1300, 860, 2.6], C2 = [1540, 560, 2.7], C3 = [850, 530, 2.5];   // manassas (Gainesville) / brandy (Beverly's Ford) / gettys (McPherson's Ridge)
 seg(0, T1 - 0.05, CF0, CF1, "power2.inOut");
 seg(T1, T2 - 0.05, C1, [C1[0] + 25, C1[1] - 5, C1[2] * 1.06], "sine.out");
-seg(T2, T3 - 0.05, C2, [C2[0] - 25, C2[1] + 15, C2[2] * 1.06], "sine.out");
+// full r1 (critic B #7): the Brandy cut was 7 s of near-static map: drift onto the ford for the crossing, then push into the camps on the charge
+seg(T2, W_.straight, C2, [C2[0] - 30, C2[1] + 12, C2[2] * 1.04], "sine.inOut");
+seg(W_.straight, T3 - 0.05, [C2[0] - 30, C2[1] + 12, C2[2] * 1.04], [1480, 615, 3.05], "power2.inOut");
 seg(T3, V1 - 0.13, C3, [C3[0] + 6, C3[1], C3[2] * 1.05], "sine.out");
 seg(V1 + 0.03, END + 1, [C3[0] + 6, C3[1], C3[2] * 1.05], [C3[0] + 10, C3[1], C3[2] * 1.07], "sine.out");
 camera(camKeys());
@@ -96,11 +98,11 @@ LIGHT("day", T3 - 0.02, 0.01);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const HD = { g0: [862, 544], g1: [905, 470], d0: [1062, 452], d1: [1170, 500] };
 Object.entries(HD).forEach(([id, p]) => UNITF(id, "allies", p, "cavalry", { ech: "X", t: 0, until: T1 - 0.01 }));
-UNITF("gun", "allies", [960, 548], "artillery", { ech: "", t: 0, until: T1 - 0.01 });
-UNITF("hq", "allies", [990, 705], "cavalry", { ech: "", t: 0, until: T1 - 0.01 });
+UNITF("gun", "allies", [930, 562], "artillery", { ech: "", t: 0, until: T1 - 0.01 });   // = hook-d (full r1)
+UNITF("hq", "allies", [1000, 520], "cavalry", { ech: "", t: 0, until: T1 - 0.01 });   // = hook-d: among his brigades NW of the town (full r1)
 // no side flag: Buford's banner is up in every shot of this scene (one flag per side), and a world-pinned flag would show on the layer maps
 // = hook-d: the real portrait darkened / backlit, blank tag; "John Buford": lit up + the name (A11)
-{ const w = BANNER("buford", "\u00a0", "us", "hq", 0, { side: "sw", pop: 1.6, bright: 0.2, until: T1 - 0.02 }), im = w.querySelectorAll("img")[1];
+{ const w = BANNER("buford", "\u00a0", "us", "hq", 0, { side: "nw", pop: 1.6, bright: 0.2, until: T1 - 0.02 }), im = w.querySelectorAll("img")[1];
   const DARK = "contrast(1.6) brightness(0.2) drop-shadow(0 0 2px rgba(255,214,140,.95)) drop-shadow(0 0 5px rgba(255,190,90,.6))";
   im.style.filter = DARK; BN.reveal(w, PHOTO("buford"), "John Buford", W_.name);
   tl.fromTo(im, { filter: DARK }, { filter: "contrast(1.4) brightness(1.18) drop-shadow(0 0 0px rgba(255,214,140,0)) drop-shadow(0 0 0px rgba(255,190,90,0))", duration: 0.3, immediateRender: false }, W_.name);
@@ -112,8 +114,8 @@ const GNAME = " ".repeat(5) + "JOHN BUFORD" + " ".repeat(5);
 BW.goldSlam(GNAME, W_.name, TG1, { y: 850, w: 1300, tGrow: W_.name + 0.45 });
 { const st = document.createElement("style"); st.textContent = '[data-bwslam="1"] .bn-name,[data-bwslam="1"] .bn-name ~ div{opacity:0 !important}'; document.head.appendChild(st);
   tl.set(SCN, { attr: { "data-bwslam": "1" } }, W_.name - 0.05); tl.set(SCN, { attr: { "data-bwslam": "0" } }, W_.name + 1.7); }
-wstampL("A QUIET KENTUCKIAN", 1000, 790, TG1 + 0.15, W_.pipe - 0.15, null, 30);
-wstampL("A HUGE PIPE", 1000, 790, W_.pipe, T1 - 0.15, null, 34);
+wstampL("A QUIET KENTUCKIAN", 990, 700, TG1 + 0.15, W_.pipe - 0.15, null, 30);
+wstampL("A HUGE PIPE", 990, 700, W_.pipe, T1 - 0.15, null, 34);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // ---------- CUT 1 (manassas layer): "At Second Manassas, he would see the enemy coming, and count them" ----------
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -146,6 +148,9 @@ Object.entries(CAMP2).forEach(([id, p]) => UNITF(id, "british", p, "cavalry", { 
 Object.entries(CAMP2).forEach(([id, p], i) => { BW.hit(id, W_.straight + 0.2 + 0.12 * i, { from: R2.at(270), at: p, loss: 0.06, marks: 2, until: T3 });
   march(id, [p, [p[0] - 56, p[1] + 32], [p[0] - 96, p[1] + 60]], W_.straight + 0.6 + 0.12 * i, 2.4, DUST); });
 B.move("f0", W_.straight + 0.9, 1.8, 1470, 616);   // the lead squadron rides on into the camp ground
+// full r1 (critic B #7): the rest of the column follows into the camp ground behind the scattering camps (motion to the cut)
+[["f1", [1500, 600]], ["f2", [1452, 640]], ["f3", [1520, 640]]].forEach(([id, q], i) => { const a = R2.at(295 - G2 * (i + 1));
+  march(id, [a, q], W_.straight + 1.1 + 0.2 * i, 1.7, DUST); });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // ---------- CUT 3 (gettys): "And at Gettysburg, he would hold the roads until the army came" ----------
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -154,7 +159,7 @@ const PIKE3 = PL([[519, 478], [550, 487], [580, 494], [610, 502], [641, 508], [6
 const BL3 = { b0: [870, 440], b1: [876, 492], b2: [882, 544], b3: [884, 596] };   // = hook-c's dismounted line (the McPherson crest)
 Object.entries(BL3).forEach(([id, p]) => { UNITF(id, "allies", p, "cavalry", { ech: "X", t: T3 - 0.02, until: T4 + 0.3 }); gsap.set(B.units[id].el.querySelector(".blk"), { scaleX: 1.32, scaleY: 0.7 }); });
 BANNER("buford", "John Buford", "us", "b1", T3 + 0.05, { side: "ne", pop: 1.2, bright: 1.1, until: T4 - 0.25 });
-const RD3 = { r0: [[700, 526], [810, 444]], r1: [[660, 514], [815, 496]], r2: [[620, 503], [821, 548]], r3: [[580, 494], [823, 600]] };   // off the Pike into a line ~61 px short of the blue (one box width open)
+const RD3 = { r0: [[700, 526], [798, 444]], r1: [[660, 514], [803, 496]], r2: [[620, 503], [809, 548]], r3: [[580, 494], [811, 600]] };   // full r1: = hook-c's line, ~12 px further W   // off the Pike into a line ~61 px short of the blue (one box width open)
 Object.entries(RD3).forEach(([id, r], i) => { UNITF(id, "british", r[0], "infantry", { ech: "X", t: T3 - 0.02, until: T4 + 0.3 });
   march(id, [r[0], [(r[0][0] + r[1][0]) / 2, (r[0][1] + r[1][1]) / 2 + 6], r[1]], T3 + 0.15 + 0.1 * i, V1 - 0.35 - T3 - 0.15 - 0.1 * i, DUST); });
 stampAt("GETTYSBURG", T3 + 0.1, T4 - 0.25);

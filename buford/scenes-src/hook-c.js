@@ -32,7 +32,7 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 //   south-east; "the hills south of Gettysburg": gold ring on Cemetery Hill, two blue boxes on the hill, "stayed in Union hands": blue hatching on
 //   the hill; "Two days later": the 1 July boxes leave, plaque 3 JULY 1863, the Union line on the hills (blue) and a red line coming at it from
 //   Seminary Ridge; BLUE VOLLEY; "won the battle from those hills": the ridge traced in gold, the red line routs back west.
-// No CEMETERY HILL / ridge labels (not spoken). ONE smoke preset (musket.day).
+// Ridge labels not shown (not spoken); CEMETERY HILL carved on "the hills south of Gettysburg" (full r1). ONE smoke preset (musket.day).
 // r2 (pilot critics, 2026-12-21): Buford's line ~50 px east onto the McPherson crest with the creek in front (A3; live ink ridge lines on "the ridges",
 //   no names: not spoken); one box width of open ground at contact (A4); no white flash at hook-3 (A8); the Confederate flag inside the frame, clear of
 //   the plaque (A9); the horse-holders stay until the 1 July boxes leave (A12); plaque "1863" until "first of July" (A10); THE ARMIES sub-lines only
@@ -44,7 +44,7 @@ const _p = [at(H3, "the ridges west of the town"), at(H2, "first of July"), at(H
   at(H2, "Confederate infantry division"), at(H2, "seven thousand men"), at(H3, "For about two hours"), at(H3, "until the Union infantry came up"),
   at(H3, "the hills south of Gettysburg"), at(H3, "stayed in Union hands"), at(H3, "Two days later"), at(H3, "won the battle from those hills")];
 const W_ = { divw: 9.05, july: 0.9, k27: 2.57, cav: 4.0, off: 4.98, foot: 6.5, div: 8.6, k7: 11.1, two: 12.93, inf: 16.55, hills: 19.8, hands: 21.2, days: 23.2, won: 25.4 };
-const V1 = 7.43, V2 = 12.15, V4 = 18.53, V5 = 24.07;   // pilot 16.90 / 21.62 / 28.00 / 33.54 (voice_owner.wav pauses)
+const V1 = 7.43, V2 = 12.15, V4 = 18.53, V5 = 27.04;   // full r1 (critic B #2): V5 was 24.07 (film 33.54, a 0.30 s gap: the ripple ran under "the Union army"); now in the 0.75 s pause after "hills." (film 36.47-37.22)   // pilot 16.90 / 21.62 / 28.00 / 33.54 (voice_owner.wav pauses)
 const TF = 12.87;   // hook-3 starts: the white flash
 LIVING({ clouds: 0.1 });
 const crPath = (P) => { let d = `M${P[0][0]} ${P[0][1]}`; for (let i = 0; i < P.length - 1; i++) { const a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], e = P[Math.min(P.length - 1, i + 2)];
@@ -109,7 +109,7 @@ const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.
   const n = Math.max(8, Math.min(22, Math.round(18 * L * s / 320))), span = o.span ?? Math.max(0.2, n / 70); const { span: _sp, ...oo } = o;
   BW.musketVolley(pts, t0, span, n, oo); };
 // the deployed red line (hook-3) just east of Willoughby Run, ~38 map px (~85 screen px) in front of the blue line
-const RL = { h0: [821, 548], h1: [815, 494], h2: [823, 600], h3: [810, 440], h4: [830, 652], h5: [742, 500] };   // ~61 px W of the blue boxes (one box width of open ground), just E of the creek
+const RL = { h0: [809, 548], h1: [803, 494], h2: [811, 600], h3: [798, 440], h4: [818, 652], h5: [730, 500] };   // full r1 (critic A #3): ~12 px further W (~1.6 boxes of open ground at contact, on the creek bank)   // ~61 px W of the blue boxes (one box width of open ground), just E of the creek
 // the Union infantry coming up from the south (hook-3) behind the blue line
 const IU = { i0: [[990, 846], [960, 700], [948, 462]], i1: [[1010, 868], [966, 720], [954, 520]], i2: [[1030, 890], [970, 750], [950, 578]] };   // behind the crest, clear of the horse-holders
 // 3 July: the Union on the hills (fish-hook) and the red line from Seminary Ridge
@@ -170,6 +170,8 @@ VFRONT(["h3", "h1", "h0", "h2"].map((id) => RL[id]), BLUE.b1, V4, { seed: 418, s
   tl.to(c, { attr: { opacity: 0 }, duration: 0.5 }, W_.hills + 1.2); SFX("hit", W_.hills + 0.05); }
 UNITF("ch0", "allies", [1076, 744], "infantry", { ech: "XX", t: W_.hills + 0.5, until: W_.days + 0.1 });
 UNITF("ch1", "allies", [1132, 760], "infantry", { ech: "XX", t: W_.hills + 0.7, until: W_.days + 0.1 });
+// full r1 (critic B #8): the carved CEMETERY HILL label on "the hills south of Gettysburg" (the [MAP] note asks for it; the hill is the payoff)
+PLACE_LABEL("Cemetery Hill", [1097, 753], W_.hills + 0.1, { dx: 0, dy: 104, size: 32, until: W_.days - 0.15 });
 HATCH([[[1040, 742], [1068, 712], [1112, 706], [1150, 722], [1172, 760], [1150, 796], [1102, 806], [1058, 792]]], "allies", W_.hands);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "Two days later": the 1 July boxes leave; plaque 3 JULY 1863; the army on the hills + the red line from Seminary Ridge; BLUE VOLLEY;
@@ -180,10 +182,11 @@ BW.date("3 JULY 1863", W_.days + 0.1); SFX("tick", W_.days + 0.2);
 Object.entries(J3B).forEach(([id, p], i) => UNITF(id, "allies", p, "infantry", { ech: "XX", t: W_.days + 0.2 + 0.08 * i, fade: 0.35 }));
 Object.entries(J3R).forEach(([id, r], i) => { UNITF(id, "british", r[0], "infantry", { ech: "XX", t: W_.days + 0.25 + 0.08 * i, fade: 0.3 });
   march(id, r, W_.days + 0.3 + 0.05 * i, V5 - 0.35 - (W_.days + 0.3 + 0.05 * i), DUST); });
-VFRONT([J3B.j1, J3B.j2, J3B.j3], J3R.k1[1], V5, { seed: 524, shake: ["k0", "k1", "k2"], span: 0.15 });   // the pause is only 33.52-33.83
-Object.entries(J3R).forEach(([id, r], i) => BW.hit(id, V5 + 0.3 + 0.07 * i, { from: J3B["j" + (i + 1)], at: r[1], loss: 0.1, marks: 2 }));
+VFRONT([J3B.j1, J3B.j2, J3B.j3], J3R.k1[1], V5, { seed: 524, shake: ["k0", "k1", "k2"], span: 0.22 });
+Object.entries(J3R).forEach(([id, r], i) => BW.hit(id, V5 + 0.1 + 0.05 * i, { from: J3B["j" + (i + 1)], at: r[1], loss: 0.1, marks: 2 }));
 goldTrace([[1232, 850], [1214, 806], [1192, 778], [1160, 752], [1118, 742], [1080, 752], [1058, 790], [1044, 840], [1028, 888], [1021, 960], [1020, 1040], [1022, 1100]], W_.won - 0.6, END + 1, 2.0);
-Object.keys(J3R).forEach((id, i) => BW.rout(id, W_.won + 0.1 + 0.15 * i, { dir: [-1, 0.06 * (i - 1)], n: 4, seed: 60 + i }));
+// full r1: the charge reaches the hills on "won the battle", the volley in the pause after "hills." breaks it (rout on the volley)
+Object.keys(J3R).forEach((id, i) => BW.rout(id, V5 + 0.22 + 0.08 * i, { dir: [-1, 0.06 * (i - 1)], n: 4, seed: 60 + i }));
 // gun smoke: ONE preset (musket day); K = 1 / the camera scale at the volleys (~2.5 .. 1.7); wind north-west
 BW.gl({ mpu: 8, volley: BW.smoke("musket.day", { K: 1 / 2.2, wind: [-24, -26] }) });
 }

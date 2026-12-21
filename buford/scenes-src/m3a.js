@@ -51,7 +51,7 @@ const TITLE = scr0(`<div style="text-align:center;font-family:Oswald;font-weight
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">MOVE 3</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">THE RIDGES</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
 slam(TITLE, 0.12, { from: 1.6, shake: 4, until: T_BUF - 0.05 });
-BW.dateNow("JUNE 1863");
+{ const el = BW.date("June", 0, null, false, { month: "1863", day: "June", note: "x" }); tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, y: 0 }); }   // full r1 (critic A nice 4): the two-line plaque "1863 / June" (was caps JUNE 1863)
 BW.date("30 JUNE 1863", T_30 + 0.35); SFX("tick", T_30 + 0.45);
 BW.time(T_NOON + 0.1, { hands: "12:00", header: "30 JUNE 1863" }); SFX("tick", T_NOON + 0.2);
 // ---------------------------------------------------------------------------------------------------------------------------------

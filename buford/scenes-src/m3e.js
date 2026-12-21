@@ -27,7 +27,9 @@ const T_TEN = at(P, "A little after ten"), T_WROTE = at(P, "he wrote to Meade"),
   T_ACT = at(P, "a general who would act on it"), T_REY = at(P, "Reynolds rode up"), T_SAW = at(P, "saw the fight"), T_CHOSE = at(P, "chose to make his stand"),
   T_CAME = at(Q, "The infantry came up onto the ridge"), T_TOOK = at(Q, "took over the line"), T_HOUR = at(Q, "Within the hour"), T_HELD = at(Q, "But his men held");
 const FR = (t) => Math.round(t * 30) / 30;
-const VR1 = FR(19.87), VB1 = FR(22.22), VB2 = FR(27.69), VR2 = FR(27.93);
+// full r1 (critic B #2): VR1 was 19.87 (film 640.74, a 0.31 s gap: the ripple ran under "and chose to make"): now in the 0.62 s pause after
+//   "act on it." (film 636.99-637.60): Hill's line fires as Reynolds rides up; its smoke still hangs on "saw the fight"
+const VR1 = FR(16.15), VB1 = FR(22.22), VB2 = FR(27.69), VR2 = FR(27.93);
 const TPH1 = 3.12;   // the seminary photo ends ("of the Lutheran Seminary." ends 3.06)
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
@@ -114,7 +116,7 @@ const IST = { i1: [915, 840], i2: [945, 800], i3: [900, 775], i4: [940, 735], i5
 const IS0 = { i1: [906, 944], i2: [923, 908], i3: [887, 980], i4: [941, 871], i5: [960, 835] };
 Object.keys(IST).forEach((id, i) => { UNIT(id, "allies", IS0[id], "infantry", { ech: "XX", t: T_REY + 0.5 + i * 0.15 });
   march(id, [IS0[id], IST[id]], T_REY + 0.7 + i * 0.15, T_CHOSE - T_REY - 0.3, { trail: false, dust: i % 2 === 0, dustSize: 14, dustOp: 0.45 }); });
-// "saw the fight": a red volley on the cavalry line in the pause (19.87)
+// the red volley on the cavalry line (VR1, the pause after "act on it.")
 VFRONT([RN.rc4, RN.rc2, RN.rc1, RN.rc3, RN.rc5], [878, 505], VR1, { seed: 501, shake: ["h1", "c2", "h2", "h3"] });
 // "and chose to make his stand at Gettysburg": Reynolds pulses, the I Corps boxes pulse
 PULSE(REY.firstElementChild, T_CHOSE + 0.3, 1.12);

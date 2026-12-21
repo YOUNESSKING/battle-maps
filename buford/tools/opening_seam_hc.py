@@ -40,7 +40,11 @@ for f in range(F0, F1 + 1):
     t = f / 30; d = dive(f); M = fits[max(f, FIT0)]; w = ss(7.0 + DT, 8.4 + DT, t); Mw = (1 - w) * np.eye(2, 3, dtype=np.float32) + w * M
     out = cv2.warpAffine(d, Mw, (1920, 1080), flags=cv2.INTER_LANCZOS4 | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT).astype(float)
     r = scene(f) if f >= 240 + SH else None
-    if r is not None: pa = PA * ss(8.0 + DT, 8.3 + DT, t); out = out * (1 - pa[..., None]) + r.astype(float) * pa[..., None]   # the scene's plate dissolves in
+    if r is not None:   # the scene's plate dissolves in (r22: over SW+1.0..+1.3)
+        # bf full r1 (critic A #1): the tracked dive plate and the 2D plate share the box but not the text position ('1863' doubled ~20 px for
+        # ~3 frames in the dissolve) -> BF_PLATE_CUT (default on): the 2D plate replaces the dive plate on ONE frame (SW+1.0, the dissolve's start)
+        pa = PA * ((1.0 if t >= 8.0 + DT - 1e-6 else 0.0) if os.environ.get('BF_PLATE_CUT', '1') == '1' else ss(8.0 + DT, 8.3 + DT, t))
+        out = out * (1 - pa[..., None]) + r.astype(float) * pa[..., None]
     if f >= 252 + SH: a = (f - 251 - SH) / 7; out = (1 - a) * out + a * r.astype(float)
     cv2.imwrite(f"{OUT}/f{f:04d}.png", np.clip(out, 0, 255).astype(np.uint8))
     print(f, f"w {w:.2f} shift ({Mw[0, 2]:+.1f},{Mw[1, 2]:+.1f})")

@@ -73,7 +73,11 @@ COL.forEach((id, i) => march(id, pikeSub(D0 - GAP * i, D1 - GAP * i).map((q) => 
 // Buford's thin line on the McPherson's Ridge crest, ~50 px EAST of the baked Willoughby Run (the creek in front of it; A3) (= hook-c frame 0)
 //   + Devin's box north of the town
 const BLUE = { b0: [870, 440], b1: [876, 492], b2: [882, 544], b3: [884, 596], n0: [1105, 440] };
-Object.entries(BLUE).forEach(([id, p], i) => UNITF(id, "allies", PP(...p), "cavalry", { ech: "X", t: TIN0, fade: 0.2 }));
+// full r1 (critic A #1): the locked dive draws no blue boxes, so a blue box ON at TIN0 only ghosted in through the 8.0-8.2 crossfade (read as a
+//   pop at 8.3). Now they arrive cleanly AFTER the crossfade (SW + 1.6 = 8.2), on "Gettysburg", with a 0.45 s fade + a small settle.
+const TBL = SW + 1.62;
+Object.entries(BLUE).forEach(([id, p], i) => { UNITF(id, "allies", PP(...p), "cavalry", { ech: "X", t: TBL + i * 0.04, fade: 0.45 });
+  tl.fromTo(B.units[id].el.querySelector(".blk"), { scale: 1.35, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "power2.out", immediateRender: false }, TBL + i * 0.04); });
 SIDEFLAG("us", PP(975, 445), SW + 1.65); SIDEFLAG("gb", PP(700, 640), SW + 1.65);
 // "Gettysburg": a gold ring pulses on the town (its baked name is the label)
 { const C = PP(1077, 616), c = document.createElementNS(NSs, "circle"); c.setAttribute("cx", C[0]); c.setAttribute("cy", C[1]); c.setAttribute("r", 3.8);

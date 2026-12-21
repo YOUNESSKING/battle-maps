@@ -21,15 +21,19 @@
   "to": "ahead of the whole Union army,",
   "shots": [
    {
-    "photo": "assets/media/arch_brandy.jpg",
+    "photo": "assets/media/arch_brandy_lift.jpg",
     "move": "in",
     "focus": [
-     0.5,
-     0.5
+     0.4,
+     0.68
     ],
     "depth": true,
     "frame": true,
-    "label": "BRANDY STATION \u00b7 SKETCHED BY A. WAUD, JUNE 1863"
+    "label": "BRANDY STATION \u00b7 SKETCHED BY A. WAUD, JUNE 1863",
+    "start": [
+     0.45,
+     0.62
+    ]
    }
   ]
  },

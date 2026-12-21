@@ -55,7 +55,7 @@ Object.entries(HF).forEach(([id, p]) => { UNIT(id, "allies", p, "cavalry", { ech
 const HH = { hh1: [750, 447], hh2: [740, 522], hh3: [730, 599] };
 Object.entries(HH).forEach(([id, p]) => { UNIT(id, "allies", p, "cavalry", { ech: "" }); gsap.set(BLK(id), { scale: 0.5 }); });
 UNIT("c1", "allies", [886, 622], "cavalry", { ech: "X" }); UNIT("c2", "allies", [872, 455], "cavalry", { ech: "X" }); UNIT("g1", "allies", [900, 540], "artillery", { ech: "" });   // r3: = m3d ML (the crest)
-const RL = { rc1: [658, 513], rc2: [668, 436], rc3: [648, 590], rc4: [680, 366], rc5: [636, 660] };
+const RL = { rc1: [628, 505], rc2: [638, 436], rc3: [618, 590], rc4: [650, 366], rc5: [606, 660] };   // full r1 (critic A #3): ~1 box further W (= m3d end)
 Object.entries(RL).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: "X" }));
 const HIT0 = (id, o) => { BW.hit(id, 0, o); const blk = BLK(id), fl = blk.parentElement.lastElementChild;
   if (fl !== blk) { tl.getTweensOf(fl).forEach((tw) => tw.kill()); gsap.set(fl, { opacity: 0 }); }
@@ -73,7 +73,7 @@ Object.keys(GS).forEach((id, i) => PULSE(BLK(id), T_MORE + 0.3 + i * 0.08, 1.2))
 // "One of them fired the first Union cannon shot of the battle": the gun on the pike pulses, then fires in the pause
 PULSE(BLK("g1"), T_FIRST + 0.2, 1.25);
 const AIM = RL.rc1;   // Heth's lead box, on the Pike in front of Herr Ridge
-SFX("fire", TG); SFX("impact", TG + TI);
+SFX("fire", TG);   // full r1 (critic B #3): the impact boom (TG + TI) dropped: its tail sat under "Then his troopers" (the pause is only 0.57 s); the impact stays visible
 BW.cannon([GS.g1[0] - 12, GS.g1[1] - 3], TG, AIM, { unit: "g1", impact: TI, target: AIM, impactOff: [-30, 30] });
 BW.hit("rc1", TG + TI, { from: GS.g1, at: RL.rc1, loss: 0.05, marks: 1, until: END + 1 });
 // "Then his troopers fell back, slowly, from Herr Ridge, across a creek, to McPherson's Ridge": the holders bring the horses up, the troopers
@@ -93,10 +93,10 @@ const CHP = [[396, 450], [435, 460], [476, 469], [516, 478], [556, 489], [596, 4
 UNIT("rc6", "british", CHP[0], "infantry", { ech: "X", t: T_BRING });
 UNIT("rc7", "british", [355, 438], "infantry", { ech: "X", t: T_BRING + 0.15 });
 // A4: they wait on the Pike behind the line until it has moved off, then take their places (no box on top of another)
-march("rc6", CHP.slice(0, 6), T_BRING + 0.2, T_AGAIN + 0.5 - T_BRING - 0.2, { trail: false, dustSize: 9, dustOp: 0.4 });
-march("rc7", [[355, 438], ...CHP.slice(0, 5)], T_BRING + 0.35, T_AGAIN + 0.6 - T_BRING - 0.35, { trail: false, dustSize: 9, dustOp: 0.4 });
-march("rc6", [CHP[5], [660, 450], [712, 390], [762, 334]], T_AGAIN + 1.0, END - T_AGAIN - 1.3, { trail: false, dustSize: 9, dustOp: 0.4 });
-march("rc7", [CHP[4], [610, 560], [690, 690], [790, 712]], T_AGAIN + 1.2, END - T_AGAIN - 1.5, { trail: false, dustSize: 9, dustOp: 0.4 });
+march("rc6", CHP.slice(0, 5), T_BRING + 0.2, T_AGAIN + 0.5 - T_BRING - 0.2, { trail: false, dustSize: 9, dustOp: 0.4 });
+march("rc7", [[355, 438], ...CHP.slice(0, 4)], T_BRING + 0.35, T_AGAIN + 0.6 - T_BRING - 0.35, { trail: false, dustSize: 9, dustOp: 0.4 });
+march("rc6", [CHP[4], [600, 420], [680, 340], [762, 334]], T_AGAIN + 1.0, END - T_AGAIN - 1.3, { trail: false, dustSize: 9, dustOp: 0.4 });   // full r1: N of rc4's path (they crossed)
+// full r1: rc7 waits on the Pike (its 0.35 s dash to the S end crossed rc5 and Heth's banner); m3e opens on the archive photo, under which it takes its place
 const RN = { rc4: [776, 392], rc2: [786, 455], rc1: [792, 510], rc3: [800, 572], rc5: [808, 648] };
 Object.entries(RN).forEach(([id, p], i) => march(id, [RL[id], [(RL[id][0] + p[0]) / 2, (RL[id][1] + p[1]) / 2 + 6], p], T_AGAIN + 0.05 + i * 0.22, 1.8, { trail: false, dustSize: 9, dustOp: 0.4 }));
 if (GD.var.audit) LABEL_AUDIT([2, 5, 8, 11, 14, 17, 20.5], { show: true });

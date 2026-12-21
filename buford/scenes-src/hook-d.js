@@ -54,8 +54,8 @@ BW.legend(0.6, END + 1, [{ name: "Union", sub: "cavalry", color: "#2c57b7" }, { 
 // ---------------------------------------------------------------------------------------------------------------------------------
 const BT = { g0: [880, 548], g1: [905, 470], d0: [1060, 470], d1: [1170, 500] };
 Object.entries(BT).forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech: "X" }));
-UNIT("gun", "allies", [960, 548], "artillery", { ech: "" });
-UNIT("hq", "allies", [990, 705], "cavalry", { ech: "" });   // S of the town's baked name, on the Emmitsburg Road side
+UNIT("gun", "allies", [930, 562], "artillery", { ech: "" });   // full r1: a little SW (clear of the banner)
+UNIT("hq", "allies", [1000, 520], "cavalry", { ech: "" });   // full r1 (critic A nice 2): among his brigades NW of the town (was S of it, away from them)
 // the pickets edge out (no idle frame 0): the W and N boxes push their posts a little
 B.move("g0", 0.2, 3.0, 862, 544); B.move("d0", 0.4, 3.0, 1062, 452);
 SIDEFLAG("us", [1185, 640], 0);
@@ -65,8 +65,8 @@ SIDEFLAG("us", [1185, 640], 0);
 // the BAKED roads (kit/data/gettys_bake.json), town -> south edge
 const EMM = [[1077, 616], [1042, 687], [1002, 758], [964, 829], [921, 913], [879, 997], [840, 1078], [798, 1158], [756, 1243], [714, 1324], [672, 1408], [634, 1481], [594, 1546]];
 const TAN = [[1077, 616], [1074, 684], [1071, 764], [1070, 835], [1070, 911], [1066, 998], [1055, 1080], [1051, 1166], [1055, 1240], [1070, 1322], [1085, 1395], [1100, 1464], [1115, 1535]];
-arw({ pts: EMM.slice(1), side: "carth", t: W_.spread + 0.05, dur: 1.2, width: AW(1.0, 11), until: W_.corps + 0.2 });
-arw({ pts: TAN.slice(1), side: "carth", t: W_.spread + 0.2, dur: 1.2, width: AW(1.0, 11), until: W_.corps + 0.2 });
+arw({ pts: EMM.slice(1), side: "carth", t: W_.spread + 0.05, dur: 1.2, width: AW(1.0, 17), until: W_.corps + 0.2 });
+arw({ pts: TAN.slice(1), side: "carth", t: W_.spread + 0.2, dur: 1.2, width: AW(1.0, 17), until: W_.corps + 0.2 });
 [["far0", [636, 1530]], ["far1", [1118, 1566]], ["far2", [706, 1418]]].forEach(([id, p], i) => { UNITF(id, "allies", p, "infantry", { ech: "XX", t: W_.spread + 0.9 + 0.15 * i, until: W_.corps + 0.8 });
   gsap.set(B.units[id].el.querySelector(".blk"), { scale: 0.75, transformOrigin: "50% 50%" }); });
 wstampL("A DAY'S MARCH AWAY", 900, 1330, W_.day, W_.corps - 0.2, null, 38);
@@ -91,17 +91,20 @@ arw({ pts: HAR.slice(2), side: "rome", t: W_.north - 0.1, dur: 1.2, width: AW(1.
 // "The general holding the town": the "?" banner; "could have pulled back": a faint arrow south; "few would have blamed him": it fades
 // ---------------------------------------------------------------------------------------------------------------------------------
 // A11: the real portrait, darkened + backlit, with a BLANK name tag (no name before the slam; hook-b reveals it on "John Buford")
-{ const w = BANNER("buford", "\u00a0", "us", "hq", W_.gen + 0.1, { side: "sw", pop: 1.6, bright: 0.2 });
+{ const w = BANNER("buford", "\u00a0", "us", "hq", W_.gen + 0.1, { side: "nw", pop: 1.6, bright: 0.2 });
   w.querySelectorAll("img")[1].style.filter = "contrast(1.6) brightness(0.2) drop-shadow(0 0 2px rgba(255,214,140,.95)) drop-shadow(0 0 5px rgba(255,190,90,.6))"; }
 SFX("hit", W_.gen + 0.15);
 // B5: "could have pulled back": a short blue arrow from the HQ back down the Taneytown road; it fades on "few would have blamed him"
-arw({ pts: [[1004, 716], [1040, 742], [1068, 772], [1070, 810], [1070, 842]], side: "carth", t: W_.pulled - 0.15, dur: 0.75, width: AW(2.3, 13), until: W_.few - 0.05 });
+arw({ pts: [[1014, 540], [1046, 584], [1074, 650], [1072, 720], [1070, 800]], side: "carth", t: W_.pulled - 0.15, dur: 0.75, width: AW(2.3, 13), until: W_.few - 0.05 });
 Object.keys(BT).forEach((id, i) => PULSE(B.units[id].el.querySelector(".blk"), W_.few + 0.1 + 0.1 * i, 1.15));
+// full r1 (critic B #7): "it looked hopeless": the few blue boxes shrink-pulse (so thin), one after another, under the push-in
+Object.keys(BT).forEach((id, i) => PULSE(B.units[id].el.querySelector(".blk"), W_.hope + 0.15 + 0.18 * i, 0.8));
 // ---------------------------------------------------------------------------------------------------------------------------------
 // camera: the town -> the south edge -> the west (Cashtown side) -> the north -> the town (= hook-b frame 0)
 // ---------------------------------------------------------------------------------------------------------------------------------
-const CA = [990, 580, 2.0], CS = [900, 1080, 1.0], CW = [700, 460, 1.4], CN = [1060, 420, 1.3], CT = [1000, 640, 2.1], CE = [995, 640, 2.3];   // CE = hook-b frame 0
-camera([[0, ...CA], [W_.spread - 0.4, 995, 600, 1.9, "sine.inOut"], [W_.spread + 1.3, ...CS, "power2.inOut"], [W_.corps, CS[0], CS[1] - 10, 1.02, "sine.inOut"],
+const CA = [990, 580, 2.0], CS = [900, 1080, 1.0], CW = [700, 460, 1.4], CN = [1060, 420, 1.3], CT = [995, 588, 2.05], CE = [990, 570, 2.45];   // CE = hook-b frame 0 (full r1: a real push onto the banner for the slam)
+camera([[0, ...CA], [W_.hope + 2.3, 988, 590, 2.22, "sine.inOut"],   // full r1 (critic B #7): ease IN on "it looked hopeless" (was a static 37-41 s)
+   [W_.spread + 1.3, ...CS, "power2.inOut"], [W_.corps, CS[0], CS[1] - 10, 1.02, "sine.inOut"],
   [W_.camped + 0.2, ...CW, "power2.inOut"], [W_.another, CW[0] + 10, CW[1], 1.42, "sine.inOut"], [W_.north + 0.5, ...CN, "power2.inOut"], [W_.gen - 0.3, CN[0], CN[1] + 10, 1.32, "sine.inOut"],
-  [W_.gen + 0.9, ...CT, "power2.inOut"], [W_.few, CT[0], CT[1] + 2, 2.14, "sine.inOut"], [END, ...CE, "power2.in"]]);
+  [W_.gen + 0.9, ...CT, "power2.inOut"], [W_.few, 992, 578, 2.25, "sine.inOut"], [END, ...CE, "sine.in"]]);
 }

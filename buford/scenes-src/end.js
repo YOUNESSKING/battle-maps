@@ -33,7 +33,8 @@ Object.entries(UL).forEach(([id, p], i) => B.move(id, 0.2 + 0.08 * i, 2.2, p[0] 
 const BUF = BANNER("buford", "John Buford", "us", "m3", 0, { side: "east" });
 const RL = { r1: [704, 352], r2: [712, 440], r3: [702, 530], r4: [682, 612] };
 Object.entries(RL).forEach(([id, p], i) => { UNIT(id, "british", [p[0] - 20, p[1]], "infantry", { ech: "X" }); B.move(id, 0.3 + 0.1 * i, 3.0, p[0], p[1]); });
-BW.legend(T_CLEAN + 0.3, END + 1, [{ name: "Union", sub: "Buford's division", color: "#2c57b7" }, { name: "Confederates", sub: "Heth's division", color: "#bc2528" }]);
+// full r1 (critic B nice): the key must be gone for the end screen (CLAUDE.md side-key rule: hidden on the end screen): out 0.6 s before the cut
+if (END - 0.6 - (T_CLEAN + 0.3) > 1.5) BW.legend(T_CLEAN + 0.3, END - 0.6, [{ name: "Union", sub: "Buford's division", color: "#2c57b7" }, { name: "Confederates", sub: "Heth's division", color: "#bc2528" }]);
 // "Three moves": the method card; rows on "counted" / "crossed" / "traded" (unlit numbered slots until each row's words)
 GG.METHOD = ["COUNT, DON'T GUESS", "HIT THEM IN CAMP", "TRADE GROUND FOR TIME"]; GG.METHOD_TITLE = "THE BUFORD METHOD";
 { const MC = GG.method(3, T_THREE0 + 0.1, T_Q - 0.1, [T_COUNT - 0.05, T_CROSS - 0.05, T_TRADE - 0.05]); const IN = MC.querySelector(".inner"); IN.style.background = "rgba(18,16,12,0.97)"; IN.style.position = "relative"; MC.style.top = "210px";
@@ -52,6 +53,10 @@ BW.O.engage.final({ moves: [["THE WARNING", "SECOND MANASSAS, 1862"], ["THE FORD
 { const EF = [...BW.O.root.querySelectorAll(".eng-fin")].pop(), hd = EF && EF.querySelector(".sb");
   if (hd) { gsap.set(hd, { autoAlpha: 0 }); tl.fromTo(hd, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_TELL); } }
 [T_ONE, T_TWO, T_THREE].forEach((t) => SFX("hit", t)); SFX("hit", T_TELL - 0.1);
+// full r1 (critic A #5): "1, 2 OR 3?" + the small line were drawn straight over the boxes and the banner: the units + banner dim to ~22 % while the
+//   question cards are up (as the decision card does at 8:42), back for the clean end map
+{ const DIM = [...Object.keys(UL), ...Object.keys(RL)].map((id) => B.units[id].el).concat([BUF]);
+  tl.to(DIM, { opacity: 0.22, duration: 0.4 }, T_Q); tl.to(DIM, { opacity: 1, duration: 0.5 }, T_CLEAN); }
 [1.28, 1.6, 1.85].forEach((d) => SFX("tick", T_SUB - 0.3 + d));
 if (GD.var.audit) LABEL_AUDIT([2, 6, 10, 14, 18, 22, 26, 30], { show: true });
 }

@@ -45,3 +45,35 @@ Each decision: what, why. The owner pre-approved everything; these are logged so
     stream-copied): -14.2 LUFS, TP -2.3 dBTP. LOOK LOCK OK; SOUND LOCK OK; drift_full_r1.jpg matches r22; flash sync 240/246 (fails m1d
     6528/6957/7039, m3e 19223/19294/19302: to check in critic round 1); dark hits 13 = the method-card panels (checked by eye, as Hancock).
     Chapters written from timing.json (assemble_full writes them only without VIDEO_ONLY).
+18. FULL r1 critic fixes (2026-12-21, scene-fix agent; critics full_r1_criticA/B). Changed:
+    - Seam (A1): tools/opening_seam_hc.py BF_PLATE_CUT (default on): the 2D plate replaces the tracked dive plate on ONE frame (SW+1.0) instead of the
+      0.3 s dissolve (the two "1863" texts sat ~20 px apart: doubled for ~3 frames; checked on a scratch seam run: clean). hook-a: the blue boxes (the locked
+      dive cannot draw blue pins) now arrive cleanly after the crossfade (SW+1.62, 0.45 s fade + settle) instead of ghosting in through it.
+    - Archive (A2/A6): para 5 item 5 = John Pope's LoC Brady portrait (arch_pope.jpg, from jackson/, LoC 2018666476) on "John Pope gave him a general's
+      star" (no third Buford); Buford items 2-3 focus/start y 0.35/0.34 (chin in frame); the 9.1 s Pope-retreat sketch split into two moves. m2-8 insert =
+      arch_brandy_lift.jpg (paper flattened + levels, sepia), opening on the village. Both logged in assets/media/SOURCES.md.
+    - Contact gaps (A3): NOT closed: critic A asked the opposite (the sides read as melee; pull Heth back ~1 box, as m3e at 645 s). Heth's line ~30 map px
+      (~1 box) further W in m3d (end) + m3g, ~12 px in hook-c + hook-b cut 3 (on the creek bank). m3g: rc6 re-routed N of rc4, rc7 waits on the Pike (both
+      crossed other boxes in their last-0.6 s dashes; m3e's archive photo covers the hand-off).
+    - m2b (A4 / B1): the round white blob -> three thin soft haze bands laid along the Rappahannock through the ford (<= 42 %, off the boxes, gone on "out of
+      the fog"); the 371.5 s gun (mid-sentence, over "stopped Buford") dropped, the 374.17 one kept in the real pause after "fields.".
+    - end (A5): units + banner dim to 22 % while the question cards are up; THE ARMIES leaves 0.6 s before the cut (no key on the end screen).
+    - Ripples (B2), each into a >= 0.6 s pause or off the words: hook-c 3 July volley 33.54 -> 36.50 (after "hills."; the charge now breaks on it); m3d V1
+      (585.70) dropped (carbines open on "breech-loading carbines"), V4 595.26 -> 599.18; m3e red volley 640.74 -> 637.02 (after "act on it."); m3f Heth's
+      volley 668.10 -> 664.15 (after "needed help now."); Ewell's 668.00 kept on its words (the only 0.41 s gap that carries its meaning), span 0.12.
+    - m3g (B3): the impact boom on the first Union cannon shot dropped (its tail sat under "Then his troopers"); the flash, smoke and visible impact stay.
+    - hook-b (B4/B7): snap cuts 65.34/69.46/76.49 -> 65.05/69.15/76.20 (hit inside the silent hole, before "At/At/And"); the Brandy cut drifts onto the
+      ford then pushes into the camps on the charge, the rest of the column rides into the camp ground. hook-d (B7 + A nice 2): push-in + shrink-pulse on
+      "it looked hopeless"; Buford's HQ box + backlit banner moved among his brigades NW of the town (was S of it), a real push onto it for the slam (hook-b
+      frame 0 matched); the Union march arrows wider.
+    - Readability (B8, non-locked only): CEMETERY HILL carved in hook-c on "the hills south of Gettysburg"; Herr / McPherson's Ridge labels 26 -> 34 px;
+      RICKETTS / ROBERTSON / DEVIN tags x1.35-1.4.
+    - e1 (B9): a 3-frame black cut on "Today" to the gettys map on McPherson's Ridge at the Pike (statue ring + four gun ticks there); plaque rolls to "Today".
+      Build now: python3 kit/build_scene.py e1 east e-1 e-1 --borrow --inset gettys.
+    - m1c: anchors re-timed to the re-voiced m1-4 (Porter 5.94, held 7.48 scene s) + the "But instead" beat (the note's road on to Pope draws and stops
+      short, the note gives a halt pulse).
+    - Nice-to-haves done: m1d units/hatch out BEFORE the Lewis Ford slide (slide starts T7+0.2) and no key gap (A3); plaque two-line "1863 / June" in m2a/m2b/
+      m2e/m3a (A4); the bridge keeps 1862 until "In June eighteen sixty-three" (B).
+    Declined: ledger rows / THE ARMIES / pocket-watch sub-lines 1.5x (locked HUD styling); Herbst Woods + Seminary overlays (new art; basemap not re-baked);
+    gold-title plaque (harmless, our choice); m3f evening boxes NE of town (mid-fall-back at 676 s); promise at 16 s / hook-end silence / tail length (voice +
+    audio timing, not scene work); dive white frame (locked v6 block).

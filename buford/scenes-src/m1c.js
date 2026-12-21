@@ -34,10 +34,12 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 //   "the turnpike": label. ONE smoke preset (musket.day).
 {
 const P4 = "m1-4", P5 = "m1-5";
-const _p = [at(P4, "the nearest general"), at(P4, "Irvin McDowell"), at(P4, "Fitz John Porter"), at(P4, "held on to it"), at(P4, "All day long"),
+const _p = [at(P4, "the nearest general"), at(P4, "Irvin McDowell"), at(P4, "But instead"), at(P4, "Fitz John Porter"), at(P4, "held on to it"), at(P4, "All day long"),
   at(P4, "Pope kept attacking Jackson"), at(P4, "seven that evening"), at(P5, "Longstreet's men"), at(P5, "since about noon"), at(P5, "hidden in the woods"),
   at(P5, "across the turnpike")];
-const W_ = { near: 0.9, mcd: 2.7, porter: 5.6, held: 6.95, day: 8.79, pope: 10.0, att: 10.9, saw: 12.17, seven: 14.5, lm: 16.9, noon: 19.4, hid: 20.8, pike: 22.4 };
+// full r1: m1-4 re-voiced "But instead, McDowell showed it to Fitz John Porter, and held on to it." (film: "But instead" 187.44, "Fitz John Porter"
+//   189.40, "held on to it" 190.94; scene s = film s - 183.46); the rest of the paragraph keeps its times
+const W_ = { near: 0.9, mcd: 2.7, inst: 3.98, porter: 5.94, held: 7.48, day: 8.79, pope: 10.0, att: 10.9, saw: 12.17, seven: 14.5, lm: 16.9, noon: 19.4, hid: 20.8, pike: 22.4 };
 const V1 = 11.66, V2 = 15.54;
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.2 });
 const UNITF = (id, side, p, type, o = {}) => { UNIT(id, side, p, type, { ...o, t: 0 }); const el = B.units[id].el; gsap.set(el, { autoAlpha: 0 });
@@ -88,9 +90,10 @@ COL.forEach((id, i) => tl.to(B.units[id].el.querySelector(".blk"), { filter: HID
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the chain: courier (m1b) -> RICKETTS -> McDowell (+ Porter), where it stops
 // ---------------------------------------------------------------------------------------------------------------------------------
-const CR0 = [1478, 890], RK = [1548, 1010], MCD = [1732, 958], POR = [1688, 1020];   // Ricketts S of Longstreet's slots (never among them)
+const CR0 = [1478, 890], RK = [1548, 1010], MCD = [1732, 958], POR = [1688, 1020], POPE0 = [1846, 708];   // POPE0 = POPE (below)   // Ricketts S of Longstreet's slots (never among them)
 UNIT("cr", "allies", CR0, "cavalry", { ech: "" }); gsap.set(B.units.cr.el.querySelector(".blk"), { scale: 0.6, transformOrigin: "50% 50%" });
 UNIT("rk", "allies", RK, "infantry", { ech: "XX", name: "RICKETTS", nameAt: W_.near + 0.05 });
+{ const tg = B.units.rk.el.querySelector(".tag"); if (tg) tg.style.fontSize = (parseFloat(tg.style.fontSize) * 1.4).toFixed(1) + "px"; }   // full r1 (critic B #8): phone size
 UNIT("mcd", "allies", MCD, "infantry", { ech: "XXX" });
 UNITF("por", "allies", POR, "infantry", { ech: "XX", t: W_.porter - 0.1 });
 march("cr", [CR0, [1490, 940], [1515, 990], [RK[0] - 20, RK[1] - 4]], 0.1, W_.near + 0.6, { dustSize: 8, dustOp: 0.45, trail: false });
@@ -107,13 +110,21 @@ tl.to(NOTE, { opacity: 1, duration: 0.3 }, W_.mcd + 0.6);
 tl.to(NOTE.querySelector("rect"), { attr: { fill: "#a9a59b" }, duration: 0.6 }, W_.held + 0.2);
 tl.to(B.units.cr.el.querySelector(".blk"), { filter: "grayscale(1) brightness(.75)", duration: 0.6 }, W_.held + 0.2);
 SFX("tick", W_.held + 0.25);
+// full r1 (critic B #5, STYLE_LOCK 1d "But... instead"): "But instead": the note's road on to Pope (NE, off frame) starts to draw in gold and stops
+//   short (it fades), the note gives a halt pulse: it is NOT going on up the chain
+{ const A = [NP0[0] + 8, NP0[1] - 6], Bp = [A[0] + (POPE0[0] - A[0]) * 0.36, A[1] + (POPE0[1] - A[1]) * 0.36], g = document.createElementNS(NSs, "g"), d = `M${A[0]} ${A[1]} L${Bp[0].toFixed(1)} ${Bp[1].toFixed(1)}`;
+  g.innerHTML = `<path d="${d}" fill="none" stroke="rgba(30,22,8,.7)" stroke-width="3.4" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#e8c463" stroke-width="1.6" stroke-linecap="round"/>`;
+  OVL.appendChild(g); const ps = [...g.querySelectorAll("path")], L = ps[0].getTotalLength(); gsap.set(ps, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }); gsap.set(g, { opacity: 0 });
+  tl.to(g, { opacity: 1, duration: 0.12 }, W_.inst + 0.02); tl.to(ps, { attr: { "stroke-dashoffset": 0 }, duration: 0.45, ease: "power2.out" }, W_.inst + 0.02);
+  tl.to(g, { opacity: 0, duration: 0.45 }, W_.inst + 0.75);
+  tl.fromTo([...NOTE.children], { scale: 1 }, { scale: 1.35, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", svgOrigin: "0 0", immediateRender: false }, W_.inst + 0.55); }
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "All day long, Pope kept attacking Jackson": Jackson's red line on the grade, a blue wave at it, Pope at Buck Hill
 // ---------------------------------------------------------------------------------------------------------------------------------
 const JD = [30, 100, 170, 240], JIDS = ["j1", "j2", "j3", "j4"];
 JD.forEach((d, i) => UNIT(JIDS[i], "british", onLine(GRADE, d, 13), "infantry", { ech: "XX" }));
 BANNER("jackson", "Stonewall Jackson", "gb", "j3", W_.att + 0.05, { side: "west", until: END + 1 });
-const POPE = [1846, 708];
+const POPE = POPE0;
 UNITF("pp", "allies", POPE, "infantry", { ech: "XXX", t: W_.day + 0.1 });
 BANNER("pope", "John Pope", "us", "pp", W_.pope + 0.05, { side: "ne", until: END + 1 }); SFX("hit", W_.pope + 0.1);
 const AW1 = [[85, "a1"], [155, "a2"], [225, "a3"]], WEND = {};

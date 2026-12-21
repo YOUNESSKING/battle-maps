@@ -42,7 +42,7 @@ const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, durati
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 const NOW0 = (el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, opacity: 1, y: 0 }); };
 // plaque: m2a's JUNE 1863 at frame 0; the day on "ninth of June", the watch on "half past four"
-BW.dateNow("JUNE 1863");
+{ const el = BW.date("June", 0, null, false, { month: "1863", day: "June", note: "x" }); tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, y: 0 }); }   // full r1 (critic A nice 4): the two-line plaque "1863 / June" (was caps JUNE 1863)
 BW.date("9 JUNE 1863", T_9 + 0.05); SFX("tick", T_9 + 0.15);
 BW.time(T_430 + 0.1, { hands: "04:30", header: "9 JUNE 1863", label: "Dawn" }); SFX("tick", T_430 + 0.2);
 BW.legend(0, END + 1, [{ name: "Union", sub: "Buford's wing", color: "#2c57b7" }, { name: "Confederates", sub: "Stuart's cavalry", color: "#bc2528" }]);
@@ -59,8 +59,12 @@ const BUF = BANNER("buford", "John Buford", "us", "bu", 0, { side: "ne" });
 const PK0 = [1578, 514];
 UNIT("pk", "british", PK0, "cavalry", { ech: "", t: 0.6 });
 // the dawn fog: a light pale wash on the ford only, gone before the church fight
-{ const F = GG.pin(`<div style="position:absolute;left:-170px;top:-120px;width:340px;height:240px;border-radius:50%;background:radial-gradient(closest-side,rgba(236,236,226,.55),rgba(236,236,226,.3) 55%,rgba(236,236,226,0))"></div>`, 1604, 490, {});
-  gsap.set(F, { autoAlpha: 1 }); tl.to(F, { autoAlpha: 0, duration: 3.2, ease: "sine.inOut" }, T_FOG + 0.4); }
+// full r1 (critic A #4): the round white blob read as a render smear -> low river haze: thin, soft, elongated bands laid ALONG the Rappahannock
+//   through the ford (the river runs ~56 deg here, NNW -> SSE), ~40 % at most, off the unit boxes; gone before the church fight
+{ const HZ = [[1586, 452, 300, 52, 0.42], [1612, 492, 240, 40, 0.34], [1566, 420, 200, 34, 0.26]].map(([x, y, w, h, op]) => {
+    const F = GG.pin(`<div style="position:absolute;left:${-w / 2}px;top:${-h / 2}px;width:${w}px;height:${h}px;border-radius:50%;transform:rotate(56deg);filter:blur(5px);background:radial-gradient(closest-side,rgba(232,234,226,${op}),rgba(232,234,226,${(op * 0.5).toFixed(2)}) 55%,rgba(232,234,226,0))"></div>`, x, y, {});
+    gsap.set(F, { autoAlpha: 1 }); return F; });
+  HZ.forEach((F, i) => { tl.to(F, { autoAlpha: 0, duration: 3.2, ease: "sine.inOut" }, T_FOG + 0.4 + 0.25 * i); }); }
 // "For two years, Stuart's cavalry had been the best in the war": the camp boxes pulse; "doing the attacking": his banner pulses
 ["cL", "cJ", "cH", "hq"].forEach((id, i) => PULSE(BLK(id), T_BEST + 0.1 + i * 0.08, 1.18));
 PULSE(STU.firstElementChild, T_ATT + 0.1, 1.15);
@@ -99,9 +103,9 @@ UNIT("a1", "british", A1, "artillery", { ech: "", t: T_ART + 0.05 });
 UNIT("a2", "british", A2, "artillery", { ech: "", t: T_ART + 0.25 });
 // the guns fire at the blue line in the voice pauses (the locked kit sound on the flash frame + the impact)
 const TG1 = RL.bi, TG2 = RL.dv;
-SFX("fire", S1); SFX("impact", S1 + 0.5);
-BW.cannon([A2[0] - 2, A2[1] - 6], S1, TG1, { unit: "a2", impact: 0.5, target: TG1, impactOff: [-30, -8] });
-BW.hit("bi", S1 + 0.55, { from: A2, at: TG1, loss: 0.06, marks: 1, until: END });
+// full r1 (critic B #1): the S1 shot (film 371.50) sat in a 0.32 s mid-sentence gap and its boom covered "stopped Buford": dropped (flash + sound);
+//   the one real pause after "fields." (film 374.11-374.86) keeps the S2 shot
+void S1; void TG1;
 SFX("fire", S2); SFX("impact", S2 + 0.5);
 BW.cannon([A1[0] + 6, A1[1] - 4], S2, TG2, { unit: "a1", impact: 0.5, target: TG2, impactOff: [-34, -10] });
 BW.hit("dv", S2 + 0.55, { from: A1, at: TG2, loss: 0.06, marks: 1, until: END });
@@ -110,5 +114,5 @@ BW.hit("dv", S2 + 0.55, { from: A1, at: TG2, loss: 0.06, marks: 1, until: END })
 PULSE(BUF.firstElementChild, T_STOP + 0.6, 1.12);
 if (GD.var.audit) LABEL_AUDIT([2, 6, 10, 14, 18, 22, 26, 30, 34, 38], { show: true });
 // gun smoke: ONE preset (cannon); K = 1 / the camera scale at the shots; the cloud drifts away from the targets (south, behind the guns)
-BW.gl({ mpu: 8, volley: BW.smoke("cannon", { K: 1 / 1.92, cwind: [-6, 15.5], capBoxes: [BW.capBox("target", [1420, 480, 1570, 540], S1 + 0.4, END + 1)] }) });
+BW.gl({ mpu: 8, volley: BW.smoke("cannon", { K: 1 / 1.92, cwind: [-6, 15.5], capBoxes: [BW.capBox("target", [1420, 480, 1570, 540], S2 + 0.4, END + 1)] }) });
 }

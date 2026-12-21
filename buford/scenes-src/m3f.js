@@ -33,7 +33,9 @@ const T_GREW = at(P, "The fight grew all day"), T_WROTE = at(P, "Buford wrote to
   T_TWO = at(Q, "For two days"), T_THREW = at(Q, "Lee threw his army"), T_LOST = at(Q, "and lost"), T_150 = at(Q, "fewer than a hundred and fifty"),
   T_RULE = at(Q, "Rule three"), T_WIN = at(Q, "you don't always need to win"), T_TRADE = at(Q, "Trade ground for time"), T_ARR = at(Q, "until your army arrives");
 const FR = (t) => Math.round(t * 30) / 30;
-const VR1 = FR(11.97), VR2 = FR(12.07), VC1 = FR(19.81);   // red: the pause after "came down from the north," (11.94-12.37); cavalry: after "to the end," (19.78-20.25)
+// full r1 (critic B #2): two volleys in the 0.41 s gap after "from the north," ran under "and the two Union corps": Heth's (VR2) moves to the 0.64 s
+//   pause after "needed help now." (film 664.13-664.77: the fight growing); Ewell's (VR1) stays on its words but short (span 0.12)
+const VR1 = FR(11.97), VR2 = FR(8.12), VC1 = FR(19.81);   // red: the pause after "came down from the north," (11.94-12.37); cavalry: after "to the end," (19.78-20.25)
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
 LIGHT("dusk", T_FIRST - 0.2, 3.0, 0.45);   // evening of 1 July
@@ -126,7 +128,7 @@ Object.entries(EW0).forEach(([id, p], i) => { UNIT(id, "british", p, "infantry",
   march(id, [p, EW1[id]], T_EWELL + 0.3 + i * 0.12, VR1 - 0.35 - (T_EWELL + 0.3 + i * 0.12), { trail: false, dust: i !== 1, dustSize: 12, dustOp: 0.4 }); });
 arw({ pts: [[1060, 160], [1060, 250], [1058, 330]], side: "rome", t: T_EWELL + 0.3, dur: 1.2, width: AW(1.3, 12) });
 // red volleys in the pause (Ewell on the XI Corps; Heth on the I Corps)
-VFRONT(Object.values(EW1), [1092, 470], VR1, 1.3, { seed: 601, shake: ["x1", "x2", "x3"] });
+VFRONT(Object.values(EW1), [1092, 470], VR1, 1.3, { seed: 601, shake: ["x1", "x2", "x3"], span: 0.12 });
 VFRONT([RN.rc4, RN.rc2, RN.rc1, RN.rc3, RN.rc5], [876, 520], VR2, 1.3, { seed: 602, shake: ["i1", "i2", "i3", "i4"] });
 // "and the two Union corps broke, and ran back through the town": hit, then back onto Cemetery Hill, one corridor per corps, staggered
 //   (no two boxes on the same stretch; the I Corps passes SOUTH of the baked town name, the XI Corps through the square EAST of it)

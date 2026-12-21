@@ -19,7 +19,7 @@ const T_BUFD = at(P, "Buford's division"), T_TOWN = at(P, "toward a crossroads t
 LIVING({ clouds: 0.06, light: "day" });
 camera([[0, 1420, 680, 2.8], [T_TOWN - 0.6, 1432, 650, 3.0, "sine.inOut"], [T_TOWN + 1.6, 1455, 600, 4.0, "power2.inOut"], [END, 1458, 598, 4.1, "sine.inOut"]]);
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
-BW.dateNow("JUNE 1863");
+{ const el = BW.date("June", 0, null, false, { month: "1863", day: "June", note: "x" }); tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, y: 0 }); }   // full r1 (critic A nice 4): the two-line plaque "1863 / June" (was caps JUNE 1863)
 BW.legend(0.3, END + 1, [{ name: "Union", sub: "Buford's division, the Union army", color: "#2c57b7" }, { name: "Confederates", sub: "Lee's army", color: "#bc2528" }]);
 // frame 0: Lee's two corps north up the Valley (Winchester -> Chambersburg), the Union army north from Washington, Buford ahead of it
 const DUST = { trail: false, dustSize: 12, dustOp: 0.35 };

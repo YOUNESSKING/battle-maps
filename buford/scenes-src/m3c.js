@@ -78,6 +78,7 @@ SFX("tick", T_STAY + 0.3);
 const BU0 = { c1: [985, 552], c2: [1112, 515], g1: [1000, 712] };
 UNIT("c1", "allies", BU0.c1, "cavalry", { ech: "X" });
 UNIT("c2", "allies", BU0.c2, "cavalry", { ech: "X", name: "DEVIN", nameAt: T_BRIG + 0.1 });
+{ const tg = B.units.c2.el.querySelector(".tag"); if (tg) tg.style.fontSize = (parseFloat(tg.style.fontSize) * 1.35).toFixed(1) + "px"; }   // full r1 (critic B #8): phone size
 UNIT("g1", "allies", BU0.g1, "artillery", { ech: "" });
 const BUF = BANNER("buford", "John Buford", "us", "c1", 0, { side: "west", pop: 1.4, bright: 1.18 });
 const OLD = { pw: [516, 478], pnw: [860, 318], pn: [1077, 345], pne: [1216, 234] };
@@ -104,14 +105,14 @@ Object.entries(PK).forEach(([id, p], i) => { UNIT(id, "allies", [834, 564], "cav
 // "a skirmish line on Herr Ridge": the ridge inked N-S across the pike + label; three skirmish boxes ride onto it
 const HERR = [[701, 325], [707, 385], [713, 443], [706, 490], [699, 528], [695, 553], [680, 605], [660, 659]];
 INKL(HERR, "#4a3b22", T_HERR + 0.1, 1.0, null, 5.0, 0.75);
-PLACE_LABEL("Herr Ridge", [699, 528], T_HERRW + 0.05, { dx: -84, dy: -76, size: 26 });
+PLACE_LABEL("Herr Ridge", [699, 528], T_HERRW + 0.05, { dx: -96, dy: -84, size: 34 });   // full r1 (critic B #8): 26 -> 34 (phone)
 const HR = { h1: [724, 440], h2: [714, 515], h3: [704, 592] };
 Object.entries(HR).forEach(([id, p], i) => { UNIT(id, "allies", [834, 564], "cavalry", { ech: "", t: T_HERR + 0.2 + i * 0.12 });
   march(id, [[834, 564], [794, 552], [754, 542], p], T_HERR + 0.4 + i * 0.12, 1.6, { trail: false, dustSize: 11, dustOp: 0.4 }); });
 // "and his main line on McPherson's Ridge": inked + label; the two brigades + the battery move onto it
 const MCP = [[860, 360], [866, 410], [872, 466], [878, 520], [882, 570], [884, 600], [892, 670]];   // r3: the McPherson crest = hook-c's line (the creek in front), was PLACES x (~43 px W)
 INKL(MCP, "#4a3b22", T_MAIN + 0.1, 1.0, null, 5.0, 0.75);
-PLACE_LABEL("McPherson's Ridge", [860, 360], T_MCP + 0.05, { dx: 0, dy: -64, size: 26 });
+PLACE_LABEL("McPherson's Ridge", [860, 360], T_MCP + 0.05, { dx: 0, dy: -72, size: 34 });   // full r1: 26 -> 34
 const ML = { c1: [886, 622], c2: [872, 455], g1: [900, 540] };   // r3: on the crest (= m3d / m3g)
 march("c1", [BU0.c1, [954, 600], [910, 612], ML.c1], T_MAIN + 0.3, 2.0, { trail: false, dustSize: 14, dustOp: 0.4 });
 march("c2", [BU0.c2, [1040, 500], [940, 470], ML.c2], T_MAIN + 0.4, 2.2, { trail: false, dustSize: 14, dustOp: 0.4 });
