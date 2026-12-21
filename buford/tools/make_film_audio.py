@@ -79,7 +79,7 @@ for (a, b_real, name) in SEGS:
     vo = voice(a, d); vo = np.pad(vo, ((0, max(0, n - len(vo))), (0, 0)))[:n]
     mu = rd(f"{M}/assets/media/music.wav", s=a, d=d); mu = np.pad(mu, ((0, max(0, n - len(mu))), (0, 0)))[:n]
     SH = float(os.environ.get("SFX_SHIFT", str(-1 / 30)))   # bf r2 (critic A): the flash peaks one frame before the logged shot frame -> every gun / musket sound 1 frame earlier
-    kit = [[t + t0 - a + SH, k, name] for k, t in cues if a <= t + t0 < b_real and k not in ("mg", "musket")]
+    kit = [[max(0, t + t0 - a + SH), k, name] for k, t in cues if a <= t + t0 < b_real and k not in ("mg", "musket")]
     # r10 (owner: "the artillery should be like the film 3D, I like that sound"): the cannon shot is mixed as in the 3D films (Andrew Jackson v4,
     # ajackson/tools/assemble.py + OWNER_DECISIONS row 14): the 3D films' gun sound (goosegreen candidates/cand1_hit.wav at -15 dB) +4 dB,
     # ducked only 25 % under the voice, its onset (0.115 s into the file) on the flash frame. The locked kit files are untouched.
