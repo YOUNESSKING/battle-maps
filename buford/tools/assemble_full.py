@@ -21,17 +21,19 @@ T = json.load(open("audio/timing.json"))
 paras, total = T["paragraphs"], T["duration"]
 key = lambda p: p["tag"].split("|")[0].replace("MAP:", "").replace("ARCHIVE:", "").strip()
 idx = {key(p): i for i, p in enumerate(paras)}
-SCENES = {  # scene name -> (first tag, last tag)
-    "hook-a": ("hook-1", "hook-1"), "hook-c": ("hook-2", "hook-2"), "hook-d": ("hook-3", "hook-3b"), "hook-b": ("hook-4", "hook-4"),
-    "m1a": ("m1-1", "m1-1"), "m1b": ("m1-2", "m1-3"), "m1c": ("m1-4", "m1-5"), "m1d": ("m1-6", "m1-7"), "m1e": ("m1-8", "m1-8"),
-    "m1f": ("m1-9", "m1-10"), "sub": ("sub", "sub"),
-    "m2a": ("m2-1", "m2-1"), "m2b": ("m2-2", "m2-2"), "m2c": ("m2-3", "m2-3"), "m2d": ("m2-4", "m2-5"), "m2e": ("m2-6", "m2-7"), "m2f": ("m2-8", "m2-8"),
-    "m3a": ("m3-1", "m3-1"), "m3b": ("m3-2", "m3-2"), "m3c": ("m3-3", "m3-3"), "m3d": ("m3-4", "m3-5"), "m3e": ("m3-6", "m3-7"), "m3f": ("m3-8", "m3-8"),
+SCENES = {  # scene name -> (first tag, last tag)  (Buford #28)
+    "hook-a": ("hook-1", "hook-1"), "hook-c": ("hook-2", "hook-3"), "hook-d": ("hook-4", "hook-4"), "hook-b": ("hook-5", "hook-5"),
+    "m1a": ("m1-1", "m1-1"), "m1b": ("m1-2", "m1-3"), "m1c": ("m1-4", "m1-5"), "m1d": ("m1-6", "m1-7"), "m1e": ("m1-8", "m1-9"),
+    "sub": ("sub", "sub"),
+    "m2a": ("m2-1", "m2-2"), "m2b": ("m2-3", "m2-4"), "m2c": ("m2-5", "m2-6"), "m2d": ("m2-7", "m2-7"), "m2e": ("m2-8", "m2-8"),
+    "m3a": ("m3-1", "m3-2"), "m3b": ("m3-3", "m3-4"), "m3c": ("m3-5", "m3-6"), "m3d": ("m3-7", "m3-7"), "m3g": ("m3-8", "m3-8"),
+    "m3e": ("m3-9", "m3-10"), "m3f": ("m3-11", "m3-12"),
     "e1": ("e-1", "e-1"), "end": ("end", "end"),
 }
-CHAPTERS = [("hook-1", "Intro: One Hill From Losing Gettysburg"), ("m1-1", "Move 1: The Dam (Williamsburg, May 1862)"),
-            ("sub", "From the Peninsula to Gettysburg"), ("m2-1", "Move 2: The Five Minutes (Gettysburg, 1-2 July 1863)"),
-            ("m3-1", "Move 3: The Wall (Pickett's Charge, 3 July 1863)"), ("e-1", "Spotsylvania, 1880 and the End"), ("end", "Hancock's Method")]
+CHAPTERS = [("hook-1", "Intro: The Ten Roads of Gettysburg"), (key(paras[5]), "Who Was John Buford?"),
+            ("m1-1", "Move 1: The Warning (Second Manassas, August 1862)"), ("sub", "From Manassas to Brandy Station"),
+            ("m2-1", "Move 2: The Ford (Brandy Station, 9 June 1863)"), ("m3-1", "Move 3: The Ridges (Gettysburg, 30 June-1 July 1863)"),
+            ("e-1", "Typhoid, a Promotion and the End")]
 ARCH_FILE = os.environ.get("ARCHIVE", "archive.json")  # FRONTLINES test: build/frontlines/archive_frontlines.json
 ARCH = json.load(open(ARCH_FILE)) if os.path.exists(ARCH_FILE) else {}
 NAME = os.environ.get("NAME", "buford")  # output name: build/<NAME>.mp4 (+ its own video-only track and segment folder)
