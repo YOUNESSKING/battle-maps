@@ -33,6 +33,9 @@ for f in range(FIT0, F1 + 1):
     M = np.eye(2, 3, dtype=np.float32)
     _, M = cv2.findTransformECC(g(scene(f)), g(dive(f)), M, cv2.MOTION_AFFINE, (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6), mask, 5); M[:, 2] *= 4; fits[f] = M
 bad = lambda M: abs(M[0, 0] - 1) > 0.15 or abs(M[1, 1] - 1) > 0.15 or abs(M[0, 1]) > 0.1 or abs(M[1, 0]) > 0.1 or abs(M[0, 2]) > 120 or abs(M[1, 2]) > 120
+if bad(fits[F1]):   # bf (Buford r1): the last fit was never checked; a bad F1 poisoned every rejected frame (plaque pushed off screen)
+    good = [f for f in range(F1, FIT0 - 1, -1) if not bad(fits[f])]
+    fits[F1] = fits[good[0]] if good else np.eye(2, 3, dtype=np.float32); print("bf: fit", F1, "rejected, using", good[0] if good else "identity")
 for f in range(F1 - 1, FIT0 - 1, -1):
     if bad(fits[f]): print("hc: fit", f, "rejected, using", f + 1); fits[f] = fits[f + 1]
 tr = {}
