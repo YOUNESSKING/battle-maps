@@ -1,6 +1,6 @@
 """Buford thumbnail B (Test & Compare; copy of hancock/tools/make_thumb_v10_hc.py, inputs/positions/labels changed) in the Grand Maneuver recipe:
 navy map with faint rivers, COLOUR portrait left (vidIQ oil repaint, AI-made, flipped to face the move), huge cream word HE / DISMOUNTED. + one Cinzel twist line
-(AND HELD OFF 7,000 INFANTRY), deep Union-BLUE wax seal (gold rim, gold crossed sabres) at McPHERSON'S RIDGE -> ONE glowing arrow -> payoff icon: the Lutheran seminary (Buford's lookout cupola), labelled HELD THE ROADS; gold 2 HOURS on the arrow (vidIQ painting, AI-made, no people).
+(AND HELD OFF 7,000 INFANTRY), deep Union-BLUE wax seal (gold rim, gold crossed sabres) at McPHERSON'S RIDGE -> ONE glowing arrow -> payoff icon: the Lutheran seminary (Buford's lookout cupola), labelled GETTYSBURG (fixed-brief r1; 2 HOURS removed) (vidIQ painting, AI-made, no people).
 usage (from buford/): python3 tools/make_thumb_v10_bf.py [out.jpg]"""
 import math, numpy as np, runpy, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageChops
@@ -55,11 +55,11 @@ def block(im, c, col, w, h):
 outs = []
 GLOW = 25                                # arrow glow blur (round 2: ~30 % wider/brighter)
 OUT = sys.argv[1] if len(sys.argv) > 1 else "youtube/thumb_B.jpg"
-TXC, TXW, TXH = 860, 800, 330          # word block centre x, max width, max height
-ICX, ICY, ICW = 1072, 520, 420          # payoff icon centre + width
+TXC, TXW, TXH = 812, 840, 345          # word block centre x, max width, max height
+ICX, ICY, ICW = 1032, 556, 500          # fixed-brief r1: icon ~25 % bigger          # payoff icon centre + width
 FACE_H, FACE_X, FACE_Y = 355, 180, 62   # portrait: hair-to-chin px, face centre x, hair top y (round 4: +20 %, eyes level with DISMOUNTED.)
 LGAP = -10                               # HE / DISMOUNTED line gap (pre-scale; ~20 px tighter than 18)
-SUBW, SUBT = 830, 2                      # twist line max width + tracking (round 4: ~1.2x bigger)
+SUBW, SUBT = 900, 0                      # twist line max width + tracking (round 4: ~1.2x bigger)
 def musket(d, p0, p1, R, S):
     """one cavalry SABRE (curved steel blade, brass knuckle guard, grip), hilt at p0, tip at p1 (drawn on a 3x layer, S = scale)"""
     (x0, y0), (x1, y1) = p0, p1; L_ = math.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / L_, (y1 - y0) / L_; nx, ny = -uy, ux; k = R * S
@@ -141,14 +141,16 @@ def gm(word, sub, key):
     for ln in lines:
         tmp = Image.new("L", (1800, 330), 0); ImageDraw.Draw(tmp).text((0, 0), ln, font=f0, fill=255); gl.append(tmp.crop(tmp.getbbox()))
     gw = max(g.width for g in gl); gh = sum(g.height for g in gl) + LGAP * (len(gl) - 1); glyph = Image.new("L", (gw, gh), 0); yy_ = 0
-    for g in gl: glyph.paste(g, ((gw - g.width) // 2, yy_)); yy_ += g.height + LGAP
+    if len(gl) == 2:   # fixed-brief r1: HE ~1.2x bigger and LEFT-aligned with DISMOUNTED. (closes the top-left gap next to the portrait)
+        gl[0] = gl[0].resize((int(gl[0].width * 1.2), int(gl[0].height * 1.2)), Image.LANCZOS); gh = sum(g.height for g in gl) + LGAP; glyph = Image.new("L", (gw, gh), 0)
+    for i_, g in enumerate(gl): glyph.paste(g, (0 if len(gl) == 2 else (gw - g.width) // 2, yy_)); yy_ += g.height + LGAP
     sc = min(TXW / gw, TXH / gh); glyph = glyph.resize((int(gw * sc), int(gh * sc)), Image.LANCZOS); gx, gy = int(TXC - glyph.width / 2), 26   # EXT: off the frame top
     s = sub; s_tw = sub; fs = ImageFont.truetype(SER, 58)
     while sum(ImageDraw.Draw(Image.new("L", (9, 9))).textlength(c_, font=fs) for c_ in s_tw) + SUBT * (len(s_tw) - 1) > SUBW: fs = ImageFont.truetype(SER, fs.size - 2)
     sy_ = gy + glyph.height + 14
     tm = Image.new("L", (W, H), 0); tm.paste(glyph, (gx, gy)); [tracked(ImageDraw.Draw(tm), (TXC, sy_ + n_ * 62), l_, fs, 255, SUBT, stroke_width=1, stroke_fill=255) for n_, l_ in enumerate(s.split('|'))]
     rv = v8["branch_rivers"](seed=9); rv.putalpha(ImageChops.subtract(rv.split()[3].point(lambda v: int(v * 0.20)), tm.filter(ImageFilter.MaxFilter(31)))); im = Image.alpha_composite(im, rv)
-    sx, sy = 548, 552                                                       # seal = Buford's 2,700 cavalry on the ridges west of town
+    sx, sy = 540, 556                                                       # seal = Buford's 2,700 cavalry on the ridges west of town
     # payoff = the Lutheran seminary and its cupola (Buford's lookout; the town and its roads behind it), vidIQ painting icon_seminary_raw.jpg (AI-made, no people/text/flags), colour-keyed cut
     ic = Image.open("youtube/thumb/icon_seminary_cut.png").convert("RGBA"); ic = ImageEnhance.Brightness(ic).enhance(1.06)
     ic.thumbnail((ICW, 999), Image.LANCZOS); px, py = int(ICX - ic.width / 2), int(ICY - ic.height / 2)
@@ -156,10 +158,9 @@ def gm(word, sub, key):
     hot = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(hot).ellipse([px + ic.width * 0.45, py - 30, px + ic.width * 0.75, py + ic.height * 0.45], fill=(255, 176, 80, 110)); im = Image.alpha_composite(im, hot.filter(ImageFilter.GaussianBlur(40)))   # glow behind the cupola
     sh_ = Image.new("RGBA", (W, H), (0, 0, 0, 0)); shb = Image.new("RGBA", ic.size, (0, 0, 0, 255)); shb.putalpha(ic.split()[3].point(lambda v: int(v * 0.55))); sh_.alpha_composite(shb, (px + 8, py + 12)); im = Image.alpha_composite(im, sh_.filter(ImageFilter.GaussianBlur(10)))
     im.alpha_composite(ic, (px, py))
-    im = glossy_seal(im, (sx, sy), 98)
-    im = gold_arrow(im, [(sx + 108, sy - 14), (sx + 200, sy - 70), (px - 90, sy - 74), (px + 30, sy - 14)], 26, 44)
-    fh = ImageFont.truetype(SER, 70); hx, hy = 735, 452   # the arrow = the two hours they held (~8:00 to ~10:15)
-    im = v5["text_shadow"](im, (hx, hy), "2 HOURS", fh, (255, 214, 120), "ms", off=(2, 3), blur=3, op=230, stroke_width=2, stroke_fill=(30, 22, 14))
+    im = glossy_seal(im, (sx, sy), 116)   # fixed-brief r1: ~25 % bigger
+    im = gold_arrow(im, [(sx + 124, sy + 4), (sx + 175, sy - 46), (px - 20, sy - 50), (px + 70, sy + 4)], 20, 34)
+    # fixed-brief r1: "2 HOURS" removed (word + ONE twist line only)
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); shg = Image.new("RGBA", glyph.size, (0, 0, 0, 255)); shg.putalpha(glyph.point(lambda v: int(v * 0.5))); sh.alpha_composite(shg, (gx, gy + 8))
     im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(12))); col = Image.new("RGBA", glyph.size, (244, 236, 216, 255)); col.putalpha(glyph); im.alpha_composite(col, (gx, gy))
     shl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); [tracked(ImageDraw.Draw(shl), (TXC, sy_ + 4 + n_ * 62), l_, fs, (0, 0, 0, 220), SUBT, stroke_width=3, stroke_fill=(0, 0, 0, 220)) for n_, l_ in enumerate(s.split('|'))]; im = Image.alpha_composite(im, shl.filter(ImageFilter.GaussianBlur(4)))
@@ -170,7 +171,7 @@ def gm(word, sub, key):
     ba *= 1 - (1 - fade[None, :]) * rows_[:, None]; b.putalpha(Image.fromarray(ba.astype(np.uint8)))
     im = place(im, b, x0, y0, (255, 176, 96), "right")
     fl = ImageFont.truetype(SER, 41)
-    for t, (x, y), anc in [("McPHERSON'S RIDGE", (sx + 78, 694), "ms"), ("HELD THE ROADS", (ICX, 694), "ms")]:
+    for t, (x, y), anc in [("McPHERSON'S RIDGE", (sx + 52, 704), "ms"), ("GETTYSBURG", (ICX, 704), "ms")]:
         g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).text((x, y), t, font=fl, fill=(255, 210, 140, 150), anchor=anc); im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(7)))
         im = v5["text_shadow"](im, (x, y), t, fl, (248, 236, 204), anc, off=(2, 4), blur=4, op=240, stroke_width=3, stroke_fill=(30, 22, 14))
     out = OUT; im.convert("RGB").save(out, quality=92); outs.append(out)

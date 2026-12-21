@@ -29,7 +29,7 @@ def rowblocks(im, x0, y0, x1, y1, n, w, h, col, ol, tick=True, jit=2.0, SHA=80):
     arr[..., :3] = np.clip(arr[..., :3] * f[..., None] * (0.85 + 0.15 * warm), 0, 255); lay = Image.fromarray(arr.astype(np.uint8))
     im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(4.5))); return Image.alpha_composite(im, lay.filter(ImageFilter.GaussianBlur(0.8)))
 
-def grunge_arrow(im, pts, w0, w1):
+def grunge_arrow(im, pts, w0, w1, outline=False):
     N = 140; P = []
     for t in np.linspace(0, 1, N):
         # cubic bezier through 4 points
@@ -48,6 +48,7 @@ def grunge_arrow(im, pts, w0, w1):
     tex = Image.effect_noise(im.size, 60).convert("L").filter(ImageFilter.GaussianBlur(1.2)); tex = ImageOps.autocontrast(tex)
     col = Image.composite(Image.new("RGBA", im.size, (214, 206, 190, 255)), Image.new("RGBA", im.size, (246, 242, 232, 255)), tex.point(lambda v: 255 if v < 70 else 0))
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.paste(Image.new("RGBA", im.size, (0, 0, 0, 140)), (5, 8), m); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(6)))
+    if outline: im = im.copy(); im.paste(Image.new("RGBA", im.size, (30, 22, 16, 255)), (0, 0), m.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(0.8)))
     out = im.copy(); out.paste(col, (0, 0), m.filter(ImageFilter.GaussianBlur(0.8))); return out
 
 def parchment(im, xy, lines, size=30):
@@ -73,7 +74,7 @@ def cav_marks(im, x0, y0, x1, y1, n, w, h):
         t = i / max(1, n - 1); x = x0 + (x1 - x0) * t; y = y0 + (y1 - y0) * t
         d.line([(x - w * 0.36, y + h * 0.32), (x + w * 0.36, y - h * 0.32)], fill=(226, 228, 236, 255), width=2)
     return im
-RED_C, BLUE_C = (158, 46, 44), (47, 107, 224); RED_OL, BLUE_OL = (96, 20, 22), (14, 30, 86)   # round 2: brighter Union blue #2f6be0
+RED_C, BLUE_C = (214, 42, 38), (47, 107, 224); RED_OL, BLUE_OL = (96, 20, 22), (14, 30, 86)   # fixed-brief r1: red as saturated as the blue   # round 2: brighter Union blue #2f6be0
 def cluster(im, cx, cy, cols, rows, w, h, ang, col=RED_C, ol=RED_OL, dust_a=0):
     ca, sa = math.cos(ang), math.sin(ang)
     if dust_a:
@@ -88,10 +89,11 @@ ROAD = lambda x: 490 - x * (370 / 650.0)        # the pike in output coords: (0,
 RA = math.atan2(-370, 650)
 # round 4: RED = Heth's division packed ~30 % tighter in 3 deep columns on and along the pike (a heavy mass vs the thin blue line)
 _n = (math.sin(RA), -math.cos(RA))   # unit normal to the pike, pointing up-left (north side)
-MASSES = [  # (cx, cy, cols, rows, w, h)
-    (175, ROAD(175) + 2, 8, 3, 26, 15), (160 + 66 * _n[0], ROAD(160) + 66 * _n[1], 6, 3, 24, 14), (170 - 68 * _n[0], ROAD(170) - 68 * _n[1], 6, 3, 28, 16)]
-for (cx_, cy_, c_, r_, w_, h_) in MASSES:
-    im = cluster(im, cx_, cy_, c_, r_, w_, h_, RA + rng.uniform(-0.03, 0.03), dust_a=60)
+# fixed-brief r1: red ~30 % larger, fully in frame (clear of the band and the left edge), deployed in lines FACING the blue line across the smoke
+MASSES = [  # (cx, cy, cols, rows, w, h, angle)
+    (160, 392, 7, 3, 30, 17, -0.30), (392, 404, 7, 3, 30, 17, -0.10), (270, 452, 8, 2, 30, 17, -0.18)]
+for (cx_, cy_, c_, r_, w_, h_, an_) in MASSES:
+    im = cluster(im, cx_, cy_, c_, r_, w_, h_, an_ + rng.uniform(-0.02, 0.02), dust_a=60)
 # ---------- BLUE: ONE dismounted line, 2 ranks along the McPherson's Ridge crest, boxes 1.6x bigger ----------
 def sabre_mark(im, cx, cy, r):
     """small crossed sabres (two curved white blades + gold hilts) on a box"""
@@ -100,14 +102,14 @@ def sabre_mark(im, cx, cy, r):
         pts = [(cx - r * sg + 2 * r * sg * t, cy + r * 0.75 - 1.5 * r * t - math.sin(t * math.pi) * r * 0.25) for t in np.linspace(0, 1, 10)]
         d.line(pts, fill=(240, 242, 248, 255), width=2); d.ellipse([pts[1][0] - 2, pts[1][1] - 2, pts[1][0] + 2, pts[1][1] + 2], fill=(222, 182, 84, 255))
     return im
-BW, BH = 60, 36
-CREST = lambda t: (300 + 420 * t, 250 - 14 * math.sin(math.pi * t) + 12 * t * t)   # gently arched crest
-for rk_, dy_ in ((0, 0), (1, 40)):   # back rank, front rank
+BW, BH = 36, 22   # fixed-brief r1: ~40 % smaller (Grant reference block size) so the ridge and road show
+CREST = lambda t: (330 + 390 * t, 250 - 14 * math.sin(math.pi * t) + 12 * t * t)   # gently arched crest
+for rk_, dy_ in ((0, 0), (1, 26)):   # back rank, front rank
     for k_ in range(7):
         t_ = k_ / 6; (x_, y_), (x2_, y2_) = CREST(t_), CREST(t_ + 0.02)
         im = rowblocks(im, x_, y_ + dy_, x2_, y2_ + dy_, 1, BW, BH, BLUE_C, BLUE_OL, tick=False, jit=0.0, SHA=120)
 for k_ in (1, 3, 5):   # crossed-sabre mark on 3 front-rank boxes
-    (x_, y_) = CREST(k_ / 6); im = sabre_mark(im, x_, y_ + 40, 11)
+    (x_, y_) = CREST(k_ / 6); im = sabre_mark(im, x_, y_ + 26, 7)
 def puff(im, cx, cy, r, a=190):
     """soft grey-white musket smoke: overlapping blurred circles, semi-transparent"""
     m = np.zeros((H, W), np.float32)
@@ -122,18 +124,18 @@ def flash(im, cx, cy, r):
     for k in range(5):
         an = 2.5 + (k - 2) * 0.32; d.line([(cx, cy), (cx + math.cos(an) * r * 2.6, cy + math.sin(an) * r * 1.6)], fill=(255, 214, 120, 255), width=2)
     d.ellipse([cx - r * 0.7, cy - r * 0.6, cx + r * 0.7, cy + r * 0.6], fill=(255, 250, 220, 255)); return im
-for (cx_, cy_, r_) in [(320, 336, 30), (430, 342, 34), (545, 346, 32), (655, 350, 28), (380, 362, 24), (600, 368, 24)]:
+for (cx_, cy_, r_) in [(300, 334, 26), (420, 328, 30), (540, 336, 28), (650, 340, 24), (230, 344, 22)]:
     im = puff(im, cx_, cy_, r_)
-for (cx_, cy_) in [(350, 326), (500, 332), (640, 340)]:
+for (cx_, cy_) in [(380, 300), (520, 304), (650, 310)]:
     im = flash(im, cx_, cy_, 9)
 # haze / battle smoke along the top of the frame (danger)
 _hz = np.zeros((H, W), np.float32)
 for (cx_, cy_, rx_, ry_) in [(150, 40, 260, 50), (520, 20, 300, 42), (820, 50, 220, 40), (330, 95, 200, 26)]: cv2.ellipse(_hz, (cx_, cy_), (rx_, ry_), 0, 0, 360, 1, -1)
 _hz = cv2.GaussianBlur(_hz, (0, 0), 28); _hl = np.zeros((H, W, 4), np.uint8); _hl[..., 0], _hl[..., 1], _hl[..., 2] = 118, 110, 104; _hl[..., 3] = (np.clip(_hz, 0, 1) * 165).astype(np.uint8); im = Image.alpha_composite(im, Image.fromarray(_hl))
 # ---------- ONE short grungy sweep: from the seminary cupola out to the ridge, ending just IN FRONT of the blue line (Buford went forward to hold the ground) ----------
-im = grunge_arrow(im, [(866, 112), (900, 270), (820, 350), (650, 360)], 30, 56)
+im = grunge_arrow(im, [(668, 298), (700, 368), (520, 366), (318, 330)], 39, 73, outline=True)   # fixed-brief r1: starts AT the blue line, bends out west toward the red (the stand); ~30 % thicker, dark outline
 # ---------- torn parchment tags ----------
-im = parchment(im, (430, 168), ["2,700 ON FOOT"], 28); im = parchment(im, (20, 286), ["7,000 INFANTRY"], 28)
+im = parchment(im, (440, 164), ["2,700 ON FOOT"], 28); im = parchment(im, (40, 372), ["7,000 INFANTRY"], 28)   # fixed-brief r1: 7,000 tag ON the red blocks
 # ---------- big sepia portrait right, on dark ----------
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 nz = np.array(Image.effect_noise((W, H), 80).convert("L").filter(ImageFilter.GaussianBlur(40))).astype(np.float32)

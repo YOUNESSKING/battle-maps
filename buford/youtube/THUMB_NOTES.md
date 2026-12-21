@@ -102,3 +102,16 @@ ONE red line comes in along the Chambersburg Pike from the west edge (Heth from 
 - The red line looks more like a neon/laser line than a marker stroke.
 - The blue line is small, about 5 px wide at 168 px.
 - Critic rounds were NOT run in this pass; the 0c rule asks for 2 harsh critics before the owner sees it.
+
+## Fixed-brief round 1 (2 critics, run by the main session, 2026-12-21) and the changes applied
+| | critic 1 | critic 2 | changes applied (only fixes both critics agree on) |
+|---|---|---|---|
+| A | 7.8 | 7.8 | Both critics pick A as MAIN. **Blue:** blocks ~40 % smaller, 60x36 -> 36x22 (Grant reference size), soft shadows, 2 ranks of 7. The crest moved 30 px right, so ridge and road show between the boxes. **Red:** saturated like the blue (#d62a26) and ~30 % larger. Now 3 deployed formations (7x3, 7x3, 8x2 boxes of 30x17), fully in frame and clear of the band, facing the blue line across the smoke. **Tags:** "7,000 INFANTRY" sits ON the red blocks; "2,700 ON FOOT" moved up so it no longer touches the blue. **Arrow:** starts AT the blue line (front of the east end) and bends out west toward the red (the stand). It no longer comes from the seminary. ~30 % thicker (39->73 px) with a dark outline. |
+| B | 7.2 | 6.8 | **Text:** cut to the word + ONE twist line; "2 HOURS" deleted. "HE" ~1.2x bigger and left-aligned with DISMOUNTED., which closes the top-left gap by the portrait. The twist line AND HELD OFF 7,000 INFANTRY is bigger (max width 830 -> 900 px, tracking 2 -> 0). **Chain:** blue wax seal with gold sabres, labelled McPHERSON'S RIDGE -> arrow -> seminary icon, labelled GETTYSBURG (true: the seminary stands at Gettysburg); "HELD THE ROADS" dropped. Seal R 98 -> 116 (~18 %; 25 % collided with the twist line and left no room for the arrow). Icon 420 -> 500 px (~19 %). The arrow is shorter and thinner (20->34 px) so its head fits the gap. |
+| C | 7.0 | 7.3 | **Disc:** red read Confederate behind a Union general, so it is now Union blue #1d4fa8 with a gold rim. The real photo is kept (no AI repaint), and the dark coat cloth below the chin has a slight blue tint. **Face:** bigger, scale 0.63 -> 0.72 (hair-to-chin 289 -> 331 px = 46 % of H, so brow-to-chin is ~40 %). **Map:** ~25 % brighter. **Blue line:** 2x thicker (2 ranks of 5 boxes). **Red:** the route line now ends in an arrowhead, then 3 red unit boxes (Heth's lead), then a small clash glow against the blue line, so it reads as an army, not a road. The glowing dot is gone. The tiny baked "Gettysburg" label is dropped (inpainted); line 3 "GETTYSBURG · 1 JULY 1863" is kept. |
+Pre-round images kept as `thumb_A_r5.jpg`, `thumb_B_r5.jpg` and `thumb_C_r1.jpg`. Sheet rebuilt.
+Notes and open points:
+- **C, the circle colour:** the Margins recipe uses a red circle. The blue disc trades that recipe signal for side-colour correctness.
+- **C, the map:** still dark and sparse at feed size. The town sits under the disc edge.
+- **A, the arrow:** now big and blunt. It covers most of the smoke between the lines, and the muzzle flashes are mostly hidden under it.
+- **B, the arrow:** still short, about 150 px between the seal and the icon.

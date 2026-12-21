@@ -1,10 +1,10 @@
 """Buford thumbnail C ("Margins merge", research/study/11_competitors_next_commander_2026-12-19.md section 6), adapted from tools/make_thumb_backdoor_bf.py:
 - background: OUR painted Gettysburg basemap (assets/gettys_m.jpg, 5760x3240 = 2x the 2880 map px of assets/gettys_m.json), cropped on the ground from Marsh Creek
   east to the town, graded to night, with faint relief drawn along Herr / McPherson / Seminary ridges and the roads converging on the town (kit/data/places.py LINES_BF, OSM-derived)
-- ONE hand-drawn wobbly RED route line along the Chambersburg Pike from the west edge, glowing dot at its head, stopping AT a short line of small flat BLUE unit boxes
+- ONE hand-drawn wobbly RED route line along the Chambersburg Pike from the west edge, ending in an arrowhead + 3 red unit boxes (fixed-brief r1) that stop AT a short line of small flat BLUE unit boxes
   (Buford's dismounted line on McPherson's Ridge) = "the enemy came down this road and was stopped here"
 - the real Brady photo (assets/media/arch_buford.jpg, LoC Brady-Handy LC-BH82-4456, public domain), cut with tools/cut_buford_bf.py -> youtube/thumb/buford_photo_cut.png,
-  black-and-white with a light sepia tone, on a solid RED circle at the right, head breaking out of the top
+  black-and-white with a light sepia tone, on a Union-BLUE disc with a gold rim (fixed-brief r1; red read Confederate), coat tinted slightly blue, head breaking out of the top
 - 2+1-line caption bottom-left: black Anton caps on cream strips with ONE red word, + small white caps on black
 No AI images. usage (from buford/): python3 tools/make_thumb_c_bf.py [out.jpg]   -> youtube/thumb_C.jpg"""
 import sys, math, numpy as np, cv2
@@ -20,13 +20,16 @@ X0, Y0, CW = 500, 420, 2600; CH = CW * 9 // 16; S = W / CW
 def T(p):   # 2880 map px -> thumb px
     return ((2 * p[0] - X0) * S, (2 * p[1] - Y0) * S)
 def TL(pts): return [T(tuple(ll2px("gettys", *q))) for q in pts]
-im = Image.open("assets/gettys_m.jpg").convert("RGB").crop((X0, Y0, X0 + CW, Y0 + CH)).resize((W, H), Image.LANCZOS)
+_src = cv2.cvtColor(cv2.imread("assets/gettys_m.jpg"), cv2.COLOR_BGR2RGB)
+_lm = np.zeros(_src.shape[:2], np.uint8); _lm[1212:1284, 1815:2112] = 255   # fixed-brief r1: drop the tiny baked "Gettysburg" label (inpainted; the town icon stays)
+_src[1150:1350, 1750:2180] = cv2.inpaint(np.ascontiguousarray(_src[1150:1350, 1750:2180]), _lm[1150:1350, 1750:2180], 9, cv2.INPAINT_TELEA)
+im = Image.fromarray(_src).crop((X0, Y0, X0 + CW, Y0 + CH)).resize((W, H), Image.LANCZOS)
 # night grade: desaturate, darken, cool blue-green; keep the woods/ground texture as faint relief
 im = ImageEnhance.Color(im).enhance(0.30); im = ImageEnhance.Contrast(im).enhance(1.25)
 a = np.array(im).astype(np.float32) / 255.0
 lum = a.mean(axis=2, keepdims=True)
 night = np.array([0.55, 0.66, 0.78], np.float32)      # moonlit blue-teal
-a = (a * 0.45 + lum * 0.55) * night * 1.08
+a = (a * 0.45 + lum * 0.55) * night * 1.35   # fixed-brief r1: ~25 % brighter
 a = np.clip(a, 0, 1)
 
 def soft_line(arr, pts, width, col, alpha, blur, offset=(0, 0)):
@@ -79,9 +82,10 @@ def along(P, t):   # point + tangent angle at fraction t of polyline P
         if s <= l or i == len(seg) - 1:
             u = s / l; x = P[i][0] + (P[i + 1][0] - P[i][0]) * u; y = P[i][1] + (P[i + 1][1] - P[i][1]) * u; return x, y, math.atan2(P[i + 1][1] - P[i][1], P[i + 1][0] - P[i][0])
         s -= l
-BOXW, BOXH = 38, 23
+BOXW, BOXH = 38, 22   # fixed-brief r1: 2 ranks = line ~2x thicker
 for t in (0.03, 0.17, 0.31, 0.45, 0.59):   # one box sits on the Pike   # Pike crosses the ridge at ~t 0.45; line N of the railroad cut to S of the Pike
-    x, y, ang = along(MC, t); im = box(im, x + 14, y, BOXW, BOXH, ang, BLUE_C, BLUE_OL)
+    x, y, ang = along(MC, t)
+    for off in (12, 36): im = box(im, x + off, y, BOXW, BOXH, ang, BLUE_C, BLUE_OL)
 
 # ---------- RED: ONE hand-drawn route line along the Chambersburg Pike from the west, stopping AT the blue line ----------
 PK = TL(PL.LINES_BF["chambersburg_pike"])[::-1]          # west -> town
@@ -90,7 +94,7 @@ pts = []
 for i in range(len(PK) - 1):
     for u in np.linspace(0, 1, 30, endpoint=False): pts.append((PK[i][0] + (PK[i + 1][0] - PK[i][0]) * u, PK[i][1] + (PK[i + 1][1] - PK[i][1]) * u))
 pts.append(PK[-1]); pts = np.array(pts, np.float32)
-stop_x = along(MC, 0.45)[0] - 8                         # head stops just in front (west) of the boxes
+stop_x = along(MC, 0.45)[0] - 76                         # head stops just in front (west) of the boxes
 pts = pts[pts[:, 0] <= stop_x]; pts[0, 0] = -20
 # hand wobble: low-frequency perpendicular noise
 n = len(pts); wob = np.convolve(rng.normal(0, 1, n + 40), np.ones(21) / 21, "same")[20:20 + n] * 16.0
@@ -108,24 +112,40 @@ im = Image.alpha_composite(im, stroke(26, (0, 0, 0), 150, 6))          # drop sh
 im = Image.alpha_composite(im, stroke(30, (255, 40, 30), 120, 10))      # glow
 im = Image.alpha_composite(im, stroke(11, (226, 30, 34), 255, 0.6))    # the line
 im = Image.alpha_composite(im, stroke(3, (255, 120, 100), 150, 0.8))   # hot core
-# glowing dot at the head (where they were stopped)
-gl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(gl); d.ellipse([hx - 30, hy - 30, hx + 30, hy + 30], fill=(255, 70, 40, 200)); im = Image.alpha_composite(im, gl.filter(ImageFilter.GaussianBlur(14)))
-d = ImageDraw.Draw(im); d.ellipse([hx - 11, hy - 11, hx + 11, hy + 11], fill=(236, 34, 34, 255), outline=(90, 8, 10, 255), width=2); d.ellipse([hx - 5, hy - 5, hx + 5, hy + 5], fill=(255, 236, 214, 255))
+# fixed-brief r1: arrowhead at the end of the red line, then 3 red unit boxes (Heth's lead) facing the blue line across a small clash glow
+RXc, RYc, RA_ = along(MC, 0.45); RXc -= 30
+dx, dy = pts[-1] - pts[-6]; an = math.atan2(dy, dx); tip = (RXc - 22, hy + (RXc - 22 - hx) * math.tan(an))
+def head(im, base, tip, hw, col, a_=255, blur=0, grow=0):
+    an_ = math.atan2(tip[1] - base[1], tip[0] - base[0]); bx, by = base; tx_, ty_ = tip; nx, ny = -math.sin(an_), math.cos(an_); c_, s_ = math.cos(an_), math.sin(an_)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(lay).polygon([(bx + nx * (hw + grow) - c_ * grow, by + ny * (hw + grow) - s_ * grow), (tx_ + c_ * grow, ty_ + s_ * grow), (bx - nx * (hw + grow) - c_ * grow, by - ny * (hw + grow) - s_ * grow)], fill=col + (a_,))
+    return Image.alpha_composite(im, lay.filter(ImageFilter.GaussianBlur(blur)) if blur else lay)
+im = head(im, (hx + 3, hy + 6), (tip[0] + 4, tip[1] + 7), 18, (0, 0, 0), 150, 5, 2)
+im = head(im, (hx, hy), tip, 18, (255, 40, 30), 120, 9, 6)
+im = head(im, (hx, hy), tip, 18, (226, 30, 34), 255)
+RED_C, RED_OL = (214, 40, 36), (96, 18, 20)
+for o in (-44, 0, 44):
+    im = box(im, RXc + o * math.cos(RA_), RYc + o * math.sin(RA_), BOXW, BOXH, RA_, RED_C, RED_OL)
+cl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(cl).ellipse([RXc + 4, RYc - 46, RXc + 30, RYc + 46], fill=(255, 150, 60, 170)); im = Image.alpha_composite(im, cl.filter(ImageFilter.GaussianBlur(10)))
 
 # ---------- RED circle + Brady photo portrait (B/W, light sepia) ----------
 CX, CY, CR = 1036, 472, 240
 sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([CX - CR + 8, CY - CR + 12, CX + CR + 8, CY + CR + 12], fill=(0, 0, 0, 170)); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(14)))
-circ = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(circ).ellipse([CX - CR, CY - CR, CX + CR, CY + CR], fill=(206, 26, 32, 255))
+circ = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(circ).ellipse([CX - CR, CY - CR, CX + CR, CY + CR], fill=(29, 79, 168, 255))   # fixed-brief r1: Union-blue disc (red read Confederate)
 ca = np.array(circ).astype(np.float32); sh_ = 1 - 0.18 * np.clip(((xx - CX + 80) ** 2 + (yy - CY + 90) ** 2) ** 0.5 / (CR * 1.6), 0, 1); ca[..., :3] *= sh_[..., None]; im = Image.alpha_composite(im, Image.fromarray(ca.astype(np.uint8)))
+ImageDraw.Draw(im).ellipse([CX - CR, CY - CR, CX + CR, CY + CR], outline=(222, 182, 88, 255), width=7)   # gold rim
 src = Image.open("youtube/thumb/buford_photo_cut.png").convert("RGBA")
 rgb = np.array(src.convert("RGB")); gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
 spk = (gray.astype(np.int16) - cv2.medianBlur(gray, 9).astype(np.int16)) > 32   # white dust specks on the old plate -> inpaint
 spk = cv2.dilate(spk.astype(np.uint8) * 255, np.ones((3, 3), np.uint8)); gray = cv2.inpaint(gray, spk, 4, cv2.INPAINT_TELEA)
 g = ImageEnhance.Contrast(Image.fromarray(gray)).enhance(1.30); g = g.point(lambda v_: int(255 * (v_ / 255.0) ** 0.92))
 por = ImageOps.colorize(g, black=(14, 12, 10), mid=(128, 118, 104), white=(246, 238, 222)).convert("RGBA")
+_p = np.array(por).astype(np.float32); _rows = np.clip((np.arange(_p.shape[0], dtype=np.float32) - 880) / 60, 0, 1)[:, None]   # coat only (below the chin): slight Union-blue tint on the dark cloth
+_dark = np.clip((150 - np.array(g).astype(np.float32)) / 90, 0, 1); _w = (_rows * _dark * 0.55)[..., None]
+_p[..., :3] = _p[..., :3] * (1 - _w) + (_p[..., :3] * np.array([0.78, 0.86, 1.10], np.float32) + np.array([0, 4, 14], np.float32)) * _w; por = Image.fromarray(np.clip(_p, 0, 255).astype(np.uint8))
 al = np.array(src.split()[3]); al = cv2.erode(al, np.ones((5, 5), np.uint8), 1); al = cv2.GaussianBlur(al, (3, 3), 0); por.putalpha(Image.fromarray(al))
-PS = 0.63; por = por.resize((int(por.width * PS), int(por.height * PS)), Image.LANCZOS)
-px0, py0 = int(CX - 665 * PS), int(84 - 445 * PS)          # face centre (x~665 in the photo) over the circle centre; hair top at y~84
+PS = 0.72   # fixed-brief r1: face bigger (brow-to-chin ~40 % of H)
+por = por.resize((int(por.width * PS), int(por.height * PS)), Image.LANCZOS)
+px0, py0 = int(CX - 665 * PS), int(40 - 445 * PS)          # face centre (x~665 in the photo) over the circle centre; hair top at y~84
 lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); lay.alpha_composite(por, (px0, py0))
 clip = Image.new("L", (W, H), 0); dc = ImageDraw.Draw(clip); dc.ellipse([CX - CR, CY - CR, CX + CR, CY + CR], fill=255); dc.rectangle([CX - CR + 40, 0, W, CY - 120], fill=255)   # body clipped by the circle, head breaks out of the top
 lay.putalpha(ImageChops.multiply(lay.split()[3], clip))
