@@ -115,3 +115,12 @@ Notes and open points:
 - **C, the map:** still dark and sparse at feed size. The town sits under the disc edge.
 - **A, the arrow:** now big and blunt. It covers most of the smoke between the lines, and the muzzle flashes are mostly hidden under it.
 - **B, the arrow:** still short, about 150 px between the seal and the icon.
+
+## Fixed-brief round 2 (2 critics, run by the main session, 2026-12-21): final pass
+| | critic 1 | critic 2 | changes applied |
+|---|---|---|---|
+| A | 7.9 | 8.0 | Both critics pick A as MAIN. **Arrow:** the fat cream blob is replaced by a thin red grunge tapered sweep (18->33 px, ~45 % of r1), with dark outline and red speckle. It runs from the red mass and presses EAST up onto the blue line. The head stops just short of the front boxes, with a muzzle-flash burst at the contact. Nothing lies over the blue boxes. **Blue:** blocks 1.2x (36x22 -> 43x26), rank gap 30. Drop shadows back (alpha 120 -> 175). Crossed sabres bigger (r 7 -> 10) on 3 front boxes. |
+| B | 7.6 | 7.2 | **Payoff:** the seminary is kept, now labelled **HELD 2 HOURS** (FACTS_B 19-20, ~8:00 to ~10:15). GETTYSBURG read as "he saved the town"; the town fell that afternoon. I picked the seminary label over a drawn crossroads icon: the building reads at 360 px, and a code-drawn road star risked clip-art. **Labels:** ~25 % bigger (41 -> 51 px), spread apart. **HE:** 1.5x the height of DISMOUNTED., centred over it. **Word block:** starts 12 px higher and ends ~25-40 px higher (TXH 345 -> 312, gy 26 -> 14), so the twist line breathes. Cost: DISMOUNTED. is ~15 % narrower than r1. The seal stays Union blue (our colour code; the Margins recipe used red wax). |
+| C | 7.1 | 7.3 | **Force ratio:** flipped. Now 9 red boxes (44x27) in 3 ranks of 3, stacked back along the Pike, against 4 small blue boxes (32x19) in one line on McPherson's Ridge. The red line's arrowhead ends at the rear red rank, and the clash glow stays between red and blue. **Map:** ~25 % brighter again (1.35 -> 1.68), lighter vignette, softer ridge shadows (they read as dark pillars once brighter). **Caption:** HE DISMOUNTED. ~1.27x (104 -> 132 px); the strip's right end now overlaps the disc edge a little. 2,700 CAVALRY is smaller (82 px, 0.62x of line 2) and stays line 1. The blue disc with gold rim and the real Brady photo are kept. |
+Pre-round images kept as `thumb_A_r6.jpg`, `thumb_B_r6.jpg` and `thumb_C_r2.jpg`. Sheet rebuilt.
+**FACT_NOTES row to add:** "HELD 2 HOURS" (FACTS_B 19-20).

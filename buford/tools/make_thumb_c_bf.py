@@ -29,7 +29,7 @@ im = ImageEnhance.Color(im).enhance(0.30); im = ImageEnhance.Contrast(im).enhanc
 a = np.array(im).astype(np.float32) / 255.0
 lum = a.mean(axis=2, keepdims=True)
 night = np.array([0.55, 0.66, 0.78], np.float32)      # moonlit blue-teal
-a = (a * 0.45 + lum * 0.55) * night * 1.35   # fixed-brief r1: ~25 % brighter
+a = (a * 0.45 + lum * 0.55) * night * 1.68   # fixed-brief r1 + r2: ~25 % brighter each round
 a = np.clip(a, 0, 1)
 
 def soft_line(arr, pts, width, col, alpha, blur, offset=(0, 0)):
@@ -39,7 +39,7 @@ def soft_line(arr, pts, width, col, alpha, blur, offset=(0, 0)):
 # faint relief: each ridge gets a lit west face and a shadow on the east (light from the west/moon)
 for k in ("herr_ridge", "mcpherson_ridge", "seminary_ridge"):
     P = TL(PL.LINES_BF[k])
-    a = soft_line(a, P, 26, (8, 12, 18), 0.55, 9, offset=(13, 4))
+    a = soft_line(a, P, 26, (8, 12, 18), 0.32, 11, offset=(13, 4))   # r2: softer (read as dark pillars when brighter)
     a = soft_line(a, P, 18, (150, 170, 182), 0.22, 7, offset=(-7, -2))
 # roads converging on the town (pale dirt lines, the Pike a touch stronger)
 TOWN2880 = tuple(ll2px("gettys", *PL.PLACES["gettysburg"]))
@@ -57,7 +57,7 @@ for _ in range(14):
     lx, ly = tx + rng.normal(0, 7), ty + rng.normal(0, 6); cv2.rectangle(a, (int(lx), int(ly)), (int(lx) + 2, int(ly) + 2), (1.0, 0.82, 0.52), -1)
 # vignette + darker bottom-left for the caption
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-v = 1 - 0.55 * np.clip(((xx - 560) / 900) ** 2 + ((yy - 300) / 520) ** 2, 0, 1)
+v = 1 - 0.42 * np.clip(((xx - 560) / 900) ** 2 + ((yy - 300) / 520) ** 2, 0, 1)
 v *= 1 - 0.35 * np.clip((yy - 420) / 300, 0, 1) * np.clip((760 - xx) / 760, 0, 1)
 a = np.clip(a * v[..., None], 0, 1)
 im = Image.fromarray((a * 255).astype(np.uint8)).convert("RGBA")
@@ -82,10 +82,10 @@ def along(P, t):   # point + tangent angle at fraction t of polyline P
         if s <= l or i == len(seg) - 1:
             u = s / l; x = P[i][0] + (P[i + 1][0] - P[i][0]) * u; y = P[i][1] + (P[i + 1][1] - P[i][1]) * u; return x, y, math.atan2(P[i + 1][1] - P[i][1], P[i + 1][0] - P[i][0])
         s -= l
-BOXW, BOXH = 38, 22   # fixed-brief r1: 2 ranks = line ~2x thicker
-for t in (0.03, 0.17, 0.31, 0.45, 0.59):   # one box sits on the Pike   # Pike crosses the ridge at ~t 0.45; line N of the railroad cut to S of the Pike
+BOXW, BOXH = 32, 19   # fixed-brief r2: ~4 small blue boxes (outnumbered)
+for t in (0.21, 0.33, 0.45, 0.57):   # one box sits on the Pike   # Pike crosses the ridge at ~t 0.45; line N of the railroad cut to S of the Pike
     x, y, ang = along(MC, t)
-    for off in (12, 36): im = box(im, x + off, y, BOXW, BOXH, ang, BLUE_C, BLUE_OL)
+    im = box(im, x + 12, y, BOXW, BOXH, ang, BLUE_C, BLUE_OL)
 
 # ---------- RED: ONE hand-drawn route line along the Chambersburg Pike from the west, stopping AT the blue line ----------
 PK = TL(PL.LINES_BF["chambersburg_pike"])[::-1]          # west -> town
@@ -94,7 +94,7 @@ pts = []
 for i in range(len(PK) - 1):
     for u in np.linspace(0, 1, 30, endpoint=False): pts.append((PK[i][0] + (PK[i + 1][0] - PK[i][0]) * u, PK[i][1] + (PK[i + 1][1] - PK[i][1]) * u))
 pts.append(PK[-1]); pts = np.array(pts, np.float32)
-stop_x = along(MC, 0.45)[0] - 76                         # head stops just in front (west) of the boxes
+stop_x = along(MC, 0.45)[0] - 150                         # head stops just in front (west) of the boxes
 pts = pts[pts[:, 0] <= stop_x]; pts[0, 0] = -20
 # hand wobble: low-frequency perpendicular noise
 n = len(pts); wob = np.convolve(rng.normal(0, 1, n + 40), np.ones(21) / 21, "same")[20:20 + n] * 16.0
@@ -113,8 +113,8 @@ im = Image.alpha_composite(im, stroke(30, (255, 40, 30), 120, 10))      # glow
 im = Image.alpha_composite(im, stroke(11, (226, 30, 34), 255, 0.6))    # the line
 im = Image.alpha_composite(im, stroke(3, (255, 120, 100), 150, 0.8))   # hot core
 # fixed-brief r1: arrowhead at the end of the red line, then 3 red unit boxes (Heth's lead) facing the blue line across a small clash glow
-RXc, RYc, RA_ = along(MC, 0.45); RXc -= 30
-dx, dy = pts[-1] - pts[-6]; an = math.atan2(dy, dx); tip = (RXc - 22, hy + (RXc - 22 - hx) * math.tan(an))
+RXc, RYc, RA_ = along(MC, 0.45); RXc -= 26
+dx, dy = pts[-1] - pts[-6]; an = math.atan2(dy, dx); tip = (RXc - 98, hy + (RXc - 98 - hx) * math.tan(an))
 def head(im, base, tip, hw, col, a_=255, blur=0, grow=0):
     an_ = math.atan2(tip[1] - base[1], tip[0] - base[0]); bx, by = base; tx_, ty_ = tip; nx, ny = -math.sin(an_), math.cos(an_); c_, s_ = math.cos(an_), math.sin(an_)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(lay).polygon([(bx + nx * (hw + grow) - c_ * grow, by + ny * (hw + grow) - s_ * grow), (tx_ + c_ * grow, ty_ + s_ * grow), (bx - nx * (hw + grow) - c_ * grow, by - ny * (hw + grow) - s_ * grow)], fill=col + (a_,))
@@ -123,8 +123,11 @@ im = head(im, (hx + 3, hy + 6), (tip[0] + 4, tip[1] + 7), 18, (0, 0, 0), 150, 5,
 im = head(im, (hx, hy), tip, 18, (255, 40, 30), 120, 9, 6)
 im = head(im, (hx, hy), tip, 18, (226, 30, 34), 255)
 RED_C, RED_OL = (214, 40, 36), (96, 18, 20)
-for o in (-44, 0, 44):
-    im = box(im, RXc + o * math.cos(RA_), RYc + o * math.sin(RA_), BOXW, BOXH, RA_, RED_C, RED_OL)
+RBW, RBH = 44, 27   # fixed-brief r2: 9 bigger red boxes in depth (3 ranks of 3, stacked back along the Pike) vs 4 small blue
+for dep in (2, 1, 0):
+    bx_, by_ = RXc - math.cos(an) * dep * 33, RYc - math.sin(an) * dep * 33
+    for o in (-48, 0, 48):
+        im = box(im, bx_ + o * math.cos(RA_), by_ + o * math.sin(RA_), RBW, RBH, RA_, RED_C, RED_OL)
 cl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(cl).ellipse([RXc + 4, RYc - 46, RXc + 30, RYc + 46], fill=(255, 150, 60, 170)); im = Image.alpha_composite(im, cl.filter(ImageFilter.GaussianBlur(10)))
 
 # ---------- RED circle + Brady photo portrait (B/W, light sepia) ----------
@@ -165,15 +168,16 @@ def strip_line(im, x, y, parts, size, bg, pad=(16, 10), tilt=0.0):
     im.alpha_composite(tile, (x, y)); return im, bw, bh
 CREAM, INK, RED = (244, 236, 216), (16, 14, 12), (204, 22, 30)
 L1, L2 = [("2,700 CAVALRY", INK)], [("HE ", INK), ("DISMOUNTED.", RED)]
-SZ = 140
-while ImageDraw.Draw(im).textlength("HE DISMOUNTED.", font=ImageFont.truetype(AN, SZ)) > 640: SZ -= 2
-X = 30
+SZ = 160
+while ImageDraw.Draw(im).textlength("HE DISMOUNTED.", font=ImageFont.truetype(AN, SZ)) > 800: SZ -= 2   # fixed-brief r2: line 2 ~1.25x
+SZ1 = int(SZ * 0.62)   # fixed-brief r2: line 1 smaller so it stops competing
+X = 22
 def measure(parts, size, pad):
     f = ImageFont.truetype(AN, size); bb = f.getbbox("HD2,"); return int(sum(f.getlength(t) for t, _ in parts) + 2 * pad[0]), int(bb[3] - bb[1] + 2 * pad[1])
 L3 = [("GETTYSBURG \u00b7 1 JULY 1863", (250, 248, 242))]; P3 = (14, 9); P12 = (18, 12)
-h3 = measure(L3, 34, P3)[1]; h2 = measure(L2, SZ, P12)[1]; h1 = measure(L1, SZ, P12)[1]
+h3 = measure(L3, 34, P3)[1]; h2 = measure(L2, SZ, P12)[1]; h1 = measure(L1, SZ1, P12)[1]
 y3 = H - 26 - h3; y2 = y3 - 10 - h2; y1 = y2 - 8 - h1
-im, _, _ = strip_line(im, X, y1, L1, SZ, CREAM, P12)
+im, _, _ = strip_line(im, X, y1, L1, SZ1, CREAM, P12)
 im, _, _ = strip_line(im, X, y2, L2, SZ, CREAM, P12)
 im, _, _ = strip_line(im, X, y3, L3, 34, (10, 10, 10), P3)
 print("caption size", SZ, "strips y", y1, y2, y3)

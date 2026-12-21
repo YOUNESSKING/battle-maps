@@ -54,7 +54,8 @@ consistency with Hancock #26 / Meade). Fact-check of the script: `FACTCHECK_C.md
 | "7,000 INFANTRY" (thumb A tag) | SOLID: Heth ~7,000-7,500 | FACTS_B 14 |
 | "McPHERSON'S RIDGE" (thumb B seal) | SOLID: Buford's main line | FACTS_B 12 |
 | "2,700 ON FOOT" (thumb A tag) | SOLID: division of ~2,700 fought dismounted (1 in 4 held horses) | FACTS_B 9, 11 |
-| "HELD THE ROADS" (thumb B payoff label, final) | SOLID: held the western approaches until I Corps | FACTS_B 19-20 |
+| "HELD 2 HOURS" (thumb B payoff label, fixed-brief r2) | SOLID (conservative): ~7:30 first shot to ~10:15 Reynolds/I Corps | FACTS_B 10, 19-20 |
+| "HELD THE ROADS" (thumb B payoff label, dropped) | SOLID: held the western approaches until I Corps | FACTS_B 19-20 |
 | "2 HOURS" (thumb B r3, over arrow) | SOLID (conservative): first shot ~7:30, Reynolds/I Corps ~10:00-10:15 | FACTS_B 10, 19-20 |
 | "THE SEMINARY" (thumb B icon) | SOLID: Buford watched from the seminary cupola | FACTS_B 18 |
 | "AND HELD OFF 7,000 INFANTRY" (thumb B r3) | SOLID: held ~2 h until I Corps | FACTS_B 14, 19-20 |
