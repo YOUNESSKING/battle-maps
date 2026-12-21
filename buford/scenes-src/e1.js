@@ -30,7 +30,7 @@ LIVING({ clouds: 0.06, light: "afternoon", lightK: 0.3 });
 //   Pike, where the statue stands; the plaque rolls to "Today". GBG = the statue in gettys px (the McPherson crest of hook-c at the Pike).
 const WASH = [1507, 777], GBG = [880, 574], TC = Math.round((T_TODAY - 0.06) * 30) / 30;
 camera([[0, 1420, 820, 3.0], [T_WASH - 0.2, 1430, 815, 3.0], [T_WASH + 1.6, 1470, 800, 3.3, "power2.inOut"], [TC - 0.004, 1474, 798, 3.35],
-  [TC, 868, 548, 1.75, "none"], [END, 874, 562, 2.05, "sine.inOut"]]);
+  [TC, 868, 548, 1.75, "none"], [END, 878, 568, 2.4, "sine.inOut"]]);   // full r2 (critic A nice 4): a real slow push onto the ring
 { const im = document.createElement("img"); im.src = "assets/inset_gettys_close.jpg"; im.alt = "";
   im.style.cssText = "position:absolute;left:0;top:0;width:2880px;height:1620px;max-width:none;pointer-events:none"; WORLD.insertBefore(im, document.querySelector(".lv-water") || OVL);
   gsap.set(im, { autoAlpha: 0 }); tl.set(im, { autoAlpha: 1 }, TC - 0.001);
@@ -81,7 +81,7 @@ BW.dip(BUF.firstElementChild, T_37 + 0.1);
 tl.to(BUF.firstElementChild, { filter: "grayscale(1) brightness(0.85)", duration: 1.0 }, T_37 + 0.3);
 tl.to(B.units.bu.el, { autoAlpha: 0.55, duration: 1.0 }, T_37 + 0.3);
 // "Today his statue stands on McPherson's Ridge, among four guns of the battery that fought beside him there": the camera slides north
-PLACE_LABEL("McPherson's Ridge", GBG, T_MCP + 0.1, { dx: -20, dy: -70, size: 32 });   // above the ring (clear of the baked Gettysburg name)
+PLACE_LABEL("McPherson's Ridge", GBG, T_MCP + 0.1, { dx: -20, dy: -100, size: 32 });   // full r2: ~30 px higher, off the gold gun ticks   // above the ring (clear of the baked Gettysburg name)
 const SR = RING(GBG, 12, T_MCP + 0.2, END + 1); SFX("hit", T_MCP + 0.3);
 { const ticks = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([dx, dy]) => [GBG[0] + dx * 21, GBG[1] + dy * 21]);
   ticks.forEach((p, i) => { const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:-8px;top:-8px;width:16px;height:16px;background:#e8c15a;border:2.5px solid #1a1410;transform:rotate(45deg)"></div></div>`, p[0], p[1], {}));

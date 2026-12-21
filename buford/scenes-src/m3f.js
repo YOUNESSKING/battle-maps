@@ -113,7 +113,9 @@ march("rc9", [[650, 600], [738, 600]], T_GREW + 1.1, 2.0, { trail: false, dustSi
 { const el = scr0(`<div style="padding:20px 46px 24px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);text-align:center;transform:rotate(-1.2deg);max-width:1400px">
   <div style="font-family:Oswald;font-weight:700;font-size:21px;letter-spacing:.32em;color:#7a2f1c">BUFORD'S DISPATCH &middot; 1 JULY 1863</div>
   <div style="font-family:Georgia,serif;font-style:italic;font-size:46px;color:#2a2014;margin-top:8px;letter-spacing:.01em">&ldquo;There seems to be no directing person&rdquo;</div>
-  <div class="l2" style="font-family:Georgia,serif;font-style:italic;font-size:40px;color:#7a2f1c;margin-top:6px">&ldquo;We need help now&rdquo;</div></div>`, "left:0;right:0;top:150px;display:flex;justify-content:center;");
+  <div class="l2" style="font-family:Georgia,serif;font-style:italic;font-size:40px;color:#7a2f1c;margin-top:6px">&ldquo;We need help now&rdquo;</div></div>`, "right:90px;top:700px;display:flex;");
+  // full r2 (critic A #4): the card sat over the north end of the line (one blue box under it, Heth's VR2 volley firing under its edge) -> lower
+  //   right, over the empty ground SE of the town (no units there until the retreat, which starts after the card has gone)
   tl.fromTo(el, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, T_NDP + 0.03); tl.to(el, { autoAlpha: 0, duration: 0.4 }, T_AFT - 0.2);
   const l2 = el.querySelector(".l2"); gsap.set(l2, { autoAlpha: 0 }); tl.to(l2, { autoAlpha: 1, duration: 0.3 }, T_HELP + 0.1); SFX("tick", T_NDP + 0.1); SFX("tick", T_HELP + 0.15); }
 // "In the afternoon, Ewell's corps came down from the north": the Carlisle Road (live ink), four red boxes onto the XI Corps / the I Corps' right
@@ -147,13 +149,21 @@ Object.entries(RF).forEach(([id, p], i) => march(id, [RF0(id), p], TR + 2.4 + i 
 ["rc3", "rc5", "rc7"].forEach((id, i) => PULSE(BLK(id), TR + 2.6 + i * 0.1, 1.15));   // they hold on the ridge (the boxes ahead of them take the ground)
 HATCH([[740, 300], [900, 266], [1100, 296], [1262, 380], [1282, 500], [1190, 585], [1110, 650], [1000, 690], [930, 716], [860, 756], [760, 740], [720, 560]], "british", T_RAN + 3.3, { hold: END });
 // "Buford's troopers covered their flanks to the end": Gamble W / SW of the town, Devin NE; carbine volleys in the pause after "to the end,"
+// full r2 (critic A #3): Devin's three boxes no longer fire at Early from the NE edge (that volley is gone) and no longer end on Rock Creek east
+//   of the hill: on "fell back with them" they ride round the east and south of Cemetery Hill to the Union left, beside Gamble (south-west of
+//   the hill), where Buford's division was that evening
 const CF = { h3: [920, 760], c1: [930, 830], h1: [1236, 520], c2: [1290, 560], h2: [1250, 625] };
 ["h3", "c1"].forEach((id, i) => march(id, [CV[id], CF[id]], T_RAN + 0.3 + i * 0.1, VC1 - 0.4 - (T_RAN + 0.3 + i * 0.1), { trail: false, dust: false }));
 VFRONT([CF.h3, CF.c1], [870, 700], VC1, 1.25, { seed: 603 });
-VFRONT([CF.h1, CF.c2, CF.h2], [1186, 560], VC1 + 0.1, 1.25, { seed: 604 });
+["h1", "c2", "h2"].forEach((id, i) => PULSE(BLK(id), T_COV + 0.3 + i * 0.08, 1.15));   // they hold the XI Corps' flank (no fire: the NE smoke is gone)
 // "and fell back with them, onto the high ground south of the town": to the hill's flanks
-const CH = { h3: [950, 870], c1: [960, 950], h1: [1285, 730], c2: [1290, 820], h2: [1270, 900] };
-Object.entries(CH).forEach(([id, p], i) => march(id, [CF[id], p], Math.max(T_FELL + 0.1, VC1 + 0.55) + i * 0.1, 2.2, { trail: false, dust: i === 0 || i === 3, dustSize: 12, dustOp: 0.4 }));
+const CH = { h3: [950, 870], c1: [960, 950], h1: [935, 1030], c2: [870, 960], h2: [862, 1045] };
+const T_FB = Math.max(T_FELL + 0.1, VC1 + 0.55);
+["h3", "c1"].forEach((id, i) => march(id, [CF[id], CH[id]], T_FB + i * 0.1, 2.2, { trail: false, dust: i === 0, dustSize: 12, dustOp: 0.4 }));
+// Devin: east of the hill (clear of the XI Corps boxes on it), south behind it, then west along the back of Cemetery Ridge (before the night arrivals)
+const DVW = { h1: [[1300, 640], [1320, 780], [1260, 960], [1120, 1060], [1000, 1075]], c2: [[1330, 660], [1345, 800], [1285, 985], [1130, 1095], [960, 1060]],
+  h2: [[1290, 700], [1300, 820], [1240, 990], [1090, 1110], [940, 1100]] };
+["h1", "c2", "h2"].forEach((id, i) => march(id, [CF[id], ...DVW[id], CH[id]], T_FB + 0.1 + i * 0.18, 4.6, { trail: false, dust: i === 1, dustSize: 12, dustOp: 0.4 }));
 // "Cemetery Hill": the gold ring + the carved label; the boxes on the hill pulse
 const RING = GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:-64px;top:-64px;width:128px;height:128px;border-radius:50%;border:5px solid #e8c25a;box-shadow:0 0 18px 4px rgba(232,194,90,.55)"></div></div>`, 1090, 768, {});
 gsap.set(RING, { autoAlpha: 0 }); tl.fromTo(RING, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_CH - 0.05);

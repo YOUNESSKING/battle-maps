@@ -84,3 +84,31 @@ Each decision: what, why. The owner pre-approved everything; these are logged so
     volleys (sound now shifted 1 frame earlier to meet them) and the m3f volley whose first shots fire under the bottom edge of the dispatch card.
     Fix: the 1-frame SFX shift pushed a t=0 cue negative and crashed the mix; cue times are now clamped at 0 (`make_film_audio.py`).
     Critic round 2 launched (A look/realism vs r22, B stakes/story/sync/sound/readability).
+
+20. **FULL r2 critic fixes (2026-12-21, scene-fix agent round 3; critics full_r2_criticA/B).** Changed:
+    - Seam (A1, "Ggettysbuurg" 7.98-8.12 s): the 3D and 2D maps sit 5-12 px apart around the town (perspective, not an affine: every ECC fit is rejected,
+      the warp is identity), so the SW+1.4..+1.63 crossfade doubled the label, the town and the roads. tools/opening_seam_hc.py BF_FLOW_ALIGN (default on):
+      one smooth DIS optical-flow field (median of the crossfade frames, weighted on the 2D map's edges, limited to the town/label/road region lower right,
+      |v| <= 14 px) bends the dive onto the 2D map, eased in over SW+0.8..+1.4; the crossfade then dissolves aligned art (checked on a scratch seam run:
+      single label/town/roads on every frame 238-245; the dive block itself is untouched). Needs only the seam + splice re-run (no hook-a render).
+    - Archive (A2): para 5 re-cut to the words. Buford: push-in (5.6 s), then a punch-in + slow push to the eyes (5.3 s, was a 6.1 s pull-out that read
+      static); Heth on "Henry" (97.66, was 98.46) opening on his eyes (start y 0.26); the Waud sketch moved onto "The war split his own family..." as two
+      moves (push onto the officer and smoke, then a wide pan right across the burning line), label "SECOND MANASSAS, 30 AUGUST 1862 · SKETCHED BY A. WAUD"
+      (Pope's portrait sat on the half-brother line 12 s before his name and could read as the half-brother); Pope's portrait from 112.06 ("an old friend
+      from the regular army"), its label waits for "John Pope" (label_at). tools/archive_shots.py: optional "zoom" ([z0, z1] or a pan zoom) and
+      "label_at" keys; defaults unchanged. Total = the paragraph (35.19 s), no gaps.
+    - m3f (A3): Devin's three boxes no longer fire at Early from the NE edge (that volley + smoke dropped; a pulse on "covered their flanks") and on "fell back
+      with them" ride round the east and south of Cemetery Hill to the Union left beside Gamble (SW of the hill), where the division was that evening.
+      (A4): the dispatch card moved to the lower right over the empty ground SE of the town (right 90, top 700): no box under it, Heth's volley visible.
+    - m3d (B1): the 590.27 ripple (0.35 s gap, under "quick to reload") dropped; its hit on the red lead merges into the 591.47 volley.
+    - m1c (re-voice "But instead of sending it on to Pope, McDowell held on to it."): Porter's banner + box and the Porter anchor removed (no longer spoken);
+      W_.inst 3.88, held 6.56; the gold road toward Pope now draws on "of sending it on to Pope" and stops on "Pope", fades, the note's halt pulse on
+      "McDowell held on to it", the note greys on "held on to it".
+    - m3a: comment only ("Ten roads met at Gettysburg"; the anchor "Ten roads met" is unchanged): no re-render needed for the scene picture.
+    - Nice-to-haves done: THE ARMIES out 2 s before the end cut (the r2 tail still showed it half faded); m3e framed up to ~70 map px higher (the top red box ~40-75 px inside the frame at 632-637 s, was clipped) through
+      the Seminary / Hill beat (the red line was cut by the top edge at 637 s) and its "Buford + Reynolds's corps" key now arrives with the I Corps boxes
+      (T_REY + 0.9, was ~7 s before them); e1 statue: a real slow push (1.75 -> 2.4) and the McPherson's Ridge label ~30 px higher off the gun ticks.
+    Declined: hook-c legend "infantry division" over X boxes (one word, but a full hook-c re-render for a nice-to-have); m3e 19125 2-frame SFX nudge (audio
+    timing, not scene work); Gettysburg 2D tree overlays (new art); hook-d sweep arrows; banner name tags 1.4x / hook-5 tags (locked banner kit); audio
+    nice-to-haves (609.73 tail fade, 612 cue -4 dB, 675.87 ripple, promise/hook-end pauses: voice/audio work for the coordinator).
+    LOOK LOCK OK; lint ok on every scene + the dive film.

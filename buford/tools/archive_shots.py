@@ -57,7 +57,7 @@ def cover(img, W, H, scale=1.0):
     return img.resize((max(1, int(img.width * k)), max(1, int(img.height * k))), Image.LANCZOS)
 
 
-def boxes(move, focus, iw, ih, W, H, start=(0.5, 0.5)):
+def boxes(move, focus, iw, ih, W, H, start=(0.5, 0.5), zoom=None):
     """start/end crop boxes (x0, y0, w, h) in source pixels for a camera move"""
     ar = W / H
     w_full = min(iw, ih * ar); h_full = w_full / ar
@@ -67,8 +67,15 @@ def boxes(move, focus, iw, ih, W, H, start=(0.5, 0.5)):
         x0 = min(max(cx * iw - w / 2, 0), iw - w); y0 = min(max(cy * ih - h / 2, 0), ih - h)
         return np.array([x0, y0, w, h], float)
     sx, sy = start   # hc r2: optional "start" (default centre = unchanged) so a tall portrait can open on the face, not the chest
-    if move == "in":  return box(1.0, sx, sy), box(1.22, fx, fy)
-    if move == "out": return box(1.22, fx, fy), box(1.0, sx, sy)
+    # bf full r2 (critic A #2): optional "zoom" (default = unchanged): [z0, z1] for in/out (a second, tighter push), one number for a pan
+    # (a wider crop travels further: the pan runs from the left/top edge of the photo to the right/bottom edge at that zoom, through focus)
+    z0, z1 = (zoom if isinstance(zoom, (list, tuple)) else (1.0, 1.22)) if zoom is not None else (1.0, 1.22)
+    if move == "in":  return box(z0, sx, sy), box(z1, fx, fy)
+    if move == "out": return box(z1, fx, fy), box(z0, sx, sy)
+    if zoom is not None and not isinstance(zoom, (list, tuple)):
+        a = 0.5 - 0.5 / zoom   # half the travel the crop has at this zoom
+        pan = {"left": (0.5 + a, 0.5 - a, fy, fy), "right": (0.5 - a, 0.5 + a, fy, fy), "up": (fx, fx, 0.5 + a, 0.5 - a), "down": (fx, fx, 0.5 - a, 0.5 + a)}[move]
+        return box(zoom, pan[0], pan[2]), box(zoom, pan[1], pan[3])
     pan = {"left": (0.62, 0.38, 0.5, 0.5), "right": (0.38, 0.62, 0.5, 0.5), "up": (0.5, 0.5, 0.62, 0.38), "down": (0.5, 0.5, 0.38, 0.62)}[move]
     return box(1.14, pan[0], pan[2]), box(1.14, pan[1], pan[3])
 
@@ -121,7 +128,7 @@ def photo_shot(sh, dur, out, W, H, enc):
     if src.width < W * 1.25:  # upscale small photos once so sub-pixel crops stay smooth
         src = src.resize((int(src.width * W * 1.25 / src.width), int(src.height * W * 1.25 / src.width)), Image.LANCZOS)
     move, focus = sh.get("move", "in"), sh.get("focus", [0.5, 0.42])
-    b0, b1 = boxes(move, focus, src.width, src.height, W, H, sh.get("start", (0.5, 0.5)))
+    b0, b1 = boxes(move, focus, src.width, src.height, W, H, sh.get("start", (0.5, 0.5)), sh.get("zoom"))
     fg = None
     if sh.get("parallax"):
         cut = sh["photo"].rsplit(".", 1)[0] + "_cut.png"
@@ -158,7 +165,8 @@ def photo_shot(sh, dur, out, W, H, enc):
             layer = fg.transform((W, H), Image.EXTENT, (fx0, fy0, fx0 + fw, fy0 + fh), Image.BICUBIC)
             frame = frame.convert("RGBA"); frame.alpha_composite(layer); frame = frame.convert("RGB")
         if lab is not None:
-            a = min(1, k / 9) * (1 if k / FPS < 2.4 else max(0, 1 - (k / FPS - 2.4) / 0.4))
+            kl = k - int(round(sh.get("label_at", 0) * FPS))   # bf full r2: optional "label_at" (s into the shot): the label waits for its spoken name
+            a = 0 if kl < 0 else min(1, kl / 9) * (1 if kl / FPS < 2.4 else max(0, 1 - (kl / FPS - 2.4) / 0.4))
             if a > 0:
                 fr = frame.convert("RGBA"); l2 = lab.copy(); l2.putalpha(l2.split()[3].point(lambda v: int(v * a))); fr.alpha_composite(l2); frame = fr.convert("RGB")
         arr = (np.asarray(frame, float) * vig).clip(0, 255).astype(np.uint8)
