@@ -109,18 +109,18 @@ const HR = { h1: [724, 440], h2: [714, 515], h3: [704, 592] };
 Object.entries(HR).forEach(([id, p], i) => { UNIT(id, "allies", [834, 564], "cavalry", { ech: "", t: T_HERR + 0.2 + i * 0.12 });
   march(id, [[834, 564], [794, 552], [754, 542], p], T_HERR + 0.4 + i * 0.12, 1.6, { trail: false, dustSize: 11, dustOp: 0.4 }); });
 // "and his main line on McPherson's Ridge": inked + label; the two brigades + the battery move onto it
-const MCP = [[817, 355], [822, 400], [826, 446], [831, 524], [834, 561], [841, 598], [852, 674]];
+const MCP = [[860, 360], [866, 410], [872, 466], [878, 520], [882, 570], [884, 600], [892, 670]];   // r3: the McPherson crest = hook-c's line (the creek in front), was PLACES x (~43 px W)
 INKL(MCP, "#4a3b22", T_MAIN + 0.1, 1.0, null, 5.0, 0.75);
-PLACE_LABEL("McPherson's Ridge", [817, 355], T_MCP + 0.05, { dx: 0, dy: -64, size: 26 });
-const ML = { c1: [848, 615], c2: [836, 455], g1: [862, 548] };
-march("c1", [BU0.c1, [954, 590], [874, 575], ML.c1], T_MAIN + 0.3, 2.0, { trail: false, dustSize: 14, dustOp: 0.4 });
+PLACE_LABEL("McPherson's Ridge", [860, 360], T_MCP + 0.05, { dx: 0, dy: -64, size: 26 });
+const ML = { c1: [886, 622], c2: [872, 455], g1: [900, 540] };   // r3: on the crest (= m3d / m3g)
+march("c1", [BU0.c1, [954, 600], [910, 612], ML.c1], T_MAIN + 0.3, 2.0, { trail: false, dustSize: 14, dustOp: 0.4 });
 march("c2", [BU0.c2, [1040, 500], [940, 470], ML.c2], T_MAIN + 0.4, 2.2, { trail: false, dustSize: 14, dustOp: 0.4 });
-march("g1", [BU0.g1, [994, 640], [914, 600], [874, 575], ML.g1], T_MAIN + 0.5, 2.2, { trail: false, dustSize: 12, dustOp: 0.4 });
+march("g1", [BU0.g1, [994, 640], [930, 590], ML.g1], T_MAIN + 0.5, 2.2, { trail: false, dustSize: 12, dustOp: 0.4 });
 // "about a mile west of the town": an ink span from the town to the ridge + "about 1 mile"
-const SPAN = [[846, 700], [1060, 700]];
+const SPAN = [[892, 700], [1060, 700]];
 INKL(SPAN, "#2a2216", T_MILE + 0.1, 0.8, T_MILE + 3.2, 2.4, 0.85);
-INKL([[846, 688], [846, 712]], "#2a2216", T_MILE + 0.1, 0.2, T_MILE + 3.2, 2.4, 0.85); INKL([[1060, 688], [1060, 712]], "#2a2216", T_MILE + 0.8, 0.2, T_MILE + 3.2, 2.4, 0.85);
-PLACE_LABEL("about 1 mile", [953, 700], T_MILE + 0.3, { dy: 10, size: 24 });
+INKL([[892, 688], [892, 712]], "#2a2216", T_MILE + 0.1, 0.2, T_MILE + 3.2, 2.4, 0.85); INKL([[1060, 688], [1060, 712]], "#2a2216", T_MILE + 0.8, 0.2, T_MILE + 3.2, 2.4, 0.85);
+PLACE_LABEL("about 1 mile", [976, 700], T_MILE + 0.3, { dy: 10, size: 24 });
 // ---------------------------------------------------------------------------------------------------------------------------------
 // m3-6: Heth's column comes east down the baked pike from the west edge (5 boxes, 40 map px apart), halts W of Marsh Creek before the shot
 const CHE = [[-5, 345], [35, 353], [75, 363], [116, 374], [157, 383], [198, 393], [237, 405], [277, 417], [322, 429]];

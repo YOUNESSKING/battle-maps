@@ -20,7 +20,7 @@
 //   "spread", the firing section forward ON the Chambersburg Pike at the crest; BW.cannon aimed west at Heth's lead box (rc1, on the Pike) with the
 //   impact dust on open ground beside it; B6: the gun fires at 9.80 (pause 9.78-10.42) with the impact at +0.3 = 10.10, clear of "Then" (10.42);
 //   the fall-back across Willoughby Run made visible (a blue kit arrow Herr -> McPherson + the carved creek name larger); A4: the reinforcing red
-//   boxes wait on the Pike until the line has left (no overlapping red boxes). NOTE for m3e: its frame 0 still has the old six-gun layout (GS).
+//   boxes wait on the Pike until the line has left (no overlapping red boxes). r3: the McPherson ink + the line on hook-c's crest (~43 px E of PLACES); m3e frame 0 = this last frame.
 {
 const P = "m3-8";
 const T_SIX = at(P, "six guns"), T_SPREAD = at(P, "spread along the ridge"), T_FAR = at(P, "far apart"), T_MORE = at(P, "think he had more"), T_ONE = at(P, "One of them fired"),
@@ -48,13 +48,13 @@ NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 = m3d's end
 const HERR = [[701, 325], [707, 385], [713, 443], [706, 490], [699, 528], [695, 553], [680, 605], [660, 659]];
-const MCP = [[817, 355], [822, 400], [826, 446], [831, 524], [834, 561], [841, 598], [852, 674]];
+const MCP = [[860, 360], [866, 410], [872, 466], [878, 520], [882, 570], [884, 600], [892, 670]];   // r3: the McPherson crest = hook-c's line (the creek in front), was PLACES x (~43 px W)
 const HI = INKL(HERR, "#4a3b22", 5.0, 0.75), MI = INKL(MCP, "#4a3b22", 5.0, 0.75);
 const HF = { h1: [716, 441], h2: [706, 516], h3: [696, 593] };
 Object.entries(HF).forEach(([id, p]) => { UNIT(id, "allies", p, "cavalry", { ech: "" }); gsap.set(BLK(id), { scaleX: 1.3, scaleY: 0.72 }); });
 const HH = { hh1: [750, 447], hh2: [740, 522], hh3: [730, 599] };
 Object.entries(HH).forEach(([id, p]) => { UNIT(id, "allies", p, "cavalry", { ech: "" }); gsap.set(BLK(id), { scale: 0.5 }); });
-UNIT("c1", "allies", [848, 615], "cavalry", { ech: "X" }); UNIT("c2", "allies", [836, 455], "cavalry", { ech: "X" }); UNIT("g1", "allies", [862, 548], "artillery", { ech: "" });
+UNIT("c1", "allies", [886, 622], "cavalry", { ech: "X" }); UNIT("c2", "allies", [872, 455], "cavalry", { ech: "X" }); UNIT("g1", "allies", [900, 540], "artillery", { ech: "" });   // r3: = m3d ML (the crest)
 const RL = { rc1: [658, 513], rc2: [668, 436], rc3: [648, 590], rc4: [680, 366], rc5: [636, 660] };
 Object.entries(RL).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: "X" }));
 const HIT0 = (id, o) => { BW.hit(id, 0, o); const blk = BLK(id), fl = blk.parentElement.lastElementChild;
@@ -64,10 +64,10 @@ HIT0("rc1", { loss: 0.06, until: END + 1 }); HIT0("rc2", { loss: 0.05, until: EN
 // ---------------------------------------------------------------------------------------------------------------------------------
 // "His battery's six guns were spread along the ridge, far apart": five more guns join, then slide apart to six spots behind the line
 // three sections of two guns: N end of the crest, ON the Pike at the crest (the firing section, forward), S end
-const GS = { gA: [834, 368], g1: [846, 566], gB: [864, 716] };
-const GSTART = { gA: [858, 520], gB: [866, 590] };   // the battery together behind the pike gun, then spread far apart
+const GS = { gA: [868, 368], g1: [882, 572], gB: [902, 722] };
+const GSTART = { gA: [894, 512], gB: [906, 566] };   // the battery together behind the pike gun, then spread far apart
 Object.entries(GSTART).forEach(([id, p], i) => UNIT(id, "allies", p, "artillery", { ech: "", t: T_SIX + 0.05 + i * 0.12 }));
-Object.entries(GS).forEach(([id, p], i) => { const p0 = id === "g1" ? [862, 548] : GSTART[id]; march(id, [p0, p], T_SPREAD + 0.15 + i * 0.12, Math.max(0.8, T_FAR + 0.3 - T_SPREAD - 0.15 - i * 0.12), { trail: false, dustSize: 9, dustOp: 0.35 }); });
+Object.entries(GS).forEach(([id, p], i) => { const p0 = id === "g1" ? [900, 540] : GSTART[id]; march(id, [p0, p], T_SPREAD + 0.15 + i * 0.12, Math.max(0.8, T_FAR + 0.3 - T_SPREAD - 0.15 - i * 0.12), { trail: false, dustSize: 9, dustOp: 0.35 }); });
 // "so the enemy would think he had more": the guns pulse
 Object.keys(GS).forEach((id, i) => PULSE(BLK(id), T_MORE + 0.3 + i * 0.08, 1.2));
 // "One of them fired the first Union cannon shot of the battle": the gun on the pike pulses, then fires in the pause
@@ -78,13 +78,13 @@ BW.cannon([GS.g1[0] - 12, GS.g1[1] - 3], TG, AIM, { unit: "g1", impact: TI, targ
 BW.hit("rc1", TG + TI, { from: GS.g1, at: RL.rc1, loss: 0.05, marks: 1, until: END + 1 });
 // "Then his troopers fell back, slowly, from Herr Ridge, across a creek, to McPherson's Ridge": the holders bring the horses up, the troopers
 //   mount (full boxes) and ride back east across Willoughby Run into the main line
-const HM = { h1: [826, 412], h2: [838, 505], h3: [854, 662] };   // into the main line between c2 / the pike guns / c1
+const HM = { h1: [866, 412], h2: [876, 505], h3: [894, 672] };   // into the main line between c2 / the pike guns / c1
 Object.keys(HF).forEach((id, i) => { const hh = "hh" + (i + 1);
   march(hh, [HH[hh], [HF[id][0] + 6, HF[id][1] + 2]], T_FELL + 0.05, 0.5, { trail: false, dust: false }); tl.to(B.units[hh].el, { autoAlpha: 0, duration: 0.3 }, T_FELL + 0.5);
   tl.to(BLK(id), { scaleX: 1, scaleY: 1, duration: 0.35 }, T_FELL + 0.45);
   march(id, [HF[id], [HF[id][0] + 50, HF[id][1] + 4], HM[id]], T_FELL + 0.8 + i * 0.15, T_MCP + 0.5 - (T_FELL + 0.8 + i * 0.15), { trail: false, dustSize: 11, dustOp: 0.4 }); });
 tl.to(HI, { attr: { opacity: 0.35 }, duration: 0.3, yoyo: true, repeat: 1 }, T_HERR + 0.1);
-arw({ pts: [[724, 520], [760, 518], [800, 514], [828, 510]], side: "carth", t: T_FELL + 0.8, dur: 1.4, width: AW(1.75, 13) });   // the fall-back, across the creek
+arw({ pts: [[724, 520], [770, 517], [820, 512], [862, 508]], side: "carth", t: T_FELL + 0.8, dur: 1.4, width: AW(1.75, 13) });   // the fall-back, across the creek
 RIVER("willoughby_run", "Willoughby Run", T_CREEK + 0.05, { s: 1.25, near: [790, 470], side: "right" });   // B8: larger on a phone
 tl.to(MI, { attr: { opacity: 0.35 }, duration: 0.3, yoyo: true, repeat: 1 }, T_MCP + 0.1);
 // "and Heth had to bring up his brigades and deploy all over again": his banner; two more red boxes come up the pike; the line re-forms W of the creek

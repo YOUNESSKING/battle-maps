@@ -63,14 +63,14 @@ NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 = m3c's end: the ridge lines, the fence rail, the pickets, the skirmish line, the main line, Heth's column
 const HERR = [[701, 325], [707, 385], [713, 443], [706, 490], [699, 528], [695, 553], [680, 605], [660, 659]];
-const MCP = [[817, 355], [822, 400], [826, 446], [831, 524], [834, 561], [841, 598], [852, 674]];
+const MCP = [[860, 360], [866, 410], [872, 466], [878, 520], [882, 570], [884, 600], [892, 670]];   // r3: the McPherson crest = hook-c's line (the creek in front), was PLACES x (~43 px W)
 INKL(HERR, "#4a3b22", 5.0, 0.75); INKL(MCP, "#4a3b22", 5.0, 0.75);
 const RAIL = [INKL([[344, 452], [376, 455]], "#5a4126", 2.6, 0.95), INKL([[346, 446], [346, 460]], "#5a4126", 2.0, 0.95), INKL([[374, 449], [374, 463]], "#5a4126", 2.0, 0.95)];
 const PK = { p1: [362, 441], p2: [380, 382], p3: [352, 502] };
 Object.entries(PK).forEach(([id, p]) => { UNIT(id, "allies", p, "cavalry", { ech: "" }); gsap.set(BLK(id), { scale: 0.68 }); });
 const HR = { h1: [724, 440], h2: [714, 515], h3: [704, 592] };
 Object.entries(HR).forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech: "" }));
-const ML = { c1: [848, 615], c2: [836, 455], g1: [862, 548] };
+const ML = { c1: [886, 622], c2: [872, 455], g1: [900, 540] };   // r3: on the crest (= m3c end / m3g frame 0)
 UNIT("c1", "allies", ML.c1, "cavalry", { ech: "X" }); UNIT("c2", "allies", ML.c2, "cavalry", { ech: "X" }); UNIT("g1", "allies", ML.g1, "artillery", { ech: "" });
 const RC0 = { rc1: [326, 430], rc2: [281, 418], rc3: [241, 406], rc4: [202, 394], rc5: [161, 384] };
 Object.entries(RC0).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: "X" }));

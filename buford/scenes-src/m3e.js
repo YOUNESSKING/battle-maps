@@ -72,11 +72,11 @@ BW.legend(T_PAID + 0.4, END + 1, [{ name: "Union", sub: "Buford + Reynolds's cor
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 = m3g's end
 const HERR = [[701, 325], [707, 385], [713, 443], [706, 490], [699, 528], [695, 553], [680, 605], [660, 659]];
-const MCP = [[817, 355], [822, 400], [826, 446], [831, 524], [834, 561], [841, 598], [852, 674]];
+const MCP = [[860, 360], [866, 410], [872, 466], [878, 520], [882, 570], [884, 600], [892, 670]];   // r3: the McPherson crest = hook-c's line (the creek in front), was PLACES x (~43 px W)
 INKL(HERR, "#4a3b22", 5.0, 0.75); INKL(MCP, "#4a3b22", 5.0, 0.75);
-const CAV = { h1: [826, 398], c2: [836, 455], h2: [838, 505], h3: [845, 570], c1: [856, 650] };
+const CAV = { h1: [866, 412], c2: [872, 455], h2: [876, 505], h3: [894, 672], c1: [886, 622] };   // r3: = m3g's last frame
 Object.entries(CAV).forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech: id[0] === "c" ? "X" : "" }));
-const GS = { gA: [866, 385], gB: [872, 440], gC: [878, 492], g1: [884, 545], gD: [890, 602], gE: [892, 680] };
+const GS = { gA: [868, 368], g1: [882, 572], gB: [902, 722] };   // r3: = m3g (three sections; the pike section forward)
 Object.entries(GS).forEach(([id, p]) => UNIT(id, "allies", p, "artillery", { ech: "" }));
 const RN = { rc6: [762, 334], rc4: [776, 392], rc2: [786, 455], rc1: [792, 510], rc3: [800, 572], rc5: [808, 648], rc7: [790, 712] };
 Object.entries(RN).forEach(([id, p]) => UNIT(id, "british", p, "infantry", { ech: "X" }));
@@ -115,7 +115,7 @@ const IS0 = { i1: [906, 944], i2: [923, 908], i3: [887, 980], i4: [941, 871], i5
 Object.keys(IST).forEach((id, i) => { UNIT(id, "allies", IS0[id], "infantry", { ech: "XX", t: T_REY + 0.5 + i * 0.15 });
   march(id, [IS0[id], IST[id]], T_REY + 0.7 + i * 0.15, T_CHOSE - T_REY - 0.3, { trail: false, dust: i % 2 === 0, dustSize: 14, dustOp: 0.45 }); });
 // "saw the fight": a red volley on the cavalry line in the pause (19.87)
-VFRONT([RN.rc4, RN.rc2, RN.rc1, RN.rc3, RN.rc5], [840, 500], VR1, { seed: 501, shake: ["h1", "c2", "h2", "h3"] });
+VFRONT([RN.rc4, RN.rc2, RN.rc1, RN.rc3, RN.rc5], [878, 505], VR1, { seed: 501, shake: ["h1", "c2", "h2", "h3"] });
 // "and chose to make his stand at Gettysburg": Reynolds pulses, the I Corps boxes pulse
 PULSE(REY.firstElementChild, T_CHOSE + 0.3, 1.12);
 Object.keys(IST).forEach((id, i) => PULSE(BLK(id), T_CHOSE + 0.5 + i * 0.08, 1.15));
@@ -123,22 +123,23 @@ Object.keys(IST).forEach((id, i) => PULSE(BLK(id), T_CHOSE + 0.5 + i * 0.08, 1.1
 VFRONT([CAV.h1, CAV.c2, CAV.h2, CAV.h3, CAV.c1], [790, 510], VB1, { seed: 502, shake: ["rc4", "rc2", "rc1", "rc3"] });
 // m3-10 "The infantry came up onto the ridge, and took over the line from Buford's troopers": the guns limber east (the pike gun stays), the
 //   cavalry steps aside to the flanks (Devin north, Gamble south), the infantry takes the line
-["gA", "gB", "gC", "gD", "gE"].forEach((id, i) => { march(id, [GS[id], [GS[id][0] + 50, GS[id][1] + 10]], T_CAME + 0.05 + i * 0.06, 1.0, { trail: false, dust: false });
+["gA", "gB"].forEach((id, i) => { march(id, [GS[id], [GS[id][0] + 50, GS[id][1] + 10]], T_CAME + 0.05 + i * 0.06, 1.0, { trail: false, dust: false });
   tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.4 }, T_CAME + 0.7 + i * 0.06); });
+march("g1", [GS.g1, [916, 528]], T_CAME + 0.1, 1.0, { trail: false, dust: false });   // the pike section steps back behind the infantry (= m3f g1)
 const FLANK = { h1: [846, 315], c2: [900, 336], h2: [946, 386], h3: [866, 738], c1: [918, 772] };
-const IL = { i1: [830, 400], i2: [836, 458], i3: [841, 515], i4: [847, 580], i5: [856, 652] };
+const IL = { i1: [866, 400], i2: [872, 458], i3: [877, 515], i4: [883, 580], i5: [892, 652] };   // r3: on the crest (= m3f frame 0)
 const IVIA = { i1: [[905, 650], [902, 470]], i2: [[905, 650], [905, 500]], i3: [[905, 650], [900, 560]], i4: [[905, 650]], i5: [] };
 const TIN = T_CAME + 0.2, TFL = T_CAME + 0.3;
 Object.entries(FLANK).forEach(([id, p], i) => march(id, [CAV[id], p], TFL + i * 0.1, 1.6, { trail: false, dust: false }));
 ["i5", "i4", "i3", "i2", "i1"].forEach((id, k) => march(id, [IST[id], ...IVIA[id], IL[id]], TIN + 0.4 + k * 0.3, VB2 - 0.4 - (TIN + 0.4 + k * 0.3), { trail: false, dust: k % 2 === 0, dustSize: 14, dustOp: 0.45 }));
 // volleys in the pause after "troopers." (blue infantry 27.69, red 27.93)
 VFRONT(Object.values(IL), [790, 510], VB2, { seed: 503, shake: ["rc4", "rc2", "rc1", "rc3", "rc5"] });
-VFRONT([RN.rc4, RN.rc2, RN.rc1, RN.rc3, RN.rc5], [845, 520], VR2, { seed: 504, shake: ["i2", "i3", "i4"] });
+VFRONT([RN.rc4, RN.rc2, RN.rc1, RN.rc3, RN.rc5], [880, 520], VR2, { seed: 504, shake: ["i2", "i3", "i4"] });
 ["rc2", "rc1", "rc3"].forEach((id, i) => BW.hit(id, VB2 + 0.4 + i * 0.06, { from: IL["i" + (i + 2)], at: RN[id], loss: 0.06, marks: 1, until: END + 1 }));
 // (under the McPherson's woods photo) Reynolds rides to the woods behind the line; his banner stays upright until the photo ends
-march("ry", [[1004, 548], [950, 560], [890, 572], [872, 590]], T_HOUR + 0.4, 2.0, { trail: false, dust: false });
+march("ry", [[1004, 548], [960, 562], [930, 572], [918, 578]], T_HOUR + 0.4, 2.0, { trail: false, dust: false });
 // "But his men held": Reynolds's banner falls and greys; the infantry line pulses
-BW.hit("ry", T_HELD + 0.02, { from: RN.rc3, at: [872, 590], loss: 0.1, marks: 1, until: END + 1 });
+BW.hit("ry", T_HELD + 0.02, { from: RN.rc3, at: [918, 578], loss: 0.1, marks: 1, until: END + 1 });
 tl.to(REY.firstElementChild, { rotation: 62, transformOrigin: "50% 100%", opacity: 0.85, filter: "grayscale(1) brightness(0.85)", duration: 0.6, ease: "power2.in" }, T_HELD + 0.05);
 Object.keys(IL).forEach((id, i) => PULSE(BLK(id), T_HELD + 0.4 + i * 0.07, 1.18));
 if (GD.var.audit) LABEL_AUDIT([4, 8, 12, 17, 21, 25, 29, 34], { show: true });

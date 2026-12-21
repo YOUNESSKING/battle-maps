@@ -80,15 +80,15 @@ BW.legend(T_AFT + 0.3, T_RULE - 0.3, ARMIES);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 = m3e's end
 const HERR = [[701, 325], [707, 385], [713, 443], [706, 490], [699, 528], [695, 553], [680, 605], [660, 659]];
-const MCP = [[817, 355], [822, 400], [826, 446], [831, 524], [834, 561], [841, 598], [852, 674]];
+const MCP = [[860, 360], [866, 410], [872, 466], [878, 520], [882, 570], [884, 600], [892, 670]];   // r3: the McPherson crest = hook-c's line (the creek in front), was PLACES x (~43 px W)
 const INK = [INKL(HERR, "#4a3b22", 5.0, 0.75), INKL(MCP, "#4a3b22", 5.0, 0.75)];
 INK.forEach((p) => tl.to(p, { opacity: 0, duration: 0.8 }, T_RAN + 0.5));
-const IL = { i1: [830, 400], i2: [836, 458], i3: [841, 515], i4: [847, 580], i5: [856, 652] };
+const IL = { i1: [866, 400], i2: [872, 458], i3: [877, 515], i4: [883, 580], i5: [892, 652] };   // r3: = m3e end (the crest)
 Object.entries(IL).forEach(([id, p]) => UNIT(id, "allies", p, "infantry", { ech: "XX" }));
 const CV = { h1: [846, 315], c2: [900, 336], h2: [946, 386], h3: [866, 738], c1: [918, 772] };
 Object.entries(CV).forEach(([id, p]) => UNIT(id, "allies", p, "cavalry", { ech: id[0] === "c" ? "X" : "" }));
-UNIT("g1", "allies", [884, 545], "artillery", { ech: "" });
-UNIT("ry", "allies", [872, 590], "cavalry", { ech: "" }); gsap.set(BLK("ry"), { scale: 0.7 });
+UNIT("g1", "allies", [916, 528], "artillery", { ech: "" });
+UNIT("ry", "allies", [918, 578], "cavalry", { ech: "" }); gsap.set(BLK("ry"), { scale: 0.7 });
 const HIT0 = (id, o) => { BW.hit(id, 0, o); const blk = BLK(id), fl = blk.parentElement.lastElementChild;
   if (fl !== blk) { tl.getTweensOf(fl).forEach((tw) => tw.kill()); gsap.set(fl, { opacity: 0 }); }
   tl.getTweensOf(blk).filter((tw) => tw.startTime() < 0.6).forEach((tw) => { tw.startTime(0); tw.duration(0.001); }); };
@@ -127,7 +127,7 @@ Object.entries(EW0).forEach(([id, p], i) => { UNIT(id, "british", p, "infantry",
 arw({ pts: [[1060, 160], [1060, 250], [1058, 330]], side: "rome", t: T_EWELL + 0.3, dur: 1.2, width: AW(1.3, 12) });
 // red volleys in the pause (Ewell on the XI Corps; Heth on the I Corps)
 VFRONT(Object.values(EW1), [1092, 470], VR1, 1.3, { seed: 601, shake: ["x1", "x2", "x3"] });
-VFRONT([RN.rc4, RN.rc2, RN.rc1, RN.rc3, RN.rc5], [840, 520], VR2, 1.3, { seed: 602, shake: ["i1", "i2", "i3", "i4"] });
+VFRONT([RN.rc4, RN.rc2, RN.rc1, RN.rc3, RN.rc5], [876, 520], VR2, 1.3, { seed: 602, shake: ["i1", "i2", "i3", "i4"] });
 // "and the two Union corps broke, and ran back through the town": hit, then back onto Cemetery Hill, one corridor per corps, staggered
 //   (no two boxes on the same stretch; the I Corps passes SOUTH of the baked town name, the XI Corps through the square EAST of it)
 ["x1", "x2", "x3", "i1", "i2", "i3", "i4", "i5"].forEach((id, k) => BW.hit(id, T_BROKE + 0.2 + k * 0.05, { loss: 0.08, marks: 1, shaken: true, until: END + 1 }));
