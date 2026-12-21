@@ -1,0 +1,38 @@
+{
+  "video": "John Buford's Top 3 Legendary Tactical Moves (Battle 28)",
+  "titles": {
+    "A": {
+      "role": "MAIN, locked format",
+      "title": "John Buford's Top 3 Legendary Tactical Moves | The Cavalry That Fought on Foot at Gettysburg",
+      "vidiq_score": 88
+    },
+    "B": {
+      "role": "famous-battle curiosity",
+      "title": "Gettysburg's First Day: The Cavalry That Got Off Their Horses and Held the Roads",
+      "vidiq_score": 93
+    },
+    "C": {
+      "role": "hybrid",
+      "title": "2,700 Cavalrymen vs an Infantry Division: How Buford Held Gettysburg Until the Army Came",
+      "vidiq_score": 88
+    }
+  },
+  "thumbnail_word": "HE DISMOUNTED.",
+  "thumbnails": {
+    "A": "thumb_A.jpg (MAIN, Back Door recipe; fixed-brief critics 8.2 / 8.1)",
+    "B": "thumb_B.jpg (Test & Compare, Grand Maneuver recipe; 7.8 / 7.4)",
+    "C": "thumb_C.jpg (Test & Compare, Margins merge, real Brady photo; 7.5 / 7.6)"
+  },
+  "category": "Education (27)",
+  "language": "en",
+  "default_audio_language": "en",
+  "made_for_kids": false,
+  "altered_or_synthetic_content": true,
+  "ai_disclosure": "AI narration (voice A, synthetic); AI-made thumbnail backdrop, seminary icon and AI colour repaint of the Buford portrait (thumbnails A and B; C uses the real Library of Congress photo); maps and animation made by the channel with AI-assisted tools",
+  "tags_file": "tags.txt",
+  "description_file": "description.md",
+  "chapters_file": "chapters.txt",
+  "film_length": "TBD after final assembly",
+  "recommended_publish_date": "Sunday 2027-01-03, 14:00 UTC: one week after Hancock #26's planned 2026-12-27 slot, so after Longstreet, Stuart, Meade and Hancock; only if those did not flop, else hold until the channel is hot again.",
+  "test_and_compare": "thumbnail A (MAIN) vs B vs C (same word); titles B and C optional"
+}
