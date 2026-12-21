@@ -9,7 +9,7 @@ Which was Buford's greatest move: the warning, the ford, or the ridges? Tell us 
 CHAPTERS
 0:00 Intro: The Ten Roads of Gettysburg
 1:24 Who Was John Buford?
-2:00 Move 1: The Warning (Second Manassas, August 1862)
+1:59 Move 1: The Warning (Second Manassas, August 1862)
 4:27 From Manassas to Brandy Station
 4:43 Move 2: The Ford (Brandy Station, 9 June 1863)
 7:22 Move 3: The Ridges (Gettysburg, 30 June-1 July 1863)
