@@ -71,3 +71,14 @@ FACT_NOTES rows still to add:
 - "2,700 ON FOOT": FACTS_B 9 + 11. Horse-holders were also dismounted but not on the line; the strictly literal alternative is "2,700 DISMOUNTED".
 - "7,000 INFANTRY": FACTS_B 14.
 - "McPHERSON'S RIDGE": FACTS_B 12.
+
+## Final scoring (main session, 2026-12-20)
+| round | critic | A | B |
+|---|---|---|---|
+| r1 | critic 1 | 6.5 | 7.0 |
+| r2 | critic 2 (fresh) | 6.8 | 7.4 |
+| r3 | critic 3 (fresh) | 7.0 | 7.5 |
+| final (r4 build) | critic 4 (fresh) | 7.5 | 6.5 |
+
+Max rounds reached; neither variant cleared 8.5. Critics contradicted each other between rounds (seal red vs blue; payoff label place vs result; arrow direction), so further passes were chasing taste. Decision: A = MAIN (best and rising score; critic 4 picks A), B = Test & Compare.
+OPEN (owner may want): A's blue blocks read as stickers at 168 px (2 critics) -> shrink to Grant scale with shadows; A's arrow from the seminary can read as an attack; B carries one line too many ("2 HOURS" + twist line).
