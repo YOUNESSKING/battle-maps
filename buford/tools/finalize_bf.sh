@@ -3,6 +3,7 @@
 # film mix (make_film_audio.py), mux -> build/buford.mp4 (1080p) + build/buford-720p.mp4. usage: bash tools/finalize_ls.sh [--preview-only]
 set -e; cd /home/user/battle-maps/buford
 for f in renders_full/*.mp4; do s=$(basename $f .mp4); mkdir -p scenes/$s/renders; ln -f $f scenes/$s/renders/$s.mp4; done
+ln -f renders_full/hook-a_open.mp4 scenes/hook-a/renders/hook-a.mp4; rm -rf scenes/hook-a_open/renders   # hook-a = the spliced opening
 VIDEO_ONLY=1 NAME=buford python3 tools/assemble_full.py
 TAIL=${TAIL:-16} python3 tools/make_music_bed.py > build/music_bed.log 2>&1
 python3 tools/make_film_audio.py build/film_audio.wav > build/film_audio.log 2>&1
