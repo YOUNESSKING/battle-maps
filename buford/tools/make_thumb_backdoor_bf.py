@@ -48,7 +48,7 @@ def grunge_arrow(im, pts, w0, w1, outline=False, cols=((214, 206, 190), (246, 24
     tex = Image.effect_noise(im.size, 60).convert("L").filter(ImageFilter.GaussianBlur(1.2)); tex = ImageOps.autocontrast(tex)
     col = Image.composite(Image.new("RGBA", im.size, cols[0] + (255,)), Image.new("RGBA", im.size, cols[1] + (255,)), tex.point(lambda v: 255 if v < 70 else 0))
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.paste(Image.new("RGBA", im.size, (0, 0, 0, 140)), (5, 8), m); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(6)))
-    if outline: im = im.copy(); im.paste(Image.new("RGBA", im.size, (30, 22, 16, 255)), (0, 0), m.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(0.8)))
+    if outline: im = im.copy(); im.paste(Image.new("RGBA", im.size, (30, 22, 16, 255)), (0, 0), m.filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.GaussianBlur(0.8)))   # r3: ~5 px dark outline
     out = im.copy(); out.paste(col, (0, 0), m.filter(ImageFilter.GaussianBlur(0.8))); return out
 
 def parchment(im, xy, lines, size=30):
@@ -109,7 +109,7 @@ for rk_, dy_ in ((0, 0), (1, 30)):   # back rank, front rank
         t_ = k_ / 6; (x_, y_), (x2_, y2_) = CREST(t_), CREST(t_ + 0.02)
         im = rowblocks(im, x_, y_ + dy_, x2_, y2_ + dy_, 1, BW, BH, BLUE_C, BLUE_OL, tick=False, jit=0.0, SHA=175)   # fixed-brief r2: drop shadows back
 for k_ in (1, 3, 5):   # crossed-sabre mark on 3 front-rank boxes
-    (x_, y_) = CREST(k_ / 6); im = sabre_mark(im, x_, y_ + 30, 10)
+    (x_, y_) = CREST(k_ / 6); im = sabre_mark(im, x_, y_ + 30, 13)   # r3: sabres ~1.3x
 def puff(im, cx, cy, r, a=190):
     """soft grey-white musket smoke: overlapping blurred circles, semi-transparent"""
     m = np.zeros((H, W), np.float32)
@@ -133,7 +133,7 @@ _hz = np.zeros((H, W), np.float32)
 for (cx_, cy_, rx_, ry_) in [(150, 40, 260, 50), (520, 20, 300, 42), (820, 50, 220, 40), (330, 95, 200, 26)]: cv2.ellipse(_hz, (cx_, cy_), (rx_, ry_), 0, 0, 360, 1, -1)
 _hz = cv2.GaussianBlur(_hz, (0, 0), 28); _hl = np.zeros((H, W, 4), np.uint8); _hl[..., 0], _hl[..., 1], _hl[..., 2] = 118, 110, 104; _hl[..., 3] = (np.clip(_hz, 0, 1) * 165).astype(np.uint8); im = Image.alpha_composite(im, Image.fromarray(_hl))
 # ---------- ONE short grungy sweep: from the seminary cupola out to the ridge, ending just IN FRONT of the blue line (Buford went forward to hold the ground) ----------
-im = grunge_arrow(im, [(262, 368), (340, 362), (410, 360), (462, 318)], 18, 33, outline=True, cols=((160, 26, 24), (214, 44, 38)))   # fixed-brief r2: thin red grunge sweep = Heth pressing EAST onto the blue line, head stops just short of the boxes
+im = grunge_arrow(im, [(318, 352), (372, 350), (418, 346), (462, 316)], 18, 33, outline=True, cols=((160, 26, 24), (214, 44, 38)))   # fixed-brief r3: starts at the FRONT edge of the red mass; r2: thin red grunge sweep = Heth pressing EAST onto the blue line, head stops just short of the boxes
 # ---------- torn parchment tags ----------
 im = parchment(im, (440, 164), ["2,700 ON FOOT"], 28); im = parchment(im, (40, 372), ["7,000 INFANTRY"], 28)   # fixed-brief r1: 7,000 tag ON the red blocks
 # ---------- big sepia portrait right, on dark ----------

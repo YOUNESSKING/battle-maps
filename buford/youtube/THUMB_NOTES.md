@@ -124,3 +124,16 @@ Notes and open points:
 | C | 7.1 | 7.3 | **Force ratio:** flipped. Now 9 red boxes (44x27) in 3 ranks of 3, stacked back along the Pike, against 4 small blue boxes (32x19) in one line on McPherson's Ridge. The red line's arrowhead ends at the rear red rank, and the clash glow stays between red and blue. **Map:** ~25 % brighter again (1.35 -> 1.68), lighter vignette, softer ridge shadows (they read as dark pillars once brighter). **Caption:** HE DISMOUNTED. ~1.27x (104 -> 132 px); the strip's right end now overlaps the disc edge a little. 2,700 CAVALRY is smaller (82 px, 0.62x of line 2) and stays line 1. The blue disc with gold rim and the real Brady photo are kept. |
 Pre-round images kept as `thumb_A_r6.jpg`, `thumb_B_r6.jpg` and `thumb_C_r2.jpg`. Sheet rebuilt.
 **FACT_NOTES row to add:** "HELD 2 HOURS" (FACTS_B 19-20).
+
+## Fixed-brief round 3: final scores and the last A tweak (2026-12-21)
+| variant | critic 1 | critic 2 | role |
+|---|---|---|---|
+| A (Back Door) | 8.2 | 8.1 | **MAIN** |
+| B (Grand Maneuver) | 7.8 | 7.4 | Test & Compare |
+| C (Margins merge) | 7.5 | 7.6 | Test & Compare |
+**Decision: A = MAIN, B and C = Test & Compare.**
+Last tweak, A only (both critics agreed; pre-tweak copy `thumb_A_r7.jpg`):
+- The red sweep's dark outline is ~5 px (MaxFilter 7 -> 11).
+- The sweep starts at the FRONT (top) edge of the red mass with a clear gap, so it no longer overlaps the red boxes. It reads apart from them at 168x94.
+- The crossed sabres on the blue boxes are ~1.3x (r 10 -> 13).
+Nothing else changed. Sheet rebuilt.
