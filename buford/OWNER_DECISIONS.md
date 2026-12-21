@@ -77,3 +77,10 @@ Each decision: what, why. The owner pre-approved everything; these are logged so
     Declined: ledger rows / THE ARMIES / pocket-watch sub-lines 1.5x (locked HUD styling); Herbst Woods + Seminary overlays (new art; basemap not re-baked);
     gold-title plaque (harmless, our choice); m3f evening boxes NE of town (mid-fall-back at 676 s); promise at 16 s / hook-end silence / tail length (voice +
     audio timing, not scene work); dive white frame (locked v6 block).
+
+19. **Full build r2 (2026-12-21).** 18 scenes re-rendered locally with the round-1 fixes, opening re-spliced (one-frame plate swap), film rebuilt:
+    13:10.6, -14.1 LUFS, true peak -2.1 dBTP (4x-oversampled limiter after the mix). SOUND LOCK OK; LOOK LOCK OK; drift_full_r2 matches r22.
+    Gate: 13 dark frames = method-card panels (checked by eye, known false positive); flash sync 226/236, the misses are the one-frame-early m1d/m3e
+    volleys (sound now shifted 1 frame earlier to meet them) and the m3f volley whose first shots fire under the bottom edge of the dispatch card.
+    Fix: the 1-frame SFX shift pushed a t=0 cue negative and crashed the mix; cue times are now clamped at 0 (`make_film_audio.py`).
+    Critic round 2 launched (A look/realism vs r22, B stakes/story/sync/sound/readability).
