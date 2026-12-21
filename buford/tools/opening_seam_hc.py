@@ -36,9 +36,28 @@ if bad(fits[F1]):   # bf (Buford r1): the last fit was never checked; a bad F1 p
     fits[F1] = fits[good[0]] if good else np.eye(2, 3, dtype=np.float32); print("bf: fit", F1, "rejected, using", good[0] if good else "identity")
 for f in range(F1 - 1, FIT0 - 1, -1):
     if bad(fits[f]): print("hc: fit", f, "rejected, using", f + 1); fits[f] = fits[f + 1]
+# bf full r2 (critic A #1): even with the plate cut, the 3D and 2D maps sit ~5-12 px apart around the town (a perspective difference the
+# affine fit cannot take: 'Gettysburg', the town and the roads doubled through the SW+1.4..+1.63 crossfade). BF_FLOW_ALIGN (default on): one
+# smooth optical-flow field (DIS, median of the crossfade frames, confidence-weighted on the scene's edges, limited to the town / label / road
+# region in the lower right, |v| <= 14 px) bends the dive onto the 2D map, eased in over SW+0.8..+1.4, so the crossfade dissolves aligned art.
+FL = None
+if os.environ.get("BF_FLOW_ALIGN", "1") == "1":
+    gh = lambda im: cv2.cvtColor(cv2.resize(im, (960, 540), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+    wd = lambda f: cv2.warpAffine(dive(f), fits[max(f, FIT0)], (1920, 1080), flags=cv2.INTER_LANCZOS4 | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT)
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); fl = [dis.calc(gh(scene(f)), gh(wd(f)), None) for f in range(250 + SH, F1 + 1)]
+    Fm = np.median(np.stack(fl), 0); s2 = gh(scene(254 + SH)).astype(np.float32)
+    wt = np.clip(cv2.GaussianBlur(np.hypot(cv2.Sobel(s2, cv2.CV_32F, 1, 0), cv2.Sobel(s2, cv2.CV_32F, 0, 1)), (0, 0), 2) / 40, 0, 1) * (np.hypot(Fm[..., 0], Fm[..., 1]) < 12)
+    RG = np.zeros((540, 960), np.float32); RG[200:540, 420:960] = 1; RG = cv2.GaussianBlur(RG, (0, 0), 40); wt = wt * RG
+    bw = cv2.GaussianBlur(wt, (0, 0), 15); Fs = np.dstack([cv2.GaussianBlur(Fm[..., k] * wt, (0, 0), 15) / (bw + 1e-3) for k in range(2)])
+    Fs = Fs * (np.clip(bw * 20, 0, 1) * RG)[..., None]; mg = np.hypot(Fs[..., 0], Fs[..., 1]); Fs = Fs * np.minimum(1, 7 / (mg + 1e-6))[..., None]   # 7 half-res px = 14 px
+    FL = cv2.resize(Fs, (1920, 1080)).astype(np.float32) * 2; YY, XX = np.mgrid[0:1080, 0:1920].astype(np.float32)
+    print("bf: flow align on, |v| p99 %.1f px" % np.percentile(np.hypot(FL[..., 0], FL[..., 1]), 99))
 for f in range(F0, F1 + 1):
     t = f / 30; d = dive(f); M = fits[max(f, FIT0)]; w = ss(7.0 + DT, 8.4 + DT, t); Mw = (1 - w) * np.eye(2, 3, dtype=np.float32) + w * M
-    out = cv2.warpAffine(d, Mw, (1920, 1080), flags=cv2.INTER_LANCZOS4 | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT).astype(float)
+    out = cv2.warpAffine(d, Mw, (1920, 1080), flags=cv2.INTER_LANCZOS4 | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT)
+    if FL is not None and (wf := ss(7.8 + DT, 8.4 + DT, t)) > 0:
+        out = cv2.remap(out, XX + wf * FL[..., 0], YY + wf * FL[..., 1], cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
+    out = out.astype(float)
     r = scene(f) if f >= 240 + SH else None
     if r is not None:   # the scene's plate dissolves in (r22: over SW+1.0..+1.3)
         # bf full r1 (critic A #1): the tracked dive plate and the 2D plate share the box but not the text position ('1863' doubled ~20 px for

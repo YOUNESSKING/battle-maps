@@ -61,7 +61,8 @@ const VFRONT = (boxes, foe, t0, o = {}) => { const s = 1.9, m = boxes.length, c 
   let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
   const n = Math.max(10, Math.min(30, Math.round(28 * L * s / 300))), span = o.span ?? Math.max(0.2, n / 70); const { span: _sp, ...oo } = o;
   BW.musketVolley(pts, t0, span, n, { ...oo, aim: (x, y) => [x + d[0] * 60, y + d[1] * 60] }); };
-const CAM_K = [[0, 800, 520, 1.8], [2.9, 885, 585, 1.95, "sine.inOut"], [T_WROTE + 0.3, 890, 590, 1.95, "sine.inOut"], [T_REY + 0.6, 880, 640, 1.78, "power2.inOut"],
+// full r2 (critic B nice): framed ~70 map px higher (top of Heth's line ~60 px lower on screen) through the Seminary / Hill beat so the top edge no longer cuts the red line (637 s)
+const CAM_K = [[0, 800, 520, 1.8], [2.9, 885, 525, 1.95, "sine.inOut"], [T_WROTE + 0.3, 890, 520, 1.95, "sine.inOut"], [T_REY + 0.6, 880, 615, 1.78, "power2.inOut"],
   [T_CHOSE + 0.8, 875, 620, 1.8, "sine.inOut"], [T_CAME + 0.8, 855, 545, 1.9, "power2.inOut"], [T_HOUR + 0.3, 852, 545, 1.9, "sine.inOut"], [END, 850, 545, 1.85, "sine.inOut"]];
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.dateNow("1 JULY 1863");
@@ -70,7 +71,8 @@ BW.dateNow("1 JULY 1863");
 BW.time(T_TEN + 0.1, { hands: "10:10", header: "1 JULY 1863" }); SFX("tick", T_TEN + 0.2);
 const ARMIES = [{ name: "Union", sub: "Buford's division", color: "#2c57b7" }, { name: "Confederates", sub: "Heth's division", color: "#bc2528" }];
 BW.legend(0, T_POS - 0.2, ARMIES); NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
-BW.legend(T_PAID + 0.4, END + 1, [{ name: "Union", sub: "Buford + Reynolds's corps", color: "#2c57b7" }, { name: "Confederates", sub: "Heth's division", color: "#bc2528" }]);
+// full r2 (critic A nice 3): the key named Reynolds's corps ~7 s before its boxes (T_REY + 0.5): now it comes in with them
+BW.legend(T_REY + 0.9, END + 1, [{ name: "Union", sub: "Buford + Reynolds's corps", color: "#2c57b7" }, { name: "Confederates", sub: "Heth's division", color: "#bc2528" }]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // frame 0 = m3g's end
 const HERR = [[701, 325], [707, 385], [713, 443], [706, 490], [699, 528], [695, 553], [680, 605], [660, 659]];

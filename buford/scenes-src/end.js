@@ -34,7 +34,8 @@ const BUF = BANNER("buford", "John Buford", "us", "m3", 0, { side: "east" });
 const RL = { r1: [704, 352], r2: [712, 440], r3: [702, 530], r4: [682, 612] };
 Object.entries(RL).forEach(([id, p], i) => { UNIT(id, "british", [p[0] - 20, p[1]], "infantry", { ech: "X" }); B.move(id, 0.3 + 0.1 * i, 3.0, p[0], p[1]); });
 // full r1 (critic B nice): the key must be gone for the end screen (CLAUDE.md side-key rule: hidden on the end screen): out 0.6 s before the cut
-if (END - 0.6 - (T_CLEAN + 0.3) > 1.5) BW.legend(T_CLEAN + 0.3, END - 0.6, [{ name: "Union", sub: "Buford's division", color: "#2c57b7" }, { name: "Confederates", sub: "Heth's division", color: "#bc2528" }]);
+// full r2 (critic B nice): the r2 film still showed the key (half faded) on the end-screen tail: out 2 s before the cut, gone by END - 1.5
+if (END - 2.0 - (T_CLEAN + 0.3) > 1.5) BW.legend(T_CLEAN + 0.3, END - 2.0, [{ name: "Union", sub: "Buford's division", color: "#2c57b7" }, { name: "Confederates", sub: "Heth's division", color: "#bc2528" }]);
 // "Three moves": the method card; rows on "counted" / "crossed" / "traded" (unlit numbered slots until each row's words)
 GG.METHOD = ["COUNT, DON'T GUESS", "HIT THEM IN CAMP", "TRADE GROUND FOR TIME"]; GG.METHOD_TITLE = "THE BUFORD METHOD";
 { const MC = GG.method(3, T_THREE0 + 0.1, T_Q - 0.1, [T_COUNT - 0.05, T_CROSS - 0.05, T_TRADE - 0.05]); const IN = MC.querySelector(".inner"); IN.style.background = "rgba(18,16,12,0.97)"; IN.style.position = "relative"; MC.style.top = "210px";

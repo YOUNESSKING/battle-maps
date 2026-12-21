@@ -24,6 +24,8 @@ const FR = (t) => Math.round(t * 30) / 30;
 // full r1 (critic B #2): V1 (11.02 = film 585.70) and V4 (20.58 = film 595.26) sat in 0.36 / 0.38 s TTS gaps and ran under "and the other three" /
 //   "and Heth had": V1 dropped (the carbines now open on their words, V2 "with breech-loading carbines"), V4 moved to the 0.80 s pause after "lines of
 //   battle." (film 599.16-599.96)
+// full r2 (critic B #1): V2 (15.58 = film 590.27) sat in a 0.35 s TTS gap and ran under "quick to reload": dropped (flash + shots); its hit on the
+//   red lead merges into V3 (the 0.8 s pause after "reload."). V2 kept only as the card's exit time.
 const V2 = FR(15.58), V3 = FR(16.78), V4 = FR(24.50);
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
@@ -107,10 +109,9 @@ Object.keys(HR).forEach((id, i) => { const p = HF[id], hid = "hh" + (i + 1);
 Object.keys(HR).forEach((id, i) => tl.fromTo(BLK(id), { scaleX: 1.3, scaleY: 0.72 }, { scaleX: 1.45, scaleY: 0.8, duration: 0.25, yoyo: true, repeat: 1, immediateRender: false }, T_CARB + 0.1 + i * 0.08));
 // carbine volleys along the whole blue front in the pauses; the red lead is hit (V1), the column shaken (V3 / V4)
 const HFP = Object.values(HF);
-VFRONT(HFP, [612, 500], V2, { seed: 302, shake: ["rc1", "rc2"] });
-BW.hit("rc1", V2 + 0.35, { from: HF.h2, at: RC1.rc1, loss: 0.06, marks: 2, until: END + 1 });
 VFRONT(HFP, [612, 500], V3, { seed: 303, shake: ["rc1", "rc2", "rc3"] });
-BW.hit("rc2", V3 + 0.35, { from: HF.h2, at: RC1.rc2, loss: 0.05, marks: 1, until: END + 1 });
+BW.hit("rc1", V3 + 0.35, { from: HF.h2, at: RC1.rc1, loss: 0.06, marks: 2, until: END + 1 });
+BW.hit("rc2", V3 + 0.5, { from: HF.h2, at: RC1.rc2, loss: 0.05, marks: 1, until: END + 1 });
 // "They put out a volume of fire far bigger than their numbers": the red column pulses (pinned under the fire)
 Object.keys(RC1).forEach((id, i) => PULSE(BLK(id), T_VOL + 0.3 + i * 0.08, 1.15));
 VFRONT(HFP, [612, 500], V4, { seed: 304, shake: ["rc1", "rc2", "rc3"] });

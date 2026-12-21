@@ -77,7 +77,7 @@ march("pt", [[476, 469], [516, 478], [556, 489], [596, 498], [636, 507], [675, 5
 PULSE(BLK("c1"), T_SEEN + 0.1, 1.2);
 march("pt", [[715, 531], [675, 518], [636, 507], [596, 498], [556, 489], [516, 478], [476, 469], [435, 460], [396, 450]], T_TURN + 0.15, 2.6, { trail: false, dustSize: 14, dustOp: 0.45 });
 tl.to(B.units.pt.el, { autoAlpha: 0, duration: 0.5 }, T_TURN + 2.6);
-// "Ten roads met in that town": ten ink spokes from the square, one by one (clockwise from the west); the baked seven + the live Mummasburg,
+// "Ten roads met at Gettysburg" (full r2 re-voice; was "in that town"): ten ink spokes from the square, one by one (clockwise from the west); the baked seven + the live Mummasburg,
 //   Carlisle and Fairfield roads
 const SP = {
   chamb: CH.slice(-10).reverse(),

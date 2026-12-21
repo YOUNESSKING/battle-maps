@@ -14,87 +14,105 @@
    "move": "in",
    "focus": [
     0.5,
-    0.35
+    0.32
+   ],
+   "start": [
+    0.5,
+    0.34
    ],
    "depth": true,
    "frame": true,
    "label": "JOHN BUFORD \u00b7 PHOTOGRAPH, BRADY STUDIO",
-   "dur": 5.6,
-   "start": [
-    0.5,
-    0.34
-   ]
+   "dur": 5.6
   },
   {
    "photo": "assets/media/arch_buford.jpg",
-   "move": "out",
-   "focus": [
+   "move": "in",
+   "zoom": [
+    1.35,
+    1.55
+   ],
+   "start": [
     0.5,
-    0.35
+    0.335
+   ],
+   "focus": [
+    0.49,
+    0.325
    ],
    "depth": true,
    "frame": true,
-   "dur": 6.1,
-   "start": [
-    0.5,
-    0.34
-   ]
+   "dur": 5.3,
+   "_note": "bf full r2 (critic A #2): punch-in, then a slow push to the eyes (was a 6.1 s pull-out that read static); the cut to Heth lands on 'Henry' (97.52)"
   },
   {
    "photo": "assets/media/heth_src.jpg",
    "move": "in",
    "focus": [
+    0.48,
+    0.28
+   ],
+   "start": [
     0.5,
-    0.3
+    0.26
    ],
    "depth": true,
    "frame": true,
    "label": "HENRY HETH \u00b7 PHOTOGRAPH",
-   "dur": 3.6
-  },
-  {
-   "photo": "assets/media/arch_pope.jpg",
-   "move": "in",
-   "focus": [
-    0.5,
-    0.22
-   ],
-   "start": [
-    0.5,
-    0.27
-   ],
-   "trim": 0.05,
-   "depth": true,
-   "frame": true,
-   "label": "JOHN POPE \u00b7 PHOTOGRAPH, BRADY STUDIO",
-   "dur": 7.4
-  },
-  {
-   "photo": "assets/media/arch_pope_retreat.jpg",
-   "move": "right",
-   "focus": [
-    0.5,
-    0.45
-   ],
-   "depth": true,
-   "frame": true,
-   "label": "POPE'S ARMY \u00b7 SKETCHED BY A. WAUD, 1862",
-   "dur": 4.6
+   "dur": 4.2,
+   "_note": "bf full r2 (critic A #2): opens on his eyes (was the centre = the moustache)"
   },
   {
    "photo": "assets/media/arch_pope_retreat.jpg",
    "move": "in",
-   "focus": [
-    0.62,
-    0.5
+   "zoom": [
+    1.0,
+    1.38
    ],
    "start": [
     0.45,
     0.5
    ],
+   "focus": [
+    0.4,
+    0.52
+   ],
    "depth": true,
    "frame": true,
-   "dur": 4.49
+   "label": "SECOND MANASSAS, 30 AUGUST 1862 \u00b7 SKETCHED BY A. WAUD",
+   "dur": 4.6,
+   "_note": "bf full r2: the war sketch now plays on 'The war split his own family...' (Pope's portrait sat there 12 s before his name and could read as the half-brother); push onto the officer and the smoke"
+  },
+  {
+   "photo": "assets/media/arch_pope_retreat.jpg",
+   "move": "right",
+   "zoom": 1.38,
+   "focus": [
+    0.5,
+    0.42
+   ],
+   "depth": true,
+   "frame": true,
+   "dur": 5.6,
+   "_note": "second move: a pan right across the burning line"
+  },
+  {
+   "photo": "assets/media/arch_pope.jpg",
+   "move": "in",
+   "focus": [
+    0.48,
+    0.24
+   ],
+   "start": [
+    0.5,
+    0.3
+   ],
+   "trim": 0.05,
+   "depth": true,
+   "frame": true,
+   "label": "JOHN POPE \u00b7 PHOTOGRAPH, BRADY STUDIO",
+   "label_at": 2.1,
+   "_note": "bf full r2: on 'an old friend from the regular army, John Pope'; the label waits for his name (114.22)"
   }
  ]
 }
