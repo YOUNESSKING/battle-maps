@@ -3,7 +3,8 @@
 Finished 2026-12-21 (brief: `research/START_BATTLE_28_BUFORD.md`; every decision in `OWNER_DECISIONS.md`). Style W borrow look lock v2
 (r22), voice A, 13:10 (774.6 s narration + 16 s clean end-screen tail), 1080p30, -14.2 LUFS, TP -2.5 dBTP.
 
-**Gofile:** GOFILE_LINK
+**Gofile:** https://gofile.io/d/eCpQuI4w (buford.mp4 1080p 721 MB md5 cd89b24cf8fa36422de857708bbb223c; buford-720p.mp4 md5
+5d7d2a2c6b9e0e9b4bd7a95bfa8eef3e; Buford-publishing-guide.pdf; Buford-thumb_A_MAIN.jpg, _B, _C; Buford-md5.txt).
 
 ## Moves
 1. THE WARNING: Second Manassas, 29-30 Aug 1862. Buford counts Longstreet's column at Gainesville ("seventeen regiments, one battery, five

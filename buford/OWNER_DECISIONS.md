@@ -123,3 +123,7 @@ Each decision: what, why. The owner pre-approved everything; these are logged so
     m1c re-rendered, final finalize + limiter + 720p (`tools/queue_r5.sh`).
     Declined: gold ring over "urg" at 8.1-8.5 s (hook-c re-render for a nice-to-have); THE ARMIES on the clean end map 771-773 s (by design: the key
     is shown only on the clean map after the cards and leaves 2 s before the cut); promise at 16.06 s (1 s late, re-voice of the hook).
+
+22. **Final build + delivery.** m1c re-rendered with the r3 fixes (road clear of the portrait, courier greys without a black frame; checked by eye);
+    final 13:10.6, -14.2 LUFS, TP -2.5 dBTP, SOUND LOCK OK. Gofile https://gofile.io/d/eCpQuI4w (every md5 verified against the server).
+    Chapters / film_length / PDF unchanged (length identical to r2/r3).
