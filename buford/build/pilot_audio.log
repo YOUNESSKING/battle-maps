@@ -1,0 +1,37 @@
+cannon impact -29.4 dB, raw volley -23.3 dB -> musket stem gain -2.1 dB
+SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHAKE, levels and music (see STYLE_LOCK.md)
+  stems (100 ms max RMS, pre-mix): voice -17.4 dB | cannon -120.0 dB | muskets -120.0 dB
+  stems (100 ms max RMS): voice -17.4 | cannon -120.0 | muskets -120.0 dB
+hook-a              0.00-  12.47  kit cues   2  musket shots   0 in 0 ripples
+SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHAKE, levels and music (see STYLE_LOCK.md)
+  stems (100 ms max RMS, pre-mix): voice -16.1 dB | cannon -120.0 dB | muskets -23.5 dB
+  stems (100 ms max RMS): voice -16.1 | cannon -120.0 | muskets -17.1 dB
+  3D-film sound: ambience cand5 distant-warfare   -27 dB at 16.17 (film s)
+hook-c              9.47-  40.17  kit cues   7  musket shots  92 in 5 ripples
+SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHAKE, levels and music (see STYLE_LOCK.md)
+  stems (100 ms max RMS, pre-mix): voice -17.8 dB | cannon -120.0 dB | muskets -120.0 dB
+  stems (100 ms max RMS): voice -17.6 | cannon -120.0 | muskets -120.0 dB
+hook-d             37.17-  61.06  kit cues   5  musket shots   0 in 0 ripples
+SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHAKE, levels and music (see STYLE_LOCK.md)
+  stems (100 ms max RMS, pre-mix): voice -18.2 dB | cannon -120.0 dB | muskets -23.9 dB
+  stems (100 ms max RMS): voice -18.2 | cannon -120.0 | muskets -19.2 dB
+  3D-film sound: ambience cand5 distant-warfare   -27 dB at 79.16 (film s)
+hook-b             58.06-  87.76  kit cues  13  musket shots  22 in 1 ripples
+  loudness pass: gain +8.00 dB -> -14.20 LUFS
+  loudness pass: gain +8.20 dB -> -14.00 LUFS
+wrote build/pilot_audio1.wav 84.76 s
+cannon impact -29.4 dB, raw volley -23.3 dB -> musket stem gain -2.1 dB
+SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHAKE, levels and music (see STYLE_LOCK.md)
+cannon impact -29.4 dB, raw volley -23.3 dB -> musket stem gain -2.1 dB
+SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHAKE, levels and music (see STYLE_LOCK.md)
+  stems (100 ms max RMS, pre-mix): voice -18.0 dB | cannon -20.0 dB | muskets -120.0 dB
+  stems (100 ms max RMS): voice -17.6 | cannon -6.8 | muskets -120.0 dB
+  dropped kit gun cues: [('fire', 609.82), ('impact', 610.32)]
+  3D-film sound: gun cand1_hit                    +2 dB at 609.82 (film s)
+  3D-film sound: boom cand2_hit (impact)          -8 dB at 610.32 (film s)
+  3D-film sound: ambience cand5 distant-warfare   -27 dB at 608.82 (film s)
+m3g               599.92- 623.87  kit cues   0  musket shots   0 in 0 ripples
+  loudness pass: gain +5.90 dB -> -15.60 LUFS
+  loudness pass: gain +7.50 dB -> -14.30 LUFS
+  loudness pass: gain +7.80 dB -> -14.10 LUFS
+wrote build/pilot_audio2.wav 20.95 s
