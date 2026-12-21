@@ -82,3 +82,23 @@ FACT_NOTES rows still to add:
 
 Max rounds reached; neither variant cleared 8.5. Critics contradicted each other between rounds (seal red vs blue; payoff label place vs result; arrow direction), so further passes were chasing taste. Decision: A = MAIN (best and rising score; critic 4 picks A), B = Test & Compare.
 OPEN (owner may want): A's blue blocks read as stickers at 168 px (2 critics) -> shrink to Grant scale with shadows; A's arrow from the seminary can read as an attack; B carries one line too many ("2 HOURS" + twist line).
+
+## Variant C: "Margins merge" (2026-12-21, test variant; research/study/11_competitors_next_commander_2026-12-19.md section 6)
+File: `youtube/thumb_C.jpg` (1280x720, ~0.20 MB). Code (from `buford/`): `tools/make_thumb_c_bf.py` (adapted from `make_thumb_backdoor_bf.py`: the brush band is swapped for the strip caption, and the circle is added). Sheet: `tools/make_thumb_sheet_bf.py` now shows A, B and C at full size, plus the 168x94 feed strip and the 360x202 row -> `youtube/thumb_sheet.jpg`.
+Caption: **2,700 CAVALRY** / HE **DISMOUNTED.** (red word) / GETTYSBURG · 1 JULY 1863. It keeps the shared word HE DISMOUNTED. It does not say "HELD GETTYSBURG", because the town fell that afternoon.
+### Sources (no AI images in C)
+- **Background:** our own painted basemap `assets/gettys_m.jpg` (Style W bake, terrain = Mapzen/AWS open data). The crop runs from Marsh Creek east to the town, with the town at the left edge of the circle. Code grades it to night (desaturated, cool, vignette, grain) and draws faint relief light/shadow along Herr, McPherson and Seminary ridges. The roads converging on the town are drawn as pale lines from the OSM-derived `kit/data/places.py` LINES_BF lines; the eastern road stubs are schematic. The baked "Gettysburg" label stays.
+- **Portrait:** the real Brady photo `assets/media/arch_buford.jpg` (LoC Brady-Handy collection, LC-BH82-4456, public domain). Cut with `tools/cut_buford_bf.py` (rembg isnet) -> `youtube/thumb/buford_photo_cut.png`. Dust specks are inpainted. Shown in black-and-white with a light sepia tone, on a solid red circle, with the head breaking out of the top. Hair-to-chin = ~289 px = 40 % of the frame height. Not flipped.
+- **Drawn in code:** the red route line (hand wobble, glow, glowing dot), 5 flat blue unit boxes with soft shadows, the circle and all type. Fonts: Anton (caption).
+### What it shows
+ONE red line comes in along the Chambersburg Pike from the west edge (Heth from Cashtown) and passes Herr Ridge. Its glowing head stops AT the blue box that sits on the Pike, in a short line of 5 boxes on McPherson's Ridge (Buford's dismounted line, N of and across the Pike). It reads "came down this road, was stopped here". The arrowless head is deliberate, so it does not read as Union movement or an open attack.
+### Checks
+- **Spelling:** 2,700 CAVALRY / HE DISMOUNTED. / GETTYSBURG · 1 JULY 1863.
+- **Claims:** 2,700 cavalry = FACTS_B 9. Dismounted = FACTS_B 11. 1 July 1863 = the battle date.
+- **Insignia:** the photo's own brigadier-general shoulder strap is visible on the far shoulder; it is correct for the sitter. No flags or other insignia.
+- **Feed size (168x94):** the two caption lines and the face on the red circle read. The red line and blue boxes are visible but small. Line 3 is not readable at 168 px, as in the recipe.
+### Weak points
+- The night map is mostly empty dark ground. It reads as "a map", but not obviously as Gettysburg at feed size. The town sits under the circle's left edge and the caption covers the lower ground.
+- The red line looks more like a neon/laser line than a marker stroke.
+- The blue line is small, about 5 px wide at 168 px.
+- Critic rounds were NOT run in this pass; the 0c rule asks for 2 harsh critics before the owner sees it.
