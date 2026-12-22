@@ -5,6 +5,7 @@ Finished 2026-12-19 (brief: `research/START_BATTLE_26_HANCOCK.md`; every decisio
 
 **Gofile:** https://gofile.io/d/QDtDW5jl (hancock.mp4 1080p 784 MB md5 a473789d4ab908c8974b73ae5711c5d0; hancock-720p.mp4 md5
 4ef673a566eea5c0cccd0d5fe2a304fc; Hancock-publishing-guide.pdf; Hancock-thumb_A.jpg; Hancock-thumb_B.jpg).
+Fresh Gofile 2026-12-22: https://gofile.io/d/zNQYkJ3V
 
 ## Moves
 1. THE DAM: Williamsburg, 5 May 1862. Hancock crosses a narrow dam on the far end of the line and takes an unguarded redoubt (Custer rides
