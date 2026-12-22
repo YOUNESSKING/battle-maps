@@ -35,6 +35,7 @@ Packaging `youtube/`: title A "George Washington's Top 3 Legendary Tactical Move
 - Background jobs must be detached (`setsid nohup`), or a finished shell kills them mid-run.
 
 ## Delivery v2 (2026-11-26, matches the approved tests v8 / v6 / v14)
+Fresh Gofile 2026-12-22: **https://gofile.io/d/YO7n8hwA** (same 5 files, md5 verified against the server)
 Gofile: **https://gofile.io/d/VpYEs4T6** (md5 checked against the server on upload)
 - `Washington-Top3-v2-1080p.mp4` master 1920x1080, 12:53, -14.0 LUFS, md5 c757734de8e8b32ee2c5ed2624ce9f8b
 - `Washington-Top3-v2-720p-preview.mp4` md5 c6c165ad343ebeaac4bdc5584be419d4
