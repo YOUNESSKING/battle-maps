@@ -177,3 +177,30 @@ Picked from the table by gap, then filtered for fit and risk. Crazy Horse (gap 1
 - **The F2 title shape is a risk of its own.** All three of our past off-format titles flopped (Yorktown 640, Vicksburg 1.5k, New Orleans 1.2k; study 11 section 1). The owner chose to alternate formats anyway, and three of these five picks use the In The Margins question title. Test each with a format-style B title in Test & Compare, and log the result.
 - Quanah Parker's demand was re-measured with a name search after the first draft. The Comanche-survival films (515k) were dropped from his D because they are not about him.
 - Raw log of every call: scratch file only (not committed).
+
+---
+
+## Decision log (owner 2026-12-22): next battle after Buford
+
+- **Order so far:** Buford #28 (Top 3) shipped on 2026-12-21. Under the FORMAT DIVERSITY rule, the next film is an **In The Margins-format** film.
+- **Aftermath candidates after the 3 critics:**
+  - Hessians: broken (critic 1), and our title was already taken on 15 Dec.
+  - Pickett's Charge survivors: weak demand (critic 1); it would be our 6th film to touch Gettysburg (critic 2).
+  - Quanah Parker: packaging 3/10 (critic 3), and a 159k life film already exists.
+- **Pick: Battle 29 = "Geronimo was never caught: so why did he die a prisoner?"**
+  - Format: In The Margins, the 1886 hunt + the 23 prisoner years.
+  - Why:
+    - Critic 1 confirmed Geronimo's demand: the evasion films got 207k, 89k and 51k. "geronimo apache" ~7.0k searches/mo, +92.5% (vidIQ, 22 Dec).
+    - Critic 2's deal-breaker applied only to the Top-3 framing ("legendary tactical moves" over raids). The aftermath format removes it.
+    - Critic 3 ranked Geronimo's packaging 2nd (7/10).
+  - Real photographs exist (C. S. Fly 1886, Wittick 1887, Rinehart 1898, Curtis 1905).
+- **Competition checked 22 Dec (honest):**
+  - At least 5 long films since Sep 2026 already tell the prisoner years: True Old West 36 min, 1.6k views; High Plains Record "What Really Happened to Him After the Apache Wars", 34 min, 13 Dec, 40 views; History By Pookie 48 min, 9 views; Echoes of Lore; Young Historians (Dahteste).
+  - All of them are on tiny channels and none got traction. So our angle is NOT empty: it is crowded with small clones and has no winner.
+  - Our edge must come from:
+    - the hunt shown as real map action (the locked look, the cloud dive);
+    - a sharper contradiction title;
+    - the In The Margins merge thumbnail with a real Fly/Wittick photograph.
+- **Risks:**
+  - The Indian Wars are untested on our channel until Little Bighorn #27's days 1-3 (publishing 23 Dec). If it flops, bank Geronimo and publish a Revolution / Civil War film first.
+  - Do not reuse the worn "5,000 soldiers couldn't catch him" hook as the title; that number appears in 8+ titles.
