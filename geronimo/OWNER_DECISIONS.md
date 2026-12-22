@@ -34,3 +34,9 @@ Each decision: what, why. The owner pre-approved everything; logged so the owner
 7. **US flag = 38 stars** (1877-1890, rows 8-7-8-7-8), drawn from the 37-star asset: `assets/media/us38_flag.png` = `us_flag_13star.png`.
 8. **Pronunciation (PHON):** Geronimo, Chiricahua, Goyahkla, Bedonkohe, Gila, Janos, Sonora, Naiche, Cochise, Tribolet, Huachuca, Sierra Madre,
    Yaqui, Fronteras, Bavispe, Kayitah, Martine, Daklugie, Betzinez, Chatto, Quanah, Oglala, Peloncillo, She-gha, Haozous, Cañón de los Embudos.
+9. **Titles (vidIQ, 2026-12-22):** A MAIN "Geronimo Was Never Caught — So Why Did He Die a Prisoner?" **95** (the brief's lead; it matches the
+   thumbnail caption NEVER CAUGHT / DIED A PRISONER); B "The Army Couldn't Catch Geronimo — What Happened to Him Next?" **98** (highest: the
+   recommended Test & Compare title); C "Geronimo Surrendered on a Promise — Was It Kept?" **93**. No "5,000 soldiers" title.
+10. **Maps** (map agent, Opus; `build/maps_proof.jpg`): all six fit the six slots (sill kept). skel closeBox in border [1322.12, 534.62, 360, 202.5].
+    Coordinates corrected from the brief: Geronimo's grave 34.6968,-98.3704; San Carlos = the old agency site 33.18,-110.50; surrender site =
+    the registered landmark 31.5997,-109.0733. LOW accuracy: Embudos (~8 km), Gatewood's meeting place, the Fort Sill villages.
