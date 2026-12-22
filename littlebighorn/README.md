@@ -5,6 +5,8 @@ Our first **In The Margins-format** film (owner 2026-12-19; brief `research/STAR
 as the open loop. Style W borrow look lock v2 (r22), voice A, **28:05** (27:49 narration + 16 s clean end-screen tail), 1080p30,
 -14.1 LUFS, true peak -2.0 dBTP.
 
+**Fresh Gofile 2026-12-22:** https://gofile.io/d/1rObqTZY (all 5 files re-uploaded, md5 verified; master md5 3c2f4844c146d402be4b4239fa753dde).
+
 **Gofile:** https://gofile.io/d/cp7GMPFw (1080p md5 3c2f4844c146d402be4b4239fa753dde; 720p md5 f8586961710eec21352ec5dd5809dacc) (littlebighorn.mp4 1080p, littlebighorn-720p.mp4, LittleBighorn-publishing-guide.pdf, LittleBighorn-thumb_A.jpg,
 LittleBighorn-thumb_B.jpg).
 
