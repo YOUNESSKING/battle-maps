@@ -40,3 +40,19 @@ Each decision: what, why. The owner pre-approved everything; logged so the owner
 10. **Maps** (map agent, Opus; `build/maps_proof.jpg`): all six fit the six slots (sill kept). skel closeBox in border [1322.12, 534.62, 360, 202.5].
     Coordinates corrected from the brief: Geronimo's grave 34.6968,-98.3704; San Carlos = the old agency site 33.18,-110.50; surrender site =
     the registered landmark 31.5997,-109.0733. LOW accuracy: Embudos (~8 km), Gatewood's meeting place, the Fort Sill villages.
+11. **Scenes:** 33 map scenes by 5 Opus scene agents (A opening c1/c2/c3/c5 + the dive json; B ch1-2; C ch3-5; D ch6-7; E ch8 + payoff), all
+    `--borrow`, LOOK LOCK OK + lint. Chiricahua = name tags only; US officers as banners (crook, miles, sheridan, gatewood; Lawton a tag: no usable
+    photo); Mexican troops = greyed blue-side boxes + tag + a third THE ARMIES row. Carbine fire only in c2 (the May 1886 fights). Dive
+    `dive/films/geronimo.json`: border -> skel, sw 9.1, landing 10.5 s in the pause after "about to fail", K 1.75, target = the surrender site.
+    Plaque months abbreviated (AUG. / SEPT. ...) because the full names overflow the locked plaque; days only when spoken.
+12. **Archive** (Opus agent): 12 archive paragraphs, ~60 shots, every shot on its spoken cue (word timestamps); 2 headline cards, 12 verbatim
+    quote cards, 3 dark cards (LOZEN "NO CONFIRMED PHOTOGRAPH OF HER IS KNOWN", NEVER PROVED for the skull story, "GERONIMO!"); 3 inserts
+    (Lozen card, Geronimo with Barrett and Daklugie 1906, Naiche). The kneeling studio portrait is labelled 1886 (LoC credits A. F. Randall),
+    never Wittick/Fly. Paratroopers: LoC/OWI Fort Benning photos labelled 1942 (no 1940 photo). The grave: Highsmith 2020, labelled 2020.
+13. **Thumbnails** (3 critic rounds, same brief to both critics each round): A MAIN (Margins merge: cool painted border map, red route Sierra
+    Madre -> Skeleton Canyon -> TO FLORIDA, our unit blocks, the real A. F. Randall 1886 portrait hard-cut on an oxblood disc with a gold ring;
+    NEVER CAUGHT / DIED A PRISONER / WHAT HISTORY LEFT OUT · 1886–1909) **8.5/8.6** (critic 1) and **8.4/8.5** (critic 2); B Test & Compare
+    (navy Grand Maneuver: SURRENDER · SKELETON CANYON 1886 seal -> gold arc -> PRISONER OF WAR · FORT SILL 1909 seal, same words) **8.6/8.6** and
+    **8.7/8.6**. No must-fixes. Both critics: A stays MAIN, B is the Test & Compare default (the only navy tile among the competitors). Round fixes:
+    the untrue iron gate replaced by the 1909 POW seal (Fort Sill POWs lived in open villages); cluttered labels removed; hard cutout. Caption
+    line 3 and red PRISONER kept as the owner specified.
