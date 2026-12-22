@@ -35,7 +35,7 @@ ABOUT THE PICTURES
 Archive photographs and documents are public domain, from the Library of Congress, the National Archives (NARA), the Smithsonian Institution and other public collections, including C. S. Fly's photographs from the Cañón de los Embudos, March 1886, the only known photographs of Apaches still at war with the United States. No AI-generated images of real people are used. Maps and animations are original graphics made by this channel.
 
 MUSIC
-Music by Kevin MacLeod (incompetech.com): "Long Note One", "Wounded", "Long Note Two", "Anguish". Licensed under Creative Commons: By Attribution 4.0 License.
+Music by Kevin MacLeod: "Long Note One", "Wounded", "Long Note Two", "Anguish". Licensed under Creative Commons: By Attribution 4.0 License.
 
 AI DISCLOSURE
 The narration is AI-generated (synthetic voice). The maps are animated graphics. No AI-generated images of real people.
