@@ -3,6 +3,8 @@
 Finished 2026-12-10 (brief: `research/START_BATTLE_25_STUART.md`). Style W borrow look lock v2 (r22), voice A, 12:51 (12:35 narration + 16 s
 clean end-screen tail), 1080p30, -14.1 LUFS, TP -1.7 dBTP.
 
+Fresh Gofile 2026-12-22: https://gofile.io/d/6a7NJ4zX
+
 **Gofile:** https://gofile.io/d/X9UXrjrt (stuart.mp4 1080p 776 MB md5 2c9540fbda26213a4f0517c25a0a1943; stuart-720p.mp4 md5
 38af529c851469043be1d059d660bbbf; Stuart-publishing-guide.pdf; Stuart-thumb_A.jpg; Stuart-thumb_B.jpg).
 
