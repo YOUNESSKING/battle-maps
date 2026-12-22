@@ -16,3 +16,21 @@ Each decision: what, why. The owner pre-approved everything; logged so the owner
    promise is disputed (Miles never put "two years" in writing): the narration says what Geronimo said he was promised and what Miles wrote.
 4. **No cannon in this film:** no artillery was used in the 1886 hunt (Crook and Miles campaigned with cavalry, infantry and scouts). The pilot
    shows the dive + carbine/rifle volleys (engine smoke, auto-aim); the cannon golden frames are not applicable. Nothing invented.
+5. **Research:** two Sonnet agents -> `research/FACT_NOTES_part1.md` (A-G: background, the hunt, Gatewood, Skeleton Canyon, the paratroopers) and
+   `FACT_NOTES_part2.md` (H-P: Florida, Carlisle, Mount Vernon, Fort Sill, fairs/parade, death, release, skull legend, the promise). Key calls:
+   "about five thousand" = roughly ONE IN FIVE of the 26,049-man Army (not "a quarter"); the band = "fewer than forty, about half women and
+   children" (counts 34/37/38 disagree); NO Mexican troop number (3,000 vs 200); "two years" belongs to Crook's March terms, not Miles; Gatewood's
+   "families already in Florida" told as not yet true; never "captured" for 1886; John Clum's 1877 arrest told in ch1 ("the only time anyone is
+   known to have captured him") so the title holds; last words told only as Daklugie's later recollection; the skull story as a disputed claim
+   (the 1918 letter names Haffner, not Prescott Bush; the 2009 suit dismissed on legal grounds); Lozen's death "it is said".
+6. **Script v1.1** (~4,250 words, 8 chapters + payoff): THE LAST BREAKOUT, FIVE THOUSAND MEN, THE WALK IN, SKELETON CANYON, TWO FORTS IN FLORIDA,
+   CARLISLE AND MOUNT VERNON, THE MOST FAMOUS PRISONER IN AMERICA, STILL A PRISONER, THE PROMISE. Subscribe asks at the start of ch2 (~5 min) and
+   ch7 (~21 min). Stakes line: "In eighteen eighty-six, about five thousand American soldiers were hunting fewer than forty Chiricahua Apaches
+   along the Mexican border, and they were about to fail." Promise by ~12 s: "That army never caught Geronimo. And yet he died a prisoner of war,
+   more than twenty-two years later." FACTCHECK_A (Sonnet): 9 WRONG + 34 HEDGE, all applied (e.g. chairman = Jeff HAOZOUS, not Houser; march north
+   ~a week; Mexico's national agreement let US troops cross; the 260 released include people born captive; the kneeling portrait is a studio
+   picture, not Fly). Payoff extended with the Sept 2026 return of 55 acres at Cochise Stronghold, Arizona (tucson.com; Trust for Public Land).
+   The sign-off avoids In The Margins' own brand line; it points to our Little Bighorn film instead.
+7. **US flag = 38 stars** (1877-1890, rows 8-7-8-7-8), drawn from the 37-star asset: `assets/media/us38_flag.png` = `us_flag_13star.png`.
+8. **Pronunciation (PHON):** Geronimo, Chiricahua, Goyahkla, Bedonkohe, Gila, Janos, Sonora, Naiche, Cochise, Tribolet, Huachuca, Sierra Madre,
+   Yaqui, Fronteras, Bavispe, Kayitah, Martine, Daklugie, Betzinez, Chatto, Quanah, Oglala, Peloncillo, She-gha, Haozous, Cañón de los Embudos.
