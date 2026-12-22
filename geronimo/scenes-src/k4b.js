@@ -105,11 +105,11 @@ PULSE(BLK("mil"), 0.6, 1.25); SFX("tick", 0.6);
   tl.to(p, { opacity: 0.75, duration: 0.2 }, T_WASH + 0.05); tl.to(p, { attr: { "stroke-dashoffset": 0 }, duration: 1.4, ease: "none" }, T_WASH + 0.05); tl.to(p, { opacity: 0, duration: 0.8 }, T_GC + 0.4); }
 PLACE_LABEL("to Washington", [1900, 552], T_WASH + 0.8, { size: 30, dy: -46, hold: 3.0 });
 // "the President had been told it was an unconditional surrender": the wax seal (screen), alone
-SEALP("UNCONDITIONAL SURRENDER", "WHAT THE PRESIDENT WAS TOLD", T_UNC + 0.05, T_GC - 0.2, "left:0;right:0;top:300px;");
+SEALP("UNCONDITIONAL SURRENDER", "WHAT THE PRESIDENT WAS TOLD", T_UNC + 0.05, T_GC - 0.2, "left:860px;right:0;top:220px;");
 // "Grover Cleveland had written down what he really wanted": the light on Geronimo's box
 focus(RB.r1, 50, T_GC + 0.2, END + 1);
 // "I hope, he wrote, nothing will be done with Geronimo ...": the parchment note, each part on its words
 { const N = NOTE("PRESIDENT GROVER CLEVELAND", `<div class="a">&ldquo;I hope nothing will be done with Geronimo<br>which will prevent our treating him as a prisoner of war,</div><div class="b">if we cannot hang him,</div><div class="c">which I would much prefer.&rdquo;</div>`, T_HOPE + 0.05, END + 1, 690, 40);
-  PART(N, ".a", T_NOTH + 0.05); PART(N, ".b", T_IFNOT + 0.05); PART(N, ".c", T_PREF + 0.05); }
+  PART(N, ".a", T_HOPE + 0.15); PART(N, ".b", T_IFNOT + 0.05); PART(N, ".c", T_PREF + 0.05); }
 if (GD.var.audit) LABEL_AUDIT([2, 6, 10, 14, 18, 22, 26, 30, 33], { show: true });
 }

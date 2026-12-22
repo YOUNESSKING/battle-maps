@@ -189,15 +189,15 @@ march("r3", [[RP[2][0] + 30, RP[2][1] + 150], SH(RP, 124)[2]], T_OFFI + 0.4, 1.2
 march("r1", [[RP[2][0] + 40, RP[2][1] + 82], SH(RP, 62)[2]], T_OFFI + 0.5, 1.2, DUST);
 // "Some American officers, it was said, talked openly about killing Geronimo": Lawton's boxes pulse; GERONIMO tag on the lead red box
 LW.forEach((id, i) => PULSE(BLK(id), T_OFFI + 0.3 + i * 0.1, 1.15));
-TAGP("GERONIMO", RP[2], T_KILL + 0.05, T_KILL + 3.2);
+TAGP("GERONIMO", RP[2], T_KILL + 0.05, T_GWP + 0.2);
 // "and Gatewood stood in their path": his box moves into the gap between the columns; his banner
-march("gw", [SH(BP, 186)[2], [RP[2][0] - 65, RP[2][1] + 40]], T_GWP - 0.2, 1.2, DUST);
+march("gw", [SH(BP, 186)[2], [RP[2][0] - 65, RP[2][1] + 150], [RP[2][0] - 65, RP[2][1] - 70]], T_GWP - 0.6, 1.8, DUST);
 BANNER("gatewood", "Charles Gatewood", "us", "gw", T_GWP + 0.1, { side: "up", until: T_SEPT + 0.6 });
 // "By early September they had reached the meeting place": stage 3, everyone on to the canyon (Gatewood between, behind)
 const S3 = T_GWP + 1.6, D3 = Math.max(2.0, T_SKEL - S3 - 0.2);
 Object.entries(RPOS).forEach(([id, dy]) => march(id, SEG(SH(RP, dy), 2, 5), S3, D3, DUST));
 LW.forEach((id, i) => march(id, SEG(SH(BP, 62 * i), 2, 5), S3 + 0.05, D3, DUST));
-march("gw", [[RP[2][0] - 65, RP[2][1] + 40], [RP[3][0] - 65, RP[3][1] + 80], [RP[5][0] - 65, RP[5][1] + 150]], S3 + 0.1, D3, DUST);
+march("gw", [[RP[2][0] - 65, RP[2][1] - 70], [RP[3][0] - 65, RP[3][1] + 20], [RP[5][0] - 65, RP[5][1] + 150]], S3 + 0.1, D3, DUST);
 // "a long, dry gulch in the Peloncillo Mountains of Arizona, called Skeleton Canyon": labels on their words
 PLACE_LABEL("Peloncillo Mountains", [1650, 515], T_PEL + 0.05, { size: 26 });
 PLACE_LABEL("Skeleton Canyon", [SKEL[0] + 40, SKEL[1] - 40], T_SKEL + 0.1, { size: 32, hold: 3.8 });

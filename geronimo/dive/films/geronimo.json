@@ -1,0 +1,276 @@
+{
+ "name": "Geronimo #29 cold open (dive onto Skeleton Canyon, the 1886 hunt)",
+ "_content": "DRAFT (scene agent A, 2026-12-22). map / target / times / overlays of ONE film (border map px; film seconds). Everything else is the locked v6 dive (lock v2). Maps border -> skel (8x), closeBox from the map agent (kit/PLACES.md). K 1.75 (target y 619: at K 2.0 the wide map's top edge would sit at v6 y 396.5, inside LB's void range (418 void, 345.6/349.5 clean); at 1.75 it is at 352.3 = Custer's). target = skel surrender bluff (1460,675) = border (1504.62,619.0) = c1's landed centre (the canyon mouth, the wash, the canyon running east). Voice onsets in voice_kokoro.wav (silence scan + char timing): 'In eighteen eighty-six,' 0.04-1.48 ('eighteen' ~0.23) | 'about five thousand American soldiers were hunting fewer than forty Chiricahua Apaches along the Mexican border,' 1.80-8.81 ('five thousand' ~2.2, 'hunting' ~4.5, 'fewer than forty' ~5.0, energy dip 4.92-4.97; 'Mexican border' ~7.9) | 'and they were about to fail.' 9.26-10.49 | pause 10.49-11.24 | 'That army never caught Geronimo.' 11.24-13.10 | 'And yet he died a prisoner of war,' 13.70-15.70 | 'more than twenty-two years later.' 16.08-17.73. sw 9.1: landing SW+1.4 = 10.5 = the pause right after 'about to fail' (brief); v6's first camera key is held to ~1.75 s (SW-7.35), the push/deck from ~7 s. landKey = c1's camera at SW+1.5: skel x3.0 = border x24, dist = 1080/(24*1.75*2tan16) = 44.84. gradeMatch = Little Bighorn's values (the coordinator re-measures). Pins (checked in 1280x720 dive frames 0-8 s: the opening frame shows the map from the Gila to about y 940; the target sits left of centre; the border y 733 crosses the lower third): blue columns = 5 blue_box.png flag pins (flag pins take no times: static from frame 0): Apache Pass / Fort Bowie, the Sulphur Springs valley, the San Simon valley, one just north of the line, one over it; the band = 3 red box pins in the Mexican mountains south of the line (the Sierra San Luis foothills, ~30 km south-east of the canyon; the Sierra Madre proper (y > 950) is below the frame), stepped south-east three times (0-2.6, 2.45-5.1, 4.95-SW-0.4, +5,+8 map px per step: slipping away); stamp FEWER THAN 40 on 'fewer than forty' (5.0-6.9) east of the band (off the over-the-line flag); trace PUR = the pursuit route from Apache Pass down the San Simon valley, across the line, toward the band, on 'five thousand American soldiers were hunting' (2.3-4.7). Plaque 1886 on 'eighteen' (year only). No nation flag pins (the red side has no flag; flag pins cannot take a start time). Box sym X (the locked pin set has only X / W).",
+ "maps": {
+  "wide": "border",
+  "wideSize": [
+   2880,
+   1620
+  ],
+  "close": "skel",
+  "closeBox": [
+   1322.12,
+   534.62,
+   360.0,
+   202.5
+  ]
+ },
+ "K": 1.75,
+ "target": [
+  1504.62,
+  619.0
+ ],
+ "sw": 9.1,
+ "landDur": 1.4,
+ "dur": 11.3,
+ "landKey": {
+  "at": [
+   1518.0,
+   706.0
+  ],
+  "dist": 44.84,
+  "tilt": 7,
+  "yaw": 0,
+  "fov": 32
+ },
+ "gradeMatch": {
+  "M3": [
+   107.4,
+   110.8,
+   66.2
+  ],
+  "S3": [
+   9.1,
+   8.3,
+   7.3
+  ],
+  "M2": [
+   109.1,
+   112.9,
+   60.8
+  ],
+  "S2": [
+   9.7,
+   9.2,
+   8.0
+  ]
+ },
+ "plaque": {
+  "t": 0.23,
+  "month": "1886"
+ },
+ "roads": {
+  "PUR": [
+   [
+    1380,
+    402
+   ],
+   [
+    1398,
+    468
+   ],
+   [
+    1426,
+    536
+   ],
+   [
+    1446,
+    606
+   ],
+   [
+    1462,
+    676
+   ],
+   [
+    1488,
+    744
+   ],
+   [
+    1516,
+    780
+   ],
+   [
+    1546,
+    804
+   ]
+  ]
+ },
+ "pins": [
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "",
+   "p": [
+    1570,
+    806
+   ],
+   "t0": 0,
+   "t1": 2.6,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "",
+   "p": [
+    1612,
+    822
+   ],
+   "t0": 0,
+   "t1": 2.6,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "",
+   "p": [
+    1580,
+    842
+   ],
+   "t0": 0,
+   "t1": 2.6,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "",
+   "p": [
+    1575,
+    814
+   ],
+   "t0": 2.45,
+   "t1": 5.1,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "",
+   "p": [
+    1617,
+    830
+   ],
+   "t0": 2.45,
+   "t1": 5.1,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "",
+   "p": [
+    1585,
+    850
+   ],
+   "t0": 2.45,
+   "t1": 5.1,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "",
+   "p": [
+    1580,
+    822
+   ],
+   "t0": 4.95,
+   "t1": 8.7,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "",
+   "p": [
+    1622,
+    838
+   ],
+   "t0": 4.95,
+   "t1": 8.7,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "",
+   "p": [
+    1590,
+    858
+   ],
+   "t0": 4.95,
+   "t1": 8.7,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1380,
+    402
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1300,
+    520
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1440,
+    560
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1462,
+    690
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1512,
+    772
+   ]
+  },
+  {
+   "kind": "stamp",
+   "text": "FEWER THAN 40",
+   "p": [
+    1690,
+    800
+   ],
+   "t0": 5.0,
+   "t1": 6.9,
+   "fade": 0.25
+  }
+ ],
+ "flagsOffBeforeSwap": 0.2,
+ "trace": {
+  "roads": [
+   "PUR"
+  ],
+  "t0": 2.3,
+  "t1": 4.7
+ }
+}

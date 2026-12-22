@@ -21,21 +21,22 @@ T = json.load(open("audio/timing.json"))
 paras, total = T["paragraphs"], T["duration"]
 key = lambda p: p["tag"].split("|")[0].replace("MAP:", "").replace("ARCHIVE:", "").strip()
 idx = {key(p): i for i, p in enumerate(paras)}
-SCENES = {  # scene name -> (first tag, last tag)   Battle 27 Little Bighorn
+SCENES = {  # scene name -> (first tag, last tag)   Battle 29 Geronimo
     "c1": ("c-1", "c-1"), "c2": ("c-2", "c-2"), "c3": ("c-3", "c-3"), "c5": ("c-5", "c-5"),
-    "k1a": ("ch1-1", "ch1-2"), "k1b": ("ch1-4", "ch1-4"), "k1c": ("ch1-5", "ch1-5"), "k1d": ("ch1-7", "ch1-7"),
-    "k2a": ("ch2-1", "ch2-2"), "k2b": ("ch2-3", "ch2-4"), "k2c": ("ch2-5", "ch2-5"), "k2d": ("ch2-7", "ch2-7"),
-    "k3a": ("ch3-1", "ch3-1"), "k3b": ("ch3-3", "ch3-3"), "k3c": ("ch3-5", "ch3-6"),
-    "k4a": ("ch4-1", "ch4-1"), "k4b": ("ch4-3", "ch4-4"), "k4c": ("ch4-5", "ch4-6"), "k4d": ("ch4-7", "ch4-7"),
-    "k5a": ("ch5-1", "ch5-2"), "k5b": ("ch5-2b", "ch5-2b"), "k5c": ("ch5-4", "ch5-4"), "k5d": ("ch5-5", "ch5-5"), "k5e": ("ch5-6", "ch5-6"),
-    "k6a": ("ch6-1", "ch6-1"), "k6b": ("ch6-3", "ch6-4"),
-    "k7a": ("ch7-1", "ch7-2"), "k7b": ("ch7-4", "ch7-4"), "k7c": ("ch7-6", "ch7-6"),
-    "k8a": ("ch8-1", "ch8-1"), "k8b": ("ch8-4b", "ch8-4b"), "k8c": ("ch8-5", "ch8-5"),
-    "p2": ("p-2", "p-3"),
+    "k1a": ("ch1-1", "ch1-2"), "k1b": ("ch1-3", "ch1-3"), "k1c": ("ch1-4", "ch1-4"), "k1d": ("ch1-6", "ch1-6"),
+    "k2a": ("ch2-1", "ch2-2"), "k2b": ("ch2-3", "ch2-4"), "k2c": ("ch2-5", "ch2-6"),
+    "k3a": ("ch3-1", "ch3-2"), "k3b": ("ch3-4", "ch3-5"),
+    "k4a": ("ch4-1", "ch4-1"), "k4b": ("ch4-3", "ch4-3"), "k4c": ("ch4-4", "ch4-4"), "k4d": ("ch4-5", "ch4-5"),
+    "k5a": ("ch5-1", "ch5-1"), "k5b": ("ch5-2", "ch5-2"), "k5c": ("ch5-3", "ch5-3"), "k5d": ("ch5-5", "ch5-5"),
+    "k6a": ("ch6-1", "ch6-1"), "k6b": ("ch6-3", "ch6-3"), "k6c": ("ch6-4", "ch6-4"), "k6d": ("ch6-6", "ch6-6"),
+    "k7a": ("ch7-1", "ch7-1"), "k7b": ("ch7-2", "ch7-2"), "k7c": ("ch7-4", "ch7-4"), "k7d": ("ch7-6", "ch7-6"),
+    "k8a": ("ch8-1", "ch8-1"), "k8b": ("ch8-3", "ch8-3"), "k8c": ("ch8-4", "ch8-4"),
+    "p1": ("p-1", "p-2"),
 }
-CHAPTERS = [("c-1", "Cold Open: They Won, Then Lost the Land"), ("ch1-1", "1. The Greasy Grass"), ("ch2-1", "2. Forty Hours on the Hill"),
-            ("ch3-1", "3. Fifty-Four Hours"), ("ch4-1", "4. Sell or Starve"), ("ch5-1", "5. The Winter War"), ("ch6-1", "6. Camp Robinson"),
-            ("ch7-1", "7. The Medicine Line"), ("ch8-1", "8. The Last Stand"), ("p-1", "The Account: The Black Hills Money")]
+CHAPTERS = [("c-1", "Cold Open: Never Caught"), ("ch1-1", "1. The Last Breakout"), ("ch2-1", "2. Five Thousand Men"),
+            ("ch3-1", "3. The Walk In"), ("ch4-1", "4. Skeleton Canyon"), ("ch5-1", "5. Two Forts in Florida"),
+            ("ch6-1", "6. Carlisle and Mount Vernon"), ("ch7-1", "7. The Most Famous Prisoner in America"), ("ch8-1", "8. Still a Prisoner"),
+            ("p-1", "The Promise")]
 ARCH_FILE = os.environ.get("ARCHIVE", "archive.json")  # FRONTLINES test: build/frontlines/archive_frontlines.json
 ARCH = json.load(open(ARCH_FILE)) if os.path.exists(ARCH_FILE) else {}
 NAME = os.environ.get("NAME", "geronimo")  # output name: build/<NAME>.mp4 (+ its own video-only track and segment folder)
