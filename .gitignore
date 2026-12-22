@@ -80,3 +80,4 @@ littlebighorn/build/*.txt
 littlebighorn/logs/
 buford/dive/seam/
 buford/dive/frames_v2/
+littlebighorn/build/gofile_state*.json
