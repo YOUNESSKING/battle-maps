@@ -5,6 +5,7 @@ clean end-screen tail), 1080p30, -14.1 LUFS, TP -2.0 dBTP.
 
 **Gofile:** https://gofile.io/d/NMcR7r7A (wayne.mp4 1080p 610 MB md5 daa851451d8ccaa37b644bff4f536449; wayne-720p.mp4 md5
 5570580b8fa4b0a46355b16a1602a7dd; Wayne-publishing-guide.pdf; thumb_A.jpg; thumb_B.jpg).
+Fresh Gofile 2026-12-22: https://gofile.io/d/tILn2lyW
 
 ## Moves
 1. THE NIGHT ASSAULT: Stony Point, 15-16 Jul 1779 (set-up: Paoli, 20-21 Sep 1777 -> "Paoli in reverse").
