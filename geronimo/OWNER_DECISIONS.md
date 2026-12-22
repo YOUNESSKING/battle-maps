@@ -56,3 +56,14 @@ Each decision: what, why. The owner pre-approved everything; logged so the owner
     **8.7/8.6**. No must-fixes. Both critics: A stays MAIN, B is the Test & Compare default (the only navy tile among the competitors). Round fixes:
     the untrue iron gate replaced by the 1909 POW seal (Fort Sill POWs lived in open villages); cluttered labels removed; hard cutout. Caption
     line 3 and red PRISONER kept as the owner specified.
+14. **Pilot** (c1 opening + c2 + c3 = 0-71.08 s, local SwiftShader, plain Kokoro voice while voice A converts): LOOK LOCK OK, 0 dark frames,
+    flash sync 12/12, SOUND LOCK OK (locked sfx hard-linked from goosegreen), -14.0 LUFS, TP -1.6. Drift sheet `build/drift_pilot.jpg`.
+    Tool fixes: the dive renderer / make_shots expect Chrome in /root/.cache/hyperframes/chrome: a symlink to the pre-installed
+    /opt/pw-browsers headless shell (outside the repo); make_shots takes the scene's OWN start time (0), not the film time. The full render queue
+    (`tools/queue_r1.sh`, `queue_r2.sh`) runs in parallel with the pilot critics, as on #27.
+15. **Pilot critics:** A LOOK **7** / REALISM **6** YES-with-fixes; B STORY+SYNC **7.5** / SOUND+READ **7** YES-with-fixes, **STAKES PASS** ("In
+    eighteen eighty-six, about five thousand American soldiers were hunting fewer than forty Chiricahua Apaches along the Mexican border, and they
+    were about to fail." — "a stake unique to this story"; promise spoken 11.2-15.2 s). Fixes dispatched: Skeleton Canyon carved in skel's painted
+    relief (map agent; all skel scenes + the dive close art rebuilt after); c1 picture for "died a prisoner of war" (stamp + greyed box), earlier
+    dive fall, the seam's doubled plaque (plate track re-run), c2 visible route trace + grey MEXICAN TROOPS tags everywhere, c3 the band comes down
+    the canyon to the blue boxes (no standoff), THE ARMIES subtitles never ahead of their words, bigger small tags.

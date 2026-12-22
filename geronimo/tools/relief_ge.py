@@ -61,7 +61,7 @@ def soft_poly(pts, feather):
 
 # (floor radius px, DEM smoothing px, dead band m, saturating scale m, linear scale m, steep-face shade (smooth px, m/px, full-shade slope, strength))
 PAR = {"border": (40, 1.5, 40, 380.0, 1600.0, (1.5, 261.7, 0.22, 0.16)),
-       "skel": (70, 2.5, 12, 170.0, 900.0, (2.0, 32.6, 0.30, 0.15)),
+       "skel": (34, 1.2, 8, 120.0, 600.0, (1.2, 32.6, 0.22, 0.26)),   # pilot critic A fix 2: tighter floor + sharper walls (canyon reads)
        "apacheria": (26, 1.0, 60, 600.0, 2200.0, (1.0, 1033.7, 0.10, 0.14)),
        "sill": (90, 3.0, 8, 110.0, 500.0, (2.5, 31.4, 0.22, 0.15))}
 fr, sm_, dead, sat, lin, SLOPE = PAR[m]
@@ -72,7 +72,7 @@ REG = np.ones((H, W), np.float32)
 BG = (hn, [(400, 300), (1440, 810), (2400, 1300), (2500, 300), (300, 1400)], 26.0, 0.55)
 # the mountains themselves (the painted, lit crests of the 2e relief: Hancock/LB's hand-painted hills, here shaped by the DEM): every range whose
 # height above the local floor passes MT0 m, full at MT1 m -> one Dem shape painted with crest light and shade, like relief_lb.py's GROUPS
-MT = {"border": (140, 1100, 30.0), "skel": (60, 520, 34.0), "apacheria": (180, 1700, 26.0), "sill": (35, 280, 34.0)}
+MT = {"border": (140, 1100, 30.0), "skel": (35, 380, 30.0), "apacheria": (180, 1700, 26.0), "sill": (35, 280, 34.0)}
 MT0, MT1, MRSZ = MT[m]
 hm = np.clip((rel - MT0) / (MT1 - MT0), 0, 1) ** 0.75
 hm = cv2.GaussianBlur(hm.astype(np.float32), (0, 0), 1.2)
@@ -97,6 +97,21 @@ sm, mpp, s1, sk = SLOPE                                # 3. steep faces read dar
 dz = cv2.GaussianBlur(dem, (0, 0), sm); gy, gx = np.gradient(dz, mpp)
 sl = np.clip(np.hypot(gx, gy) / s1, 0, 1) ** 1.3 * REG
 logF += -sk * cv2.GaussianBlur(sl, (0, 0), 1.5)[..., None]
+if m == "skel":
+    # pilot critic A fix 2 ("Skeleton Canyon has no canyon"): the real DEM canyon carved into the painted relief, same light family:
+    # (a) a NW-lit hillshade of the true ground (walls facing the light lit, the far wall in shade), (b) the canyon floor = ground below its
+    # surroundings (blur(dem) - dem), darkened as a narrow carved trough; both strongest round Skeleton Canyon (surrender bluff 1460,675 -> E/SE
+    # into the Peloncillos), softer across the rest of the range.
+    dz = cv2.GaussianBlur(dem, (0, 0), 1.0); gy, gx = np.gradient(dz, 32.6)
+    nx, ny, nz = -gx * 2.2, -gy * 2.2, np.ones_like(gx); nn = np.sqrt(nx * nx + ny * ny + nz * nz)
+    L = np.array([-0.55, -0.55, 0.63]); L = L / np.linalg.norm(L)
+    hs = (nx * L[0] + ny * L[1] + nz * L[2]) / nn; hs = hs - np.median(hs)
+    mtn = np.clip(cv2.GaussianBlur(hm, (0, 0), 6) * 1.6, 0, 1)                  # the range only, not the valley floors
+    can = soft_poly([(1430, 640), (1560, 660), (1680, 690), (1790, 760), (1820, 840), (1700, 830), (1580, 760), (1460, 730), (1420, 690)], 30)
+    wgt = mtn * (0.55 + 0.45 * can)
+    logF += (0.55 * hs * wgt)[..., None]
+    dep = np.clip((cv2.GaussianBlur(dem, (0, 0), 8) - dz) / 40.0, 0, 1) ** 0.8
+    logF += (-0.6 * dep * (0.3 + 0.7 * can) * np.clip(mtn + can, 0, 1))[..., None]
 logF *= GAIN
 print("logF range", float(logF.min()), float(logF.max()), flush=True)
 logF = cv2.resize(logF, (W * 2, H * 2), interpolation=cv2.INTER_CUBIC)

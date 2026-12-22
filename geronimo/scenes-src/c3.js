@@ -14,7 +14,7 @@
 //   11.28-15.04 ("sent east" ~14.08) | "about five hundred people," 15.45-17.10 | "most of whom had never joined the breakout." 17.48-19.54 ("never joined"
 //   ~18.25) | silence to 20.29 (then the archive c-4).
 // Beats: frame 0 = Skeleton Canyon close: a blue column at the canyon mouth (Lawton's camp, 3 boxes), the band (3 small red mounted boxes) up the canyon
-//   to the east, already riding down; plaque MAY 1886 -> SEPT 1886 on "September" (SEPTEMBER overflows the plaque); label SKELETON CANYON on its words; the band comes down the canyon
+//   to the east, already riding down; plaque MAY 1886 -> SEPT. 1886 on "September" (SEPTEMBER overflows the plaque); label SKELETON CANYON on its words; the band comes down the canyon
 //   and stops beside the soldiers ("he chose to stop"; no fire); "a promise": the wax seal A PROMISE; "Within days": the boxes leave and the camera pulls
 //   back out of the canyon to the border country; "a train going east": a train mark (red: the prisoners) leaves Bowie Station east along the Southern
 //   Pacific with an ink trace, tag TRAIN on its word; "sent east too": a red arrow comes in from the north edge and runs east off the map; card ABOUT 500
@@ -26,7 +26,7 @@ const _p = [at(P, "September"), at(P, "Skeleton Canyon"), at(P, "he chose to sto
 const W_ = { sept: 0.97, skel: 2.52, stop: 3.78, rifle: 5.43, prom: 6.88, days: 7.95, train: 9.77, almost: 11.28, sent: 14.08, five: 15.45, never: 18.25 };   // measured onsets
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
-const SK = INSET("skel", { s0: 2.2, s1: 2.8, close: true });
+const SK = INSET("skel", { s0: 1.5, s1: 1.9, close: true });   // fix pilot r1 (critic A 6): the skel art stays until the border scale is near native (no soft up-scaled border)
 const PP = (x, y) => [SK.box[0] + x * SK.k, SK.box[1] + y * SK.k];          // skel map px -> border map px
 const SP = (s) => s / SK.k;                                                  // skel camera scale -> border camera scale
 const SEGS = [], seg = (t0, t1, a, b, ease = "sine.inOut", path = false) => { SEGS.push({ t0, t1, a, b, e: gsap.parseEase(ease), path }); SEGS.sort((p, q) => p.t0 - q.t0); };
@@ -48,34 +48,36 @@ seg(W_.train + 1.02, END, CW, CE, "sine.inOut");
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 const DUST = { dustSize: 2.4, dustOp: 0.4, trail: false };   // border px at the close scale
-// plaque: MAY 1886 (c2's last date) -> SEPT 1886 on "September" (SEPTEMBER overflows the plaque) (no day spoken)
+// plaque: MAY 1886 (c2's last date) -> SEPT. 1886 on "September" (SEPTEMBER overflows the plaque) (no day spoken)
 BW.dateNow("MAY 1886");
-BW.date("SEPT 1886", W_.sept + 0.05); SFX("tick", W_.sept + 0.15);
+BW.date("SEPT. 1886", W_.sept + 0.05); SFX("tick", W_.sept + 0.15);
 // THE ARMIES (units on screen; out for the card)
-BW.legend(0.3, W_.five - 0.3, [{ name: "US Army", sub: "Skeleton Canyon", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "the band", color: "#bc2528" }]);
+BW.legend(0.3, W_.five - 0.3, [{ name: "US Army", color: "#2c57b7" }, { name: "Chiricahua Apache", color: "#bc2528" }]);   // fix pilot r1 (critic B 5): no subtitles
 // ---------------------------------------------------------------------------------------------------------------------------------
 // Skeleton Canyon (skel px): the soldiers' camp at the canyon mouth, the band riding down the canyon from the east; it stops beside them
 const BB = { b0: [1392, 668], b1: [1360, 730], b2: [1318, 618] };              // west of the bluff (1460,675), off the wash
 Object.entries(BB).forEach(([id, p]) => UNIT(id, "allies", PP(...p), id === "b1" ? "infantry" : "cavalry", { ech: "" }));
-const RS = { r0: [1700, 694], r1: [1762, 712], r2: [1824, 694] };              // up the canyon (east)
-const RF = { r0: [1474, 716], r1: [1532, 720], r2: [1596, 702] };              // beside the camp: r0 ~70 skel px (~190 screen px) off b0, no box on another or on the painted woods (skel ~1515-1565, 738-798)
+const RS = { r0: [1740, 690], r1: [1802, 706], r2: [1864, 690] };              // up the canyon (east), riding down from frame 0
+const RF = { r0: [1446, 704], r1: [1498, 716], r2: [1550, 702] };   // fix pilot r1 (critics A 5 / B 4): ~80-100 screen px beside the soldiers on "stop" (no standoff)              // beside the camp: r0 ~70 skel px (~190 screen px) off b0, no box on another or on the painted woods (skel ~1515-1565, 738-798)
 Object.entries(RS).forEach(([id, p]) => UNIT(id, "british", PP(...p), "cavalry", { ech: "" }));
 gsap.set(Object.keys(RS).map(BLK), { scale: 0.82 });
-Object.keys(RS).forEach((id, i) => march(id, [RS[id], [RS[id][0] - 90, RS[id][1] + 6], RF[id]].map((q) => PP(...q)), 0.05 + 0.08 * i, W_.stop - 0.35 - 0.08 * i, DUST));
+Object.keys(RS).forEach((id, i) => march(id, [RS[id], [RS[id][0] - 110, RS[id][1] + 6], RF[id]].map((q) => PP(...q)), 0.0 + 0.1 * i, W_.stop + 0.1 - 0.1 * i, DUST));
+// "He laid down his rifle": the band's boxes turn a touch greyer (no slam, no shake: the act of laying down arms)
+tl.fromTo(Object.keys(RS).map(BLK), { filter: "saturate(1) brightness(1)" }, { filter: "saturate(0.45) brightness(0.92)", duration: 0.8, stagger: 0.1, ease: "sine.inOut", immediateRender: false }, W_.rifle + 0.4);
 // the soldiers stir as the band comes in (no idle boxes): they step out toward the bluff and halt
 march("b0", [BB.b0, [1418, 680]].map((q) => PP(...q)), 1.4, 1.6, DUST);
 march("b2", [BB.b2, [1346, 636]].map((q) => PP(...q)), 1.6, 1.6, DUST);
 march("b1", [BB.b1, [1388, 724]].map((q) => PP(...q)), 1.8, 1.4, DUST);
 // "Skeleton Canyon": the carved place name, on its words (north of the canyon, off the boxes)
-PLACE_LABEL("Skeleton Canyon", PP(1610, 640), W_.skel, { size: 30 });
+PLACE_LABEL("Skeleton Canyon", PP(1610, 640), W_.skel, { size: 38 });   // fix pilot r1 (critic B 7): +25 %
 // "a promise": the wax seal (screen, upper right, off the boxes)
 { let p = ""; for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2, h = Math.sin(i * 12.9898) * 43758.5453, rr = 52 * (0.94 + 0.09 * (h - Math.floor(h))); p += `${i ? "L" : "M"}${(Math.cos(a) * rr).toFixed(1)} ${(Math.sin(a) * rr).toFixed(1)}`; }
   const SEAL = scr0(`<div style="display:flex;flex-direction:column;align-items:center;gap:10px">
     <svg width="132" height="132" viewBox="-66 -66 132 132" style="filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))"><path d="${p}Z" fill="#9e1f1a" stroke="#6e130f" stroke-width="2"/>
       <circle r="36" fill="none" stroke="#c9483d" stroke-width="3" opacity=".8"/><circle r="30" fill="none" stroke="#5e100c" stroke-width="1.5" opacity=".7"/>
       <text y="9" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="26" fill="#e3b0a4" opacity=".9" letter-spacing="1">1886</text></svg>
-    <div style="font-family:Oswald;font-weight:700;font-size:26px;letter-spacing:.28em;color:#f4eedd;background:rgba(27,25,20,.92);padding:4px 16px;border:2px solid #efe6cc">A PROMISE</div></div>`,
-    "left:1420px;top:250px;");
+    <div style="font-family:Oswald;font-weight:700;font-size:32px;letter-spacing:.24em;color:#f4eedd;background:rgba(27,25,20,.92);padding:4px 16px;border:2px solid #efe6cc">A PROMISE</div></div>`,
+    "left:860px;top:250px;");   // fix pilot r1 (critic A 5): above the meeting point, off the woods
   tl.fromTo(SEAL, { autoAlpha: 0, scale: 1.9, rotation: -14 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.32, ease: "power4.in", immediateRender: false }, W_.prom + 0.05);
   tl.to(SEAL, { autoAlpha: 0, duration: 0.4 }, W_.days + 0.6); SFX("hit", W_.prom + 0.37); K.shake(W_.prom + 0.37, 3, 0.25); }
 // "Within days": the boxes leave as the camera pulls back out of the canyon (at border scale they would stack)
@@ -88,12 +90,14 @@ march("tr", RAIL, W_.train + 0.25, 4.3, { trail: false, dust: false });
 inkTrace(RAIL, W_.train + 0.25, W_.train + 3.7, 2.4);
 tl.to(B.units.tr.el, { autoAlpha: 0, duration: 0.5 }, W_.train + 4.5);
 // "Almost every Chiricahua Apache alive was sent east too": a red arrow in from the north edge, east off the map (no place label)
-arw({ pts: [[1160, 120], [1500, 150], [1960, 175], [2420, 215], [2860, 280]], side: "rome", t: W_.sent - 0.35, dur: 1.6, width: AW(1.25, 10) });
+arw({ pts: [[1180, 40], [1420, 120], [1700, 196], [2100, 214], [2500, 246], [2860, 296]], side: "rome", t: W_.sent - 0.35, dur: 1.6, width: AW(1.25, 15) });
+// the kit arrow fades ~2 s after it arrives: re-laid (same path, quick) so it is still there under the NEVER JOINED THE BREAKOUT stamp to the cut
+[W_.five + 1.1, W_.never - 0.3].forEach((t) => arw({ pts: [[1180, 40], [1420, 120], [1700, 196], [2100, 214], [2500, 246], [2860, 296]], side: "rome", t, dur: 0.25, width: AW(1.25, 15) }));   // fix pilot r1 (critic A 7): enters from the top edge heading south-east, clearly apart from the railway
 // "about five hundred people": the card (alone)
 { const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:68px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">ABOUT 500 PEOPLE</div>`, "", 860, W_.five + 0.05, W_.never - 0.4);
   GC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; }
 // "most of whom had never joined the breakout": the stamp (phone size)
-wstampL("NEVER JOINED THE BREAKOUT", 2120, 610, W_.never + 0.05, END + 0.5, null, 38);
+wstampL("NEVER JOINED THE BREAKOUT", 2330, 168, W_.never + 0.05, END + 0.5, null, 50);   // fix pilot r1 (critic A 7): on the Fort Apache arrow (the people who never joined), not in Chihuahua
 camera(camKeys());
 if (GD.var.audit) LABEL_AUDIT([1, 3, 5, 7, 9, 11, 13, 15, 17, 19], { show: true });
 }
