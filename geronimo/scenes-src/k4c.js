@@ -56,7 +56,7 @@ const NOTE = (kicker, line, t, until, top = 640, fs = 50) => { const el = scr0(`
   tl.to(el, { autoAlpha: 0, duration: 0.4 }, until); SFX("tick", t); return el; };
 // parts of a card / note that appear on their own words: el.querySelector(sel) hidden until t
 const PART = (el, sel, t) => { const e = el.querySelector(sel); gsap.set(e, { autoAlpha: 0 }); tl.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, t); return e; };
-const CHTITLE = (n, name, until) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(14,12,10);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
+const CHTITLE = (n, name, until) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(40,33,26);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">CHAPTER ${n}</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">${name}</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
   slam(el, 0.02, { from: 1.6, shake: 4, until }); return el; };
@@ -118,7 +118,7 @@ PLACE_LABEL("Bowie Station", [STN[0] - 10, STN[1] - 30], T_STN + 0.05, { size: 2
 UNIT("trn", "british", [STN[0] + 30, STN[1] - 4], "supply", { ech: "", t: T_STN + 0.1, name: "TRAIN", nameAt: T_TRAIN + 0.05 });
 [["r1", [1430, 395]], ["r2", [1450, 450]], ["r3", [1420, 500]]].forEach(([id, p], i) => { march(id, [p, [STN[0] + 60 + i * 30, STN[1] + 30]], T_STN + 0.2 + i * 0.15, 1.6, DUST);
   tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.5 }, T_STN + 1.9 + i * 0.15); });
-const RAIL = [[STN[0] + 30, STN[1] - 4], [1640, 296], [1736, 372], [1984, 332]];
+const RAIL = LLYT([[32.32, -109.49], [32.35, -108.709], [32.269, -107.758]]); RAIL[0] = [RAIL[0][0] + 30, RAIL[0][1] - 4];   // = c3 / GEO sp_railroad straight runs
 inkTrace(RAIL, T_TRAIN + 0.1, END + 1, 2.6);
 march("trn", RAIL, T_TRAIN + 0.4, 6.0, { trail: false, dust: false });
 if (GD.var.audit) LABEL_AUDIT([2, 5, 8, 11, 14, 17, 20, 22], { show: true });

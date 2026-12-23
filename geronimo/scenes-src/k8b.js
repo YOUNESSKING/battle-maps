@@ -22,7 +22,7 @@ const T_FS = 1.4, T_ART = 3.48, T_LAND = 5.68, T_PERM = 7.44, T_BACK = 8.52, T_P
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
 const POST = [1586, 966];
-camera([[0, 1640, 900, 2.05], [T_ART - 0.2, 1625, 920, 2.2, "sine.inOut"], [T_LAND + 0.2, 1640, 860, 2.15, "sine.inOut"], [T_POL, 1650, 850, 2.1, "none"],
+camera([[0, 1640, 905, 2.05], [T_ART - 0.2, 1625, 915, 2.15, "sine.inOut"], [T_LAND + 0.2, 1640, 900, 2.15, "sine.inOut"], [T_POL, 1650, 895, 2.1, "none"],
   [T_WEST + 0.4, 1600, 860, 1.95, "sine.inOut"], [T_CONG, 1600, 870, 2.0, "sine.inOut"], [END, 1600, 872, 2.05, "none"]]);
 // helpers (copied from agent C's scenes; SEALP year = SEAL_YR)
 const PULSE = (el, t, k = 1.2) => { const s0 = +gsap.getProperty(el, "scale") || 1; return tl.fromTo(el, { scale: s0 }, { scale: s0 * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };
@@ -91,11 +91,11 @@ const FDOT = FAM.map((m) => m.querySelector(".dot"));
 const FPULSE = (t) => tl.fromTo(FDOT, { scale: 1 }, { scale: 1.4, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", stagger: 0.05, immediateRender: false }, t);
 // "the Army wanted Fort Sill for something else, a school of field artillery": label; gun boxes appear on the post (no firing)
 PLACE_LABEL("Fort Sill", [POST[0] - 75, POST[1] - 40], T_FS + 0.05, { size: 28, dy: 0 });
-[[1600, 1012, "g1"], [1662, 985, "g2"], [1636, 1058, "g3"]].forEach(([x, y, id], i) => UNIT(id, "allies", [x, y], "artillery", { ech: "", t: T_ART + 0.1 + i * 0.25 }));
+[[1600, 1012, "g1"], [1662, 985, "g2"], [1712, 1022, "g3"]].forEach(([x, y, id], i) => UNIT(id, "allies", [x, y], "artillery", { ech: "", t: T_ART + 0.1 + i * 0.25 }));
 TAGP("ARTILLERY SCHOOL", [1662, 985], T_ART + 0.5, T_ART + 3.6, "#2c57b7", 26, -46);
 // "the land it had called the Chiricahua's permanent home was needed back": the marks pulse; the note; blue hatching over the village ground
 FPULSE(T_LAND + 0.1);
-NOTE("FORT SILL &middot; AS THEY UNDERSTOOD IT IN 1894", "&ldquo;A permanent home.&rdquo;", T_PERM, T_POL - 0.1, 700, 56);
+NOTE("FORT SILL &middot; AS THEY UNDERSTOOD IT IN 1894", "&ldquo;A permanent home.&rdquo;", T_PERM, T_POL - 0.1, 400, 56);   // r2: clear of the gun boxes
 const TERR = (polys, side) => { const col = side === "allies" ? "#2c57b7" : "#bc2528", d = HATCH_LAYER(polys, col, 5.6, 13, 1), sv = d.querySelector("svg"), NS = "http://www.w3.org/2000/svg", E = [];
   (Array.isArray(polys[0][0]) ? polys : [polys]).forEach((pl, i) => { const pts = pl.map((q) => q.join(",")).join(" "), id = `${sv.querySelector("pattern").id}c${i}`;
     const cp = document.createElementNS(NS, "clipPath"), cq = document.createElementNS(NS, "polygon"); cp.setAttribute("id", id); cq.setAttribute("points", pts); cp.appendChild(cq); sv.querySelector("defs").appendChild(cp);

@@ -48,7 +48,15 @@ const CARD = (txt, t, until) => { const c = GG.card(`<div style="font-family:Osw
   c.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; return c; };
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.dateNow("1877");
-const ARMIES = [{ name: "US Army", sub: "the garrisons", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "the bands", color: "#bc2528" }];
+// r3 (critic A 2): apacheria is baked WITHOUT the 1854 line; it is drawn here as a thin dark dashed overlay (kit/PLACES.md "apacheria border
+//   polyline (overlay)"), styled like the painted dashed border, only from a post-1854 beat on
+const BORDER_OV = (t, sc) => { const g = document.createElementNS(NSs, "path"), P = [[1629.6, 866.1], [1476.6, 866.1], [1476.6, 914.2], [1215.7, 914.2], [875.5, 790.4]];
+  g.setAttribute("d", "M" + P.map((q) => q.join(" ")).join(" L"));
+  Object.entries({ fill: "none", stroke: "#342c1e", "stroke-width": (2.2 / sc).toFixed(2), "stroke-dasharray": `${(14 / sc).toFixed(1)} ${(9 / sc).toFixed(1)}`, "stroke-linecap": "butt", opacity: 0 }).forEach(([k, v]) => g.setAttribute(k, v));
+  g.style.filter = "drop-shadow(0 0 1.5px rgba(214,206,170,.55))"; OVL.appendChild(g);
+  if (t > 0) tl.to(g, { opacity: 0.6, duration: 0.8 }, t); else gsap.set(g, { opacity: 0.6 }); return g; };
+BORDER_OV(0, 2.0);
+const ARMIES = [{ name: "US Army", sub: "", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "", color: "#bc2528" }];
 BW.legend(0, T_38 - 0.2, ARMIES); { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }
 BW.legend(T_38 + 3.6, END + 1, ARMIES);
 // frame 0: the garrison at Fort Apache, the Chiricahua camp marks at Turkey Creek

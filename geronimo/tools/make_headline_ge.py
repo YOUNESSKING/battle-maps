@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy import ndimage
 SB = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"; SR = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
 CARDS = {
-    "pow": ("FLORIDA · ALABAMA · OKLAHOMA", ["PRISONERS", "OF WAR"], ""),
+    "pow": ("", ["PRISONERS", "OF WAR"], ""),  # r2: no dek (Florida/Alabama/Oklahoma came 3-6 s after the card)
     "florida": ("19 OCTOBER 1886 · WAR DEPARTMENT", ["TO FLORIDA,", "BUT NOT TOGETHER"], ""),
 }
 PW, PH = 2400, 1350

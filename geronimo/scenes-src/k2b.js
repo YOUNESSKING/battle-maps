@@ -20,7 +20,7 @@
 //   "crossed into Sonora": the column rides south in file (steady speed, route line), across the line; "the Sierra Madre": label + the red band
 //   ahead slips away over the ridges; "nine and ten thousand feet": caption. ch2-4 "For weeks": the column winds through the mountains;
 //   "the thirteenth of July": plaque 13 JULY 1886, the camp on the Yaqui (red marks, red boxes, carved YAQUI); "surprised the camp": the scouts
-//   dash in; "got away over the ridges": the red boxes + marks scatter west over the ridge before the scouts arrive (no shots, no dead);
+//   dash in; "got away over the ridges": the red boxes + marks slip east over the ridge before the scouts arrive (no shots, no dead);
 //   "horses and supplies": the red supply box goes grey (captured); "fourteen men": the infantry box shrinks + caption; "three thousand and
 //   forty-one miles": the whole route traced, the ledger (THE ARMIES out); "Not one prisoner": its row.
 {
@@ -38,7 +38,7 @@ LIVING({ clouds: 0.1, light: "day" });
 const HUA = [1041, 639], BOWIE = [1373, 385], CAMP = LYT(29.93, -109.33);
 camera([[0, 1220, 560, 1.12], [T_SENT, 1220, 560, 1.12], [T_MAY + 1.2, 1080, 620, 1.45, "power2.inOut"], [T_CROSS, 1085, 640, 1.45],
   [T_CROSS + 3.4, 1210, 900, 1.15, "sine.inOut"], [T_SM + 3.0, 1330, 1050, 1.08, "sine.inOut"], [T_WEEKS + 1.0, 1380, 1120, 1.1, "sine.inOut"],
-  [T_13 + 1.2, 1420, 1240, 1.4, "power2.inOut"], [T_14 + 1.0, 1420, 1240, 1.4], [T_REP + 1.0, 1260, 900, 0.86, "power2.inOut"], [END, 1260, 905, 0.87]]);
+  [T_13 + 1.2, 1420, 1240, 1.4, "power2.inOut"], [T_14 + 1.0, 1455, 1225, 1.52, "sine.inOut"], [T_REP + 1.0, 1260, 900, 0.86, "power2.inOut"], [END, 1260, 905, 0.87]]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 const PULSE = (el, t, k = 1.2) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");
@@ -60,7 +60,7 @@ const SUB = (pts, a, b) => { const out = []; let acc = 0; const at_ = (d) => { l
   out.push(at_(a)); for (let i = 1; i < pts.length; i++) { acc += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (acc > a && acc < b) out.push(pts[i]); } out.push(at_(b)); return out; };
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.dateNow("APRIL 1886");
-const ARMIES = [{ name: "US Army", sub: "Lawton's column", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "the band", color: "#bc2528" }];
+const ARMIES = [{ name: "US Army", sub: "", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "", color: "#bc2528" }];
 BW.legend(0, T_3041 - 0.3, ARMIES); { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }
 // frame 0: Miles's banner at Fort Bowie on a garrison box
 UNIT("gar", "allies", [BOWIE[0] - 10, BOWIE[1] + 40], "infantry", { ech: "" });
@@ -82,7 +82,7 @@ const TIN = { law: T_LAW + 0.1, inf: T_INF + 0.05, sct: T_SCT + 0.05, mule: T_MU
 const NAMES = { law: ["CAPT. HENRY LAWTON", T_LAW + 0.15], sct: ["APACHE SCOUTS", T_SCT + 0.1], mule: ["MULE TRAIN", T_MULE + 0.1] };
 const POS = (d) => SUB(ROAD, 0, d).pop();
 IDS.forEach((id, i) => UNIT(id, "allies", POS(L0 - i * SP), TYPES[id], { ech: "", t: TIN[id], ...(NAMES[id] ? { name: NAMES[id][0], nameAt: NAMES[id][1] } : {}) }));
-PLACE_LABEL("Fort Huachuca", [HUA[0] + 10, HUA[1] + 30], T_HUA + 0.05, { size: 26, dy: 0 });
+PLACE_LABEL("Fort Huachuca", [HUA[0] + 150, HUA[1] - 4], T_HUA + 0.05, { size: 26, dy: 0 });   // r2 (critic A 11): clear of the LAWTON tag
 TAGOUT("sct", T_SCT + 3.0); TAGOUT("mule", T_MULE + 2.8);
 // "With him went an Army surgeon named Leonard Wood": the tag on the infantry box (he ended up commanding it)
 { const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div class="tg" style="position:absolute;right:34px;top:-16px;white-space:nowrap;font-family:Oswald;font-weight:700;font-size:18px;letter-spacing:.12em;color:#f4eedd;background:#2c57b7;padding:2px 9px">DR. LEONARD WOOD</div></div>`, POS(L0 - SP)[0], POS(L0 - SP)[1], {}));
@@ -113,13 +113,17 @@ RIVER("yaqui_b", "Yaqui", T_YAQ + 0.05, { near: [CAMP[0] - 40, CAMP[1] + 60], si
 const SCT_END = SUB(ROAD, 0, D2 - 2 * SP).pop();
 march("sct", [SCT_END, [CAMP[0] - 10, CAMP[1] - 70]], T_SURP + 0.1, 2.2, { trail: false, dustSize: 24, dustOp: 0.5 });
 // "but the people got away over the ridges": the marks + red boxes scatter west/south-west over the ridge first (no shots, no dead)
-const ESC = { r1: [CAMP[0] - 160, CAMP[1] + 150], r2: [CAMP[0] - 100, CAMP[1] + 210], r3: [CAMP[0] - 200, CAMP[1] + 90] };
-Object.keys(RB2).forEach((id, i) => { march(id, [RB2[id], [RB2[id][0] - 40, RB2[id][1] + 70], ESC[id]], T_SURP - 0.2 + i * 0.1, 2.4, { trail: false, dustSize: 24, dustOp: 0.5 });
-  tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_AWAY + 2.4 + i * 0.1); });
-CM.forEach((m, i) => { MOVE(m, [null, [CAMP[0] - 120 - i * 18, CAMP[1] + 150 + (i % 2) * 30]], T_SURP - 0.1 + i * 0.08, 2.4); tl.to(m, { autoAlpha: 0, duration: 0.6 }, T_AWAY + 2.2); });
+// r2 (critic B 5): the people slip EAST over the ridge on "got away" (slow, readable), still visible through "horses and supplies"; no shots,
+//   no dead; then they fade beyond the ridge
+const ESC = { r1: [CAMP[0] + 250, CAMP[1] - 10], r2: [CAMP[0] + 270, CAMP[1] + 70], r3: [CAMP[0] + 200, CAMP[1] + 100] };
+Object.keys(RB2).forEach((id, i) => { march(id, [RB2[id], [RB2[id][0] + 60, RB2[id][1] + 10], ESC[id]], T_AWAY + 0.05 + i * 0.1, T_HORSE - T_AWAY + 1.0, { trail: false, dustSize: 24, dustOp: 0.5 });
+  tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.8 }, T_HORSE + 1.6 + i * 0.1); });
+CM.forEach((m, i) => { MOVE(m, [null, [CAMP[0] + 150 + i * 18, CAMP[1] + 40 + (i % 2) * 26]], T_AWAY + i * 0.06, T_HORSE - T_AWAY + 0.6); tl.to(m, { autoAlpha: 0, duration: 0.8 }, T_HORSE + 1.5); });
 focus([CAMP[0] + 20, CAMP[1]], 90, T_SURP + 0.2, T_HORSE + 2.6);
-// "All Lawton took were horses and supplies": the red supply box is captured (grey)
+// "All Lawton took were horses and supplies": the red supply box is captured (grey), moves beside the scouts + a tag
 BW.captured("hs", T_HORSE + 0.1); PULSE(BLK("hs"), T_HORSE + 0.3, 1.2);
+{ const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:30px;top:-14px;white-space:nowrap;font-family:Oswald;font-weight:700;font-size:20px;letter-spacing:.12em;color:#f4eedd;background:rgba(27,25,20,.92);padding:2px 10px;border-left:3px solid #2c57b7">HORSES &middot; SUPPLIES</div></div>`, CAMP[0] + 50, CAMP[1] + 4, {}));
+  gsap.set(el, { autoAlpha: 0 }); tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_HORSE + 0.05); tl.to(el, { autoAlpha: 0, duration: 0.4 }, T_HORSE + 3.4); }   // r3 (critic B 3): on its words
 // "By late July his infantry was down to fourteen men, most of them without shoes": the infantry box shrinks; caption
 tl.to(BLK("inf"), { scale: 0.62, opacity: 0.75, duration: 1.0, ease: "power2.inOut" }, T_14 + 0.1);
 B.caption("THE INFANTRY: 14 MEN LEFT", T_14 + 0.2, T_REP - 0.1);

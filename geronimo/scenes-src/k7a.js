@@ -7,8 +7,8 @@
 //   Shreveport, Dallas, Fort Worth, Rush Springs: schematic), wagons Rush Springs -> Fort Sill.
 // FACTS (FACT_NOTES_part2 L): left Mount Vernon 2 Oct 1894, train via Fort Worth to Rush Springs, wagons to Fort Sill, arrived early October;
 //   296 people. Plaque 1894 at frame 0 (spoken in ch6-6), OCT. 1894 on "in October eighteen ninety-four" (no day spoken).
-// Beats (voice pauses, scene s: 2.55-3.08, 6.57-7.10, 10.30-10.84, 13.17-13.54, 18.36-18.68, 20.33-20.98, 22.79-23.25, 25.00-end 25.68):
-//   frame 0: the title card CHAPTER 7 / THE MOST FAMOUS PRISONER IN AMERICA alone over the South (to the pause 2.55); the prisoners at Mount Vernon;
+// Beats (voice pauses of the r1 audio, add 0.9 s after the retime; scene s: 2.55-3.08, 6.57-7.10, 10.30-10.84, 13.17-13.54, 18.36-18.68, 20.33-20.98, 22.79-23.25, 25.00-end 25.68):
+//   frame 0: the title card CHAPTER 7 / THE MOST FAMOUS PRISONER IN AMERICA alone over the South (0.9 s chapter silence + the first sentence, to 3.45 s; panel rgb(40,33,26)); the prisoners at Mount Vernon;
 //   "If you've come this far": their route since Skeleton Canyon traced in faint red (west to east); "A subscribe": the locked subscribe overlay
 //   (k2a pattern); "in October eighteen ninety-four": plaque; the train leaves Mount Vernon west (sepia ink, steady); "two hundred and ninety-six":
 //   card 296 PEOPLE; "the wagons": the last leg from Rush Springs, tag WAGONS; "Fort Sill": label + gold ring; "Oklahoma Territory": label;
@@ -53,7 +53,7 @@ const NOTE = (kicker, line, t, until, top = 640, fs = 50) => { const el = scr0(`
   tl.to(el, { autoAlpha: 0, duration: 0.4 }, until); SFX("tick", t); return el; };
 // parts of a card / note that appear on their own words: el.querySelector(sel) hidden until t
 const PART = (el, sel, t) => { const e = el.querySelector(sel); gsap.set(e, { autoAlpha: 0 }); tl.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, t); return e; };
-const CHTITLE = (n, name, until, fs = 96) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(14,12,10);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
+const CHTITLE = (n, name, until, fs = 96) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(40,33,26);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">CHAPTER ${n}</div><div style="font-size:${fs}px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">${name}</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
   slam(el, 0.02, { from: 1.6, shake: 4, until }); return el; };
@@ -79,7 +79,7 @@ const FIRE = (p, t, until) => { const el = pinS(GG.pin(`<div style="position:rel
 const TAGOUT = (id, t) => { const g = B.units[id].el.querySelector(".tag"); if (g) tl.to(g, { autoAlpha: 0, duration: 0.4 }, t); };
 const GREY = (id) => { BLK(id).style.filter = "grayscale(1) brightness(1.12)"; const g = B.units[id].el.querySelector(".tag"); if (g) g.style.background = "#6f6c66"; };
 // ---------------------------------------------------------------------------------------------------------------------------------
-CHTITLE(7, "THE MOST FAMOUS PRISONER IN AMERICA", 2.5, 72);
+CHTITLE(7, "THE MOST FAMOUS PRISONER IN AMERICA", 3.45, 72);   // r1: held >= 3 s
 BW.dateNow("1894");
 BW.date("OCT. 1894", T_OCT + 0.3); SFX("tick", T_OCT + 0.4);
 BW.legend(T_NOW + 0.2, END + 1, [{ name: "US Army", sub: "the guards", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "the prisoners", color: "#bc2528" }]);

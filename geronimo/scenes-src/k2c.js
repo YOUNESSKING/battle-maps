@@ -14,7 +14,7 @@
 // Beats (voice pauses, scene s: 2.49-3.02, 8.86-9.46, 11.25-11.65, 13.97-14.54, 18.94-19.23, 20.66-21.01, 22.22-22.89, 24.57-25.04, 27.20-27.98 |
 //   ch2-6 27.95: 31.76-32.38, 35.12-35.50, 38.38-38.70, 41.44-42.11, 45.76-46.50, 49.12-49.50, 51.44-end):
 //   frame 0: the Sierra Madre, the band (3 small red boxes), Lawton's boxes west, plaque JULY 1886, THE ARMIES; "Mexico was closing in": grey boxes
-//   in from the south edge + tag MEXICAN TROOPS + THE ARMIES third row; "Mexico had agreed": the line glows, a thin blue arrow crosses it +
+//   in from the south edge + tag MEXICAN TROOPS + THE ARMIES third row; "Mexico had agreed": a thin blue arrow crosses it +
 //   caption; "on the band's trail": the grey boxes close, the band turns north toward Fronteras; "And Miles had another idea": his banner at Fort
 //   Bowie; "never left the reservation": the camera to the north edge, red family marks + tag FORT APACHE, FARTHER NORTH; "nearly four hundred":
 //   card ABOUT 400 PEOPLE; "Men, women and children": the marks pulse + blue boxes ring them; "Including the scouts": two blue scout boxes inside
@@ -55,9 +55,9 @@ const CARD = (txt, t, until, top = 820) => { const c = GG.card(`<div style="font
   c.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; return c; };
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.dateNow("JULY 1886");
-const A2 = [{ name: "US Army", sub: "Miles's command", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "the band + the reservation", color: "#bc2528" }];
-BW.legend(T_CLOSE + 0.8, T_400 - 0.2, [...A2, { name: "Mexican troops", sub: "Sonora", color: "#8d8a82" }]);
-BW.legend(T_400 + 3.2, END + 1, [...A2, { name: "Mexican troops", sub: "Sonora", color: "#8d8a82" }]);
+const A2 = [{ name: "US Army", sub: "", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "", color: "#bc2528" }];
+BW.legend(T_CLOSE + 0.8, T_400 - 0.2, [...A2, { name: "Mexican troops", sub: "", color: "#8d8a82" }]);
+BW.legend(T_400 + 3.2, END + 1, [...A2, { name: "Mexican troops", sub: "", color: "#8d8a82" }]);
 // frame 0: the band in the Sierra Madre; Lawton's boxes to the west
 const RB0 = { r1: [1600, 1250], r2: [1660, 1290], r3: [1590, 1320] };
 Object.entries(RB0).forEach(([id, p]) => { UNIT(id, "british", p, "cavalry", { ech: "" }); SMALL(id); });
@@ -69,10 +69,7 @@ Object.entries(MX0).forEach(([id, p], i) => { UNIT(id, "allies", p, i === 1 ? "c
 Object.keys(MX0).forEach((id, i) => march(id, [MX0[id], MX1[id]], T_CLOSE + 0.6 + i * 0.1, 2.2, DUST));
 TAGOUT("mx1", T_CLOSE + 3.4);
 // "Mexico had agreed to let American troops cross the border": the line glows; a thin blue arrow crosses it; caption
-{ const BL = LLYT([[31.333, -111.2], [31.333, -108.208], [31.783, -108.208], [31.783, -106.3]]), g = document.createElementNS(NSs, "path");
-  g.setAttribute("d", "M" + BL.map((q) => q.join(" ")).join(" L")); Object.entries({ fill: "none", stroke: "#f0cf6e", "stroke-linecap": "round", opacity: 0, "stroke-width": 3.6 }).forEach(([k, v]) => g.setAttribute(k, v));
-  g.style.filter = "drop-shadow(0 0 3px #f0cf6e)"; OVL.appendChild(g); const L = g.getTotalLength(); gsap.set(g, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } });
-  tl.to(g, { opacity: 0.9, duration: 0.2 }, T_AGREE); tl.to(g, { attr: { "stroke-dashoffset": 0 }, duration: 1.4, ease: "sine.inOut" }, T_AGREE); tl.to(g, { opacity: 0, duration: 0.8 }, T_AGREE + 3.0); }
+// r2 (critic B 1): no drawn border line here; the thin blue arrow crosses the painted line + the caption
 arw({ pts: [[1180, 640], [1200, 740], [1230, 850]], side: "carth", t: T_AGREE + 0.6, dur: 0.9, width: AW(1.0, 11) });
 B.caption("US TROOPS MAY CROSS INTO MEXICO", T_AGREE + 0.4, T_TRAIL - 0.1);
 // "and Mexican soldiers were on the band's trail too": the grey boxes close; the band turns north toward Fronteras / the Sierra de Teras
@@ -83,22 +80,24 @@ Object.keys(RB0).forEach((id, i) => march(id, [RB0[id], [RB0[id][0] - 50, RB0[id
 UNIT("gar", "allies", [BOWIE[0] - 10, BOWIE[1] + 40], "infantry", { ech: "", t: T_MIL - 0.2 });
 BANNER("miles", "Nelson Miles", "us", "gar", T_MIL + 0.05, { side: "ne", until: T_NEVER + 0.6 });
 // "the Chiricahua who had never left the reservation, at Fort Apache": the camera north; family marks at the north edge + tag
-const FAM = [[1310, 92], [1338, 108], [1366, 90], [1394, 110], [1322, 128], [1352, 134], [1384, 136], [1410, 94]].map((p, i) => MARK(p, T_NEVER + 0.6 + i * 0.07));
-const FTAG = (() => { const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:-150px;top:-14px;white-space:nowrap;font-family:Oswald;font-weight:700;font-size:19px;letter-spacing:.14em;color:#f4eedd;background:rgba(27,25,20,.9);padding:3px 12px;border-left:3px solid #bc2528">&uarr; FORT APACHE, FARTHER NORTH</div></div>`, 1360, 40, {}));
+const FAM = [[1310, 132], [1338, 148], [1366, 130], [1394, 150], [1322, 168], [1352, 174], [1384, 176], [1410, 134]].map((p, i) => MARK(p, T_NEVER + 0.6 + i * 0.07));
+const FTAG = (() => { const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:-150px;top:-14px;white-space:nowrap;font-family:Oswald;font-weight:700;font-size:19px;letter-spacing:.14em;color:#f4eedd;background:rgba(27,25,20,.9);padding:3px 12px;border-left:3px solid #bc2528">&uarr; FORT APACHE, FARTHER NORTH</div></div>`, 1360, 84, {}));
   gsap.set(el, { autoAlpha: 0 }); tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, immediateRender: false }, T_NEVER + 1.0); tl.to(el, { autoAlpha: 0, duration: 0.4 }, T_SCT + 2.6); return el; })();
 CARD("ABOUT 400 PEOPLE", T_400 + 0.05, T_400 + 3.0);
 // "Men, women and children": the marks pulse; blue boxes ring them
 tl.fromTo(FAM, { scale: 1 }, { scale: 1.35, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", stagger: 0.04, immediateRender: false }, T_MWC + 0.1);
-const RING = { g1: [1200, 100], g2: [1520, 100], g3: [1250, 220], g4: [1470, 220], g5: [1360, 250] };
+const RING = { g1: [1200, 140], g2: [1520, 140], g3: [1250, 262], g4: [1470, 262], g5: [1360, 292] };
 Object.entries(RING).forEach(([id, p], i) => UNIT(id, "allies", p, i % 2 ? "infantry" : "cavalry", { ech: "", t: T_MWC + 0.5 + i * 0.1 }));
 // "Including the scouts who had served the Army": two blue scout boxes inside the ring + tag
-UNIT("s1", "allies", [1300, 175], "infantry", { ech: "", t: T_SCT + 0.05 }); SMALL("s1");
-UNIT("s2", "allies", [1420, 175], "infantry", { ech: "", t: T_SCT + 0.15, name: "APACHE SCOUTS", nameAt: T_SCT + 0.2 }); SMALL("s2");
+UNIT("s1", "allies", [1290, 212], "infantry", { ech: "", t: T_SCT + 0.05 }); SMALL("s1");
+UNIT("s2", "allies", [1430, 212], "infantry", { ech: "", t: T_SCT + 0.15, name: "APACHE SCOUTS", nameAt: T_SCT + 0.2 }); SMALL("s2");
 TAGOUT("s2", T_SCT + 3.4);
 // ch2-6 "Miles needed someone who could actually find Geronimo": the camera south; the light + tag on the band
 { const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:22px;top:-40px;white-space:nowrap;font-family:Oswald;font-weight:700;font-size:18px;letter-spacing:.12em;color:#f4eedd;background:#bc2528;padding:2px 9px">GERONIMO</div></div>`, RB1.r1[0], RB1.r1[1], {}));
   gsap.set(el, { autoAlpha: 0 }); tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_FIND + 0.1); tl.to(el, { autoAlpha: 0, duration: 0.4 }, T_FIND + 3.4); }
 focus([1505, 1010], 90, T_FIND + 0.2, T_GW - 0.2);
+// r3 (critic A 6): Lawton's and the Mexican boxes leave while the camera is north (they were cut by the bottom edge), back on "find Geronimo"
+["l1", "l2", "l3", "mx1", "mx2", "mx3"].forEach((id) => { tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.5 }, T_MIL + 0.1); tl.to(B.units[id].el, { autoAlpha: 1, duration: 0.5 }, T_FIND + 0.4); });
 // the reservation group leaves the frame story (no clutter round the Gatewood banner)
 ["g1", "g2", "g3", "g4", "g5", "s1", "s2"].forEach((id, i) => tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_FIND + 0.2 + i * 0.05));
 FAM.forEach((m) => tl.to(m, { autoAlpha: 0, duration: 0.6 }, T_FIND + 0.3));

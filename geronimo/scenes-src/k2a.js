@@ -22,7 +22,7 @@
 //   crossed into Mexico": the border glows, the chain stops at it; "where the band spent most of its time": the light on the red boxes.
 {
 const P = "ch2-1", Q = "ch2-2";
-const T_REP = at(P, "the reports"), T_TEL = at(P, "the telegrams"), T_OWN = at(P, "the prisoners' own words"), T_SUBS = at(P, "subscribing is what"),
+const T_CH = at(P, "This channel works"), T_REP = at(P, "the reports"), T_TEL = at(P, "the telegrams"), T_OWN = at(P, "the prisoners' own words"), T_SUBS = at(P, "subscribing is what"),
   T_NOW = at(P, "Now, the new general"), T_MILES = at(P, "Nelson Miles"), T_APR = at(P, "April eighteen eighty-six"), T_5000 = at(P, "five thousand soldiers"),
   T_ONE5 = at(P, "one in five"), T_FEW = at(P, "fewer than forty");
 const T_HELIO = at(Q, "a chain of heliographs"), T_MORSE = at(Q, "in Morse code"), T_25 = at(Q, "about twenty-five miles apart"), T_27 = at(Q, "twenty-seven stations"),
@@ -54,16 +54,16 @@ const GLINT = (p, t) => { const rays = Array.from({ length: 8 }, (_, i) => { con
 const FLASH = (G, t, k = 1.9) => tl.fromTo(G.g, { scale: 1 }, { scale: k, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the chapter title card, alone over the map to the first pause
-const TITLE = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(14,12,10);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
+const TITLE = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(40,33,26);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">CHAPTER 2</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">FIVE THOUSAND MEN</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
-slam(TITLE, 0.02, { from: 1.6, shake: 4, until: 2.55 });
+slam(TITLE, 0.02, { from: 1.6, shake: 4, until: T_CH - 0.3 });   // r2: 0.9 s silence before the first word; the card holds through "one quick thing"
 BW.dateNow("28 MARCH 1886");
 BW.date("APRIL 1886", T_APR + 0.3); SFX("tick", T_APR + 0.4);
 // frame 0: the blue boxes round Fort Bowie and the "?" banner, as k1d ended; "Nelson Miles": the portrait reveals
 const B0 = { m0: [1250, 330], m1: [1300, 470], m2: [1470, 330], m3: [1520, 470], m4: [1200, 430], m5: [1580, 380], m6: [1440, 560], cr1: [1360, 430] };
 Object.entries(B0).forEach(([id, p], i) => UNIT(id, "allies", p, i % 2 ? "infantry" : "cavalry", { ech: "" }));
-BANNER("miles", "Nelson Miles", "us", [1385, 440], 2.7, { side: "ne", myst: T_MILES + 0.05 });
+BANNER("miles", "Nelson Miles", "us", [1385, 440], T_CH + 0.1, { side: "ne", myst: T_MILES + 0.05 });
 SFX("hit", T_MILES + 0.1);
 // "the reports, the telegrams and the prisoners' own words": a parchment list, each on its word
 const LIST = scr0(`<div style="padding:18px 46px 22px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);transform:rotate(-1deg);font-family:Georgia,serif;font-style:italic;font-size:40px;color:#2a2014;line-height:1.35">
@@ -74,7 +74,7 @@ tl.to(LIST, { autoAlpha: 0, duration: 0.4 }, T_SUBS - 0.6); SFX("tick", T_REP);
 // "subscribing is what lets us keep digging": the locked subscribe overlay
 { const t = T_SUBS - 0.35; BW.O.engage.subscribe(t, T_NOW - 0.1); [1.28, 1.6, 1.85].forEach((d) => SFX("tick", t + d)); }
 // "about five thousand soldiers in Arizona and New Mexico": the boxes spread out over the districts + more step in; the card
-const D = { m0: [1060, 640], m1: [1190, 560], m2: [1500, 215], m3: [1460, 640], m4: [1270, 300], m5: [1740, 450], m6: [1600, 600], cr1: [1330, 560] };
+const D = { m0: [1060, 640], m1: [1190, 560], m2: [1240, 190], m3: [1460, 640], m4: [1270, 300], m5: [1740, 450], m6: [1600, 600], cr1: [1330, 560] };
 Object.keys(D).forEach((id, i) => march(id, [B0[id], D[id]], T_5000 + 0.2 + i * 0.08, 2.4, DUST));
 const MORE = [[1890, 495], [2030, 440], [2160, 485], [900, 640], [1580, 335], [2280, 420]];
 MORE.forEach((p, i) => UNIT("n" + i, "allies", p, i % 2 ? "infantry" : "cavalry", { ech: "", t: T_5000 + 0.8 + i * 0.16 }));
@@ -84,7 +84,7 @@ CARD("1 IN 5 OF THE WHOLE US ARMY", T_ONE5 + 0.05, T_FEW - 0.15);
 const RB = { r1: [1700, 1150], r2: [1770, 1190], r3: [1690, 1230] };
 Object.entries(RB).forEach(([id, p], i) => { UNIT(id, "british", p, "cavalry", { ech: "", t: T_FEW + 0.05 + i * 0.1 }); SMALL(id); });
 B.caption("THE BAND: FEWER THAN 40", T_FEW + 0.3, T_FEW + 3.4);
-BW.legend(T_FEW + 0.9, END + 1, [{ name: "US Army", sub: "Miles's command", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "the band", color: "#bc2528" }]);
+BW.legend(T_FEW + 0.9, END + 1, [{ name: "US Army", sub: "", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "", color: "#bc2528" }]);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // ch2-2 "a chain of heliographs ... from peak to peak": the stations pop one by one along the chain, linked by thin gold lines (steady speed)
 const ST = [[980, 560], [1110, 500], [1220, 440], [1330, 470], [1420, 520], [1530, 470], [1640, 380], [1760, 330], [1880, 400], [2000, 330], [2130, 400], [2260, 320], [1400, 280], [1150, 340], [1660, 240]];
@@ -108,10 +108,12 @@ ST.forEach((_, k) => FLASH(GL[k], T_ENG + 0.3 + (k % 3) * 0.05, 2.2));
 // "But it watched only the American side": the light over the US side; the glints flash again
 ST.forEach((_, k) => FLASH(GL[k], T_ONLY + 0.6, 1.8));
 // "The mirrors never crossed into Mexico": the border glows (gold, left to right); the chain stops at it; the stations fade after
-{ const BL = LLYT([[31.333, -111.6], [31.333, -108.208], [31.783, -108.208], [31.783, -106.2]]), g = document.createElementNS(NSs, "path");
-  g.setAttribute("d", "M" + BL.map((q) => q.join(" ")).join(" L")); Object.entries({ fill: "none", stroke: "#f0cf6e", "stroke-linecap": "round", opacity: 0, "stroke-width": 4.4 }).forEach(([k, v]) => g.setAttribute(k, v));
-  g.style.filter = "drop-shadow(0 0 4px #f0cf6e)"; OVL.appendChild(g); const L = g.getTotalLength(); gsap.set(g, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } });
-  tl.to(g, { opacity: 0.95, duration: 0.2 }, T_NEVER); tl.to(g, { attr: { "stroke-dashoffset": 0 }, duration: 1.6, ease: "sine.inOut" }, T_NEVER); tl.to(g, { opacity: 0, duration: 0.8 }, END - 0.6); SFX("tick", T_NEVER); }
+// r2 (critic B 1): the highlight is the painted 1854 line itself (places.py BORDER, the same points draw_border_ge.py baked), drawn DASHED like
+//   the baked dashes so it reads as the border glowing, not as a UI line; it fades in and pulses twice
+{ const BL = LLYT([[31.3333, -111.0747], [31.3333, -108.2083], [31.7833, -108.2083], [31.7833, -106.5283]]), g = document.createElementNS(NSs, "path");
+  g.setAttribute("d", "M" + BL.map((q) => q.join(" ")).join(" L")); Object.entries({ fill: "none", stroke: "#f0cf6e", "stroke-linecap": "butt", opacity: 0, "stroke-width": 4.0, "stroke-dasharray": "18 11" }).forEach(([k, v]) => g.setAttribute(k, v));
+  g.style.filter = "drop-shadow(0 0 3px #f0cf6e)"; OVL.appendChild(g);
+  tl.to(g, { opacity: 0.95, duration: 0.4 }, T_NEVER); tl.to(g, { opacity: 0.45, duration: 0.35, yoyo: true, repeat: 3 }, T_NEVER + 0.6); tl.to(g, { opacity: 0, duration: 0.8 }, END - 0.6); SFX("tick", T_NEVER); }
 ST.forEach((_, k) => tl.to(GL[k].el, { autoAlpha: 0, duration: 0.8 }, T_BAND + 1.6 + (k % 4) * 0.08));
 // "and that was where the band spent most of its time": the light on the red boxes in the Sierra Madre; they shift
 focus([1720, 1190], 120, T_BAND + 0.1, END + 1);

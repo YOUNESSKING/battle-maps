@@ -28,7 +28,7 @@ const T_DEC = at(P, "In December eighteen eighty-nine"), T_REP = at(P, "an Army 
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
 const MV = [1310, 666];
-camera([[0, 1318, 688, 3.2], [T_498, 1320, 690, 3.3], [T_ONE4 + 1.0, 1322, 692, 3.6, "sine.inOut"], [T_CROOK - 0.4, 1300, 680, 3.0, "sine.inOut"], [T_1894, 1300, 682, 3.0],
+camera([[0, 1318, 688, 2.6], [T_498, 1320, 690, 2.65], [T_ONE4 + 1.0, 1322, 692, 2.8, "sine.inOut"], [T_CROOK - 0.4, 1300, 680, 2.6, "sine.inOut"], [T_1894, 1300, 682, 2.6],   // r1: <= 2.8 (soft beyond)
   [T_AGREE + 2.4, 1180, 700, 1.4, "power2.inOut"], [END, 1170, 700, 1.4]]);
 // helpers (agent C's shared set)
 const PULSE = (el, t, k = 1.2) => { const s0 = +gsap.getProperty(el, "scale") || 1; return tl.fromTo(el, { scale: s0 }, { scale: s0 * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };

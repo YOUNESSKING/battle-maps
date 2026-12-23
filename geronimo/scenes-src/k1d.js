@@ -10,7 +10,7 @@
 // Beats (voice pauses, scene s: 1.31-1.77, 4.59-4.90, 6.15-6.45, 8.64-9.35, 15.32-15.96, 18.13-18.50, 19.87-20.28, 21.12-21.43, 24.69-25.23,
 //   27.46-28.08, 29.65-30.14, 32.77-33.10, 36.54-36.89, 37.87-end 39.38):
 //   frame 0: the Embudos camp at dusk (Crook's banner, the blue boxes, the red boxes + family marks), plaque 25 MARCH 1886; "two nights": the light
-//   goes to night; "Robert Tribolet": a tan wagon mark + tag beside the red camp; "mescal": it pulses; "across the border": the line glows;
+//   goes to night; "Robert Tribolet": a tan wagon mark + tag beside the red camp; "mescal": it pulses; "across the border": the wagon + the band pulse;
 //   "the night of the twenty-eighth": plaque 28 MARCH 1886; "slipped away into the mountains": Geronimo's and Naiche's boxes + marks run south-east
 //   into the dark mountains (fast, dust); "about forty people": card; "Chihuahua's people": three red boxes + tag CHIHUAHUA ride north with a blue
 //   escort to Fort Bowie (camera pulls out, dawn); "to Florida": a thin red arrow off the east edge + label; "rejected": wax seal TERMS REJECTED;
@@ -24,6 +24,9 @@ const T_TWO = at(P, "It lasted two nights"), T_TRI = at(P, "Robert Tribolet"), T
   T_THOU = at(P, "thousands of them");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "dusk", lightK: 0.4 });
+// r2 (critic B 2): the live layers get an explicit start filter at frame 0, so the night dim tweens from it (a tween from an unset filter
+//   flashed every unit + the banner black for ~0.4 s)
+["pins", "overlay"].forEach((id) => gsap.set(document.getElementById(id), { filter: "brightness(1) saturate(1)" }));
 LIGHT("night", 0.6, 2.6, 0.6);
 LIGHT("morning", T_CHI + 1.2, 3.0, 0.4);
 LIGHT("day", T_REJ + 0.5, 2.5);
@@ -45,7 +48,7 @@ const CARD = (txt, t, until) => { const c = GG.card(`<div style="font-family:Osw
   c.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; return c; };
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.dateNow("25 MARCH 1886");
-const ARMIES = [{ name: "US Army", sub: "Crook's column + scouts", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "the band", color: "#bc2528" }];
+const ARMIES = [{ name: "US Army", sub: "", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "", color: "#bc2528" }];
 BW.legend(0, T_40 - 0.2, ARMIES); { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }
 BW.legend(T_40 + 3.2, END + 1, ARMIES);
 // frame 0: the Embudos camp (as k1c ended): Crook's column north-west, the band south-east
@@ -60,13 +63,10 @@ Object.entries(CH0).forEach(([id, p]) => { UNIT(id, "british", p, "cavalry", { e
 const FAM = [[1585, 868], [1600, 892], [1578, 900], [1550, 960], [1572, 980]].map((p) => MARK(p, 0));
 // "A trader named Robert Tribolet sold them mescal": a tan wagon mark + tag beside the red camp; "mescal": it pulses
 UNIT("tri", "allies", [1620, 940], "supply", { ech: "", t: T_TRI - 0.05, name: "ROBERT TRIBOLET &middot; TRADER", nameAt: T_TRI + 0.05 });
-BLK("tri").style.filter = "grayscale(1) sepia(0.7) brightness(1.2)"; { const g = B.units.tri.el.querySelector(".tag"); g.style.background = "#7a6a4c"; }
+BLK("tri").style.filter = "grayscale(1) sepia(0.7) brightness(1.2)"; { const g = B.units.tri.el.querySelector(".tag"); g.style.background = "rgba(27,25,20,.92)"; g.style.color = "#f4eedd"; g.style.fontSize = "20px"; }   // r2: standard dark plate
 PULSE(BLK("tri"), T_MES + 0.1, 1.25); TAGOUT("tri", T_TRI + 3.6);
-// "about what would happen to them across the border": the line glows gold
-{ const BL = LLYT([[31.333, -110.6], [31.333, -108.208], [31.783, -108.208]]), g = document.createElementNS(NSs, "path");
-  g.setAttribute("d", "M" + BL.map((q) => q.join(" ")).join(" L")); Object.entries({ fill: "none", stroke: "#f0cf6e", "stroke-linecap": "round", opacity: 0, "stroke-width": 3 / 1.7 }).forEach(([k, v]) => g.setAttribute(k, v));
-  g.style.filter = "drop-shadow(0 0 3px #f0cf6e)"; OVL.appendChild(g); const L = g.getTotalLength(); gsap.set(g, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } });
-  tl.to(g, { opacity: 0.85, duration: 0.2 }, T_ACROSS); tl.to(g, { attr: { "stroke-dashoffset": 0 }, duration: 1.4, ease: "sine.inOut" }, T_ACROSS); tl.to(g, { opacity: 0, duration: 0.8 }, T_ACROSS + 3.0); }
+// "about what would happen to them across the border" (r2: no drawn line, critic B 1): the trader's wagon and the band's boxes pulse
+PULSE(BLK("tri"), T_ACROSS + 0.2, 1.2); ["ger", "nai", "rb4"].forEach((id, k) => PULSE(BLK(id), T_ACROSS + 0.4 + k * 0.08, 1.15));
 // "On the night of the twenty-eighth": plaque; "Geronimo and Naiche slipped away into the mountains": their boxes + the family marks run
 //   south-east into the dark mountains (fast, dust); tags on their names
 BW.date("28 MARCH 1886", T_28 + 0.3); SFX("tick", T_28 + 0.4);

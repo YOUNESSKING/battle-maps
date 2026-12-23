@@ -56,14 +56,14 @@ const RINGP = (p, t, r0 = 12, r1 = 30) => { const c = document.createElementNS(N
 const DUST = { trail: false, dustSize: 16, dustOp: 0.3 };
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the chapter title card, alone over the map to ~2.9 s
-const TITLE = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(14,12,10);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
+const TITLE = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(40,33,26);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">CHAPTER 3</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">THE WALK IN</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
-slam(TITLE, 0.02, { from: 1.6, shake: 4, until: 2.9 });
+slam(TITLE, 0.02, { from: 1.6, shake: 4, until: 3.9 });
 BW.dateNow("AUG. 1886");
 BW.date("24 AUGUST 1886", T_24 + 0.3); SFX("tick", T_24 + 0.4);
 const A2 = [{ name: "US Army", sub: "Gatewood + two scouts", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "the band", color: "#bc2528" }];
-BW.legend(3.2, END + 1, A2);
+BW.legend(4.2, END + 1, A2);
 // frame 0: the band on the heights above the bend (small mounted boxes + family marks); Gatewood's party north of Fronteras
 const CAMP = { r1: [1505, 1000], r2: [1570, 1012], r3: [1530, 1062] };
 Object.entries(CAMP).forEach(([id, p]) => { UNIT(id, "british", p, "cavalry", { ech: "" }); SMALL(id); });

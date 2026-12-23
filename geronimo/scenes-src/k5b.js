@@ -24,8 +24,8 @@ const T_CIT = at(P, "The citizens of Pensacola"), T_ATTR = at(P, "an attraction"
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
 const PEN = [1598, 950], FP = [1572, 989], LAND = [1612, 962];
-camera([[0, 1590, 972, 5.2], [T_CIT, 1592, 970, 5.3], [T_FEB, 1590, 974, 5.4, "sine.inOut"], [T_459 + 0.4, 1588, 980, 5.8, "sine.inOut"], [T_WEED + 0.4, 1580, 984, 6.6, "sine.inOut"],
-  [END, 1582, 984, 4.1]]);
+camera([[0, 1592, 972, 4.0], [T_CIT, 1594, 970, 4.05], [T_FEB, 1592, 974, 4.15, "sine.inOut"], [T_459 + 0.4, 1592, 980, 4.4, "sine.inOut"], [T_WEED + 0.4, 1590, 984, 5.0, "sine.inOut"],
+  [END, 1590, 984, 5.1]]);
 // helpers (shared by agent C's scenes)
 const PULSE = (el, t, k = 1.2) => { const s0 = +gsap.getProperty(el, "scale") || 1; return tl.fromTo(el, { scale: s0 }, { scale: s0 * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };
 const BLK = (id) => B.units[id].el.querySelector(".blk");
@@ -56,7 +56,7 @@ const NOTE = (kicker, line, t, until, top = 640, fs = 50) => { const el = scr0(`
   tl.to(el, { autoAlpha: 0, duration: 0.4 }, until); SFX("tick", t); return el; };
 // parts of a card / note that appear on their own words: el.querySelector(sel) hidden until t
 const PART = (el, sel, t) => { const e = el.querySelector(sel); gsap.set(e, { autoAlpha: 0 }); tl.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, t); return e; };
-const CHTITLE = (n, name, until) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(14,12,10);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
+const CHTITLE = (n, name, until) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(40,33,26);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">CHAPTER ${n}</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">${name}</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
   slam(el, 0.02, { from: 1.6, shake: 4, until }); return el; };
@@ -88,8 +88,8 @@ BW.legend(0, T_ATTR - 0.1, [{ name: "US Army", sub: "the guards", color: "#2c57b
 { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }
 BW.legend(T_RIGHT + 1.0, END + 1, [{ name: "US Army", sub: "the guards", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "the men at Fort Pickens", color: "#bc2528" }]);
 // frame 0: the men at the fort (small red marks), the guards across the channel
-const M0 = [[1568, 988], [1575, 990], [1581, 988], [1572, 992]], MEN = M0.map((p) => MARK(p, 0, "#bc2528", null, 5));
-UNIT("gd", "allies", [1538, 970], "infantry", { ech: "" }); SMALL("gd", 0.6);
+const M0 = [[1574, 989], [1580, 991], [1586, 992], [1592, 992]], MEN = M0.map((p) => MARK(p, 0, "#bc2528", null, 5));
+UNIT("gd", "allies", [1602, 986], "infantry", { ech: "" }); SMALL("gd", 0.55);
 // "The citizens of Pensacola had asked for him": label; pale marks in the town pulse
 PLACE_LABEL("Pensacola", [PEN[0], PEN[1] - 8], T_CIT + 0.3, { size: 26 });
 const CIT = [[1618, 944], [1622, 954], [1614, 960], [1626, 948]].map((p, i) => MARK(p, T_CIT + 0.4 + i * 0.07, "#e9e3d3", null, 4));
@@ -101,20 +101,20 @@ RINGP(FP, T_RIGHT + 0.2, 6, 20);
 // "tourists could buy a pass": a tag at the town's landing
 TAGP("PASS + BOAT TRIP", LAND, T_PASS + 0.05, T_PASS + 3.0, "rgba(27,25,20,.9)", 14, -6);
 // "and take a boat out to the fort": boats cross the bay (steady); Fort Pickens label
-const CROSS = (t, k) => BOAT([[LAND[0] - 4 + k * 3, LAND[1] + 2], [1604, 972], [1592, 982], [1582, 986]], t, 2.6, { until: t + 3.2, px: 10 });
+const CROSS = (t, k) => BOAT([[LAND[0] - 4 + k * 3, LAND[1] + 2], [1600, 970], [1590, 980], [1584, 987]], t, 2.6, { until: t + 3.2, px: 10 });
 [0, 0.9, 1.8].forEach((d, k) => CROSS(T_BOAT + 0.1 + d, k));
 PLACE_LABEL("Fort Pickens", [FP[0] - 10, FP[1] - 6], T_BOAT + 1.0, { size: 26 });
 // "as many as four hundred and fifty-nine people came out to see him": card + more boats; pale marks crowd the island
 CARD("459 VISITORS IN ONE DAY", T_459 + 0.05, T_459 + 3.4);
 [0.2, 0.7, 1.2, 1.7].forEach((d, k) => CROSS(T_459 + d, k));
-const VIS = [[1586, 986], [1592, 985], [1598, 984], [1589, 990], [1595, 989], [1601, 987], [1606, 986]].map((p, i) => MARK(p, T_459 + 2.6 + i * 0.12, "#e9e3d3", null, 3.5));
+const VIS = [[1606, 989], [1610, 988], [1614, 987], [1608, 991], [1612, 990], [1616, 988], [1620, 986]].map((p, i) => MARK(p, T_459 + 2.6 + i * 0.12, "#e9e3d3", null, 3.5));
 // "The men cleared weeds, planted grass and stacked cannonballs": the red marks move round the fort, one beat each
 MEN.forEach((m, i) => MOVE(m, [null, [M0[i][0] + (i % 2 ? 5 : -4), M0[i][1] + (i < 2 ? -2 : 2)]], T_WEED + 0.1 + i * 0.05, 0.8));
 MEN.forEach((m, i) => MOVE(m, [null, [M0[i][0] + (i % 2 ? -3 : 4), M0[i][1] + 1]], T_GRASS + 0.1 + i * 0.05, 0.8));
-MEN.forEach((m, i) => MOVE(m, [null, [1574 + i * 3, 991]], T_BALLS + 0.1 + i * 0.05, 0.8));
+MEN.forEach((m, i) => MOVE(m, [null, [1578 + i * 4, 991]], T_BALLS + 0.1 + i * 0.05, 0.8));
 // "and sold their autographs and handiwork to the visitors": the pale marks come to the men; both pulse
-VIS.slice(0, 4).forEach((m, i) => MOVE(m, [null, [1580 + i * 4, 987 + (i % 2) * 4]], T_SOLD + 0.1 + i * 0.08, 1.0));
+VIS.slice(0, 4).forEach((m, i) => MOVE(m, [null, [1592 + i * 4, 990 + (i % 2) * 2]], T_SOLD + 0.1 + i * 0.08, 1.0));
 tl.fromTo([...MEN.map((m) => m.querySelector(".dot")), ...VIS.slice(0, 4).map((m) => m.querySelector(".dot"))], { scale: 1 }, { scale: 1.45, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", stagger: 0.05, immediateRender: false }, T_SOLD + 1.2);
-focus([1582, 988], 30, T_SOLD + 0.2, END + 1);
+focus([1592, 990], 30, T_SOLD + 0.2, END + 1);
 if (GD.var.audit) LABEL_AUDIT([2, 5, 8, 11, 14, 17, 20, 23, 26], { show: true });
 }

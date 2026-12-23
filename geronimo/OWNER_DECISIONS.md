@@ -67,3 +67,33 @@ Each decision: what, why. The owner pre-approved everything; logged so the owner
     relief (map agent; all skel scenes + the dive close art rebuilt after); c1 picture for "died a prisoner of war" (stamp + greyed box), earlier
     dive fall, the seam's doubled plaque (plate track re-run), c2 visible route trace + grey MEXICAN TROOPS tags everywhere, c3 the band comes down
     the canyon to the blue boxes (no standoff), THE ARMIES subtitles never ahead of their words, bigger small tags.
+16. **Full-film round 1** (26:54, -14.1 LUFS, TP -1.6; LOOK LOCK OK): critic A LOOK **7.8** / REALISM **7.0** YES-with-fixes; critic B STORY+SYNC
+    **8.3** / SOUND+READ **8.4** / FORMAT **8.6** YES-with-fixes, **STAKES PASS**. Merged to main as a milestone (PR #204).
+17. **Round-2 retime** (`tools/retime_ge.py`, critic B #4 + #8): c-2 re-voiced shorter (the mirrors and "three thousand miles" lines dropped from
+    the cold open: chapter 2 tells them; the two May fights kept) = 31.7 s -> 17.4 s; 0.9 s of silence inserted before the first paragraph of every
+    chapter and the payoff, so each chapter title card holds ~0.9 s longer before the first word. Same sample-exact edit on the Kokoro and the
+    voice-A tracks (the new c-2 converted alone with Chatterbox). Narration 1598.35 -> 1592.11 s; chapter 1 now starts at 1:42 (was 1:56).
+    Scenes anchor on the voice silences, so only the changed scenes need rebuilding; the archive was re-cued from fresh whisper words.
+18. **Round-2 fixes** (agents A-E + map + archive): apacheria rebaked with no railroad (wrong under 1820s-1877 dates); border's Southern
+    Pacific redrawn as straight runs (Maricopa .. El Paso); Pensacola Pass opened on gulf; the misplaced gold border line removed; k1d/k8a black
+    flash at the night LIGHT change fixed; the k2b freeze replaced by the band slipping away + captured supplies; k7c's street-scale parade
+    replaced by one Washington ping + a list card of the five chiefs (the 1905 parade photo is an insert there); Fort Marion labelled; guards at
+    Fort Pickens; p1's Fort Sill label renamed "Fort Sill, Oklahoma" (98.4 W is in Oklahoma on the z7 map); chapter title-card panels lifted to
+    rgb(40,33,26) and held 3-4.6 s; archive re-cued (A PROMISE card on "hold on to that promise", the early FLORIDA · ALABAMA · OKLAHOMA line
+    removed, Buffalo 1901 replaced by C. D. Arnold's LoC portrait, the unconfirmed "Asa Daklugie (centre)" label replaced by the 1906 book's own
+    plate "Asa Deklugie, wife and children"). 1854 border stays baked on apacheria (never highlighted under pre-1854 dates).
+19. **Round-2 film:** 26:48, true-peak limiter (Buford #28's) -> **-14.2 LUFS, TP -2.6 dBTP**; gate LOOK LOCK OK, **0 dark frames**, flash
+    sync **11/11**, SOUND LOCK OK.
+20. **Round-3 fixes:** apacheria rebaked WITHOUT the baked border (it showed under 1820s-1851 plaques); a dashed overlay on the same polyline only
+    from post-1854 beats (k1a from the 1870s, k1b, p1); MAR. 1851; c3's block arrow -> an r22 ink trace; k1c/k2b/k2c/k3b/k5c/k8a/p1 fixes (holds,
+    late tags, edge crops, St. Augustine on land, "the American side" on the border, sharp Fort Sill night, Fort Sill as an edge pointer); archive
+    cues (PRISONERS OF WAR after its word, the parade photo on "good show", Miles on "Nelson Miles again", whole names on the ch5-4 print); the
+    16 s end screen is now a slow 4 % push-in (`tools/add_tail.py`).
+21. **Round-3 (final) critics:** A LOOK **8.5** / REALISM **8.6** **SHIP YES** (no must-fix); B STORY+SYNC **9.1** / SOUND+READ **8.8** / FORMAT
+    **9.1** **SHIP YES**, STAKES PASS. B's only must-fix was an ear check on "Chiricahua": the base whisper model hears "Chiri-cala", the small.en
+    model with the word list transcribes voice A correctly at 5.7 s and 48.3 s; not re-voiced (owner backlog). Gate: LOOK LOCK OK, 0 dark
+    frames, flash sync 10/10, SOUND LOCK OK, -14.2 LUFS, TP -2.6. Nice-to-haves left in the README backlog.
+22. **Delivery:** Gofile via the eu-par upload host (api.gofile.io reset every connection through the proxy). RunPod not used.
+    **Publish recommendation:** only after Little Bighorn #27's days 1-3 (published 23 Dec) show the Indian Wars work for us (CTR x AVD near
+    our proven films and Suggested traffic picking up); then the first free slot after it, never right after a flop. If #27 underperforms, bank
+    Geronimo and publish a Revolution / Civil War film first (DATA_RULES 1).

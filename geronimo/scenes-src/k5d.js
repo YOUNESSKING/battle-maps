@@ -22,7 +22,7 @@ const T_FP = at(P, "Fort Pickens"), T_5D = at(P, "five days"), T_6M = at(P, "six
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
 const PEN = [1598, 950], FP = [1572, 989], MV = [1310, 666], LAND = [1606, 960];
-camera([[0, 1585, 982, 5.6], [T_5D, 1586, 982, 5.7], [T_WIV, 1588, 978, 5.6, "sine.inOut"], [T_DIED + 0.6, 1578, 986, 6.4, "sine.inOut"],
+camera([[0, 1590, 982, 4.4], [T_5D, 1591, 982, 4.5], [T_WIV, 1592, 978, 4.4, "sine.inOut"], [T_DIED + 0.6, 1592, 986, 5.0, "sine.inOut"],
   [T_REST + 1.6, 1720, 830, 0.72, "power2.inOut"], [T_AL + 0.4, 1640, 800, 0.8, "sine.inOut"], [T_ELSE + 0.4, 1480, 760, 1.0, "sine.inOut"], [END, 1460, 740, 1.1, "sine.inOut"]]);
 // helpers (shared by agent C's scenes)
 const PULSE = (el, t, k = 1.2) => { const s0 = +gsap.getProperty(el, "scale") || 1; return tl.fromTo(el, { scale: s0 }, { scale: s0 * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };
@@ -54,7 +54,7 @@ const NOTE = (kicker, line, t, until, top = 640, fs = 50) => { const el = scr0(`
   tl.to(el, { autoAlpha: 0, duration: 0.4 }, until); SFX("tick", t); return el; };
 // parts of a card / note that appear on their own words: el.querySelector(sel) hidden until t
 const PART = (el, sel, t) => { const e = el.querySelector(sel); gsap.set(e, { autoAlpha: 0 }); tl.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, t); return e; };
-const CHTITLE = (n, name, until) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(14,12,10);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
+const CHTITLE = (n, name, until) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(40,33,26);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">CHAPTER ${n}</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">${name}</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
   slam(el, 0.02, { from: 1.6, shake: 4, until }); return el; };
@@ -86,18 +86,18 @@ BW.legend(0, T_5D - 0.1, [{ name: "US Army", sub: "the guards", color: "#2c57b7"
 { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }
 BW.legend(T_6M + 3.0, END + 1, [{ name: "US Army", sub: "the guards", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "prisoners", color: "#bc2528" }]);
 // frame 0: the men at the fort, the guards across the channel
-const M0 = [[1568, 988], [1575, 990], [1581, 988], [1572, 992]], MEN = M0.map((p) => MARK(p, 0, "#bc2528", null, 5));
-UNIT("gd", "allies", [1538, 970], "infantry", { ech: "" }); SMALL("gd", 0.6);
+const M0 = [[1574, 989], [1580, 991], [1586, 992], [1592, 992]], MEN = M0.map((p) => MARK(p, 0, "#bc2528", null, 5));
+UNIT("gd", "allies", [1612, 985], "infantry", { ech: "" }); SMALL("gd", 0.55);
 PLACE_LABEL("Fort Pickens", [FP[0] - 10, FP[1] - 6], T_FP + 0.05, { size: 26 });
 // "the promise of five days was partly kept, about six months late": the card, each part on its words
 { const C = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:60px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap"><span class="a">5 DAYS</span><span class="b"> &rarr; ABOUT 6 MONTHS LATE</span></div>`, "", 820, T_5D + 0.05, T_6M + 2.8);
   C.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; PART(C, ".b", T_6M + 0.05); }
 // "In April eighteen eighty-seven, their wives and children were finally brought to the island": a boat from Pensacola; red marks join the men
-BOAT([LAND, [1600, 972], [1590, 982], [1582, 988]], T_WIV + 0.1, 2.4, { until: T_SHE, px: 10 });
-const F0 = [[1584, 992], [1588, 988], [1592, 992], [1586, 996], [1578, 995]];
-const FAM = F0.map((p, i) => MARK([1583, 989], T_ISL + 0.6 + i * 0.1, "#bc2528", null, 4));
+BOAT([LAND, [1600, 970], [1592, 980], [1588, 988]], T_WIV + 0.1, 2.4, { until: T_SHE, px: 10 });
+const F0 = [[1596, 991], [1600, 990], [1604, 990], [1598, 993], [1590, 993]];
+const FAM = F0.map((p, i) => MARK([1590, 990], T_ISL + 0.6 + i * 0.1, "#bc2528", null, 4));
 FAM.forEach((m, i) => MOVE(m, [null, F0[i]], T_ISL + 0.7 + i * 0.1, 0.8));
-RINGP([1580, 991], T_ISL + 1.4, 6, 18);
+RINGP([1590, 991], T_ISL + 1.4, 6, 18);
 // "One of Geronimo's own wives, She-gha, died there that autumn": tag on one mark; it fades (restrained)
 TAGP("SHE-GHA", F0[2], T_SHE + 0.05, T_DIED + 2.2, "#bc2528", 14, 6);
 tl.to(FAM[2], { autoAlpha: 0, duration: 1.4, ease: "sine.inOut" }, T_DIED + 0.6);
