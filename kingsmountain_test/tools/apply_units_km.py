@@ -24,4 +24,7 @@ for s in sys.argv[1:]:
     for old, new in V7.get(s, []):
         assert old in h, (s, old[:50]); h = h.replace(old, new.replace("BSC", str(U.get("banner_scale", 1.7))))
     for im in ("ferguson_head.png", "campbell_noface.png"): shutil.copy(f"assets/media/{im}", f"{d}/assets/media/{im}")
+    # the pennant under a British banner must be the 1606 Union flag: this folder's copied gb_flag_1606.png was a Confederate battle flag
+    # (inherited with the cloned pipeline; never shown in V1-V6), so the real file is taken from marion/
+    shutil.copy("../marion/assets/media/gb_flag_1606.png", f"{d}/assets/media/gb_flag_1606.png")
     assert 'id="v5-units"' in h; open(f"{d}/index.html", "w").write(h); print(s, "colours swapped", n)
