@@ -129,3 +129,28 @@ family; the 1775 map as a recurring object; "more than six hundred ... only abou
 - Neither commander is named in the desk parts of this script, so no banner on the desk sheet.
 - Checks on the final cut: qa_gates nothing suspicious; -14.0 LUFS; look lock on the Style W part (`build/v5_battle.mp4`, shots from `scenes_v5`): LOOK LOCK OK, dark frames 0 / 2328, flash sync 96 / 96, render checks PASS. No critic round (not asked for this change).
 - Not perfect: the miniature is a small web copy (250 x 290 px), fine at banner size but not for a full-screen portrait; Campbell's banner covers one or two boxes beside him; in the 50-59 s close-up the unit boxes are still small (the banner now carries the name there).
+
+## V8 = V7 + the First Light kit's 3D shots, built to read as ONE film (2026-12-23; OWNER_DECISIONS 27-28)
+
+This is the reference build for the full film. Everything below was run in this container; the kit and every render of it stay OUTSIDE the repo.
+
+**Where things are.** Kit: `/home/user/kits/first-light/kit/First Light` (owner's download). Blender 4.4.1 official build in `/opt/blender/blender-4.4.1-linux-x64/` (sha256 checked against download.blender.org). Work copy: `/home/user/kits/first-light/work_kingsmountain/` (`render_hero.sh`, `render_plate.sh`, `tools/km_shot.py`, `tools/km_plate.py`; the drivers are ours, in `tools/first_light/`). Kit files are opened only with `--background --factory-startup --disable-autoexec`; Python that reads kit files runs with `-I`.
+
+**The three kit renders (1280x720, 8 samples, 30 fps, upscaled to 1920x1080 by the driver; about 30-40 s a frame on 4 cores; resumable per frame).**
+1. ORBIT title, 210 frames (about 1 h 35 min): `bash render_hero.sh orbit --dur 7.0`. Landings: 1780 at 1.02 s, THE CAROLINAS 2.28 s, THE AMERICAN SOUTH 5.24 s (`--land-place 2.28 --land-third 5.24` are the driver's defaults for this script).
+2. The real 3D DESK (Atlas set) with our sheet, 195 frames (about 2 h): `bash render_hero.sh atlas --name-color 0.93,0.87,0.70 --hide "Typeset,Wax underline,Draughtsman pencil" --loupe 2.3,-1.3` (driver defaults `--dur 6.5`, land 5.30 s, `--thread-sag 0.55`). Print = `tools/make_atlas_print_km.py OUT.jpg cowpens,alexanders` (Kings Mountain exactly under the kit's fixed pin). The pin and thread touch at clip frame 159, the raised name is down by frame 168. The pale name colour is needed: the kit's dark lettering does not read on our green.
+3. The desk PLATE, one still 5760x3240 at 16 samples (13.5 min): `bash render_plate.sh plates/km_print.jpg plates/km_whole --res 5760x3240 --samples 16 --sheet print --props loupe,notes`, print = `tools/make_plate_print_km.py` (our sheet 1:1, symbols printed, names left off). It writes `km_whole.corners.json`; its `print_corners_flat` are the four corners of our sheet in the picture.
+
+**Plate mode of our composition.** `V8=1 python3 v5/build_v5.py` builds the same desk composition as V7 with the plate as its background: the drawn desk, candle and lamp are removed, and everything that lives on the sheet (unit boxes, names, town sprites, the prisoner column, slips) is glued to the printed sheet through the homography from `print_corners_flat` (`matrix3d` on `#ov`). The camera never leaves the plate. Same film times as V7, so every landing is unchanged. Render: `tools/doc_kit/render_queue.sh renders_v5 v5:0-10.5 v5:77-121.5`.
+
+**Timeline and joins (`tools/assemble_v8_km.sh`).**
+- 0.00-7.00 s kit orbit title. Join 1 (6.5-7.0 s): the last 0.9 s push toward the marker ring, then a bloom to white into our desk plate.
+- 6.50-10.50 s our composition on the plate (card AMERICANS WHO WOULD FIGHT FOR THE KING), with its own push-in on Ferguson's camp from 9.5 s. Join 2 (10.5-10.7 s): 6-frame dissolve into the kit's desk shot; the last plate frame is held 6 frames under it. LESSON: this part is 10.5 s long; trimming it to 10.7 s made every later join slide (the first draft played the battle 7 s early). Every piece before an `xfade` must be at least offset + duration long.
+- 10.50-17.00 s kit desk shot: date card from its first frame, pin lands 15.80 s on "Kings Mountain".
+- Join 3 (17.0-17.85 s): the desk shot's last frame pushed in on the pin, dissolving (0.35 s at 17.5 s) into the cloud dive (V1 frames 300-353, its date plate removed), battle from 19.3 s.
+- 19.30-77.30 s the battle (V7's scenes), graded toward the lamp-lit desk: `colorbalance=rs=0.05:gs=0.02:bs=-0.06:rm=0.06:gm=0.02:bm=-0.07:rh=0.03:bh=-0.05,eq=brightness=0.035:contrast=0.97:saturation=1.06` (chosen on stills side by side). The plate parts are NOT graded.
+- Join 4 (77.3-77.97 s): the rise (V1's dive reversed, 3x) dissolving into the plate composition, which runs to the end.
+- Battle furniture = flat twins of the kit's date card, time card and side key in the kit's fonts (`tools/make_furn_v8_km.py`), so the same cards appear on the 3D desk and over the battle.
+- Sound (`tools/mix_v8_km.py`): taps only on landings that are visible; no whoosh on the dive.
+
+**What is still not seamless** is listed in the hand-over message and OWNER_DECISIONS 28.
