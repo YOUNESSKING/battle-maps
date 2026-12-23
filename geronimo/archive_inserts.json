@@ -1,0 +1,58 @@
+{
+ "ch6-6": {
+  "from": "Among the dead, it is said, was Lozen",
+  "to": "Victorio's sister.",
+  "shots": [
+   {
+    "photo": "assets/media/dark_lozen.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.5
+    ]
+   }
+  ]
+ },
+ "ch7-6": {
+  "from": "to a local school superintendent",
+  "to": "translating.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_book_how_made.jpg",
+    "move": "in",
+    "focus": [
+     0.55,
+     0.3
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "GERONIMO TELLS HIS STORY, WITH S. M. BARRETT AND ASA DAKLUGIE \u00b7 1906",
+    "start": [
+     0.5,
+     0.4
+    ]
+   }
+  ]
+ },
+ "ch8-4": {
+  "from": "Naiche lived at Mescalero",
+  "to": "until nineteen nineteen,",
+  "shots": [
+   {
+    "photo": "assets/media/arch_naiche_c1905.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.25
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "NAICHE \u00b7 PHOTOGRAPH, c. 1906",
+    "start": [
+     0.5,
+     0.3
+    ]
+   }
+  ]
+ }
+}
