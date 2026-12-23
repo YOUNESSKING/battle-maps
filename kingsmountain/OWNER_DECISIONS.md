@@ -72,3 +72,6 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
     names... the important places") and said it is exploration only: the film's maps stay as they are (A). My own step from that
     remark, inside the existing look: from chapter 3 on, scene writers keep at most about 6 printed names in a shot and land a place's
     name on its spoken word (the desk kit's `D.place`); chapter 1's two scenes get the same pass before the full render.
+15. **Re-voice in place, r-4:** "put it in three words" was wrong (the quotation "their infamous mock jury" has four): the paragraph was
+    re-voiced with "four words" inside its own time slot (23.45 s both times), so no other timing moved. TO DO when voice A's conversion
+    ends: convert `audio/revoice_r-4_kokoro.wav` alone with the same reference and splice it into `audio/voice_A.wav` at r-4's start.
