@@ -16,5 +16,6 @@ css += f""".fx .blk{{box-sizing:border-box;border:3px solid {U["edge"]};border-r
 .fx .blk.b{{background:{X(U["edge"])}{wood}{U["blue"]}}} .fx .blk.r{{background:{X(U["edge"])}{wood}{U["red"]}}} .fx .blk i{{display:none}}
 .fx .blk{{width:54px;height:36px;margin:-18px 0 0 -27px}}"""
 s = s.replace("__UK__", str(round(1.15 * U["scale"], 3)))
+s = s.replace("__PLACES__", json.dumps(json.load(open(os.path.join(R, "places.json")))))
 s = s.replace("__V3CSS__", css).replace("__WT__", json.dumps(wt)).replace("__CUES__", json.dumps(C)).replace("__DUR__", "121.5")
 open(f"{R}/index.html", "w").write(s); print("built", len(s))

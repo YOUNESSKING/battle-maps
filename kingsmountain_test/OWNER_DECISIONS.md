@@ -103,3 +103,12 @@ So only the map ARTWORK changes; V3's look stays. Rebuilt the home view: our pai
 
 - Owner on the unit-box mock sheet, verbatim: "Lets go with b then". `units.json` stays as it is: scale 1.5, red #d4472f, blue #1e3f94, edge #f6eeda. No longer pending.
 - Battle furniture: built with option B (the new look's date slip, time slip and side key over the battle; the Style W plaque, pocket watch and THE ARMIES key hidden in `scenes_v5/`). This was the parent session's decision from the owner's "keep the elements of the new look"; the owner has not picked between stills 4A and 4B directly. V1's untouched renders (`renders_full/`) remain the option-A fallback.
+
+## 25. V6: towns on the map, the corners of the first frame (owner, 2026-12-23, on V5, relayed by the parent session)
+
+The owner's words, verbatim: "I do like it, but you have to put a symbol on the map for the towns to represent the towns, not just that empty space in the map. On the first frame, when you show the whole map, there is an empty space in the corners, maybe filled with something relevant."
+
+- Towns: our painted town sprite + carved arced names for Gilbert Town and Charlotte; a smaller symbol for places that were not towns (a homestead for the Cowpens and Biggerstaff's, a ford mark for Cherokee Ford and Alexander's Ford); FACT_NOTES rows 20-25; baked onto the sheet by `tools/make_sheet_km.py`. No roads added (only the one kit road is sourced). My choice: the place names are part of the printed sheet and so are on screen from the start, like any map; Biggerstaff's name still lands on its spoken word.
+- Corners: on the sheet a compass rose and a 10-mile scale bar; on the desk the real 1881 printed pages that are read later (Draper p.340, p.510, p.511), a candle in a brass dish and brass dividers, all drawn by us. No cartouche "THE CAROLINAS 1780": those words land as the raised lettering on the narrator's words.
+- Also fixed in the desk parts: the two texts that were about 4 frames early; the diary pages are 20 % larger with whole lines.
+- Proof sheet: `build/sheets/v6_proof.jpg`.
