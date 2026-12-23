@@ -1,0 +1,42 @@
+# Battle 30 "Kings Mountain: what happened to both armies after": decisions under the owner's pre-approval
+
+Brief: `research/START_BATTLE_30_KINGS_MOUNTAIN.md`. Each decision: what, why. Logged so the owner can overrule any of them.
+The 2-minute test's own log (the look decisions 21-25 the film starts from): `kingsmountain_test/OWNER_DECISIONS.md`.
+
+## Decisions
+1. **Working folder** `kingsmountain/` = a copy of the `littlebighorn/` pipeline (as #29 did) with the committed files of
+   `kingsmountain_test/` laid on top (script, v3/v5 desk code, tools, kit data, units.json). Branch `claude/battle-30-kingsmountain` from main.
+2. **Flag files.** The pipeline copy carried `assets/media/gb_flag_1606.png` and `us_flag_13star.png` that were really other flags
+   (a Confederate battle flag and a 37-star flag, inherited from Civil War / 1876 films; found by the test session). Replaced with the real
+   files from `marion/assets/media`; the wrong-era flags were deleted from this folder. The film shows NO flags: both sides were Americans.
+3. **Research:** two agents -> `research/FACT_NOTES_part1.md` (chapters 1-4) and `FACT_NOTES_part2.md` (chapters 5-8). Calls made from them:
+   - Ferguson's proclamation is read as Draper prints it ("degraded forever and ever"); the "pissed upon" wording is not verified against 1780.
+   - The "fire and sword" message is told as Shelby's later telling (first printed 1823; not in Ferguson's surviving papers).
+   - Losses: "about a hundred and sixty killed, about a hundred and sixty badly wounded, more than six hundred prisoners" (the familiar
+     157 / 163 / 698 is a composite of two counts); Patriots 28 killed, 62 wounded (official).
+   - "Tarleton's quarter" is put in nobody's mouth; "Buford" as the countersign rests on a ballad note printed the next year.
+   - The volley into the prisoners is told as ONE witness (Lt Joseph Hughes, 1833) with Draper's own caution.
+   - Who stopped the hangings is disputed (Shelby says Shelby; others the commanding officer): "the colonels stopped it".
+   - Mrs Biggerstaff burying the nine = local tradition, said so, no first name (Martha / Mary disputed).
+   - Prisoners reached Bethabara on 23 October (not 24); the 188 were handed to the courts, the enlistments were a separate group;
+     "about three hundred" ever reached Bethabara; the fate of the last ~130 is not stated.
+   - Cornwallis left Charlotte on 12 October (letters) and reached Winnsboro "at the end of October"; no "hornets' nest".
+   - Cornwallis's line is "so totally disheartened" (to Clinton, 3 Dec 1780); Clinton's "first link of a chain of evils" and Jefferson's
+     "turn of the tide" (1822) are told as hindsight.
+   - William Campbell died aged 35 (not 36); no likeness of him exists: a name banner without a face.
+   - Sevier's 1788 arrest: "he was never tried" (the escape story has several versions). The Cherokee campaign of December 1780 is told plainly.
+   - 1930: Hoover did not mention Ferguson and did not unveil the stone; a private donor paid; the crowd is "tens of thousands"
+     (30,000 to 80,000 in the sources); the cairn's beginning is not documented.
+4. **Script v1** (`script.md`, about 3,570 words, about 23 minutes): the test's cold open k-1 to k-7 unchanged except ONE added sentence in
+   k-7 that plants the open loop the brief asks for (the 1930 stone: "Hold on to that stone"), paid off in chapter 8; the 600 -> 130
+   number is answered in chapter 5. Chapters: 1 Fire and Sword, 2 One Hour, 3 Quarter, 4 Red Chimneys, 5 Thirty-two Miles of Rain,
+   6 Cornwallis Turns Back, 7 The Men Who Went Home, 8 A Stone for the Enemy. Subscribe asks in chapter 1 (f-4) and at the start of
+   chapter 6 (c-1), both framed as "we show you the page". The sign-off points to our Morgan / Cowpens film.
+5. **Titles (vidIQ, 2026-12-23):** A MAIN "900 Riflemen Won Kings Mountain in One Hour — So What Happened to Both Armies After?" **94**
+   (the brief's lead; it matches the thumbnail caption 900 WON IN ONE HOUR); B "They Won Kings Mountain in One Hour — So Why Did They Hang
+   9 Prisoners a Week Later?" **98**; C "The Overmountain Men Won Kings Mountain in One Hour — So What Happened to Them?" **96**. Also scored:
+   "Kings Mountain Was Won in One Hour — So What Happened to the Winners and the 600 Prisoners?" 98; "Over 600 Loyalists Surrendered at Kings
+   Mountain — So Why Were Only 130 Still Prisoners?" 89 (close to the clone's title: not used). Every claim is literally true: about 900
+   riflemen (the official report's figure), one hour (65 minutes), nine hanged on 14 October = one week later.
+6. **The look is built as a kit:** `DESK_KIT_BRIEF.md` -> `desk/` (the V6 desk composition turned into a small API so each chapter is a short
+   scene script); the Style W battle scenes keep `kit/build_scene.py --borrow` with the unit setting applied on top, as in the test.
