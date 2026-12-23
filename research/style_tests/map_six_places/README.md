@@ -1,6 +1,6 @@
 # The Carolinas, six places: a map look test (23 Dec 2026)
 
-**Status: a picture only. Nothing here is used by any film, by the kit or by the pipeline. No rule was changed.**
+**Status: APPROVED by the owner on 23 Dec 2026 ("Yes the film shoud take the new look") and now the rule for the map on the desk: STYLE_LOCK 2j. Kings Mountain #30 is the first film to use it.** Until that approval it was a picture only, as the next paragraph says.
 The owner asked for it while looking at the Kings Mountain tests ("just me and you chatting"), then asked for it to be run
 through two critic agents until both gave 9 out of 10. It is kept here so the work is not lost; the film's maps take this
 look only if the owner says so.
