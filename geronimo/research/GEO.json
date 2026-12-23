@@ -1,0 +1,639 @@
+{
+ "points": {
+  "bd/skeleton_canyon_surrender": {
+   "ll": [
+    31.59972,
+    -109.07333
+   ],
+   "src": "Geronimo Surrender Site, NRHP 98000170 (Lawton's cairn on the bluff at the W edge of Skeleton Canyon), Wikipedia/GNIS",
+   "acc_m": 150
+  },
+  "bd/skeleton_canyon": {
+   "ll": [
+    31.59,
+    -109.0361
+   ],
+   "src": "Skeleton Canyon (Canon Bonita), Wikipedia/GNIS feature point, Peloncillo Mtns",
+   "acc_m": 500
+  },
+  "bd/surrender_monument": {
+   "ll": [
+    31.6958,
+    -109.1289
+   ],
+   "src": "Geronimo Surrender Monument (1934) on AZ 80, HMdb 28355 (31 41.746 N 109 7.736 W): MODERN marker, not the site",
+   "acc_m": 30
+  },
+  "bd/guadalupe_canyon": {
+   "ll": [
+    31.38,
+    -108.99
+   ],
+   "src": "Guadalupe Canyon near the AZ/NM/Sonora corner, estimate from USGS topo memory; LOW",
+   "acc_m": 3000
+  },
+  "bd/san_simon_valley": {
+   "ll": [
+    31.8,
+    -109.17
+   ],
+   "src": "San Simon Valley label point (W of the Peloncillos), estimate",
+   "acc_m": 3000
+  },
+  "bd/canyon_embudos": {
+   "ll": [
+    31.07,
+    -109.22
+   ],
+   "src": "Canon de los Embudos: Sierra Los Embudos (INEGI Agua Prieta map), Arroyo Los Embudos joins Cajon Bonito near Cuchuverachi (CONAGUA aquifer 2630), '18-20 mi S of the border' (HistoryNet; LA Westerners Branding Iron 314), '25 mi S of San Bernardino' (Faison). LOW: no surveyed point",
+   "acc_m": 8000
+  },
+  "bd/cuchuverachi": {
+   "ll": [
+    31.124,
+    -109.296
+   ],
+   "src": "Rancho Cuchuverachi (Google Maps), on the Cajon Bonito; reference for Embudos",
+   "acc_m": 500
+  },
+  "bd/san_bernardino_ranch": {
+   "ll": [
+    31.334,
+    -109.268
+   ],
+   "src": "brief (Slaughter Ranch / San Bernardino Ranch NHL)",
+   "acc_m": 300
+  },
+  "bd/fort_bowie": {
+   "ll": [
+    32.146,
+    -109.436
+   ],
+   "src": "brief (Fort Bowie NHS)",
+   "acc_m": 300
+  },
+  "bd/apache_pass": {
+   "ll": [
+    32.153,
+    -109.452
+   ],
+   "src": "Apache Pass summit road, Fort Bowie NHS (estimate from NPS map)",
+   "acc_m": 800
+  },
+  "bd/fort_huachuca": {
+   "ll": [
+    31.553,
+    -110.346
+   ],
+   "src": "Fort Huachuca old post (brief 31.55,-110.35)",
+   "acc_m": 500
+  },
+  "bd/fronteras": {
+   "ll": [
+    30.898,
+    -109.564
+   ],
+   "src": "brief (Fronteras, Sonora)",
+   "acc_m": 500
+  },
+  "bd/bavispe": {
+   "ll": [
+    30.48,
+    -108.94
+   ],
+   "src": "brief (Bavispe, Sonora)",
+   "acc_m": 800
+  },
+  "bd/tombstone": {
+   "ll": [
+    31.713,
+    -110.068
+   ],
+   "src": "brief (Tombstone, founded 1879)",
+   "acc_m": 300
+  },
+  "bd/bisbee": {
+   "ll": [
+    31.448,
+    -109.928
+   ],
+   "src": "brief (Bisbee, 1880)",
+   "acc_m": 300
+  },
+  "bd/bowie_station": {
+   "ll": [
+    32.32,
+    -109.49
+   ],
+   "src": "brief (Bowie Station on the Southern Pacific, 1880)",
+   "acc_m": 500
+  },
+  "bd/sierra_de_teras": {
+   "ll": [
+    30.7667,
+    -109.0833
+   ],
+   "src": "Sierra (Pilares) de Teras, GeoNames 3981872 / Mapcarta; inside the great bend of the Bavispe (Suter, Teras fault paper)",
+   "acc_m": 3000
+  },
+  "bd/bavispe_bend": {
+   "ll": [
+    30.827,
+    -109.222
+   ],
+   "src": "the great (north) bend of the Bavispe at today's Colonia Morelos (founded 1900; es.wikipedia 30.8269,-109.2236): river point only, no 1886 town",
+   "acc_m": 1500
+  },
+  "bd/gatewood_meeting": {
+   "ll": [
+    30.86,
+    -109.17
+   ],
+   "src": "Gatewood meets Geronimo 25 Aug 1886 'at a bend of the Bavispe in the Teres Mountains' (HistoryNet; Army Hist. Foundation; Utley: rancher\u00eda atop a ridge overlooking the great bend). Estimate on the bend, LOW",
+   "acc_m": 8000
+  },
+  "bd/chiricahua_mountains": {
+   "ll": [
+    31.846,
+    -109.291
+   ],
+   "src": "Chiricahua Peak (label point)",
+   "acc_m": 1000
+  },
+  "bd/cochise_stronghold": {
+   "ll": [
+    31.923,
+    -109.97
+   ],
+   "src": "Cochise Stronghold, Dragoon Mountains (Coronado NF)",
+   "acc_m": 800
+  },
+  "bd/dragoon_mountains": {
+   "ll": [
+    31.87,
+    -110.02
+   ],
+   "src": "Dragoon Mountains label point",
+   "acc_m": 3000
+  },
+  "bd/peloncillo_mountains": {
+   "ll": [
+    31.7,
+    -109.03
+   ],
+   "src": "Peloncillo Mountains (Hidalgo/Cochise) label point",
+   "acc_m": 3000
+  },
+  "bd/sierra_madre": {
+   "ll": [
+    30.15,
+    -108.55
+   ],
+   "src": "northern Sierra Madre Occidental label point (E of the Bavispe valley)",
+   "acc_m": 10000
+  },
+  "bd/tucson": {
+   "ll": [
+    32.2217,
+    -110.9265
+   ],
+   "src": "Tucson",
+   "acc_m": 500
+  },
+  "bd/janos": {
+   "ll": [
+    30.888,
+    -108.193
+   ],
+   "src": "brief (Janos, Chihuahua; 1851 massacre)",
+   "acc_m": 800
+  },
+  "bd/el_paso": {
+   "ll": [
+    31.759,
+    -106.487
+   ],
+   "src": "El Paso, TX",
+   "acc_m": 1000
+  },
+  "bd/deming": {
+   "ll": [
+    32.269,
+    -107.758
+   ],
+   "src": "Deming, NM (railroad town 1881)",
+   "acc_m": 800
+  },
+  "bd/lordsburg": {
+   "ll": [
+    32.35,
+    -108.709
+   ],
+   "src": "Lordsburg, NM (1880, SP)",
+   "acc_m": 800
+  },
+  "bd/willcox": {
+   "ll": [
+    32.253,
+    -109.832
+   ],
+   "src": "Willcox, AZ (1880, SP)",
+   "acc_m": 800
+  },
+  "bd/benson": {
+   "ll": [
+    31.968,
+    -110.294
+   ],
+   "src": "Benson, AZ (1880, SP)",
+   "acc_m": 800
+  },
+  "bd/silver_city": {
+   "ll": [
+    32.77,
+    -108.28
+   ],
+   "src": "Silver City, NM (1870)",
+   "acc_m": 800
+  },
+  "ap/san_carlos_agency": {
+   "ll": [
+    33.18,
+    -110.5
+   ],
+   "src": "OLD San Carlos Agency (1873-1930) at the San Carlos / Gila junction, now under San Carlos Lake (Coolidge Dam 1930); estimate (brief gave modern San Carlos town 33.35,-110.45)",
+   "acc_m": 3000
+  },
+  "ap/fort_apache": {
+   "ll": [
+    33.79,
+    -109.99
+   ],
+   "src": "brief (Fort Apache Historic Park)",
+   "acc_m": 300
+  },
+  "ap/turkey_creek": {
+   "ll": [
+    33.73,
+    -109.85
+   ],
+   "src": "Turkey Creek camp (May 1885 breakout), SE of Fort Apache; estimate, LOW",
+   "acc_m": 8000
+  },
+  "ap/casas_grandes": {
+   "ll": [
+    30.37,
+    -107.95
+   ],
+   "src": "Casas Grandes, Chihuahua",
+   "acc_m": 1000
+  },
+  "ap/mescalero": {
+   "ll": [
+    33.16,
+    -105.77
+   ],
+   "src": "brief (Mescalero agency)",
+   "acc_m": 800
+  },
+  "ap/ojo_caliente": {
+   "ll": [
+    33.58,
+    -107.6
+   ],
+   "src": "brief (Ojo Caliente / Warm Springs agency)",
+   "acc_m": 1500
+  },
+  "ap/santa_rita": {
+   "ll": [
+    32.8,
+    -108.07
+   ],
+   "src": "Santa Rita del Cobre (copper mines), NM",
+   "acc_m": 1500
+  },
+  "ap/mogollon_rim": {
+   "ll": [
+    34.3,
+    -110.9
+   ],
+   "src": "Mogollon Rim label point",
+   "acc_m": 10000
+  },
+  "ap/phoenix": {
+   "ll": [
+    33.448,
+    -112.074
+   ],
+   "src": "Phoenix (1868 settlement)",
+   "acc_m": 1000
+  },
+  "us/san_antonio": {
+   "ll": [
+    29.4241,
+    -98.4936
+   ],
+   "src": "San Antonio",
+   "acc_m": 1000
+  },
+  "us/fort_sam_houston": {
+   "ll": [
+    29.4586,
+    -98.44
+   ],
+   "src": "Fort Sam Houston quadrangle (Geronimo held here Sep-Oct 1886)",
+   "acc_m": 500
+  },
+  "us/pensacola": {
+   "ll": [
+    30.4213,
+    -87.2169
+   ],
+   "src": "Pensacola",
+   "acc_m": 1000
+  },
+  "us/fort_pickens": {
+   "ll": [
+    30.327,
+    -87.29
+   ],
+   "src": "brief (Fort Pickens, Santa Rosa Island)",
+   "acc_m": 200
+  },
+  "us/st_augustine": {
+   "ll": [
+    29.8979,
+    -81.3115
+   ],
+   "src": "St. Augustine; Fort Marion = Castillo de San Marcos",
+   "acc_m": 200
+  },
+  "us/mount_vernon_barracks": {
+   "ll": [
+    31.09,
+    -88.01
+   ],
+   "src": "brief (Mount Vernon Arsenal/Barracks, Searcy Hospital site)",
+   "acc_m": 500
+  },
+  "us/mobile": {
+   "ll": [
+    30.6954,
+    -88.0399
+   ],
+   "src": "Mobile",
+   "acc_m": 1000
+  },
+  "us/carlisle": {
+   "ll": [
+    40.2015,
+    -77.1889
+   ],
+   "src": "Carlisle, PA (Carlisle Indian Industrial School at the barracks ~40.21,-77.17)",
+   "acc_m": 1000
+  },
+  "us/washington": {
+   "ll": [
+    38.8951,
+    -77.0364
+   ],
+   "src": "Washington, DC",
+   "acc_m": 1000
+  },
+  "us/fort_sill": {
+   "ll": [
+    34.656,
+    -98.4
+   ],
+   "src": "Fort Sill Old Post Quadrangle (brief 34.659,-98.400)",
+   "acc_m": 300
+  },
+  "us/lawton": {
+   "ll": [
+    34.6036,
+    -98.3959
+   ],
+   "src": "Lawton, OK (founded Aug 1901)",
+   "acc_m": 1000
+  },
+  "us/omaha": {
+   "ll": [
+    41.2565,
+    -95.9345
+   ],
+   "src": "Omaha (Trans-Mississippi Exposition 1898)",
+   "acc_m": 1000
+  },
+  "us/st_louis": {
+   "ll": [
+    38.627,
+    -90.1994
+   ],
+   "src": "St. Louis (Louisiana Purchase Exposition 1904)",
+   "acc_m": 1000
+  },
+  "us/buffalo": {
+   "ll": [
+    42.8864,
+    -78.8784
+   ],
+   "src": "Buffalo (Pan-American Exposition 1901)",
+   "acc_m": 1000
+  },
+  "gf/pensacola_bay": {
+   "ll": [
+    30.4,
+    -87.15
+   ],
+   "src": "Pensacola Bay label point",
+   "acc_m": 3000
+  },
+  "gf/mobile_bay": {
+   "ll": [
+    30.45,
+    -87.98
+   ],
+   "src": "Mobile Bay label point",
+   "acc_m": 3000
+  },
+  "gf/fort_barrancas": {
+   "ll": [
+    30.348,
+    -87.296
+   ],
+   "src": "Fort Barrancas (Pensacola Navy Yard side, opposite Fort Pickens)",
+   "acc_m": 300
+  },
+  "fs/geronimo_grave": {
+   "ll": [
+    34.6968,
+    -98.3704
+   ],
+   "src": "Geronimo's grave, Beef Creek Apache Cemetery (Google Maps / OHS marker 34.6960,-98.3710; GNIS Beef Creek Apache Cem 34 41 48 N 98 22 17 W). NOTE brief guess -98.4425 was wrong",
+   "acc_m": 50
+  },
+  "fs/chihuahua_cemetery": {
+   "ll": [
+    34.6958,
+    -98.3683
+   ],
+   "src": "Chief Chihuahua Apache Cemetery, GNIS 344145N 0982206W",
+   "acc_m": 100
+  },
+  "fs/medicine_bluffs": {
+   "ll": [
+    34.672,
+    -98.414
+   ],
+   "src": "Medicine Bluffs on Medicine Bluff Creek, NW of the old post (estimate)",
+   "acc_m": 500
+  },
+  "fs/geronimo_village": {
+   "ll": [
+    34.715,
+    -98.355
+   ],
+   "src": "Geronimo's village on Cache Creek NE of the post (Debo; Fort Sill NHL). Estimate, UNVERIFIED, LOW",
+   "acc_m": 2500
+  },
+  "fs/apache_villages": {
+   "ll": [
+    34.72,
+    -98.38
+   ],
+   "src": "the Chiricahua villages (12 or so, each under a headman) spread along Cache Creek and Medicine Bluff Creek, N/NE of the post, 1894-1913; area label point, LOW",
+   "acc_m": 4000
+  },
+  "fs/mount_scott": {
+   "ll": [
+    34.7467,
+    -98.532
+   ],
+   "src": "Mount Scott, Wichita Mountains",
+   "acc_m": 200
+  },
+  "fs/wichita_mountains": {
+   "ll": [
+    34.76,
+    -98.68
+   ],
+   "src": "Wichita Mountains label point",
+   "acc_m": 5000
+  }
+ },
+ "lines": {
+  "us_mexico_border": {
+   "ll": [
+    [
+     31.7833,
+     -106.5283
+    ],
+    [
+     31.7833,
+     -108.2083
+    ],
+    [
+     31.3333,
+     -108.2083
+    ],
+    [
+     31.3333,
+     -111.0747
+    ],
+    [
+     32.4875,
+     -114.8126
+    ]
+   ],
+   "src": "Gadsden Purchase line 1853/54 (Emory survey 1855; re-marked 1892-94): parallel 31 47 N from the Rio Grande, 108 12 30 W, parallel 31 20 N to 111 04 29 W, straight to the Colorado"
+  },
+  "sp_railroad": {
+   "ll": [
+    [
+     33.06,
+     -112.05
+    ],
+    [
+     32.88,
+     -111.76
+    ],
+    [
+     32.72,
+     -111.5
+    ],
+    [
+     32.4,
+     -111.2
+    ],
+    [
+     32.22,
+     -110.97
+    ],
+    [
+     32.05,
+     -110.7
+    ],
+    [
+     31.968,
+     -110.294
+    ],
+    [
+     32.03,
+     -110.04
+    ],
+    [
+     32.253,
+     -109.832
+    ],
+    [
+     32.32,
+     -109.49
+    ],
+    [
+     32.27,
+     -109.22
+    ],
+    [
+     32.23,
+     -108.98
+    ],
+    [
+     32.35,
+     -108.709
+    ],
+    [
+     32.17,
+     -108.44
+    ],
+    [
+     32.21,
+     -108.05
+    ],
+    [
+     32.269,
+     -107.758
+    ],
+    [
+     32.2,
+     -107.4
+    ],
+    [
+     32.03,
+     -106.85
+    ],
+    [
+     31.83,
+     -106.6
+    ],
+    [
+     31.759,
+     -106.487
+    ]
+   ],
+   "src": "Southern Pacific across S Arizona / NM, completed to Deming Mar 1881, El Paso May 1881: station points (Maricopa, Casa Grande, Picacho, Tucson, Benson, Dragoon, Willcox, Bowie, San Simon, Steins, Lordsburg, Separ, Gage, Deming), segments between estimated; ~2 km"
+  }
+ },
+ "meta": {
+  "note": "Battle 29 Geronimo map points; each with src + acc_m. LOW = acc >= 3000 m or marked LOW."
+ }
+}

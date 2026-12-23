@@ -1,0 +1,261 @@
+{
+ "name": "Stuart #25 hook (dive onto the Union lines east of Richmond, June 1862)",
+ "_content": "DRAFT (scene agent H, 2026-12-10). map / target / times / overlays of ONE film (map px of penwide; film seconds). Everything else is the locked v6 dive (lock v2). closeBox = rich inside penwide from the two maps' origin_world_px (z14 / 8 - z11 origin): 1056.25, 608.125, 360 x 202.5. K 2.0 (as Custer): target y / K = 363 v6 units of map above the anchor (Custer 356, Wayne 352), so no void above the wide map; NOT verified in a render. target = hook-a's landed centre (rich 1450,940 = between the blue line and the red corps). sw 7.4 (Wayne): landing 8.8 s, 'Richmond' is spoken at ~12.58 (voice.wav, end of hook-1: 10.10-13.07). landKey = hook-a's camera at SW+1.5 (rich x2.6 = penwide x20.8; dist = 1080 / (20.8 * K * 2 tan 16 deg) = 45.27). gradeMatch = Custer's values (the coordinator measures the landed 3D frame vs hook-a). plaque 0.62 = 'eighteen' onset (syllable timing in 0.04-1.89 'In June eighteen sixty-two'). Pins: the Union corps red (Seven Pines, Fair Oaks, Porter north of the Chickahominy, + the Bottom's Bridge corps dropping on 'A Union army' 5.75), the White House depot (W box), the thin blue line before Richmond via assets/blue_box.png (Longstreet decision 13 / Custer), the US 34-star (gb_flag_1606.png) and the First National (moultrie_flag.png). Flag pins have no start time in the locked dive (visible from frame 0, gone at SW-0.2). The Richmond ring on 'its capital' cannot be a dive pin (no ring kind): stamp LOSING ITS CAPITAL (the narrator's words, STYLE_LOCK 1c) on 'losing its capital' instead (3.9-6.3); hook-a pulses the gold ring on Richmond on its word (12.6) in 2D. Trace UA = the Union advance up the Peninsula (Yorktown -> Williamsburg -> New Kent -> Bottom's Bridge, penwide/williamsburg_road reversed) on 'close to losing' (2.4). Asset files in dive/assets: gb_flag_1606.png, moultrie_flag.png (stuart/assets/media), blue_box.png (= stuart/assets/media/dive_blue_box.png). | pilot fixes (critics A1 / A2, 2026-12-10): the red corps pins moved east of the city toward Fair Oaks / Bottom's Bridge (Porter north of the Chickahominy) and kept to 6.9 s (the deck); = hook-a's WR / WB layout.",
+ "maps": {
+  "wide": "penwide",
+  "wideSize": [
+   2880,
+   1620
+  ],
+  "close": "rich",
+  "closeBox": [
+   1056.25,
+   608.125,
+   360,
+   202.5
+  ]
+ },
+ "K": 2.0,
+ "target": [
+  1237.5,
+  725.625
+ ],
+ "sw": 7.4,
+ "landDur": 1.4,
+ "dur": 9.6,
+ "landKey": {
+  "at": [
+   1518.0,
+   706.0
+  ],
+  "dist": 45.27,
+  "tilt": 7,
+  "yaw": 0,
+  "fov": 32
+ },
+ "gradeMatch": {
+  "M3": [
+   107.4,
+   110.8,
+   66.2
+  ],
+  "S3": [
+   9.1,
+   8.3,
+   7.3
+  ],
+  "M2": [
+   109.1,
+   112.9,
+   60.8
+  ],
+  "S2": [
+   9.7,
+   9.2,
+   8.0
+  ]
+ },
+ "plaque": {
+  "t": 0.62,
+  "month": "June 1862"
+ },
+ "roads": {
+  "UA": [
+   [
+    2437,
+    1316
+   ],
+   [
+    2384,
+    1357
+   ],
+   [
+    2298,
+    1313
+   ],
+   [
+    2242,
+    1272
+   ],
+   [
+    2188,
+    1240
+   ],
+   [
+    2144,
+    1154
+   ],
+   [
+    2107,
+    1104
+   ],
+   [
+    2087,
+    1063
+   ],
+   [
+    2046,
+    1029
+   ],
+   [
+    2020,
+    979
+   ],
+   [
+    1984,
+    870
+   ],
+   [
+    1890,
+    822
+   ],
+   [
+    1809,
+    798
+   ],
+   [
+    1745,
+    784
+   ],
+   [
+    1668,
+    786
+   ],
+   [
+    1542,
+    769
+   ],
+   [
+    1480,
+    809
+   ],
+   [
+    1386,
+    814
+   ],
+   [
+    1371,
+    814
+   ]
+  ]
+ },
+ "pins": [
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XXX",
+   "p": [
+    1310,
+    785
+   ],
+   "t0": 0,
+   "t1": 6.9,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XXX",
+   "p": [
+    1370,
+    805
+   ],
+   "t0": 0,
+   "t1": 6.9,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XXX",
+   "p": [
+    1275,
+    620
+   ],
+   "t0": 0,
+   "t1": 6.9,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "XXX",
+   "p": [
+    1430,
+    795
+   ],
+   "t0": 5.75,
+   "t1": 6.9,
+   "region": "wide",
+   "fade": 0.3,
+   "drop": true
+  },
+  {
+   "kind": "box",
+   "sym": "W",
+   "ech": "",
+   "p": [
+    1726,
+    682
+   ],
+   "t0": 0,
+   "t1": 6.9,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "flag",
+   "src": "assets/gb_flag_1606.png",
+   "p": [
+    1470,
+    735
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/moultrie_flag.png",
+   "p": [
+    1088,
+    822
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1205,
+    770
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1200,
+    830
+   ]
+  },
+  {
+   "kind": "stamp",
+   "text": "LOSING ITS CAPITAL",
+   "p": [
+    1075,
+    885
+   ],
+   "t0": 3.9,
+   "t1": 6.3,
+   "fade": 0.25
+  }
+ ],
+ "flagsOffBeforeSwap": 0.2,
+ "trace": {
+  "roads": [
+   "UA"
+  ],
+  "t0": 2.4,
+  "t1": 4.2
+ }
+}
