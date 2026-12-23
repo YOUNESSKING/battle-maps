@@ -395,6 +395,17 @@ backlog: `research/look_lock_stylew/LOCK.md`. Gate: `research/look_lock_stylew/t
 pass the lint (build_scene.py runs it on every `--borrow` build), and `--mp4` must pass on every render (dark frames, flash sync). Only
 the owner changes the lock: an approved test, then a new lock version.
 
+## 2h. UNIT BOXES: BIGGER, VERMILION + NAVY (LOCKED, owner 2026-12-23: "Lets go with b then")
+
+The owner on the Kings Mountain test stills: "these boxes are kind of too small and their color are not right. Maybe using another shade of red and blue." Shown three pairs on one sheet (`research/style_tests/unit_boxes/unit_box_options_2026-12-23.jpg`), the owner picked B. Where this conflicts with 2d-2g on box size or colour, 2h wins. Films already made keep their boxes.
+
+1. **Size: 1.5x the r22 size.** A battle box is about 71 x 45 px on a 1920 px frame (it was about 47 x 30, 2.4 % of the frame width). Do not go to 1.8x: neighbours touch in tight formations. Check on a still that neighbours on a line do not touch.
+2. **Colours:** red side **#d4472f** (vermilion; was about #aa0828), blue side **#1e3f94** (navy; was about #2e4bac). The hero is still blue and the enemy red.
+3. **Edge:** cream **#f6eeda**, about 3 px at this size, a cream cross (the type symbol in cream), and a soft dark drop shadow so the box lifts off the map.
+4. **Why (measured on the stills):** the old red and blue had almost the same brightness as each other (contrast 1.02) and as the green ground (about 1.2), so only the hue separated them. With B, red is lighter than the ground and blue darker: 1.46 and 1.48 against the ground, 2.16 between the sides.
+5. **One setting everywhere:** every unit box on overview and battle maps, THE ARMIES key / the side colour key, trails and prisoner columns use the same size factor and the same two colours.
+6. **Status of the code (2026-12-23):** the setting exists only in the Kings Mountain test (`kingsmountain_test/units.json` + `kingsmountain_test/tools/apply_units_km.py`, branch `claude/test-kings-mountain`, applied to copies of built scenes). It is NOT yet a kit setting. The next film ports it into the kit (`marion/kit`) as one setting. Until the look-lock goldens are renewed with the owner's approval of that film's stills, `check_look_lock.py` will flag box size and colour: report those lines as expected, never edit the lock to make them pass.
+
 ## 3. Sound effects (locked files and levels)
 Rule: every visual beat has a sound, and **the boom is always on the impact** (launches are quiet). **Aircraft sounds only when an aircraft is on screen** (owner 2026-10-06): never a plane/jet/heli sound over parachutes or an empty sky; give `K.aircraft` the sound (its default) or show the planes. Levels are dB in `sfx_mix_lib.py`:
 
