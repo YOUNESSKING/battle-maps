@@ -1,0 +1,14 @@
+{
+ "_": "kmwide sheet: V6's places (kingsmountain_test/tools/make_sheet_km.py; FACT_NOTES rows 20-25). key = a key of kit/PLACES.md (xy is then optional) ; sym town|home|ford|fort|court|mill ; side above|below|left|right ; size = lettering",
+ "plate": ["marion/assets/kmwide_m.jpg"],
+ "places": [
+  {"key": "gilbert_town", "xy": [971, 571], "sym": "town", "name": "Gilbert Town", "side": "above", "size": 92},
+  {"key": "charlotte", "xy": [2572, 887], "sym": "town", "name": "Charlotte", "side": "above", "size": 92, "ldx": -170},
+  {"key": "cowpens", "xy": [1152, 1048], "sym": "home", "name": "The Cowpens", "size": 64},
+  {"key": "biggerstaffs", "xy": [1140, 509], "sym": "home"},
+  {"key": "cherokee_ford", "xy": [1530, 1161], "sym": "ford", "angle": 35, "name": "Cherokee Ford", "size": 64},
+  {"key": "alexanders_ford", "xy": [819, 757], "sym": "ford", "angle": -20, "name": "Alexander's Ford", "size": 64}
+ ],
+ "compass": {"xy": [2665, 215], "r": 105},
+ "scale": {"xy": [150, 1480], "miles": 10, "px_per_km": 16.02}
+}

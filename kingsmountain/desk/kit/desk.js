@@ -91,7 +91,7 @@ const glow=(t,b,s)=>{ const n=D.nightT.at(t)/0.8; return n<0.01?"none":`brightne
 /* places: painted symbols + carved names, large on the wide view, easing down as the camera comes close */
 function placeSprite(p){ const f=fx([p.x/2,p.y/2]); f.pl=true; XY[p.key]=[p.x/2,p.y/2]; const im=mk("img","",f.el); im.src="assets/"+p.sym; const h=p.w*(p.ar||1);
   im.style.cssText=`position:absolute;width:${p.w}px;left:${-p.w/2}px;top:${-h/2}px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))`; const pl={f,im,op:new Track(1),nm:new Track(1)}; LB[p.key]=pl;
-  if(p.label){ const lb=mk("img","",f.el); lb.src="assets/"+p.label; pl.lb=lb; const side=p.side||"below";
+  if(p.label){ const g=p.lab?fx([(p.x+p.lab[0])/2,(p.y+p.lab[1])/2]):f; g.pl=true; const lb=mk("img","",g.el);   /* 2j: p.lab = the name hangs at the edge of its painted town (plate px) */ lb.src="assets/"+p.label; pl.lb=lb; const side=p.side||"below";
     const x=side==="right"?p.w/2+6:side==="left"?-p.w/2-p.lw-6:-p.ax+(p.ldx||0), y=side==="above"?-h/2-p.lh+10:side==="below"?h/2-6:-p.ay; lb.style.cssText=`position:absolute;left:${x}px;top:${y+(p.ldy||0)}px`; }
   UPD.push(t=>{ sty(im,"opacity",pl.op.at(t).toFixed(3)); }); }
 D.place=(key,o)=>{ const p=LB[key]; if(!p) throw new Error("no place symbol "+key+" on this sheet"); o=o||{};                       // {t}: symbol + name arrive on the word; {name:t}: only the name; {hide:t}

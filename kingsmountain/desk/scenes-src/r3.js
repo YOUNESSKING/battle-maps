@@ -1,7 +1,11 @@
 /* r3 = chapter 4, the end: r-7 on the carolinas sheet; ends on the CHAPTER FIVE card. */
 const P=(k,s,n)=>D.P("DESK: "+k,s,n), W=P, BIG="biggerstaffs";
 D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:1049+260/2.6,y:726-40/2.6,s:1.3,tilt:7,rot:0}, breathe:false});
-for(const k of ["jonesborough","sycamore_shoals","yellow_mountain_gap","quaker_meadows","cowpens","salisbury","bethabara","salem","hillsborough","camden","ninety_six","waxhaws_name","blue_ridge","river_yadkin","river_broad","river_catawba","winnsboro"]) D.place(k).nm.v0=0;   // sparse names: Gilbert Town, Charlotte, later the Catawba
+for(const k of ["gilbert_town","charlotte","jonesborough","sycamore_shoals","yellow_mountain_gap","quaker_meadows","cowpens","salisbury","bethabara","salem","hillsborough","camden","ninety_six","waxhaws_name","blue_ridge","river_yadkin","river_broad","river_catawba","winnsboro"]) D.place(k).nm.v0=0;   // no printed name is spoken in this scene
+/* shared local helpers (as d0). lift: the box is drawn ABOVE the night, torch and rain layers, on the spot of its map box, so red stays red and navy stays navy */
+const SCR=document.querySelector("#scr"), lift=(u)=>{ const e=document.createElement("div"); e.className=u.b.className; e.style.cssText="margin:0;left:0;top:0;transform-origin:0 0"; SCR.insertBefore(e,SCR.firstChild); u.b.style.visibility="hidden";
+  D.always(t=>{ const o=u.b.style.opacity; e.style.opacity=o; if(+o<=0) return; const b=u.b.getBoundingClientRect(); e.style.transform=`translate(${b.left.toFixed(2)}px,${b.top.toFixed(2)}px) scale(${(b.width/54).toFixed(4)},${(b.height/36).toFixed(4)})`; e.style.filter=`brightness(${(1-.12*D.nightT.at(t)).toFixed(3)})`; }); return u; };
+
 const tC=W("r-7","Cornwallis"), tHe=P("r-7","he called"), tAm=P("r-7","The American"), tGa=P("r-7","Horatio"), tTh=P("r-7","this was"), tEa=P("r-7","Each side"), tLi=W("r-7","list"), tBu=P("r-7","But long"), tLb=P("r-7","long before"), tPr=P("r-7","the prisoners"), tBe=W("r-7","begun"), tVa=W("r-7","vanish"), tAr=P("r-7","the army"), tGo=P("r-7","going home"), wEnd=W("r-7","home")+.55;
 D.night(-9,true,1); D.night(0,false,1.8); D.date(0,"15 OCTOBER 1780");
 D.pin(BIG,"red",{k:1.3});
@@ -11,7 +15,7 @@ D.tag(BIG,"BIGGERSTAFF’S",{dx:36,dy:-118,size:38,rot:-1,until:tAm});
 D.cam(0,1.5,{x:1560,y:960,s:.5,tilt:18,rot:-1},"power2.inOut"); D.drift(1.5,4.3,{push:.03});
 D.banner("winnsboro",{side:"red",name:"Cornwallis",portrait:"cornwallis_head.png",t:W("r-7","heard"),until:tAm,k:1.3,dx:0,dy:-40});
 D.date(tHe,"10 NOVEMBER 1780");
-D.quote(tHe,tAm-.15,{text:"“… the hanging poor old Colonel Mills … was <em>an act of the most Savage barbarity.</em>”",by:"CORNWALLIS, 10 NOVEMBER 1780",left:925,top:250,width:760,size:66,id:"quote-cornwallis"});
+D.quote(tHe,tAm-.15,{text:"“… the hanging poor old Colonel Mills … was <em>an act of the most Savage barbarity.</em>”",by:"CORNWALLIS, 10 NOVEMBER 1780",left:950,top:250,width:735,size:61,id:"quote-cornwallis"});
 D.cam(tAm-.2,2.6,{x:1600,y:760,s:.42,tilt:20,rot:-1},"sine.inOut"); D.drift(tAm+2.4,3.6,{push:.04});
 D.slip(tGa,tTh-.3,"HORATIO GATES",{sub:"The American general",right:110,top:150,size:58});
 D.quote(tTh,tEa-.15,{text:"“… this is <em>crying rogue first.</em>”",by:"GENERAL HORATIO GATES TO CONGRESS",left:460,top:330,width:1000,size:96,id:"quote-gates"});
@@ -19,14 +23,15 @@ D.cam(tEa-.2,2.8,{x:1160,y:700,s:.8,tilt:13,rot:-.4},"sine.inOut");
 D.line(tLi,tBu-.2,"EACH SIDE HAD ITS LIST",{top:830,size:60,spacing:10});
 
 /* the prisoners begin to vanish, the army goes home */
-D.date(tLb,"OCTOBER 1780"); D.cam(tBu-.1,3.0,{x:1078,y:676,s:1.7,tilt:8,rot:0},"sine.inOut"); D.drift(tBu+2.9,3.6,{push:-.03});
-const RT=[[1072,752],[1070,712],[1072,682],[1080,648],[1104,604]]; D.thread(RT,tLb,4.0,{w:5});
-const col=D.column(["b","r","r","r","b"],RT,{t:tPr-.9,stagger:.12,k:.85,gap:88}), g=[D.unit("blue",[1104,722],{t:tPr,k:.85}),D.unit("blue",[1118,746],{t:tPr+.12,k:.85})]; D.land("column-on-the-road",tPr,"the column goes north-east"); col.march(tPr-.9,6.5,.95,"none");
-col.drop(3,tBe); col.drop(2,tVa); D.land("a-prisoner-box-goes",tBe,"a red box leaves the column"); D.land("another-goes",tVa,"a second one");
-D.place("river_catawba").nm.to(tBu+2,.4,1);
+D.date(tLb,"OCTOBER 1780"); D.cam(tBu-.1,3.0,{x:1095,y:735,s:1.45,tilt:9,rot:0},"sine.inOut"); D.drift(tBu+2.9,2.0,{push:-.02});
+/* the column has only begun to move: it stands below the farm, where p1 takes the march of the 15th up again */
+const RT=[[1215,930],[1165,865],[1128,800],[1100,738],[1098,690],[1108,640]], th=D.thread(RT,tPr-.3,1.6,{w:5});
+const col=D.column(["b","r","r","r","r","b"],RT,{t:tPr,stagger:.05,k:.95,gap:86}); col.units.forEach(lift); D.land("column-on-the-road",tPr,"the column stands on the road north-east"); col.march(0,0,.60); col.march(tPr+.4,D.DUR-tPr-.4,.82,"sine.inOut");
+const esc=lift(D.unit("red",[1178,770],{t:tPr+.2,k:.95})); D.move(esc,[[1215,752],[1262,722]],tBe,2.2); D.hide(esc,tVa+.5,.8); D.land("a-red-box-slips-away",tBe,"one red box leaves the others");
+const g=[[1066,782],[1084,820]].map((p,i)=>lift(D.unit("blue",p,{t:tPr+.1*i,k:.95})));
 D.rain(tAr-.3,D.DUR,{a:.7});
-D.move(g[0],[[1040,770],[960,765],[880,725]],tGo-.3,3.2,"power2.out"); D.move(g[1],[[1060,788],[980,785],[900,750]],tGo-.3,3.2,"power2.out"); D.land("guards-go-home",tGo,"blue boxes peel away to the west");
-D.cam(tAr-.2,D.DUR-tAr+.2,{x:1066,y:678,s:1.5,tilt:9,rot:0},"sine.inOut");
+D.move(g[0],[[985,808],[900,785],[800,735]],tGo-.3,3.2,"power2.out"); D.move(g[1],[[1000,842],[915,820],[815,770]],tGo-.3,3.2,"power2.out"); D.land("guards-go-home",tGo,"blue boxes peel away to the west");
+D.cam(tAr-.2,D.DUR-tAr+.2,{x:1085,y:690,s:1.35,tilt:9,rot:0},"sine.inOut");
 D.date(wEnd+.1,null);
 D.chapter(wEnd+.5,{kicker:"CHAPTER FIVE",kickerT:wEnd+.15,title:"THIRTY-TWO MILES<br>OF RAIN",size:120,darkFrom:wEnd-.4,darkDur:.8});
 

@@ -25,7 +25,7 @@ const A = [1412, 826], Bq = [1469, 793], LAB = Math.hypot(Bq[0] - A[0], Bq[1] - 
 const RK = (u, d) => [A[0] + AX[0] * u * LAB + NN[0] * d, A[1] + AX[1] * u * LAB + NN[1] * d];
 const RED = [-0.06, 0.5, 1.06].map((u) => PP(...RK(u, 0)));
 RED.forEach((p, i) => { UNIT("r" + i, "british", p, "infantry", { ech: "" }); const t = 18.93 + 0.05 * i;
-  BW.wipe("r" + i, t, { at: p, marks: 0 }); tl.to(B.units["r" + i].el, { autoAlpha: 0, duration: 0.22, ease: "power1.in" }, t + 0.12); });   // the kit's wipe-out; the whole pin is off 0.34 s later: no grey box is left standing
+  BW.wipe("r" + i, t, { at: p, marks: 0 }); tl.to(B.units["r" + i].el, { autoAlpha: 0, duration: 0.2, ease: "none" }, t + 0.06); });   // the kit's wipe-out; the whole pin is off 0.26 s later: no grey box is left standing
 [[-0.12, -40], [0.5, -40], [1.12, -40], [-0.12, 40], [0.5, 40], [1.12, 40], [-0.8, 0], [1.8, 0]].forEach(([u, d], i) => UNIT("b" + i, "allies", PP(...RK(u, d)), "infantry", { ech: "" }));
 PLACE_LABEL("Kings Mountain", TGT, 15.0, { size: 88, dy: 222, hold: 99 });   // the word was spoken at film 15.8; large (the test's 38 px did not read on a phone)
 camera(KEYS);

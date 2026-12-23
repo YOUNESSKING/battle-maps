@@ -1,0 +1,381 @@
+{
+ "_": "east sheet (1.04 px per km), chapters 6 and 7. Not printed because they did not exist or were barely founded in 1780: Knoxville, Nashville, Danville, Frankfort. The Cowpens and the Thames land in the film. Hillsborough left out (it would crowd Guilford Courthouse).",
+ "plate": [
+  "kingsmountain/assets/east_m.jpg"
+ ],
+ "places": [
+  {
+   "key": "charlotte",
+   "sym": "town",
+   "w": 290,
+   "name": "Charlotte",
+   "side": "at",
+   "size": 84,
+   "tracking": 0.09,
+   "sdx": 42,
+   "sdy": 6,
+   "ldx": 342,
+   "ldy": 221,
+   "lift": 1.22,
+   "was": "1780: a small town, seat of Mecklenburg County (courthouse at Trade and Tryon)",
+   "src": "Trade and Tryon crossing (research/GEO.json kmw/charlotte)"
+  },
+  {
+   "key": "guilford_courthouse",
+   "sym": "court",
+   "w": 240,
+   "name": "Guilford\nCourthouse",
+   "side": "at",
+   "size": 74,
+   "tracking": 0.09,
+   "ldx": 437,
+   "ldy": 21,
+   "lift": 1.22,
+   "was": "1781: a county courthouse hamlet in the woods; battle of 15 March 1781.",
+   "src": "hmdb.org m=218338 (36 7.875 N, 79 50.787 W); recreation.gov 36.13226,-79.84246 (research/GEO.json ea/guilford_courthouse)"
+  },
+  {
+   "key": "yorktown",
+   "sym": "town",
+   "w": 310,
+   "name": "Yorktown",
+   "side": "at",
+   "size": 92,
+   "tracking": 0.09,
+   "ldx": -552,
+   "ldy": -104,
+   "lift": 1.22,
+   "was": "1781: tobacco port; Cornwallis surrendered 19 Oct 1781.",
+   "src": "hmdb.org m=11035 (Main St, 37 13.967 N, 76 30.321 W); recreation.gov battlefield 37.2195,-76.4983 (research/GEO.json ea/yorktown)"
+  },
+  {
+   "key": "jonesborough",
+   "sym": "town",
+   "w": 280,
+   "name": "Jonesborough",
+   "side": "at",
+   "size": 80,
+   "tracking": 0.09,
+   "ldx": -681,
+   "ldy": 87,
+   "lift": 1.22,
+   "was": "Laid out 1779, seat of Washington County NC; first capital of the State of Franklin (1784).",
+   "src": "USGS GNIS 1328594 (36.2942722,-82.4734787) (research/GEO.json ea/jonesborough)"
+  },
+  {
+   "key": "charleston",
+   "sym": "town",
+   "w": 340,
+   "name": "Charleston",
+   "side": "at",
+   "size": 92,
+   "tracking": 0.09,
+   "xy": [
+    1565.5,
+    1429.2
+   ],
+   "ll": [
+    32.776,
+    -79.931
+   ],
+   "ldx": 601,
+   "ldy": 86,
+   "lift": 1.22,
+   "was": "1780: Charles Town, the largest town of the South, British-held since 12 May 1780 (renamed Charleston 1783: the film uses Charleston)",
+   "src": "marion/kit/PLACES.md charleston; not in GEO.json"
+  },
+  {
+   "key": "philadelphia",
+   "sym": "town",
+   "w": 340,
+   "name": "Philadelphia",
+   "side": "at",
+   "size": 90,
+   "tracking": 0.09,
+   "xy": [
+    2001.1,
+    617.2
+   ],
+   "ll": [
+    39.95,
+    -75.145
+   ],
+   "sdx": -14,
+   "sdy": 8,
+   "ldx": 709,
+   "ldy": 121,
+   "lift": 1.22,
+   "was": "1780: the largest city in the states, seat of Congress",
+   "src": "wayne/research/GEO.json east/philadelphia"
+  },
+  {
+   "key": "new_york",
+   "sym": "town",
+   "w": 340,
+   "name": "New York",
+   "side": "at",
+   "size": 90,
+   "tracking": 0.09,
+   "xy": [
+    2104.4,
+    526.8
+   ],
+   "ll": [
+    40.7075,
+    -74.011
+   ],
+   "sdx": 6,
+   "sdy": -8,
+   "ldx": 568,
+   "ldy": 93,
+   "lift": 1.22,
+   "was": "1780: city, British headquarters (Clinton)",
+   "src": "wayne/research/GEO.json east/new_york"
+  },
+  {
+   "key": "chesapeake_name",
+   "xy": [
+    1960,
+    860
+   ],
+   "sym": "none",
+   "name": "Chesapeake Bay",
+   "side": "at",
+   "size": 66,
+   "tracking": 0.14,
+   "colour": [
+    206,
+    222,
+    222
+   ],
+   "ldx": 600,
+   "ldy": 40,
+   "was": "bay",
+   "src": "shape of the bake"
+  },
+  {
+   "key": "atlantic_name",
+   "xy": [
+    2430,
+    1095
+   ],
+   "sym": "none",
+   "name": "ATLANTIC OCEAN",
+   "side": "at",
+   "size": 68,
+   "tracking": 0.18,
+   "colour": [
+    206,
+    222,
+    222
+   ],
+   "curve": [
+    [
+     -420,
+     66
+    ],
+    [
+     -140,
+     22
+    ],
+    [
+     140,
+     -24
+    ],
+    [
+     420,
+     -76
+    ]
+   ],
+   "was": "ocean",
+   "src": "shape of the bake"
+  },
+  {
+   "key": "lake_erie_name",
+   "xy": [
+    1435,
+    350
+   ],
+   "sym": "none",
+   "name": "Lake Erie",
+   "side": "at",
+   "size": 52,
+   "tracking": 0.1,
+   "colour": [
+    206,
+    222,
+    222
+   ],
+   "curve": [
+    [
+     -200,
+     85
+    ],
+    [
+     -70,
+     38
+    ],
+    [
+     70,
+     -15
+    ],
+    [
+     200,
+     -75
+    ]
+   ],
+   "was": "lake",
+   "src": "shape of the bake"
+  },
+  {
+   "key": "lake_michigan_name",
+   "xy": [
+    952,
+    215
+   ],
+   "sym": "none",
+   "name": "Lake Michigan",
+   "side": "at",
+   "size": 52,
+   "tracking": 0.1,
+   "colour": [
+    206,
+    222,
+    222
+   ],
+   "curve": [
+    [
+     -12,
+     240
+    ],
+    [
+     -5,
+     80
+    ],
+    [
+     5,
+     -80
+    ],
+    [
+     20,
+     -240
+    ]
+   ],
+   "was": "lake",
+   "src": "shape of the bake"
+  },
+  {
+   "key": "mississippi_name",
+   "xy": [
+    590,
+    1120
+   ],
+   "sym": "none",
+   "name": "Mississippi R.",
+   "side": "at",
+   "size": 54,
+   "tracking": 0.14,
+   "colour": [
+    196,
+    216,
+    214
+   ],
+   "curve": [
+    [
+     -90,
+     300
+    ],
+    [
+     -50,
+     100
+    ],
+    [
+     10,
+     -100
+    ],
+    [
+     90,
+     -280
+    ]
+   ],
+   "was": "river",
+   "src": "shape of the bake"
+  },
+  {
+   "key": "river_ohio",
+   "xy": [
+    879.0,
+    857.0
+   ],
+   "sym": "none",
+   "name": "Ohio",
+   "side": "at",
+   "size": 58,
+   "tracking": 0.2,
+   "colour": [
+    196,
+    216,
+    214
+   ],
+   "curve": [
+    [
+     -111.0,
+     93.7
+    ],
+    [
+     -101.0,
+     -64.5
+    ],
+    [
+     60.4,
+     -11.1
+    ],
+    [
+     127.3,
+     -46.4
+    ]
+   ],
+   "was": "river",
+   "src": "kit/data/river_lines.json ohio_e"
+  },
+  {
+   "key": "kings_mountain",
+   "sym": "battle",
+   "w": 230,
+   "name": "Kings Mountain",
+   "side": "at",
+   "size": 84,
+   "tracking": 0.09,
+   "ldx": -813,
+   "ldy": 115,
+   "lift": 1.22,
+   "was": "1780: a wooded ridge, no settlement; battle of 7 Oct 1780",
+   "src": "= km/ridge_centre (research/GEO.json kmw/kings_mountain)"
+  }
+ ],
+ "compass": {
+  "xy": [
+   2650,
+   1275
+  ],
+  "r": 88
+ },
+ "scale": {
+  "xy": [
+   2290,
+   1582
+  ],
+  "miles": 200,
+  "px_per_km": 1.04,
+  "font": 84,
+  "mid": false
+ },
+ "title": {
+  "text": "EASTERN NORTH AMERICA",
+  "xy": [
+   2495,
+   1450
+  ],
+  "size": 78
+ }
+}

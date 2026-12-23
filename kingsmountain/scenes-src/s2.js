@@ -93,7 +93,7 @@ const ROUTE = {}, Q = { trail: false, dust: false };
 BLUE.forEach((id, i) => { const L = BS[id][1] < 0 ? LR : LL, end = ST(id, RING), s1 = id === "chr" ? LLEN(LL) : NEAR(L, end);
   ROUTE[id] = [...SLICE(L, S0[id], s1), end];
   UNIT(id, "allies", ROUTE[id][0], "infantry", { ech: "" }); });   // on screen from frame 0, riding
-TAG("cam", "VIRGINIA", -170, 44, W_.virginia, 7.9); TAG("win", "THE CAROLINAS", 215, 50, W_.carolinas, 7.9); TAG("she", "BEYOND THE MOUNTAINS", -120, -100, W_.beyond, 8.0);
+TAG("cam", "VIRGINIA", -178, 46, W_.virginia, 7.9); TAG("win", "THE CAROLINAS", 215, 50, W_.carolinas, 7.9); TAG("she", "BEYOND THE MOUNTAINS", -85, -102, W_.beyond, 7.7);
 const T_RIDE = 0.02;
 BLUE.forEach((id) => march(id, ROUTE[id], T_RIDE, W_.surr - T_RIDE, { n: 60, dust: false }));
 // the climb: the SE side lands on "climbed", the NW side and the NE end on "every"

@@ -1,0 +1,410 @@
+{
+ "map": "carolinas",
+ "places": [
+  {
+   "key": "jonesborough",
+   "x": 1626,
+   "y": 682,
+   "sym": "pl_town_jonesborough.png",
+   "w": 336,
+   "ar": 0.7763,
+   "side": "at",
+   "ldx": -640,
+   "ldy": 8,
+   "label": "lb_jonesborough.png",
+   "lw": 990,
+   "lh": 222,
+   "ax": 500.2,
+   "ay": 131.8
+  },
+  {
+   "key": "sycamore_shoals",
+   "x": 1788,
+   "y": 638,
+   "sym": "pl_ford_20_l122.png",
+   "w": 360,
+   "ar": 1.0,
+   "side": "at",
+   "ldx": 665,
+   "ldy": -110,
+   "label": "lb_sycamore_shoals.png",
+   "lw": 1224,
+   "lh": 245,
+   "ax": 613.5,
+   "ay": 140.5
+  },
+  {
+   "key": "yellow_mountain_gap",
+   "x": 1932,
+   "y": 836,
+   "sym": "pl_gap_l122.png",
+   "w": 200,
+   "ar": 0.7222,
+   "side": "at",
+   "ldx": -752,
+   "ldy": 35,
+   "label": "lb_yellow_mountain_gap.png",
+   "lw": 1279,
+   "lh": 187,
+   "ax": 644.3,
+   "ay": 115.7
+  },
+  {
+   "key": "quaker_meadows",
+   "x": 2178,
+   "y": 1170,
+   "sym": "pl_home_l122.png",
+   "w": 250,
+   "ar": 0.8,
+   "side": "at",
+   "ldx": -662,
+   "ldy": 148,
+   "label": "lb_quaker_meadows.png",
+   "lw": 1180,
+   "lh": 222,
+   "ax": 590.5,
+   "ay": 128.3
+  },
+  {
+   "key": "gilbert_town",
+   "x": 2014,
+   "y": 1482,
+   "sym": "pl_town_gilbert_town.png",
+   "w": 432,
+   "ar": 0.8508,
+   "side": "at",
+   "ldx": -773,
+   "ldy": 65,
+   "label": "lb_gilbert_town.png",
+   "lw": 1160,
+   "lh": 209,
+   "ax": 581.0,
+   "ay": 144.8
+  },
+  {
+   "key": "biggerstaffs",
+   "x": 2098,
+   "y": 1452,
+   "sym": "pl_home_biggerstaffs.png",
+   "w": 284,
+   "ar": 0.6203,
+   "side": "below",
+   "ldx": 0,
+   "ldy": 0
+  },
+  {
+   "key": "cowpens",
+   "x": 2104,
+   "y": 1720,
+   "sym": "pl_home_l122.png",
+   "w": 250,
+   "ar": 0.8,
+   "side": "at",
+   "ldx": -590,
+   "ldy": 58,
+   "label": "lb_cowpens.png",
+   "lw": 974,
+   "lh": 168,
+   "ax": 490.8,
+   "ay": 109.3
+  },
+  {
+   "key": "charlotte",
+   "x": 2814,
+   "y": 1640,
+   "sym": "pl_town_l122.png",
+   "w": 460,
+   "ar": 0.9309,
+   "side": "at",
+   "ldx": 717,
+   "ldy": 58,
+   "label": "lb_charlotte.png",
+   "lw": 917,
+   "lh": 210,
+   "ax": 460.0,
+   "ay": 155.7
+  },
+  {
+   "key": "salisbury",
+   "x": 3086,
+   "y": 1247,
+   "sym": "pl_town_l122.png",
+   "w": 360,
+   "ar": 0.9309,
+   "side": "at",
+   "ldx": 591,
+   "ldy": 51,
+   "label": "lb_salisbury.png",
+   "lw": 757,
+   "lh": 197,
+   "ax": 378.3,
+   "ay": 134.7
+  },
+  {
+   "key": "bethabara",
+   "x": 3210,
+   "y": 810,
+   "sym": "pl_town_bethabara.png",
+   "w": 415,
+   "ar": 0.8,
+   "side": "at",
+   "ldx": 163,
+   "ldy": -140,
+   "label": "lb_bethabara.png",
+   "lw": 807,
+   "lh": 189,
+   "ax": 406.0,
+   "ay": 134.7
+  },
+  {
+   "key": "salem",
+   "x": 3252,
+   "y": 870,
+   "sym": "pl_town_salem.png",
+   "w": 490,
+   "ar": 0.8712,
+   "side": "at",
+   "ldx": 335,
+   "ldy": 217,
+   "label": "lb_salem.png",
+   "lw": 451,
+   "lh": 164,
+   "ax": 227.8,
+   "ay": 123.5
+  },
+  {
+   "key": "hillsborough",
+   "x": 4084,
+   "y": 864,
+   "sym": "pl_town_l122.png",
+   "w": 440,
+   "ar": 0.9309,
+   "side": "at",
+   "ldx": 765,
+   "ldy": 35,
+   "label": "lb_hillsborough.png",
+   "lw": 1183,
+   "lh": 229,
+   "ax": 595.3,
+   "ay": 159.5
+  },
+  {
+   "key": "winnsboro",
+   "x": 2636,
+   "y": 2392,
+   "sym": "pl_town_l122.png",
+   "w": 320,
+   "ar": 0.9309,
+   "side": "at",
+   "ldx": -612,
+   "ldy": -40,
+   "label": "lb_winnsboro.png",
+   "lw": 846,
+   "lh": 182,
+   "ax": 429.3,
+   "ay": 129.0
+  },
+  {
+   "key": "camden",
+   "x": 2988,
+   "y": 2520,
+   "sym": "pl_town_l122.png",
+   "w": 420,
+   "ar": 0.9309,
+   "side": "at",
+   "ldx": 588,
+   "ldy": 38,
+   "label": "lb_camden.png",
+   "lw": 746,
+   "lh": 202,
+   "ax": 374.5,
+   "ay": 153.8
+  },
+  {
+   "key": "ninety_six",
+   "x": 1954,
+   "y": 2598,
+   "sym": "pl_fort_l122.png",
+   "w": 330,
+   "ar": 0.8333,
+   "side": "at",
+   "ldx": -629,
+   "ldy": 60,
+   "label": "lb_ninety_six.png",
+   "lw": 936,
+   "lh": 216,
+   "ax": 472.5,
+   "ay": 144.8
+  },
+  {
+   "key": "waxhaws_name",
+   "x": 3320,
+   "y": 2060,
+   "sym": "pl_none_l122.png",
+   "w": 4,
+   "ar": 1.0,
+   "side": "at",
+   "ldx": 0,
+   "ldy": 0,
+   "label": "lb_waxhaws_name.png",
+   "lw": 1117,
+   "lh": 171,
+   "ax": 561.0,
+   "ay": 118.5
+  },
+  {
+   "key": "blue_ridge",
+   "x": 750,
+   "y": 1244,
+   "sym": "pl_none.png",
+   "w": 4,
+   "ar": 1.0,
+   "side": "at",
+   "ldx": 0,
+   "ldy": 0,
+   "label": "lb_blue_ridge.png",
+   "lw": 1173,
+   "lh": 479,
+   "ax": 617.4,
+   "ay": 293.1
+  },
+  {
+   "key": "river_catawba",
+   "x": 2470,
+   "y": 1120,
+   "sym": "pl_none.png",
+   "w": 4,
+   "ar": 1.0,
+   "side": "at",
+   "ldx": 0,
+   "ldy": 0,
+   "label": "lb_river_catawba.png",
+   "lw": 565,
+   "lh": 153,
+   "ax": 287.4,
+   "ay": 159.9
+  },
+  {
+   "key": "river_yadkin",
+   "x": 2530,
+   "y": 830,
+   "sym": "pl_none.png",
+   "w": 4,
+   "ar": 1.0,
+   "side": "at",
+   "ldx": 0,
+   "ldy": 0,
+   "label": "lb_river_yadkin.png",
+   "lw": 465,
+   "lh": 235,
+   "ax": 262.3,
+   "ay": 186.9
+  },
+  {
+   "key": "river_broad",
+   "x": 2360,
+   "y": 1974,
+   "sym": "pl_none.png",
+   "w": 4,
+   "ar": 1.0,
+   "side": "at",
+   "ldx": 0,
+   "ldy": 0,
+   "label": "lb_river_broad.png",
+   "lw": 201,
+   "lh": 553,
+   "ax": 6.0,
+   "ay": 279.3
+  }
+ ],
+ "xy": {
+  "kings_mountain": [
+   1211.0,
+   858.0
+  ],
+  "cowpens": [
+   1052.0,
+   860.0
+  ],
+  "gilbert_town": [
+   1007.0,
+   741.0
+  ],
+  "biggerstaffs": [
+   1049.0,
+   726.0
+  ],
+  "cherokee_ford": [
+   1146.0,
+   889.0
+  ],
+  "alexanders_ford": [
+   969.0,
+   788.0
+  ],
+  "charlotte": [
+   1407.0,
+   820.0
+  ],
+  "sycamore_shoals": [
+   894.0,
+   319.0
+  ],
+  "yellow_mountain_gap": [
+   966.0,
+   418.0
+  ],
+  "quaker_meadows": [
+   1089.0,
+   585.0
+  ],
+  "bethabara": [
+   1605.0,
+   405.0
+  ],
+  "salem": [
+   1626.0,
+   435.0
+  ],
+  "hillsborough": [
+   2042.0,
+   432.0
+  ],
+  "winnsboro": [
+   1318.0,
+   1196.0
+  ],
+  "camden": [
+   1494.0,
+   1260.0
+  ],
+  "ninety_six": [
+   977.0,
+   1299.0
+  ],
+  "waxhaws": [
+   1486.0,
+   1036.0
+  ],
+  "waxhaws_settlement": [
+   1404.0,
+   1018.0
+  ],
+  "block_house": [
+   911.0,
+   837.0
+  ],
+  "guilford_courthouse": [
+   1770.0,
+   415.0
+  ],
+  "jonesborough": [
+   813.0,
+   341.0
+  ],
+  "knoxville": [
+   289.0,
+   491.0
+  ]
+ }
+}

@@ -1,0 +1,315 @@
+{
+ "map": "east",
+ "places": [
+  {
+   "key": "charlotte",
+   "x": 2964,
+   "y": 2320,
+   "sym": "pl_town_charlotte.png",
+   "w": 459,
+   "ar": 0.6401,
+   "side": "at",
+   "ldx": 342,
+   "ldy": 221,
+   "label": "lb_charlotte.png",
+   "lw": 807,
+   "lh": 189,
+   "ax": 405.3,
+   "ay": 137.7
+  },
+  {
+   "key": "guilford_courthouse",
+   "x": 3146,
+   "y": 2118,
+   "sym": "pl_court_l122.png",
+   "w": 240,
+   "ar": 0.8333,
+   "side": "at",
+   "ldx": 437,
+   "ldy": 21,
+   "label": "lb_guilford_courthouse.png",
+   "lw": 863,
+   "lh": 334,
+   "ax": 432.0,
+   "ay": 161.1
+  },
+  {
+   "key": "yorktown",
+   "x": 3754,
+   "y": 1868,
+   "sym": "pl_town_l122.png",
+   "w": 310,
+   "ar": 0.9309,
+   "side": "at",
+   "ldx": -552,
+   "ldy": -104,
+   "label": "lb_yorktown.png",
+   "lw": 915,
+   "lh": 199,
+   "ax": 465.7,
+   "ay": 142.5
+  },
+  {
+   "key": "jonesborough",
+   "x": 2668,
+   "y": 2080,
+   "sym": "pl_town_l122.png",
+   "w": 280,
+   "ar": 0.9309,
+   "side": "at",
+   "ldx": -681,
+   "ldy": 87,
+   "label": "lb_jonesborough.png",
+   "lw": 1095,
+   "lh": 242,
+   "ax": 553.7,
+   "ay": 144.3
+  },
+  {
+   "key": "charleston",
+   "x": 3131,
+   "y": 2858,
+   "sym": "pl_town_l122.png",
+   "w": 340,
+   "ar": 0.9309,
+   "side": "at",
+   "ldx": 601,
+   "ldy": 86,
+   "label": "lb_charleston.png",
+   "lw": 997,
+   "lh": 205,
+   "ax": 500.2,
+   "ay": 146.8
+  },
+  {
+   "key": "philadelphia",
+   "x": 4002,
+   "y": 1234,
+   "sym": "pl_town_philadelphia.png",
+   "w": 397,
+   "ar": 0.878,
+   "side": "at",
+   "ldx": 709,
+   "ldy": 121,
+   "label": "lb_philadelphia.png",
+   "lw": 1121,
+   "lh": 223,
+   "ax": 563.5,
+   "ay": 156.3
+  },
+  {
+   "key": "new_york",
+   "x": 4209,
+   "y": 1054,
+   "sym": "pl_town_new_york.png",
+   "w": 363,
+   "ar": 0.9582,
+   "side": "at",
+   "ldx": 568,
+   "ldy": 93,
+   "label": "lb_new_york.png",
+   "lw": 905,
+   "lh": 214,
+   "ax": 456.8,
+   "ay": 155.8
+  },
+  {
+   "key": "chesapeake_name",
+   "x": 3920,
+   "y": 1720,
+   "sym": "pl_none.png",
+   "w": 4,
+   "ar": 1.0,
+   "side": "at",
+   "ldx": 600,
+   "ldy": 40,
+   "label": "lb_chesapeake_name.png",
+   "lw": 1117,
+   "lh": 186,
+   "ax": 557.8,
+   "ay": 117.7
+  },
+  {
+   "key": "atlantic_name",
+   "x": 4860,
+   "y": 2190,
+   "sym": "pl_none.png",
+   "w": 4,
+   "ar": 1.0,
+   "side": "at",
+   "ldx": 0,
+   "ldy": 0,
+   "label": "lb_atlantic_name.png",
+   "lw": 1552,
+   "lh": 387,
+   "ax": 791.3,
+   "ay": 245.0
+  },
+  {
+   "key": "lake_erie_name",
+   "x": 2870,
+   "y": 700,
+   "sym": "pl_none.png",
+   "w": 4,
+   "ar": 1.0,
+   "side": "at",
+   "ldx": 0,
+   "ldy": 0,
+   "label": "lb_lake_erie_name.png",
+   "lw": 500,
+   "lh": 253,
+   "ax": 274.2,
+   "ay": 126.4
+  },
+  {
+   "key": "lake_michigan_name",
+   "x": 1904,
+   "y": 430,
+   "sym": "pl_none.png",
+   "w": 4,
+   "ar": 1.0,
+   "side": "at",
+   "ldx": 0,
+   "ldy": 0,
+   "label": "lb_lake_michigan_name.png",
+   "lw": 178,
+   "lh": 788,
+   "ax": 144.9,
+   "ay": 359.6
+  },
+  {
+   "key": "mississippi_name",
+   "x": 1180,
+   "y": 2240,
+   "sym": "pl_none.png",
+   "w": 4,
+   "ar": 1.0,
+   "side": "at",
+   "ldx": 0,
+   "ldy": 0,
+   "label": "lb_mississippi_name.png",
+   "lw": 350,
+   "lh": 818,
+   "ax": 263.3,
+   "ay": 368.1
+  },
+  {
+   "key": "river_ohio",
+   "x": 1758,
+   "y": 1714,
+   "sym": "pl_none.png",
+   "w": 4,
+   "ar": 1.0,
+   "side": "at",
+   "ldx": 0,
+   "ldy": 0,
+   "label": "lb_river_ohio.png",
+   "lw": 378,
+   "lh": 200,
+   "ax": 261.2,
+   "ay": 146.1
+  },
+  {
+   "key": "kings_mountain",
+   "x": 2866,
+   "y": 2340,
+   "sym": "pl_battle_l122.png",
+   "w": 230,
+   "ar": 1.0,
+   "side": "at",
+   "ldx": -813,
+   "ldy": 115,
+   "label": "lb_kings_mountain.png",
+   "lw": 1346,
+   "lh": 234,
+   "ax": 677.0,
+   "ay": 140.0
+  }
+ ],
+ "xy": {
+  "kings_mountain": [
+   1433.0,
+   1170.0
+  ],
+  "cowpens": [
+   1394.0,
+   1170.0
+  ],
+  "gilbert_town": [
+   1382.0,
+   1140.0
+  ],
+  "charlotte": [
+   1482.0,
+   1160.0
+  ],
+  "sycamore_shoals": [
+   1354.0,
+   1035.0
+  ],
+  "yellow_mountain_gap": [
+   1372.0,
+   1060.0
+  ],
+  "quaker_meadows": [
+   1403.0,
+   1101.0
+  ],
+  "bethabara": [
+   1532.0,
+   1056.0
+  ],
+  "hillsborough": [
+   1641.0,
+   1063.0
+  ],
+  "winnsboro": [
+   1460.0,
+   1254.0
+  ],
+  "camden": [
+   1504.0,
+   1270.0
+  ],
+  "ninety_six": [
+   1375.0,
+   1280.0
+  ],
+  "waxhaws": [
+   1502.0,
+   1214.0
+  ],
+  "yorktown": [
+   1877.0,
+   934.0
+  ],
+  "guilford_courthouse": [
+   1573.0,
+   1059.0
+  ],
+  "jonesborough": [
+   1334.0,
+   1040.0
+  ],
+  "knoxville": [
+   1203.0,
+   1078.0
+  ],
+  "nashville": [
+   943.0,
+   1055.0
+  ],
+  "danville": [
+   1125.0,
+   886.0
+  ],
+  "frankfort": [
+   1116.0,
+   822.0
+  ],
+  "thames": [
+   1383.0,
+   301.0
+  ]
+ }
+}

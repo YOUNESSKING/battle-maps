@@ -1,0 +1,170 @@
+{
+ "map": "kmwide",
+ "places": [
+  {
+   "key": "gilbert_town",
+   "x": 1942,
+   "y": 1142,
+   "sym": "pl_town.png",
+   "w": 520,
+   "ar": 0.9309,
+   "side": "above",
+   "ldx": 0,
+   "ldy": 0,
+   "label": "lb_gilbert_town.png",
+   "lw": 1497,
+   "lh": 232,
+   "ax": 750.8,
+   "ay": 156.0
+  },
+  {
+   "key": "charlotte",
+   "x": 5144,
+   "y": 1774,
+   "sym": "pl_town.png",
+   "w": 520,
+   "ar": 0.9309,
+   "side": "above",
+   "ldx": -170,
+   "ldy": 0,
+   "label": "lb_charlotte.png",
+   "lw": 1069,
+   "lh": 209,
+   "ax": 537.8,
+   "ay": 150.2
+  },
+  {
+   "key": "cowpens",
+   "x": 2304,
+   "y": 2096,
+   "sym": "pl_home.png",
+   "w": 250,
+   "ar": 0.8,
+   "side": "below",
+   "ldx": 0,
+   "ldy": 0,
+   "label": "lb_cowpens.png",
+   "lw": 1035,
+   "lh": 158,
+   "ax": 521.0,
+   "ay": 98.2
+  },
+  {
+   "key": "biggerstaffs",
+   "x": 2280,
+   "y": 1018,
+   "sym": "pl_home.png",
+   "w": 250,
+   "ar": 0.8,
+   "side": "below",
+   "ldx": 0,
+   "ldy": 0
+  },
+  {
+   "key": "cherokee_ford",
+   "x": 3060,
+   "y": 2322,
+   "sym": "pl_ford_35.png",
+   "w": 380,
+   "ar": 1.0,
+   "side": "below",
+   "ldx": 0,
+   "ldy": 0,
+   "label": "lb_cherokee_ford.png",
+   "lw": 1137,
+   "lh": 186,
+   "ax": 568.8,
+   "ay": 122.8
+  },
+  {
+   "key": "alexanders_ford",
+   "x": 1638,
+   "y": 1514,
+   "sym": "pl_ford_-20.png",
+   "w": 380,
+   "ar": 1.0,
+   "side": "below",
+   "ldx": 0,
+   "ldy": 0,
+   "label": "lb_alexanders_ford.png",
+   "lw": 1325,
+   "lh": 198,
+   "ax": 662.7,
+   "ay": 125.2
+  }
+ ],
+ "xy": {
+  "kings_mountain": [
+   1787.0,
+   1040.0
+  ],
+  "cowpens": [
+   1152.0,
+   1048.0
+  ],
+  "gilbert_town": [
+   971.0,
+   571.0
+  ],
+  "biggerstaffs": [
+   1140.0,
+   509.0
+  ],
+  "cherokee_ford": [
+   1530.0,
+   1161.0
+  ],
+  "alexanders_ford": [
+   819.0,
+   757.0
+  ],
+  "charlotte": [
+   2572.0,
+   887.0
+  ],
+  "kings_pinnacle": [
+   1888.0,
+   921.0
+  ],
+  "ridge_sw_end": [
+   1784.0,
+   1042.0
+  ],
+  "ridge_high_point": [
+   1785.0,
+   1041.0
+  ],
+  "ridge_centre": [
+   1787.0,
+   1040.0
+  ],
+  "ridge_ne_end": [
+   1791.0,
+   1037.0
+  ],
+  "ferguson_camp": [
+   1789.0,
+   1038.0
+  ],
+  "ferguson_cairn": [
+   1791.0,
+   1037.0
+  ],
+  "ferguson_fell": [
+   1791.0,
+   1037.0
+  ],
+  "chronicle_marker": [
+   1792.0,
+   1035.0
+  ],
+  "long_branch_head": [
+   1783.0,
+   1038.0
+  ],
+  "block_house": [
+   588.0,
+   954.0
+  ]
+ }
+}

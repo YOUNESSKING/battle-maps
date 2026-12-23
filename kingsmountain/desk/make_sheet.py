@@ -101,6 +101,7 @@ def carved(text, size):   # cream lettering with a dark carved edge (V6)
     out = Image.new("RGBA", b.size, (24, 22, 10, 0)); out.putalpha(edge); out.alpha_composite(b); return out, (ax + pad, ay + pad)
 def main(m):
     C = json.load(open(f"{K}/places_{m}.json")); out = f"{K}/sheets/{m}"; os.makedirs(out, exist_ok=True)
+    if C.get("look") == "2j": import sheet2j; return sheet2j.main(m, C, places_md(m), out)      # STYLE_LOCK 2j
     for f in os.listdir(out): os.remove(f"{out}/{f}")
     pl = C["plate"] if isinstance(C["plate"], list) else [C["plate"]]; src = next((f"{R}/{p}" for p in pl if os.path.exists(f"{R}/{p}")), None)
     if not src: raise SystemExit(f"no plate found: {pl}")

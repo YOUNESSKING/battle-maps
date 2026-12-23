@@ -32,7 +32,7 @@ const W_ = { ferg: 0.83, surname: 1.52, briton: 2.60, only: 2.84, every: 4.97, b
 const V1 = 8.0;   // the voice pause 7.88-8.55
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
 const KEYS = [[0, 1446, 804, 3.24], [W_.briton, 1476, 770, 3.6, "sine.inOut"], [V1 - 0.2, 1470, 788, 3.6, "sine.inOut"], [W_.out, 1500, 753, 3.6, "sine.inOut"],
-  [END, 1500, 751, 3.7, "sine.inOut"]];   // (the whole ridge stays in the frame: no box cut by the bottom edge)
+  [W_.six, 1500, 757, 3.6, "sine.inOut"], [END, 1500, 758, 3.6, "sine.inOut"]];   // (the whole ridge stays in the frame: no box cut by the bottom edge)
 CAM_KEYS = KEYS;
 const A = [1328, 873], Bq = [1557, 739], LEN_AB = Math.hypot(Bq[0] - A[0], Bq[1] - A[1]);
 const AX = [(Bq[0] - A[0]) / LEN_AB, (Bq[1] - A[1]) / LEN_AB], NN = [AX[1], -AX[0]];   // NN = (-0.505, -0.863): north-west

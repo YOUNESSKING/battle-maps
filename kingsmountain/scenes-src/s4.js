@@ -30,7 +30,7 @@ const _p = [at(P, "White flags"), at(P, "The firing did not stop"), at(P, "remem
 const W_ = { white: 0.10, up: 1.04, firing: 1.87, some: 4.07, remember: 5.07, surr: 7.12, kept: 8.79, until: 9.89, camp: 11.34, surname: 12.02, ran: 12.83, them: 13.42, murder: 14.83, now: 16.0 };   // measured onsets (scene s)
 const V0 = 1.38, V1 = 3.6, V2 = 9.5;   // the voice pauses 1.34-1.87, 3.57-4.07, 9.48-9.83
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
-const KEYS = [[0, 1500, 751, 3.7], [0.34, 1500, 751, 3.7, "none"], [1.24, 1446, 802, 3.15, "sine.inOut"], [V1 - 0.2, 1442, 804, 3.2, "sine.inOut"], [6.9, 1436, 806, 3.55, "sine.inOut"],
+const KEYS = [[0, 1500, 758, 3.6], [0.34, 1500, 758, 3.6, "none"], [1.24, 1446, 802, 3.15, "sine.inOut"], [V1 - 0.2, 1442, 804, 3.2, "sine.inOut"], [6.9, 1436, 806, 3.55, "sine.inOut"],
   [V2 - 0.2, 1438, 806, 3.6, "sine.inOut"], [W_.surname - 0.1, 1412, 826, 4.15, "sine.inOut"], [END, 1410, 831, 4.28, "sine.inOut"]];   // (held under the dissolve from s3: no doubled boxes; a slow push toward the flags 3.4-6.9)
 CAM_KEYS = KEYS;
 const A = [1328, 873], Bq = [1557, 739], LEN_AB = Math.hypot(Bq[0] - A[0], Bq[1] - A[1]);
