@@ -154,3 +154,29 @@ This is the reference build for the full film. Everything below was run in this 
 - Sound (`tools/mix_v8_km.py`): taps only on landings that are visible; no whoosh on the dive.
 
 **What is still not seamless** is listed in the hand-over message and OWNER_DECISIONS 28.
+
+## V9 = V8 + a dive from the globe + sound effects on the opening (2026-12-23; OWNER_DECISIONS 29)
+
+Owner on V8: "it lacks sound effect at the beginning and the transition from the globe to the maps should be a dive." Only 0-10.5 s of the picture and 0-21.5 s of the sound change; everything else is V8.
+
+**The dive, 5.50-7.20 s (`tools/make_open_v9_km.py` -> `build/v9_dive1.mp4`, 51 frames).** The orbit shot keeps playing while the camera drops on the kit's marker ring over the Carolinas: zoom = 12^(((t-5.5)/0.85)^1.8) about the ring (0.507, 0.795 of the frame), so it is 1.9x at 5.9 s and 12x at 6.35 s. Cloud comes in from frame 180 (6.0 s), only once space has left the picture. The cloud is the v6 dive's own cloud: V1's dive frames 294-344, keyed by their blue channel (cloud is grey-white, ground is green), mirrored, its old date plate painted out; V1's 50 cloud frames are re-timed to ours (in over 10 frames, the white inside in 4, out over 18). Under the cloud the globe crosses to OUR map at 6.30-6.42 s: first the bare 3D desk plate still, then from frames 199-203 the composition's own frames at their own film time (its unit boxes; the card lands 6.78 s as before), the whole thing falling from 1.9x to rest by 7.15 s. No bloom and no white flash.
+
+**One camera move into the kit desk shot, 9.47-10.50 s (`build/v9_move2.mp4`, 31 frames).** Replaces V8's dissolve between two framings. All three pictures show the same sheet, so the move is computed on the paper: sheet -> plate picture from `km_whole.corners.json`; sheet -> our frame 284 by feature matching (1158 of 1223 matches agree); sheet -> the kit shot's first frame from the shot's own sheet mesh and camera, written by a new option of our driver: `bash render_hero.sh atlas <the same options as the render> --check --dump-uv build/v9_atlas_uv.json` (no render, a few seconds). Four sheet points are moved smoothly from where our view has them to where the kit shot has them; the plate still (desk all round) carries the move, our frame rides on it and fades out in the first half, the kit frame rides on it and comes up in the second half and is exact on the last frame. LESSON: do not judge such a match by eye on a side-by-side sheet (I misread it twice); a checkerboard mix and the two independent methods agreeing is the test.
+
+**Assembly (`tools/assemble_v9_km.sh`).** Orbit frames 0-164, the dive (165-215), our composition frames 216-283, the move (284-314) are cut frame to frame = 315 frames = 10.5 s, then V8's chain unchanged.
+
+**Sound effects (`tools/mix_v9_km.py`; list also in `build/v9_sound_list.json`).** All are Epidemic Sound library effects (owner: the licence covers it), kept in `assets/es_sfx/` and not committed; none is synthesized by our code. Each is placed by its own measured peak (10 ms envelope). Peaks are dBFS against the film at -14 LUFS.
+
+| film time | effect (Epidemic Sound title) | peak | on screen |
+|---|---|---|---|
+| 0.0-7.2 s | Ambience, Scifi, Space, Dark, Airy Tone, Drone | -27 | low space bed under the orbit, fading out through the dive |
+| 1.02 s | Designed, Boom, Cinematic Hit, Low Boom | -11 | 1780 lands |
+| 2.28 s | Designed, Boom, Cinematic, Deep, Boom, Impact | -15 | THE CAROLINAS lands |
+| 5.24 s | Designed, Boom, Cinematic, Deep, Boom, Impact | -14 | THE AMERICAN SOUTH lands |
+| peak 6.30 s | Designed, Riser, Transition, Whoosh, Fast, Short 02 | -15 | rise into the dive |
+| peak 6.45 s | Swooshes, Whoosh, Wind Pass By 18 | -13 | wind through the cloud, dive 1 |
+| 6.80 s | Cloth, Impact, Coat, Childs, Land On Floor 01 | -17 | soft landing on our map |
+| peak 18.30 s | Swooshes, Whoosh, Wind, Crisp, Cinematic 03 | -13 | wind through the cloud, dive 2 onto Kings Mountain |
+| 19.30 s | Cloth, Impact, Coat, Childs, Land On Floor 01 | -17 | soft landing on the battle map |
+
+The paper taps on the three title landings are replaced by the hits; the card (6.78 s) and pin (15.80 s) sounds stay; the battle's locked mix is untouched. The balance was set by measurement, not by ear.
