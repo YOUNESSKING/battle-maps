@@ -85,3 +85,27 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
     over or ordered the hangings (Campbell commanded; Shelby says he stopped them after nine): the caption's THEY is the victors' army.
     A = MAIN (our painted map, the ridge ringed by navy boxes, the red route 7 OCT -> BIGGERSTAFF'S · 14 OCT); B = Test & Compare
     (navy, seal 7 OCT -> gold arrow -> nine red tally marks 14 OCT). Nothing AI-made.
+17. **Pilot** (the cold open, film 0-107 s: desk opening, dive, battle s1-s4, rise, desk readings; `build/sheets/pilot_proof.jpg`; mix A
+    with the plain voice while voice A converts): gates LOOK LOCK OK on the battle part, 0 dark frames, flash sync 99/99, -14.1 LUFS, true
+    peak -2.2 dBTP. **Pilot critics (before fixes):** A LOOK **7.5** / REALISM **7**, YES-with-fixes; B STORY+SYNC **7.5** / SOUND+READ
+    **8** / FORMAT **8**, YES-with-fixes, **STAKES PASS**. Reports `critics/pilot_criticA.md`, `pilot_criticB.md`; drift sheet
+    `build/sheets/drift_pilot.jpg`. Fixes dispatched: names (at most 3 per desk shot; only Gilbert Town and Charlotte printed in the cold
+    open), the landing (the red army is wiped on "no longer existed", then the story goes back to the start of the fight), the December
+    prisoners marched off the sheet to the north-east, ABOUT 130, torchlight keeps the box colours, white flags only on red boxes, cards
+    on their words, tags in the film's paper style at phone size, 65 and its diary mark after the rise.
+18. **Opening sound (owner, relayed from the kit test: "it lacks sound effect at the beginning"):** recorded effects for the first 20 s
+    (a soft hit on 1780 and on THE CAROLINAS, wind through the cloud in the dive, a soft landing), from the locked kit or Epidemic Sound,
+    never synthesized; the same wind for the chapter-2 dive and the rises. The 0.3 s of bare ridge at 19.7 s is closed in the cut.
+19. **THE V9 LOCK (owner 2026-12-23, relayed: "The v9 should be a lock one now and make sure no future vidoe get it wrong"; STYLE_LOCK 2i):**
+    this film is the first under it. The opening becomes: the kit's Orbit title from space with recorded effects, a DIVE from the globe
+    through our clouds onto our map, then our painted map on the 3D desk as the home view. The recipe (`research/look_lock_v9/LOCK.md`,
+    `tools/first_light/opening_v9/`, `tools/check_v9_lock.py`) comes from the test session; until it is on main nothing of the opening is
+    invented here. Prepared in this container, outside the repo: the kit and Blender 4.4.1 (`/home/user/kits/`). The desk-first opening
+    built so far stays in the folder as the fallback.
+20. **THE HOME MAP LOOK (owner 2026-12-23, relayed: "Yes the film shoud take the new look"; STYLE_LOCK 2j):** the desk sheets (carolinas,
+    east, kmwide) are rebuilt in the look of `research/style_tests/map_six_places/`: only the important places named (each on its word
+    in the film), painted towns each different, one joined rut-road network from the sourced traces, fords, the whole NC/SC line as light
+    dashes, a small painted ridge at Kings Mountain, a key plate; everything painted at one size in every view. The battle maps are not
+    touched. Order: sheets -> one old/new proof sheet to the orchestrator -> ONE re-render of the desk scenes together with the V9
+    opening. The desk renders on the old sheets were stopped, except the four scenes still missing (p1, p2, c1, c2), which are rendered
+    once on the old sheets so that a first full cut exists for the critics to judge story, sync and sound while the sheets are rebuilt.

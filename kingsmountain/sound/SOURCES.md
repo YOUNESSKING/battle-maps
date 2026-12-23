@@ -20,6 +20,13 @@ Mix B contains no Epidemic material. The files are in `sound/es/` and never go i
 | Objects, Writing, Crayon, Tap On Paper On Wood | 7990111f-4c98-48b9-b77f-e69cddc99cc0 | a pin touches the paper |
 | Greeting Card, Place Down On Wooden Surface 01 | 35a799b9-c0cb-4ed9-a6ea-42b450706d50 | a paper lands |
 | Playing Card, Single, Place Down On Table 04 | df71d4c4-a0a3-4237-a591-79ec392ad1af | a paper lands (alternates) |
+| Objects, Book, Books, Small Pile, Heavy, Down On Surface | 22466567-8dc5-4ca8-b822-c6063032f098 | the raised 1780 lands (1.02 s), low-passed |
+| Objects, Book, Books, Small Pile, Down On Table 02 | 50a31c27-2f17-4df9-a79a-e71298a5ddce | THE CAROLINAS lands (2.28 s), first hit only |
+| Swooshes, Whoosh, Organic, Wind, Strong | 19945603-dc3a-4181-9a19-57c34341ef5d | the opening dive's air rush (first gust) |
+| Swooshes, Whoosh, Organic, Wind, Strong Medium | b7c1e1ba-7619-4fcb-beb8-e2de85e0313d | the chapter 2 dive; reversed on the two rises |
+| Rocks, Impact, Heavy, Drop On Ground, Grit | 315b1ed5-cdb5-4043-b4ac-88fb0812f919 | the landing (19.9 s), low-passed thump |
+
+Titles marked "Designed" in the catalogue were left out (the owner wants recorded sounds); how each file was made is not documented further by the catalogue.
 
 Also in mix A: voice A (ours); the Jackson flintlock shots (`ajackson/sound/SOURCES.md`) and the battle ambience of the locked film mix; the locked zoom sound
 `zoom_whoosh.wav` (Mixkit, see `assets/media/sfx/SFX_CREDITS.md`) on the dives and rises. The tracks were chosen from their catalogue data (mood, instruments, no

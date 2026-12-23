@@ -2,70 +2,89 @@
 const P=(k,s,n)=>D.P(k,s,n), W=P, KM="kings_mountain", BIG="biggerstaffs";
 D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:1440,y:780,s:.243,tilt:27,rot:-2.5}, breathe:false});
 const ABOUT='<span style="display:block;font-size:58px;letter-spacing:10px;line-height:1.1">ABOUT</span>';
+/* NAMES (owner + critic A): only Gilbert Town and Charlotte are ever printed, on a fixed list per shot; a name a slip would cross stays off for the whole shot */
+for(const k of ["cowpens","cherokee_ford","alexanders_ford"]) D.place(k).nm.v0=0; for(const k of ["cherokee_ford","alexanders_ford"]) D.place(k).op.v0=0;
+const GT=D.place("gilbert_town"), CH=D.place("charlotte"); GT.nm.v0=0; CH.nm.v0=0; const show=(p,t0,t1)=>p.nm.to(t0,.4,1).to(t1,.35,0);
+const CAP=(d)=>{ const c=d.el.querySelector(".cap"); c.style.fontSize="50px"; c.style.lineHeight="1.1"; return d; };   // the source line, readable on a phone
 
 /* ---- A. film 0-17.2 ---- */
 const DIVE=17.2, tOct=P("k-1","On the seventh"), tAb=P("k-1","about a thousand"), tHeld=P("k-1","held a wooded"), tK=P("k-1","Kings Mountain");
 const uKM=D.unit("red",KM), uW=D.unit("blue",[780,1015]);
 D.move(uW,[[1140,912],[1282,935]],0,10.4,"none"); D.move(uW,[[1500,985]],10.6,5.6,"none");
-D.cam(0,10.6,{x:1500,y:880,s:.33,tilt:22,rot:-1},"sine.inOut");
+D.cam(0,6.6,{x:1470,y:830,s:.28,tilt:25,rot:-2},"sine.inOut"); D.cam(P("k-1","and the plan")-.1,4.2,{x:1590,y:900,s:.38,tilt:21,rot:-1},"sine.inOut");
+show(GT,4.6,tOct+.35); show(CH,4.6,tOct+.35);
 const out0=W("k-1","winning");
 D.big(P("k-1","In seventeen eighty"),out0-.2,"1780",{id:"year-1780",out:.4});
 D.big(P("k-1","in the Carolinas"),out0-.2,"THE CAROLINAS",{sub:true,top:690,out:.4});
 D.date(W("k-1","back"),"1780");
 D.line(W("k-1","American"),P("k-1","and the plan")+.1,"THE AMERICAN SOUTH",{top:800});
 D.line(W("k-1","Americans"),tOct-.3,"AMERICANS WHO WOULD FIGHT FOR THE KING",{ox:true,top:820,size:50});
-const scat=[[1575,1210],[1525,700],[2175,1090],[2000,575],[750,1075]].map((p,i)=>D.unit("red",p,{t:W("k-1","Americans")+.16*i+2/30,id:i?null:"loyalists-drop"}));
+const scat=[[1590,1195],[1525,690],[2175,1120],[2000,575],[1290,1175]].map((p,i)=>D.unit("red",p,{t:W("k-1","Americans")+.16*i+2/30,id:i?null:"loyalists-drop"}));
 D.date(tOct,"7 OCTOBER 1780");
 D.cam(tOct+.3,4.4,{x:1720,y:960,s:.62,tilt:17,rot:-.6},"sine.inOut");
 D.num(tAb,DIVE-.45,{n:ABOUT+"1,000",caption:"LOYALIST MILITIA",size:170,right:110,top:120,id:"about-1000"});
-/* "of them held a wooded ridge": three of the boxes close up along the crest */
-[[scat[0],[1702,1088]],[scat[1],[1872,992]],[scat[2],[1957,944]]].forEach(([u,p],i)=>D.move(u,[p],tHeld-.2+.12*i,1.6)); D.hide([scat[3],scat[4]],tHeld,.6);
+D.hide(scat,tOct+.1,.6);                                                // they stand for the upcountry, not for a march: they leave as the date turns
+/* "held a wooded ridge": four boxes along the crest, with room for the pin between them */
+D.move(uKM,[[1712,1078]],tHeld-.5,.9);
+const crest=[[1862,1002],[1634,1118],[1940,962]].map((p,i)=>D.unit("red",p,{t:[tHeld,P("k-1","wooded"),P("k-1","ridge")][i],id:"ridge-box-"+(i+1)}));
 D.pin(KM,"brass",{t:tK,k:1.7,until:DIVE+.1,id:"pin-ridge"});
-D.tag(KM,"KINGS MOUNTAIN",{t:tK+2/30,dx:-110,dy:66,size:70,rot:-1.2,until:DIVE-.05,id:"kings-mountain-a"});
+D.tag(KM,"KINGS MOUNTAIN",{t:tK+2/30,dx:36,dy:44,size:56,rot:-1.2,until:DIVE-.3,id:"kings-mountain-a"});
 D.cam(16.5,1.0,{at:KM,s:2.6,tilt:10,rot:0},"power2.in");
 D.lampT.to(16.6,.9,.25);
-D.hide([uKM,uW,...scat.slice(0,3)],DIVE-.35,.3);
+D.hide([uKM,uW,...crest],DIVE-.35,.3);
 D.date(DIVE+1,null);                                                    // under the dive: the battle scene carries its own slip
 /* ---- between (17.7-77 s): the dive and the Style W battle cover the desk ---- */
 
 /* ---- B. the rise back, the numbers (film 77.0 on) ---- */
 const RISE=77.0;
 D.lampT.to(76,0,1); D.date(76,"7 OCTOBER 1780");      // the slip runs on from the battle (hidden under it: land_check flags it OFFWORD, on purpose)
-D.cam(76,0,{at:KM,s:2.3,tilt:10,rot:0}); D.cam(RISE,2.3,{x:1790,y:1010,s:.36,tilt:22,rot:-1.4},"power3.out");
+D.cam(76,0,{at:KM,s:2.3,tilt:10,rot:0}); D.cam(RISE,2.3,{x:1790,y:1100,s:.36,tilt:22,rot:-1.4},"power3.out");
 const t5=P("k-5","sixty-five minutes"), tM=P("k-5","More than six hundred"), tSix=W("k-5","six"), tMar=P("k-5","marched off");
-D.num(t5,tM-.2,{n:"65",caption:"MINUTES",id:"65-minutes",top:110});
-D.doc(P("k-5","it was over"),tMar+.2,{img:"doc_draper_p510.jpg",lines:4,cap:"Lt Anthony Allaire’s diary, 7 October 1780 · L. C. Draper, King’s Mountain and Its Heroes (1881)",
-  marks:[{rect:[360,1168,1300],t:W("k-5","over"),dur:.8,id:"mark-hour-and-five"},{rect:[590,2674,985],t:tSix,dur:.7,id:"mark-about-six-hundred"}]});
+const CLEAR=2340/30;                                                    // the rise dissolves in over film frames 2329-2339: first clear frame, still inside the spoken "sixty-five"
+/* the viewer has just come up from the ridge: it carries its pin and its name until the column leaves */
+const pinB=D.pin(KM,"brass",{k:1.6,until:tMar-.1}); pinB.op.v0=0; pinB.op.set(76.5,1);
+const tagB=D.tag(KM,"KINGS MOUNTAIN",{dx:-690,dy:-78,size:50,rot:-1,until:tMar-.1}); tagB.op.v0=0; tagB.op.set(76.5,1);
+D.num(CLEAR,tM-.2,{n:"65",caption:"MINUTES",id:"65-minutes",top:110});
+CAP(D.doc(CLEAR,tMar-.2,{img:"doc_draper_p510.jpg",lines:4,crop:[310,1088],scrollTo:[{t:tSix-.6,y:2594,dur:.5}],cap:"Lt Allaire’s diary · Draper, King’s Mountain and Its Heroes (1881)",
+  marks:[{rect:[360,1168,1215],t:W("k-5","minutes"),dur:.5,id:"mark-hour-and-five"},{rect:[590,2674,985],t:tSix,dur:.7,id:"mark-about-six-hundred"}]}));
 const tTw=P("k-5","Two months later"), t6=P("k-6","One week after");
 D.num(tSix,t6-.35,{n:"600+",caption:"PRISONERS",from:0,to:600,ring:P("k-5","Hold on"),rot:-1.2,top:110,id:"600-prisoners"});
-const B1={bez:[[1787,1040],[1527,980],[1251,781],[1140,509]]}, B2={bez:[[1140,509],[1400,249],[1700,280],[2150,0]]};
-const th1=D.thread(B1,tMar-.1,3.4), th2=D.thread(B2,tTw-.2,3.2,{ease:"power2.inOut"});
-const col=D.column(["b","r","r","r","r","r","b"],[B1,B2],{t:tMar-.1}), f1=col.P.ends[0]/col.P.L;
-col.march(tMar,4.0,f1*.97); D.land("column-leaves",tMar,"the prisoner column starts off the ridge");
-D.cam(tMar-.5,2.6,{x:1750,y:760,s:.46,tilt:14,rot:-.3},"sine.inOut");
-D.date(tTw,"DECEMBER 1780"); col.march(tTw-.05,4.2,f1+.5*(1-f1));
-D.cam(tTw-.3,3.2,{x:1650,y:790,s:.32,tilt:24,rot:-1.5});
-[1,3,5,2].forEach((i,k)=>col.drop(i,P("k-5","only about")+.35*k));
-D.num(W("k-5","hundred",2),t6-.35,{n:"130",caption:"STILL PRISONERS",colour:"ox",right:150,top:530,rot:1.3,id:"130-left"});
+/* the column goes past Gilbert Town and OFF the sheet's upper edge before the slip turns to December: by then they were far to the north-east */
+const B1={bez:[[1787,1040],[1527,980],[1251,781],[1140,509]]}, B2={bez:[[1140,509],[1300,300],[1640,230],[1900,-20]]}, B2X={bez:[[1900,-20],[1950,-68],[2000,-116],[2050,-164]]};
+const th1=D.thread(B1,tMar-.1,2.3), th2=D.thread(B2,tMar+1.9,1.9,{ease:"none"});
+D.cam(tMar-.6,2.2,{x:1690,y:640,s:.36,tilt:20,rot:-1},"sine.inOut"); D.drift(tMar+1.6,2.4,{push:.03});
+D.cam(tTw-.3,3.2,{x:1660,y:720,s:.33,tilt:23,rot:-1.5}); D.drift(tTw+2.9,3.4,{push:.03});
+show(CH,tMar+.6,tTw-.3); CH.op.to(tTw-.2,.4,0).to(t6+1.5,0,1);   // the ABOUT 130 slip would sit on Charlotte
+const GAPC=100, NC=6, col=D.column(["b","r","r","r","r","b"],[B1,B2,B2X],{t:tMar-.1,stagger:.18,gap:GAPC}), edge=(col.P.ends[1])/col.P.L*.985;
+D.land("column-leaves",tMar,"the prisoner column starts off the ridge");
+const tail=(NC-1)*GAPC/.36, Smax=col.P.L*edge+tail, SC=D.track(0).to(tMar,tTw-.25-tMar,Smax,"sine.inOut"), S6=u=>SC.at(u);
+col.units.forEach((u,i)=>{ const s=t=>S6(t)-i*GAPC/D.camAt(t).s; u.pos=t=>col.P.at(s(t)); let q=tMar; while(q<tTw&&s(q)<col.P.L*edge) q+=1/30; u.op.to(q-.12,.25,0,"power1.in"); });
+D.date(tTw,"DECEMBER 1780");
+D.num(W("k-5","hundred",2),t6-.35,{n:ABOUT+"130",caption:"STILL PRISONERS",colour:"ox",size:180,right:150,top:492,rot:1.3,id:"130-left"});
 D.line(P("k-5","So where"),t6-.35,"WHERE DID THE REST GO?",{top:926,size:66,spacing:12,slam:true});
 
 /* ---- Biggerstaff's at night ---- */
-col.hide(t6-.4); D.date(t6,"14 OCTOBER 1780");
+D.date(t6,"14 OCTOBER 1780");
 const tB=W("k-6","Biggerstaff's"), tV=P("k-6","the victors put"), tTh=P("k-6","Thirty or more"), tNi=P("k-6","Nine were hanged"), t3=P("k-6","three at a time"), t7=P("k-7","Everyone remembers");
 D.to(BIG,t6-.3,tB-.3-(t6-.3),1.05,{dx:-470,dy:-150,tilt:6,rot:0}); D.drift(tB-.2,12,{push:.10});
 D.night(t6-.2,true); th1.op.to(t6-.2,1.2,.35); th2.op.to(t6-.2,1.2,.35);
 D.pin(BIG,"red",{t:tB,k:1.3,until:t7-.4,id:"pin-biggerstaffs"});
 D.slip(tB+2/30,t7-.4,"BIGGERSTAFF’S",{left:556,top:228,rot:1.2,size:52});   // a screen slip, above the night layer: a map tag goes grey in the dark
-const camp=[["b",-208,58],["b",-104,132],["b",104,132],["b",208,58],["r",-104,58],["r",0,62],["r",104,58]].map(([s,x,y],i)=>D.unit(s,[1140+x/2,509+y/2],{t:tV+.12*i,id:i?null:"victors-and-prisoners"}));
-D.torch(BIG,tV,t7-.5,{swell:P("k-6","by torchlight")});
+/* the 2h colours must survive the torch: the boxes are drawn ABOVE the night and torch layers, on the spot of their map box */
+const lift=(u)=>{ const e=document.createElement("div"); e.className=u.b.className; e.style.margin="0"; e.style.transformOrigin="0 0"; e.style.left=e.style.top="0"; const l=document.querySelector("#scr"); l.insertBefore(e,l.firstChild); u.b.style.visibility="hidden";
+  D.always(()=>{ const o=u.b.style.opacity; e.style.opacity=o; if(+o<=0) return; const b=u.b.getBoundingClientRect(); e.style.transform=`translate(${b.left.toFixed(2)}px,${b.top.toFixed(2)}px) scale(${(b.width/54).toFixed(4)},${(b.height/36).toFixed(4)})`; e.style.filter="brightness(.9)"; }); return u; };
+const camp=[["b",-208,58],["b",-104,132],["b",104,132],["b",208,58],["r",-104,58],["r",0,62],["r",104,58]].map(([s,x,y],i)=>D.unit(s,[1140+x/2,509+y/2],{t:tV+.12*i,id:i?null:"victors-and-prisoners"})).map(lift);
+D.slip(W("k-6","trial"),tTh-.05,"ON TRIAL",{ox:true,left:300,top:640,size:56,rot:-1});
+D.torch(BIG,P("k-6","at a farm"),t7-.5,{swell:P("k-6","by torchlight")});
 D.tally(tTh,t7-.4,{h:"THIRTY OR MORE<br>CONDEMNED",n:30,h2:"NINE HANGED",t2:tNi,n2:9,top:70,right:110,groups:[[3,tNi+.3],[3,t3],[3,P("k-6","from an oak")]],id:"thirty-condemned"});
-D.doc(P("k-6","or more"),t3-.5,{img:"doc_draper_p511.jpg",lines:4,cap:"Allaire’s diary, 14 October 1780 · L. C. Draper, King’s Mountain and Its Heroes (1881)",marks:[{rect:[425,790,625],t:W("k-6","condemned"),dur:.7,id:"mark-condemed-thirty"}]});
-D.doc(t3,t7-.4,{img:"doc_draper_p340.jpg",lines:4,xh:33,pitch:88,cap:"L. C. Draper, King’s Mountain and Its Heroes (1881), p. 340",marks:[{rect:[735,1056,1340,76],t:t3+1/30,dur:.8,id:"mark-three-at-a-time"}]});
+CAP(D.doc(P("k-6","or more"),t3-.5,{img:"doc_draper_p511.jpg",lines:4,cap:"Lt Allaire’s diary · Draper, King’s Mountain and Its Heroes (1881)",marks:[{rect:[425,790,625],t:W("k-6","condemned"),dur:.7,id:"mark-condemed-thirty"}]}));
+CAP(D.doc(t3,t7-.4,{img:"doc_draper_p340.jpg",lines:4,xh:33,pitch:88,w:1770,crop:[392,962],cap:"L. C. Draper, King’s Mountain and Its Heroes (1881), p. 340",marks:[{rect:[735,1056,1340,76],t:t3+1/30,dur:.8,id:"mark-three-at-a-time"}]}));
 
 /* ---- k-7: the overview, both armies, the three promises, the stone ---- */
 D.hide(camp,t7-.4,.5); D.night(t7-.4,false,2.2); D.date(t7-.1,null); th1.op.to(t7-.4,.6,0); th2.op.to(t7-.4,.6,0);
 D.cam(t7-.45,2.0,{x:1790,y:830,s:.40,tilt:20,rot:-1}); D.drift(t7+1.6,4.2,{push:.05});
 const tKm=W("k-7","Kings"), tWh=P("k-7","what happened next"), tBo=P("k-7","to both armies"), tPr=P("k-7","where those prisoners"), tMen=P("k-7","what became"), tHu=P("k-7","a hundred and fifty"), tPres=P("k-7","an American president"), tRi=P("k-7","this ridge"), tSt=W("k-7","stone"), tHo=P("k-7","Hold on"), tE=P("k-7","The story begins");
+show(CH,t7+1.0,tPr-.3);
 D.pin(KM,"brass",{t:tKm,k:1.6,until:tPr-.2,id:"pin-kings-mountain"});
 D.tag(KM,"KINGS MOUNTAIN",{t:tKm+2/30,dx:40,dy:-100,size:64,until:tPr-.2,rot:-1.5,id:"kings-mountain-b"});
 D.line(tWh,tPr-.25,"WHAT HAPPENED NEXT",{top:250,size:64,spacing:12});

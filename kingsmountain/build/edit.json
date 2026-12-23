@@ -3,16 +3,16 @@
  "tail": 16, "tail_zoom": 0.04,
  "pieces": [
   {"id": "d0", "kind": "desk", "paras": ["k-1", "k-7"], "pre": 1.0, "from": 0, "src": ["desk/renders/d0.mp4"]},
-  {"id": "dive1", "kind": "dive", "from": 17.0, "src": [{"path": "renders_v5/s1_open.mp4", "start": 0, "matrix": "bt601"}, {"path": "dive/frames_v2/f%04d.jpg", "start": 0, "min_frames": 580}], "dissolve": 15, "dissolve_from": "moving", "whoosh": 18.4},
-  {"id": "s1", "kind": "stylew", "paras": ["k-1", "k-1"], "from": 19.9, "src": [{"path": "renders_v5/s1_open.mp4", "start": 0, "matrix": "bt601"}, "renders_v5/s1.mp4"], "dissolve": 0},
+  {"id": "dive1", "kind": "dive", "from": 17.0, "src": [{"path": "renders_v5/s1_open.mp4", "start": 0, "matrix": "bt601"}, {"path": "dive/frames_v2/f%04d.jpg", "start": 0, "min_frames": 580}], "dissolve": 15, "dissolve_from": "moving", "whoosh": 17.9},
+  {"id": "s1", "kind": "stylew", "paras": ["k-1", "k-1"], "from": 19.2, "src": ["renders_v5/s1.mp4"], "dissolve": 16, "dissolve_from": "moving", "_": "s1 comes in through the thinning cloud (frames 576-591): no bare ridge before the ring"},
   {"id": "s2", "kind": "stylew", "paras": ["k-2", "k-2"], "src": ["renders_v5/s2.mp4"]},
   {"id": "s3", "kind": "stylew", "paras": ["k-3", "k-3"], "src": ["renders_v5/s3.mp4"]},
   {"id": "s4", "kind": "stylew", "paras": ["k-4", "k-4"], "src": ["renders_v5/s4.mp4"]},
-  {"id": "rise1", "kind": "rise", "from": "k-5 -0.21", "src": [{"path": "build/dive_clean.mp4", "matrix": "bt601"}, {"path": "build/dive/clean/f%04d.jpg", "min_frames": 291}], "src_in": 8.8, "speed": -3, "dissolve": 6, "whoosh": 77.4},
+  {"id": "rise1", "kind": "rise", "from": "k-5 -0.21", "src": [{"path": "build/dive_clean.mp4", "matrix": "bt601"}, {"path": "build/dive/clean/f%04d.jpg", "min_frames": 291}], "src_in": 8.8, "speed": -3, "dissolve": 6, "whoosh": 77.3},
   {"id": "d0b", "scene": "d0", "kind": "desk", "paras": ["k-1", "k-7"], "pre": 1.0, "from": "k-5 +0.123", "src": ["desk/renders/d0.mp4"], "dissolve": 10, "dissolve_from": "moving"},
   {"id": "f1", "kind": "desk", "paras": ["f-1", "f-4"], "src": ["desk/renders/f1.mp4"]},
   {"id": "f2", "kind": "desk", "paras": ["f-5", "f-8"], "src": ["desk/renders/f2.mp4"]},
-  {"id": "dive2", "kind": "dive", "from": "h-1", "src": [{"path": "build/dive_clean.mp4", "matrix": "bt601"}, {"path": "build/dive/clean/f%04d.jpg", "min_frames": 291}], "src_in": 6.4, "speed": 1, "dissolve": 15, "whoosh": 349.0},
+  {"id": "dive2", "kind": "dive", "from": "h-1", "src": [{"path": "build/dive_clean.mp4", "matrix": "bt601"}, {"path": "build/dive/clean/f%04d.jpg", "min_frames": 291}], "src_in": 6.4, "speed": 1, "dissolve": 15, "whoosh": 349.25},
   {"id": "h1", "kind": "stylew", "paras": ["h-1", "h-1"], "from": "h-1 +1.17", "src": ["renders_v5/h1.mp4"], "dissolve": 10, "dissolve_from": "moving"},
   {"id": "h2", "kind": "stylew", "paras": ["h-2", "h-2"], "src": ["renders_v5/h2.mp4"]},
   {"id": "h3", "kind": "stylew", "paras": ["h-3", "h-3"], "src": ["renders_v5/h3.mp4"]},
@@ -21,7 +21,7 @@
   {"id": "q1", "kind": "stylew", "paras": ["q-1", "q-1"], "src": ["renders_v5/q1.mp4"]},
   {"id": "q2", "kind": "stylew", "paras": ["q-2", "q-2"], "src": ["renders_v5/q2.mp4"]},
   {"id": "q3", "kind": "stylew", "paras": ["q-3", "q-3"], "src": ["renders_v5/q3.mp4"]},
-  {"id": "rise2", "kind": "rise", "from": "q-4 -0.21", "src": [{"path": "build/dive_clean.mp4", "matrix": "bt601"}, {"path": "build/dive/clean/f%04d.jpg", "min_frames": 291}], "src_in": 8.8, "speed": -3, "dissolve": 6, "whoosh": 538.16},
+  {"id": "rise2", "kind": "rise", "from": "q-4 -0.21", "src": [{"path": "build/dive_clean.mp4", "matrix": "bt601"}, {"path": "build/dive/clean/f%04d.jpg", "min_frames": 291}], "src_in": 8.8, "speed": -3, "dissolve": 6, "whoosh": 538.07},
   {"id": "q4", "kind": "desk", "paras": ["q-4", "q-6"], "from": "q-4 +0.123", "src": ["desk/renders/q4.mp4"], "dissolve": 10, "dissolve_from": "moving"},
   {"id": "r1", "kind": "desk", "paras": ["r-1", "r-4"], "src": ["desk/renders/r1.mp4"]},
   {"id": "r2", "kind": "desk", "paras": ["r-5", "r-6"], "src": ["desk/renders/r2.mp4"]},
@@ -48,6 +48,15 @@
  ],
  "cards": [
   {"kicker": "CHAPTER THREE", "title": "QUARTER", "from": "h-5.end +0.05", "kicker_at": "h-5.end +1.0", "title_at": "h-5.end +1.6", "until": "q-1", "lift": 0.333}
+ ],
+ "fx": [
+  {"t": 1.02, "sound": "Books, Small Pile, Heavy", "db": -10, "lowpass": 900, "what": "1780 lands: soft low hit"},
+  {"t": 2.28, "sound": "Books, Small Pile, Down On Table 02", "db": -14, "to": 0.27, "lowpass": 1500, "what": "THE CAROLINAS lands: lighter"},
+  {"t": 18.4, "sound": "Organic, Wind, Strong - ", "db": -13, "from": 0.9, "to": 5.4, "sync": "loudest", "what": "the dive: air rush, loudest in the cloud"},
+  {"t": 19.9, "sound": "Rocks, Impact, Heavy, Drop On Ground", "db": -11, "to": 0.45, "lowpass": 280, "what": "the landing: soft thump"},
+  {"t": 349.7, "sound": "Organic, Wind, Strong Medium", "db": -16, "from": 0.9, "to": 3.9, "sync": "loudest", "what": "chapter 2 dive"},
+  {"t": 77.6, "sound": "Organic, Wind, Strong Medium", "db": -18, "from": 0.9, "to": 3.6, "sync": "loudest", "reverse": true, "what": "rise 1"},
+  {"t": 538.37, "sound": "Organic, Wind, Strong Medium", "db": -18, "from": 0.9, "to": 3.6, "sync": "loudest", "reverse": true, "what": "rise 2"}
  ],
  "beds": [
   {"track": "Down to Seconds", "from": 0, "to": "f-1 -2.0", "in": 26, "fade_in": 1.5},

@@ -25,7 +25,7 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 //   (VOLLEY 1) | "The Loyalists charged downhill with the bayonet," 14.70-17.42 ("charged" 15.42, "downhill" 15.88) | "again and again." 17.83-18.80 |
 //   pause (VOLLEY 2) | "Each time, the riflemen gave ground," 19.55 ("gave" 21.06, "ground" 21.34) | "then came back," 21.84 ("back" 22.34) | "from tree
 //   to tree." 22.70-23.80 | silence to 24.56 (VOLLEY 3).
-// Beats: frame 0 = the 7 red boxes on the crest (as s1 left them: no jump); 8 blue boxes land at the west on "about"; the origin tags on their words; the two columns
+// Beats: frame 0 = three red boxes on the crest, the count and places of s1 and the dive; they open out along the crest into seven (0.3-1.15 s); 8 blue boxes already ride in from the west ("They were hunted": back at the beginning; blue never leaves the screen at the join); the origin tags on their words; the two columns
 //   ride round the ridge; the ring CLOSES on "surrounded"; the climb lands on "climbed" / "every"; VOLLEY 1. CHARGE 1 (three SW boxes): a clear push 52 map px
 //   (~165 screen px) down the SE slope, moving on "charged", down by "downhill", held, then back up; the riflemen below give ground in front of it and follow it
 //   back. CHARGE 2 (four NE boxes) down the NW slope on "again and again", VOLLEY 2 into it, back up. "gave ground": every blue box steps back; "came back":
@@ -63,25 +63,27 @@ const SLICE = (L, s0, s1) => { const out = []; let acc = 0;   // the part of pol
     acc += d; }
   return out; };
 const LLEN = (L) => L.reduce((a, p, i) => (i ? a + Math.hypot(p[0] - L[i - 1][0], p[1] - L[i - 1][1]) : 0), 0);
-// a paper tag under / over a unit box (screen px, it travels with the box), on its spoken word
+// a paper tag beside a unit box (the desk's slip: Cinzel on paper, phone size; screen px, it travels with the box), full on its spoken word
 const TAG = (id, text, dx, dy, t, until) => { const d = document.createElement("div");
-  d.style.cssText = `position:absolute;left:calc(50% + ${dx}px);top:${dy}px;transform:translate(-50%,0);padding:3px 14px 5px;background:linear-gradient(#f2e8cd,#e2d0a6);border:1.5px solid #8a6d3b;box-shadow:0 6px 14px rgba(0,0,0,.5);font-family:Oswald;font-weight:700;font-size:32px;letter-spacing:.05em;color:#2a2014;white-space:nowrap`;
-  d.textContent = text; B.units[id].el.firstElementChild.appendChild(d); gsap.set(d, { autoAlpha: 0 }); tl.to(d, { autoAlpha: 1, duration: 0.1 }, t); tl.to(d, { autoAlpha: 0, duration: 0.3 }, until); B.units[id].el.style.zIndex = 30; };
+  d.style.cssText = `position:absolute;left:calc(50% + ${dx}px);top:${dy}px;transform:translate(-50%,0);padding:11px 20px 8px;background:linear-gradient(175deg,#f3e9d2,#e2d3b2);box-shadow:0 8px 18px rgba(0,0,0,.6),inset 0 0 20px rgba(120,90,40,.25);font:700 40px/1 Cinzel,serif;letter-spacing:3px;color:#1c140e;white-space:nowrap`;
+  d.textContent = text; B.units[id].el.firstElementChild.appendChild(d); gsap.set(d, { autoAlpha: 0 }); tl.to(d, { autoAlpha: 1, duration: 0.1 }, t - 0.07); tl.to(d, { autoAlpha: 0, duration: 0.2 }, until); B.units[id].el.style.zIndex = 30; };
 BW.dateNow("7 OCTOBER 1780");
 BW.time(W_.three - 0.55, { hands: "15:00", header: "7 OCTOBER 1780" }); SFX("tick", W_.three);
 BW.legend(W_.patriot, END + 1, [{ name: "Patriot militia", sub: "about 900 riflemen", color: "#2c57b7" }, { name: "Loyalist militia", sub: "about 1,000 on the ridge", color: "#bc2528" }]);
 // the Loyalists: 7 red boxes along the crest from frame 0
 const RU = [0.02, 0.18, 0.34, 0.5, 0.66, 0.82, 0.98], RED = RU.map((_, i) => "r" + i), RC = RU.map((u) => RP(u, 0));
-RED.forEach((id, i) => UNIT(id, "british", RC[i], "infantry", { ech: "" }));
+// three boxes first, as in the dive and s1: each opens out into its companies, so the viewer sees 3 become 7
+const R3 = [0, 0, 1, 1, 1, 2, 2].map((k) => RP([0.02, 0.5, 0.98][k], 0));
+RED.forEach((id, i) => { UNIT(id, "british", R3[i], "infantry", { ech: "" }); if (i % 3) B.move(id, 0.3, 0.85, ...RC[i], "power2.inOut"); });
 // the Patriots: 8 blue boxes. Stations: [fraction along the crest, side (+1 NW / -1 SE / 0 = the NE end, on the axis)]
 const BS = { cam: [0.08, -1], sev: [0.36, -1], mcd: [0.64, -1], win: [0.92, -1], she: [0.08, 1], wil: [0.36, 1], cle: [0.64, 1], chr: [1, 0] };
 const BLUE = Object.keys(BS);
 const ST = (id, d) => { const [u, sd] = BS[id]; return sd ? RP(u, sd * d) : RP(1 + (d + 1) / LEN_AB, 0); };   // the station d px off the crest
 const RING = 66, CLIMB = 38, BACK = 100, STEP = 82, NEAR1 = 46, TREE = 34;
 // the two columns' roads round the ridge
-const LR = [[1090, 822], [1180, 870], [1246, 921], [1304, 965], RP(0, -95), RP(0.36, -95), RP(0.64, -95), RP(0.92, -95)];
-const LL = [[1090, 760], [1180, 772], RP(0, 95), RP(0.36, 95), RP(0.64, 95), RP(1, 95), [1586, 649], [1639, 691]];
-const S0 = { win: 165, mcd: 110, sev: 55, cam: 0, chr: 165, cle: 110, wil: 55, she: 0 };   // start arc lengths (the farthest-going box leads)
+const LR = [[860, 792], [980, 800], [1090, 822], [1180, 870], [1246, 921], [1304, 965], RP(0, -95), RP(0.36, -95), RP(0.64, -95), RP(0.92, -95)];
+const LL = [[860, 738], [980, 748], [1090, 760], [1180, 772], RP(0, 95), RP(0.36, 95), RP(0.64, 95), RP(1, 95), [1586, 649], [1639, 691]];
+const S0 = { win: 300, mcd: 245, sev: 190, cam: 135, chr: 300, cle: 245, wil: 190, she: 135 };   // start arc lengths (the farthest-going box leads)
 const NEAR = (L, p) => { let best = 0, bd = 1e9, acc = 0;
   for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const q = Math.max(0, Math.min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / (d * d))), x = a[0] + (b[0] - a[0]) * q, y = a[1] + (b[1] - a[1]) * q, e = Math.hypot(p[0] - x, p[1] - y);
@@ -90,9 +92,9 @@ const NEAR = (L, p) => { let best = 0, bd = 1e9, acc = 0;
 const ROUTE = {}, Q = { trail: false, dust: false };
 BLUE.forEach((id, i) => { const L = BS[id][1] < 0 ? LR : LL, end = ST(id, RING), s1 = id === "chr" ? LLEN(LL) : NEAR(L, end);
   ROUTE[id] = [...SLICE(L, S0[id], s1), end];
-  UNIT(id, "allies", ROUTE[id][0], "infantry", { ech: "", t: W_.about - 0.2 + 0.09 * [3, 2, 1, 0, 3, 2, 1, 0][i] }); });   // the column heads first
-TAG("cam", "VIRGINIA", -92, 46, W_.virginia, W_.three - 0.2); TAG("win", "THE CAROLINAS", 120, 58, W_.carolinas, W_.three - 0.2); TAG("she", "BEYOND THE MOUNTAINS", -110, -84, W_.beyond, W_.three - 0.35);
-const T_RIDE = W_.patriot + 0.05;
+  UNIT(id, "allies", ROUTE[id][0], "infantry", { ech: "" }); });   // on screen from frame 0, riding
+TAG("cam", "VIRGINIA", -170, 44, W_.virginia, 7.9); TAG("win", "THE CAROLINAS", 215, 50, W_.carolinas, 7.9); TAG("she", "BEYOND THE MOUNTAINS", -120, -100, W_.beyond, 8.0);
+const T_RIDE = 0.02;
 BLUE.forEach((id) => march(id, ROUTE[id], T_RIDE, W_.surr - T_RIDE, { n: 60, dust: false }));
 // the climb: the SE side lands on "climbed", the NW side and the NE end on "every"
 const SE = ["cam", "sev", "mcd", "win"], NW = ["she", "wil", "cle", "chr"];

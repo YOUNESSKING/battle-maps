@@ -30,8 +30,8 @@ const _p = [at(P, "White flags"), at(P, "The firing did not stop"), at(P, "remem
 const W_ = { white: 0.10, up: 1.04, firing: 1.87, some: 4.07, remember: 5.07, surr: 7.12, kept: 8.79, until: 9.89, camp: 11.34, surname: 12.02, ran: 12.83, them: 13.42, murder: 14.83, now: 16.0 };   // measured onsets (scene s)
 const V0 = 1.38, V1 = 3.6, V2 = 9.5;   // the voice pauses 1.34-1.87, 3.57-4.07, 9.48-9.83
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
-const KEYS = [[0, 1510, 740, 4.15], [1.2, 1444, 804, 3.15, "sine.inOut"], [V1 - 0.2, 1440, 806, 3.2, "sine.inOut"], [V2 - 0.2, 1438, 808, 3.45, "sine.inOut"], [W_.surname - 0.1, 1412, 826, 4.15, "sine.inOut"],
-  [END, 1410, 831, 4.28, "sine.inOut"]];
+const KEYS = [[0, 1500, 751, 3.7], [0.34, 1500, 751, 3.7, "none"], [1.24, 1446, 802, 3.15, "sine.inOut"], [V1 - 0.2, 1442, 804, 3.2, "sine.inOut"], [6.9, 1436, 806, 3.55, "sine.inOut"],
+  [V2 - 0.2, 1438, 806, 3.6, "sine.inOut"], [W_.surname - 0.1, 1412, 826, 4.15, "sine.inOut"], [END, 1410, 831, 4.28, "sine.inOut"]];   // (held under the dissolve from s3: no doubled boxes; a slow push toward the flags 3.4-6.9)
 CAM_KEYS = KEYS;
 const A = [1328, 873], Bq = [1557, 739], LEN_AB = Math.hypot(Bq[0] - A[0], Bq[1] - A[1]);
 const AX = [(Bq[0] - A[0]) / LEN_AB, (Bq[1] - A[1]) / LEN_AB], NN = [AX[1], -AX[0]];   // NN = (-0.505, -0.863): north-west
@@ -69,37 +69,40 @@ const ST = (id, d) => { const [u, sd] = BS[id]; return sd ? RP(u, sd * d) : RP(1
 BLUE.forEach((id) => UNIT(id, "allies", ST(id, TREE), "infantry", { ech: "" }));
 // "White flags went up": a white flag over every red box (the first on the phrase, the last by "up")
 const FLAG_T = [0.78, 0.6, 0.44, 0.2, 0.04, 0, 0.1], FLAG = {};
-REDL.forEach((id) => { const i = RI(id), el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><svg width="74" height="87" viewBox="0 0 34 40" style="position:absolute;left:6px;top:-98px;overflow:visible;transform-origin:10% 100%">
-  <path d="M3 39 L3 2" stroke="#2b2116" stroke-width="2.4" stroke-linecap="round"/><path d="M4 3 Q13 0 20 4 T32 5 L32 19 Q25 16 18 19 T4 19 Z" fill="#f6f2e6" stroke="#3a2e20" stroke-width="1.3"/></svg></div>`, RC[i][0], RC[i][1], { t: FLAG_T[i] }));
-  FLAG[id] = el; const sv = el.querySelector("svg"); tl.fromTo(sv, { scale: 1.7 }, { scale: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, FLAG_T[i]);
-  tl.to(sv, { rotation: 5, duration: 0.9, yoyo: true, repeat: 17, ease: "sine.inOut" }, FLAG_T[i] + 0.35 + 0.05 * i); });   // (waved, so they are seen)
-const IN = 27, AT = (ids, d = TREE) => ids.map((id) => ST(id, d));
-["she", "wil", "cle"].forEach((id, i) => B.move(id, W_.remember + 0.12 * i, 0.6, ...ST(id, IN)));   // "remembering ...": the north-west side presses in
-VFRONT(AT(["she", "wil", "cle"]), RP(0.4, 0), V0, { seed: 61, shake: REDL, span: 0.3 });
+REDL.forEach((id) => { const i = RI(id), el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><svg width="52" height="52" viewBox="0 0 52 52" style="position:absolute;left:-46px;top:-76px;overflow:visible;transform-origin:90% 100%">
+  <path d="M46 50 L46 2" stroke="#2b2116" stroke-width="3.6" stroke-linecap="round"/><path d="M45 3 Q33 0 24 4 T3 5 L3 29 Q14 25 24 29 T45 28 Z" fill="#f8f4e8" stroke="#3a2e20" stroke-width="1.8"/></svg></div>`, RC[i][0], RC[i][1], { t: FLAG_T[i] }));
+  // a short pole straight above its OWN red box, the cloth flying west, away from the next box up the ridge (pilot critics: no flag may touch a blue box)
+  FLAG[id] = el; const sv = el.querySelector("svg"); tl.fromTo(sv, { scale: 1.5 }, { scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, FLAG_T[i]);
+  tl.to(sv, { rotation: -4, duration: 0.9, yoyo: true, repeat: 17, ease: "sine.inOut" }, FLAG_T[i] + 0.3 + 0.05 * i); });   // (waved, so they are seen)
+const NWD = 50, IN = 28, NW4 = ["she", "wil", "cle"], AT = (ids, d = TREE) => ids.map((id) => ST(id, d));
+NW4.forEach((id, i) => B.move(id, 0.36 + 0.03 * i, 0.8, ...ST(id, NWD)));   // the north-west side stands off: clear of every flag
+["sev", "mcd", "win"].forEach((id, i) => B.move(id, W_.remember + 0.12 * i, 0.6, ...ST(id, IN)));   // "remembering ...": the south-east side presses in
+VFRONT(AT(NW4, NWD), RP(0.4, 0), V0, { seed: 61, shake: REDL, span: 0.3 });
 VFRONT(AT(["cam", "sev", "mcd", "win"]), RP(0.5, 0), V1, { seed: 62, shake: REDL, span: 0.26 });
-VFRONT(AT(["she", "wil", "cle"]), RP(0.4, 0), V1 + 0.07, { seed: 63, shake: REDL, span: 0.26 });
-VFRONT(AT(["mcd", "win"]), RP(0.8, 0), V2, { seed: 64, shake: REDL, span: 0.2 });
-VFRONT(AT(["wil", "cle"], IN), RP(0.6, 0), V2 + 0.05, { seed: 65, shake: REDL, span: 0.2 });
+VFRONT(AT(NW4, NWD), RP(0.4, 0), V1 + 0.07, { seed: 63, shake: REDL, span: 0.26 });
+VFRONT(AT(["mcd", "win"], IN), RP(0.8, 0), V2, { seed: 64, shake: REDL, span: 0.2 });
+VFRONT(AT(["wil", "cle"], NWD), RP(0.6, 0), V2 + 0.05, { seed: 65, shake: REDL, span: 0.2 });
 // single shots in the breaths of the sentence ("victors," 4.55, "spring," 8.6): the firing goes on
 { const M = (id, to, d) => { const p = ST(id, d), q = RC[to], l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [p[0] + (q[0] - p[0]) / l * 11, p[1] + (q[1] - p[1]) / l * 9]; };
-  [["cle", 4, 4.567, TREE], ["wil", 3, 8.6, IN], ["mcd", 4, 8.7, TREE]].forEach(([id, to, t, d]) => BW.musketShot(M(id, to, d), t, { aim: RC[to] })); }
+  [["cle", 4, 4.567, NWD], ["wil", 3, 8.6, NWD], ["mcd", 4, 8.7, IN]].forEach(([id, to, t, d]) => BW.musketShot(M(id, to, d), t, { aim: RC[to] })); }
 // the men cut down under the flags: three red boxes are gone, their flags with them
 const FALL = (i, t, s) => { const n = [NN[0] * 9 * s, NN[1] * 9 * s]; GONE("r" + i, t, RC[i], ...n); tl.to(FLAG["r" + i], { autoAlpha: 0, duration: 0.35 }, t + 0.05); };
 FALL(1, V1 + 0.42, 1); FALL(2, W_.surr, -1); FALL(6, V2 + 0.4, 1);
 // "until their own commander": the riflemen's boxes stop and draw back a little, one after the other
-["win", "mcd", "cle", "wil", "chr"].forEach((id, i) => B.move(id, W_.until + 0.12 * i, 0.6, ...ST(id, TREE + 9)));
+["win", "mcd", "chr"].forEach((id, i) => B.move(id, W_.until + 0.12 * i, 0.6, ...ST(id, TREE + 9)));
 // "Colonel William Campbell": the banner on the surname; "ran among them": on foot along the slope into the riflemen's line, there on "them"
-const PC = [1395, 893]; { const CB = BANNER("campbell", "Campbell", "us", "cam", W_.surname - 0.1, { photo: "assets/media/campbell_noface.png", side: "up" }); FLAGPOLE(CB); }
+const PC = [1395, 893], CB = BANNER("campbell", "Campbell", "us", "cam", W_.surname - 0.2, { photo: "assets/media/campbell_noface.png", side: "up" }); FLAGPOLE(CB);
 march("cam", [ST("cam", TREE), [1378, 901], PC], W_.ran, W_.them - W_.ran + 0.05, Q);
-["sev", "she"].forEach((id, i) => B.move(id, W_.them - 0.1 + 0.1 * i, 0.5, ...ST(id, TREE + 9)));
+B.move("sev", W_.until + 0.2, 0.5, ...ST("sev", TREE + 9));
 // "It is murder to kill them now": the parchment card, fully in 3 frames after the phrase start
-const NOTE = scr0(`<div style="padding:12px 46px 18px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);text-align:center;transform:rotate(-0.8deg)">
-  <div style="font-family:Georgia,serif;font-style:italic;font-size:70px;color:#2a2014;letter-spacing:.01em;line-height:1.15">&ldquo;It is murder to kill them now.&rdquo;</div>
-  <div style="font-family:Oswald;font-weight:700;font-size:32px;letter-spacing:.08em;color:#7a2f1c;margin-top:2px">CAMPBELL, AS A SOLDIER REMEMBERED IT IN 1823</div></div>`,
+const NOTE = scr0(`<div style="padding:12px 46px 18px;background:linear-gradient(175deg,#f3e9d2,#e2d3b2);box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 0 26px rgba(120,90,40,.25);text-align:center">
+  <div style="font-family:'YT Garamond',Georgia,serif;font-style:italic;font-size:76px;color:#1c140e;line-height:1.12">&ldquo;It is murder to kill them now.&rdquo;</div>
+  <div style="font:700 30px/1.2 Cinzel,serif;letter-spacing:3px;color:#4a3826;margin-top:4px">CAMPBELL, AS A SOLDIER REMEMBERED IT IN 1823</div></div>`,
   "left:0;right:0;top:876px;display:flex;justify-content:center;");
-tl.fromTo(NOTE, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, W_.murder - 0.35);
+tl.fromTo(NOTE, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1, ease: "none", immediateRender: false }, W_.murder - 0.07);
+tl.to([NOTE, CB], { autoAlpha: 0, duration: 0.22 }, 16.68);   // both clear before the rise's cloud (film 77.3)
 SFX("tick", W_.murder);
-BLUE.filter((id) => id !== "cam" && id !== "chr").forEach((id, i) => B.move(id, W_.now + 0.05 * i, 0.6, ...ST(id, TREE + 17)));   // the guns are down: the ring opens
+BLUE.filter((id) => !["cam", "chr", ...NW4].includes(id)).forEach((id, i) => B.move(id, W_.now + 0.05 * i, 0.6, ...ST(id, TREE + 17)));   // the guns are down: the ring opens
 BW.gl({ mpu: 2, volley: BW.smoke("musket.day", { K: 1 / 3.3, wind: [38, -18] }) });
 camera(_camH(KEYS));
 }

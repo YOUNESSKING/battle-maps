@@ -92,8 +92,17 @@ def overlays(E):
         if not os.path.exists(d + "/scene.json"): print(f"overlay {v['id']}: scene not built", file=sys.stderr); continue
         q = json.load(open(d + "/scene.json")); v["start"] = tm(v["at"]) if "at" in v else q["t0"]; v["f0"] = fr(v["start"]); v["f1"] = v["f0"] + q["frames"]; v["land"] = json.load(open(d + "/land.json")); o.append(v)
     return o
+def logged(p, d, read):
+    """a scene's log (land.json, shot log) AS IT WAS WHEN ITS RENDER WAS MADE: kept in build/audio/logs/ per render, so a later rebuild of the scene cannot move the sounds of an old picture"""
+    S = p.get("S")
+    if not S: return read()
+    c = f"{K}/build/audio/logs/{p.get('scene', p['id'])}_{int(os.path.getmtime(S['path']))}.json"; fresh = os.path.getmtime(d + "/index.html") <= os.path.getmtime(S["path"]) + 1
+    if not fresh and os.path.exists(c): return json.load(open(c))
+    v = read()
+    if fresh and not os.path.exists(c): os.makedirs(os.path.dirname(c), exist_ok=True); json.dump(v, open(c, "w"))
+    return v
 def land(p):
-    d = f"{K}/desk/scenes/{p.get('scene', p['id'])}/land.json"; return json.load(open(d)) if p["kind"] == "desk" and os.path.exists(d) else None
+    d = f"{K}/desk/scenes/{p.get('scene', p['id'])}"; return logged(p, d, lambda: json.load(open(d + "/land.json"))) if p["kind"] == "desk" and os.path.exists(d + "/land.json") else None
 def furniture(L):
     """film-time furniture for every Style W / dive / rise piece: dates [[film frame, text]], times [[f, text|None]], keys [[f0, f1, rows]]"""
     F = os.environ.get("KM_FURNITURE", f"{K}/build/furniture.json"); J = json.load(open(F)) if os.path.exists(F) else []

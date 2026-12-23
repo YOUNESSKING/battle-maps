@@ -36,6 +36,8 @@ def master(pre, out, tp=-1.5):
         g += -14 - i
     return I, g, i, p
 def shots(p):
+    d = ED.scene_dir(p); return tuple(ED.logged(p, d, lambda: _shots(p))) if d else None
+def _shots(p):
     """the muzzle flashes / kit cues a Style W piece logs: (abs start of its scene, cues, shots) from its built page, cached"""
     d = ED.scene_dir(p)
     if not d: return None

@@ -28,6 +28,7 @@ Times: film seconds, or `"q-1"` (paragraph start), `"h-5.end"`, with ` +s` / ` -
 - `overlays`: readings over a battle: `{"id": "ovl_q2", "paras": [...]}` = the desk-kit scene `desk/scenes-src/ovl_q2.js` (only `D.doc` / `D.slip`, `D.init({pages:[],places:[],breathe:false})`),
   built with `python3 desk/build_desk.py ovl_q2 kmwide q-2 q-2`, photographed with a real alpha channel by `tools/overlay_km.py` (automatic when it changed) and laid
   over at its paragraph's time (`at` = another film time). Its paper gets its sound in mix A.
+- `fx`: single effects of mix A: `t` (film time), `sound` (part of the file name in `sound/es/`), `db` (peak), `from` / `to` (seconds of the file), `lowpass`, `reverse`, `sync: "loudest"` (else the attack lands on `t`).
 - `beds`: mix A music: `track` (file name in `sound/es/`; stems are summed), `from`, `to`, `in` (seconds into the track, or `align_end`).
 - optional `date_track`: extra `[film time, "TEXT"]` rows; `key_rows`: the key's two rows.
 

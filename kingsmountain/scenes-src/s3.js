@@ -28,11 +28,11 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 const P = "k-3";
 const _p = [at(P, "Major Patrick Ferguson"), at(P, "was the only Briton"), at(P, "Every other man"), at(P, "on both sides"), at(P, "was an American"),
   at(P, "Ferguson tried"), at(P, "and was shot"), at(P, "hit by at least six bullets")];   // (the phrases, checked to exist)
-const W_ = { ferg: 0.83, surname: 1.52, briton: 2.60, every: 4.97, both: 5.76, amer: 6.82, tried: 8.55, out: 10.02, shot: 10.84, six: 12.42 };   // measured onsets (scene s)
+const W_ = { ferg: 0.83, surname: 1.52, briton: 2.60, only: 2.84, every: 4.97, both: 5.76, amer: 7.26, tried: 8.55, out: 10.02, shot: 10.84, six: 12.42 };   // measured onsets (scene s)
 const V1 = 8.0;   // the voice pause 7.88-8.55
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
-const KEYS = [[0, 1446, 804, 3.24], [W_.briton, 1482, 764, 3.75, "sine.inOut"], [W_.every, 1480, 768, 3.75, "sine.inOut"], [V1 - 0.2, 1470, 788, 3.6, "sine.inOut"], [W_.out, 1508, 740, 3.95, "sine.inOut"],
-  [W_.six, 1512, 738, 4.05, "sine.inOut"], [END, 1510, 740, 4.15, "sine.inOut"]];
+const KEYS = [[0, 1446, 804, 3.24], [W_.briton, 1476, 770, 3.6, "sine.inOut"], [V1 - 0.2, 1470, 788, 3.6, "sine.inOut"], [W_.out, 1500, 753, 3.6, "sine.inOut"],
+  [END, 1500, 751, 3.7, "sine.inOut"]];   // (the whole ridge stays in the frame: no box cut by the bottom edge)
 CAM_KEYS = KEYS;
 const A = [1328, 873], Bq = [1557, 739], LEN_AB = Math.hypot(Bq[0] - A[0], Bq[1] - A[1]);
 const AX = [(Bq[0] - A[0]) / LEN_AB, (Bq[1] - A[1]) / LEN_AB], NN = [AX[1], -AX[0]];   // NN = (-0.505, -0.863): north-west
@@ -59,11 +59,10 @@ const Q = { trail: false, dust: false }, BSC = 1.7;   // BSC = units.json banner
 const FLAGPOLE = (w) => gsap.set(w.firstElementChild, { scale: BSC, transformOrigin: "50% 100%" });
 // a unit is gone: a short step away and out within half a second (no grey remnant left standing, no marks, no slam)
 const GONE = (id, t, from, dx, dy) => { B.move(id, t, 0.5, from[0] + dx, from[1] + dy, "power1.out"); tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.42, ease: "power1.in" }, t + 0.08); };
-// parchment card; 0.45 s rise
-const PCARD = (txt, top, t, until, size = 62) => { const el = scr0(`<div style="padding:16px 44px 18px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);text-align:center">
-  <div style="font-family:Oswald;font-weight:700;font-size:${size}px;letter-spacing:.06em;color:#2a2014;white-space:nowrap">${txt}</div></div>`, `left:360px;right:0;top:${top}px;display:flex;justify-content:center;`);   // right of the south-west end: clear of every box
-  tl.fromTo(el, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, t);
-  if (until != null) tl.to(el, { autoAlpha: 0, duration: 0.3 }, until); return el; };
+// a paper card in the desk's slip style (Cinzel), low on the right, clear of the ridge; a 3-frame fade, full 1 frame after its word
+const PCARD = (txt, t, until, size = 50) => { const el = scr0(`<div style="padding:19px 40px 14px;background:linear-gradient(175deg,#f3e9d2,#e2d3b2);box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 0 26px rgba(120,90,40,.25);font:700 ${size}px/1.1 Cinzel,serif;letter-spacing:5px;color:#1c140e;white-space:nowrap">${txt}</div>`, "right:70px;top:946px");
+  tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1, ease: "none", immediateRender: false }, t - 0.07);
+  if (until != null) tl.to(el, { autoAlpha: 0, duration: 0.15 }, until); return el; };
 const PULSE = (el, t, k = 1.22) => { const s0 = +gsap.getProperty(el, "scale") || 1; tl.fromTo(el, { scale: s0 }, { scale: s0 * k, duration: 0.22, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };   // from the box's own scale (2h: 1.5)
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 BW.dateNow("7 OCTOBER 1780");
@@ -79,11 +78,12 @@ BLUE.forEach((id) => UNIT(id, "allies", ST(id, TREE), "infantry", { ech: "" }));
 const F0 = RC[5], FPATH = [F0, RP(0.9, 22), RP(1.0, 36)], FEND = FPATH[2];
 tl.to(B.units.r5.el, { autoAlpha: 0, duration: 0.2 }, W_.ferg - 0.2);
 UNIT("fg", "british", F0, "cavalry", { ech: "", t: W_.ferg - 0.22 });
-const FGB = BANNER("ferguson", "Ferguson", "gb", "fg", W_.surname - 0.1, { side: "up" }); FLAGPOLE(FGB);
+const FGB = BANNER("ferguson", "Ferguson", "gb", "fg", W_.surname - 0.2, { side: "up" }); FLAGPOLE(FGB);
 focus(F0, 46, W_.briton, W_.every - 0.2);
+PCARD("THE ONLY BRITON ON THE FIELD", W_.only, W_.every - 0.18);
 [...RED, ...BLUE].forEach((id, i) => PULSE(BLK(id), W_.every + 0.012 * i));
 PULSE(LEG, W_.both, 1.12);
-PCARD("AMERICANS &middot; ON BOTH SIDES", 930, W_.amer - 0.3, W_.amer + 0.85);   // low in the frame, gone before the volley
+PCARD("AMERICANS &middot; ON BOTH SIDES", W_.amer, W_.tried + 0.1);   // on "American"; low on the right, clear of every box and flash
 const AT = (ids) => ids.map((id) => ST(id, TREE));
 VFRONT(AT(["sev", "mcd", "win"]), RP(0.5, 0), V1, { seed: 51, shake: RED, span: 0.24 });   // (not from the far south-west box: in the dark edge of this close framing its flash does not show)
 VFRONT(AT(["she", "wil", "cle"]), RP(0.4, 0), V1 + 0.06, { seed: 52, shake: RED, span: 0.24 });
@@ -91,13 +91,13 @@ VFRONT(RC.slice(2, 5), RP(0.5, -TREE), V1 + 0.26, { seed: 53, span: 0.2 });
 march("fg", FPATH, W_.tried + 0.05, W_.out - W_.tried - 0.05, { n: 40, ...Q });
 // six single shots in the breath before "and was shot" (from the three nearest blue boxes, aimed at him)
 { const M = (id, k) => { const p = ST(id, TREE), l = Math.hypot(FEND[0] - p[0], FEND[1] - p[1]); return [p[0] + (FEND[0] - p[0]) / l * 11 + (k - 1) * 2.5, p[1] + (FEND[1] - p[1]) / l * 9 - (k - 1) * 2]; };
-  [["chr", 0, 10.57], ["cle", 0, 10.61], ["win", 0, 10.65], ["chr", 2, 10.7], ["win", 2, 10.74], ["chr", 1, 10.79]].forEach(([id, k, t]) => BW.musketShot(M(id, k), t, { aim: FEND })); }
+  [["chr", 0, 10.5], ["cle", 0, 10.54], ["win", 0, 10.58], ["chr", 2, 10.63], ["win", 2, 10.67], ["chr", 1, 10.72]].forEach(([id, k, t]) => BW.musketShot(M(id, k), t, { aim: FEND })); }
 // "and was shot from the saddle": the box leaves (its inner block only: the banner hangs on the same pin), the banner goes down
 tl.to(BLK("fg"), { autoAlpha: 0, duration: 0.45, ease: "power1.in" }, W_.shot);
 tl.to(FGB, { rotation: -84, transformOrigin: "50% 100%", duration: 0.75, ease: "power2.in" }, W_.shot);
 tl.to(FGB, { autoAlpha: 0, duration: 0.5 }, 14.2);
 focus(FEND, 40, W_.six, END + 1);
-PCARD("HIT BY AT LEAST SIX BULLETS", 930, W_.six - 0.3, END + 1);
-BW.gl({ mpu: 2, volley: BW.smoke("musket.day", { K: 1 / 3.9, wind: [38, -18] }) });
+PCARD("HIT BY AT LEAST SIX BULLETS", W_.six, null);
+BW.gl({ mpu: 2, volley: BW.smoke("musket.day", { K: 1 / 3.6, wind: [38, -18] }) });
 camera(_camH(KEYS));
 }

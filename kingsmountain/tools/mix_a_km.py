@@ -54,13 +54,26 @@ if tapf and cf:
         see = lambda t: p["f0"] <= ED.fr(t) < p["f1"] and T0 <= t < Tn
         ev += [(c["t"] + p["scene_start"], "tap") for c in J["land"] if (c["id"].startswith("pin") or "pin touches" in c["what"]) and see(c["t"] + p["scene_start"])]; ev += [(t + p["scene_start"], "card") for t in J["paper"] if see(t + p["scene_start"])]
     for v in ED.overlays(L["E"]): ev += [(t + v["start"], "card") for t in v["land"]["paper"] if T0 <= t + v["start"] < Tn]          # the page over the battle
-    last = {}; pins = [t for t, q in ev if q == "tap"]
+    hits = [ED.tm(v["t"]) for v in L["E"].get("fx", [])]; last = {}; pins = [t for t, q in ev if q == "tap"]
     for t, q in sorted(set(ev)):
-        if t - last.get(q, -9) < .3 or q == "card" and any(abs(t - s) < .12 for s in pins): continue
+        if t - last.get(q, -9) < .3 or q == "card" and any(abs(t - s) < .12 for s in pins) or q == "card" and any(abs(t - s) < .1 for s in hits): continue
         last[q] = t; x = tap if q == "tap" else C[ncard % len(C)]; put(x, t + F, db(-11 if q == "tap" else -17) / np.abs(x).max(), onset(x)); ntap += q == "tap"; ncard += q == "card"
+    from scipy.signal import butter, sosfiltfilt
+    for v in L["E"].get("fx", []):                                                                         # the recorded effects of edit.json "fx" (opening, dives, rises)
+        t = ED.tm(v["t"]); f = glob.glob(f"{ES}/ES_*{glob.escape(v['sound'])}*.wav")
+        if len(f) != 1: raise SystemExit(f"fx {v['sound']!r}: {len(f)} files in sound/es")
+        if not T0 - 5 <= t < Tn + 5: continue
+        x = S.load(f[0])[int(v.get("from", 0) * SR):int(v["to"] * SR) if "to" in v else None].copy()
+        if v.get("lowpass"): x = sosfiltfilt(butter(2, v["lowpass"], fs=SR, output="sos"), x, axis=0).astype(np.float32)
+        if v.get("reverse"): x = x[::-1].copy()
+        m = min(len(x) // 4, int(.25 * SR if v.get("sync") else .04 * SR)); x[-m:] *= np.linspace(1, 0, m)[:, None] ** 2
+        if v.get("sync"): x[:m] *= np.linspace(0, 1, m)[:, None] ** 2
+        on = int(np.argmax(uniform_filter1d((x ** 2).mean(1), SR // 5))) if v.get("sync") == "loudest" else onset(x); put(x, t if v.get("sync") else t + F, db(v["db"]) / np.abs(x).max(), on); print(f"fx {t:7.2f} s  {v['what']}")
     fx *= (1 - .35 * env)[:, None]
 w = SR // 20; q = lambda x: np.sqrt(np.maximum(uniform_filter1d((x ** 2).mean(1), w), 0))[::w]; ve, fe = q(vo), q(fx); masked = int(((fe > ve * db(-3)) & (ve > db(-30))).sum())
 sp = env > .25; lv = dB(rms(mu[sp])) - dB(rms(vo[sp])); h = SR * 10; ml = [dB(rms(mu[j:j + h])) for j in range(0, n - h // 2, h)]; g = np.float32(db(-20) / vr)
+DUMP = os.environ.get('DUMP_FX')          # effects + kit cues against the voice, for a level check
+if DUMP: np.save(DUMP, np.stack([vo[:, 0], fx.mean(1) + (S.fit(S.load(k['fx']), n) * (1 - .35 * env)[:, None] * g).mean(1), fx.mean(1)]))
 mix = mu; mix += vo; mix += fx; del vo, fx
 x = S.fit(S.load(k["vo"]), n); x -= S.fit(S.load(k["vk"]), n); x *= g; mix += x; del x                                       # the gun stem = the locked mix without its voice, same balance against the voice
 x = S.fit(S.load(k["fx"]), n); x *= g; x *= (1 - .35 * env)[:, None]; mix += x; del x                                          # the kit cues (zoom sound, ticks)
