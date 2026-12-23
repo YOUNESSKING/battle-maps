@@ -50,3 +50,10 @@ exists (none shown). Every archive item and its rights line: `assets/media/archi
 | 25 | Biggerstaff's (symbol only; the name lands on its spoken word) | smaller symbol (not a town) | Biggerstaff's (Bickerstaff's) Old Fields, a farm; the trial and the nine hangings of 14 October 1780 | TRUE | NPS Comprehensive Management Plan; rows above |
 
 The town picture is our painted town sprite (a generic small town, not a portrait of either place); no building shown is claimed to be a real one. Scale bar: 16.02 map px per km (kit/PLACES.md).
+
+## Commanders' banners (V7): which likeness
+
+| # | Commander | Banner | Verdict | Source |
+|---|---|---|---|---|
+| 26 | Major Patrick Ferguson | AUTHENTIC LIKENESS: the anonymous miniature from life, c. 1774-77 (private collection), shown head and shoulders in sepia | TRUE | Queen's Royal Surreys regimental site; ushistory.org (Brandywine); rights line in assets/media/archive/SOURCES.md |
+| 27 | Colonel William Campbell | NO FACE: name + the Patriot colour. No likeness of him is known ("of whom no likeness can be found"); the portrait often shown is his grandson William Campbell Preston | TRUE | National Park Service, Kings Mountain Historical Handbook No. 22; Cardinal News, 17 Sep 2024 ("No known portrait was ever painted of Campbell") |
