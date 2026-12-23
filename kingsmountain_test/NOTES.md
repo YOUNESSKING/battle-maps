@@ -91,3 +91,21 @@ Shared, once: research and fact check 0.7 h, script + voice + word times 0.4 h.
    (the numbers, the diary, the hangings) is paper, not manoeuvre.
 Carry into the full film: land-on-the-word with `word_times.py` and the frame check sheet; a 1 s lead-in; document shots; the charcoal card
 family; the 1775 map as a recurring object; "more than six hundred ... only about a hundred and thirty" as the open loop.
+
+## V5 "the mix" (2026-12-23; owner's request after V3, OWNER_DECISIONS 21-24)
+
+| part | what | source |
+|---|---|---|
+| 0-9.5 s | V3's desk staging with OUR painted `kmwide` map as the sheet; unit boxes on screen from frame 0 | `v5/src/index.tpl.html` (hyperframes) |
+| 9.5-11.8 s | the cloud dive, V1's frames (its baked "1780" plate blurred out under the date slip) | V1 film |
+| 11.8-77.3 s | the Style W battle scenes s1-s4 rendered again with the unit setting; Style W plaque, watch and key hidden; the new look's date slip, time slip and side key laid over | `scenes_v5/` (`tools/apply_units_km.py`), `build/v5furn/` |
+| 77.3-78 s | the rise: V1's dive frames backwards at 3x | `tools/assemble_v5_km.sh` |
+| 78 s-end | desk overview: diary readings, prisoner column on the red thread, 600+ -> 130, Biggerstaff's by torchlight, chapter card | `v5/src/index.tpl.html` |
+
+- Unit boxes: ONE setting, `units.json` (owner's pick: 1.5x, red #d4472f, blue #1e3f94, cream edge). A change = edit the file, `python3 tools/apply_units_km.py s1 s2 s3 s4`, `python3 v5/build_v5.py`, render (about 30 min), `bash tools/assemble_v5_km.sh`.
+- Sound: free mix on the desk parts, V1's locked mix for 9.2-78 s, 1 s linear crossfades (same narration in both); -14.0 LUFS, true peak -1.9 dBTP. The test music bed stays test-only.
+- Checks on the final cut: qa_gates nothing suspicious (0 freeze / black / silence); look lock on the Style W part (`build/v5_battle.mp4`): LOOK LOCK OK, dark frames 0 / 2328, flash sync 96 / 96, render checks PASS (run on the cut before the critics' fixes; the battle frames did not change after); hyperframes lint 0 errors; land check sheet `build/sheets/v5_land_check.jpg` (30 cues).
+- Critics, ONE round, on the first cut (reports `critics/v5_critic_{A,B}.md`): A overall 6.5 (look 6.5, realism 7, attention 6.5); B overall 7 (story+sync 7.5, sound 8.5, readability 6; stakes PASS; texts match the script). No second round, so no after-score.
+- Fixed after the critics: the side key steps out during the Ferguson close-up (it covered a card and a box); the desk pieces are the same crossed boxes as the battle's; the prisoner route runs on the left, clear of the slips and the diary page; the column keeps its line of march; clean date swap; both key rows from the start; night blocks keep their colours; no stray block after the rise; the name slip stays on the map.
+- NOT fixed (inside the rendered Style W scenes, or locked): small boxes and unreadable FERGUSON / CAMPBELL tags in the close-up at 46-60 s; the small carved "Kings Mountain" at 16 s; short bayonet charges (36-42 s); the red army back in one cut at 21 s; faded grey boxes after units fall; the dive's half second of near-blank cloud (10.3-10.8 s) and the old small boxes seen through the clouds; two texts about 4 frames early (THE AMERICAN SOUTH, TO BOTH ARMIES); diary text small on a phone; quiet moments on a bare map at 94-95 s, 108-110 s and 115-117 s.
+- Needed for the full film: an overview map that reaches Hillsborough (the thread now runs to the sheet's edge, no name shown); a dive rendered with the new boxes and without the Style W plate.
