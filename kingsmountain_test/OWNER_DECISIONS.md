@@ -98,3 +98,8 @@ So only the map ARTWORK changes; V3's look stays. Rebuilt the home view: our pai
 - ONE setting now drives the size and the two side colours everywhere: `units.json` (overview blocks, battle boxes, THE ARMIES key, trails, the prisoner column). `v5/build_v5.py` reads it for the overview; `tools/apply_units_km.py` applies it to copies of V1's built scenes (`scenes_v5/`), so the kit and the look-lock files are not edited.
 - Until the owner picks from the parent's mock sheet: 1.5x size, vermilion red #d4472f, navy blue #1e3f94, cream edge #f6eeda (the parent's recommendation). PENDING THE OWNER'S PICK. At 1.5x the neighbours on the ridge do not touch (checked on a still at 34 s).
 - The cloud dive itself (9.5-11.8 s) keeps V1's rendered frames, so the two or three small boxes seen through the clouds there are still the old size and colour.
+
+## 24. Unit boxes picked, battle furniture decided (2026-12-23, relayed by the parent session)
+
+- Owner on the unit-box mock sheet, verbatim: "Lets go with b then". `units.json` stays as it is: scale 1.5, red #d4472f, blue #1e3f94, edge #f6eeda. No longer pending.
+- Battle furniture: built with option B (the new look's date slip, time slip and side key over the battle; the Style W plaque, pocket watch and THE ARMIES key hidden in `scenes_v5/`). This was the parent session's decision from the owner's "keep the elements of the new look"; the owner has not picked between stills 4A and 4B directly. V1's untouched renders (`renders_full/`) remain the option-A fallback.
