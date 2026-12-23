@@ -129,3 +129,9 @@ The owner's words, verbatim: "We have license for every thing adopt the best thi
 - Our print for the desk: `tools/make_atlas_print_km.py` (the sheet with the towns, Kings Mountain exactly under the kit's fixed pin; the west 514 px and top 55 px trimmed; the paper margin carries a title block, a key to the symbols and the scale bar).
 - Timing of the first 20 s (my choice): 0-6.8 s orbit title (1780 at 1.02 s, THE CAROLINAS 2.28 s, THE AMERICAN SOUTH 5.24 s); 6.8-10.5 s our desk with the unit boxes and the card AMERICANS WHO WOULD FIGHT FOR THE KING; 10.5-17.0 s the 3D desk (date card 7 OCTOBER 1780 from its first frame, pin and thread land at 15.80 s on "Kings Mountain", raised lettering down by 16.1 s); 17.0-19.3 s the cloud dive over "One hour later, that army no longer existed"; 19.3 s the battle map with the Loyalists ringed; from 20.97 s as V7.
 - Until the parent's plate driver arrives, the desk parts after the rise keep the drawn desk of V6/V7.
+
+## 28. V8: one film, no visible joins; the 3D desk as the background of every desk part (owner's aim, 2026-12-23, relayed by the parent session)
+
+- The parent's plate driver (main, PR #219) renders ONE still of the kit's 3D desk with our sheet. My choice: all our desk parts (6.5-10.5 s and 77.6 s to the end) now sit on that plate instead of the drawn desk, with our unit boxes, names and prisoner column glued to the printed sheet. This replaces the last line of section 27.
+- My choices for the joins: a push and bloom to white from the orbit title; a short dissolve into the kit's desk shot; the desk shot's last frame pushed in on the pin into the clouds; the battle graded warmer toward the lamp-lit desk; the kit's date card, time card and key rebuilt flat in the kit's fonts over the battle.
+- Kept as they were (not yet matched to the kit's look): the counters, the diary page and the title cards keep our paper style and our type.
