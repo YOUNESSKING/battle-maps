@@ -1,0 +1,254 @@
+{
+ "name": "Kings Mountain TEST V1 cold open (dive onto the ridge, 7 October 1780)",
+ "_content": "Scene agent V1, 2026-12-23. From lb_ref.json (Little Bighorn #27) + LOCK.md section 3. FILM seconds (the narration has a 1.0 s lead-in: scene s1 = film - 1.0). Maps kmwide -> km14 (8x), closeBox from kit/PLACES.md. K 1.6 (lb_ref's; the target is 580 px above the wide map's bottom edge and 1040 below its top). target = the ridge centre, kmwide (1787.125, 1039.5) = km14 (1440, 810). sw 14.4: the LANDING sw + 1.4 = 15.80 = the onset of 'Kings Mountain' (audio/cues.json); v6's first camera key is held to about sw - 7.35 = 7.05 s ('and the plan rested' 6.78). dur = sw + 2.2 (as lb_ref). landKey = s1's camera at SW + 1.5: km14 x3.2 = kmwide x25.6, dist = 1080 / (25.6 * K * 2 tan 16 deg) = 45.98 (below the v6 deck ~58; Custer landed at 34.8); at / tilt / yaw / fov as every film. gradeMatch = lb_ref's values COPIED, NOT measured (km14 is slightly darker than kmwide: the coordinator re-measures from a landed 3D frame and s1's 2D frame). plaque 1.02 = 'In seventeen eighty' (year only; '7 October' is spoken at 10.80, inside the dive, whose plaque takes one text: s1's 2D plate carries 7 OCTOBER 1780 from the seam). Pins: red box 1 on the ridge from frame 0; red box 2 drops on 'Americans' 8.04 ('the plan rested on Americans who would fight for the King'); box pins out at sw - 0.4. The riders = 3 blue_box.png flag pins on the baked road Cowpens .. Cherokee Ford .. Kings Mountain west of the ridge (flag pins take no times: static; no nation flags in this film: both sides were Americans). Trace OV = that road, Cowpens to the ridge, 3.64-5.3 (the hunt closing in; motion in the still first 7 s). Stamp FOR THE KING on 'for the King' 9.32-11.2 (the narrator's words), south of the ridge. No label pin: s1's 2D label KINGS MOUNTAIN is in under the dive cover so the seam's crossfade (15.8-16.0) reveals it on the word. | FIX r2 (critics A 1 / B 1: the opening stood still for 12 s): sw 14.4 -> 10.4, dur 12.6: v6's first key is held only to ~3.05 s, the LANDING is film 11.8, right after 'On the seventh of October,' as 'about a thousand of them held a wooded ridge' begins (12.25); the road trace 1.5-3.0 (before the camera moves); the stamp = THE AMERICAN SOUTH on its words 5.24-7.2 (FOR THE KING 9.32 would sit in the cloud deck, sw - 1.08); the second red box still drops on 'Americans' 8.04; box pins out at 10.0. A stepping BLUE column is not possible in the locked dive: box pins are red only and flag pins take no times (the three blue flag pins stay static). s1 keeps its 2D plate on '1780' alone through the seam (7 October turns at film 12.25).",
+ "maps": {
+  "wide": "kmwide",
+  "wideSize": [
+   2880,
+   1620
+  ],
+  "close": "km14",
+  "closeBox": [
+   1607.125,
+   938.25,
+   360,
+   202.5
+  ]
+ },
+ "K": 1.6,
+ "target": [
+  1787.125,
+  1039.5
+ ],
+ "sw": 10.4,
+ "landDur": 1.4,
+ "dur": 12.6,
+ "landKey": {
+  "at": [
+   1518.0,
+   706.0
+  ],
+  "dist": 45.98,
+  "tilt": 7,
+  "yaw": 0,
+  "fov": 32
+ },
+ "gradeMatch": {
+  "M3": [
+   107.4,
+   110.8,
+   66.2
+  ],
+  "S3": [
+   9.1,
+   8.3,
+   7.3
+  ],
+  "M2": [
+   109.1,
+   112.9,
+   60.8
+  ],
+  "S2": [
+   9.7,
+   9.2,
+   8.0
+  ]
+ },
+ "plaque": {
+  "t": 1.02,
+  "month": "1780"
+ },
+ "roads": {
+  "OV": [
+   [
+    1155,
+    1046
+   ],
+   [
+    1179,
+    1056
+   ],
+   [
+    1205,
+    1051
+   ],
+   [
+    1231,
+    1058
+   ],
+   [
+    1257,
+    1059
+   ],
+   [
+    1282,
+    1069
+   ],
+   [
+    1305,
+    1081
+   ],
+   [
+    1326,
+    1098
+   ],
+   [
+    1351,
+    1107
+   ],
+   [
+    1377,
+    1119
+   ],
+   [
+    1403,
+    1112
+   ],
+   [
+    1429,
+    1109
+   ],
+   [
+    1454,
+    1100
+   ],
+   [
+    1481,
+    1097
+   ],
+   [
+    1505,
+    1107
+   ],
+   [
+    1508,
+    1135
+   ],
+   [
+    1524,
+    1158
+   ],
+   [
+    1550,
+    1150
+   ],
+   [
+    1576,
+    1145
+   ],
+   [
+    1600,
+    1134
+   ],
+   [
+    1620,
+    1118
+   ],
+   [
+    1637,
+    1097
+   ],
+   [
+    1651,
+    1076
+   ],
+   [
+    1672,
+    1058
+   ],
+   [
+    1692,
+    1042
+   ],
+   [
+    1714,
+    1023
+   ],
+   [
+    1736,
+    1003
+   ],
+   [
+    1761,
+    1014
+   ],
+   [
+    1781,
+    1031
+   ]
+  ]
+ },
+ "pins": [
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "",
+   "p": [
+    1772,
+    1050
+   ],
+   "t0": 0,
+   "t1": 10.0,
+   "region": "wide",
+   "fade": 0.3
+  },
+  {
+   "kind": "box",
+   "sym": "X",
+   "ech": "",
+   "p": [
+    1812,
+    1022
+   ],
+   "t0": 8.04,
+   "t1": 10.0,
+   "region": "wide",
+   "fade": 0.3,
+   "drop": true
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1257,
+    1059
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1377,
+    1119
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/blue_box.png",
+   "p": [
+    1505,
+    1107
+   ]
+  },
+  {
+   "kind": "stamp",
+   "text": "THE AMERICAN SOUTH",
+   "p": [
+    1770,
+    1135
+   ],
+   "t0": 5.24,
+   "t1": 7.2,
+   "fade": 0.25
+  }
+ ],
+ "flagsOffBeforeSwap": 0.2,
+ "trace": {
+  "roads": [
+   "OV"
+  ],
+  "t0": 1.5,
+  "t1": 3.0
+ }
+}

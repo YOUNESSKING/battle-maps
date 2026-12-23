@@ -1,0 +1,5 @@
+/scenes/
+/renders/
+/build/
+/sheets/*/sheet.jpg
+__pycache__/
