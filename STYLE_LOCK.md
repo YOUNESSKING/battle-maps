@@ -436,6 +436,25 @@ The owner on the Kings Mountain test stills: "these boxes are kind of too small 
 
 **Status (2026-12-23):** the owner locked V9 while it was being built from V8 with the two changes above. The test session (`claude/test-kings-mountain`) writes `LOCK.md`, the reference sheet, the opening block and the check when it delivers V9; until those files are on `main`, this section and the V8 notes in `kingsmountain_test/NOTES.md` are the rule. Kings Mountain #30 is the first film under the lock.
 
+## 2j. THE HOME MAP: ONLY THE IMPORTANT PLACES (LOCKED, owner 2026-12-23: "Yes the film shoud take the new look")
+
+The look of the map that lies on the desk (the home view of 2i). The battle maps are not touched: they stay the 2g look. Built as a picture first, run through two critic agents for six rounds (5.5 and 6 up to 9 and 9), then approved by the owner for Kings Mountain #30. Reference, script and the round-by-round record: `research/style_tests/map_six_places/` (`out_whole_sheet_2700.jpg`, `out_closer_view_1920.jpg`, `make_map.py`, `README.md`).
+
+**What the owner said, in order:** "Looks crammed with names, tall names everywhere. Can you make it more professional?" / "they're overcrowded with names. Maybe put only the important names. And the important places maybe." / "The names are readable. They're not cluttered. And adding rivers was a great idea... add the symbols of the big towns... and the roads too. The roads between these towns." / "the towns look exactly the same. You just played with the scale. No, they should be different." / "run it to the critics till we achieve 9 out of 10" / "Yes the film shoud take the new look".
+
+1. **Only the important places.** A handful of names (six on the Carolinas sheet), in one quiet lettering colour with a tight dark halo, sized by rank; the battle is the one red ring. Every other place stays unnamed. Names still follow 1c: in the film a name comes on its spoken word.
+2. **Rivers stay** (they give the sheet its texture), unnamed unless spoken.
+3. **Painted towns, each one different,** drawn by plan at an honest house count for the date (`research/style_tests/roads_towns/towns/make_town.py` with `road_lines` and `lobes`); never one symbol at several sizes.
+4. **One joined rut-road network from a sourced trace** (light bed, two ruts, soft edge). Nothing is bent toward a marker; a road passes where its source puts it. A road through a wood cuts a lane with an inked edge; never erase a whole wood for a road.
+5. **Crossings are checked against the date:** where the big rivers were forded, the road bed stops at each bank and the river runs through; a creek passes under the road. No bridge that did not exist.
+6. **Borders of the date, whole,** from the researched line, as light dashes on the base's own dash rhythm, broken at a marker. Never run a border on past where the researched line goes; check a faint line in the base against the researched lines before erasing it (the "ghost road" south of Charlotte was the border's notch).
+7. **The battle does not sit on flat ground** when it was fought on a height: a small painted ridge in the manner of the base relief.
+8. **A key plate in an empty corner** (title, what the line kinds are, a scale bar), in the channel's plate style, clear of the main name. It also fills the empty corner the owner pointed at on V5.
+9. **Everything painted on the map is one size in every view** (roads, lanes, routes, borders, towns), so nothing pops when the camera pushes in; only names and markers follow the view.
+10. **The base says nothing false and implies nothing false:** story routes (a march, the prisoners' road) are the film's own overlays on their words; a printed road must not stand in for them.
+
+**Status (2026-12-23):** the code is a look test for one sheet (`make_map.py` works on the Carolinas base). Kings Mountain #30 ports it to its desk sheets and is the first film to show it. The V9 reference film was built before this rule and still shows the earlier sheet; for the home map, this section is the rule.
+
 ## 3. Sound effects (locked files and levels)
 Rule: every visual beat has a sound, and **the boom is always on the impact** (launches are quiet). **Aircraft sounds only when an aircraft is on screen** (owner 2026-10-06): never a plane/jet/heli sound over parachutes or an empty sky; give `K.aircraft` the sound (its default) or show the planes. Levels are dB in `sfx_mix_lib.py`:
 
