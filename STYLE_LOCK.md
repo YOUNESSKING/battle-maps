@@ -406,6 +406,55 @@ The owner on the Kings Mountain test stills: "these boxes are kind of too small 
 5. **One setting everywhere:** every unit box on overview and battle maps, THE ARMIES key / the side colour key, trails and prisoner columns use the same size factor and the same two colours.
 6. **Status of the code (2026-12-23):** the setting exists only in the Kings Mountain test (`kingsmountain_test/units.json` + `kingsmountain_test/tools/apply_units_km.py`, branch `claude/test-kings-mountain`, applied to copies of built scenes). It is NOT yet a kit setting. The next film ports it into the kit (`marion/kit`) as one setting. Until the look-lock goldens are renewed with the owner's approval of that film's stills, `check_look_lock.py` will flag box size and colour: report those lines as expected, never edit the lock to make them pass.
 
+## 2i. THE V9 LOCK: THE WHOLE FILM LOOK FROM NOW ON (LOCKED, owner 2026-12-23: "The v9 should be a lock one now and make sure no future vidoe get it wrong")
+
+**Kings Mountain test V9 is the locked reference for every new film.** It is the mix the owner built up over tests V3 to V8, with the two things V8 got wrong put right. Where an older section conflicts, 2i wins (2i > 2h > 2g > 2f > 2e > 2d > older). The battle itself is unchanged: it is still the Style W borrow look of 2g, with its own check.
+
+**What the owner said, in order (keep these words; they are the rule):**
+- V3: "I like the movement... I like when you read from a report... The only thing that would not draw the viewers is the map. I like our current maps... an overview of our current maps to see each time and then dive, like we have that cool dive to see the actual battle, then returning... going back to the overview map and mentioning the other place." + "keep the elements of the new look."
+- V5: "you have to put a symbol on the map for the towns... there is an empty space in the corners, maybe filled with something relevant."
+- V6: "you should keep the portrait on a pole too of the commanders."
+- Kit: "We have license for every thing adopt the best thing for us even with lots of time to render."
+- V8: "it lacks sound effect at the beginning and the transition from the globe to the maps should be a dive."
+
+**What every film must have (the lock):**
+1. **The title from space, with sound.** The kit's Orbit title over the globe, each title word landing on its spoken word. The opening is never voice and music only: real recorded effects under it (a low bed under the globe, a hit on each landing, a rise into the dive, wind through the cloud, a soft landing). Never synthesized sounds; the battle's locked sounds are not touched.
+2. **Globe to map is a DIVE.** From the globe the camera drops toward the place, goes through cloud (our v6 cloud dive) and comes out on OUR map. No bloom to white, no white flash, no dissolve between two framings. The drop is aimed at the real place.
+3. **The home view is our painted map lying on the desk** (the kit's 3D desk with our sheet as the print; the drawn desk only as a fallback): town symbols on the map, no empty corners, the camera travelling over the sheet, pins and thread, slips, counters, readings from real reports with the passage marked.
+4. **Into each battle by the cloud dive, back out by the rise** onto the same desk view; the next place is named from the desk.
+5. **In the battle:** the new look's date slip and side key, the 2h unit boxes, commanders as portrait banners on poles (authentic likenesses only; a faceless name banner where none exists), the flags of the date (Confederate side: the First National only).
+6. **Joins are moves, not cuts of convenience:** every join between a kit shot and our own shot is shown as a group of frames on the proof sheet and must read as one continuous move.
+7. **On the word:** every title, pin, card and counter lands on its spoken word (the land check sheet), as in V9.
+
+**What V8 got wrong, so no film repeats it:** a silent opening (voice and music only); a bloom to white from the globe to the map; a dissolve between two different desk framings at 10.5 s; no wind on the dive; a place name cut by the frame edge on the desk shot; a card landing 5 frames early.
+
+**How it is enforced (same pattern as 2g):**
+- `research/look_lock_v9/LOCK.md` holds the exact recipe (shot list with times, the kit commands, the dive block, the sound list with levels and sources, the joins, the grade) and `research/look_lock_v9/v9_reference_sheet.jpg` the reference frames. The reusable opening is in `tools/first_light/opening_v9/`.
+- **`python3 tools/check_v9_lock.py <film>` must print `V9 LOCK OK` before a film is assembled and again on the finished film.** It fails a film whose opening has no effects, whose globe-to-map join is not the dive, or that has a white flash there.
+- Every new film brief (`research/START_BATTLE_*.md`) names this section in its first lines. A brief without it is a wrong brief.
+- The film itself is not in this repo (it contains kit renders): the owner has it, and the still sheet is the reference here. Kit files, kit renders and clips never go into the repo; each film session renders its own kit shots in its own container.
+
+**Status (2026-12-23):** the owner locked V9 while it was being built from V8 with the two changes above. The test session (`claude/test-kings-mountain`) writes `LOCK.md`, the reference sheet, the opening block and the check when it delivers V9; until those files are on `main`, this section and the V8 notes in `kingsmountain_test/NOTES.md` are the rule. Kings Mountain #30 is the first film under the lock.
+
+## 2j. THE HOME MAP: ONLY THE IMPORTANT PLACES (LOCKED, owner 2026-12-23: "Yes the film shoud take the new look")
+
+The look of the map that lies on the desk (the home view of 2i). The battle maps are not touched: they stay the 2g look. Built as a picture first, run through two critic agents for six rounds (5.5 and 6 up to 9 and 9), then approved by the owner for Kings Mountain #30. Reference, script and the round-by-round record: `research/style_tests/map_six_places/` (`out_whole_sheet_2700.jpg`, `out_closer_view_1920.jpg`, `make_map.py`, `README.md`).
+
+**What the owner said, in order:** "Looks crammed with names, tall names everywhere. Can you make it more professional?" / "they're overcrowded with names. Maybe put only the important names. And the important places maybe." / "The names are readable. They're not cluttered. And adding rivers was a great idea... add the symbols of the big towns... and the roads too. The roads between these towns." / "the towns look exactly the same. You just played with the scale. No, they should be different." / "run it to the critics till we achieve 9 out of 10" / "Yes the film shoud take the new look".
+
+1. **Only the important places.** A handful of names (six on the Carolinas sheet), in one quiet lettering colour with a tight dark halo, sized by rank; the battle is the one red ring. Every other place stays unnamed. Names still follow 1c: in the film a name comes on its spoken word.
+2. **Rivers stay** (they give the sheet its texture), unnamed unless spoken.
+3. **Painted towns, each one different,** drawn by plan at an honest house count for the date (`research/style_tests/roads_towns/towns/make_town.py` with `road_lines` and `lobes`); never one symbol at several sizes.
+4. **One joined rut-road network from a sourced trace** (light bed, two ruts, soft edge). Nothing is bent toward a marker; a road passes where its source puts it. A road through a wood cuts a lane with an inked edge; never erase a whole wood for a road.
+5. **Crossings are checked against the date:** where the big rivers were forded, the road bed stops at each bank and the river runs through; a creek passes under the road. No bridge that did not exist.
+6. **Borders of the date, whole,** from the researched line, as light dashes on the base's own dash rhythm, broken at a marker. Never run a border on past where the researched line goes; check a faint line in the base against the researched lines before erasing it (the "ghost road" south of Charlotte was the border's notch).
+7. **The battle does not sit on flat ground** when it was fought on a height: a small painted ridge in the manner of the base relief.
+8. **A key plate in an empty corner** (title, what the line kinds are, a scale bar), in the channel's plate style, clear of the main name. It also fills the empty corner the owner pointed at on V5.
+9. **Everything painted on the map is one size in every view** (roads, lanes, routes, borders, towns), so nothing pops when the camera pushes in; only names and markers follow the view.
+10. **The base says nothing false and implies nothing false:** story routes (a march, the prisoners' road) are the film's own overlays on their words; a printed road must not stand in for them.
+
+**Status (2026-12-23):** the code is a look test for one sheet (`make_map.py` works on the Carolinas base). Kings Mountain #30 ports it to its desk sheets and is the first film to show it. The V9 reference film was built before this rule and still shows the earlier sheet; for the home map, this section is the rule.
+
 ## 3. Sound effects (locked files and levels)
 Rule: every visual beat has a sound, and **the boom is always on the impact** (launches are quiet). **Aircraft sounds only when an aircraft is on screen** (owner 2026-10-06): never a plane/jet/heli sound over parachutes or an empty sky; give `K.aircraft` the sound (its default) or show the planes. Levels are dB in `sfx_mix_lib.py`:
 

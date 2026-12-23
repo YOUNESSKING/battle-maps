@@ -80,8 +80,23 @@ const land=(id,t,what)=>{ window.LAND.push({id,t:+t.toFixed(3),frame:Math.round(
 const HOME={x:2880,y:1700,s:0.285,tilt:25,rot:-2};            // the whole sheet lying on the desk
 const cam={x:2880,y:1560,s:0.243,tilt:27,rot:-2.5};
 const world=$("#world"), tilt=$("#tilt"), FX=[];
-function applyCam(){ world.style.transform=`translate(${960-cam.x*cam.s}px,${540-cam.y*cam.s}px) scale(${cam.s})`; tilt.style.transform=`rotateX(${cam.tilt}deg) rotateZ(${cam.rot}deg)`;
-  for(const f of FX) f.el.style.transform=`translate(${f.p.x}px,${f.p.y}px) scale(${f.pl?Math.max(0.42,Math.min(1.15,Math.pow(0.30/cam.s,0.7))):f.k/cam.s})`; }
+/* V8 plate mode (PLATE != null): the background is ONE large still of the kit's real 3D desk with our sheet as the print
+   (tools/first_light/kingsmountain/render_plate.sh); the overlay layer is glued to the sheet with the plate's four flat print corners
+   (a homography), and the camera travels inside the still. cam.x / cam.y stay sheet px; cam.s keeps its meaning (screen px per sheet px). */
+const PLATE=__PLATE__;
+const Hm=PLATE?PLATE.H:null, hmap=(x,y)=>{ const w=Hm[6]*x+Hm[7]*y+Hm[8]; return [(Hm[0]*x+Hm[1]*y+Hm[2])/w,(Hm[3]*x+Hm[4]*y+Hm[5])/w]; };
+let VIEW={tx:0,ty:0,S:1};
+if(PLATE){ for(const e of document.querySelectorAll("#desk,.dpage,#candle,#divd,#lamp")) e.remove();
+  const sh=$("#sheet"); sh.src=PLATE.src; sh.style.cssText=`left:0;top:0;width:${PLATE.W}px;height:${PLATE.Hh}px;border:0;box-shadow:none`;
+  ov.style.transformOrigin="0 0"; ov.style.transform=`matrix3d(${Hm[0]},${Hm[3]},0,${Hm[6]}, ${Hm[1]},${Hm[4]},0,${Hm[7]}, 0,0,1,0, ${Hm[2]},${Hm[5]},0,${Hm[8]})`; }
+const effS=()=>PLATE?VIEW.S*PLATE.hs:cam.s;            // screen px per sheet px, in either mode
+function scr(x,y){ if(!PLATE) return [960+(x-cam.x)*cam.s,540+(y-cam.y)*cam.s]; const p=hmap(x,y); return [VIEW.tx+p[0]*VIEW.S,VIEW.ty+p[1]*VIEW.S]; }
+function applyCam(){
+  if(PLATE){ const p=hmap(cam.x,cam.y), S=Math.max(1920/PLATE.W,cam.s/PLATE.hs); VIEW={S,tx:Math.min(0,Math.max(1920-PLATE.W*S,960-p[0]*S)),ty:Math.min(0,Math.max(1080-PLATE.Hh*S,540-p[1]*S))};
+    world.style.transform=`translate(${VIEW.tx}px,${VIEW.ty}px) scale(${S})`; tilt.style.transform="none"; }
+  else { world.style.transform=`translate(${960-cam.x*cam.s}px,${540-cam.y*cam.s}px) scale(${cam.s})`; tilt.style.transform=`rotateX(${cam.tilt}deg) rotateZ(${cam.rot}deg)`; }
+  const e=effS();
+  for(const f of FX) f.el.style.transform=`translate(${f.p.x}px,${f.p.y}px) scale(${f.pl?Math.max(0.42,Math.min(1.15,Math.pow(0.30/e,0.7))):f.k/e})`; }
 const camTo=(t,d,v,ease)=>tl.to(cam,{...v,duration:d,ease:ease||"power2.inOut"},t);
 gsap.set(".line",{xPercent:-50});
 const KM=[3574,2080], BIG=[2280,1018], GILB=[1942,1142], COW=[2304,2096];
@@ -100,7 +115,7 @@ function tag(x,y,txt,dx,dy,rot){ const f=fx(x,y); const c=el("div","carve",f.el,
 function show(sel,t,o){ window.PAPER.push(+t.toFixed(3)); o=o||{}; tl.fromTo(sel,{opacity:0,y:o.y==null?26:o.y,scale:o.s||1.04},{opacity:1,y:0,scale:1,duration:Math.min(o.d||0.3,0.14),ease:"power3.out"},t-Math.min(o.d||0.3,0.14)); }
 function hide(sel,t,d){ tl.to(sel,{opacity:0,duration:d||0.3,ease:"power1.in"},t); }
 function slam(sel,t,d){ window.PAPER.push(+t.toFixed(3)); d=Math.min(d||0.32,0.2); tl.fromTo(sel,{opacity:0,scale:1.28,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:d,ease:"power4.in"},t-d); }
-let dateCur=null; function dateTo(t,day,quick){ const d=el("div","slip dslip",$("#root"),day||"1780"); $("#root").insertBefore(d,$("#n65"));
+let dateCur=null; function dateTo(t,day,quick){ const d=el("div","slip dslip",$("#root"),(__DATEHTML__)(day)); $("#root").insertBefore(d,$("#n65"));
   if(dateCur) tl.to(dateCur,{rotationX:88,opacity:0,duration:0.14,ease:"power2.in"},t-0.30);
   if(quick) tl.set(d,{opacity:1},t); else tl.fromTo(d,{rotationX:-88,opacity:0},{rotationX:0,opacity:1,duration:0.16,ease:"back.out(2)"},t-0.16); dateCur=d; return d; }
 function bez(p0,p1,p2,p3,u){ u=Math.max(0,Math.min(1,u)); const a=1-u; return [a*a*a*p0[0]+3*a*a*u*p1[0]+3*a*u*u*p2[0]+u*u*u*p3[0], a*a*a*p0[1]+3*a*a*u*p1[1]+3*a*u*u*p2[1]+u*u*u*p3[1]]; }
@@ -163,7 +178,7 @@ const col=["b","r","r","r","r","r","b"].map(sd=>unit(sd,KM[0],KM[1])), GAP=0.115
 const ARC=[]; { let L=0, prev=null; for(const B of [B1,B2]) for(let k=0;k<=400;k++){ const pt=bez(...B,k/400); if(prev) L+=Math.hypot(pt[0]-prev[0],pt[1]-prev[1]); ARC.push([L,pt]); prev=pt; } }
 const L1=ARC[400][0], L2=ARC[ARC.length-1][0]-L1;
 function atDist(d){ d=Math.max(0,Math.min(ARC[ARC.length-1][0],d)); let lo=0, hi=ARC.length-1; while(hi-lo>1){ const m=(lo+hi)>>1; if(ARC[m][0]<d) lo=m; else hi=m; } const [a0,p0]=ARC[lo],[a1,p1]=ARC[hi], u=a1>a0?(d-a0)/(a1-a0):0; return [p0[0]+(p1[0]-p0[0])*u,p0[1]+(p1[1]-p0[1])*u]; }
-function colUpd(){ const D=104/cam.s, S=mar.u*L1+mar.v*L2; col.forEach((u,i)=>{ const pt=atDist(S-i*D); u.p.x=pt[0]; u.p.y=pt[1]; }); }
+function colUpd(){ const D=104/effS(), S=mar.u*L1+mar.v*L2; col.forEach((u,i)=>{ const pt=atDist(S-i*D); u.p.x=pt[0]; u.p.y=pt[1]; }); }
 tl.to(uKM.b,{opacity:0,duration:0.3},tM+0.2);
 col.forEach((u,i)=>tl.to(u.b,{opacity:1,duration:0.2},tM+0.25+0.28*i));
 tl.to(th1,{strokeDashoffset:0,duration:3.6,ease:"power1.inOut",autoRound:false},tM+0.3);
@@ -250,7 +265,7 @@ function clearNames(){ const obs=[]; for(const e of document.querySelectorAll("#
     lb.style.opacity=a.toFixed(3); } }
 function always(){ const t=tl.time(), f=Math.round(t*30); applyCam(); colUpd(); applyCam(); clearNames();
     grain.style.transform=`translate(${(f*73)%256}px,${(f*151)%256}px)`;
-    const sx=960+(BIG[0]-cam.x)*cam.s, sy=540+(BIG[1]-cam.y)*cam.s, fl=1+0.07*Math.sin(t*23.1)+0.05*Math.sin(t*41.7+1.3);
+    const [sx,sy]=scr(BIG[0],BIG[1]), fl=1+0.07*Math.sin(t*23.1)+0.05*Math.sin(t*41.7+1.3);
     torch.style.left=sx+"px"; torch.style.top=sy+"px"; torch.style.filter=`brightness(${fl})`; }
 tl.to({},{duration:DUR},0); tl.eventCallback("onUpdate",always); always();
 window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
