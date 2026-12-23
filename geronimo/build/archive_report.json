@@ -1,0 +1,1480 @@
+[
+ {
+  "para": "c-4",
+  "idx": 3,
+  "t": 0.0,
+  "abs": 56.74,
+  "dur": 6.11,
+  "cue": "(start)",
+  "shot": {
+   "photo": "assets/media/arch_geronimo_1886.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO \u00b7 PHOTOGRAPH, 1886",
+   "start": [
+    0.5,
+    0.38
+   ]
+  }
+ },
+ {
+  "para": "c-4",
+  "idx": 3,
+  "t": 6.11,
+  "abs": 62.85,
+  "dur": 6.55,
+  "cue": "prisoner of war for",
+  "shot": {
+   "photo": "assets/media/headline_pow.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.36
+   ]
+  }
+ },
+ {
+  "para": "c-4",
+  "idx": 3,
+  "t": 12.66,
+  "abs": 69.4,
+  "dur": 3.78,
+  "cue": "He rode in a President's",
+  "shot": {
+   "photo": "assets/media/arch_inaugural_chiefs_review_1905.jpg",
+   "move": "in",
+   "focus": [
+    0.45,
+    0.72
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "INAUGURAL PARADE \u00b7 WASHINGTON, 4 MARCH 1905",
+   "start": [
+    0.5,
+    0.55
+   ],
+   "trim": [
+    0.07,
+    0.08,
+    0.52,
+    0.16
+   ]
+  }
+ },
+ {
+  "para": "c-4",
+  "idx": 3,
+  "t": 16.44,
+  "abs": 73.18,
+  "dur": 3.52,
+  "cue": "He sold his autograph",
+  "shot": {
+   "photo": "assets/media/arch_geronimo_worlds_fair_1904.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO \u00b7 WORLD'S FAIR, ST. LOUIS, 1904",
+   "start": [
+    0.5,
+    0.33
+   ],
+   "trim": [
+    0.05,
+    0.15,
+    0.5,
+    0.15
+   ]
+  }
+ },
+ {
+  "para": "c-4",
+  "idx": 3,
+  "t": 19.96,
+  "abs": 76.7,
+  "dur": 4.94,
+  "cue": "And when he died",
+  "shot": {
+   "photo": "assets/media/arch_geronimo_halflength_1907.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.46
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO \u00b7 PHOTOGRAPH, 1907",
+   "start": [
+    0.5,
+    0.43
+   ],
+   "trim": [
+    0.12,
+    0.1,
+    0.12,
+    0.2
+   ]
+  }
+ },
+ {
+  "para": "c-4",
+  "idx": 3,
+  "t": 24.9,
+  "abs": 81.64,
+  "dur": 6.42,
+  "cue": "that promise from Skeleton Canyon",
+  "shot": {
+   "photo": "assets/media/dark_promise.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "c-4",
+  "idx": 3,
+  "t": 31.32,
+  "abs": 88.06,
+  "dur": 3.11,
+  "cue": "and the answer didn't come",
+  "shot": {
+   "photo": "assets/media/arch_geronimo_1904_b.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.33
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO \u00b7 PHOTOGRAPH BY THE GERHARD SISTERS, 1904",
+   "start": [
+    0.5,
+    0.4
+   ]
+  }
+ },
+ {
+  "para": "ch1-5",
+  "idx": 9,
+  "t": 0.0,
+  "abs": 276.05,
+  "dur": 4.52,
+  "cue": "(start)",
+  "shot": {
+   "photo": "assets/media/arch_fly_camp_1886.jpg",
+   "move": "right",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO'S CAMP \u00b7 PHOTOGRAPH BY C. S. FLY, MARCH 1886"
+  }
+ },
+ {
+  "para": "ch1-5",
+  "idx": 9,
+  "t": 4.52,
+  "abs": 280.57,
+  "dur": 5.76,
+  "cue": "his pictures are the only known",
+  "shot": {
+   "photo": "assets/media/arch_fly_geronimo_son_braves.jpg",
+   "move": "in",
+   "focus": [
+    0.72,
+    0.38
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO (RIGHT), HIS SON AND TWO OF HIS MEN \u00b7 C. S. FLY, 1886",
+   "start": [
+    0.5,
+    0.45
+   ]
+  }
+ },
+ {
+  "para": "ch1-5",
+  "idx": 9,
+  "t": 10.28,
+  "abs": 286.33,
+  "dur": 4.02,
+  "cue": "Crook's terms were",
+  "shot": {
+   "photo": "assets/media/arch_fly_council_crook.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.42
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "CROOK AND GERONIMO IN COUNCIL \u00b7 CA\u00d1\u00d3N DE LOS EMBUDOS, MARCH 1886",
+   "trim": [
+    0.03,
+    0.03,
+    0.03,
+    0.1
+   ]
+  }
+ },
+ {
+  "para": "ch1-5",
+  "idx": 9,
+  "t": 14.3,
+  "abs": 290.35,
+  "dur": 3.42,
+  "cue": "and then come back",
+  "shot": {
+   "photo": "assets/media/arch_fly_geronimo_naiche_mounted.jpg",
+   "move": "in",
+   "focus": [
+    0.45,
+    0.4
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO AND NAICHE ON HORSEBACK \u00b7 MARCH 1886",
+   "start": [
+    0.5,
+    0.45
+   ]
+  }
+ },
+ {
+  "para": "ch1-5",
+  "idx": 9,
+  "t": 17.72,
+  "abs": 293.77,
+  "dur": 6.14,
+  "cue": "Once I moved about",
+  "shot": {
+   "photo": "assets/media/quote_wind.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "ch3-3",
+  "idx": 19,
+  "t": 0.0,
+  "abs": 565.98,
+  "dur": 2.7,
+  "cue": "(start)",
+  "shot": {
+   "photo": "assets/media/arch_gatewood.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.27
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "LT. CHARLES B. GATEWOOD \u00b7 6TH CAVALRY",
+   "start": [
+    0.5,
+    0.24
+   ]
+  }
+ },
+ {
+  "para": "ch3-3",
+  "idx": 19,
+  "t": 2.7,
+  "abs": 568.68,
+  "dur": 6.22,
+  "cue": "Geronimo set down his rifle",
+  "shot": {
+   "photo": "assets/media/arch_fly_geronimo_standing.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.17
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO \u00b7 PHOTOGRAPH BY C. S. FLY, MARCH 1886",
+   "start": [
+    0.5,
+    0.25
+   ]
+  }
+ },
+ {
+  "para": "ch3-3",
+  "idx": 19,
+  "t": 8.92,
+  "abs": 574.9,
+  "dur": 11.16,
+  "cue": "Surrender, he said",
+  "shot": {
+   "photo": "assets/media/quote_terms.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "ch3-3",
+  "idx": 19,
+  "t": 20.08,
+  "abs": 586.06,
+  "dur": 5.59,
+  "cue": "Geronimo's answer",
+  "shot": {
+   "photo": "assets/media/quote_answer.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "ch4-2",
+  "idx": 23,
+  "t": 0.0,
+  "abs": 677.92,
+  "dur": 4.4,
+  "cue": "(start)",
+  "shot": {
+   "photo": "assets/media/arch_book_title_page_1906.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.21
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO'S STORY OF HIS LIFE \u00b7 1906",
+   "start": [
+    0.5,
+    0.2
+   ]
+  }
+ },
+ {
+  "para": "ch4-2",
+  "idx": 23,
+  "t": 4.4,
+  "abs": 682.32,
+  "dur": 9.92,
+  "cue": "We placed a large stone",
+  "shot": {
+   "photo": "assets/media/quote_stone.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "ch4-2",
+  "idx": 23,
+  "t": 14.32,
+  "abs": 692.24,
+  "dur": 3.42,
+  "cue": "Miles swept a patch",
+  "shot": {
+   "photo": "assets/media/arch_miles_1898.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.42
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GEN. NELSON A. MILES",
+   "start": [
+    0.5,
+    0.45
+   ],
+   "trim": [
+    0.1,
+    0.12,
+    0.1,
+    0.12
+   ]
+  }
+ },
+ {
+  "para": "ch4-2",
+  "idx": 23,
+  "t": 17.74,
+  "abs": 695.66,
+  "dur": 5.26,
+  "cue": "Your past deeds",
+  "shot": {
+   "photo": "assets/media/quote_wiped.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "ch4-2",
+  "idx": 23,
+  "t": 23.0,
+  "abs": 700.92,
+  "dur": 6.6,
+  "cue": "A few weeks later",
+  "shot": {
+   "photo": "assets/media/arch_naiche_1898.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.43
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "NAICHE \u00b7 PHOTOGRAPH, 1898",
+   "start": [
+    0.5,
+    0.42
+   ],
+   "trim": [
+    0.08,
+    0.06,
+    0.08,
+    0.06
+   ]
+  }
+ },
+ {
+  "para": "ch4-2",
+  "idx": 23,
+  "t": 29.6,
+  "abs": 707.52,
+  "dur": 8.84,
+  "cue": "lay down your arms",
+  "shot": {
+   "photo": "assets/media/quote_fivedays.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "ch4-6",
+  "idx": 27,
+  "t": 0.0,
+  "abs": 798.19,
+  "dur": 12.08,
+  "cue": "(start)",
+  "shot": {
+   "photo": "assets/media/quote_drum.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "ch4-6",
+  "idx": 27,
+  "t": 12.08,
+  "abs": 810.27,
+  "dur": 10.38,
+  "cue": "The Army had never caught him",
+  "shot": {
+   "photo": "assets/media/arch_prisoners_train_nueces_1886.jpg",
+   "move": "right",
+   "focus": [
+    0.55,
+    0.6
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "THE PRISONERS \u00b7 NUECES RIVER, TEXAS, 10 SEPTEMBER 1886",
+   "start": [
+    0.5,
+    0.55
+   ]
+  }
+ },
+ {
+  "para": "ch4-6",
+  "idx": 27,
+  "t": 22.46,
+  "abs": 820.65,
+  "dur": 3.67,
+  "cue": "going to Florida",
+  "shot": {
+   "photo": "assets/media/headline_florida.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.36
+   ]
+  }
+ },
+ {
+  "para": "ch5-4",
+  "idx": 31,
+  "t": 0.0,
+  "abs": 920.57,
+  "dur": 6.06,
+  "cue": "(start)",
+  "shot": {
+   "photo": "assets/media/arch_print_scouts_trail_1886.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "\"INDIAN SCOUTS ON GERONIMO'S TRAIL\" \u00b7 HARPER'S WEEKLY, 1886",
+   "start": [
+    0.5,
+    0.5
+   ],
+   "trim": [
+    0.04,
+    0.17,
+    0.04,
+    0.04
+   ]
+  }
+ },
+ {
+  "para": "ch5-4",
+  "idx": 31,
+  "t": 6.06,
+  "abs": 926.63,
+  "dur": 4.18,
+  "cue": "including Kayitah and Martine",
+  "shot": {
+   "photo": "assets/media/arch_kayitah_martine.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "KAYITAH AND MARTINE \u00b7 PHOTOGRAPHED YEARS LATER",
+   "start": [
+    0.5,
+    0.5
+   ],
+   "trim": [
+    0.03,
+    0.07,
+    0.03,
+    0.12
+   ]
+  }
+ },
+ {
+  "para": "ch5-4",
+  "idx": 31,
+  "t": 10.24,
+  "abs": 930.81,
+  "dur": 3.64,
+  "cue": "were shipped east",
+  "shot": {
+   "photo": "assets/media/arch_fort_marion_1880s.jpg",
+   "move": "right",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "FORT MARION \u00b7 ST. AUGUSTINE, FLORIDA"
+  }
+ },
+ {
+  "para": "ch5-4",
+  "idx": 31,
+  "t": 13.88,
+  "abs": 934.45,
+  "dur": 10.3,
+  "cue": "A former scout sergeant",
+  "shot": {
+   "photo": "assets/media/arch_chatto_1884.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.32
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "CHATTO \u00b7 PHOTOGRAPH BY A. F. RANDALL, 1884",
+   "start": [
+    0.5,
+    0.33
+   ]
+  }
+ },
+ {
+  "para": "ch5-4",
+  "idx": 31,
+  "t": 24.18,
+  "abs": 944.75,
+  "dur": 4.38,
+  "cue": "Years later, holding out",
+  "shot": {
+   "photo": "assets/media/arch_crook.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.33
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GEN. GEORGE CROOK",
+   "start": [
+    0.5,
+    0.38
+   ]
+  }
+ },
+ {
+  "para": "ch5-4",
+  "idx": 31,
+  "t": 28.56,
+  "abs": 949.13,
+  "dur": 3.76,
+  "cue": "why did they give me",
+  "shot": {
+   "photo": "assets/media/quote_chatto.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "ch6-2",
+  "idx": 34,
+  "t": 0.0,
+  "abs": 1005.18,
+  "dur": 4.42,
+  "cue": "(start)",
+  "shot": {
+   "photo": "assets/media/arch_carlisle_school_grounds_c1885.jpg",
+   "move": "right",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "CARLISLE INDIAN INDUSTRIAL SCHOOL \u00b7 PENNSYLVANIA, c. 1885"
+  }
+ },
+ {
+  "para": "ch6-2",
+  "idx": 34,
+  "t": 4.42,
+  "abs": 1009.6,
+  "dur": 7.4,
+  "cue": "he believed in immersing",
+  "shot": {
+   "photo": "assets/media/quote_pratt.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "ch6-2",
+  "idx": 34,
+  "t": 11.82,
+  "abs": 1017.0,
+  "dur": 3.66,
+  "cue": "The school photographed",
+  "shot": {
+   "photo": "assets/media/arch_carlisle_chiricahua_arrival.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "CHIRICAHUA STUDENTS ON ARRIVAL \u00b7 CARLISLE, NOVEMBER 1886"
+  }
+ },
+ {
+  "para": "ch6-2",
+  "idx": 34,
+  "t": 15.48,
+  "abs": 1020.66,
+  "dur": 4.3,
+  "cue": "and again four months later",
+  "shot": {
+   "photo": "assets/media/arch_carlisle_chiricahua_4months.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "FOUR MONTHS LATER \u00b7 CARLISLE, 1887"
+  }
+ },
+ {
+  "para": "ch6-2",
+  "idx": 34,
+  "t": 19.78,
+  "abs": 1024.96,
+  "dur": 9.36,
+  "cue": "Among them were Asa Daklugie",
+  "shot": {
+   "photo": "assets/media/arch_carlisle_pow_arrived_1887.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "CHIRICAHUA PRISONERS OF WAR ARRIVING AT CARLISLE \u00b7 1887"
+  }
+ },
+ {
+  "para": "ch6-5",
+  "idx": 37,
+  "t": 0.0,
+  "abs": 1083.82,
+  "dur": 4.72,
+  "cue": "(start)",
+  "shot": {
+   "photo": "assets/media/arch_mount_vernon_apaches_circle.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "APACHE PRISONERS \u00b7 MOUNT VERNON BARRACKS, ALABAMA, c. 1890"
+  }
+ },
+ {
+  "para": "ch6-5",
+  "idx": 37,
+  "t": 4.72,
+  "abs": 1088.54,
+  "dur": 11.64,
+  "cue": "We had thought",
+  "shot": {
+   "photo": "assets/media/quote_chihuahua.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "ch6-5",
+  "idx": 37,
+  "t": 16.36,
+  "abs": 1100.18,
+  "dur": 6.32,
+  "cue": "The Army made Geronimo",
+  "shot": {
+   "photo": "assets/media/arch_geronimo_mount_vernon.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.33
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO \u00b7 MOUNT VERNON BARRACKS, c. 1890",
+   "start": [
+    0.5,
+    0.36
+   ]
+  }
+ },
+ {
+  "para": "ch6-5",
+  "idx": 37,
+  "t": 22.68,
+  "abs": 1106.5,
+  "dur": 9.02,
+  "cue": "In eighteen ninety-one",
+  "shot": {
+   "photo": "assets/media/arch_mount_vernon_apache_company_1892.jpg",
+   "move": "right",
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "APACHE SOLDIERS \u00b7 MOUNT VERNON BARRACKS, 1892"
+  }
+ },
+ {
+  "para": "ch6-5",
+  "idx": 37,
+  "t": 31.7,
+  "abs": 1115.52,
+  "dur": 6.12,
+  "cue": "prisoners of war, in American uniform",
+  "shot": {
+   "photo": "assets/media/arch_mount_vernon_chiefs_group.jpg",
+   "move": "in",
+   "focus": [
+    0.55,
+    0.45
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "CHIHUAHUA, NAICHE, LOCO, NANA AND GERONIMO \u00b7 MOUNT VERNON"
+  }
+ },
+ {
+  "para": "ch6-5",
+  "idx": 37,
+  "t": 37.82,
+  "abs": 1121.64,
+  "dur": 8.36,
+  "cue": "a young Army doctor named Walter Reed",
+  "shot": {
+   "photo": "assets/media/arch_walter_reed.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "WALTER REED \u00b7 LATER PHOTOGRAPH, c. 1900",
+   "start": [
+    0.5,
+    0.35
+   ]
+  }
+ },
+ {
+  "para": "ch7-3",
+  "idx": 41,
+  "t": 0.0,
+  "abs": 1221.99,
+  "dur": 4.1,
+  "cue": "(start)",
+  "shot": {
+   "photo": "assets/media/arch_geronimo_omaha_1898_b.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.42
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO \u00b7 PHOTOGRAPH, 1898",
+   "start": [
+    0.5,
+    0.42
+   ],
+   "trim": [
+    0.06,
+    0.05,
+    0.06,
+    0.08
+   ]
+  }
+ },
+ {
+  "para": "ch7-3",
+  "idx": 41,
+  "t": 4.1,
+  "abs": 1226.09,
+  "dur": 2.76,
+  "cue": "in Omaha",
+  "shot": {
+   "photo": "assets/media/arch_indian_congress_review_1898.jpg",
+   "move": "right",
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "INDIAN CONGRESS \u00b7 TRANS-MISSISSIPPI EXPOSITION, OMAHA, 1898",
+   "trim": [
+    0.04,
+    0.05,
+    0.06,
+    0.06
+   ]
+  }
+ },
+ {
+  "para": "ch7-3",
+  "idx": 41,
+  "t": 6.86,
+  "abs": 1228.85,
+  "dur": 3.96,
+  "cue": "at the Pan-American Exposition",
+  "shot": {
+   "photo": "assets/media/arch_geronimo_1901.jpg",
+   "move": "in",
+   "focus": [
+    0.45,
+    0.4
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO \u00b7 BUFFALO, 1901 \u00b7 PHOTOGRAPH BY C. D. ARNOLD",
+   "start": [
+    0.45,
+    0.42
+   ],
+   "trim": [
+    0.06,
+    0.04,
+    0.06,
+    0.08
+   ]
+  }
+ },
+ {
+  "para": "ch7-3",
+  "idx": 41,
+  "t": 10.82,
+  "abs": 1232.81,
+  "dur": 6.22,
+  "cue": "and for six months",
+  "shot": {
+   "photo": "assets/media/arch_geronimo_stlouis_fair_1904.jpg",
+   "move": "in",
+   "focus": [
+    0.4,
+    0.35
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO AND APACHES \u00b7 WORLD'S FAIR, ST. LOUIS, 1904",
+   "start": [
+    0.5,
+    0.45
+   ],
+   "trim": [
+    0.15,
+    0.17,
+    0.15,
+    0.25
+   ]
+  }
+ },
+ {
+  "para": "ch7-3",
+  "idx": 41,
+  "t": 17.04,
+  "abs": 1239.03,
+  "dur": 5.5,
+  "cue": "At St. Louis he sold",
+  "shot": {
+   "photo": "assets/media/arch_geronimo_1904_c.jpg",
+   "move": "in",
+   "focus": [
+    0.45,
+    0.25
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO \u00b7 PHOTOGRAPH, 1904",
+   "start": [
+    0.45,
+    0.3
+   ],
+   "trim": [
+    0.06,
+    0.05,
+    0.06,
+    0.1
+   ]
+  }
+ },
+ {
+  "para": "ch7-3",
+  "idx": 41,
+  "t": 22.54,
+  "abs": 1244.53,
+  "dur": 4.54,
+  "cue": "He signed his name",
+  "shot": {
+   "photo": "assets/media/arch_geronimo_bow_stlouis_1904.jpg",
+   "move": "in",
+   "focus": [
+    0.55,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO \u00b7 ST. LOUIS, 1904 \u00b7 PHOTOGRAPH BY W. H. RAU",
+   "start": [
+    0.5,
+    0.35
+   ],
+   "trim": [
+    0.04,
+    0.03,
+    0.04,
+    0.14
+   ]
+  }
+ },
+ {
+  "para": "ch7-3",
+  "idx": 41,
+  "t": 27.08,
+  "abs": 1249.07,
+  "dur": 5.68,
+  "cue": "Nelson Miles again",
+  "shot": {
+   "photo": "assets/media/arch_miles_1898.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.42
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GEN. NELSON A. MILES",
+   "start": [
+    0.5,
+    0.45
+   ],
+   "trim": [
+    0.1,
+    0.12,
+    0.1,
+    0.12
+   ]
+  }
+ },
+ {
+  "para": "ch7-3",
+  "idx": 41,
+  "t": 32.76,
+  "abs": 1254.75,
+  "dur": 5.66,
+  "cue": "Another witness said",
+  "shot": {
+   "photo": "assets/media/arch_geronimo_rinehart_1898.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.36
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO \u00b7 OMAHA, 1898 \u00b7 RINEHART STUDIO",
+   "start": [
+    0.5,
+    0.38
+   ]
+  }
+ },
+ {
+  "para": "ch7-3",
+  "idx": 41,
+  "t": 38.42,
+  "abs": 1260.41,
+  "dur": 11.02,
+  "cue": "In nineteen oh three",
+  "shot": {
+   "photo": "assets/media/arch_apache_mission_fort_sill.jpg",
+   "move": "right",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "THE APACHE MISSION \u00b7 FORT SILL"
+  }
+ },
+ {
+  "para": "ch7-3",
+  "idx": 41,
+  "t": 49.44,
+  "abs": 1271.43,
+  "dur": 10.47,
+  "cue": "I am glad I went",
+  "shot": {
+   "photo": "assets/media/quote_fair.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "ch7-5",
+  "idx": 43,
+  "t": 0.0,
+  "abs": 1310.64,
+  "dur": 6.18,
+  "cue": "(start)",
+  "shot": {
+   "photo": "assets/media/arch_geronimo_standing_1903.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.22
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO \u00b7 PHOTOGRAPH, 1903",
+   "start": [
+    0.5,
+    0.26
+   ]
+  }
+ },
+ {
+  "para": "ch7-5",
+  "idx": 43,
+  "t": 6.18,
+  "abs": 1316.82,
+  "dur": 11.0,
+  "cue": "Great Father",
+  "shot": {
+   "photo": "assets/media/quote_ropes.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "ch7-5",
+  "idx": 43,
+  "t": 17.18,
+  "abs": 1327.82,
+  "dur": 9.6,
+  "cue": "Roosevelt said no",
+  "shot": {
+   "photo": "assets/media/arch_roosevelt_1905.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "PRESIDENT THEODORE ROOSEVELT \u00b7 1905",
+   "start": [
+    0.5,
+    0.33
+   ]
+  }
+ },
+ {
+  "para": "ch8-2",
+  "idx": 46,
+  "t": 0.0,
+  "abs": 1392.76,
+  "dur": 9.4,
+  "cue": "(start)",
+  "shot": {
+   "photo": "assets/media/arch_news_death_ardmoreite_1909.jpg",
+   "move": "in",
+   "focus": [
+    0.37,
+    0.72
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "THE DAILY ARDMOREITE \u00b7 ARDMORE, OKLAHOMA, 18 FEBRUARY 1909",
+   "start": [
+    0.45,
+    0.5
+   ],
+   "trim": [
+    0.0,
+    0.0,
+    0.0,
+    0.79
+   ]
+  }
+ },
+ {
+  "para": "ch8-2",
+  "idx": 46,
+  "t": 9.4,
+  "abs": 1402.16,
+  "dur": 11.64,
+  "cue": "his kinsman Asa Daklugie",
+  "shot": {
+   "photo": "assets/media/arch_daklugie_family_1906.jpg",
+   "move": "in",
+   "focus": [
+    0.37,
+    0.27
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "ASA DAKLUGIE, HIS WIFE AND CHILDREN \u00b7 1906",
+   "start": [
+    0.45,
+    0.3
+   ],
+   "trim": [
+    0.095,
+    0.105,
+    0.165,
+    0.18
+   ]
+  }
+ },
+ {
+  "para": "ch8-2",
+  "idx": 46,
+  "t": 21.04,
+  "abs": 1413.8,
+  "dur": 9.5,
+  "cue": "There is also a story",
+  "shot": {
+   "photo": "assets/media/arch_geronimo_grave_highsmith_2020.jpg",
+   "move": "out",
+   "focus": [
+    0.48,
+    0.5
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO'S GRAVE \u00b7 FORT SILL \u00b7 PHOTOGRAPH, 2020"
+  }
+ },
+ {
+  "para": "ch8-2",
+  "idx": 46,
+  "t": 30.54,
+  "abs": 1423.3,
+  "dur": 8.02,
+  "cue": "Nothing has ever been proved",
+  "shot": {
+   "photo": "assets/media/dark_neverproved.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "ch8-5",
+  "idx": 49,
+  "t": 0.0,
+  "abs": 1494.7,
+  "dur": 4.44,
+  "cue": "(start)",
+  "shot": {
+   "photo": "assets/media/arch_apache_camp_fort_sill.jpg",
+   "move": "in",
+   "focus": [
+    0.6,
+    0.45
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "A CHIRICAHUA FAMILY \u00b7 FORT SILL",
+   "start": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "ch8-5",
+  "idx": 49,
+  "t": 4.44,
+  "abs": 1499.14,
+  "dur": 8.32,
+  "cue": "In nineteen forty",
+  "shot": {
+   "photo": "assets/media/arch_paratroopers_benning_1942_door.jpg",
+   "move": "in",
+   "focus": [
+    0.45,
+    0.45
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "PARATROOPERS \u00b7 FORT BENNING, GEORGIA \u00b7 PHOTOGRAPH, 1942",
+   "trim": [
+    0.04,
+    0.06,
+    0.04,
+    0.04
+   ]
+  }
+ },
+ {
+  "para": "ch8-5",
+  "idx": 49,
+  "t": 12.76,
+  "abs": 1507.46,
+  "dur": 3.14,
+  "cue": "shouted the name",
+  "shot": {
+   "photo": "assets/media/dark_shout.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "ch8-5",
+  "idx": 49,
+  "t": 15.9,
+  "abs": 1510.6,
+  "dur": 5.26,
+  "cue": "The others copied him",
+  "shot": {
+   "photo": "assets/media/arch_paratroopers_benning_1942_chutes.jpg",
+   "move": "out",
+   "focus": [
+    0.6,
+    0.35
+   ],
+   "depth": true,
+   "frame": true,
+   "start": [
+    0.5,
+    0.5
+   ],
+   "trim": [
+    0.04,
+    0.06,
+    0.04,
+    0.04
+   ]
+  }
+ },
+ {
+  "para": "ch7-4 (insert)",
+  "idx": 42,
+  "t": 25.59,
+  "abs": 1307.49,
+  "dur": 3.15,
+  "cue": "replied: I wanted to give",
+  "shot": {
+   "photo": "assets/media/arch_six_chiefs_geronimo_c1905.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "SIX CHIEFS OF THE INAUGURAL PARADE \u00b7 PHOTOGRAPH BY E. S. CURTIS, 1905",
+   "start": [
+    0.5,
+    0.45
+   ],
+   "trim": [
+    0.15,
+    0.13,
+    0.15,
+    0.25
+   ]
+  }
+ },
+ {
+  "para": "ch6-6 (insert)",
+  "idx": 38,
+  "t": 16.39,
+  "abs": 1146.39,
+  "dur": 6.48,
+  "cue": "Among the dead, it is said, was Lozen",
+  "shot": {
+   "photo": "assets/media/dark_lozen.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ {
+  "para": "ch7-6 (insert)",
+  "idx": 44,
+  "t": 2.4,
+  "abs": 1339.82,
+  "dur": 5.67,
+  "cue": "to a local school superintendent",
+  "shot": {
+   "photo": "assets/media/arch_book_how_made.jpg",
+   "move": "in",
+   "focus": [
+    0.55,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO TELLS HIS STORY, WITH S. M. BARRETT AND ASA DAKLUGIE \u00b7 1906",
+   "start": [
+    0.5,
+    0.4
+   ]
+  }
+ },
+ {
+  "para": "ch8-4 (insert)",
+  "idx": 48,
+  "t": 22.46,
+  "abs": 1474.67,
+  "dur": 3.78,
+  "cue": "Naiche lived at Mescalero",
+  "shot": {
+   "photo": "assets/media/arch_naiche_c1905.jpg",
+   "move": "in",
+   "focus": [
+    0.5,
+    0.25
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "NAICHE \u00b7 PHOTOGRAPH, c. 1906",
+   "start": [
+    0.5,
+    0.3
+   ]
+  }
+ }
+]
