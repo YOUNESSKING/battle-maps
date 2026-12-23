@@ -75,3 +75,31 @@ V1 OURS (locked r22 look), V2 DOCUMENTARY MIX, V3 FREE STYLE, V4 KIT (V3 + two B
 20. **Not done after the critics (owner backlog):** V1: tags, stamp, carved labels and key sub-lines are small on a phone (locked kit
     sizes); the dive's blue column cannot step (the locked pin set has timed red boxes only). V2: the diary pages show 12-17 lines (only
     the marked line reads on a phone); one black frame before each archive fade-in. V3: the wooden blocks are still CSS blocks, not 3D.
+
+## 21. V5 "the mix" (owner, 2026-12-23, after watching V3; relayed by the parent session). V4 is dropped.
+
+The owner's words, verbatim: "I really like the V3... I like the movement, like you move throughout the map to show the people. I like when you read from a report. I like everything about it. The only thing that would not draw the viewers is the map. I like our current maps. So if we mix those, like just swap the maps... Like if we have an overview of our current maps to see each time and then dive, like we have that cool dive to see the actual battle, then returning from, then going back to the overview map and mentioning the other place. I mean, that's really cool. Can you do that?"
+
+What was built (my choices, the owner has not yet seen them):
+- HOME view = our painted overview `kmwide` (the dive plate `marion/assets/kmwide_m.jpg`), full frame, no desk; V3's travelling camera, pins, red thread, paper slips and the real 1881 diary pages sit on top of it (`v5/src/index.tpl.html`).
+- 0-9.5 s the overview with units on screen from frame 0; 9.5-77.75 s V1's Style W film unchanged (the cloud dive, the battle); then a rise back through the clouds (V1's dive frames played backwards, fast) to the overview for the prisoners, the 600+ -> 130 counter, Biggerstaff's and the chapter card.
+- Unit boxes on the overview are drawn in the kit's look and the date plate copies the Style W plate, so both halves read as one film.
+- `kmwide` does not reach Hillsborough: the thread runs off the map to the north-east and no place name is shown there (it is not spoken either).
+- Proof sheet first: `build/sheets/v5_proof.jpg`.
+
+## 22. V5 addition (owner, 2026-12-23, relayed by the parent session): "and keep the elements of the new look."
+
+So only the map ARTWORK changes; V3's look stays. Rebuilt the home view: our painted `kmwide` map lies on the desk as the sheet (paper margin, desk, lamp light, shadow, vignette, grain), V3's wooden blocks, pins, red thread, date slip, paper slips, raised lettering and diary readings on top. The rise from the battle lands on the same desk view. Second proof sheet: `build/sheets/v5_proof2.jpg`.
+- V3 itself had no magnifier, pencil or other desk props (the desk, the lamp light, the sheet, pins, thread, blocks and paper only), so none were added: nothing invented beyond the look the owner saw.
+- Battle furniture, the owner's pick (stills 4A / 4B on the sheet): A = the Style W pocket-watch plaque + THE ARMIES key (what the locked look carries), B = the new look's date slip + side key over the same Style W scene. The test film is built with A, because V1's battle scenes are already rendered and pass the look lock with it; B needs the four battle scenes rendered again with their furniture hidden (my judgment: B reads more as one film; A keeps the locked look untouched).
+
+## 23. Unit boxes (owner, 2026-12-23, on the V5 proof, relayed by the parent session): "I feel that these boxes are kind of too small and their color are not right. Maybe using another shade of red and blue."
+
+- ONE setting now drives the size and the two side colours everywhere: `units.json` (overview blocks, battle boxes, THE ARMIES key, trails, the prisoner column). `v5/build_v5.py` reads it for the overview; `tools/apply_units_km.py` applies it to copies of V1's built scenes (`scenes_v5/`), so the kit and the look-lock files are not edited.
+- Until the owner picks from the parent's mock sheet: 1.5x size, vermilion red #d4472f, navy blue #1e3f94, cream edge #f6eeda (the parent's recommendation). PENDING THE OWNER'S PICK. At 1.5x the neighbours on the ridge do not touch (checked on a still at 34 s).
+- The cloud dive itself (9.5-11.8 s) keeps V1's rendered frames, so the two or three small boxes seen through the clouds there are still the old size and colour.
+
+## 24. Unit boxes picked, battle furniture decided (2026-12-23, relayed by the parent session)
+
+- Owner on the unit-box mock sheet, verbatim: "Lets go with b then". `units.json` stays as it is: scale 1.5, red #d4472f, blue #1e3f94, edge #f6eeda. No longer pending.
+- Battle furniture: built with option B (the new look's date slip, time slip and side key over the battle; the Style W plaque, pocket watch and THE ARMIES key hidden in `scenes_v5/`). This was the parent session's decision from the owner's "keep the elements of the new look"; the owner has not picked between stills 4A and 4B directly. V1's untouched renders (`renders_full/`) remain the option-A fallback.

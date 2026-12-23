@@ -1,0 +1,201 @@
+{
+ "land": [
+  {
+   "id": "year-1780",
+   "t": 1.02,
+   "frame": 31,
+   "what": "the raised year 1780 has landed"
+  },
+  {
+   "id": "the-carolinas",
+   "t": 2.28,
+   "frame": 68,
+   "what": "THE CAROLINAS has landed under the year"
+  },
+  {
+   "id": "the-american-south",
+   "t": 5.24,
+   "frame": 157,
+   "what": "line THE AMERICAN SOUTH"
+  },
+  {
+   "id": "for-the-king",
+   "t": 6.78,
+   "frame": 203,
+   "what": "line AMERICANS WHO WOULD FIGHT FOR THE KING"
+  },
+  {
+   "id": "65-minutes",
+   "t": 78.12,
+   "frame": 2344,
+   "what": "the number 65 is readable (after the rise; the word 'sixty-five' is being spoken)"
+  },
+  {
+   "id": "mark-hour-and-five",
+   "t": 78.62,
+   "frame": 2359,
+   "what": "marker starts on the diary line 'The action continued an hour and five minutes' (done +0.55 s)"
+  },
+  {
+   "id": "600-prisoners",
+   "t": 80.42,
+   "frame": 2413,
+   "what": "the number 600+ is readable (count-up finished)"
+  },
+  {
+   "id": "mark-about-six-hundred",
+   "t": 80.42,
+   "frame": 2413,
+   "what": "marker starts on the diary line 'taken prisoners, about six hundred' (done +0.55 s)"
+  },
+  {
+   "id": "column-leaves",
+   "t": 80.32,
+   "frame": 2410,
+   "what": "the prisoner column starts off the ridge (red between blue)"
+  },
+  {
+   "id": "hold-that-number",
+   "t": 84.57,
+   "frame": 2537,
+   "what": "the red ring is drawn round 600+ (finished +0.5 s)"
+  },
+  {
+   "id": "date-december",
+   "t": 86.36,
+   "frame": 2591,
+   "what": "date slip reads DECEMBER 1780"
+  },
+  {
+   "id": "130-left",
+   "t": 89.905,
+   "frame": 2697,
+   "what": "the number 130 is readable; one red box is left in the column"
+  },
+  {
+   "id": "where-did-the-rest-go",
+   "t": 91.76,
+   "frame": 2753,
+   "what": "line WHERE DID THE REST GO?"
+  },
+  {
+   "id": "date-14-october",
+   "t": 93.95,
+   "frame": 2819,
+   "what": "date slip reads 14 OCTOBER 1780"
+  },
+  {
+   "id": "pin-biggerstaffs",
+   "t": 96.193,
+   "frame": 2886,
+   "what": "the pin touches the map at Biggerstaff's"
+  },
+  {
+   "id": "label-biggerstaffs",
+   "t": 96.327,
+   "frame": 2890,
+   "what": "lettering BIGGERSTAFF'S readable"
+  },
+  {
+   "id": "victors-and-prisoners",
+   "t": 97.57,
+   "frame": 2927,
+   "what": "unit boxes at the farm: the victors (blue) round their prisoners (red)"
+  },
+  {
+   "id": "thirty-condemned",
+   "t": 100.28,
+   "frame": 3008,
+   "what": "heading MORE THAN THIRTY CONDEMNED"
+  },
+  {
+   "id": "mark-condemed-thirty",
+   "t": 100.78,
+   "frame": 3023,
+   "what": "marker starts on the diary line 'They condemed thirty' (done +0.7 s)"
+  },
+  {
+   "id": "mark-three-at-a-time",
+   "t": 104.61,
+   "frame": 3138,
+   "what": "marker starts on 'They were swung off three at a time' (done +0.5 s)"
+  },
+  {
+   "id": "nine-hanged",
+   "t": 102.89,
+   "frame": 3087,
+   "what": "heading NINE HANGED + the first three marks"
+  },
+  {
+   "id": "three-at-a-time",
+   "t": 104.56,
+   "frame": 3137,
+   "what": "the second three marks"
+  },
+  {
+   "id": "from-an-oak",
+   "t": 105.5,
+   "frame": 3165,
+   "what": "the last three marks"
+  },
+  {
+   "id": "torchlight",
+   "t": 106.39,
+   "frame": 3192,
+   "what": "the torch glow swells"
+  },
+  {
+   "id": "pin-kings-mountain",
+   "t": 109.663,
+   "frame": 3290,
+   "what": "the brass pin touches the map at Kings Mountain"
+  },
+  {
+   "id": "label-kings-mountain",
+   "t": 109.797,
+   "frame": 3294,
+   "what": "lettering KINGS MOUNTAIN readable"
+  },
+  {
+   "id": "what-happened-next",
+   "t": 112.38,
+   "frame": 3371,
+   "what": "line WHAT HAPPENED NEXT"
+  },
+  {
+   "id": "to-both-armies",
+   "t": 113.26,
+   "frame": 3398,
+   "what": "line TO BOTH ARMIES"
+  },
+  {
+   "id": "chapter-fire-and-sword",
+   "t": 118.73,
+   "frame": 3562,
+   "what": "chapter title FIRE AND SWORD has landed"
+  },
+  {
+   "id": "chapter-one",
+   "t": 117.62,
+   "frame": 3529,
+   "what": "kicker CHAPTER ONE"
+  }
+ ],
+ "shots": [],
+ "paper": [
+  1.02,
+  2.28,
+  5.24,
+  6.78,
+  78.12,
+  78.47,
+  89.905,
+  91.76,
+  100.28,
+  100.58,
+  104.51,
+  112.38,
+  113.26,
+  118.73
+ ]
+}

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kings Mountain TEST V5: the mix (our painted overview + the V3 staging)</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+__V3CSS__
+/* ---- V5: V3's desk staging, with OUR painted overview map (kmwide) lying on the desk as the sheet ---- */
+#desk{left:-30000px;top:-30000px;width:66000px;height:64000px;background:repeating-linear-gradient(91deg,rgba(255,220,170,.035) 0 3px,rgba(0,0,0,.05) 3px 9px,rgba(255,220,170,.02) 9px 17px,rgba(0,0,0,.04) 17px 31px),repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 1180px,rgba(0,0,0,.35) 1180px 1186px),linear-gradient(180deg,#3a2415,#2a180d)}
+#sheet{left:-70px;top:-70px;width:5760px;height:3240px;border:70px solid #e9dfc6;box-shadow:0 60px 160px 40px rgba(0,0,0,.75),0 0 0 6px rgba(60,40,20,.25),inset 0 0 0 3px rgba(60,40,20,.5)}
+#ov{width:5760px;height:3240px}
+.fx{position:absolute;left:0;top:0;width:0;height:0}
+.fx .blk{opacity:0}
+.carve{font-size:44px;letter-spacing:7px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DUR__" data-width="1920" data-height="1080">
+  <div id="persp"><div id="tilt"><div id="world">
+    <div id="desk"></div>
+    <img id="sheet" src="assets/kmwide_m.jpg" alt="">
+    <div id="ov"></div>
+  </div></div></div>
+  <div id="lamp"></div><div id="night"></div><div id="torch"></div><div id="vig"></div>
+  <div id="t1780" class="scr raised">1780</div>
+  <div id="tcar" class="scr raised">THE CAROLINAS</div>
+  <div id="l_south" class="scr line raised" style="top:800px">THE AMERICAN SOUTH</div>
+  <div id="l_king" class="scr line ox" style="top:820px">AMERICANS WHO WOULD FIGHT FOR THE KING</div>
+  <div id="l_rest" class="scr line raised" style="top:916px;font-size:72px;letter-spacing:12px">WHERE DID THE REST GO?</div>
+  <div id="n65" class="slip num"><div class="n">65</div><div class="c">MINUTES</div></div>
+  <div id="n600" class="slip num" style="top:150px;transform:rotate(-1.2deg)"><div class="n" id="n600v">600+</div><div class="c">PRISONERS</div>
+    <svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="ringp" d="M8,52 C6,18 40,4 62,6 C92,9 98,36 94,58 C90,88 54,97 30,93 C8,89 4,66 12,44" fill="none" stroke="#a3161a" stroke-width="1.3" stroke-linecap="round" pathLength="100" style="stroke-dasharray:100 120;stroke-dashoffset:110"/></svg></div>
+  <div id="n130" class="slip num" style="right:150px;top:566px;transform:rotate(1.3deg)"><div class="n" style="color:#8b1519" id="n130v">130</div><div class="c">TWO MONTHS LATER</div></div>
+  <div id="tally" class="slip"><div class="h">MORE THAN THIRTY<br>CONDEMNED</div><div class="rows" id="trows"></div><div class="h2">NINE HANGED</div><div class="nine" id="tnine"></div></div>
+  <div id="d510" class="slip doc" style="top:560px;transform:rotate(-1.1deg)"><div class="win" style="height:356px"><div class="pg" id="d510pg"><img src="assets/p510.jpg" alt=""><div class="hl" id="h65" style="left:360px;top:1168px;width:1300px"></div><div class="hl" id="h600" style="left:590px;top:2674px;width:1030px"></div></div></div><div class="cap">Lt Anthony Allaire’s diary, 7 October 1780 · as printed in 1881</div></div>
+  <div id="d511" class="slip doc" style="top:575px;transform:rotate(1deg)"><div class="win" style="height:356px"><div class="pg" id="d511pg"><img src="assets/p511.jpg" alt=""><div class="hl" id="h30" style="left:425px;top:790px;width:2010px"></div></div></div><div class="cap">Allaire’s diary, 14 October 1780 · as printed in 1881</div></div>
+  <div id="d340" class="slip doc" style="top:575px;transform:rotate(-1deg)"><div class="win" style="height:320px"><div class="pg" id="d340pg"><img src="assets/p340.jpg" alt=""><div class="hl" id="h3" style="left:735px;top:1056px;width:1300px;height:70px"></div></div></div><div class="cap">L. C. Draper, King’s Mountain and Its Heroes, 1881</div></div>
+  <div id="endl" class="scr line raised" style="font-size:64px;letter-spacing:12px">WHAT HAPPENED NEXT</div>
+  <div id="endl2" class="scr line raised" style="font-size:46px;letter-spacing:14px">TO BOTH ARMIES</div>
+  <div id="dark"></div>
+  <div id="ch" class="scr"><div class="k">CHAPTER ONE</div><div class="rule"></div><div class="t raised">FIRE AND SWORD</div></div>
+  <div id="leak"></div>
+  <div id="grain"></div>
+</div>
+<script>
+(function(){
+const WT=__WT__;                       // [[para, word, start, end], ...] narration word times (tools/doc_kit/word_times.py)
+const CUE=__CUES__;                    // "para|phrase" -> phrase start (film seconds)
+const DUR=__DUR__, F=1/30;
+const T_DIVE=9.5, T_RISE=77.75;        // V1's Style W film (dive + battle) covers T_DIVE .. T_RISE (tools/assemble_v5_km.sh)
+const P=(k)=>{ if(!(k in CUE)) throw new Error("no cue "+k); return CUE[k]; };
+const WD=(para,word,nth)=>{ let n=0; for(const w of WT){ if(w[0]===para && w[1].replace(/[^A-Za-z0-9']/g,"").toLowerCase()===word.toLowerCase()){ n++; if(n===(nth||1)) return w[2]; } } throw new Error("no word "+para+" "+word); };
+const $=(s)=>document.querySelector(s), ov=$("#ov");
+const tl=gsap.timeline({paused:true});
+window.LAND=[]; window.SHOTS=[]; window.PAPER=[];
+const land=(id,t,what)=>{ window.LAND.push({id,t:+t.toFixed(3),frame:Math.round(t*30),what}); return t; };
+
+/* ---------- camera (px of the 5760 x 3240 overview plate = 2 x the kmwide map px of kit/PLACES.md) ---------- */
+const HOME={x:2880,y:1700,s:0.285,tilt:25,rot:-2};            // the whole sheet lying on the desk
+const cam={x:2880,y:1720,s:0.27,tilt:27,rot:-2.5};
+const world=$("#world"), tilt=$("#tilt"), FX=[];
+function applyCam(){ world.style.transform=`translate(${960-cam.x*cam.s}px,${540-cam.y*cam.s}px) scale(${cam.s})`; tilt.style.transform=`rotateX(${cam.tilt}deg) rotateZ(${cam.rot}deg)`;
+  for(const f of FX) f.el.style.transform=`translate(${f.p.x}px,${f.p.y}px) scale(${f.k/cam.s})`; }
+const camTo=(t,d,v,ease)=>tl.to(cam,{...v,duration:d,ease:ease||"power2.inOut"},t);
+gsap.set(".line",{xPercent:-50});
+const KM=[3574,2080], BIG=[2280,1018], GILB=[1942,1142], COW=[2304,2096];
+
+/* ---------- helpers ---------- */
+function el(tag,cls,parent,html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html) e.innerHTML=html; (parent||ov).appendChild(e); return e; }
+function fx(x,y,k){ const w=el("div","fx"); const f={el:w,p:{x,y},k:k||1}; FX.push(f); return f; }          // a map-space anchor that keeps its screen size
+function unit(side,x,y){ const f=fx(x,y,__UK__); f.b=el("div","blk "+side,f.el,"<i></i>"); return f; }   // V3's wooden blocks, constant screen size
+function drop(u,t){ tl.fromTo(u.b,{opacity:0,scale:1.9,y:-26},{opacity:1,scale:1,y:0,duration:0.26,ease:"power3.in"},t-0.26); }
+function pin(x,y,cls,k){ const f=fx(x,y,k||1.5); const e=el("div","pin "+(cls||""),f.el); e.innerHTML='<div class="sh"></div><div class="nd"></div><div class="hd"></div>'; gsap.set(e,{opacity:0}); f.pin=e; return f; }
+function pinLand(f,t){ const e=f.pin, nd=e.querySelector(".nd"), hd=e.querySelector(".hd"), sh=e.querySelector(".sh");
+  tl.set(e,{opacity:1},t-0.8).fromTo([nd,hd],{y:-230,x:90},{y:0,x:0,duration:0.8,ease:"power2.in"},t-0.8)
+    .fromTo(sh,{x:150,y:40,scale:3.0,opacity:.0},{x:0,y:0,scale:1,opacity:1,duration:0.8,ease:"power2.in"},t-0.8)
+    .fromTo([nd,hd],{rotation:0},{rotation:5,duration:0.05,yoyo:true,repeat:3,transformOrigin:"50% 100%",ease:"sine.inOut"},t); }
+function tag(x,y,txt,dx,dy,rot){ const f=fx(x,y); const c=el("div","carve",f.el,txt); gsap.set(c,{x:dx,y:dy,rotation:rot||0}); f.c=c; return f; }
+function show(sel,t,o){ window.PAPER.push(+t.toFixed(3)); o=o||{}; tl.fromTo(sel,{opacity:0,y:o.y==null?26:o.y,scale:o.s||1.04},{opacity:1,y:0,scale:1,duration:Math.min(o.d||0.3,0.14),ease:"power3.out"},t-Math.min(o.d||0.3,0.14)); }
+function hide(sel,t,d){ tl.to(sel,{opacity:0,duration:d||0.3,ease:"power1.in"},t); }
+function slam(sel,t,d){ window.PAPER.push(+t.toFixed(3)); d=Math.min(d||0.32,0.2); tl.fromTo(sel,{opacity:0,scale:1.28,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:d,ease:"power4.in"},t-d); }
+let dateCur=null; function dateTo(t,day,quick){ const d=el("div","slip dslip",$("#root"),day||"1780"); $("#root").insertBefore(d,$("#n65"));
+  if(dateCur) tl.to(dateCur,{rotationX:88,opacity:0,duration:0.14,ease:"power2.in"},t-0.30);
+  if(quick) tl.set(d,{opacity:1},t); else tl.fromTo(d,{rotationX:-88,opacity:0},{rotationX:0,opacity:1,duration:0.16,ease:"back.out(2)"},t-0.16); dateCur=d; return d; }
+function bez(p0,p1,p2,p3,u){ u=Math.max(0,Math.min(1,u)); const a=1-u; return [a*a*a*p0[0]+3*a*a*u*p1[0]+3*a*u*u*p2[0]+u*u*u*p3[0], a*a*a*p0[1]+3*a*a*u*p1[1]+3*a*u*u*p2[1]+u*u*u*p3[1]]; }
+
+/* =====================================================================================
+   A. 0 - 9.5  HOME: our overview of the Carolina border country. Units on screen from the first frame.
+   ===================================================================================== */
+const uKM=unit("r",KM[0],KM[1]); gsap.set(uKM.b,{opacity:1});                      // the Loyalist force on the ridge
+const uW=unit("b",COW[0]-520,COW[1]-150); gsap.set(uW.b,{opacity:1});              // the riflemen riding in from the west
+tl.to(uW.p,{x:COW[0]+250,y:COW[1]+10,duration:9.6,ease:"none"},0);
+camTo(0,8.4,{x:HOME.x+120,y:HOME.y+60,s:0.33,tilt:22,rot:-1},"sine.inOut");
+slam("#t1780", land("year-1780",P("k-1|In seventeen eighty"),"the raised year 1780 has landed"), 0.5);
+slam("#tcar",  land("the-carolinas",P("k-1|in the Carolinas"),"THE CAROLINAS has landed under the year"), 0.4);
+tl.to(["#t1780","#tcar"],{y:-120,scale:0.86,opacity:0,duration:0.7,ease:"power2.in"},P("k-1|Britain was close")+0.9);
+dateTo(P("k-1|Britain was close")+1.7,"");
+show("#l_south", land("the-american-south",WD("k-1","American",1)-0.10,"line THE AMERICAN SOUTH"),{d:0.3}); hide("#l_south",P("k-1|and the plan rested")-0.25,0.25);
+show("#l_king", land("for-the-king",P("k-1|and the plan rested"),"line AMERICANS WHO WOULD FIGHT FOR THE KING"),{d:0.3}); hide("#l_king",T_DIVE-0.35,0.25);
+// more red boxes set down across the upcountry on "Americans who would fight for the King"
+const scat=[[3150,2420],[3050,1400],[4350,2180],[4000,1150],[1500,2150]].map(p=>unit("r",p[0],p[1]));
+scat.forEach((u,i)=>drop(u,WD("k-1","Americans",1)+0.16*i));
+// the push towards the ridge that hands over to the cloud dive (V1's film from T_DIVE)
+camTo(8.4,T_DIVE+0.6-8.4,{x:KM[0],y:KM[1],s:2.6,tilt:10,rot:0},"power3.in"); tl.to("#lamp",{opacity:0,duration:0.5},T_DIVE);
+tl.to(".dslip",{opacity:0,duration:0.2},T_DIVE-0.3);
+
+/* =====================================================================================
+   F. k-5  the rise back to the overview; the numbers and the open loop
+   ===================================================================================== */
+const DS=0.46;
+function docSet(id,x0,y0){ gsap.set("#"+id+"pg",{scale:DS,x:-x0*DS,y:-y0*DS}); gsap.set("#"+id+" .hl",{scaleX:0}); }
+function docIn(id,t){ window.PAPER.push(+t.toFixed(3)); tl.fromTo("#"+id,{opacity:0,x:140,y:30},{opacity:1,x:0,y:0,duration:0.4,ease:"power3.out"},t-0.4); }
+function mark(hid,t,d){ tl.to("#"+hid,{scaleX:1,duration:d||0.55,ease:"power1.inOut"},t); }
+docSet("d510",300,1150); docSet("d511",330,700); docSet("d340",330,960);
+const t5=P("k-5|In sixty-five minutes");
+tl.set(cam,{x:KM[0],y:KM[1],s:2.3,tilt:10,rot:0},T_RISE-0.4); tl.set("#lamp",{opacity:1},T_RISE-0.4); tl.set([uW.b,uKM.b,...scat.map(u=>u.b)],{opacity:0},T_RISE-0.4);
+camTo(T_RISE-0.35,2.2,{x:HOME.x+750,y:HOME.y,s:0.33,tilt:23,rot:-1.5},"power3.out");
+dateTo(T_RISE-0.3,"7 OCTOBER 1780",true);
+slam("#n65", land("65-minutes",t5+0.5,"the number 65 is readable (after the rise; the word 'sixty-five' is being spoken)"),0.3);
+docIn("d510",t5+0.85); mark("h65",land("mark-hour-and-five",t5+1.0,"marker starts on the diary line 'The action continued an hour and five minutes' (done +0.55 s)")); hide("#n65",P("k-5|More than six hundred")-0.35,0.25);
+// the prisoners' march: a red thread leaves the ridge, the column walks along it (escort blue, prisoners red)
+const svg=document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setAttribute("class","th"); svg.setAttribute("width","5760"); svg.setAttribute("height","3240"); ov.insertBefore(svg,ov.firstChild);
+function thread(d,w){ const sh=document.createElementNS(svg.namespaceURI,"path"), p=document.createElementNS(svg.namespaceURI,"path");
+  for(const [e,st,sw,o] of [[sh,"rgba(10,8,0,.38)",w+2,3],[p,"#c41f25",w,0]]){ e.setAttribute("d",d); e.setAttribute("fill","none"); e.setAttribute("stroke",st); e.setAttribute("stroke-width",sw); e.setAttribute("stroke-linecap","round"); e.setAttribute("pathLength","100"); e.style.strokeDasharray="100 120"; e.style.strokeDashoffset="110"; if(o) e.setAttribute("transform",`translate(${o},${o+4})`); svg.appendChild(e); }
+  return [sh,p]; }
+const B1=[KM,[KM[0]-520,KM[1]-120],[GILB[0]+560,GILB[1]+420],BIG], B2=[BIG,[BIG[0]+520,BIG[1]-520],[3400,560],[4300,0]];
+const th1=thread(`M${B1[0]} C${B1[1]} ${B1[2]} ${B1[3]}`,7), th2=thread(`M${B2[0]} C${B2[1]} ${B2[2]} ${B2[3]}`,7);
+tl.to("#d510pg",{y:-2420*DS,duration:0.7,ease:"power2.inOut"},P("k-5|More than six hundred")-0.75);
+const tM=P("k-5|More than six hundred"), tSix=land("600-prisoners",WD("k-5","six",1),"the number 600+ is readable (count-up finished)");
+const c600={v:0}; tl.set("#n600",{opacity:1,y:0,scale:1},tSix-0.5).fromTo("#n600",{opacity:0},{opacity:1,duration:0.12},tSix-0.5).fromTo(c600,{v:0},{v:600,duration:0.42,ease:"power2.out",onUpdate:()=>{ $("#n600v").textContent=(c600.v>=599.5?"600+":String(Math.round(c600.v/10)*10)); }},tSix-0.45);
+mark("h600",land("mark-about-six-hundred",tSix,"marker starts on the diary line 'taken prisoners, about six hundred' (done +0.55 s)")); hide("#d510",tSix+1.7,0.3);
+const col=["b","r","r","r","r","r","b"].map(sd=>unit(sd,KM[0],KM[1])), GAP=0.115, mar={u:0,v:0};
+function colUpd(){ col.forEach((u,i)=>{ const p=mar.u+mar.v-i*GAP; const pt=p>1?bez(...B2,p-1):bez(...B1,p); u.p.x=pt[0]; u.p.y=pt[1]; }); }   // one line of march: thread 1, then thread 2
+tl.to(uKM.b,{opacity:0,duration:0.3},tM+0.2);
+col.forEach((u,i)=>tl.to(u.b,{opacity:1,duration:0.2},tM+0.25+0.28*i));
+tl.to(th1,{strokeDashoffset:0,duration:3.6,ease:"power1.inOut",autoRound:false},tM+0.3);
+tl.to(mar,{u:1,duration:5.6,ease:"power1.inOut",onUpdate:colUpd},land("column-leaves",tM+0.3,"the prisoner column starts off the ridge (red between blue)"));
+camTo(tM-0.6,2.6,{x:3600,y:1500,s:0.5,tilt:13,rot:0},"sine.inOut");   // the whole route on the left, clear of the slips and the diary page (critic B)
+tl.to("#ringp",{strokeDashoffset:0,duration:0.5,ease:"power2.out"},land("hold-that-number",P("k-5|Hold on"),"the red ring is drawn round 600+ (finished +0.5 s)"));
+// two months later: the thread runs on north-east and off the map; the column thins to one red box
+const tTw=P("k-5|Two months later");
+dateTo(land("date-december",tTw,"date slip reads DECEMBER 1780"),"DECEMBER 1780");
+tl.to(th2,{strokeDashoffset:0,duration:3.2,ease:"power2.inOut",autoRound:false},tTw-0.3);
+tl.to(mar,{v:0.78,duration:4.4,ease:"power1.inOut",onUpdate:colUpd},tTw-0.2);
+camTo(tTw-0.4,3.4,{x:HOME.x+420,y:HOME.y-80,s:0.31,tilt:24,rot:-1.5},"power2.inOut");
+const t130=land("130-left",WD("k-5","hundred",2),"the number 130 is readable; one red box is left in the column");
+[1,3,5,2].forEach((i,k)=>tl.to(col[i].b,{opacity:0,scale:.6,duration:0.3,ease:"power1.in"},P("k-5|the American army")+0.1+0.5*k));
+slam("#n130",t130,0.3);
+slam("#l_rest", land("where-did-the-rest-go",P("k-5|So where"),"line WHERE DID THE REST GO?"),0.3);
+hide(["#n600","#n130","#l_rest"],P("k-6|One week after")-0.45,0.3);
+
+/* =====================================================================================
+   G. k-6  Biggerstaff's, 14 October: night
+   ===================================================================================== */
+const t6=P("k-6|One week after");
+col.forEach(u=>tl.to(u.b,{opacity:0,duration:0.3},t6-0.5)); tl.to(th2,{opacity:0,duration:0.4},t6-0.5);
+dateTo(land("date-14-october",t6,"date slip reads 14 OCTOBER 1780"),"14 OCTOBER 1780");
+const tBg=land("pin-biggerstaffs",WD("k-6","Biggerstaff's",1)-2*F,"the pin touches the map at Biggerstaff's");
+camTo(t6-0.4,tBg-0.2-(t6-0.4),{x:BIG[0]+470,y:BIG[1]+90,s:1.05,tilt:6,rot:0},"power2.inOut");
+tl.to("#night",{opacity:.8,duration:2.6,ease:"sine.inOut"},t6-0.2).to("#lamp",{opacity:.25,duration:2.6},t6-0.2);
+const pB=pin(BIG[0],BIG[1],"red",1.3); pinLand(pB,tBg);
+const cB=tag(BIG[0],BIG[1],"BIGGERSTAFF’S",40,-150,1.2);
+tl.fromTo(cB.c,{opacity:0},{opacity:1,duration:0.2},land("label-biggerstaffs",WD("k-6","Biggerstaff's",1)+2*F,"lettering BIGGERSTAFF'S readable")-0.2);
+// the victors and their prisoners at the farm
+const camp=[["b",-150,70],["b",-70,150],["b",110,130],["b",170,-30],["r",-40,40],["r",30,70],["r",70,10]].map(([sd,dx,dy])=>unit(sd,BIG[0]+dx,BIG[1]+dy));
+camp.forEach(u=>gsap.set(u.b,{filter:"brightness(2.1) saturate(1.5)"})); gsap.set(cB.c,{filter:"brightness(1.7)"});
+camp.forEach((u,i)=>drop(u,land(i?null:"victors-and-prisoners",P("k-6|the victors put")+0.12*i,"unit boxes at the farm: the victors (blue) round their prisoners (red)")));
+window.LAND=window.LAND.filter(c=>c.id);
+const torch=$("#torch"); const tTor=P("k-6|the victors put");
+tl.fromTo(torch,{opacity:0},{opacity:1,duration:1.2},tTor);
+const rows=$("#trows"); for(let i=0;i<32;i++){ rows.appendChild(document.createElement("s")); if(i%5===4) rows.lastChild.style.marginRight="16px"; }
+const nine=$("#tnine"); for(let i=0;i<9;i++) nine.appendChild(document.createElement("s"));
+const tTh=land("thirty-condemned",P("k-6|More than thirty"),"heading MORE THAN THIRTY CONDEMNED");
+window.PAPER.push(+tTh.toFixed(3));
+tl.fromTo("#tally",{opacity:0,y:40},{opacity:1,y:0,duration:0.14,ease:"power3.out"},tTh-0.14).to("#tally .h",{opacity:1,duration:0.1},tTh-0.1);
+tl.to("#trows s",{scaleY:1,duration:0.12,stagger:0.045,ease:"power2.out",transform:"rotate(4deg) scaleY(1)"},tTh+0.1);
+docIn("d511",tTh+0.3); mark("h30",land("mark-condemed-thirty",tTh+0.5,"marker starts on the diary line 'They condemed thirty' (done +0.7 s)"),0.7); hide("#d511",P("k-6|three at a time")-0.55,0.2);
+docIn("d340",P("k-6|three at a time")-0.05); mark("h3",land("mark-three-at-a-time",P("k-6|three at a time")+0.05,"marker starts on 'They were swung off three at a time' (done +0.5 s)"),0.5);
+const tNi=land("nine-hanged",P("k-6|Nine were hanged"),"heading NINE HANGED + the first three marks");
+tl.to("#tally .h2",{opacity:1,duration:0.2},tNi-0.2);
+const n9=[...nine.children];
+[[0,tNi],[3,land("three-at-a-time",P("k-6|three at a time"),"the second three marks")],[6,land("from-an-oak",P("k-6|from an oak"),"the last three marks")]].forEach(([i0,t])=>{ tl.to(n9.slice(i0,i0+3),{scaleY:1,duration:0.16,stagger:0.03,ease:"power3.in"},t-0.16); });
+tl.to(torch,{scale:1.25,duration:0.3},land("torchlight",P("k-6|by torchlight"),"the torch glow swells"));
+camTo(tBg,12,{s:1.2},"none");
+
+/* =====================================================================================
+   H. k-7  back to the overview: the teaser and the chapter card
+   ===================================================================================== */
+const t7=P("k-7|Everyone remembers");
+hide(["#tally",cB.c,"#d340"],t7-0.5,0.35); tl.to(torch,{opacity:0,duration:1.0},t7-0.6); camp.forEach(u=>tl.to(u.b,{opacity:0,duration:0.5},t7-0.5)); tl.to(pB.pin,{opacity:0,duration:0.5},t7-0.5);
+tl.to("#night",{opacity:.0,duration:2.4,ease:"sine.inOut"},t7-0.4).to("#lamp",{opacity:1,duration:2.4},t7-0.4); tl.to(th1,{opacity:0,duration:0.6},t7-0.4);
+camTo(t7-0.5,4.6,{x:HOME.x+850,y:HOME.y-150,s:0.40,tilt:20,rot:-1},"power2.inOut");
+const pKM=pin(KM[0],KM[1],"",1.6), cKM=tag(KM[0],KM[1],"KINGS MOUNTAIN",50,-130,-1.5); gsap.set(cKM.c,{fontSize:64,letterSpacing:10});
+const tK=land("pin-kings-mountain",WD("k-7","Kings",1)-2*F,"the brass pin touches the map at Kings Mountain");
+pinLand(pKM,tK); tl.fromTo(cKM.c,{opacity:0},{opacity:1,duration:0.2},land("label-kings-mountain",WD("k-7","Kings",1)+2*F,"lettering KINGS MOUNTAIN readable")-0.2);
+tl.to(".dslip",{autoAlpha:0,duration:0.3},t7+0.2);
+show("#endl", land("what-happened-next",WD("k-7","what",1),"line WHAT HAPPENED NEXT"),{d:0.3});
+show("#endl2", land("to-both-armies",P("k-7|to both armies"),"line TO BOTH ARMIES"),{d:0.3});
+camTo(t7+4.1,9.4,{x:HOME.x,y:HOME.y+80,s:0.26,tilt:27,rot:-2.5},"sine.inOut");
+hide(["#endl","#endl2",cKM.c],P("k-7|And it begins")-0.2,0.4); tl.to(pKM.pin,{opacity:0,duration:0.4},P("k-7|And it begins")-0.2);
+const tCh=land("chapter-fire-and-sword",P("k-7|fire and sword"),"chapter title FIRE AND SWORD has landed");
+tl.to("#dark",{opacity:.86,duration:2.3,ease:"sine.inOut"},P("k-7|And it begins")+0.1);
+tl.set("#ch",{opacity:1},P("k-7|with a threat")-0.3).to("#ch .k",{opacity:1,duration:0.4},land("chapter-one",P("k-7|with a threat"),"kicker CHAPTER ONE")-0.4).to("#ch .rule",{scaleX:1,duration:0.5,ease:"power2.out"},P("k-7|with a threat"));
+slam("#ch .t",tCh,0.38);
+tl.fromTo("#leak",{opacity:0,xPercent:-10},{opacity:.75,xPercent:8,duration:1.1,ease:"sine.inOut"},tCh-0.15).to("#leak",{opacity:0,xPercent:24,duration:1.0,ease:"sine.in"},tCh+0.95);
+tl.fromTo("#ch .t",{scale:1},{scale:1.045,duration:DUR-tCh-0.02,ease:"none",immediateRender:false},tCh+0.01);
+
+/* ---------- always: camera, screen-size anchors, grain and torch flicker as functions of time ---------- */
+const grain=$("#grain");
+function always(){ const t=tl.time(), f=Math.round(t*30); applyCam();
+    grain.style.transform=`translate(${(f*73)%256}px,${(f*151)%256}px)`;
+    const sx=960+(BIG[0]-cam.x)*cam.s, sy=540+(BIG[1]-cam.y)*cam.s, fl=1+0.07*Math.sin(t*23.1)+0.05*Math.sin(t*41.7+1.3);
+    torch.style.left=sx+"px"; torch.style.top=sy+"px"; torch.style.filter=`brightness(${fl})`; }
+tl.to({},{duration:DUR},0); tl.eventCallback("onUpdate",always); always();
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
+})();
+</script>
+</body>
+</html>

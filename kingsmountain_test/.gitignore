@@ -50,3 +50,11 @@
 !/build/
 /build/*
 !/build/sheets/
+!/v5/
+/v5/*
+!/v5/src/
+!/v5/build_v5.py
+!/v5/dump_land.cjs
+!/v5/land.json
+!/v5/hyperframes.json
+!/units.json
