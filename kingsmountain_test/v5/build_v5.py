@@ -28,6 +28,20 @@ if os.environ.get("V8"):   # V8: ONE set of furniture with the kit's 3D desk: it
 .carve{font-size:78px}
 """
 s = s.replace("__DATEHTML__", DATEHTML)
+PLATE = "null"
+if os.environ.get("V8"):   # the 3D desk plate (rendered outside the repo) + the homography from its four flat print corners
+    import numpy as np; from PIL import Image
+    PW = os.environ.get("PLATE_PREFIX", "/home/user/kits/first-light/work_kingsmountain/plates/km_whole")
+    if os.path.exists(PW + ".png"):
+        Image.MAX_IMAGE_PIXELS = None; im = Image.open(PW + ".png").convert("RGB"); im.save(os.path.join(R, "assets", "plate_km.jpg"), quality=93)
+        CO = json.load(open(PW + ".corners.json")); dst = CO["print_corners_flat"]; src = [(0, 0), (5760, 0), (5760, 3240), (0, 3240)]
+        Am, bm = [], []
+        for (x, y), (u, v) in zip(src, dst): Am += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]; bm += [u, v]
+        h = list(np.linalg.solve(np.array(Am, float), np.array(bm, float))) + [1.0]
+        mp = lambda x, y: ((h[0] * x + h[1] * y + h[2]) / (h[6] * x + h[7] * y + 1), (h[3] * x + h[4] * y + h[5]) / (h[6] * x + h[7] * y + 1))
+        a0, a1 = mp(2880, 1620), mp(2881, 1620); hs = ((a1[0] - a0[0]) ** 2 + (a1[1] - a0[1]) ** 2) ** 0.5     # plate px per sheet px at the centre
+        PLATE = json.dumps(dict(src="assets/plate_km.jpg", W=im.width, Hh=im.height, H=h, hs=hs)); print("plate mode:", im.size, "hs %.4f" % hs)
+s = s.replace("__PLATE__", PLATE)
 s = s.replace("__UK__", str(round(1.15 * U["scale"], 3)))
 s = s.replace("__PLACES__", json.dumps(json.load(open(os.path.join(R, "places.json")))))
 s = s.replace("__V3CSS__", css).replace("__WT__", json.dumps(wt)).replace("__CUES__", json.dumps(C)).replace("__DUR__", "121.5")
