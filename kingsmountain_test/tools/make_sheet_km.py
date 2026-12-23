@@ -23,16 +23,28 @@ def ford(ang):     # stepping stones across the river on a worn bank patch
     d.ellipse((35, 55, 115, 95), fill=(150, 128, 92, 150))
     for k in range(-2, 3): d.ellipse((75 + k * 17 - 6, 75 - 6, 75 + k * 17 + 6, 75 + 6), fill=(226, 214, 180, 255), outline=(52, 42, 28, 255), width=2)
     return soft(im.filter(ImageFilter.GaussianBlur(0.6)), 1).rotate(ang, resample=Image.BICUBIC)
-def label(text, cx, cy, size=46, arc=8, rot=-4):
-    im, (ax, ay) = render_label(text, size=size, ppu=2.0, font="garamond", tracking=0.5, arc=arc, rotate=rot); plate.alpha_composite(im, (int(cx - ax), int(cy - ay)))
-big = town.resize((int(town.width * 1.25), int(town.height * 1.25)), Image.LANCZOS)
-PL = [  # name, plate px (2 x kit map px), symbol, label offset
-    ("Gilbert Town", (1942, 1142), "town", (0, 215)), ("Charlotte", (5144, 1774), "town", (0, 215)),
-    ("The Cowpens", (2304, 2096), "home", (0, 130)), (None, (2280, 1018), "home", None),
-    ("Cherokee Ford", (3060, 2322), "ford", (40, 130)), ("Alexander's Ford", (1638, 1514), "ford", (0, 130))]
-for name, (x, y), kind, off in PL:
-    paste(big if kind == "town" else homestead() if kind == "home" else ford(35 if name.startswith("Ch") else -20), x, y)
-    if name: label(name, x + off[0], y + off[1], size=46 if kind == "town" else 36)
+# The places are separate sprites (v5/assets/pl_*.png + places.json) laid on the sheet by the composition, so they can be drawn LARGE on the
+# wide view and ease down as the camera comes close (the first proof baked them in and they vanished at phone size).
+import json, numpy as np
+A = f"{R}/kingsmountain_test/v5/assets"
+def carved(text, size):   # cream lettering with a dark carved edge, tighter tracking: readable on the green at phone size
+    im, (ax, ay) = render_label(text, size=size, ppu=2.0, font="garamond", tracking=0.22, arc=6, rotate=-3, colour=(246, 238, 204))
+    pad = 14; big_ = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0)); big_.alpha_composite(im, (pad, pad))
+    edge = big_.getchannel("A").filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(2.2)).point(lambda v: min(255, int(v * 1.5)))
+    out = Image.new("RGBA", big_.size, (24, 22, 10, 0)); out.putalpha(edge); out.alpha_composite(big_); return out, (ax + pad, ay + pad)
+town.resize((town.width * 2, town.height * 2), Image.LANCZOS).save(f"{A}/pl_town.png")
+homestead().resize((300, 240), Image.LANCZOS).save(f"{A}/pl_home.png")
+for k, ang in (("a", 35), ("b", -20)): ford(ang).resize((300, 300), Image.LANCZOS).save(f"{A}/pl_ford_{k}.png")
+PL = [  # key, name, plate px (2 x kit map px), symbol file, symbol width on the plate (wide view), label size
+    ("gilbert", "Gilbert Town", (1942, 1142), "pl_town.png", 520, 92), ("charlotte", "Charlotte", (5144, 1774), "pl_town.png", 520, 92),
+    ("cowpens", "The Cowpens", (2304, 2096), "pl_home.png", 250, 64), ("biggerstaffs", None, (2280, 1018), "pl_home.png", 250, 0),
+    ("cherokee", "Cherokee Ford", (3060, 2322), "pl_ford_a.png", 230, 64), ("alexanders", "Alexander's Ford", (1638, 1514), "pl_ford_b.png", 230, 64)]
+out = []
+for key, name, (x, y), sym, w, ls in PL:
+    e = dict(key=key, x=x, y=y, sym=sym, w=w, above=key in ("gilbert", "charlotte"))   # the two town names sit above their towns, clear of the fords and the name slip
+    if name: im, (ax, ay) = carved(name, ls); im.save(f"{A}/lb_{key}.png"); e.update(label=f"lb_{key}.png", lw=im.width, lh=im.height, ax=ax, ay=ay)
+    out.append(e)
+json.dump(out, open(f"{R}/kingsmountain_test/v5/places.json", "w"), indent=1)
 # map furniture, in cream ink
 ink = (236, 226, 190, 205); fx = Image.new("RGBA", plate.size, (0, 0, 0, 0)); d = ImageDraw.Draw(fx)
 cx, cy, r = 5330, 430, 210

@@ -1,0 +1,75 @@
+[
+ {
+  "key": "gilbert",
+  "x": 1942,
+  "y": 1142,
+  "sym": "pl_town.png",
+  "w": 520,
+  "above": true,
+  "label": "lb_gilbert.png",
+  "lw": 1497,
+  "lh": 232,
+  "ax": 750.8333333333334,
+  "ay": 156.0
+ },
+ {
+  "key": "charlotte",
+  "x": 5144,
+  "y": 1774,
+  "sym": "pl_town.png",
+  "w": 520,
+  "above": true,
+  "label": "lb_charlotte.png",
+  "lw": 1069,
+  "lh": 209,
+  "ax": 537.8333333333334,
+  "ay": 150.16666666666663
+ },
+ {
+  "key": "cowpens",
+  "x": 2304,
+  "y": 2096,
+  "sym": "pl_home.png",
+  "w": 250,
+  "above": false,
+  "label": "lb_cowpens.png",
+  "lw": 1035,
+  "lh": 158,
+  "ax": 521.0,
+  "ay": 98.16666666666669
+ },
+ {
+  "key": "biggerstaffs",
+  "x": 2280,
+  "y": 1018,
+  "sym": "pl_home.png",
+  "w": 250,
+  "above": false
+ },
+ {
+  "key": "cherokee",
+  "x": 3060,
+  "y": 2322,
+  "sym": "pl_ford_a.png",
+  "w": 230,
+  "above": false,
+  "label": "lb_cherokee.png",
+  "lw": 1137,
+  "lh": 186,
+  "ax": 568.8333333333334,
+  "ay": 122.83333333333331
+ },
+ {
+  "key": "alexanders",
+  "x": 1638,
+  "y": 1514,
+  "sym": "pl_ford_b.png",
+  "w": 230,
+  "above": false,
+  "label": "lb_alexanders.png",
+  "lw": 1325,
+  "lh": 198,
+  "ax": 662.6666666666666,
+  "ay": 125.16666666666669
+ }
+]

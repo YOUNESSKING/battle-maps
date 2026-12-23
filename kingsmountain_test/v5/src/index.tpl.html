@@ -81,7 +81,7 @@ const HOME={x:2880,y:1700,s:0.285,tilt:25,rot:-2};            // the whole sheet
 const cam={x:2880,y:1560,s:0.243,tilt:27,rot:-2.5};
 const world=$("#world"), tilt=$("#tilt"), FX=[];
 function applyCam(){ world.style.transform=`translate(${960-cam.x*cam.s}px,${540-cam.y*cam.s}px) scale(${cam.s})`; tilt.style.transform=`rotateX(${cam.tilt}deg) rotateZ(${cam.rot}deg)`;
-  for(const f of FX) f.el.style.transform=`translate(${f.p.x}px,${f.p.y}px) scale(${f.k/cam.s})`; }
+  for(const f of FX) f.el.style.transform=`translate(${f.p.x}px,${f.p.y}px) scale(${f.pl?Math.max(0.42,Math.min(1.15,Math.pow(0.30/cam.s,0.7))):f.k/cam.s})`; }
 const camTo=(t,d,v,ease)=>tl.to(cam,{...v,duration:d,ease:ease||"power2.inOut"},t);
 gsap.set(".line",{xPercent:-50});
 const KM=[3574,2080], BIG=[2280,1018], GILB=[1942,1142], COW=[2304,2096];
@@ -105,12 +105,18 @@ let dateCur=null; function dateTo(t,day,quick){ const d=el("div","slip dslip",$(
   if(quick) tl.set(d,{opacity:1},t); else tl.fromTo(d,{rotationX:-88,opacity:0},{rotationX:0,opacity:1,duration:0.16,ease:"back.out(2)"},t-0.16); dateCur=d; return d; }
 function bez(p0,p1,p2,p3,u){ u=Math.max(0,Math.min(1,u)); const a=1-u; return [a*a*a*p0[0]+3*a*a*u*p1[0]+3*a*u*u*p2[0]+u*u*u*p3[0], a*a*a*p0[1]+3*a*a*u*p1[1]+3*a*u*u*p2[1]+u*u*u*p3[1]]; }
 
+/* ---------- the places on the sheet: painted towns, smaller marks for what was not a town, carved names. Large on the wide view,
+   easing down as the camera comes close (tools/make_sheet_km.py -> places.json; FACT_NOTES rows 20-25) ---------- */
+for(const p of __PLACES__){ const f=fx(p.x,p.y); f.pl=true; const im=el("img","",f.el); im.src="assets/"+p.sym; const h=p.sym==="pl_town.png"?p.w*458/492:p.sym==="pl_home.png"?p.w*0.8:p.w;
+  im.style.cssText=`position:absolute;width:${p.w}px;left:${-p.w/2}px;top:${-h/2}px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))`;
+  if(p.label){ const lb=el("img","",f.el); lb.src="assets/"+p.label; lb.style.cssText=`position:absolute;left:${-p.ax}px;top:${p.above?-h/2-p.lh+10:h/2-6}px`; } }
+
 /* =====================================================================================
    A. 0 - 9.5  HOME: our overview of the Carolina border country. Units on screen from the first frame.
    ===================================================================================== */
 const uKM=unit("r",KM[0],KM[1]); gsap.set(uKM.b,{opacity:1});                      // the Loyalist force on the ridge
-const uW=unit("b",COW[0]-520,COW[1]-150); gsap.set(uW.b,{opacity:1});              // the riflemen riding in from the west
-tl.to(uW.p,{x:COW[0]+250,y:COW[1]+10,duration:9.6,ease:"none"},0);
+const uW=unit("b",COW[0]-450,COW[1]-100); gsap.set(uW.b,{opacity:1});              // the riflemen riding in from the west
+tl.to(uW.p,{x:COW[0]+260,y:COW[1]-200,duration:9.6,ease:"none"},0);
 camTo(0,8.4,{x:HOME.x+120,y:HOME.y+60,s:0.33,tilt:22,rot:-1},"sine.inOut");
 slam("#t1780", land("year-1780",P("k-1|In seventeen eighty"),"the raised year 1780 has landed"), 0.5);
 slam("#tcar",  land("the-carolinas",P("k-1|in the Carolinas"),"THE CAROLINAS has landed under the year"), 0.4);
@@ -177,7 +183,7 @@ const t6=P("k-6|One week after");
 col.forEach(u=>tl.to(u.b,{opacity:0,duration:0.3},t6-0.5)); tl.to(th2,{opacity:0,duration:0.4},t6-0.5);
 dateTo(land("date-14-october",t6,"date slip reads 14 OCTOBER 1780"),"14 OCTOBER 1780");
 const tBg=land("pin-biggerstaffs",WD("k-6","Biggerstaff's",1)-2*F,"the pin touches the map at Biggerstaff's");
-camTo(t6-0.4,tBg-0.2-(t6-0.4),{x:BIG[0]+800,y:BIG[1]-150,s:1.05,tilt:6,rot:0},"power2.inOut");
+camTo(t6-0.4,tBg-0.2-(t6-0.4),{x:BIG[0]+620,y:BIG[1]-150,s:1.05,tilt:6,rot:0},"power2.inOut");
 tl.to("#night",{opacity:.8,duration:2.6,ease:"sine.inOut"},t6-0.2).to("#lamp",{opacity:.25,duration:2.6},t6-0.2);
 const pB=pin(BIG[0],BIG[1],"red",1.3); pinLand(pB,tBg);
 const cB=tag(BIG[0],BIG[1],"BIGGERSTAFF’S",30,-200,1.2);
