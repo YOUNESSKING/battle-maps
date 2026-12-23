@@ -9,3 +9,10 @@ ia_draper1881_p510_allaire_diary.jpg | Lyman C. Draper, King's Mountain and Its 
 ia_draper1881_p511_allaire_diary.jpg | the same book, p. 511: "They condemed thirty—in the evening they began to execute ..." (14-23 Oct 1780) | as above | https://archive.org/details/kingsmountainits00drap (leaf 543) | published 1881 [public domain by age]
 ia_draper1881_p340_names.jpg | the same book, p. 340: the names of the nine hanged at Bickerstaff's, "swung off three at a time" | as above | https://archive.org/details/kingsmountainits00drap (leaf 366) | published 1881 [public domain by age]
 ia_draper1881_monument_engraving.jpg | the same book, plate "The New Monument, King's Mountain" (the 1880 centennial monument; LATER material, engraving of 1881) | as above | https://archive.org/details/kingsmountainits00drap (leaf 11) | published 1881 [public domain by age]
+
+## V7: the commander's portrait banner
+
+| File | What | Maker / date | Rights | Source | Used |
+|---|---|---|---|---|---|
+| `ferguson_miniature_250.jpg` -> `assets/media/ferguson_head.png` | Patrick Ferguson as captain of the light infantry company, 70th Foot: portrait miniature | anonymous, c. 1774-77 (private collection) | public domain by age (an 18th-century work; a plain photograph of a flat artwork). Small web copy, 250 x 290 px | The Queen's Royal Surreys regimental site, "Major Patrick Ferguson 1744-80" (queensroyalsurreys.org.uk/personalities/ferguson); the same miniature is reproduced by ushistory.org (Brandywine) with the caption "Anonymous miniature of Patrick Ferguson, c. 1774-77" | V7 banner, head and shoulders, sepia |
+| `assets/media/campbell_noface.png` | plain cloth in the Patriot side's colour | ours | ours | made by tools (no likeness of William Campbell exists) | V7 banner |

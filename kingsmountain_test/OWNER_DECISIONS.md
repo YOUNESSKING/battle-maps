@@ -112,3 +112,11 @@ The owner's words, verbatim: "I do like it, but you have to put a symbol on the 
 - Corners: on the sheet a compass rose and a 10-mile scale bar; on the desk the real 1881 printed pages that are read later (Draper p.340, p.510, p.511), a candle in a brass dish and brass dividers, all drawn by us. No cartouche "THE CAROLINAS 1780": those words land as the raised lettering on the narrator's words.
 - Also fixed in the desk parts: the two texts that were about 4 frames early; the diary pages are 20 % larger with whole lines.
 - Proof sheet: `build/sheets/v6_proof.jpg`.
+
+## 26. V7: the commanders' portraits on a pole (owner, 2026-12-23, on V6, relayed by the parent session)
+
+The owner's words, verbatim: "I mean, you should keep the portrait on a pole too of the commanders."
+
+- The kit's banner on a pole (STYLE_LOCK 2f) replaces the name tags in the battle: Ferguson on his name (47.0 s), riding with his box and falling on "shot from the saddle"; Campbell on his name (72.3 s). Banner size 1.7x the kit's, one setting (`units.json` banner_scale), so the face reads on a phone.
+- Ferguson = his authentic miniature (FACT_NOTES 26, SOURCES.md). Campbell = name + his side's colour, NO face: no likeness of him exists (FACT_NOTES 27). No invented face anywhere.
+- Neither man is named in the desk parts of this script (paragraphs 1, 5, 6, 7), so there is no banner on the desk sheet in this test. Proof sheet: `build/sheets/v7_proof.jpg`.
