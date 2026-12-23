@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""THE V9 LOCK GATE (STYLE_LOCK 2i; recipe research/look_lock_v9/LOCK.md).
+
+    python3 tools/check_v9_lock.py FILM.mp4 [--manifest M.json]     # the finished film
+    python3 tools/check_v9_lock.py M.json --plan                    # before assembly: the manifest and the effects stem only
+
+Prints exactly "V9 LOCK OK" as its last line (exit 0) when the film follows the lock; otherwise every failure and "V9 LOCK BROKEN" (exit 1).
+The manifest is written by tools/first_light/opening_v9/opening_v9.py manifest SPEC.json; by default it is looked for beside the film as
+<film>.v9lock.json, then as v9_lock_manifest.json in the film's folder and the folder above it.
+
+What it checks, and which V8 flaw each would have caught:
+ A  SOUND ON THE OPENING (V8: voice and music only). The cue list of the first 20 s holds a bed under the globe, a hit on every title
+    landing, a rise into the dive, wind inside every dive and a landing after it; no synthesized source; the effects stem has energy at
+    every cue; and the finished film's audio really carries the stem (correlation at every cue).
+ B  GLOBE TO MAP IS THE DIVE (V8: a bloom to white). The manifest makes that join with the dive block; no join between a kit shot and our
+    own shot is a dissolve, a fade or a cut between two framings (V8: a dissolve between two desk framings); and the frames of every
+    join, and of the whole opening, hold no near-white frame (a flat bright frame: mean luma >= 175 with spread <= 25, or mean >= 200).
+ C  ON THE WORD. Every opening cue lands inside its spoken words (not before the first one, less one frame), and the picture changes there.
+ D  NO PLACE NAME CUT BY THE FRAME EDGE in the desk shot (V8: "Charlotte"): every name printed on the sheet is either wholly inside the
+    frame or wholly outside it, on the first and the last frame of the desk shot (from the shot's own sheet mesh, --dump-uv).
+ E  LOUDNESS -14 LUFS +/- 1 (finished film).
+"""
+import sys, os, json, re, subprocess
+import numpy as np
+
+SR = 48000; FAILS = []; NOTES = []; NOTE_OF = {}
+def fail(code, msg): FAILS.append("%s  %s" % (code, msg))
+def note(msg, group): NOTES.append(msg); NOTE_OF[msg] = group      # a group's "ok" line is shown only if that group has no failure
+
+def audio(path, t0=0.0, dur=None):
+    cmd = ["ffmpeg", "-v", "error", "-ss", str(t0)] + (["-t", str(dur)] if dur else []) + ["-i", path, "-vn", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"]
+    return np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32)
+def luma_frames(path, t0, t1, fps):
+    """mean and spread of the luma of every frame in [t0, t1), at 320x180"""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", "%.4f" % max(0, t0), "-t", "%.4f" % (t1 - max(0, t0)), "-i", path, "-vf", "scale=320:180,format=gray", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    a = np.frombuffer(r, np.uint8); n = len(a) // (320 * 180); a = a[: n * 320 * 180].reshape(n, -1).astype(np.float32)
+    return a, a.mean(1), a.std(1)
+def near_white(mean, std): return (mean >= 175 and std <= 25) or mean >= 200
+
+def check_sound(m, base, film):
+    S = m.get("sfx") or {}; cues = [c for c in S.get("cues", []) if c["t"] < 20.0]; joins = m.get("joins", [])
+    if not cues: fail("A1", "SILENT OPENING: the film has no sound-effect cue list for its first 20 s (voice and music only)"); return
+    kinds = lambda k: [c for c in cues if c["kind"] == k]
+    if not any(c["t"] <= 0.5 and c.get("to", 0) >= m["title_landings"][-1] for c in kinds("bed")): fail("A2", "no low bed under the globe (from the first frame past the last title landing)")
+    for t in m["title_landings"]:
+        if not any(abs(c["t"] - t) <= 0.05 for c in kinds("hit")): fail("A3", "no hit on the title landing at %.2f s" % t)
+    dives = [j for j in joins if j["type"] == "dive" and j["from"] < 20.0]
+    for j in dives:
+        if not any(j["from"] <= c["t"] <= j["to"] for c in kinds("wind")): fail("A4", "no wind inside the dive %.2f-%.2f s (%s)" % (j["from"], j["to"], j["name"]))
+        if not any(j["from"] <= c["t"] <= j["to"] + 0.3 for c in kinds("landing")): fail("A5", "no landing sound at the end of the dive %.2f-%.2f s (%s)" % (j["from"], j["to"], j["name"]))
+    if dives and not any(dives[0]["from"] - 1.0 <= c["t"] <= dives[0]["to"] for c in kinds("rise")): fail("A6", "no rise into the globe-to-map dive")
+    for c in cues:
+        src = (c.get("source") or "").lower()
+        if not src or src.startswith(("synth", "ref:")) or (c.get("file") or "").startswith("ref:"): fail("A7", "cue %s at %.2f s has no recorded source (synthesized sounds are not allowed): %r" % (c["kind"], c["t"], c.get("source")))
+    stem_path = os.path.join(base, S.get("stem", ""))
+    if not S.get("stem") or not os.path.exists(stem_path): fail("A8", "the effects stem of the opening is missing (%s)" % S.get("stem")); return
+    stem = audio(stem_path); weak = []; absent = []
+    win = lambda a, t, c: a[max(0, int((t - 0.15) * SR)): int((t + (0.6 if c["kind"] != "landing" else 0.25)) * SR)]
+    mix = audio(film, 0, 21.0) if film else None
+    for c in cues:
+        t = c["t"] + (1.0 if c["kind"] == "bed" else 0.0); s = win(stem, t, c)
+        db = 20 * np.log10(np.sqrt((s ** 2).mean()) + 1e-9) if len(s) else -120
+        if db < (-52 if c["kind"] == "bed" else -42): weak.append("%s %.2f s (%.0f dB)" % (c["kind"], c["t"], db))
+        if mix is not None and c["kind"] != "bed" and len(s):
+            best = 0.0
+            for lag in range(-int(0.03 * SR), int(0.03 * SR) + 1, 48):
+                i0 = max(0, int((t - 0.15) * SR)) + lag; x = mix[max(0, i0): max(0, i0) + len(s)]
+                if len(x) == len(s): best = max(best, float(np.dot(x, s) / (np.linalg.norm(x) * np.linalg.norm(s) + 1e-9)))
+            if best < 0.12: absent.append("%s %.2f s (corr %.2f)" % (c["kind"], c["t"], best))
+    if weak: fail("A9", "the effects stem is silent at: " + ", ".join(weak))
+    if absent: fail("A10", "the film's audio does not carry these effects (stem not in the mix, or buried): " + ", ".join(absent))
+    note("sound: %d cues in the first 20 s (%s); stem has energy at every cue%s" % (len(cues), ", ".join("%s x%d" % (k, len(kinds(k))) for k in ("bed", "hit", "rise", "wind", "landing")), "; all found in the film's audio" if film and not absent else ""), "A")
+
+def check_joins(m, film):
+    joins = m.get("joins", []); fps = m["fps"]
+    g = [j for j in joins if j["from"] >= m["title_landings"][-1] - 0.5 and j["from"] < 20.0]
+    first = min(joins, key=lambda j: j["from"]) if joins else None
+    if not first or first["type"] != "dive" or not str(first.get("block", "")).startswith("opening_v9.dive"):
+        fail("B1", "GLOBE TO MAP IS NOT THE DIVE: the first join is %r made with %r (must be type 'dive', block opening_v9.dive1)" % ((first or {}).get("type"), (first or {}).get("block")))
+    for j in joins:
+        if j["type"] not in ("dive", "move", "rise", "push"): fail("B2", "join '%s' at %.2f s is a %s: every join between a kit shot and our own shot must be a move (dive, move, rise or push), not a %s" % (j["name"], j["from"], j["type"], j["type"]))
+    if not film: return
+    spans = [(0.0, 20.0, "the opening")] + [(j["from"] - 0.3, j["to"] + 0.3, "join '%s'" % j["name"]) for j in joins if j["from"] >= 20.0]
+    for t0, t1, name in spans:
+        _, mean, std = luma_frames(film, t0, t1, fps); bad = [i for i in range(len(mean)) if near_white(mean[i], std[i])]
+        if bad:
+            runs = []; s = bad[0]; p = bad[0]
+            for i in bad[1:] + [None]:
+                if i is None or i != p + 1: runs.append((s, p)); s = i
+                p = i
+            fail("B3", "WHITE FLASH in %s: %d near-white frames at %s" % (name, len(bad), ", ".join("%.2f-%.2f s" % (max(0, t0) + a / fps, max(0, t0) + (b + 1) / fps) for a, b in runs)))
+    note("joins: %s; no near-white frame in the opening or in any join" % ", ".join("%s %.2f s" % (j["type"], j["from"]) for j in joins), "B")
+
+def check_words(m, film):
+    fps = m["fps"]; cues = m.get("opening_cues", [])
+    if len(cues) < len(m["title_landings"]) + 1: fail("C1", "the opening cue list is incomplete (%d cues; every title word and the first landing on the map are needed)" % len(cues))
+    for c in cues:
+        if c["t"] < c["word_start"] - 1.0 / fps - 1e-6: fail("C2", "'%s' lands %.0f frames BEFORE its words \"%s\" (%.2f s; the words start %.2f s)" % (c["id"], (c["word_start"] - c["t"]) * fps, c["words"], c["t"], c["word_start"]))
+        elif c["t"] > c["word_end"]: fail("C2", "'%s' lands after its words \"%s\" are over (%.2f s; they end %.2f s)" % (c["id"], c["words"], c["t"], c["word_end"]))
+        if abs(c["frame"] - int(np.floor(round(c["t"] * fps, 6)))) > 1: fail("C3", "'%s': frame %d is not the frame of %.2f s" % (c["id"], c["frame"], c["t"]))
+        if film:
+            a, _, _ = luma_frames(film, (c["frame"] - 6) / fps, (c["frame"] + 5) / fps, fps)
+            if len(a) >= 10 and float(np.abs(a[-1] - a[0]).mean()) < 0.25: fail("C4", "'%s': nothing changes in the picture around frame %d" % (c["id"], c["frame"]))
+    note("on the word: %d opening cues, each inside its spoken words" % len(cues), "C")
+
+def check_names(m, base):
+    D = m.get("desk_shot")
+    if not D: fail("D1", "the manifest has no desk shot (the home view is our map on the kit's 3D desk)"); return
+    p = os.path.join(base, D["uv_dump"])
+    if not os.path.exists(p): fail("D2", "cannot check the printed names: the desk shot's sheet dump is missing (%s; km_shot.py --check --dump-uv)" % D["uv_dump"]); return
+    import cv2
+    dump = json.load(open(p)); cw, ch = D["print_canvas"]; ox, oy = D["print_offset"]; W, H = D.get("size", [1920, 1080]); cut = []
+    for key in sorted(dump, key=int):
+        P = np.float32(dump[key]); Hm, _ = cv2.findHomography(np.float32([[u * cw + ox, (1 - v) * ch + oy] for u, v, _, _ in P]), P[:, 2:4], cv2.RANSAC, 2.0)
+        for nm in D["printed_names"]:
+            x0, y0, x1, y1 = nm["box"]; q = cv2.perspectiveTransform(np.float32([[[x0, y0], [x1, y0], [x1, y1], [x0, y1]]]), Hm)[0]
+            inside = [(0 <= x <= W and 0 <= y <= H) for x, y in q]
+            if any(inside) and not all(inside): cut.append("\"%s\" on desk-shot frame %s" % (nm["name"], key))
+            elif not any(inside) and (q[:, 0].min() < W and q[:, 0].max() > 0 and q[:, 1].min() < H and q[:, 1].max() > 0): cut.append("\"%s\" on desk-shot frame %s" % (nm["name"], key))
+    if cut: fail("D3", "PLACE NAME CUT BY THE FRAME EDGE in the desk shot: " + "; ".join(cut))
+    else: note("desk shot: %d printed names, none cut by the frame edge on its first or last frame" % len(D["printed_names"]), "D")
+
+def check_loudness(film):
+    r = subprocess.run(["ffmpeg", "-nostats", "-i", film, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
+    if abs(I + 14.0) > 1.0: fail("E1", "loudness %.1f LUFS (must be -14 +/- 1)" % I)
+    else: note("loudness %.1f LUFS" % I, "E")
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]; plan = "--plan" in sys.argv
+    if len(args) < 1: sys.exit(__doc__)
+    target = args[0]; mpath = None
+    if "--manifest" in sys.argv: mpath = sys.argv[sys.argv.index("--manifest") + 1]; args = [a for a in args if a != mpath]; target = args[0]
+    if target.endswith(".json"): mpath, film = target, None
+    else:
+        film = target; d = os.path.dirname(os.path.abspath(film))
+        for c in ([mpath] if mpath else []) + [os.path.splitext(film)[0] + ".v9lock.json", os.path.join(d, "v9_lock_manifest.json"), os.path.join(d, "..", "v9_lock_manifest.json")]:
+            if c and os.path.exists(c): mpath = c; break
+        else: mpath = None
+    print("V9 LOCK CHECK  film: %s  manifest: %s%s" % (film or "(plan only)", mpath or "NONE", "  [plan]" if plan else ""))
+    if not mpath or not os.path.exists(mpath):
+        fail("M0", "no V9 lock manifest for this film: it was not built with tools/first_light/opening_v9 (the opening block writes it)")
+    else:
+        m = json.load(open(mpath)); base = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(mpath)), m.get("root_from_manifest", ".")))
+        if film is None and not plan:
+            film = os.path.join(base, m["film"])
+            if not os.path.exists(film): fail("M1", "the film %s does not exist (use --plan to check the manifest and the stem before assembly)" % m["film"]); film = None
+        if film is not None and not os.path.exists(film): fail("M1", "no such film: " + film); film = None
+        check_sound(m, base, film); check_joins(m, film); check_words(m, film); check_names(m, base)
+        if film: check_loudness(film)
+    bad = {f.split()[0][0] for f in FAILS}
+    for n in NOTES:
+        if NOTE_OF[n] not in bad: print("  ok    " + n)
+    if FAILS:
+        for f in FAILS: print("  FAIL  " + f)
+        print("V9 LOCK BROKEN (%d)" % len(FAILS)); sys.exit(1)
+    if plan: print("  (plan only: run again on the finished film)")
+    print("V9 LOCK OK")
+
+if __name__ == "__main__": main()

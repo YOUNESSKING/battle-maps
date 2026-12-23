@@ -1,0 +1,186 @@
+{
+ "lock": "V9 (STYLE_LOCK 2i)",
+ "film": "build/KingsMountain_V9_kit.mp4",
+ "fps": 30,
+ "root": "../../../kingsmountain_test",
+ "title_landings": [
+  1.02,
+  2.28,
+  5.24
+ ],
+ "joins": [
+  {
+   "name": "globe to map",
+   "from": 5.5,
+   "to": 7.2,
+   "type": "dive",
+   "block": "opening_v9.dive1"
+  },
+  {
+   "name": "our sheet view to the kit desk shot",
+   "from": 9.4667,
+   "to": 10.5,
+   "type": "move",
+   "block": "opening_v9.move"
+  },
+  {
+   "name": "desk to battle",
+   "from": 17.0,
+   "to": 19.3,
+   "type": "dive",
+   "block": "opening_v9.dive2"
+  },
+  {
+   "name": "battle back to the desk",
+   "from": 77.3,
+   "to": 77.97,
+   "type": "rise",
+   "block": "V1 dive reversed 3x, dissolving into the desk composition"
+  }
+ ],
+ "opening_cues": [
+  {
+   "id": "title-1780",
+   "t": 1.02,
+   "frame": 30,
+   "words": "In seventeen eighty",
+   "word_start": 1.02,
+   "word_end": 2.02
+  },
+  {
+   "id": "title-the-carolinas",
+   "t": 2.28,
+   "frame": 68,
+   "words": "in the Carolinas",
+   "word_start": 2.28,
+   "word_end": 3.26
+  },
+  {
+   "id": "title-the-american-south",
+   "t": 5.24,
+   "frame": 157,
+   "words": "the American South",
+   "word_start": 5.24,
+   "word_end": 6.39
+  },
+  {
+   "id": "card-for-the-king",
+   "t": 8.04,
+   "frame": 241,
+   "words": "Americans who would fight for the King",
+   "word_start": 8.04,
+   "word_end": 9.93
+  },
+  {
+   "id": "pin-kings-mountain",
+   "t": 15.8,
+   "frame": 474,
+   "words": "Kings Mountain",
+   "word_start": 15.8,
+   "word_end": 16.62
+  }
+ ],
+ "word_times": "audio/word_times.json",
+ "sfx": {
+  "stem": "build/v9_fx_stem.wav",
+  "cues": [
+   {
+    "kind": "bed",
+    "t": 0.0,
+    "file": "ES_Ambience, Scifi, Space, Dark, Airy Tone, Drone - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -27,
+    "to": 7.2
+   },
+   {
+    "kind": "hit",
+    "t": 1.02,
+    "file": "ES_Designed, Boom, Cinematic Hit, Low Boom - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -11
+   },
+   {
+    "kind": "hit",
+    "t": 2.28,
+    "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -15
+   },
+   {
+    "kind": "hit",
+    "t": 5.24,
+    "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -14
+   },
+   {
+    "kind": "rise",
+    "t": 6.3,
+    "file": "ES_Designed, Riser, Transition, Whoosh, Fast, Short 02 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -15
+   },
+   {
+    "kind": "wind",
+    "t": 6.45,
+    "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -13
+   },
+   {
+    "kind": "landing",
+    "t": 6.95,
+    "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -17
+   },
+   {
+    "kind": "wind",
+    "t": 18.3,
+    "file": "ES_Swooshes, Whoosh, Wind, Crisp, Cinematic 03 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -13
+   },
+   {
+    "kind": "landing",
+    "t": 19.3,
+    "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -17
+   }
+  ]
+ },
+ "desk_shot": {
+  "from": 10.5,
+  "to": 17.0,
+  "uv_dump": "build/v9_atlas_uv.json",
+  "print_canvas": [
+   6000,
+   4500
+  ],
+  "print_offset": [
+   514,
+   55
+  ],
+  "printed_names": [
+   {
+    "name": "Gilbert Town",
+    "box": [
+     1223,
+     710,
+     2656,
+     878
+    ]
+   },
+   {
+    "name": "Cherokee Ford",
+    "box": [
+     2523,
+     2538,
+     3595,
+     2660
+    ]
+   }
+  ]
+ }
+}

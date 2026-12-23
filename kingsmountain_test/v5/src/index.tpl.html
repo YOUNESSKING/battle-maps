@@ -139,7 +139,7 @@ slam("#tcar",  land("the-carolinas",P("k-1|in the Carolinas"),"THE CAROLINAS has
 tl.to(["#t1780","#tcar"],{y:-120,scale:0.86,opacity:0,duration:0.7,ease:"power2.in"},P("k-1|Britain was close")+0.9);
 dateTo(P("k-1|Britain was close")+1.7,"");
 show("#l_south", land("the-american-south",WD("k-1","American",1)+0.05,"line THE AMERICAN SOUTH"),{d:0.3}); hide("#l_south",P("k-1|and the plan rested")-0.25,0.25);
-show("#l_king", land("for-the-king",P("k-1|and the plan rested"),"line AMERICANS WHO WOULD FIGHT FOR THE KING"),{d:0.3}); hide("#l_king",T_DIVE-0.35,0.25);
+show("#l_king", land("for-the-king",PLATE?WD("k-1","Americans",1):P("k-1|and the plan rested"),"line AMERICANS WHO WOULD FIGHT FOR THE KING"),{d:0.3}); hide("#l_king",PLATE?T_DIVE-0.12:T_DIVE-0.35,PLATE?0.14:0.25);   // V9 (plate build): the card lands on its own first word, not a sentence early
 // more red boxes set down across the upcountry on "Americans who would fight for the King"
 const scat=[[3150,2420],[3050,1400],[4350,2180],[4000,1150],[1500,2150]].map(p=>unit("r",p[0],p[1]));
 scat.forEach((u,i)=>drop(u,WD("k-1","Americans",1)+0.16*i));

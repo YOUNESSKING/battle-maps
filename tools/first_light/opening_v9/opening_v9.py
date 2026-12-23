@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""THE V9 OPENING as a reusable block (STYLE_LOCK 2i; recipe: research/look_lock_v9/LOCK.md).
+
+    python3 tools/first_light/opening_v9/opening_v9.py pictures SPEC.json      # the dive from the globe, the move into the desk shot, the dive into the battle
+    python3 tools/first_light/opening_v9/opening_v9.py sfx      SPEC.json      # the effects stem of the opening + its cue list
+    python3 tools/first_light/opening_v9/opening_v9.py manifest SPEC.json      # the film's lock manifest for tools/check_v9_lock.py
+
+SPEC.json is the film's own data (title words and times, the clips, the frame numbers, the sound cue list): see kingsmountain.json here,
+the spec of the locked reference (Kings Mountain test V9). Paths in a spec are relative to its "root"; "$KIT" is the film session's own
+kit work folder (env KIT_WORK), which is never in the repo. Nothing here contains kit data: the block reads the film's own kit renders.
+
+What the three pictures are (all times are film frames at spec fps):
+  dive1  globe -> our map. The orbit shot keeps playing while the camera drops on the ring over the place (zoom = top^(u^1.8) about the
+         ring), our cloud comes in once space has left the frame, the globe is swapped for our map under the thickest cloud, and the map
+         falls from 1.9x to rest: first the bare desk plate, then the composition's own frames at their own film time.
+  move   ONE camera move from our whole-sheet view to the first frame of the kit's desk shot (no dissolve between two framings).
+         Computed on the paper: sheet -> plate picture (plate corners file), sheet -> our frame (feature matching), sheet -> kit frame 0
+         (the driver's --dump-uv: the sheet's mesh through the shot camera).
+  dive2  desk -> battle: the desk shot's last frame pushed in on the pin, our cloud coming in; the assembly dissolves its last frames into
+         the battle film's own cloud dive AFTER that dive's white frames.
+THE CLOUD is the cloud of our v6 dive, keyed out of a rendered dive of the film itself ("cloud" in the spec: clip, first frame, the frames
+"in" and "out" on each side of its white inside). The white inside is never shown (owner: no white flash).
+"""
+import sys, os, json, subprocess, numpy as np
+
+def load_spec(path):
+    sp = json.load(open(path)); root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(path)), sp.get("root", ".")))
+    kit = os.environ.get("KIT_WORK", sp.get("kit_work", ""))
+    def P(p): p = p.replace("$KIT", kit); return p if os.path.isabs(p) else os.path.join(root, p)
+    return sp, P
+
+# ----------------------------------------------------------------------------------------------------------------- pictures
+def pictures(spec_path):
+    import cv2
+    sp, P = load_spec(spec_path); W, H = sp.get("size", [1920, 1080]); C = sp["clips"]
+    def frames(path, a, b):
+        c = cv2.VideoCapture(path); out = []
+        for i in range(b):
+            ok, f = c.read(); assert ok, (path, i)
+            if i >= a: out.append(cv2.resize(f, (W, H)) if f.shape[1] != W else f)
+        return out
+    def writer(path):
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(sp["fps"]), "-i", "-",
+                                 "-c:v", "libx264", "-preset", "medium", "-crf", "12", "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
+    def zoom(img, z, ax, ay):
+        M = np.float32([[z, 0, ax * W * (1 - z)], [0, z, ay * H * (1 - z)]])
+        return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR if z > 1 else cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
+    sm = lambda x: float(np.clip(x, 0, 1)) ** 2 * (3 - 2 * float(np.clip(x, 0, 1)))
+
+    # the cloud
+    K = sp["cloud"]; n_in, n_out = K["in_frames"], K["out_frames"]            # frames coming in / thinning out, without the white inside
+    src = frames(P(K["clip"]), K["first"], K["first"] + K["out_from"] + n_out + 1)
+    PLQ = np.zeros((H, W), np.uint8)
+    if K.get("paint_out"): x0, y0, x1, y1 = K["paint_out"]; PLQ[y0:y1, x0:x1] = 255     # furniture of the source film (a date plate), painted out
+    CUT = cv2.GaussianBlur(cv2.flip(cv2.dilate(PLQ, np.ones((41, 41), np.uint8)), 1).astype(np.float32) / 255, (0, 0), 30)
+    def cloud(i):
+        f = src[int(np.clip(i, 0, len(src) - 1))]
+        if PLQ.any(): f = cv2.inpaint(f, PLQ, 9, cv2.INPAINT_TELEA)
+        f = cv2.flip(f, 1); b = f[..., 0].astype(np.float32)                 # cloud = bright and grey; ground = green with little blue
+        a = cv2.GaussianBlur(np.clip((b - K.get("key_lo", 92)) / K.get("key_span", 80), 0, 1), (0, 0), 2.5)
+        a = a * (1 - CUT * (1 - float(np.clip((a.mean() - 0.6) / 0.3, 0, 1))))
+        return f.astype(np.float32), a[..., None]
+    def cloud_pass(u_in, u_jump, u_out):
+        if u_jump <= 0: return cloud(n_in * u_in)
+        if u_jump >= 1: return cloud(K["out_from"] + n_out * u_out)
+        (c0, a0), (c1, a1) = cloud(n_in), cloud(K["out_from"]); w = sm(u_jump); return c0 * (1 - w) + c1 * w, a0 * (1 - w) + a1 * w
+
+    plate = cv2.imread(P(C["plate"])); cj = json.load(open(P(C["plate_corners"]))); sheet = cv2.imread(P(C["sheet"])); SW, SH = sheet.shape[1], sheet.shape[0]
+    S2P = cv2.getPerspectiveTransform(np.float32([[0, 0], [SW, 0], [SW, SH], [0, SH]]), np.float32(cj["print_corners_flat"]))
+    sift = cv2.SIFT_create(12000); small = cv2.resize(sheet, (SW // 2, SH // 2), interpolation=cv2.INTER_AREA)
+    ks, ds = sift.detectAndCompute(cv2.cvtColor(small, cv2.COLOR_BGR2GRAY), None)
+    def sheet_to(frame):
+        kb, db = sift.detectAndCompute(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), None)
+        gm = [x for x, y in cv2.BFMatcher().knnMatch(db, ds, k=2) if x.distance < 0.72 * y.distance]
+        Hm, mk = cv2.findHomography(np.float32([ks[x.trainIdx].pt for x in gm]) * 2, np.float32([kb[x.queryIdx].pt for x in gm]), cv2.RANSAC, 2.5)
+        assert mk.sum() >= 200, "the sheet was not found in our frame (%d matches)" % mk.sum()
+        print("sheet matched in our frame:", int(mk.sum()), "of", len(gm)); return Hm
+
+    # 1. the dive from the globe
+    D = sp["dive1"]; F0, F1 = D["start_f"], D["end_f"]; fps = sp["fps"]
+    orb = frames(P(C["orbit"]), F0, D.get("orbit_frames", F1)); comp = frames(P(C["comp"]), F0, F1)
+    bare = cv2.warpPerspective(plate, sheet_to(comp[D["clean_f"] - F0]) @ np.linalg.inv(S2P), (W, H), flags=cv2.INTER_AREA).astype(np.float32)
+    ci, sw, own = D["cloud_in_f"], D["swap_f"], D["own_frames_from_f"]; out = writer(P(sp["out"]["dive1"]))
+    for n in range(F0, F1):
+        g = orb[min(n - F0, len(orb) - 1)]; u = np.clip((n - F0) / (D["drop_frames"]), 0, 1)
+        under = zoom(g, float(np.exp(np.log(D.get("top_zoom", 12.0)) * u ** 1.8)), *D["ring"]).astype(np.float32)
+        wm = sm((n - sw) / 3)
+        if wm > 0:
+            zm = 1 + 0.9 * (1 - sm((n - sw) / D["fall_frames"])) ** 2; wc = sm((n - own) / 4)
+            m = bare * (1 - wc) + comp[n - F0].astype(np.float32) * wc if wc > 0 else bare
+            under = under * (1 - wm) + zoom(m, zm, 0.5, 0.5) * wm
+        col, a = cloud_pass((n - ci) / (sw + 1 - ci), (n - sw - 1) / 3, (n - sw - 4) / (F1 - 4 - sw - 4))
+        a = a * sm((n - ci) / 5) * (1 - sm((n - (F1 - 8)) / 6))
+        out.stdin.write(np.clip(under * (1 - a) + col * a, 0, 255).astype(np.uint8).tobytes())
+    out.stdin.close(); out.wait(); print(sp["out"]["dive1"], F1 - F0, "frames, film frames %d-%d" % (F0, F1 - 1))
+
+    # 2. one move into the kit's desk shot
+    M = sp["move"]; A0, A1 = M["start_f"], M["end_f"]
+    p0 = frames(P(C["comp"]), A0, A0 + 1)[0]; at0 = frames(P(C["desk_shot"]), 0, 1)[0]; S2A = sheet_to(p0)
+    Pk = np.float32(json.load(open(P(C["desk_uv"])))["0"]); cw, chh = M["print_canvas"]; ox, oy = M["print_offset"]
+    S2K, mk2 = cv2.findHomography(np.float32([[u * cw + ox, (1 - v) * chh + oy] for u, v, _, _ in Pk]), Pk[:, 2:4], cv2.RANSAC, 2.0)
+    ref = np.float32([M["ref"]]); q0, q1 = cv2.perspectiveTransform(ref, S2A)[0], cv2.perspectiveTransform(ref, S2K)[0]
+    def feather(w, h, m):
+        a = np.ones((h, w), np.float32); r = np.linspace(0, 1, m, dtype=np.float32)
+        a[:m] *= r[:, None]; a[-m:] *= r[::-1][:, None]; a[:, :m] *= r[None]; a[:, -m:] *= r[::-1][None]; return a
+    fa = feather(W, H, 90); out = writer(P(sp["out"]["move"])); N = A1 - A0
+    for i in range(N):
+        s = sm(i / (N - 1)); q = q0 * (1 - s) + q1 * s; S2F = cv2.getPerspectiveTransform(ref[0], q.astype(np.float32))
+        base = cv2.warpPerspective(plate, S2F @ np.linalg.inv(S2P), (W, H), flags=cv2.INTER_AREA if s < 0.5 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+        M0 = S2F @ np.linalg.inv(S2A); a0 = cv2.warpPerspective(fa, M0, (W, H))[..., None] * (1 - sm(s / 0.55))
+        if i == 0: a0[:] = 1
+        base = base * (1 - a0) + cv2.warpPerspective(p0, M0, (W, H)).astype(np.float32) * a0
+        M1 = S2F @ np.linalg.inv(S2K); a1 = cv2.warpPerspective(fa, M1, (W, H))[..., None] * sm((s - 0.30) / 0.60)
+        if i == N - 1: a1[:] = 1
+        base = base * (1 - a1) + cv2.warpPerspective(at0, M1, (W, H)).astype(np.float32) * a1
+        out.stdin.write(np.clip(base, 0, 255).astype(np.uint8).tobytes())
+    out.stdin.close(); out.wait(); print(sp["out"]["move"], N, "frames, film frames %d-%d" % (A0, A1 - 1))
+
+    # 3. the dive onto the battle
+    D2 = sp["dive2"]; B0, B1 = D2["start_f"], D2["end_f"]; nlast = D2["desk_last_frame"]
+    last = frames(P(C["desk_shot"]), nlast, nlast + 1)[0]; out = writer(P(sp["out"]["dive2"])); ci, jf = D2["cloud_in_f"], D2["jump_f"]
+    for n in range(B0, B1):
+        u = (n - B0) / D2["push_frames"]; under = zoom(last, 1 + D2.get("push", 3.0) * u * u, *D2["pin"]).astype(np.float32)
+        col, a = cloud_pass((n - ci) / (jf - ci), (n - jf) / (B1 - 1 - jf), 0); a = a * sm((n - ci) / 5)
+        out.stdin.write(np.clip(under * (1 - a) + col * a, 0, 255).astype(np.uint8).tobytes())
+    out.stdin.close(); out.wait(); print(sp["out"]["dive2"], B1 - B0, "frames, film frames %d-%d" % (B0, B1 - 1))
+
+# ----------------------------------------------------------------------------------------------------------------- sound
+SR = 48000
+def _load(f):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-f", "f32le", "-ar", str(SR), "-ac", "2", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(r, np.float32).reshape(-1, 2).copy()
+def _peak_at(a):                                   # seconds of the loudest 10 ms
+    w = SR // 100; e = np.abs(a).max(1)[: len(a) // w * w].reshape(-1, w).max(1); return (int(e.argmax()) + 0.5) * w / SR
+REQUIRED_KINDS = ("bed", "hit", "rise", "wind", "landing")
+def sfx(spec_path):
+    """The effects stem of the opening: every cue's own measured PEAK sits on its film time. Levels are peak dBFS against a film at -14 LUFS."""
+    import soundfile as sf
+    sp, P = load_spec(spec_path); S = sp["sfx"]; n = int(S["stem_seconds"] * SR); fx = np.zeros((n, 2), np.float32); rows = []
+    for c in S["cues"]:
+        f = P(os.path.join(S["dir"], c["file"])); assert os.path.exists(f), "effect file missing: " + f
+        assert c.get("source") and not c["source"].lower().startswith(("synth", "ref:")), "synthesized sounds are not allowed: %r" % c
+        a = _load(f)
+        if c["kind"] == "bed":
+            a = a[int(c.get("skip", 0) * SR): int((c.get("skip", 0) + c["to"] - c["t"]) * SR)]; tt = np.arange(len(a)) / SR; L = len(a) / SR
+            a *= (np.clip(tt / c.get("fade_in", 0.4), 0, 1) * np.clip((L - tt) / c.get("fade_out", 1.4), 0, 1))[:, None]; i0 = int(c["t"] * SR)
+        else:
+            i0 = int(round((c["t"] - _peak_at(a)) * SR)); s = max(0, -i0); i0 = max(0, i0); a = a[s:]
+            fade = min(len(a), int(0.25 * SR)); a[-fade:] *= np.linspace(1, 0, fade)[:, None]
+        a = a[: n - i0] * (10 ** (c["db"] / 20) / np.abs(a).max()); fx[i0: i0 + len(a)] += a
+        rows.append(dict(c, starts=round(i0 / SR, 2), ends=round((i0 + len(a)) / SR, 2)))
+    t = np.arange(n) / SR; fx *= np.clip((S["stem_seconds"] - t) / 1.0, 0, 1)[:, None]
+    out = P(S["stem"]); os.makedirs(os.path.dirname(out), exist_ok=True); sf.write(out, fx, SR)
+    json.dump(rows, open(os.path.splitext(out)[0] + ".cues.json", "w"), indent=1)
+    for r in rows: print("%6.2f s  %-8s %4d dB  %s" % (r["t"], r["kind"], r["db"], r["file"]))
+    print("effects stem:", S["stem"], "(add it to the film's mix before the loudness step; do not touch the battle's locked mix)")
+
+# ----------------------------------------------------------------------------------------------------------------- manifest
+def manifest(spec_path):
+    """What the film is made of, for tools/check_v9_lock.py: the joins and how each is made, the opening cues, the sound cue list, the desk shot's printed names."""
+    sp, P = load_spec(spec_path); fps = sp["fps"]; S = sp["sfx"]; T = lambda f: round(f / fps, 4)
+    m = {"lock": "V9 (STYLE_LOCK 2i)", "film": sp["film"], "fps": fps, "root": sp.get("root", "."),
+         "title_landings": [w["t"] for w in sp["title"]["words"]],
+         "joins": [{"name": "globe to map", "from": T(sp["dive1"]["start_f"]), "to": T(sp["dive1"]["end_f"]), "type": "dive", "block": "opening_v9.dive1"},
+                   {"name": "our sheet view to the kit desk shot", "from": T(sp["move"]["start_f"]), "to": T(sp["move"]["end_f"]), "type": "move", "block": "opening_v9.move"},
+                   {"name": "desk to battle", "from": T(sp["dive2"]["start_f"]), "to": sp["dive2"]["lands_t"], "type": "dive", "block": "opening_v9.dive2"}] + sp.get("later_joins", []),
+         "opening_cues": sp["opening_cues"], "word_times": sp["word_times"],
+         "sfx": {"stem": S["stem"], "cues": [{k: c[k] for k in ("kind", "t", "file", "source", "db") if k in c} | ({"to": c["to"]} if "to" in c else {}) for c in S["cues"]]},
+         "desk_shot": sp["desk_shot"]}
+    out = P(sp["manifest"]); json.dump(m, open(out, "w"), indent=1); print("manifest:", sp["manifest"])
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3 or sys.argv[1] not in ("pictures", "sfx", "manifest"): sys.exit(__doc__)
+    {"pictures": pictures, "sfx": sfx, "manifest": manifest}[sys.argv[1]](sys.argv[2])
