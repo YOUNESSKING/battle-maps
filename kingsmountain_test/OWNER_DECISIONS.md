@@ -75,3 +75,14 @@ V1 OURS (locked r22 look), V2 DOCUMENTARY MIX, V3 FREE STYLE, V4 KIT (V3 + two B
 20. **Not done after the critics (owner backlog):** V1: tags, stamp, carved labels and key sub-lines are small on a phone (locked kit
     sizes); the dive's blue column cannot step (the locked pin set has timed red boxes only). V2: the diary pages show 12-17 lines (only
     the marked line reads on a phone); one black frame before each archive fade-in. V3: the wooden blocks are still CSS blocks, not 3D.
+
+## 21. V5 "the mix" (owner, 2026-12-23, after watching V3; relayed by the parent session). V4 is dropped.
+
+The owner's words, verbatim: "I really like the V3... I like the movement, like you move throughout the map to show the people. I like when you read from a report. I like everything about it. The only thing that would not draw the viewers is the map. I like our current maps. So if we mix those, like just swap the maps... Like if we have an overview of our current maps to see each time and then dive, like we have that cool dive to see the actual battle, then returning from, then going back to the overview map and mentioning the other place. I mean, that's really cool. Can you do that?"
+
+What was built (my choices, the owner has not yet seen them):
+- HOME view = our painted overview `kmwide` (the dive plate `marion/assets/kmwide_m.jpg`), full frame, no desk; V3's travelling camera, pins, red thread, paper slips and the real 1881 diary pages sit on top of it (`v5/src/index.tpl.html`).
+- 0-9.5 s the overview with units on screen from frame 0; 9.5-77.75 s V1's Style W film unchanged (the cloud dive, the battle); then a rise back through the clouds (V1's dive frames played backwards, fast) to the overview for the prisoners, the 600+ -> 130 counter, Biggerstaff's and the chapter card.
+- Unit boxes on the overview are drawn in the kit's look and the date plate copies the Style W plate, so both halves read as one film.
+- `kmwide` does not reach Hillsborough: the thread runs off the map to the north-east and no place name is shown there (it is not spoken either).
+- Proof sheet first: `build/sheets/v5_proof.jpg`.
