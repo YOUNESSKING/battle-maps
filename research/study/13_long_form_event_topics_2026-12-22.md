@@ -463,3 +463,23 @@ Every title is under 100 characters (checked with `len()`). Every number in a ti
 11. **Budget:** 345 credits against a target of about 250.
 
 Raw log of every call: scratch file only (not committed).
+
+---
+
+## Decision log (owner 2026-12-23): the two independent judges and the top 5
+
+Judge A (numbers; `13_judge_A.md`) and Judge B (story, risk, packaging; `13_judge_B.md`) scored the shortlist of 8 separately, each out of 60.
+
+| Rank | Topic | Judge A | Judge B | Total /120 | Note |
+|---|---|---|---|---|---|
+| 1 | **Kings Mountain: what happened after** | 48 | 44 | **92** | A found an 841k battle film (7 days old, about 1,860 views/hour) that stops at the surrender. Best era fit, lowest risk. The lane is being flooded with small uploads; honest length 20-22 min; no photographs (1780). |
+| 2 | The 23,000 of Antietam | 40 | 47 | 87 | B's #1 (photographs, Lincoln, safe). A: at least 10 films already tell parts of it. |
+| 3 | The Army of Tennessee after Franklin and Nashville | 42 | 37 | 79 | No rival on the angle; demand rests on one 3-day-old film. Chains to our Thomas hit. |
+| 4 | Vicksburg: the 30,000 Grant paroled | 42 | 34 | 76 | Angle empty, but aftermath demand unproven and our Vicksburg film flopped (B: deal-breaker). |
+| 5 | Georgia after Sherman's March | 37 | 38 | 75 | Live lane, but a 448k film already tells most of the scout's "edge"; needs strict anti-Lost-Cause framing. |
+
+Dropped by both judges: the Fetterman fight (65), Fort William Henry (63), St. Clair's Defeat (61).
+
+**Idea #1 = Kings Mountain.** The owner asked for 2-minute tests of the first idea: see `research/START_TEST_KINGS_MOUNTAIN.md`.
+
+Side findings (Judge A): a 47-sub channel's copy of our Thomas Top 3 is running at about 1,240 views/hour; the Little Bighorn lane is hot (a 931k film this week).
