@@ -10,6 +10,7 @@
 #  17.50-19.30 s  the cloud dive: V1's frames 10.0-11.8 s (frames 300-353), its "1780" plate blurred out; the pin's point is the ridge it lands on
 #  19.30-77.30 s  the battle (renders_v5/s1 from its frame 549 = film frame 579, then s2, s3, s4 on their V1 film frames), new look's slips over it
 #  77.30 s on     the rise and the desk parts exactly as V7 (assemble_v5_km.sh)
+# The push-ins compute the crop from t (crop does not see the per-frame size of an eval=frame scale: it stayed top-left).
 # Every join is a 6-frame dissolve; each clip keeps its own film time, so the landings stay on their words.
 # usage: bash tools/assemble_v8_km.sh -> build/KingsMountain_V8_kit.mp4 (+ qa_gates). PRIVATE kit renders: never commit the result.
 set -e; cd /home/user/battle-maps/kingsmountain_test
@@ -27,10 +28,10 @@ L="-loop 1 -framerate 30 -t 121.5"; G=build/v8furn
 # ONE light: our 2D parts are graded toward the lamp-lit 3D desk (warmer, a little lifted); checked on stills side by side
 GR="colorbalance=rs=0.05:gs=0.02:bs=-0.06:rm=0.06:gm=0.02:bm=-0.07:rh=0.03:bh=-0.05,eq=brightness=0.035:contrast=0.97:saturation=1.06"
 ffmpeg -v error -y -i $KW/shot1_orbit.mp4 -i $A -i $KW/shot2_atlas.mp4 -i build/v8_battle.mp4 -i $C -i $V $L -i $G/d7oct.png $L -i $G/time3.png $L -i $G/key2.png $L -i $G/key2.png -filter_complex "
-[0:v]trim=0:7.0,setpts=PTS-STARTPTS,scale=w='2*trunc(960*(1+0.9*pow(max(0\,t-6.1)/0.9\,2)))':h=-2:eval=frame,crop=1920:1080:(iw-1920)*0.49:(ih-1080)*0.80,$N[o];
+[0:v]trim=0:7.0,setpts=PTS-STARTPTS,scale=w='2*trunc(960*(1+0.9*pow(max(0\,t-6.1)/0.9\,2)))':h=-2:eval=frame,crop=1920:1080:x='1920*0.9*pow(max(0\,t-6.1)/0.9\,2)*0.49':y='1080*0.9*pow(max(0\,t-6.1)/0.9\,2)*0.80',$N[o];
 [1:v]trim=6.5:10.5,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=0.25,$N[a];
 [2:v]trim=0:6.5,setpts=PTS-STARTPTS,$N[t0];
-[2:v]trim=start_frame=194:end_frame=195,loop=loop=26:size=1:start=0,setpts=N/30/TB,scale=w='2*trunc(960*(1+2.4*pow(t/0.85\,2)))':h=-2:eval=frame,crop=1920:1080:(iw-1920)*0.50:(ih-1080)*0.38,$N[z];
+[2:v]trim=start_frame=194:end_frame=195,loop=loop=26:size=1:start=0,setpts=N/30/TB,scale=w='2*trunc(960*(1+2.4*pow(t/0.85\,2)))':h=-2:eval=frame,crop=1920:1080:x='1920*2.4*pow(t/0.85\,2)*0.505':y='1080*2.4*pow(t/0.85\,2)*0.39',$N[z];
 [t0][z]concat=n=2:v=1:a=0[t];
 [3:v]trim=0:60.0,setpts=PTS-STARTPTS,$GR,$N[v];
 [5:v]trim=9.7:11.7,setpts=PTS-STARTPTS,reverse,setpts=PTS/3,scale=2400:1350:flags=lanczos,crop=1920:1080:480:270,$GR,$N[r];
