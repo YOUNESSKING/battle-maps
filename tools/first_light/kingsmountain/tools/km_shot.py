@@ -47,6 +47,7 @@ ap.add_argument('--pin-rot', default='', help='atlas: RX,RY,RZ degrees, the lean
 ap.add_argument('--thread-sag', type=float, default=-1.0, help='atlas: how far the thread hangs below the straight line (kit 0.115)')
 ap.add_argument('--move', default='', help='atlas: "name prefix:dx:dy[:drot]" ; ... (shift desk props; desk units, degrees)')
 ap.add_argument('--hide', default='', help='comma list of object-name prefixes to remove')
+ap.add_argument('--name-color', default='', help='atlas: R,G,B (0-1) of the raised place name; default = the kit\'s dark enamel (use a pale colour on a dark print, e.g. 0.93,0.87,0.70)')
 ap.add_argument('--save-blend', default='', help='also save the directed scene here')
 q = ap.parse_args(sys.argv[sys.argv.index('--') + 1:])
 
@@ -293,6 +294,15 @@ if kind == 'atlas':
     # ... and it fades in over its first three frames in the air (its own copy of the enamel, so the date numerals keep theirs)
     m = name.material_slots[0].material.copy(); m.name = 'Type   /   place name (arrival)'; name.material_slots[0].material = m
     nt = m.node_tree; outn = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); surf = outn.inputs['Surface'].links[0].from_socket
+    if q.name_color:        # our painted sheet is dark green: the kit's dark enamel disappears on it, a pale enamel reads
+        rgb = [float(v) for v in q.name_color.split(',')]
+        for nd in nt.nodes:
+            if nd.type == 'BSDF_PRINCIPLED':
+                bc = nd.inputs['Base Color']
+                for l in list(bc.links): nt.links.remove(l)
+                bc.default_value = (rgb[0], rgb[1], rgb[2], 1.0)
+                if 'Metallic' in nd.inputs and not nd.inputs['Metallic'].links: nd.inputs['Metallic'].default_value = 0.0
+                if 'Roughness' in nd.inputs and not nd.inputs['Roughness'].links: nd.inputs['Roughness'].default_value = 0.55
     mixn = nt.nodes.new('ShaderNodeMixShader'); clear = nt.nodes.new('ShaderNodeBsdfTransparent'); val = nt.nodes.new('ShaderNodeValue'); val.name = val.label = 'Arrival'
     nt.links.new(val.outputs[0], mixn.inputs[0]); nt.links.new(clear.outputs[0], mixn.inputs[1]); nt.links.new(surf, mixn.inputs[2]); nt.links.new(mixn.outputs[0], outn.inputs['Surface'])
     n_first = Ln - fall * q.fps
