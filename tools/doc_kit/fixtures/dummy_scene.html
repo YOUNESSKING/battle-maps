@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; background: #1b1a17; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #23211c; }
+      #bar { position: absolute; left: 0; top: 500px; width: 120px; height: 80px; background: #c8a86a; }
+      #dot { position: absolute; left: 900px; top: 200px; width: 120px; height: 120px; border-radius: 60px; background: #9c2f22; }
+      #label { position: absolute; left: 80px; top: 60px; font: 700 72px Georgia, serif; color: #efe3c8; letter-spacing: .06em; }
+      #count { position: absolute; right: 80px; bottom: 60px; font: 400 64px Georgia, serif; color: #efe3c8; }
+    </style>
+  </head>
+  <body>
+    <!-- doc_kit test fixture: a cheap composition for render_queue.sh / qa_gates.py tests. {{NAME}} = label, {{DURATION}} = seconds. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{DURATION}}" data-width="1920" data-height="1080">
+      <div id="scene" class="clip" data-start="0" data-duration="{{DURATION}}" data-track-index="0">
+        <div id="label">DOC KIT TEST {{NAME}}</div>
+        <div id="bar"></div>
+        <div id="dot"></div>
+        <div id="count">0</div>
+      </div>
+    </div>
+    <script>
+      const D = {{DURATION}}, tl = gsap.timeline({ paused: true });
+      tl.to("#bar", { x: 1800, duration: D, ease: "none" }, 0);
+      tl.to("#dot", { y: 600, duration: D / 2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+      const c = { v: 0 };
+      tl.to(c, { v: D * 30, duration: D, ease: "none", onUpdate: () => { document.getElementById("count").textContent = String(Math.round(c.v)); } }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
