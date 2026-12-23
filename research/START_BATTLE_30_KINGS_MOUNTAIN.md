@@ -1,6 +1,7 @@
 # START HERE: Battle 30, "Kings Mountain: what happened to both armies after" (In The Margins format, the MIX look) (owner 2026-12-23)
 
 You are the session **"Battle 30 Kings Mountain"**. Read this whole file first, then every file in section 1 in the order listed, before you write anything.
+**THE V9 LOCK applies to this film (owner 2026-12-23: "The v9 should be a lock one now and make sure no future vidoe get it wrong"): read STYLE_LOCK 2i before anything about the look.** The opening is the title from space with real sound effects under it, then globe to map as a DIVE through our clouds, then our map on the 3D desk; the recipe is `research/look_lock_v9/LOCK.md`, the reusable opening `tools/first_light/opening_v9/`, and `python3 tools/check_v9_lock.py kingsmountain` must print `V9 LOCK OK` before assembly and on the finished film. Where item 8 of section 0 below names V8 as the reference, read V9.
 Where this file conflicts with older rules (the Top 3 format rules in STYLE_LOCK 1a/1d, PACKAGING_GUIDE 0b/0c, and the furniture rules of STYLE_LOCK 2d-2g), THIS SECTION 0 WINS.
 
 ## 0. The owner's decisions (binding)
