@@ -65,7 +65,7 @@ BW.date("7 OCTOBER 1780", W_.oct7);
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the wide layout (kmwide px) = the json pins: under the dive from frame 0, hidden before the swap
 // ---------------------------------------------------------------------------------------------------------------------------------
-const WR = { wa: [1775, 1047], wb: [1803, 1031] }, WB = { wx: [1257, 1059], wy: [1377, 1119], wz: [1505, 1107] };   // = the json pins
+const WR = { wa: [1772, 1050], wb: [1812, 1022] }, WB = { wx: [1257, 1059], wy: [1377, 1119], wz: [1505, 1107] };   // = the json pins
 UNIT("wa", "british", WR.wa, "infantry", { ech: "" });
 UNIT("wb", "british", WR.wb, "infantry", { ech: "", t: W_.amer });   // drops on "Americans" (who would fight for the King)
 Object.entries(WB).forEach(([id, p]) => UNIT(id, "allies", p, "infantry", { ech: "" }));

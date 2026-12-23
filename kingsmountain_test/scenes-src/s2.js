@@ -74,8 +74,8 @@ const LLEN = (L) => L.reduce((a, p, i) => (i ? a + Math.hypot(p[0] - L[i - 1][0]
 const NOW0 = (el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, opacity: 1, y: 0 }); };
 // plaque (s1 ends on 7 OCTOBER 1780); "At about three": the watch, 3 PM
 BW.dateNow("7 OCTOBER 1780");
-// (the plaque swap takes 0.8 s: old out 0.35, new in 0.3-0.8; started 0.7 s early so the watch is fully in 3 frames after the word)
-BW.time(W_.three - 0.7, { hands: "15:00", header: "7 OCTOBER 1780" }); SFX("tick", W_.three);
+// (the plaque swap takes 0.8 s: old out 0.35, new in 0.3-0.8, power2.out; started 0.55 s early, inside the pause 7.81-8.38: the watch is ~90 % in 3 frames after the word)
+BW.time(W_.three - 0.55, { hands: "15:00", header: "7 OCTOBER 1780" }); SFX("tick", W_.three);
 // THE ARMIES, in on "Patriot militia"
 BW.legend(W_.patriot, END + 1, [{ name: "Patriot militia", sub: "about 900 riflemen", color: "#2c57b7" }, { name: "Loyalist militia", sub: "about 1,000 on the ridge", color: "#bc2528" }]);
 // ---------------------------------------------------------------------------------------------------------------------------------

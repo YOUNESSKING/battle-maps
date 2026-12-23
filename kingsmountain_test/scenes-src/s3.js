@@ -22,7 +22,7 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 //   "Ferguson tried to cut his way out," 8.55-10.6 ("out" 10.02) | "and was shot from the saddle," 10.84-12.05 | pause | "hit by at least six
 //   bullets." 12.42-14.15 | silence to 14.83.
 // Beats (LAND ON THE WORD; rows in SPEC_V1.md): frame 0 = s2's end (7 red on the crest, 8 blue close round it, the watch 3 PM, THE ARMIES); the
-//   camera closes on the north-east end; "Major Patrick Ferguson" 0.83: his mounted red box drops in at his camp with the tag FERGUSON;
+//   camera closes on the north-east end; "Major Patrick Ferguson" 0.83: his mounted red box drops in at his camp (in place of the box there) with the tag FERGUSON;
 //   "was the only Briton" 2.60: the light circle on him; "Every other man" 4.97: every other box, red and blue, pulses; "on both sides" 5.76: both
 //   rows of THE ARMIES pulse; "was an American" 6.82: the card AMERICANS ON BOTH SIDES; the volley in the pause 7.9; "Ferguson tried" 8.55: his
 //   box rides along the crest for the gap at the north-east end, arriving on "out" 10.02; six single shots in the breath 10.56-10.80; "and was
@@ -54,6 +54,9 @@ const PULSE = (el, t, k = 1.22) => tl.fromTo(el, { scale: 1 }, { scale: k, durat
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 // plaque + THE ARMIES as s2 left them
 BW.time(0, { hands: "15:00", header: "7 OCTOBER 1780" });
+// (the watch is ON at frame 0, as the scene before left it: the plaque's opening fade is removed)
+tl.getChildren(true, true, false).filter((tw) => tw.startTime() < 0.05 && tw.vars.autoAlpha === 1 && tw.targets().some((el) => el instanceof Element && BW.O.root.contains(el)))
+  .forEach((tw) => { gsap.set(tw.targets(), { autoAlpha: 1, y: 0 }); tw.kill(); });
 const ARMIES = [{ name: "Patriot militia", sub: "about 900 riflemen", color: "#2c57b7" }, { name: "Loyalist militia", sub: "about 1,000 on the ridge", color: "#bc2528" }];
 BW.legend(0, END + 1, ARMIES); const LEG = [...BW.O.root.querySelectorAll(".legend")].pop(); NOW0(LEG);
 // the boxes as s2 left them: 7 red on the crest, 8 blue 30 px off it
@@ -63,8 +66,11 @@ const BS = { cam: [0.08, -1], sev: [0.36, -1], mcd: [0.64, -1], win: [0.92, -1],
 const ST = (id, d) => { const [u, sd] = BS[id]; return sd ? RP(u, sd * d) : RP(1 + (d - 10) / LEN_AB, 0); };
 BLUE.forEach((id) => UNIT(id, "allies", ST(id, TREE), "infantry", { ech: "" }));
 // "Major Patrick Ferguson": his mounted box at his camp, the red name tag
-const F0 = RP(0.735, 0), FPATH = [F0, RP(0.81, 19), RP(0.96, 21), RP(1.03, 25)], FEND = FPATH[FPATH.length - 1];
-UNIT("fg", "british", F0, "cavalry", { ech: "", t: W_.ferg, name: "FERGUSON", nameAt: W_.ferg + 0.05 });
+// (his mounted box takes the place of the red box at his camp, r5, which steps out under the drop-in: no crowding on the crest; the 0.6 s
+//   drop-in starts 0.22 s early so the box LANDS on his name)
+const F0 = RC[5], FPATH = [F0, RP(0.9, 20), RP(0.99, 30)], FEND = FPATH[FPATH.length - 1];
+tl.to(B.units.r5.el, { autoAlpha: 0, duration: 0.2 }, W_.ferg - 0.2);
+UNIT("fg", "british", F0, "cavalry", { ech: "", t: W_.ferg - 0.22, name: "FERGUSON", nameAt: W_.ferg });
 // "was the only Briton on the field": the light circle on him
 focus(F0, 46, W_.briton, W_.every - 0.2);
 // "Every other man": every other box pulses, red and blue; "on both sides": both rows of THE ARMIES

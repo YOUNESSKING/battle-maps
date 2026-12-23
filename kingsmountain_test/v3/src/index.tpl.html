@@ -19,60 +19,60 @@ html,body{margin:0;background:#0b0705}
 #print{position:absolute;left:2529px;top:1874px;width:5400px;height:4050px}
 #ov{position:absolute;left:0;top:0;width:16904px;height:12431px;overflow:visible}
 .m{position:absolute;left:0;top:0}                         /* map-space item, positioned by transform */
-.blk{position:absolute;width:38px;height:22px;margin:-11px 0 0 -19px;border-radius:3px;box-shadow:0 5px 5px rgba(20,10,0,.55),inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 2px rgba(0,0,0,.35)}
-.blk.b{background:linear-gradient(170deg,#4b78d6,#274fa8 55%,#1c3c86)}
-.blk.r{background:linear-gradient(170deg,#d8494a,#b42226 55%,#8b1519)}
-.blk i{position:absolute;inset:3px;border:1.5px solid rgba(255,255,255,.75);border-radius:1px}
-.blk.r i:after,.blk.b i:after{content:"";position:absolute;left:0;top:50%;width:100%;height:1.5px;background:rgba(255,255,255,.75);transform:rotate(-29deg)}
-.puff{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle,rgba(250,246,236,.95),rgba(235,230,220,.55) 45%,rgba(230,225,215,0) 70%);opacity:0}
-.flash{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:radial-gradient(circle,#fff,#ffd37a 50%,rgba(255,170,60,0) 75%);opacity:0}
-.wflag{position:absolute;width:20px;height:26px;margin:-26px 0 0 -2px;opacity:0;zoom:1.5}
-.wflag:before{content:"";position:absolute;left:0;top:0;width:2px;height:26px;background:#3a2a1a}
-.wflag:after{content:"";position:absolute;left:2px;top:0;width:17px;height:12px;background:#f7f3ea;box-shadow:0 2px 2px rgba(0,0,0,.4)}
+.blk{position:absolute;width:54px;height:31px;margin:-15.5px 0 0 -27px;border-radius:3px}
+.blk.b{background:repeating-linear-gradient(94deg,rgba(255,255,255,.07) 0 2px,rgba(0,0,0,.06) 2px 5px,rgba(255,255,255,0) 5px 9px),linear-gradient(168deg,#4a74cf,#2a52aa 55%,#21449a);box-shadow:1px 1px 0 #17306b,2px 2px 0 #17306b,3px 3px 0 #142a5e,4px 5px 0 #11244f,9px 12px 9px rgba(20,10,0,.5),inset 0 1px 1px rgba(255,255,255,.4)}
+.blk.r{background:repeating-linear-gradient(94deg,rgba(255,255,255,.07) 0 2px,rgba(0,0,0,.06) 2px 5px,rgba(255,255,255,0) 5px 9px),linear-gradient(168deg,#d04546,#b02327 55%,#9a1a1e);box-shadow:1px 1px 0 #6e1013,2px 2px 0 #6e1013,3px 3px 0 #5f0d10,4px 5px 0 #520b0d,9px 12px 9px rgba(20,10,0,.5),inset 0 1px 1px rgba(255,255,255,.4)}
+.blk i{position:absolute;inset:5px;border:1.5px solid rgba(255,255,255,.6);border-radius:1px}
+
+.puff{position:absolute;width:56px;height:56px;margin:-28px;border-radius:50%;background:radial-gradient(circle,rgba(250,246,236,.95),rgba(235,230,220,.55) 45%,rgba(230,225,215,0) 70%);opacity:0}
+.flash{position:absolute;width:24px;height:24px;margin:-12px;border-radius:50%;background:radial-gradient(circle,#fff,#ffd37a 50%,rgba(255,170,60,0) 75%);opacity:0}
+.wflag{position:absolute;width:34px;height:46px;margin:-46px 0 0 -2px;opacity:0}
+.wflag:before{content:"";position:absolute;left:0;top:0;width:3px;height:46px;background:#3a2a1a}
+.wflag:after{content:"";position:absolute;left:3px;top:0;width:30px;height:20px;background:#fbf8f0;box-shadow:0 3px 3px rgba(0,0,0,.45)}
 .pin{position:absolute;width:0;height:0}
 .pin .sh{position:absolute;left:-10px;top:-5px;width:20px;height:10px;border-radius:50%;background:rgba(15,8,2,.55);filter:blur(2px)}
 .pin .nd{position:absolute;left:-1.5px;top:-58px;width:3px;height:58px;background:linear-gradient(90deg,#e9dcc0,#8a7a5c);border-radius:1px}
 .pin .hd{position:absolute;left:-13px;top:-78px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d8a437 38%,#8a5a12 78%,#5a380a);box-shadow:0 2px 3px rgba(0,0,0,.5)}
 .pin.red .hd{background:radial-gradient(circle at 35% 30%,#ffd0c8,#c5282c 40%,#7c1014 80%,#4a080a)}
 svg.th{position:absolute;left:0;top:0;overflow:visible}
-.carve{position:absolute;white-space:nowrap;font:700 64px "Cinzel",serif;letter-spacing:10px;color:#24160c;text-shadow:0 2px 0 rgba(255,246,222,.9),0 -1px 0 rgba(0,0,0,.5),0 0 22px rgba(246,236,210,.95),0 0 44px rgba(246,236,210,.85);opacity:0}
+.carve{position:absolute;white-space:nowrap;font:700 64px "Cinzel",serif;letter-spacing:10px;color:#1c140e;padding:.16em .5em .1em;background:linear-gradient(175deg,#f3e9d2,#e2d3b2);box-shadow:0 .16em .34em rgba(0,0,0,.6),inset 0 0 .4em rgba(120,90,40,.25);opacity:0}
 /* screen-space */
 .scr{position:absolute}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 74% at 50% 46%,rgba(0,0,0,0) 52%,rgba(8,4,1,.50) 78%,rgba(4,2,0,.90) 100%)}
 #lamp{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 46% 40%,rgba(255,214,150,.20),rgba(255,200,130,.06) 55%,rgba(0,0,0,0) 80%);mix-blend-mode:screen}
-#night{position:absolute;inset:0;pointer-events:none;background:#070b1c;mix-blend-mode:multiply;opacity:0}
+#night{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 66% at 36% 50%,#c79a66 0%,#7a5a3e 34%,#33241b 62%,#0e0907 100%);mix-blend-mode:multiply;opacity:0}
 #nightk{position:absolute;inset:0;pointer-events:none;background:rgba(6,8,18,.0);opacity:0}
 #torch{position:absolute;left:0;top:0;width:1100px;height:1100px;margin:-550px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,170,70,.55),rgba(255,120,40,.22) 38%,rgba(255,110,30,0) 70%);mix-blend-mode:screen;opacity:0}
 #grain{position:absolute;left:-256px;top:-256px;width:2432px;height:1592px;pointer-events:none;background:url("assets/grain.png");opacity:.11;mix-blend-mode:overlay}
-#leak{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(ellipse 45% 80% at 0% 40%,rgba(255,140,50,.85),rgba(255,90,30,.35) 45%,rgba(0,0,0,0) 75%)}
+#leak{position:absolute;left:-100%;top:0;width:300%;height:100%;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(ellipse 16% 80% at 36% 40%,rgba(255,140,50,.85),rgba(255,90,30,.35) 45%,rgba(0,0,0,0) 75%)}
 #dark{position:absolute;inset:0;background:#0a0604;opacity:0}
 .raised{color:#efe4c9;text-shadow:0 1px 0 #d6c8a6,0 2px 0 #b9aa83,0 3px 0 #9b8b63,0 4px 0 #7c6d49,0 5px 0 #5f5235,0 6px 0 #463b25,0 7px 0 #2f2718,0 16px 22px rgba(0,0,0,.8),0 0 60px rgba(0,0,0,.55)}
 #t1780{left:0;top:250px;width:1920px;text-align:center;font:700 430px/1 "Cinzel",serif;letter-spacing:18px;opacity:0}
-#tcar{left:0;top:690px;width:1920px;text-align:center;font:600 92px/1 "Cinzel",serif;letter-spacing:34px;opacity:0}
+#tcar{left:0;top:690px;width:1920px;text-align:center;font:700 96px/1 "Cinzel",serif;letter-spacing:34px;opacity:0;text-shadow:0 1px 0 #d6c8a6,0 2px 0 #b9aa83,0 3px 0 #9b8b63,0 4px 0 #6c5d3d,0 5px 0 #3f3421,0 10px 14px rgba(0,0,0,.9),0 0 34px rgba(20,10,0,.95),0 0 70px rgba(20,10,0,.85)}
 .line{left:960px;white-space:nowrap;padding:16px 44px 13px;font:700 54px/1.2 "Cinzel",serif;letter-spacing:9px;opacity:0;background:linear-gradient(175deg,#f3e9d2,#e2d3b2);box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 0 26px rgba(120,90,40,.25)}
 .line.raised{color:#1c140e;text-shadow:none}
 .line.ox{color:#8b1519}
 .slip{position:absolute;background:linear-gradient(175deg,#f3e9d2,#e2d3b2);box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 0 26px rgba(120,90,40,.25);color:#1c140e;opacity:0}
 .dslip{left:70px;top:64px;padding:14px 30px 12px;font:700 40px/1 "Cinzel",serif;letter-spacing:5px;min-width:150px;text-align:center;border-left:8px solid #8b1519;transform-origin:50% 0}
-#dates{left:78px;top:138px;padding:9px 22px 8px;font:600 22px/1 "Cinzel",serif;letter-spacing:6px;color:#6a1114}
-#key{left:70px;bottom:60px;padding:16px 26px 14px 20px;font:600 24px/1 "Cinzel",serif;letter-spacing:4px;transform:rotate(.8deg)}
-#key div{display:flex;align-items:center;gap:14px;height:38px;opacity:0}
-#key b{display:inline-block;width:38px;height:22px;border-radius:3px;box-shadow:0 3px 3px rgba(20,10,0,.45),inset 0 2px 1px rgba(255,255,255,.35)}
+#dates{left:78px;top:140px;padding:11px 24px 9px;font:700 32px/1 "Cinzel",serif;letter-spacing:5px;color:#6a1114}
+#key{left:70px;bottom:56px;padding:18px 30px 14px 22px;font:700 34px/1 "Cinzel",serif;letter-spacing:4px;transform:rotate(.8deg)}
+#key div{display:flex;align-items:center;gap:16px;height:50px;opacity:0}
+#key b{display:inline-block;width:52px;height:30px;border-radius:3px;box-shadow:0 3px 3px rgba(20,10,0,.45),inset 0 2px 1px rgba(255,255,255,.35)}
 .num{right:110px;top:150px;padding:26px 54px 22px;text-align:center;transform:rotate(1.6deg)}
 .num .n{font:700 210px/0.95 "Cinzel",serif;letter-spacing:2px;color:#1c140e}
-.num .c{font:600 30px/1.2 "Cinzel",serif;letter-spacing:6px;color:#3b2c1c;margin-top:8px}
+.num .c{font:700 34px/1.2 "Cinzel",serif;letter-spacing:6px;color:#3b2c1c;margin-top:8px}
 .num .ring{position:absolute;left:-22px;top:-14px;width:calc(100% + 44px);height:calc(100% + 28px);overflow:visible}
 #q{left:300px;top:250px;width:1320px;padding:70px 80px 56px;text-align:center;transform:rotate(-.6deg)}
 #q .t{font:italic 500 104px/1.12 "Garamond",serif;color:#1c140e}
 #q .t em{font-style:italic;color:#8b1519;position:relative}
-#q .a{font:600 26px/1.4 "Cinzel",serif;letter-spacing:5px;color:#4a3826;margin-top:34px;opacity:0}
+#q .a{font:700 30px/1.4 "Cinzel",serif;letter-spacing:5px;color:#4a3826;margin-top:34px;opacity:0}
 #q .hl{position:absolute;height:22px;background:rgba(200,40,40,.28);border-radius:4px;transform-origin:0 50%;transform:scaleX(0)}
-.lt{left:110px;bottom:196px;padding:18px 34px 16px;transform:rotate(-.5deg)}
+.lt{right:110px;bottom:130px;padding:18px 34px 16px;transform:rotate(-.5deg)}
 .lt .n{font:700 44px/1 "Cinzel",serif;letter-spacing:5px}
-.lt .c{font:italic 500 30px/1.2 "Garamond",serif;color:#4a3826;margin-top:8px}
+.lt .c{font:italic 500 42px/1.2 "Garamond",serif;color:#4a3826;margin-top:8px}
 #fport{right:150px;top:170px;width:330px;padding:16px 16px 14px;transform:rotate(2.2deg)}
 #fport img{display:block;width:330px;height:410px;object-fit:cover;object-position:50% 20%;filter:sepia(.25) contrast(1.05)}
-#fport .c{font:italic 500 25px/1.2 "Garamond",serif;color:#4a3826;margin-top:10px;text-align:center}
+#fport .c{font:italic 500 34px/1.2 "Garamond",serif;color:#4a3826;margin-top:10px;text-align:center}
 #tally{right:120px;top:140px;padding:30px 44px 26px;transform:rotate(1.2deg);width:520px}
 #tally .h{font:700 34px/1.15 "Cinzel",serif;letter-spacing:5px;opacity:0}
 #tally .rows{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 11px;width:520px}
@@ -86,14 +86,14 @@ svg.th{position:absolute;left:0;top:0;overflow:visible}
 .doc .pg{position:absolute;left:0;top:0;transform-origin:0 0}
 .doc .pg img{display:block}
 .doc .hl{position:absolute;height:62px;background:rgba(255,205,40,.50);mix-blend-mode:multiply;transform-origin:0 50%;border-radius:8px}
-.doc .cap{font:italic 500 25px/1.2 "Garamond",serif;color:#4a3826;margin-top:8px;text-align:right}
+.doc .cap{font:italic 500 34px/1.2 "Garamond",serif;color:#4a3826;margin-top:8px;text-align:right}
 #ch{left:0;top:0;width:1920px;height:1080px;opacity:0}
 #ch .k{position:absolute;left:0;top:372px;width:1920px;text-align:center;font:600 44px/1 "Cinzel",serif;letter-spacing:26px;color:#c9a35a;opacity:0}
 #ch .rule{position:absolute;left:810px;top:446px;width:300px;height:3px;background:#c9a35a;transform:scaleX(0)}
 #ch .t{position:absolute;left:0;top:480px;width:1920px;text-align:center;font:700 150px/1 "Cinzel",serif;letter-spacing:16px;opacity:0}
 #endl{top:300px}
 #endl2{top:400px}
-#credit{right:60px;bottom:34px;font:italic 500 24px/1 "Garamond",serif;color:rgba(239,228,201,.82);text-shadow:0 2px 6px #000;opacity:0}
+#credit{right:60px;bottom:34px;font:italic 500 32px/1 "Garamond",serif;color:rgba(239,228,201,.82);text-shadow:0 2px 6px #000;opacity:0}
 </style>
 </head>
 <body>
@@ -111,13 +111,13 @@ svg.th{position:absolute;left:0;top:0;overflow:visible}
   <div id="l_king" class="scr line ox" style="top:820px">AMERICANS WHO WOULD FIGHT FOR THE KING</div>
   <div id="l_hour" class="scr line raised" style="top:812px;font-size:72px;letter-spacing:14px">ONE HOUR LATER</div>
   <div id="l_amer" class="scr line raised" style="top:812px;font-size:66px;letter-spacing:12px">ON BOTH SIDES: AMERICANS</div>
-  <div id="l_rest" class="scr line raised" style="top:806px;font-size:72px;letter-spacing:12px">WHERE DID THE REST GO?</div>
+  <div id="l_rest" class="scr line raised" style="top:916px;font-size:72px;letter-spacing:12px">WHERE DID THE REST GO?</div>
   <div id="dates" class="slip">3 IN THE AFTERNOON</div>
   <div id="key" class="slip"><div id="k_b"><b class="b" style="background:#274fa8"></b>PATRIOT MILITIA</div><div id="k_r"><b style="background:#b42226"></b>LOYALIST MILITIA</div></div>
   <div id="n900" class="slip num"><div class="n">900</div><div class="c">RIFLEMEN</div></div>
   <div id="n65" class="slip num"><div class="n">65</div><div class="c">MINUTES</div></div>
   <div id="n600" class="slip num" style="right:auto;left:90px;top:168px;transform:rotate(-1.2deg)"><div class="n" id="n600v">600+</div><div class="c">PRISONERS</div>
-    <svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="ringp" d="M8,52 C6,18 40,4 62,6 C92,9 98,36 94,58 C90,88 54,97 30,93 C8,89 4,66 12,44" fill="none" stroke="#a3161a" stroke-width="2.2" stroke-linecap="round" pathLength="100" style="stroke-dasharray:100 120;stroke-dashoffset:110" vector-effect="non-scaling-stroke"/></svg></div>
+    <svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="ringp" d="M8,52 C6,18 40,4 62,6 C92,9 98,36 94,58 C90,88 54,97 30,93 C8,89 4,66 12,44" fill="none" stroke="#a3161a" stroke-width="1.3" stroke-linecap="round" pathLength="100" style="stroke-dasharray:100 120;stroke-dashoffset:110"/></svg></div>
   <div id="n130" class="slip num" style="right:auto;left:130px;top:548px;transform:rotate(1.3deg)"><div class="n" style="color:#8b1519" id="n130v">130</div><div class="c">TWO MONTHS LATER</div></div>
   <div id="n6" class="slip num" style="top:520px"><div class="n">6</div><div class="c">BULLETS, AT LEAST</div></div>
   <div id="lt_f" class="slip lt"><div class="n">MAJOR PATRICK FERGUSON</div><div class="c">the only Briton on the field</div></div>
@@ -149,7 +149,7 @@ window.LAND=[];                        // the land-on-the-word table (SPEC.md is
 const land=(id,t,what)=>{ window.LAND.push({id,t:+t.toFixed(3),frame:Math.round(t*30),what}); return t; };
 
 /* ---------- camera ---------- */
-const cam={x:8452,y:6100,s:0.125,tilt:30,rot:-2};
+const cam={x:8452,y:6300,s:0.094,tilt:30,rot:-2.5};
 const world=$("#world"), tilt=$("#tilt");
 function applyCam(){ world.style.transform=`translate(${960-cam.x*cam.s}px,${540-cam.y*cam.s}px) scale(${cam.s})`; tilt.style.transform=`rotateX(${cam.tilt}deg) rotateZ(${cam.rot}deg)`; }
 const camTo=(t,d,v,ease)=>tl.to(cam,{...v,duration:d,ease:ease||"power2.inOut",onUpdate:applyCam},t);
@@ -163,17 +163,17 @@ function el(tag,cls,parent,html){ const e=document.createElement(tag); if(cls) e
 function block(side,x,y,rot){ const e=el("div","blk "+side,ov,"<i></i>"); gsap.set(e,{x,y,rotation:rot||0,opacity:0,scale:1}); e._p=[x,y]; return e; }
 function drop(e,t){ tl.fromTo(e,{opacity:0,scale:1.9,y:e._p[1]-26},{opacity:1,scale:1,y:e._p[1],duration:0.26,ease:"power3.in"},t-0.26); }
 function mv(e,t,d,x,y,ease){ tl.to(e,{x,y,duration:d,ease:ease||"power1.inOut"},t); e._p=[x,y]; }
-window.SHOTS=[]; function shot(x,y,ax,ay,t){ window.SHOTS.push(+t.toFixed(3)); const a=Math.atan2(ay-y,ax-x), mx=x+Math.cos(a)*24, my=y+Math.sin(a)*24;
+window.SHOTS=[]; function shot(x,y,ax,ay,t){ window.SHOTS.push(+t.toFixed(3)); const a=Math.atan2(ay-y,ax-x), mx=x+Math.cos(a)*34, my=y+Math.sin(a)*34;
   const f=el("div","flash"); gsap.set(f,{x:mx,y:my}); tl.set(f,{opacity:1,scale:1.6},t).set(f,{opacity:.6,scale:1},t+F).set(f,{opacity:0},t+2*F);
   const p=el("div","puff"); gsap.set(p,{x:mx,y:my,scale:.3}); tl.set(p,{opacity:.9},t+F).to(p,{x:mx+Math.cos(a)*16+10,y:my+Math.sin(a)*16-8,scale:1.7,opacity:0,duration:2.6,ease:"power1.out"},t+F); }
 function pin(x,y,cls){ const e=el("div","pin "+(cls||"")); e.innerHTML='<div class="sh"></div><div class="nd"></div><div class="hd"></div>'; gsap.set(e,{x,y,opacity:0}); return e; }
 function pinLand(e,t){ const nd=e.querySelector(".nd"), hd=e.querySelector(".hd"), sh=e.querySelector(".sh");
-  tl.set(e,{opacity:1},t-0.55).fromTo([nd,hd],{y:-420,x:150},{y:0,x:0,duration:0.55,ease:"power2.in"},t-0.55)
-    .fromTo(sh,{x:230,y:60,scale:3.2,opacity:.0},{x:0,y:0,scale:1,opacity:1,duration:0.55,ease:"power2.in"},t-0.55)
+  tl.set(e,{opacity:1},t-0.8).fromTo([nd,hd],{y:-230,x:90},{y:0,x:0,duration:0.8,ease:"power2.in"},t-0.8)
+    .fromTo(sh,{x:150,y:40,scale:3.0,opacity:.0},{x:0,y:0,scale:1,opacity:1,duration:0.8,ease:"power2.in"},t-0.8)
     .fromTo([nd,hd],{rotation:0},{rotation:5,duration:0.05,yoyo:true,repeat:3,transformOrigin:"50% 100%",ease:"sine.inOut"},t); }
-window.PAPER=[]; function show(sel,t,o){ if(typeof sel==="string"&&sel!=="#credit") window.PAPER.push(+t.toFixed(3)); o=o||{}; tl.fromTo(sel,{opacity:0,y:o.y==null?26:o.y,scale:o.s||1.04},{opacity:1,y:0,scale:1,duration:o.d||0.3,ease:"power3.out"},t-(o.d||0.3)); }
+window.PAPER=[]; function show(sel,t,o){ if(typeof sel==="string"&&sel!=="#credit") window.PAPER.push(+t.toFixed(3)); o=o||{}; tl.fromTo(sel,{opacity:0,y:o.y==null?26:o.y,scale:o.s||1.04},{opacity:1,y:0,scale:1,duration:Math.min(o.d||0.3,0.14),ease:"power3.out"},t-Math.min(o.d||0.3,0.14)); }
 function hide(sel,t,d){ tl.to(sel,{opacity:0,duration:d||0.3,ease:"power1.in"},t); }
-function slam(sel,t,d){ window.PAPER.push(+t.toFixed(3)); d=d||0.32; tl.fromTo(sel,{opacity:0,scale:1.28,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:d,ease:"power4.in"},t-d); }
+function slam(sel,t,d){ window.PAPER.push(+t.toFixed(3)); d=Math.min(d||0.32,0.2); tl.fromTo(sel,{opacity:0,scale:1.28,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:d,ease:"power4.in"},t-d); }
 let dateCur=null; function dateTo(t,txt){ const d=el("div","slip dslip",document.querySelector("#root"),txt); document.querySelector("#root").insertBefore(d,document.querySelector("#key"));
   if(dateCur) tl.to(dateCur,{rotationX:88,opacity:0,duration:0.14,ease:"power2.in"},t-0.30);
   tl.fromTo(d,{rotationX:-88,opacity:0},{rotationX:0,opacity:1,duration:0.16,ease:"back.out(2)"},t-0.16); dateCur=d; return d; }
@@ -199,11 +199,11 @@ dateTo(land("date-7-october",P("k-1|On the seventh of October"),"date slip reads
 const tKM=land("pin-kings-mountain",P("k-1|Kings Mountain")-2*F,"the brass pin touches the paper at King Mountain (2 frames early: a hit)");
 camTo(P("k-1|On the seventh of October")-0.3,tKM-0.35-(P("k-1|On the seventh of October")-0.3),{x:KM[0],y:KM[1]-40,s:1.05,tilt:12,rot:0},"power2.inOut");
 // the Loyalist blocks on the hill on "about a thousand of them"
-const RED=[[-62,-20],[-34,-52],[2,-30],[30,-62],[58,-34],[14,6],[-30,14],[52,2]].map((d,i)=>block("r",HILL[0]+d[0]*0.98,HILL[1]+d[1]*0.98,-32));
+const RED=[[-62,-20],[-34,-52],[2,-30],[30,-62],[58,-34],[14,6],[-30,14],[52,2]].map((d,i)=>block("r",HILL[0]+d[0]*1.36,HILL[1]+d[1]*1.36,-32));
 RED.forEach((b,i)=>drop(b,P("k-1|about a thousand")+0.25+0.11*i));
 const pKM=pin(KM[0],KM[1]); gsap.set(pKM,{scale:1.9}); pinLand(pKM,tKM);
-const cKM=el("div","carve",ov,"KINGS MOUNTAIN"); gsap.set(cKM,{x:KM[0]-430,y:KM[1]+250});
-tl.fromTo(cKM,{opacity:0,y:KM[1]+270},{opacity:1,y:KM[1]+250,duration:0.3,ease:"power3.out"},land("label-kings-mountain",P("k-1|Kings Mountain")+2*F,"raised lettering KINGS MOUNTAIN (text: on the word +2 frames)"));
+const cKM=el("div","carve",ov,"KINGS MOUNTAIN"); gsap.set(cKM,{x:KM[0]+70,y:KM[1]-190,rotation:-1.5});
+tl.fromTo(cKM,{opacity:0,y:KM[1]-170},{opacity:1,y:KM[1]-190,duration:0.2,ease:"power3.out"},land("label-kings-mountain",P("k-1|Kings Mountain")+2*F,"lettering KINGS MOUNTAIN readable (text: on the word +2 frames)")-0.2);
 camTo(tKM-0.35,5.4,{s:1.22,y:KM[1]+10,tilt:9},"sine.out");
 slam("#l_hour", land("one-hour-later",P("k-1|One hour later"),"line ONE HOUR LATER"),0.3);
 // "that army no longer existed": the red blocks are swept off the map
@@ -214,15 +214,15 @@ hide("#l_hour",P("k-2|They were hunted")-0.5,0.3); hide(cKM,P("k-2|They were hun
    C. k-2 21.0 - 45  the battle on the engraved hill
    ===================================================================================== */
 const t2=P("k-2|They were hunted");
-camTo(t2-0.35,2.2,{x:HILL[0]-40,y:HILL[1]-6,s:2.05,tilt:0,rot:0},"power2.inOut");
-camTo(t2+2.0,22,{s:2.3},"none");
+camTo(t2-0.35,2.2,{x:HILL[0]-40,y:HILL[1]-50,s:1.5,tilt:0,rot:0},"power2.inOut");
+camTo(t2+2.0,22,{s:1.66},"none");
 RED.forEach((b,i)=>{ tl.set(b,{scale:1},t2-0.1).to(b,{opacity:1,duration:0.3},t2+0.1); });
 // the riflemen ride in along the road from the west (the road is on the 1775 map)
-const ring=[[-178,-28],[-150,74],[-58,128],[60,118],[160,52],[176,-56],[92,-132],[-40,-140],[-132,-104]];
-const BLUE=ring.map((d,i)=>block("b",HILL[0]-520-30*i,HILL[1]-150+12*i,-20));
-BLUE.forEach((b,i)=>{ tl.to(b,{opacity:1,duration:0.25},t2+0.25+0.08*i); mv(b,t2+0.3+0.08*i,3.0,HILL[0]-260-14*(i%3),HILL[1]-60+16*i-60,"power1.out"); });
+const ring=[[-178,-28],[-150,74],[-58,128],[60,118],[160,52],[176,-56],[92,-132],[-40,-140],[-132,-104]].map(p=>[p[0]*1.42,p[1]*1.42]);
+const BLUE=ring.map((d,i)=>block("b",HILL[0]-760-44*i,HILL[1]-210+17*i,-20));
+BLUE.forEach((b,i)=>{ tl.to(b,{opacity:1,duration:0.25},t2+0.25+0.08*i); mv(b,t2+0.3+0.08*i,3.0,HILL[0]-400-20*(i%3),HILL[1]-90+24*i-90,"power1.out"); });
 slam("#n900", land("900-riflemen",WD("k-2","nine",1),"the number 900 is readable"),0.3); show("#key",P("k-2|Patriot militia"),{d:0.3});
-tl.to("#k_b",{opacity:1,duration:0.25},land("key-patriot",P("k-2|Patriot militia"),"key line PATRIOT MILITIA"));
+tl.to("#k_b",{opacity:1,duration:0.2},land("key-patriot",P("k-2|Patriot militia"),"key line PATRIOT MILITIA")-0.2);
 hide("#n900",P("k-2|At about three")-0.5,0.3);
 show("#dates",land("time-3pm",P("k-2|At about three"),"time slip 3 IN THE AFTERNOON"),{d:0.2});
 // surround
@@ -239,10 +239,10 @@ volley(tC+1.75,6,"b",0.86);                                // the pause before "
 // the Loyalists charge downhill with the bayonet (south-west side), the riflemen give ground
 const tL=land("charge-1",P("k-2|The Loyalists charged")+0.75,"the first red bayonet charge reaches its furthest point");
 tl.to("#k_r",{opacity:1,duration:0.25},P("k-2|The Loyalists charged"));
-[0,1,6].forEach((i,k)=>{ const b=RED[i], p=b._p.slice(); tl.to(b,{x:p[0]-74,y:p[1]+34+10*k,duration:0.7,ease:"power2.in"},tL-0.7).to(b,{x:p[0],y:p[1],duration:0.9,ease:"power1.inOut"},tL+0.9); });
+[0,1,6].forEach((i,k)=>{ const b=RED[i], p=b._p.slice(); tl.to(b,{x:p[0]-104,y:p[1]+48+14*k,duration:0.7,ease:"power2.in"},tL-0.7).to(b,{x:p[0],y:p[1],duration:0.9,ease:"power1.inOut"},tL+0.9); });
 [0,1,2,8].forEach((i)=>{ const b=BLUE[i]; tl.to(b,{x:HILL[0]+ring[i][0]*1.02,y:HILL[1]+ring[i][1]*1.02,duration:0.6,ease:"power1.out"},tL-0.45); });
 const tL2=land("charge-2",P("k-2|again and again")+0.55,"the second charge (the other side) reaches its furthest point");
-[3,4,7].forEach((i,k)=>{ const b=RED[i], p=b._p.slice(); tl.to(b,{x:p[0]+70,y:p[1]-30-8*k,duration:0.55,ease:"power2.in"},tL2-0.55).to(b,{x:p[0],y:p[1],duration:0.8,ease:"power1.inOut"},tL2+0.75); });
+[3,4,7].forEach((i,k)=>{ const b=RED[i], p=b._p.slice(); tl.to(b,{x:p[0]+98,y:p[1]-42-11*k,duration:0.55,ease:"power2.in"},tL2-0.55).to(b,{x:p[0],y:p[1],duration:0.8,ease:"power1.inOut"},tL2+0.75); });
 [4,5,6].forEach((i)=>{ const b=BLUE[i]; tl.to(b,{x:HILL[0]+ring[i][0]*1.02,y:HILL[1]+ring[i][1]*1.02,duration:0.5,ease:"power1.out"},tL2-0.35); });
 // "then came back, from tree to tree": the ring closes again, tighter, in hops
 const tB=land("ring-back",P("k-2|then came back")+0.7,"the blue ring is back on the slope");
@@ -255,7 +255,7 @@ volley(tT+1.05,5,"b",0.74);
    D. k-3 45.5 - 60  Ferguson
    ===================================================================================== */
 const t3=P("k-3|Their commander");
-camTo(t3-0.3,1.6,{x:HILL[0]+120,y:HILL[1]-10,s:2.5},"power2.inOut");
+camTo(t3-0.3,1.6,{x:HILL[0]+150,y:HILL[1]-50,s:1.8},"power2.inOut");
 const FERG=RED[4];                                           // his block, at the north-east end
 tl.to(FERG,{boxShadow:"0 0 0 4px #f3e3b0,0 5px 5px rgba(20,10,0,.55)",duration:0.2},P("k-3|Major Patrick Ferguson"));
 show("#lt_f", land("name-ferguson",P("k-3|Major Patrick Ferguson"),"name slip MAJOR PATRICK FERGUSON"),{d:0.3});
@@ -267,37 +267,38 @@ slam("#l_amer", land("both-sides-americans",P("k-3|on both sides"),"line ON BOTH
 hide("#l_amer",P("k-3|Ferguson tried")-0.45,0.3);
 // he rides for the gap and is shot from the saddle
 const tF=P("k-3|Ferguson tried"), fp=FERG._p.slice();
-tl.to(FERG,{x:fp[0]+78,y:fp[1]-52,duration:1.7,ease:"power1.in"},tF+0.2);
+tl.to(FERG,{x:fp[0]+110,y:fp[1]-74,duration:1.7,ease:"power1.in"},tF+0.2);
 const tShot=land("ferguson-falls",P("k-3|and was shot"),"Ferguson's block is struck and tips over");
-[[5,0],[6,0.07],[4,0.13]].forEach(([i,dt])=>shot(BLUE[i]._p[0],BLUE[i]._p[1],fp[0]+78,fp[1]-52,tShot-0.12+dt));
-tl.to(FERG,{rotation:58,scaleY:.72,duration:0.22,ease:"power3.in"},tShot-0.02).to(FERG,{boxShadow:"0 2px 2px rgba(20,10,0,.55)",opacity:.55,filter:"grayscale(.6)",duration:0.5},tShot+0.25);
+[[5,0],[6,0.07],[4,0.13]].forEach(([i,dt])=>shot(BLUE[i]._p[0],BLUE[i]._p[1],fp[0]+110,fp[1]-74,tShot-0.36+dt));
+tl.to(FERG,{rotation:58,scaleY:.72,duration:0.2,ease:"power3.in"},tShot-0.2).to(FERG,{boxShadow:"0 2px 2px rgba(20,10,0,.55)",opacity:.55,filter:"grayscale(.6)",duration:0.5},tShot+0.25);
 slam("#n6", land("six-bullets",WD("k-3","six",1),"the number 6 is readable"),0.25); hide("#n6",P("k-4|White flags")-0.5,0.3);
 
 /* =====================================================================================
    E. k-4 60.5 - 77  the white flags; the firing does not stop
    ===================================================================================== */
 const t4=P("k-4|White flags");
-camTo(t4-0.4,1.6,{x:HILL[0],y:HILL[1]-8,s:2.35},"power2.inOut");
+camTo(t4-0.4,1.6,{x:HILL[0],y:HILL[1]-40,s:1.62},"power2.inOut"); camTo(t4+1.3,9.8,{s:1.95,x:HILL[0]-20},"sine.inOut");
 const tW=land("white-flags",t4,"the first white flag is up");
 [1,6,3].forEach((i,k)=>{ const f=el("div","wflag"); gsap.set(f,{x:RED[i]._p[0]+4,y:RED[i]._p[1]-4,transformOrigin:"0% 100%"}); tl.fromTo(f,{opacity:0,rotation:-70},{opacity:1,rotation:0,duration:0.22,ease:"back.out(2)"},tW-0.22+0.3*k); f._i=i; RED[i]._flag=f; });
 // "The firing did not stop."
 const tN=land("firing-continues",P("k-4|The firing did not stop"),"blue shots go on after the flags");
 volley(tN+0.05,5,"b",0.74); volley(P("k-4|Some of the victors")-0.55,3,"b",0.74); volley(P("k-4|kept shooting")+0.0,5,"b",0.74);
-[0,2,5,7].forEach((i,k)=>{ const b=RED[i]; tl.to(b,{opacity:.0,rotation:-32+40,scale:.8,duration:0.6,ease:"power1.in"},[tN+0.5,P("k-4|remembering Patriots")+1.2,P("k-4|kept shooting")+0.3,P("k-4|kept shooting")+0.8][k]); });
+[0,2,5,7].forEach((i,k)=>{ const b=RED[i], tt=[tN+0.5,P("k-4|remembering Patriots")+0.3,P("k-4|remembering Patriots")+2.2,P("k-4|kept shooting")+0.35][k]; tl.to(b,{rotation:28,scaleY:.72,duration:0.2,ease:"power3.in"},tt).to(b,{opacity:.4,filter:"grayscale(.7)",duration:0.5},tt+0.2); });
+volley(P("k-4|remembering Patriots")+0.1,3,"b",0.74); volley(P("k-4|remembering Patriots")+2.0,3,"b",0.74);
 show("#lt_c", land("name-campbell",P("k-4|Colonel William Campbell"),"name slip COLONEL WILLIAM CAMPBELL (no portrait exists)"),{d:0.3}); hide("#lt_c",P("k-4|It is murder")-0.75,0.3);
 const tQ=land("quote-murder",P("k-4|It is murder"),"the quote card is fully readable");
 tl.to([".dslip","#dates","#key"],{autoAlpha:0,duration:0.15},tQ-0.6);
-tl.fromTo("#q",{opacity:0,y:60,rotation:-3,scale:1.06},{opacity:1,y:0,rotation:-.6,scale:1,duration:0.4,ease:"power3.out"},tQ-0.4);
+tl.fromTo("#q",{opacity:0,y:60,rotation:-3,scale:1.06},{opacity:1,y:0,rotation:-.6,scale:1,duration:0.16,ease:"power3.out"},tQ-0.16);
 tl.to("#qhl",{scaleX:1,duration:0.35,ease:"power2.out"},WD("k-4","murder",1)+0.05).to("#q .a",{opacity:1,duration:0.3},tQ+1.1);
-camTo(tQ-0.4,2.4,{s:2.1},"sine.out");
-hide("#q",P("k-5|In sixty-five minutes")-0.35,0.3); tl.to([".dslip","#key"],{autoAlpha:1,duration:0.3},P("k-5|In sixty-five minutes")-0.05);
+camTo(tQ-0.4,2.4,{s:1.8},"sine.out");
+hide("#q",P("k-5|In sixty-five minutes")-0.35,0.3); tl.to([".dslip","#key"],{autoAlpha:1,duration:0.3},P("k-5|In sixty-five minutes")-0.05); tl.to("#key",{autoAlpha:0,duration:0.4},P("k-5|In sixty-five minutes")+1.3);
 
 /* ---------- real documents: the page slides onto the desk, a marker runs over the line as it is spoken ---------- */
 const DS=0.46;                                                // page scale (the scans are 2736 px wide)
 function docSet(id,x0,y0){ gsap.set("#"+id+"pg",{scale:DS,x:-x0*DS,y:-y0*DS}); gsap.set("#"+id+" .hl",{scaleX:0}); }
 function docIn(id,t){ window.PAPER.push(+t.toFixed(3)); tl.fromTo("#"+id,{opacity:0,x:140,y:30},{opacity:1,x:0,y:0,duration:0.4,ease:"power3.out"},t-0.4); }
 function mark(hid,t,d){ tl.to("#"+hid,{scaleX:1,duration:d||0.55,ease:"power1.inOut"},t); }
-docSet("d510",300,960); docSet("d511",330,700); docSet("d340",330,960);
+docSet("d510",300,1150); docSet("d511",330,700); docSet("d340",330,960);
 /* =====================================================================================
    F. k-5 77.6 - 93.3  the numbers and the open loop
    ===================================================================================== */
@@ -309,9 +310,9 @@ slam("#n65", land("65-minutes",t5,"the number 65 is readable"),0.3); docIn("d510
 // the prisoners' march: a red thread leaves the ridge
 const svg=document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setAttribute("class","th"); svg.setAttribute("width","16904"); svg.setAttribute("height","12431"); ov.appendChild(svg);
 function thread(d,w){ const sh=document.createElementNS(svg.namespaceURI,"path"), p=document.createElementNS(svg.namespaceURI,"path");
-  for(const [e,st,sw,o] of [[sh,"rgba(20,8,0,.45)",w+4,6],[p,"#b01b20",w,0]]){ e.setAttribute("d",d); e.setAttribute("fill","none"); e.setAttribute("stroke",st); e.setAttribute("stroke-width",sw); e.setAttribute("stroke-linecap","round"); e.setAttribute("pathLength","100"); e.style.strokeDasharray="100 120"; e.style.strokeDashoffset="110"; if(o) e.setAttribute("transform",`translate(${o},${o+4})`); svg.appendChild(e); } return [sh,p]; }
+  for(const [e,st,sw,o] of [[sh,"rgba(20,8,0,.28)",w+2,3],[p,"#b01b20",w,0]]){ e.setAttribute("d",d); e.setAttribute("fill","none"); e.setAttribute("stroke",st); e.setAttribute("stroke-width",sw); e.setAttribute("stroke-linecap","round"); e.setAttribute("pathLength","100"); e.style.strokeDasharray="100 120"; e.style.strokeDashoffset="110"; if(o) e.setAttribute("transform",`translate(${o},${o+4})`); svg.appendChild(e); } return [sh,p]; }
 const th1=thread(`M${KM[0]},${KM[1]} C${KM[0]-260},${KM[1]-140} ${BIG[0]+260},${BIG[1]+220} ${BIG[0]},${BIG[1]}`,9);
-const th2=thread(`M${BIG[0]},${BIG[1]} C${BIG[0]+700},${BIG[1]-1100} ${BETH[0]-900},${BETH[1]+500} ${BETH[0]},${BETH[1]} S${HILLS[0]-700},${HILLS[1]-260} ${HILLS[0]},${HILLS[1]}`,14);
+const th2=thread(`M${BIG[0]},${BIG[1]} C${BIG[0]+700},${BIG[1]-1100} ${BETH[0]-900},${BETH[1]+500} ${BETH[0]},${BETH[1]} S${HILLS[0]-700},${HILLS[1]-260} ${HILLS[0]},${HILLS[1]}`,10);
 tl.set(pKM,{opacity:1},t5+1.4);
 tl.to("#d510pg",{y:-2420*DS,duration:0.7,ease:"power2.inOut"},P("k-5|More than six hundred")-0.75);
 const tM=P("k-5|More than six hundred"), tSix=land("600-prisoners",WD("k-5","six",1),"the number 600+ is readable (count-up finished)");
@@ -338,10 +339,10 @@ const t6=P("k-6|One week after");
 dateTo(land("date-14-october",t6,"date slip reads 14 OCTOBER 1780"),"14 OCTOBER 1780");
 const tBg=land("pin-biggerstaffs",WD("k-6","Biggerstaff's",1)-2*F,"the pin touches the paper at Biggerstaff's (approximate position)");
 camTo(t6-0.4,tBg-0.2-(t6-0.4),{x:BIG[0]+350,y:BIG[1]-10,s:1.5,tilt:6,rot:0},"power2.inOut");
-tl.to("#night",{opacity:.62,duration:2.6,ease:"sine.inOut"},t6-0.2).to("#lamp",{opacity:.25,duration:2.6},t6-0.2);
+tl.to("#night",{opacity:.9,duration:2.6,ease:"sine.inOut"},t6-0.2).to("#lamp",{opacity:.25,duration:2.6},t6-0.2);
 const pB=pin(BIG[0],BIG[1],"red"); pinLand(pB,tBg);
-const cB=el("div","carve",ov,"BIGGERSTAFF’S"); gsap.set(cB,{x:BIG[0]-215,y:BIG[1]+64,fontSize:38,letterSpacing:6});
-tl.fromTo(cB,{opacity:0},{opacity:1,duration:0.3},land("label-biggerstaffs",WD("k-6","Biggerstaff's",1)+2*F,"raised lettering BIGGERSTAFF'S"));
+const cB=el("div","carve",ov,"BIGGERSTAFF’S"); gsap.set(cB,{x:BIG[0]+44,y:BIG[1]-92,fontSize:38,letterSpacing:6,rotation:1.2});
+tl.fromTo(cB,{opacity:0},{opacity:1,duration:0.2},land("label-biggerstaffs",WD("k-6","Biggerstaff's",1)+2*F,"lettering BIGGERSTAFF'S readable")-0.2);
 // torch light (deterministic flicker)
 const torch=$("#torch"); const tTor=P("k-6|the victors put");
 tl.fromTo(torch,{opacity:0},{opacity:1,duration:1.2},tTor);
@@ -349,7 +350,7 @@ tl.fromTo(torch,{opacity:0},{opacity:1,duration:1.2},tTor);
 const rows=$("#trows"); for(let i=0;i<32;i++){ rows.appendChild(document.createElement("s")); if(i%5===4) rows.lastChild.style.marginRight="16px"; }
 const nine=$("#tnine"); for(let i=0;i<9;i++) nine.appendChild(document.createElement("s"));
 const tTh=land("thirty-condemned",P("k-6|More than thirty"),"heading MORE THAN THIRTY CONDEMNED");
-tl.fromTo("#tally",{opacity:0,y:40},{opacity:1,y:0,duration:0.3,ease:"power3.out"},tTh-0.3).to("#tally .h",{opacity:1,duration:0.2},tTh-0.2);
+tl.fromTo("#tally",{opacity:0,y:40},{opacity:1,y:0,duration:0.14,ease:"power3.out"},tTh-0.14).to("#tally .h",{opacity:1,duration:0.1},tTh-0.1);
 tl.to("#trows s",{scaleY:1,duration:0.12,stagger:0.045,ease:"power2.out",transform:"rotate(4deg) scaleY(1)"},tTh+0.1);
 docIn("d511",tTh+0.3); mark("h30",land("mark-condemed-thirty",tTh+0.5,"marker starts on the diary line 'They condemed thirty' (done +0.7 s)"),0.7); hide("#d511",P("k-6|three at a time")-0.55,0.2);
 docIn("d340",P("k-6|three at a time")-0.05); mark("h3",land("mark-three-at-a-time",P("k-6|three at a time")+0.05,"marker starts on 'They were swung off three at a time' (done +0.5 s)"),0.5);
@@ -367,18 +368,18 @@ const t7=P("k-7|Everyone remembers");
 hide(["#tally",cB,"#d340"],t7-0.5,0.35); tl.to(torch,{opacity:0,duration:1.0},t7-0.6);
 tl.to("#night",{opacity:.0,duration:2.4,ease:"sine.inOut"},t7-0.4).to("#lamp",{opacity:1,duration:2.4},t7-0.4);
 camTo(t7-0.5,5.5,{x:6400,y:3300,s:0.30,tilt:22,rot:-1.5},"power2.inOut");
-tl.set(cKM,{x:KM[0]-800,y:KM[1]+230,fontSize:150,letterSpacing:22},t7).to(cKM,{opacity:1,duration:0.35},WD("k-7","Kings",1)+0.0);
+tl.set(cKM,{x:KM[0]+160,y:KM[1]-330,fontSize:150,letterSpacing:22},t7).to(cKM,{opacity:1,duration:0.35},WD("k-7","Kings",1)+0.0);
 tl.to([".dslip","#key"],{autoAlpha:0,duration:0.3},t7+0.2);
 show("#endl", land("what-happened-next",WD("k-7","what",1),"line WHAT HAPPENED NEXT"),{d:0.3});
 show("#endl2", land("to-both-armies",P("k-7|to both armies"),"line TO BOTH ARMIES"),{d:0.3});
 show("#credit",t7+1.0,{d:0.5,y:0});
-camTo(t7+5.0,8.6,{s:0.36,tilt:25},"sine.inOut");
+camTo(t7+5.0,8.6,{x:8200,y:6000,s:0.105,tilt:27,rot:-2.5},"sine.inOut");
 hide(["#endl","#endl2",cKM],P("k-7|And it begins")-0.2,0.4);
 const tCh=land("chapter-fire-and-sword",P("k-7|fire and sword"),"chapter title FIRE AND SWORD has landed");
 tl.to("#dark",{opacity:.86,duration:2.3,ease:"sine.inOut"},P("k-7|And it begins")+0.1).to("#credit",{opacity:0,duration:0.4},P("k-7|And it begins"));
 tl.set("#ch",{opacity:1},P("k-7|with a threat")-0.3).to("#ch .k",{opacity:1,duration:0.4},land("chapter-one",P("k-7|with a threat"),"kicker CHAPTER ONE")-0.4).to("#ch .rule",{scaleX:1,duration:0.5,ease:"power2.out"},P("k-7|with a threat"));
 slam("#ch .t",tCh,0.38);
-tl.fromTo("#leak",{opacity:0,xPercent:-30},{opacity:.75,xPercent:40,duration:1.1,ease:"sine.inOut"},tCh-0.15).to("#leak",{opacity:0,xPercent:90,duration:1.0,ease:"sine.in"},tCh+0.95);
+tl.fromTo("#leak",{opacity:0,xPercent:-10},{opacity:.75,xPercent:8,duration:1.1,ease:"sine.inOut"},tCh-0.15).to("#leak",{opacity:0,xPercent:24,duration:1.0,ease:"sine.in"},tCh+0.95);
 tl.fromTo("#ch .t",{scale:1},{scale:1.045,duration:DUR-tCh-0.02,ease:"none",immediateRender:false},tCh+0.01);
 
 /* ---------- always: grain + torch flicker as functions of time ---------- */

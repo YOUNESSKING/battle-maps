@@ -9,7 +9,7 @@ W = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 words = [(w["start"], w["w"]) for p in W["paragraphs"] for w in p["words"]]
 def near(t): i = min(range(len(words)), key=lambda k: abs(words[k][0] - t)); return " ".join(w for _, w in words[i:i + 4]), words[i][0]
 def grab(f):
-    r = subprocess.run(["ffmpeg", "-v", "error", "-i", mp4, "-vf", f"select=eq(n\\,{f}),scale=480:270", "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True)
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{(f + 0.5) / 30:.4f}", "-i", mp4, "-vf", "scale=480:270", "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True)
     import io; return Image.open(io.BytesIO(r.stdout)).convert("RGB")
 F = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15)
 cols = 3; rows = (len(L) + cols - 1) // cols; cw, ch = 980, 300

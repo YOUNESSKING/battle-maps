@@ -40,7 +40,7 @@
    "id": "label-kings-mountain",
    "t": 15.867,
    "frame": 476,
-   "what": "raised lettering KINGS MOUNTAIN (text: on the word +2 frames)"
+   "what": "lettering KINGS MOUNTAIN readable (text: on the word +2 frames)"
   },
   {
    "id": "one-hour-later",
@@ -208,7 +208,7 @@
    "id": "label-biggerstaffs",
    "t": 96.327,
    "frame": 2890,
-   "what": "raised lettering BIGGERSTAFF'S"
+   "what": "lettering BIGGERSTAFF'S readable"
   },
   {
    "id": "thirty-condemned",
@@ -289,9 +289,9 @@
   44.988,
   45.15,
   45.288,
-  56.25,
-  56.32,
-  56.38,
+  56.01,
+  56.08,
+  56.14,
   62.333,
   62.473,
   62.601,
@@ -304,7 +304,13 @@
   69.345,
   69.464,
   69.614,
-  69.722
+  69.722,
+  65.135,
+  65.275,
+  65.392,
+  67.035,
+  67.191,
+  67.299
  ],
  "paper": [
   1.02,
