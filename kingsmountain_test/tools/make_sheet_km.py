@@ -38,7 +38,7 @@ for k, ang in (("a", 35), ("b", -20)): ford(ang).resize((300, 300), Image.LANCZO
 PL = [  # key, name, plate px (2 x kit map px), symbol file, symbol width on the plate (wide view), label size
     ("gilbert", "Gilbert Town", (1942, 1142), "pl_town.png", 520, 92), ("charlotte", "Charlotte", (5144, 1774), "pl_town.png", 520, 92),
     ("cowpens", "The Cowpens", (2304, 2096), "pl_home.png", 250, 64), ("biggerstaffs", None, (2280, 1018), "pl_home.png", 250, 0),
-    ("cherokee", "Cherokee Ford", (3060, 2322), "pl_ford_a.png", 230, 64), ("alexanders", "Alexander's Ford", (1638, 1514), "pl_ford_b.png", 230, 64)]
+    ("cherokee", "Cherokee Ford", (3060, 2322), "pl_ford_a.png", 380, 64), ("alexanders", "Alexander's Ford", (1638, 1514), "pl_ford_b.png", 380, 64)]
 out = []
 for key, name, (x, y), sym, w, ls in PL:
     e = dict(key=key, x=x, y=y, sym=sym, w=w, above=key in ("gilbert", "charlotte"))   # the two town names sit above their towns, clear of the fords and the name slip
