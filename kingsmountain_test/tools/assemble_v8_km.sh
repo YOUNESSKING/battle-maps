@@ -13,7 +13,7 @@
 # Every join is a 6-frame dissolve; each clip keeps its own film time, so the landings stay on their words.
 # usage: bash tools/assemble_v8_km.sh -> build/KingsMountain_V8_kit.mp4 (+ qa_gates). PRIVATE kit renders: never commit the result.
 set -e; cd /home/user/battle-maps/kingsmountain_test
-KW=/home/user/kits/first-light/work_kingsmountain/out; A=renders_v5/v5_0-10.5.mp4; C=renders_v5/v5_77-121.5.mp4; V=build/KingsMountain_V1_ours.mp4; R=renders_v5
+KW=${KW:-/home/user/kits/first-light/work_kingsmountain/out}; A=renders_v5/v5_0-10.5.mp4; C=renders_v5/v5_77-121.5.mp4; V=build/KingsMountain_V1_ours.mp4; R=renders_v5
 N="fps=30,format=yuv420p,settb=AVTB,setsar=1"
 ffmpeg -v error -y -i $V -i $R/s1.mp4 -i $R/s2.mp4 -i $R/s3.mp4 -i $R/s4.mp4 -filter_complex "
 [0:v]trim=start_frame=300:end_frame=354,setpts=PTS-STARTPTS,delogo=x=50:y=55:w=330:h=112,$N[d];
