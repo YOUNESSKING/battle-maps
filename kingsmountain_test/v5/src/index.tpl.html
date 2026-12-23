@@ -187,7 +187,7 @@ const tBg=land("pin-biggerstaffs",WD("k-6","Biggerstaff's",1)-2*F,"the pin touch
 camTo(t6-0.4,tBg-0.2-(t6-0.4),{x:BIG[0]+620,y:BIG[1]-150,s:1.05,tilt:6,rot:0},"power2.inOut");
 tl.to("#night",{opacity:.8,duration:2.6,ease:"sine.inOut"},t6-0.2).to("#lamp",{opacity:.25,duration:2.6},t6-0.2);
 const pB=pin(BIG[0],BIG[1],"red",1.3); pinLand(pB,tBg);
-const cB=tag(BIG[0],BIG[1],"BIGGERSTAFF’S",30,-200,1.2);
+const cB=tag(BIG[0],BIG[1],"BIGGERSTAFF’S",10,-235,1.2);
 tl.fromTo(cB.c,{opacity:0},{opacity:1,duration:0.2},land("label-biggerstaffs",WD("k-6","Biggerstaff's",1)+2*F,"lettering BIGGERSTAFF'S readable")-0.2);
 // the victors and their prisoners at the farm
 const camp=[["b",-150,70],["b",-70,150],["b",110,130],["b",170,-30],["r",-40,40],["r",30,70],["r",70,10]].map(([sd,dx,dy])=>unit(sd,BIG[0]+dx,BIG[1]+dy));
@@ -217,7 +217,8 @@ camTo(tBg,12,{s:1.2},"none");
 const t7=P("k-7|Everyone remembers");
 // a map name is either fully readable or not there: it steps out while a card or slip would cover part of it
 tl.to(LB.gilbert,{opacity:0,duration:0.3},t6-0.4).to(LB.gilbert,{opacity:1,duration:0.4},P("k-7|And it begins")+0.2);
-tl.set(LB.charlotte,{opacity:0},T_RISE-0.4).to(LB.charlotte,{opacity:1,duration:0.4},P("k-5|More than six hundred")-0.3);
+tl.set(LB.charlotte,{opacity:0},T_RISE-0.4).to(LB.charlotte,{opacity:1,duration:0.4},t7-0.2);   // the counters and the diary page sit over it from the rise to the teaser
+tl.to(Object.values(LB),{opacity:0,duration:0.25},P("k-1|In seventeen eighty")-0.35).to(Object.values(LB),{opacity:1,duration:0.4},P("k-1|Britain was close")+1.2);   // under the raised 1780 / THE CAROLINAS
 hide(["#tally",cB.c,"#d340"],t7-0.5,0.35); tl.to(torch,{opacity:0,duration:1.0},t7-0.6); camp.forEach(u=>tl.to(u.b,{opacity:0,duration:0.5},t7-0.5)); tl.to(pB.pin,{opacity:0,duration:0.5},t7-0.5);
 tl.to("#night",{opacity:.0,duration:2.4,ease:"sine.inOut"},t7-0.4).to("#lamp",{opacity:1,duration:2.4},t7-0.4); tl.to(th1,{opacity:0,duration:0.6},t7-0.4);
 camTo(t7-0.5,4.6,{x:HOME.x+850,y:HOME.y-150,s:0.40,tilt:20,rot:-1},"power2.inOut");
