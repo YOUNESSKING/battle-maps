@@ -109,7 +109,7 @@ function bez(p0,p1,p2,p3,u){ u=Math.max(0,Math.min(1,u)); const a=1-u; return [a
    easing down as the camera comes close (tools/make_sheet_km.py -> places.json; FACT_NOTES rows 20-25) ---------- */
 for(const p of __PLACES__){ const f=fx(p.x,p.y); f.pl=true; const im=el("img","",f.el); im.src="assets/"+p.sym; const h=p.sym==="pl_town.png"?p.w*458/492:p.sym==="pl_home.png"?p.w*0.8:p.w;
   im.style.cssText=`position:absolute;width:${p.w}px;left:${-p.w/2}px;top:${-h/2}px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))`;
-  if(p.label){ const lb=el("img","",f.el); lb.src="assets/"+p.label; lb.style.cssText=`position:absolute;left:${-p.ax}px;top:${p.above?-h/2-p.lh+10:h/2-6}px`; } }
+  if(p.label){ const lb=el("img","",f.el); lb.src="assets/"+p.label; lb.style.cssText=`position:absolute;left:${-p.ax-(p.key==="charlotte"?170:0)}px;top:${p.above?-h/2-p.lh+10:h/2-6}px`; } }
 
 /* =====================================================================================
    A. 0 - 9.5  HOME: our overview of the Carolina border country. Units on screen from the first frame.
