@@ -5,20 +5,6 @@
  ],
  "places": [
   {
-   "key": "kings_mountain",
-   "sym": "battle",
-   "w": 230,
-   "name": "Kings Mountain",
-   "side": "at",
-   "size": 84,
-   "tracking": 0.09,
-   "ldx": -813,
-   "ldy": 115,
-   "lift": 1.22,
-   "was": "1780: a wooded ridge, no settlement; battle of 7 Oct 1780",
-   "src": "= km/ridge_centre (research/GEO.json kmw/kings_mountain)"
-  },
-  {
    "key": "charlotte",
    "sym": "town",
    "w": 290,
@@ -26,8 +12,8 @@
    "side": "at",
    "size": 84,
    "tracking": 0.09,
-   "sdx": 26,
-   "sdy": 4,
+   "sdx": 42,
+   "sdy": 6,
    "ldx": 342,
    "ldy": 221,
    "lift": 1.22,
@@ -92,8 +78,8 @@
     32.776,
     -79.931
    ],
-   "ldx": 566,
-   "ldy": 75,
+   "ldx": 601,
+   "ldy": 86,
    "lift": 1.22,
    "was": "1780: Charles Town, the largest town of the South, British-held since 12 May 1780 (renamed Charleston 1783: the film uses Charleston)",
    "src": "marion/kit/PLACES.md charleston; not in GEO.json"
@@ -170,14 +156,14 @@
   {
    "key": "atlantic_name",
    "xy": [
-    2400,
-    1100
+    2430,
+    1095
    ],
    "sym": "none",
    "name": "ATLANTIC OCEAN",
    "side": "at",
-   "size": 70,
-   "tracking": 0.24,
+   "size": 68,
+   "tracking": 0.18,
    "colour": [
     206,
     222,
@@ -185,20 +171,20 @@
    ],
    "curve": [
     [
-     -440,
-     70
+     -420,
+     66
     ],
     [
-     -150,
-     24
+     -140,
+     22
     ],
     [
-     150,
-     -26
+     140,
+     -24
     ],
     [
-     440,
-     -80
+     420,
+     -76
     ]
    ],
    "was": "ocean",
@@ -244,8 +230,8 @@
   {
    "key": "lake_michigan_name",
    "xy": [
-    905,
-    205
+    952,
+    215
    ],
    "sym": "none",
    "name": "Lake Michigan",
@@ -351,14 +337,28 @@
    ],
    "was": "river",
    "src": "kit/data/river_lines.json ohio_e"
+  },
+  {
+   "key": "kings_mountain",
+   "sym": "battle",
+   "w": 230,
+   "name": "Kings Mountain",
+   "side": "at",
+   "size": 84,
+   "tracking": 0.09,
+   "ldx": -813,
+   "ldy": 115,
+   "lift": 1.22,
+   "was": "1780: a wooded ridge, no settlement; battle of 7 Oct 1780",
+   "src": "= km/ridge_centre (research/GEO.json kmw/kings_mountain)"
   }
  ],
  "compass": {
   "xy": [
-   2640,
-   1230
+   2650,
+   1275
   ],
-  "r": 105
+  "r": 88
  },
  "scale": {
   "xy": [

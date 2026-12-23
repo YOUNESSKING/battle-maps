@@ -1,0 +1,280 @@
+{
+ "name": "Kings Mountain (Battle 30): the opening dive onto the ridge",
+ "maps": {
+  "wide": "kmwide",
+  "wideSize": [
+   2880,
+   1620
+  ],
+  "close": "km14",
+  "closeBox": [
+   1607.125,
+   938.25,
+   360,
+   202.5
+  ]
+ },
+ "K": 1.6,
+ "target": [
+  1787.125,
+  1039.5
+ ],
+ "sw": 18.5,
+ "landDur": 1.4,
+ "dur": 20.7,
+ "landKey": {
+  "at": [
+   1518.0,
+   706.0
+  ],
+  "dist": 45.98,
+  "tilt": 7,
+  "yaw": 0,
+  "fov": 32
+ },
+ "gradeMatch": {
+  "M3": [
+   74.3,
+   78.9,
+   54.7
+  ],
+  "S3": [
+   17.2,
+   15.5,
+   12.0
+  ],
+  "M2": [
+   73.8,
+   78.3,
+   47.2
+  ],
+  "S2": [
+   19.2,
+   17.0,
+   13.7
+  ]
+ },
+ "plaque": {
+  "t": 98,
+  "month": ""
+ },
+ "roads": {
+  "OV": [
+   [
+    1155,
+    1046
+   ],
+   [
+    1179,
+    1056
+   ],
+   [
+    1205,
+    1051
+   ],
+   [
+    1231,
+    1058
+   ],
+   [
+    1257,
+    1059
+   ],
+   [
+    1282,
+    1069
+   ],
+   [
+    1305,
+    1081
+   ],
+   [
+    1326,
+    1098
+   ],
+   [
+    1351,
+    1107
+   ],
+   [
+    1377,
+    1119
+   ],
+   [
+    1403,
+    1112
+   ],
+   [
+    1429,
+    1109
+   ],
+   [
+    1454,
+    1100
+   ],
+   [
+    1481,
+    1097
+   ],
+   [
+    1505,
+    1107
+   ],
+   [
+    1508,
+    1135
+   ],
+   [
+    1524,
+    1158
+   ],
+   [
+    1550,
+    1150
+   ],
+   [
+    1576,
+    1145
+   ],
+   [
+    1600,
+    1134
+   ],
+   [
+    1620,
+    1118
+   ],
+   [
+    1637,
+    1097
+   ],
+   [
+    1651,
+    1076
+   ],
+   [
+    1672,
+    1058
+   ],
+   [
+    1692,
+    1042
+   ],
+   [
+    1714,
+    1023
+   ],
+   [
+    1736,
+    1003
+   ],
+   [
+    1761,
+    1014
+   ],
+   [
+    1781,
+    1031
+   ]
+  ]
+ },
+ "pins": [
+  {
+   "kind": "flag",
+   "src": "assets/km_red_box.png",
+   "p": [
+    1786.3,
+    1040.0
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/km_red_box.png",
+   "p": [
+    1787.1,
+    1039.5
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/km_red_box.png",
+   "p": [
+    1788.0,
+    1039.0
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/km_blue_box.png",
+   "p": [
+    1785.3,
+    1038.3
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/km_blue_box.png",
+   "p": [
+    1786.1,
+    1037.8
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/km_blue_box.png",
+   "p": [
+    1787.0,
+    1037.3
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/km_blue_box.png",
+   "p": [
+    1787.3,
+    1041.7
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/km_blue_box.png",
+   "p": [
+    1788.1,
+    1041.2
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/km_blue_box.png",
+   "p": [
+    1789.0,
+    1040.7
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/km_blue_box.png",
+   "p": [
+    1785.4,
+    1040.5
+   ]
+  },
+  {
+   "kind": "flag",
+   "src": "assets/km_blue_box.png",
+   "p": [
+    1788.9,
+    1038.5
+   ]
+  }
+ ],
+ "flagsOffBeforeSwap": 0.2,
+ "trace": {
+  "roads": [
+   "OV"
+  ],
+  "t0": 98,
+  "t1": 99
+ },
+ "_content": "Agent A, 2026-12-23. FILM seconds. Coordinator's timeline: orbit title + desk to ~17 s, the dive on 'One hour later, that army no longer existed' (17.24-20.4): sw 18.5, landing sw + 1.4 = 19.9; seen from ~17.0 s. Maps, closeBox, target, landKey = the test's. gradeMatch MEASURED (landed 3D frame vs s1's 2D frame without units, centre 900 x 600). plaque t 98 = never drawn (the date slip is laid over in assembly). trace 98 = never drawn. Pins = the 2h box art (units.json) at their START places. The locked page draws a flag pin 34 px wide (51 px in the film) and cannot move it, so tools/dive_frames_km.py takes the clean dive's frames (same dive, sw 7.5 = 330 frames earlier) and lays the same art over them at the 2h size, projected and cloud-dimmed by the page's own numbers, the blue ring closing in."
+}

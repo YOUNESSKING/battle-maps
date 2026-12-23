@@ -7,19 +7,17 @@ CSS = (f'<style id="v5-units">html:root{{--carth:{U["blue"]};--rome:{U["red"]}}}
        f'.unit .blk{{scale:{U["scale"]};border-color:{U["edge"]} !important;box-shadow:0 0 0 1px rgba(20,16,8,.7),0 5px 9px rgba(0,0,0,.55) !important}}'
        # furniture option B (owner: "keep the elements of the new look"): the Style W date plaque, pocket watch and THE ARMIES key are hidden;
        # the new look's date slip, time slip and side key are laid over the film by tools/assemble_v5_km.sh
+       # the banner's name plaque 1.55x: the commander's name must read on a phone (the test's was ~8 px high at 640 px)
+       '.bn-name{scale:1.55;transform-origin:50% 88%}'
        '.plq,.legend,div.abs:has(> svg #gmoCase){visibility:hidden !important}</style>')
-V7 = {
- "s3": [('name: "FERGUSON", nameAt: W_.surname - 0.1 });', '});\nconst FGB = BANNER("ferguson", "Ferguson", "gb", "fg", W_.surname - 0.1, { side: "up" }); gsap.set(FGB.firstElementChild, { scale: BSC, transformOrigin: "50% 100%" });'),
-        ('{ const tg = B.units.fg.el.querySelector(".tag"); if (tg) {', '{ tl.to(FGB, { rotation: -72, y: 10, transformOrigin: "50% 100%", duration: 0.7, ease: "power2.in" }, W_.shot); tl.to(FGB, { autoAlpha: 0, duration: 0.6 }, W_.shot + 0.9); }\n{ const tg = B.units.fg.el.querySelector(".tag"); if (tg) {')],
- "s4": [('{ name: "CAMPBELL", nameAt: W_.surname - 0.1 }', '{}'),
-        ('// "Colonel William Campbell": the blue tag (UNIT nameAt)', '{ const CB = BANNER("campbell", "Campbell", "us", "cam", W_.surname - 0.1, { photo: "assets/media/campbell_noface.png", side: "up" }); gsap.set(CB.firstElementChild, { scale: BSC, transformOrigin: "50% 100%" }); }\n// "Colonel William Campbell": the blue tag (UNIT nameAt)')],
-}
+# V7 (owner: "keep the portrait on a pole too of the commanders"): in the film the scene sources call the kit's BANNER themselves
+# (BSC = units.json banner_scale); this table stays for scenes that still need a patch: {scene: [(old, new), ...]}.
+V7 = {}
 for s in sys.argv[1:]:
     d = f"scenes_v5/{s}"; shutil.rmtree(d, ignore_errors=True); shutil.copytree(f"scenes/{s}", d, symlinks=True)
     shutil.rmtree(f"{d}/renders", ignore_errors=True)
     h = open(f"{d}/index.html").read(); n = (h.count(OLD_B), h.count(OLD_R))
     h = h.replace(OLD_B, U["blue"]).replace(OLD_R, U["red"]).replace("</head>", CSS + "</head>", 1)
-    # V7 (owner: "keep the portrait on a pole too of the commanders"): the kit's BANNER (2f) in place of the name tags.
     # Ferguson = his authentic miniature (assets/media/ferguson_head.png; SOURCES.md); Campbell = name + side colour, NO face (no likeness exists).
     for old, new in V7.get(s, []):
         assert old in h, (s, old[:50]); h = h.replace(old, new.replace("BSC", str(U.get("banner_scale", 1.7))))

@@ -40,3 +40,28 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
    riflemen (the official report's figure), one hour (65 minutes), nine hanged on 14 October = one week later.
 6. **The look is built as a kit:** `DESK_KIT_BRIEF.md` -> `desk/` (the V6 desk composition turned into a small API so each chapter is a short
    scene script); the Style W battle scenes keep `kit/build_scene.py --borrow` with the unit setting applied on top, as in the test.
+7. **Fact check A** (`research/FACTCHECK_A.md`, independent agent): 19 WRONG + 56 HEDGE, all WRONG and nearly all HEDGE applied before the
+   voice was recorded (e.g. Campbell RAN among his men: he was on foot; the 4,000 militia = the Ninety Six district alone; four days over
+   the mountains, not two; Winston was on Sevier's side; Ferguson's "post" sentence read in full; Hughes's and Greene's quotations
+   complete; Franklin declared in 1784; Shelby "helped to beat" the British at the Thames; Dr McLean was himself a veteran; Allaire's
+   diary ends in 1780). Script v1.1: 3,616 words, narration 22:47 (1367.4 s incl. the 1.0 s lead-in and 3.4 s chapter gaps for the title cards).
+8. **Titles:** the orchestrator recommends B (98) as the main title to the owner, A and C for Test & Compare; the owner picks at the end.
+9. **q-1 (the Waxhaws) stays on the battle map** as a Style W scene with a paper card (not a desk scene): one dive into the battle at
+   chapter 2 and one rise at q-4, instead of rise - dive - rise inside two minutes.
+10. **Maps** (map agent, `build/maps_proof.jpg`): kmwide z11, km14 z14, kmridge z16 (the test's three, re-baked; kmwide/km14 use the
+    committed dive art so the dive still matches), `carolinas` z9 (4.00 px/km; Sycamore Shoals to Hillsborough, Ninety Six to the coast),
+    `east` z7 (1.04 px/km; Kings Mountain, Yorktown, Tennessee, Kentucky and the Thames). LOW accuracy: the Waxhaws settlement area, the
+    Block House, the NC/VA line west of 81.7 W. Knoxville, Nashville, Danville and Frankfort did not exist in 1780: never printed on a sheet.
+11. **Archive** (`assets/media/archive/SOURCES.md`, `pages.json`): the real page scans for every reading (Draper's book is the 1929
+    reprint of the 1881 edition: captions say the book and 1881, never "as printed in 1881"), Collins 1859, the Moravian Records vol. 4
+    (1930: public domain since 1 January 2026), Tarleton 1787, the Cornwallis Correspondence 1859, the Journals of Congress page with the
+    struck-through names, Greene's and Jefferson's manuscripts, Hoover's printed address. Portraits: Ferguson (the miniature + an 1888
+    medallion engraving), Sevier and Shelby (the engraved plates in Draper), Greene, Cornwallis, Tarleton, Clinton, Jefferson. NO likeness:
+    William Campbell and Benjamin Cleveland (name banners without a face).
+12. **Owner decision 2026-12-23 (relayed): "We have license for every thing adopt the best thing for us even with lots of time to
+    render."** Adopted (brief section 0 item 8): the Orbit title for the opening and the real 3D desk (the Atlas set) with our painted
+    Carolinas sheet as the print, rendered on the orchestrator's Blender node; our side provides `kit_shots/` (the flat 4:3 print, the
+    places, the shot requests) and a PLATE MODE in the desk kit; the drawn V6 desk stays as the fallback so nothing waits on a render.
+    New cold-open timeline: orbit title (0 to about 7-10 s) -> the desk (pin + raised lettering on "Kings Mountain" at 15.8 s) -> the dive
+    during "One hour later, that army no longer existed" (landing about 19.9 s) -> the battle from k-2. The second master with the locked
+    r22 music is now optional (kept as a low-cost option).
