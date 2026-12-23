@@ -37,3 +37,16 @@ says **"more than six hundred ... only about a hundred and thirty"**, which ever
 
 **Images:** no photograph existed in 1780. Ferguson = the anonymous miniature c. 1774-77; no authentic portrait of William Campbell
 exists (none shown). Every archive item and its rights line: `assets/media/archive/SOURCES.md`.
+
+## Places drawn on the V6 overview sheet (what each was in October 1780; coordinates and their sources: research/GEO.json)
+
+| # | Place on the sheet | Symbol | What it was in October 1780 | Verdict | Source |
+|---|---|---|---|---|---|
+| 20 | Gilbert Town | town | The seat of Rutherford County and "the only appreciable settlement in the area" (a house, store, tavern, mill, blacksmith); Ferguson's headquarters in September 1780, the Overmountain men's camp on 4 October, and where the prisoners were held on 11 October | TRUE | National Park Service, Overmountain Victory NHT (Gilbert Town page; Comprehensive Management Plan); National Register, Gilbert Town Historic District |
+| 21 | Charlotte | town | A town; Cornwallis's army was encamped there in early October 1780 and Ferguson was retreating towards it | TRUE | NCpedia / ANCHOR, "The Overmountain Men and the Battle of Kings Mountain"; GEO.json note |
+| 22 | The Cowpens | smaller symbol (not a town) | A cattle-grazing ground where the Patriot forces met on 6 October 1780 and about 900 were picked to ride on | TRUE | NPS Overmountain Victory NHT, Comprehensive Management Plan |
+| 23 | Cherokee Ford | ford mark | The crossing of the Broad River used on the morning of 7 October 1780 | TRUE | NPS, Cherokee Ford Trail; Comprehensive Management Plan |
+| 24 | Alexander's Ford | ford mark | The ford of the Green River; the camp of 5 October 1780 | TRUE | NPS, Alexander's Ford page |
+| 25 | Biggerstaff's (symbol only; the name lands on its spoken word) | smaller symbol (not a town) | Biggerstaff's (Bickerstaff's) Old Fields, a farm; the trial and the nine hangings of 14 October 1780 | TRUE | NPS Comprehensive Management Plan; rows above |
+
+The town picture is our painted town sprite (a generic small town, not a portrait of either place); no building shown is claimed to be a real one. Scale bar: 16.02 map px per km (kit/PLACES.md).
