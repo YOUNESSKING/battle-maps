@@ -13,11 +13,13 @@ CSS = (f'<style id="v5-units">html:root{{--carth:{U["blue"]};--rome:{U["red"]}}}
 # V7 (owner: "keep the portrait on a pole too of the commanders"): in the film the scene sources call the kit's BANNER themselves
 # (BSC = units.json banner_scale); this table stays for scenes that still need a patch: {scene: [(old, new), ...]}.
 V7 = {}
+# extra CSS per scene, added after the units block (h5: the kit's result ledger at phone size, 1.35 -> 1.95).
+XCSS = {"h5": ".gmo .ledger{zoom:1.95 !important;right:26px !important;top:34px !important;visibility:visible !important}.gmo .ledger .who{font-size:22px !important}.gmo .ledger .t{font-size:22px !important}.gmo .ledger .row:nth-child(1) .who,.gmo .ledger .row:nth-child(5) .who{color:#7a2f1c !important;font-size:24px !important}.gmo .ledger .row:nth-child(5) .who{color:#1e3f94 !important}"}
 for s in sys.argv[1:]:
     d = f"scenes_v5/{s}"; shutil.rmtree(d, ignore_errors=True); shutil.copytree(f"scenes/{s}", d, symlinks=True)
     shutil.rmtree(f"{d}/renders", ignore_errors=True)
     h = open(f"{d}/index.html").read(); n = (h.count(OLD_B), h.count(OLD_R))
-    h = h.replace(OLD_B, U["blue"]).replace(OLD_R, U["red"]).replace("</head>", CSS + "</head>", 1)
+    h = h.replace(OLD_B, U["blue"]).replace(OLD_R, U["red"]).replace("</head>", CSS + (f"<style>{XCSS[s]}</style>" if s in XCSS else "") + "</head>", 1)
     # Ferguson = his authentic miniature (assets/media/ferguson_head.png; SOURCES.md); Campbell = name + side colour, NO face (no likeness exists).
     for old, new in V7.get(s, []):
         assert old in h, (s, old[:50]); h = h.replace(old, new.replace("BSC", str(U.get("banner_scale", 1.7))))

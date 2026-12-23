@@ -1,0 +1,37 @@
+# Assembly and sound of the Kings Mountain film
+
+```bash
+cd /home/user/battle-maps/kingsmountain
+python3 tools/edit_km.py                                  # the resolved timeline: frames, sources found / missing / short, furniture
+python3 tools/assemble_km.py --height 480                 # quick picture proof; missing renders = labelled grey cards
+python3 tools/assemble_km.py --from 340 --to 360          # a part (film seconds)          --no-clips = without the 3D clips
+python3 tools/mix_a_km.py [--from S --to S]               # V5-style sound                 python3 tools/mix_b_km.py = the locked-music master
+PILOT=1 setsid nohup bash tools/finalize_km2.sh > logs/pilot.log 2>&1 &       # pilot 0-95 s, both mixes, gates
+setsid nohup bash tools/finalize_km2.sh > logs/finalize.log 2>&1 &            # the film (stops if a render is missing); MIXB=0 = mix A only
+python3 tools/gates_km.py FILM.mp4                        # gates alone
+```
+Everything resumes: picture chunks (30 s) in `build/seg_km/`, furniture pictures in `build/furn/`, gun stems in `build/audio/`. A chunk is made
+again only when its render, its furniture or its place in the edit changed. `THREADS=4` when the machine is free (default 2).
+
+## build/edit.json
+Times: film seconds, or `"q-1"` (paragraph start), `"h-5.end"`, with ` +s` / ` -s`. Film frame n = round(30 x seconds).
+- `pieces` in film order. A piece runs from its `from` (default: start of its first paragraph) to the next piece's `from`.
+  - `kind`: `desk`, `stylew`, `dive`, `rise`. `paras` [first, last]; `pre` = lead-in of the build (d0: 1.0); `scene` = built scene folder when it differs from `id`.
+  - `src`: alternatives, the first that exists is used: `"file.mp4"` or `{"path", "start": film time of its frame 0, "matrix": "bt601", "first", "min_frames"}`;
+    a `%04d` path is an image sequence. Without `start` the source begins at the piece's paragraph (minus `pre`). `src_in` + `speed` instead = source seconds
+    at the piece's first frame and the play speed (-3 = backwards, 3x).
+  - `dissolve` = frames blended over the start of the piece (default 10), `dissolve_from`: `held` (the old piece's last frame) or `moving` (it plays on).
+  - `whoosh` = film second of the locked zoom sound (dives and rises only).
+- `clips`: optional 3D clips laid over the pieces: `at`, `in`, `dur`, `src`, `dissolve`, `dissolve_out`. File missing = the drawn desk scene shows.
+- `cards`: full-frame chapter cards over a battle (`from` = the dark begins, `kicker_at`, `title_at`, `until`, `lift`).
+- `beds`: mix A music: `track` (file name in `sound/es/`; stems are summed), `from`, `to`, `in` (seconds into the track, or `align_end`).
+- optional `date_track`: extra `[film time, "TEXT"]` rows; `key_rows`: the key's two rows.
+
+## Furniture
+`build/furniture.json` (Style W agents, SCENE seconds) + the date landings of the desk scenes' `land.json` make one film-long date track, so the date slip is
+continuous over desk, dive, battle, rise. Each scene lists its whole state: a scene without a time at 0 drops the time slip at its cut. A `hide` window hides the key and the time slip, never the date. The slips are photographed from the desk kit itself.
+
+## Sound rules
+Mix A: voice -20 dB RMS, beds ridden to one level (-37) and ducked 4 dB more under words, taps -11 / cards -17 dB peak, one frame after the picture; guns = the stem of the
+locked film mix at the same level against the voice. Mix B = `make_film_audio.py` unchanged. Both: static gain to -14 LUFS + a 4x true-peak limiter.
+Rebuilding needs `sound/es/` (Epidemic Sound, see `sound/SOURCES.md`; never in git).

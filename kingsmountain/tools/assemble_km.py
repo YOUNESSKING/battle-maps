@@ -50,7 +50,7 @@ class Src:
             if s.p is None or not 0 <= q - s.pos <= 45: s._open(q)
             while s.pos <= q:
                 b = s.p.stdout.read(W * H * 3 // 2)
-                if len(b) < W * H * 3 // 2: raise SystemExit(f"{s.S['path']}: frame {s.pos} of {s.S['n']} does not decode")
+                if len(b) < W * H * 3 // 2: raise SystemExit(f"{s.S['path']}: frame {s.pos} of {s.S['n']} does not decode (another job may be rewriting it: run the same command again, finished chunks are kept)")
                 s.pos += 1
             s.last = unpack(b)
         s.lastn = q; return s.last
@@ -179,6 +179,8 @@ def main():
         if u < 0 or v > p["S"]["n"]: bad.append(f"{p['id']}: needs source frames {u}..{v} of {p['S']['n']}")         # one held frame at the very end (rounding) is allowed
     short = [b for b in bad if "needs" in b]; print(f"film frames {N0}..{N1} of {L['n']}, {W}x{H}; missing: {', '.join(b.split(':')[0] for b in bad if 'no render' in b) or 'none'}; optional clips not there: {L['missing_clips'] or 'none'}", flush=True)
     for b in short: print("WARNING short source (the last frame is held):", b, flush=True)
+    st = ED.stale(L)
+    if st: print("WARNING stale renders (the scene was rebuilt later; picture and sounds may disagree):", ", ".join(st), flush=True)
     if a.final and bad: raise SystemExit("--final: fix these first:\n  " + "\n  ".join(bad))
     if a.dry: return
     lst = []; t0 = time.time(); done = new = 0; todo = [c for c in chunks() if c[1] < c[2]]

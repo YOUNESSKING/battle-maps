@@ -1,0 +1,30 @@
+// H1 (h-1), Kings Mountain chapter 2. Map kmridge. The chapter-2 cloud dive lies over the first ~2.3 s: until 2.5 s the wide ridge stands still.
+// Facts: ridge ~600 yards, bare crest, camp on the broad NE end, ~1,000 militia + ~100 Provincials (HRS; D 209-211). NO camp drawings (STYLE_LOCK 2f.7): a carved name.
+{
+const W_ = { long: 2.0, bare: 2.76, wooded: 3.96, ferg: 5.78, camped: 6.12, ne: 7.3, thousand: 9.16, militia: 10.3, hundred: 11.64, prov: 12.0, regulars: 13.9, york: 15.58, built: 17.56, nodef: 17.9, trusted: 19.4, bayonet: 19.96 };
+LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
+const KEYS = [[0, 1446, 792, 2.75], [2.4, 1446, 792, 2.75], [6.0, 1450, 776, 2.85, "sine.inOut"], [11.4, 1452, 776, 2.88, "sine.inOut"], [13.4, 1462, 778, 2.95, "sine.inOut"], [17.3, 1462, 778, 3.0, "sine.inOut"], [END, 1440, 788, 2.75, "sine.inOut"]];
+CAM_KEYS = KEYS;
+BW.dateNow("7 OCTOBER 1780");
+BW.legend(W_.thousand, END + 1, ARMIES);
+PUT(REDS.filter((i) => i !== "pv"), "british", (i) => RP(...R1[i]));
+// "about six hundred yards long": the measured line below the crest (drawn as the dive clears), then its slip
+const LA = RP(-0.03, -44), LB = RP(1.1, -44), TK = (u) => [RP(u, -38), RP(u, -50)];
+[[LA, LB], TK(-0.03), TK(1.1)].forEach((p, i) => LINE_LAYERS(p, [{ col: "#1a150c", w: 10, op: 0.5 }, { col: "#f6eeda", w: 5, op: 1 }], i === 2 ? 3.0 : 2.5, { dur: i ? 0.15 : 0.6, until: 7.2 }));
+SLIP("ABOUT 600 YARDS", "left:1010px;top:770px;transform:rotate(-1deg)", 2.7, 7.0, 58);
+PLACE_LABEL("KINGS MOUNTAIN", RP(0.42, 62), 3.1, { size: 58, dy: -36, rot: -30, hold: 6 });
+// Ferguson camped on the broad north-eastern end
+FLAGPOLE(BANNER("ferguson", "Ferguson", "gb", "fg", W_.ferg, { side: "up" })); focus(RP(0.86, 0), 62, W_.camped + 0.3, 9.0);
+PLACE_LABEL("THE CAMP", RP(0.98, -44), W_.ne, { size: 46, dy: -20, rot: -30, hold: 4 });
+// about a thousand militia: the boxes answer one after the other
+REDS.filter((i) => i !== "pv" && i !== "fg").forEach((id, i) => PULSE(id, W_.thousand + 0.09 * i));
+SLIP("ABOUT 1,000 LOYALIST MILITIA", "left:1000px;top:880px", W_.thousand, 11.35, 54);
+// the Provincials: one box, about a tenth of the force
+UNIT("pv", "british", RP(...R1.pv), "infantry", { ech: "", t: W_.hundred - 0.25 });
+SLIP("ABOUT 100 PROVINCIALS", "left:1000px;top:840px", W_.prov, 17.2, 54); SLIP('<span style="color:#7a2f1c">FROM NEW YORK AND NEW JERSEY</span>', "left:1000px;top:938px", W_.york, 17.2, 46);
+focus(RP(...R1.pv), 26, W_.prov, 15.3); PULSE("pv", W_.regulars, 1.3); PULSE("pv", W_.york, 1.3);
+// no defences; he trusted the bayonet: the crest makes ready
+SLIP("NO DEFENCES", "left:1000px;top:840px", W_.nodef, END - 0.3, 54); SLIP('<span style="color:#7a2f1c">HE TRUSTED THE BAYONET</span>', "left:1000px;top:938px", W_.trusted, END - 0.3, 54);
+REDS.forEach((id, i) => { const u = R1[id]; MV(id, RP(u[0], u[1] + (i % 2 ? 4 : -4)), W_.trusted + 0.03 * i, W_.trusted + 0.4 + 0.03 * i); MV(id, RP(...u), W_.bayonet + 0.02 * i, W_.bayonet + 0.4 + 0.02 * i); });
+camera(KEYS);
+}

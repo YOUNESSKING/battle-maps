@@ -31,7 +31,7 @@ const _p = [at(P, "Major Patrick Ferguson"), at(P, "was the only Briton"), at(P,
 const W_ = { ferg: 0.83, surname: 1.52, briton: 2.60, every: 4.97, both: 5.76, amer: 6.82, tried: 8.55, out: 10.02, shot: 10.84, six: 12.42 };   // measured onsets (scene s)
 const V1 = 8.0;   // the voice pause 7.88-8.55
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
-const KEYS = [[0, 1446, 804, 3.24], [W_.briton, 1482, 764, 3.75, "sine.inOut"], [V1 - 0.2, 1486, 764, 3.85, "sine.inOut"], [W_.out, 1508, 740, 3.95, "sine.inOut"],
+const KEYS = [[0, 1446, 804, 3.24], [W_.briton, 1482, 764, 3.75, "sine.inOut"], [W_.every, 1480, 768, 3.75, "sine.inOut"], [V1 - 0.2, 1470, 788, 3.6, "sine.inOut"], [W_.out, 1508, 740, 3.95, "sine.inOut"],
   [W_.six, 1512, 738, 4.05, "sine.inOut"], [END, 1510, 740, 4.15, "sine.inOut"]];
 CAM_KEYS = KEYS;
 const A = [1328, 873], Bq = [1557, 739], LEN_AB = Math.hypot(Bq[0] - A[0], Bq[1] - A[1]);
@@ -85,7 +85,7 @@ focus(F0, 46, W_.briton, W_.every - 0.2);
 PULSE(LEG, W_.both, 1.12);
 PCARD("AMERICANS &middot; ON BOTH SIDES", 930, W_.amer - 0.3, W_.amer + 0.85);   // low in the frame, gone before the volley
 const AT = (ids) => ids.map((id) => ST(id, TREE));
-VFRONT(AT(["cam", "sev", "mcd", "win"]), RP(0.5, 0), V1, { seed: 51, shake: RED, span: 0.24 });
+VFRONT(AT(["sev", "mcd", "win"]), RP(0.5, 0), V1, { seed: 51, shake: RED, span: 0.24 });   // (not from the far south-west box: in the dark edge of this close framing its flash does not show)
 VFRONT(AT(["she", "wil", "cle"]), RP(0.4, 0), V1 + 0.06, { seed: 52, shake: RED, span: 0.24 });
 VFRONT(RC.slice(2, 5), RP(0.5, -TREE), V1 + 0.26, { seed: 53, span: 0.2 });
 march("fg", FPATH, W_.tried + 0.05, W_.out - W_.tried - 0.05, { n: 40, ...Q });

@@ -77,6 +77,13 @@ def srcframe(p, f):
     if "src_in" in p: return int(round(p["src_in"] * FPS + (f - p["f0"]) * p["speed"]))      # src_in = source seconds at the piece's first frame
     return f - fr(p["S"]["start"])
 def scene_dir(p): return next((d for d in (f"{K}/scenes_v5/{p.get('scene', p['id'])}", f"{K}/scenes/{p.get('scene', p['id'])}") if os.path.isdir(d)), None) if p["kind"] == "stylew" else None
+def stale(L):
+    """renders older than their built scene: the picture and the shot log / land.json (sounds) no longer belong together"""
+    o = []
+    for p in L["R"]:
+        d = scene_dir(p) or (f"{K}/desk/scenes/{p.get('scene', p['id'])}" if p["kind"] == "desk" else None)
+        if d and p.get("S") and os.path.exists(d + "/index.html") and os.path.getmtime(d + "/index.html") > os.path.getmtime(p["S"]["path"]) + 1: o.append(p["id"])
+    return o
 def land(p):
     d = f"{K}/desk/scenes/{p.get('scene', p['id'])}/land.json"; return json.load(open(d)) if p["kind"] == "desk" and os.path.exists(d) else None
 def furniture(L):
@@ -125,4 +132,4 @@ if __name__ == "__main__":
         s = p["S"]; note = ""
         if s: a, b = srcframe(p, p["f0"]), srcframe(p, p["f1"] - 1); note = f"{os.path.relpath(s['path'], K)} [{a}..{b}] of {s['n']}" + ("  <-- SHORT" if max(a, b) >= s["n"] or min(a, b) < 0 else "")
         print(f"{p['f0']:6d} {p['f1']:6d}  {p['f0'] / 30:8.2f}-{p['f1'] / 30:8.2f}  {p['id']:6s} {p['kind']:7s} in:{p['dissolve']:2d} {p['dissolve_from']:6s} {'MISSING' if p['miss'] else note}")
-    print("optional clips not there:", L["missing_clips"]); F = furniture(L); print("dates", F["dates"]); print("times", F["times"]); print("keys", F["keys"])
+    print("STALE (scene rebuilt after its render, render again):", stale(L) or "none"); print("optional clips not there:", L["missing_clips"]); F = furniture(L); print("dates", F["dates"]); print("times", F["times"]); print("keys", F["keys"])

@@ -1,0 +1,27 @@
+// Q2 (q-2). The white flags are up and the shooting goes on, from blue only; two boxes fall. From "Isaac Shelby" (3.39 s) the lower third stays free (the real page is laid there).
+{
+const W_ = { so: 0.05, flags: 0.7, up: 1.2, shooting: 1.75, on: 2.4, isaac: 3.4, some: 5.62, before: 7.4, effected: 10.9, and: 12.06, willing: 14.02, follow: 14.84, example: 15.9 };
+LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
+const C0 = [1543, 770], C1 = [1543, 794], KEYS = [[0, ...C0, 3.5], [1.6, ...C0, 3.55, "sine.inOut"], [3.6, ...C1, 3.5, "sine.inOut"], [END, ...C1, 3.55, "sine.inOut"]];
+CAM_KEYS = KEYS; BW.dateNow("7 OCTOBER 1780"); BW.legend(0.6, W_.isaac - 0.3, ARMIES);
+const RL = Object.keys(R4).filter((i) => i !== "fg");
+PUT(RL, "british", (i) => RP(...R4[i])); PUT(BLUES, "allies", (i) => EL(i, 1)); RL.forEach((id) => DISARM(id, 0)); WFLAG("pv", 0, 46, 6, 1.35);
+SLIP('<div style="font-size:40px;letter-spacing:.14em;color:#7a2f1c">THE COUNTERSIGN</div><div style="font-size:120px;line-height:1.05">BUFORD</div>', "left:0;right:0;top:792px;display:flex;justify-content:center", 0, 0.22, 40);
+WFLAG("r3", W_.flags - 0.15); WFLAG("r7", W_.flags + 0.15); WFLAG("r6", W_.up - 0.1);
+const S = (b, r, t, k = 0) => SHOT(EL(b, 1), RP(...R4[r]), t, k);
+// spread shots, in the breaths of the voice; blue only
+[["wil", "r3", 1.6, 0], ["mcd", "r7", 1.7, 6]].forEach((a) => S(...a));
+[["cam", "r2", 2.77, 0], ["cle", "r5", 2.84, 8], ["win", "r9", 2.94, 0], ["she", "r0", 3.0, -8], ["lac", "r3", 3.1, 6], ["sev", "r2", 3.17, 10], ["chr", "r8", 3.27, 0]].forEach((a) => S(...a));
+GONE("r2", 3.35, RP(...R4.r2), -6, 6);
+[["wil", "r3", 5.14, 8], ["mcd", "r7", 5.24, -8], ["cle", "r5", 5.37, 0], ["win", "r9", 5.47, 8]].forEach((a) => S(...a));
+[["she", "r0", 7.1, 0], ["chr", "r8", 7.17, 8], ["sev", "r6", 7.27, -8]].forEach((a) => S(...a));
+[["lac", "r3", 11.44, 0], ["win", "r9", 11.5, -6], ["cam", "r0", 11.6, 8], ["chr", "r9", 11.67, -8], ["mcd", "r7", 11.77, 6]].forEach((a) => S(...a));
+GONE("r9", 11.85, RP(...R4.r9), 7, 4);
+[["cle", "r5", 12.7, -8], ["sev", "r6", 12.8, 6]].forEach((a) => S(...a)); [["wil", "r3", 16.46, -6]].forEach((a) => S(...a));
+// men still coming up press in; one box after the other
+["lac", "wil", "she"].forEach((id, i) => { MV(id, EL(id, 0.95), 8.0 + 0.4 * i, 9.2 + 0.4 * i); }); ["sev", "mcd", "win"].forEach((id, i) => MV(id, EL(id, 0.95), 9.0 + 0.4 * i, 10.2 + 0.4 * i));
+["wil", "she"].forEach((id, i) => PULSE(id, W_.willing + 0.4 * i, 1.2)); BLUES.forEach((id, i) => MV(id, EL(id, 1), 14.9 + 0.05 * i, 16.2 + 0.05 * i));
+RL.filter((i) => i !== "r2" && i !== "r9").forEach((id, i) => { const [u, d] = R4[id]; MV(id, RP(CC + (u - CC) * 0.96, d), 3.8 + 0.1 * i, 5.0 + 0.1 * i); });
+BW.gl({ mpu: 2, volley: BW.smoke("musket.day", { K: 1 / 3.3, wind: [38, -18] }) });
+camera(_camH(KEYS));
+}

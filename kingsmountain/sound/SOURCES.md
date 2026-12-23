@@ -1,0 +1,26 @@
+# Sound sources of mix A
+
+**Publishing with these tracks and effects needs an ACTIVE Epidemic Sound subscription that covers the channel. The licence is NOT confirmed here**
+(the owner's statement of 2026-12-23 is recorded in `research/START_BATTLE_30_KINGS_MOUNTAIN.md` section 0 item 8; no plan or clearance was checked).
+Mix B contains no Epidemic material. The files are in `sound/es/` and never go into git.
+
+| Track | Artist | Epidemic id | Stems used | Where |
+|---|---|---|---|---|
+| Down to Seconds | Trevor Kowalski | 8fd15f24-9f7e-4bbf-be4d-220744403a44 | full mix (as approved on the test) | cold open |
+| There Is Still Time | John Utah | 35742269-95a6-4f37-a2eb-1a497bda9623 | full mix | chapter 1 |
+| Mystic Denial | Anna Dager, Hanna Ekström | 32fe393f-0cfe-4aeb-812a-424e6cfbda15 | melody + instruments + bass (no drums) | chapter 2 |
+| Incertitude | Hanna Ekström, Anna Dager | cfe351a8-94b0-4fb0-b716-26726d75bef5 | melody + bass (no drums) | chapter 3 (first part), chapter 6 (last part) |
+| Seasick | Blue Saga | 7d65922c-29b2-4f04-8ff1-3bf4eac0c34c | full mix (it has no drum stem) | chapter 4 |
+| Eaux | Franz Gordon | 3fbf7a80-2d44-4e9c-8807-d7902a8dd24c | full mix | chapter 5 |
+| Whispering Horizon | Victor Lundberg | 30d8fd1d-3cc3-4cb2-aaf8-2dfc0d0a116d | full mix | chapter 7 |
+| Boxes of Memories | Franz Gordon, Hanna Ekström, Anna Dager | d0ceb3fd-7297-4730-937d-80e0192970c9 | full mix, its own ending on the film's end | chapter 8 + end tail |
+
+| Effect | Epidemic id | Use |
+|---|---|---|
+| Objects, Writing, Crayon, Tap On Paper On Wood | 7990111f-4c98-48b9-b77f-e69cddc99cc0 | a pin touches the paper |
+| Greeting Card, Place Down On Wooden Surface 01 | 35a799b9-c0cb-4ed9-a6ea-42b450706d50 | a paper lands |
+| Playing Card, Single, Place Down On Table 04 | df71d4c4-a0a3-4237-a591-79ec392ad1af | a paper lands (alternates) |
+
+Also in mix A: voice A (ours); the Jackson flintlock shots (`ajackson/sound/SOURCES.md`) and the battle ambience of the locked film mix; the locked zoom sound
+`zoom_whoosh.wav` (Mixkit, see `assets/media/sfx/SFX_CREDITS.md`) on the dives and rises. The tracks were chosen from their catalogue data (mood, instruments, no
+vocals) and measured levels, not by ear.

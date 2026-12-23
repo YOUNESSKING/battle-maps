@@ -1,0 +1,55 @@
+{
+ "_": "THE EDIT of the film (format: tools/README_km.md). Times are film seconds, or a paragraph id with an offset ('q-1', 'h-5.end +0.1'). A piece runs from its 'from' to the next piece's 'from'.",
+ "tail": 16, "tail_zoom": 0.04,
+ "pieces": [
+  {"id": "d0", "kind": "desk", "paras": ["k-1", "k-7"], "pre": 1.0, "from": 0, "src": ["desk/renders/d0.mp4"]},
+  {"id": "dive1", "kind": "dive", "from": 17.0, "src": [{"path": "renders_v5/s1_open.mp4", "start": 0, "matrix": "bt601"}, {"path": "dive/frames_v2/f%04d.jpg", "start": 0, "min_frames": 580}], "dissolve": 15, "dissolve_from": "moving", "whoosh": 18.4},
+  {"id": "s1", "kind": "stylew", "paras": ["k-1", "k-1"], "from": 19.9, "src": [{"path": "renders_v5/s1_open.mp4", "start": 0, "matrix": "bt601"}, "renders_v5/s1.mp4"], "dissolve": 0},
+  {"id": "s2", "kind": "stylew", "paras": ["k-2", "k-2"], "src": ["renders_v5/s2.mp4"]},
+  {"id": "s3", "kind": "stylew", "paras": ["k-3", "k-3"], "src": ["renders_v5/s3.mp4"]},
+  {"id": "s4", "kind": "stylew", "paras": ["k-4", "k-4"], "src": ["renders_v5/s4.mp4"]},
+  {"id": "rise1", "kind": "rise", "from": "k-5 -0.21", "src": [{"path": "build/dive_clean.mp4", "matrix": "bt601"}, {"path": "build/dive/clean/f%04d.jpg", "min_frames": 291}], "src_in": 8.8, "speed": -3, "dissolve": 6, "whoosh": 77.4},
+  {"id": "d0b", "scene": "d0", "kind": "desk", "paras": ["k-1", "k-7"], "pre": 1.0, "from": "k-5 +0.123", "src": ["desk/renders/d0.mp4"], "dissolve": 10, "dissolve_from": "moving"},
+  {"id": "f1", "kind": "desk", "paras": ["f-1", "f-4"], "src": ["desk/renders/f1.mp4"]},
+  {"id": "f2", "kind": "desk", "paras": ["f-5", "f-8"], "src": ["desk/renders/f2.mp4"]},
+  {"id": "dive2", "kind": "dive", "from": "h-1", "src": [{"path": "build/dive_clean.mp4", "matrix": "bt601"}, {"path": "build/dive/clean/f%04d.jpg", "min_frames": 291}], "src_in": 6.4, "speed": 1, "dissolve": 15, "whoosh": 349.0},
+  {"id": "h1", "kind": "stylew", "paras": ["h-1", "h-1"], "from": "h-1 +1.17", "src": ["renders_v5/h1.mp4"], "dissolve": 10, "dissolve_from": "moving"},
+  {"id": "h2", "kind": "stylew", "paras": ["h-2", "h-2"], "src": ["renders_v5/h2.mp4"]},
+  {"id": "h3", "kind": "stylew", "paras": ["h-3", "h-3"], "src": ["renders_v5/h3.mp4"]},
+  {"id": "h4", "kind": "stylew", "paras": ["h-4", "h-4"], "src": ["renders_v5/h4.mp4"]},
+  {"id": "h5", "kind": "stylew", "paras": ["h-5", "h-5"], "src": ["renders_v5/h5.mp4"]},
+  {"id": "q1", "kind": "stylew", "paras": ["q-1", "q-1"], "src": ["renders_v5/q1.mp4"]},
+  {"id": "q2", "kind": "stylew", "paras": ["q-2", "q-2"], "src": ["renders_v5/q2.mp4"]},
+  {"id": "q3", "kind": "stylew", "paras": ["q-3", "q-3"], "src": ["renders_v5/q3.mp4"]},
+  {"id": "rise2", "kind": "rise", "from": "q-4 -0.21", "src": [{"path": "build/dive_clean.mp4", "matrix": "bt601"}, {"path": "build/dive/clean/f%04d.jpg", "min_frames": 291}], "src_in": 8.8, "speed": -3, "dissolve": 6, "whoosh": 538.16},
+  {"id": "q4", "kind": "desk", "paras": ["q-4", "q-6"], "from": "q-4 +0.123", "src": ["desk/renders/q4.mp4"], "dissolve": 10, "dissolve_from": "moving"},
+  {"id": "r1", "kind": "desk", "paras": ["r-1", "r-4"], "src": ["desk/renders/r1.mp4"]},
+  {"id": "r2", "kind": "desk", "paras": ["r-5", "r-6"], "src": ["desk/renders/r2.mp4"]},
+  {"id": "r3", "kind": "desk", "paras": ["r-7", "r-7"], "src": ["desk/renders/r3.mp4"]},
+  {"id": "p1", "kind": "desk", "paras": ["p-1", "p-4"], "src": ["desk/renders/p1.mp4"]},
+  {"id": "p2", "kind": "desk", "paras": ["p-5", "p-7"], "src": ["desk/renders/p2.mp4"]},
+  {"id": "c1", "kind": "desk", "paras": ["c-1", "c-3"], "src": ["desk/renders/c1.mp4"]},
+  {"id": "c2", "kind": "desk", "paras": ["c-4", "c-5"], "src": ["desk/renders/c2.mp4"]},
+  {"id": "m1", "kind": "desk", "paras": ["m-1", "m-4"], "src": ["desk/renders/m1.mp4"]},
+  {"id": "m2", "kind": "desk", "paras": ["m-5", "m-5"], "src": ["desk/renders/m2.mp4"]},
+  {"id": "s8a", "kind": "desk", "paras": ["s-1", "s-3"], "src": ["desk/renders/s8a.mp4"]},
+  {"id": "s8b", "kind": "desk", "paras": ["s-4", "s-5"], "src": ["desk/renders/s8b.mp4"]}
+ ],
+ "clips": [
+  {"id": "orbit", "at": 0, "in": 0, "dur": 10.5, "src": ["kit_shots/out/orbit.mp4"], "dissolve_out": 15}
+ ],
+ "cards": [
+  {"kicker": "CHAPTER THREE", "title": "QUARTER", "from": "h-5.end +0.05", "kicker_at": "h-5.end +1.0", "title_at": "h-5.end +1.6", "until": "q-1", "lift": 0.333}
+ ],
+ "beds": [
+  {"track": "Down to Seconds", "from": 0, "to": "f-1 -2.0", "in": 26, "fade_in": 1.5},
+  {"track": "There Is Still Time", "from": "f-1 -2.0", "to": "h-1 -2.0", "in": -1.5},
+  {"track": "Mystic Denial", "from": "h-1 -2.0", "to": "q-1 -2.0", "in": 0},
+  {"track": "Incertitude", "from": "q-1 -2.0", "to": "r-1 -2.0", "in": 8.0},
+  {"track": "Seasick", "from": "r-1 -2.0", "to": "p-1 -2.0", "in": -1.5},
+  {"track": "Eaux", "from": "p-1 -2.0", "to": "c-1 -2.0", "in": 0},
+  {"track": "Incertitude", "from": "c-1 -2.0", "to": "m-1 -2.0", "in": 112.0},
+  {"track": "Whispering Horizon", "from": "m-1 -2.0", "to": "s-1 -2.0", "in": 28.0},
+  {"track": "Boxes of Memories", "from": "s-1 -2.0", "to": "end", "in": "align_end"}
+ ]
+}

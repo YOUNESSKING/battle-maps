@@ -84,3 +84,9 @@
 
 !/kit_shots/
 !/research/*.json
+!/build/edit.json
+!/tools/README_km.md
+!/tools/finalize_km2.sh
+!/sound/
+/sound/*
+!/sound/SOURCES.md

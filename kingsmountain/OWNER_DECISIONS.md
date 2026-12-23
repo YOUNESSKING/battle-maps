@@ -65,3 +65,10 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
     New cold-open timeline: orbit title (0 to about 7-10 s) -> the desk (pin + raised lettering on "Kings Mountain" at 15.8 s) -> the dive
     during "One hour later, that army no longer existed" (landing about 19.9 s) -> the battle from k-2. The second master with the locked
     r22 music is now optional (kept as a low-cost option).
+13. **3D kit shots (correction relayed the same day):** the kit shots are rendered in THIS container, and only after the owner approves the
+    V8 test; until then the film is built on the drawn desk, with every overlay positioned on the sheet so the background can be swapped.
+14. **Map style exploration (owner 2026-12-23, relayed):** an A/B proof of the Carolinas sheet as a printed map was made
+    (`build/sheets/map_style_AB.jpg`, prints in `kit_shots/`); the owner liked neither ("overcrowded with names... only the important
+    names... the important places") and said it is exploration only: the film's maps stay as they are (A). My own step from that
+    remark, inside the existing look: from chapter 3 on, scene writers keep at most about 6 printed names in a shot and land a place's
+    name on its spoken word (the desk kit's `D.place`); chapter 1's two scenes get the same pass before the full render.

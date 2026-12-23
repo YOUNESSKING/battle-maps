@@ -10,10 +10,10 @@ usage: python3 tools/dive_open_km.py [--clean]   -> renders_v5/s1_open.mp4; with
 import json, os, subprocess, sys, cv2, numpy as np
 SW, SHIFT, F0, SH = 18.5, 330, 0, 345; CLEAN = "build/dive/clean"; CLOSE = (17.0, 18.15); SCENE = "renders_v5/s1.mp4"; OUT = "renders_v5/s1_open.mp4"
 ss = lambda a, b, x: (lambda k: k * k * (3 - 2 * k))(min(1, max(0, (x - a) / (b - a))))
-def enc(path, crf="14"): return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1920x1080", "-r", "30", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", crf, "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
+def enc(path, crf="14", tag=()): return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1920x1080", "-r", "30", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", crf, "-pix_fmt", "yuv420p", *tag, path], stdin=subprocess.PIPE)
 clean = lambda n: cv2.resize(cv2.imread(f"{CLEAN}/f{n:04d}.jpg"), (1920, 1080), interpolation=cv2.INTER_LANCZOS4)
 if "--clean" in sys.argv:
-    e = enc("build/dive_clean.mp4")
+    e = enc("build/dive_clean.mp4", tag=("-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"))   # tagged bt709: tools/assemble_km.py reads it as such
     for n in range(291): e.stdin.write(clean(n).tobytes())
     e.stdin.close(); e.wait(); print("build/dive_clean.mp4 291 frames"); sys.exit()
 FILM = json.load(open("dive/films/kingsmountain.json")); HG = json.load(open("build/dive/homog.json")); T = np.array(FILM["target"]); GRID = np.array([q["p"] for q in json.load(open("dive/films/km_track.json"))["pins"]], float)

@@ -1,0 +1,31 @@
+// H2 (h-2). Two columns walk round the ridge until it is ringed. Order: D 243-244. Horses left west of the ridge (as in s2), men on foot from the first frame.
+{
+const W_ = { tied: 0.7, horses: 1.5, split: 2.21, columns: 2.9, camp: 4.1, shelby: 4.62, end: 6.2, sevier: 7.12, cle: 9.05, wil: 9.62, far: 11.3, winston: 12.22, swung: 12.7, gap: 14.7, at: 15.7, three: 16.06, ring: 17.6, closed: 17.98, surr: 19.86 };
+LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
+const KEYS = [[0, 1440, 788, 2.75], [1.5, 1356, 808, 2.4, "sine.inOut"], [3.4, 1346, 812, 2.4, "sine.inOut"], [6.6, 1352, 812, 2.65, "sine.inOut"], [8.8, 1360, 806, 2.65, "sine.inOut"], [11.6, 1392, 792, 2.5, "sine.inOut"], [15.0, 1392, 796, 2.5, "sine.inOut"], [END, 1362, 808, 2.65, "sine.inOut"]];
+CAM_KEYS = KEYS;
+BW.dateNow("7 OCTOBER 1780"); BW.time(W_.at - 0.1, { hands: "15:00", header: "7 OCTOBER 1780" }); SFX("tick", W_.at);
+BW.legend(0, END + 1, ARMIES); NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
+PUT(REDS, "british", (i) => RP(...R1[i]));
+FLAGPOLE(BANNER("ferguson", "Ferguson", "gb", "fg", 0, { side: "up", until: 0.5 }));
+// the two columns form side by side in the west, then part: right column to the SE side, left column to the NW side
+const LR = [[1050, 812], [1225, 812], [1262, 880], [1292, 944], RP(-0.02, -98), RP(0.36, -98), RP(0.67, -98), RP(1.0, -98)];
+const LL = [[1050, 780], [1225, 780], [1262, 792], RP(0.05, 98), RP(0.32, 98), RP(0.6, 98), RP(0.88, 98), RP(1.2, 84), RP(1.36, 40)];
+const ROW = { win: 0, mcd: 1, sev: 2, cam: 3, chr: 0, cle: 1, lac: 2, wil: 3, she: 4 }, D0 = 72, VW = 84;   // VW = the walk, map px / s
+const AT_ = (L, s) => SLICE(L, s, s + 0.5)[0], GOTO = (id, L, s0, s1, t0, t1, tail) => march(id, [...SLICE(L, s0, s1), ...(tail || [])], t0, t1 - t0, { n: Math.max(12, Math.round((t1 - t0) * 14)), ...Q });
+BLUES.forEach((id) => { const R = BS[id][2] < 0, L = R ? LR : LL, s0 = 168 - 42 * ROW[id], st = AT_(L, s0), end = ST(id, D0), sE = id === "chr" ? LLEN(L) - 1 : NEAR(L, end), T0 = W_.split;
+  UNIT(id, "allies", [st[0] - 92, st[1]], "infantry", { ech: "" }); MV(id, st, 0.02, W_.horses, "sine.out");
+  if (id === "cam" || id === "sev" || id === "she") { const n1 = AT_(L, sE - 14); GOTO(id, L, s0, sE - 14, T0, T0 + (sE - 14 - s0 + Math.hypot(end[0] - n1[0], end[1] - n1[1])) / VW, [end]); return; }   // straight to their places
+  if (R) { const s1 = NEAR(L, RP(id === "win" ? 0.84 : 0.66, -98)), t1 = T0 + (s1 - s0) / VW; GOTO(id, L, s0, s1, T0, t1);   // McDowell and Winston pass on, ahead of Sevier
+    if (id === "mcd") { MV(id, end, t1, t1 + 0.7); return; }
+    const s2 = NEAR(L, RP(0.92, -98)); GOTO(id, L, s1, s2, t1, 12.1); march(id, [AT_(L, s2), RP(1.08, -122), RP(1.2, -96), end], 12.12, W_.gap - 12.12, { n: 40, ...Q }); return; }   // Winston swings wide
+  const s1 = s0 + 190, t1 = T0 + 190 / VW; GOTO(id, L, s0, s1, T0, t1); GOTO(id, L, s1, s1 + 14, t1, 8.9);   // the left column waits its turn behind Shelby ...
+  GOTO(id, L, s1 + 14, sE, 8.92, { wil: 10.9, lac: 11.3, cle: 11.8, chr: 14.2 }[id], [end]); });   // ... then walks round to the far side
+BANNERS3([W_.camp, W_.shelby, W_.sevier]);
+TAG("cle", "CLEVELAND", -48, -62, W_.cle, W_.at + 1.2); TAG("wil", "WILLIAMS", -44, -62, W_.wil, W_.at + 1.2); TAG("win", "WINSTON", 0, 64, W_.winston, W_.at + 1.2);
+// "the ring closed": every box steps in, the line runs once round the ridge and meets on "closed"
+BLUES.forEach((id) => MV(id, ST(id, RING), W_.ring - 0.35, W_.closed + 0.05)); RINGLINE(ORDER.map((id) => ST(id, RING)), W_.ring - 0.75, W_.closed - W_.ring + 0.8, 19.7);
+ORDER.forEach((id, i) => PULSE(id, W_.surr - 0.55 + 0.06 * i));
+REDS.forEach((id, i) => PULSE(id, 16.7 + 0.03 * i, 1.12));
+camera(KEYS);
+}
