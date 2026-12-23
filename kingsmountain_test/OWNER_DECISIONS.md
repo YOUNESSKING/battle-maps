@@ -120,3 +120,12 @@ The owner's words, verbatim: "I mean, you should keep the portrait on a pole too
 - The kit's banner on a pole (STYLE_LOCK 2f) replaces the name tags in the battle: Ferguson on his name (47.0 s), riding with his box and falling on "shot from the saddle"; Campbell on his name (72.3 s). Banner size 1.7x the kit's, one setting (`units.json` banner_scale), so the face reads on a phone.
 - Ferguson = his authentic miniature (FACT_NOTES 26, SOURCES.md). Campbell = name + his side's colour, NO face: no likeness of him exists (FACT_NOTES 27). No invented face anywhere.
 - Neither man is named in the desk parts of this script (paragraphs 1, 5, 6, 7), so there is no banner on the desk sheet in this test. Proof sheet: `build/sheets/v7_proof.jpg`.
+
+## 27. V8: the First Light kit's 3D shots in the mix (owner, 2026-12-23, relayed by the parent session; CLAUDE.md "FIRST LIGHT KIT IS LICENSED")
+
+The owner's words, verbatim: "We have license for every thing adopt the best thing for us even with lots of time to render." and then "I wnat a test too".
+
+- V8 = V7 with the kit's ORBIT title as the opening and the kit's real 3D DESK (Atlas set) with OUR painted sheet as the print for the pin-and-thread landing on Kings Mountain. The kit was downloaded from the owner's link and unpacked OUTSIDE the repo (`/home/user/kits/first-light/`); Blender 4.4.1 official build, sha256 checked against download.blender.org. No kit file, kit render or clip is committed.
+- Our print for the desk: `tools/make_atlas_print_km.py` (the sheet with the towns, Kings Mountain exactly under the kit's fixed pin; the west 514 px and top 55 px trimmed; the paper margin carries a title block, a key to the symbols and the scale bar).
+- Timing of the first 20 s (my choice): 0-6.8 s orbit title (1780 at 1.02 s, THE CAROLINAS 2.28 s, THE AMERICAN SOUTH 5.24 s); 6.8-10.5 s our desk with the unit boxes and the card AMERICANS WHO WOULD FIGHT FOR THE KING; 10.5-17.0 s the 3D desk (date card 7 OCTOBER 1780 from its first frame, pin and thread land at 15.80 s on "Kings Mountain", raised lettering down by 16.1 s); 17.0-19.3 s the cloud dive over "One hour later, that army no longer existed"; 19.3 s the battle map with the Loyalists ringed; from 20.97 s as V7.
+- Until the parent's plate driver arrives, the desk parts after the rise keep the drawn desk of V6/V7.
