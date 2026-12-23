@@ -74,3 +74,13 @@ Each decision: what, why. The owner pre-approved everything; logged so the owner
     chapter and the payoff, so each chapter title card holds ~0.9 s longer before the first word. Same sample-exact edit on the Kokoro and the
     voice-A tracks (the new c-2 converted alone with Chatterbox). Narration 1598.35 -> 1592.11 s; chapter 1 now starts at 1:42 (was 1:56).
     Scenes anchor on the voice silences, so only the changed scenes need rebuilding; the archive was re-cued from fresh whisper words.
+18. **Round-2 fixes** (agents A-E + map + archive): apacheria rebaked with no railroad (wrong under 1820s-1877 dates); border's Southern
+    Pacific redrawn as straight runs (Maricopa .. El Paso); Pensacola Pass opened on gulf; the misplaced gold border line removed; k1d/k8a black
+    flash at the night LIGHT change fixed; the k2b freeze replaced by the band slipping away + captured supplies; k7c's street-scale parade
+    replaced by one Washington ping + a list card of the five chiefs (the 1905 parade photo is an insert there); Fort Marion labelled; guards at
+    Fort Pickens; p1's Fort Sill label renamed "Fort Sill, Oklahoma" (98.4 W is in Oklahoma on the z7 map); chapter title-card panels lifted to
+    rgb(40,33,26) and held 3-4.6 s; archive re-cued (A PROMISE card on "hold on to that promise", the early FLORIDA · ALABAMA · OKLAHOMA line
+    removed, Buffalo 1901 replaced by C. D. Arnold's LoC portrait, the unconfirmed "Asa Daklugie (centre)" label replaced by the 1906 book's own
+    plate "Asa Deklugie, wife and children"). 1854 border stays baked on apacheria (never highlighted under pre-1854 dates).
+19. **Round-2 film:** 26:48, true-peak limiter (Buford #28's) -> **-14.2 LUFS, TP -2.6 dBTP**; gate LOOK LOCK OK, **0 dark frames**, flash
+    sync **11/11**, SOUND LOCK OK.
