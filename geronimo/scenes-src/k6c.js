@@ -25,7 +25,7 @@ const T_REST = at(P, "The rest of the prisoners"), T_350 = at(P, "about three hu
 LIVING({ clouds: 0.08, light: "day" });
 const MV = [1310, 666], MOB = [1299, 834], PEN = [1598, 950], FP = [1572, 989];
 camera([[0, 1700, 820, 0.78], [T_350, 1690, 815, 0.8], [T_MVB + 0.4, 1500, 800, 0.95, "sine.inOut"], [T_GER, 1490, 800, 0.95], [T_GER + 1.6, 1460, 820, 1.05, "sine.inOut"],
-  [T_IMP + 0.6, 1440, 790, 1.05], [T_LOW + 0.6, 1320, 690, 3.0, "power2.inOut"], [END, 1318, 688, 3.2]]);
+  [T_IMP + 0.6, 1440, 790, 1.05], [T_LOW + 0.6, 1320, 690, 2.5, "power2.inOut"], [END, 1318, 688, 2.6]]);   // r1: kept <= 2.6 (soft beyond)
 // helpers (agent C's shared set)
 const PULSE = (el, t, k = 1.2) => { const s0 = +gsap.getProperty(el, "scale") || 1; return tl.fromTo(el, { scale: s0 }, { scale: s0 * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };
 const BLK = (id) => B.units[id].el.querySelector(".blk");

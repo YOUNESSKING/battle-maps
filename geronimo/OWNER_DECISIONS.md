@@ -67,3 +67,10 @@ Each decision: what, why. The owner pre-approved everything; logged so the owner
     relief (map agent; all skel scenes + the dive close art rebuilt after); c1 picture for "died a prisoner of war" (stamp + greyed box), earlier
     dive fall, the seam's doubled plaque (plate track re-run), c2 visible route trace + grey MEXICAN TROOPS tags everywhere, c3 the band comes down
     the canyon to the blue boxes (no standoff), THE ARMIES subtitles never ahead of their words, bigger small tags.
+16. **Full-film round 1** (26:54, -14.1 LUFS, TP -1.6; LOOK LOCK OK): critic A LOOK **7.8** / REALISM **7.0** YES-with-fixes; critic B STORY+SYNC
+    **8.3** / SOUND+READ **8.4** / FORMAT **8.6** YES-with-fixes, **STAKES PASS**. Merged to main as a milestone (PR #204).
+17. **Round-2 retime** (`tools/retime_ge.py`, critic B #4 + #8): c-2 re-voiced shorter (the mirrors and "three thousand miles" lines dropped from
+    the cold open: chapter 2 tells them; the two May fights kept) = 31.7 s -> 17.4 s; 0.9 s of silence inserted before the first paragraph of every
+    chapter and the payoff, so each chapter title card holds ~0.9 s longer before the first word. Same sample-exact edit on the Kokoro and the
+    voice-A tracks (the new c-2 converted alone with Chatterbox). Narration 1598.35 -> 1592.11 s; chapter 1 now starts at 1:42 (was 1:56).
+    Scenes anchor on the voice silences, so only the changed scenes need rebuilding; the archive was re-cued from fresh whisper words.

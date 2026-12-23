@@ -27,7 +27,7 @@ const T_STA = at(P, "in St. Augustine"), T_FM = at(P, "Fort Marion was filling u
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
 const STA = [2109, 1058], FA = [804, 849], HOL = LYT(34.90, -110.16), FT = [2124, 1044];
-camera([[0, 1460, 900, 1.05], [T_FA, 1458, 900, 1.05], [T_380 + 0.6, 1500, 930, 1.1], [T_WC + 0.6, 1960, 1030, 1.9, "sine.inOut"], [T_150 - 0.6, 2120, 1048, 5.4, "power2.inOut"],
+camera([[0, 1460, 900, 1.05], [T_FM, 1480, 910, 1.06], [T_FA, 1660, 950, 1.2, "sine.inOut"], [T_FA + 1.6, 1460, 900, 1.05, "sine.inOut"], [T_380 + 0.6, 1500, 930, 1.1], [T_WC + 0.6, 1960, 1030, 1.9, "sine.inOut"], [T_150 - 0.6, 2120, 1048, 5.4, "power2.inOut"],
   [END, 2121, 1048, 5.8, "sine.inOut"]]);
 // helpers (shared by agent C's scenes)
 const PULSE = (el, t, k = 1.2) => { const s0 = +gsap.getProperty(el, "scale") || 1; return tl.fromTo(el, { scale: s0 }, { scale: s0 * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };
@@ -59,7 +59,7 @@ const NOTE = (kicker, line, t, until, top = 640, fs = 50) => { const el = scr0(`
   tl.to(el, { autoAlpha: 0, duration: 0.4 }, until); SFX("tick", t); return el; };
 // parts of a card / note that appear on their own words: el.querySelector(sel) hidden until t
 const PART = (el, sel, t) => { const e = el.querySelector(sel); gsap.set(e, { autoAlpha: 0 }); tl.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, t); return e; };
-const CHTITLE = (n, name, until) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(14,12,10);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
+const CHTITLE = (n, name, until) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(40,33,26);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">CHAPTER ${n}</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">${name}</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
   slam(el, 0.02, { from: 1.6, shake: 4, until }); return el; };
@@ -96,9 +96,9 @@ PLACE_LABEL("St. Augustine", [STA[0] - 10, STA[1] + 54], T_STA + 0.05, { size: 2
 PLACE_LABEL("Fort Marion", [FT[0] + 4, FT[1] - 16], T_FM + 0.05, { size: 26 });
 RINGP(FT, T_FM + 0.3, 8, 24);
 // "The people from Fort Apache": label + red family marks there; "stayed on the reservation": they pulse
-PLACE_LABEL("Fort Apache", [FA[0], FA[1] - 14], T_FA + 0.05, { size: 26 });
+PLACE_LABEL("Fort Apache", [FA[0], FA[1] - 14], T_FA + 1.0, { size: 26 });
 const OFF = [[0, 0], [12, 6], [-10, 8], [6, -10], [-6, -6], [16, -4]];
-const G = OFF.map(([dx, dy], i) => MARK([FA[0] + dx, FA[1] + 14 + dy], T_FA + 0.2 + i * 0.06, "#bc2528", null, 5));
+const G = OFF.map(([dx, dy], i) => MARK([FA[0] + dx, FA[1] + 14 + dy], T_FA + 1.1 + i * 0.06, "#bc2528", null, 5));
 tl.fromTo(G.map((m) => m.querySelector(".dot")), { scale: 1 }, { scale: 1.45, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", stagger: 0.05, immediateRender: false }, T_STAY + 0.2);
 // "had arrived in September": they travel one schematic arc east (via Holbrook) and pour into Fort Marion (ink trace, steady)
 const ARC = [FA, HOL]; { const a = HOL, b = [FT[0] - 6, FT[1] - 2], c = [1480, 700]; for (let k = 1; k <= 16; k++) { const u = k / 16; ARC.push([(1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1]]); } }

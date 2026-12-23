@@ -63,10 +63,10 @@ const NOTE = (kicker, line, t, until, top = 640) => { const el = scr0(`<div styl
   tl.to(el, { autoAlpha: 0, duration: 0.4 }, until); SFX("tick", t); return el; };
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the chapter title card, alone on the opening words (to the pause after "the one who yawns")
-const TITLE = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(14,12,10);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
+const TITLE = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(40,33,26);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">CHAPTER 1</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">THE LAST BREAKOUT</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
-slam(TITLE, 0.02, { from: 1.6, shake: 4, until: 3.1 });
+slam(TITLE, 0.02, { from: 1.6, shake: 4, until: T_BORN - 0.35 });   // r2: 0.9 s of silence now precedes the first word: the card holds through the first sentence
 // "He was born ... in the mountains near the head of the Gila River": a small red family mark + tag GOYAHKLA; plaque 1820s; carved GILA
 const GY = MARK(GILA, T_BORN + 0.3, "#bc2528", "GOYAHKLA");
 tl.to(GY.querySelector(".tg"), { autoAlpha: 0, duration: 0.4 }, T_BORN + 4.2);
@@ -81,7 +81,7 @@ BW.date("MARCH 1851", T_1851 + 0.3); SFX("tick", T_1851 + 0.4);
 UNIT("mx1", "allies", [1352, 990], "infantry", { ech: "", t: T_SOLD + 0.1, name: "MEXICAN TROOPS", nameAt: T_SOLD + 0.15 }); GREY("mx1");
 UNIT("mx2", "allies", [1330, 1050], "cavalry", { ech: "", t: T_SOLD + 0.3 }); GREY("mx2");
 TAGOUT("mx1", T_SOLD + 3.4);
-BW.legend(T_SOLD + 0.8, T_70S + 1.0, [{ name: "Chiricahua Apache", sub: "the camp at Janos", color: "#bc2528" }, { name: "Mexican troops", sub: "Sonora", color: "#8d8a82" }]);
+BW.legend(T_SOLD + 0.8, T_70S + 1.0, [{ name: "Chiricahua Apache", sub: "", color: "#bc2528" }, { name: "Mexican troops", sub: "", color: "#8d8a82" }]);
 // "attacked his people's camp": the camp marks east of the town
 const CAMP = [[1503, 982], [1520, 992], [1508, 1003], [1528, 1010], [1495, 1000], [1516, 975]];
 const CAMP_EL = CAMP.map((p, i) => MARK(p, T_CAMP + 0.1 + i * 0.06));
@@ -121,13 +121,13 @@ PULSE(BLK("ra1"), T_BOTH + 1.2, 1.15); PULSE(BLK("ra2"), T_BOTH + 1.3, 1.15);
 // "By the eighteen seventies": plaque; the raiders fade; "the United States": THE ARMIES with the US row
 BW.date("1870s", T_70S + 0.2); SFX("tick", T_70S + 0.3);
 ["ra1", "ra2"].forEach((id, i) => tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_70S + 0.4 + i * 0.1)); RF.forEach((el) => tl.to(el, { autoAlpha: 0, duration: 0.6 }, T_70S + 0.5));
-BW.legend(T_US + 0.6, END + 1, [{ name: "US Army", sub: "Indian agents, soldiers", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "the bands", color: "#bc2528" }]);
+BW.legend(T_US + 0.6, END + 1, [{ name: "US Army", sub: "", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "", color: "#bc2528" }]);
 // "onto a reservation in Arizona called San Carlos": the label + red hatching (the Chiricahua confined); red family marks walk in
 const SCR = LLYT([[33.72, -110.80], [33.78, -110.15], [33.55, -109.85], [33.15, -109.95], [33.02, -110.35], [33.10, -110.78]]);
 HATCH([SCR], "british", T_SC + 0.1, { hold: 4.6 });
 PLACE_LABEL("San Carlos", [SC[0] - 10, SC[1] + 26], T_SC + 0.05, { size: 30 });
 const IN = [[[1430, 800], [1340, 760], [1286, 706]], [[1400, 845], [1330, 790], [1258, 700]], [[1520, 700], [1400, 690], [1300, 684]]];
-IN.forEach((pts, i) => { const m = MARK(pts[0], T_MOVE + i * 0.12); MOVE(m, pts, T_MOVE + 0.5 + i * 0.15, T_SC + 2.0 - T_MOVE); tl.to(m, { autoAlpha: 0, duration: 0.8 }, T_CLUM + 0.8); });
+IN.forEach((pts, i) => { const m = MARK(pts[0], T_70S + 0.5 + i * 0.12); MOVE(m, pts, T_MOVE + 0.2 + i * 0.15, T_SC + 2.0 - T_MOVE); tl.to(m, { autoAlpha: 0, duration: 0.8 }, T_CLUM + 0.8); });
 B.caption("HOT &middot; LOW &middot; MALARIA", T_HOT + 0.4, T_1877 - 0.1);
 // "In eighteen seventy-seven, an Indian agent named John Clum arrested Geronimo": plaque; blue mark + tag at Ojo Caliente; the red box GERONIMO
 BW.date("1877", T_1877 + 0.2); SFX("tick", T_1877 + 0.3);

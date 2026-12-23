@@ -17,7 +17,7 @@
 //   to the east, already riding down; plaque MAY 1886 -> SEPT. 1886 on "September" (SEPTEMBER overflows the plaque); label SKELETON CANYON on its words; the band comes down the canyon
 //   and stops beside the soldiers ("he chose to stop"; no fire); "a promise": the wax seal A PROMISE; "Within days": the boxes leave and the camera pulls
 //   back out of the canyon to the border country; "a train going east": a train mark (red: the prisoners) leaves Bowie Station east along the Southern
-//   Pacific with an ink trace, tag TRAIN on its word; "sent east too": a red arrow comes in from the north edge and runs east off the map; card ABOUT 500
+//   Pacific with an ink trace, tag TRAIN on its word; "Almost every Chiricahua": a short, thick red arrow of people comes in from the north (tag ALMOST EVERY CHIRICAHUA), clear of the railway; card ABOUT 500
 //   PEOPLE on "about five hundred" (alone: THE ARMIES out); "never joined the breakout": stamp NEVER JOINED THE BREAKOUT.
 {
 const P = "c-3";
@@ -83,21 +83,25 @@ PLACE_LABEL("Skeleton Canyon", PP(1610, 640), W_.skel, { size: 38 });   // fix p
 // "Within days": the boxes leave as the camera pulls back out of the canyon (at border scale they would stack)
 tl.to([...Object.keys(BB), ...Object.keys(RS)].map((id) => B.units[id].el), { autoAlpha: 0, duration: 0.6, stagger: 0.04, ease: "sine.inOut" }, W_.days + 0.1);
 // "a train going east": the train (red: the prisoners on board) leaves Bowie Station east along the Southern Pacific, an ink trace behind it
-const RAIL = [[1353, 312], [1500, 302], [1640, 298], [1736, 370], [1860, 352], [1984, 334], [2150, 380], [2320, 430], [2446, 551], [2600, 610], [2760, 660]];
+const RAIL = LLYT([[32.32, -109.49], [32.35, -108.709], [32.269, -107.758], [31.759, -106.487], [31.40, -105.75]]);   // = GEO sp_railroad (r2 straight runs: Bowie Station, Lordsburg, Deming, El Paso), on east off the map
 UNIT("tr", "british", RAIL[0], "supply", { ech: "", t: W_.train - 0.35, name: "TRAIN", nameAt: W_.train + 0.02 });
 gsap.set(BLK("tr"), { scale: 0.85 });
 march("tr", RAIL, W_.train + 0.25, 4.3, { trail: false, dust: false });
 inkTrace(RAIL, W_.train + 0.25, W_.train + 3.7, 2.4);
 tl.to(B.units.tr.el, { autoAlpha: 0, duration: 0.5 }, W_.train + 4.5);
 // "Almost every Chiricahua Apache alive was sent east too": a red arrow in from the north edge, east off the map (no place label)
-arw({ pts: [[1180, 40], [1420, 120], [1700, 196], [2100, 214], [2500, 246], [2860, 296]], side: "rome", t: W_.sent - 0.35, dur: 1.6, width: AW(1.25, 15) });
-// the kit arrow fades ~2 s after it arrives: re-laid (same path, quick) so it is still there under the NEVER JOINED THE BREAKOUT stamp to the cut
-[W_.five + 1.1, W_.never - 0.3].forEach((t) => arw({ pts: [[1180, 40], [1420, 120], [1700, 196], [2100, 214], [2500, 246], [2860, 296]], side: "rome", t, dur: 0.25, width: AW(1.25, 15) }));   // fix pilot r1 (critic A 7): enters from the top edge heading south-east, clearly apart from the railway
+// fix full r1 (critic A 5): the Fort Apache people = a SHORT, THICK red arrow of people coming in from the north (Holbrook, off the map), well clear of
+//   the railway (>= 130 map px north of it) and off Silver City (1793,115: ~70 px), tagged on "Almost every Chiricahua"; re-laid (the kit arrow fades
+//   ~2 s after it arrives) so it is still there under the NEVER JOINED THE BREAKOUT stamp
+const FA = [[1690, 150], [1800, 176], [1920, 198], [2060, 220]];   // starts clear of the plaque
+arw({ pts: FA, side: "rome", t: W_.almost + 0.25, dur: 1.2, width: AW(1.25, 44) });
+[W_.almost + 3.3, W_.five + 1.8, W_.never - 0.3].forEach((t) => arw({ pts: FA, side: "rome", t, dur: 0.2, width: AW(1.25, 44) }));
+wstampL("ALMOST EVERY CHIRICAHUA", 2330, 214, W_.almost + 0.35, W_.five - 0.3, null, 30);
 // "about five hundred people": the card (alone)
 { const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:68px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">ABOUT 500 PEOPLE</div>`, "", 860, W_.five + 0.05, W_.never - 0.4);
   GC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; }
 // "most of whom had never joined the breakout": the stamp (phone size)
-wstampL("NEVER JOINED THE BREAKOUT", 2330, 168, W_.never + 0.05, END + 0.5, null, 50);   // fix pilot r1 (critic A 7): on the Fort Apache arrow (the people who never joined), not in Chihuahua
+wstampL("NEVER JOINED THE BREAKOUT", 2370, 214, W_.never + 0.05, END + 0.5, null, 44);   // on the Fort Apache arrow (the people who never joined), at its head, clear of the rail
 camera(camKeys());
 if (GD.var.audit) LABEL_AUDIT([1, 3, 5, 7, 9, 11, 13, 15, 17, 19], { show: true });
 }

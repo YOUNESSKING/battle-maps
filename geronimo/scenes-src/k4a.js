@@ -22,7 +22,7 @@ const T_3 = at(P, "third of September"), T_GER = at(P, "Geronimo came to his cam
   T_NOONE = at(P, "No one disputes"), T_WHAT = at(P, "what Miles said");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "dusk", lightK: 0.35 });
-camera([[0, 1490, 670, 1.95], [3.3, 1488, 672, 2.0], [T_GER + 0.4, 1480, 675, 2.1, "sine.inOut"], [T_NAI + 0.2, 1510, 660, 1.95, "sine.inOut"],
+camera([[0, 1490, 670, 1.95], [4.2, 1488, 672, 2.0], [T_GER + 0.4, 1480, 675, 2.1, "sine.inOut"], [T_NAI + 0.2, 1510, 660, 1.95, "sine.inOut"],
   [T_GAVE + 1.4, 1500, 670, 2.05, "sine.inOut"], [T_WHAT, 1460, 670, 2.15, "sine.inOut"], [END, 1450, 670, 2.2]]);
 // helpers (shared by agent C's scenes)
 const PULSE = (el, t, k = 1.2) => { const s0 = +gsap.getProperty(el, "scale") || 1; return tl.fromTo(el, { scale: s0 }, { scale: s0 * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };
@@ -54,7 +54,7 @@ const NOTE = (kicker, line, t, until, top = 640, fs = 50) => { const el = scr0(`
   tl.to(el, { autoAlpha: 0, duration: 0.4 }, until); SFX("tick", t); return el; };
 // parts of a card / note that appear on their own words: el.querySelector(sel) hidden until t
 const PART = (el, sel, t) => { const e = el.querySelector(sel); gsap.set(e, { autoAlpha: 0 }); tl.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, t); return e; };
-const CHTITLE = (n, name, until) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(14,12,10);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
+const CHTITLE = (n, name, until) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(40,33,26);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">CHAPTER ${n}</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">${name}</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
   slam(el, 0.02, { from: 1.6, shake: 4, until }); return el; };
@@ -80,13 +80,13 @@ const FIRE = (p, t, until) => { const el = pinS(GG.pin(`<div style="position:rel
 const TAGOUT = (id, t) => { const g = B.units[id].el.querySelector(".tag"); if (g) tl.to(g, { autoAlpha: 0, duration: 0.4 }, t); };
 const GREY = (id) => { BLK(id).style.filter = "grayscale(1) brightness(1.12)"; const g = B.units[id].el.querySelector(".tag"); if (g) g.style.background = "#6f6c66"; };
 // ---------------------------------------------------------------------------------------------------------------------------------
-CHTITLE(4, "SKELETON CANYON", 3.15);
+CHTITLE(4, "SKELETON CANYON", 4.05);
 BW.dateNow("SEPT. 1886");
-BW.date("3 SEPTEMBER 1886", Math.max(T_3 + 0.3, 3.3)); SFX("tick", Math.max(T_3 + 0.4, 3.4));
+BW.date("3 SEPTEMBER 1886", Math.max(T_3 + 0.3, 4.2)); SFX("tick", Math.max(T_3 + 0.4, 4.3));
 BW.date("4 SEPTEMBER 1886", T_4 + 0.3); SFX("tick", T_4 + 0.4);
 LIGHT("day", T_NEXT + 0.1, 2.0);
 RAIN(T_RAIN + 0.1, END + 1, 0.6);
-BW.legend(3.5, END + 1, [{ name: "US Army", sub: "Miles + Lawton's column", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "the band", color: "#bc2528" }]);
+BW.legend(4.4, END + 1, [{ name: "US Army", sub: "Miles + Lawton's column", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "the band", color: "#bc2528" }]);
 // frame 0: Lawton's column at the mouth (west of the bluff), the band up the canyon; Miles's escort rides in from the west
 const LW = { lw1: [1330, 610], lw2: [1318, 690], lw3: [1345, 765] };
 Object.entries(LW).forEach(([id, p], i) => UNIT(id, "allies", p, i === 1 ? "infantry" : "cavalry", { ech: "" }));
@@ -95,9 +95,9 @@ Object.entries(RB).forEach(([id, p]) => { UNIT(id, "british", p, "cavalry", { ec
 const FAM = [[1660, 745], [1690, 728], [1650, 790]].map((p) => MARK(p, 0, "#bc2528", null, 6));
 const MIL = [1400, 660];
 UNIT("mil", "allies", [1000, 650], "cavalry", { ech: "" });
-march("mil", [[1000, 650], [1200, 655], MIL], 0.3, 2.8, DUST);
-BANNER("miles", "Nelson Miles", "us", "mil", 3.35, { side: "nw" });
-SFX("hit", 3.4);
+march("mil", [[1000, 650], [1200, 655], MIL], 0.6, 3.4, DUST);
+BANNER("miles", "Nelson Miles", "us", "mil", 4.25, { side: "nw" });
+SFX("hit", 4.3);
 // "Geronimo came to his camp": the lead red box rides down the canyon to the camp (stops short), tag GERONIMO
 march("r1", [RB.r1, [1520, 690], [1470, 676]], T_GER + 0.1, 1.8, DUST);
 TAGP("GERONIMO", [1470, 676], T_GER + 0.4, T_GER + 3.6);

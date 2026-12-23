@@ -10,7 +10,8 @@
 // FACTS (FACT_NOTES_part2 M; FACTCHECK_A): about 11 Feb rode to Lawton, sold bows/arrows, whiskey; fell riding home at night, lay out in the cold
 //   until morning; pneumonia; died 17 Feb 1909 at Fort Sill (post hospital); "somewhere around eighty" (as spoken); still a prisoner of war.
 //   Plaque FEBRUARY 1909 at frame 0 (spoken at once), 17 FEBRUARY 1909 on "the seventeenth of February".
-// Voice (measured word starts, faster-whisper base.en on voice_kokoro.wav, scene s; pauses 1.50-1.76, 7.04-7.68, 9.04-9.42, 12.28-12.80,
+// r2 (full_r1): +0.9 s retime (0.9 s silence before the first word), title card held to 3.1 s with its panel lifted to rgb(40,33,26) (gate), camera
+//   kept at s <= 2 (no soft up-scale; villages, Lawton and the post stay in frame). Voice (measured word starts (r1 timings; add 0.9), faster-whisper base.en on voice_kokoro.wav, scene s; pauses 1.50-1.76, 7.04-7.68, 9.04-9.42, 12.28-12.80,
 //   13.92-14.62, 19.24-19.58, 20.38-21.10, 23.22-23.48, 25.20-end 25.97):
 //   frame 0: the title card CHAPTER 8 / STILL A PRISONER alone over Fort Sill at dusk (to the pause 1.50): the garrison box at the post, the red
 //   family marks at the villages; a small red mounted box leaves the villages; "Geronimo" 1.66: its tag GERONIMO; "Lawton" 3.34: label, the box
@@ -23,15 +24,16 @@ const P = "ch8-1";
 const _p = [at(P, "In February nineteen oh nine"), at(P, "Geronimo rode into"), at(P, "Lawton"), at(P, "bows and arrows"), at(P, "got hold of whiskey"),
   at(P, "Riding home in the dark"), at(P, "he fell from his horse"), at(P, "lay out all night in the cold"), at(P, "Pneumonia set in"),
   at(P, "post hospital at Fort Sill"), at(P, "morning"), at(P, "seventeenth of February"), at(P, "around eighty years old"), at(P, "still a prisoner of war")];   // (phrases checked)
-const T_GER = 1.66, T_LAW = 3.34, T_BOWS = 4.38, T_RIDE = 7.84, T_FELL = 9.46, T_LAY = 10.54, T_PNEU = 12.84, T_HOSP = 15.3, T_FS = 16.36, T_MORN = 17.28,
-  T_17 = 17.88, T_FEB = 18.56, T_80 = 21.94, T_STILL = 23.72;
+const T_GER = 2.56, T_LAW = 4.24, T_BOWS = 5.28, T_RIDE = 8.74, T_FELL = 10.36, T_LAY = 11.44, T_PNEU = 13.74, T_HOSP = 16.20, T_FS = 17.26, T_MORN = 18.18,
+  T_17 = 18.78, T_FEB = 19.46, T_80 = 22.84, T_STILL = 24.62;
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.07, light: "dusk", lightK: 0.35 });
+["pins", "overlay"].forEach((id) => gsap.set(document.getElementById(id), { filter: "brightness(1) saturate(1)" }));   // r2: a start value for the NIGHT_DIM filter tween (no black flash on the marks)
 LIGHT("night", T_RIDE - 0.2, 2.2, 0.6);
 LIGHT("morning", T_MORN, 2.2, 0.4);
 const POST = [1586, 966], LAW = [1598, 1152], CREEK = LYT(34.665, -98.3725), VIL = [1712, 772];
-camera([[0, 1650, 930, 1.9], [T_LAW, 1640, 960, 2.0, "sine.inOut"], [T_FELL + 0.3, 1650, 960, 2.35, "sine.inOut"], [T_PNEU, 1648, 958, 2.45, "none"],
-  [T_FS, 1630, 940, 2.55, "sine.inOut"], [T_80, 1650, 880, 2.35, "sine.inOut"], [END, 1652, 875, 2.4, "none"]]);
+camera([[0, 1650, 945, 1.65], [T_LAW, 1645, 950, 1.72, "sine.inOut"], [T_FELL + 0.3, 1650, 935, 1.85, "sine.inOut"], [T_PNEU, 1648, 932, 1.9, "none"],
+  [T_FS, 1640, 920, 2.0, "sine.inOut"], [T_80, 1650, 890, 1.95, "sine.inOut"], [END, 1652, 888, 1.98, "none"]]);
 // helpers (copied from agent C's scenes; SEALP year = SEAL_YR)
 const PULSE = (el, t, k = 1.2) => { const s0 = +gsap.getProperty(el, "scale") || 1; return tl.fromTo(el, { scale: s0 }, { scale: s0 * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };
 const BLK = (id) => B.units[id].el.querySelector(".blk");
@@ -89,7 +91,7 @@ const TAGOUT = (id, t) => { const g = B.units[id].el.querySelector(".tag"); if (
 const GREY = (id) => { BLK(id).style.filter = "grayscale(1) brightness(1.12)"; const g = B.units[id].el.querySelector(".tag"); if (g) g.style.background = "#6f6c66"; };
 // ---------------------------------------------------------------------------------------------------------------------------------
 let SEAL_YR = "1909";
-CHTITLE(8, "STILL A PRISONER", 1.5);
+CHTITLE(8, "STILL A PRISONER", 3.1).firstElementChild.style.background = "rgb(40,33,26)";   // r2: panel lifted off the gate dark (26,20,16)
 BW.dateNow("FEB. 1909");
 BW.date("17 FEBRUARY 1909", T_FEB + 0.25); SFX("tick", T_FEB + 0.35);
 const ARMIES = [{ name: "US Army", sub: "the Fort Sill garrison", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "prisoners of war at Fort Sill", color: "#bc2528" }];

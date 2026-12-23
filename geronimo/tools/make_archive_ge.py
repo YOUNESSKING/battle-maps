@@ -16,7 +16,7 @@ if "--words" in sys.argv or not os.path.exists("build/words_arch.json"):
     from faster_whisper import WhisperModel
     a, sr = sf.read("audio/voice.wav", dtype="float32"); a = a.mean(1) if a.ndim > 1 else a
     m = WhisperModel("base.en", device="cpu", compute_type="int8"); W = {}
-    for k in ["c-4", "ch1-5", "ch3-3", "ch4-2", "ch4-6", "ch5-4", "ch6-2", "ch6-5", "ch7-3", "ch7-5", "ch8-2", "ch8-5", "ch6-6", "ch7-6", "ch8-4"]:
+    for k in ["c-4", "ch1-5", "ch3-3", "ch4-2", "ch4-6", "ch5-4", "ch6-2", "ch6-5", "ch7-3", "ch7-5", "ch8-2", "ch8-5", "ch6-6", "ch7-6", "ch8-4", "ch7-4"]:
         i = idx[k]; seg = a[int(T[i]["start"] * sr):int(T[i + 1]["start"] * sr)]
         segs, _ = m.transcribe(ss.resample_poly(seg, 2, 3).astype(np.float32), word_timestamps=True, language="en", beam_size=5)
         W[k] = [(x.word.strip(), round(x.start, 2), round(x.end, 2)) for sg in segs for x in sg.words]
@@ -58,7 +58,8 @@ A = {
          ("He rode in a President's", P("arch_inaugural_chiefs_review_1905.jpg", "INAUGURAL PARADE · WASHINGTON, 4 MARCH 1905", (0.45, 0.72), (0.5, 0.55), trim=[0.07, 0.08, 0.52, 0.16])),
          ("He sold his autograph", P("arch_geronimo_worlds_fair_1904.jpg", "GERONIMO · WORLD'S FAIR, ST. LOUIS, 1904", (0.5, 0.3), (0.5, 0.33), trim=ST)),
          ("And when he died", P("arch_geronimo_halflength_1907.jpg", "GERONIMO · PHOTOGRAPH, 1907", (0.5, 0.46), (0.5, 0.43), trim=[0.12, 0.1, 0.12, 0.2])),
-         ("So hold on to that promise", P("arch_geronimo_1904_b.jpg", "GERONIMO · PHOTOGRAPH BY THE GERHARD SISTERS, 1904", (0.5, 0.33), (0.5, 0.4), move="out"))],
+         ("that promise from Skeleton Canyon", CARD("dark_promise.jpg")),
+         ("and the answer didn't come", P("arch_geronimo_1904_b.jpg", "GERONIMO · PHOTOGRAPH BY THE GERHARD SISTERS, 1904", (0.5, 0.33), (0.5, 0.4), move="out"))],
  "ch1-5": [(None, P("arch_fly_camp_1886.jpg", "GERONIMO'S CAMP · PHOTOGRAPH BY C. S. FLY, MARCH 1886", (0.5, 0.5), move="right")),
          ("his pictures are the only known", P("arch_fly_geronimo_son_braves.jpg", "GERONIMO (RIGHT), HIS SON AND TWO OF HIS MEN · C. S. FLY, 1886", (0.72, 0.38), (0.5, 0.45))),
          ("Crook's terms were", P("arch_fly_council_crook.jpg", "CROOK AND GERONIMO IN COUNCIL · CAÑÓN DE LOS EMBUDOS, MARCH 1886", (0.5, 0.42), trim=[0.03, 0.03, 0.03, 0.1])),
@@ -96,17 +97,17 @@ A = {
          ("a young Army doctor named Walter Reed", P("arch_walter_reed.jpg", "WALTER REED · LATER PHOTOGRAPH, c. 1900", (0.5, 0.3), (0.5, 0.35)))],
  "ch7-3": [(None, P("arch_geronimo_omaha_1898_b.jpg", "GERONIMO · PHOTOGRAPH, 1898", (0.5, 0.42), (0.5, 0.42), trim=[0.06, 0.05, 0.06, 0.08])),
          ("in Omaha", P("arch_indian_congress_review_1898.jpg", "INDIAN CONGRESS · TRANS-MISSISSIPPI EXPOSITION, OMAHA, 1898", (0.5, 0.6), move="right", trim=[0.04, 0.05, 0.06, 0.06])),
-         ("at the Pan-American Exposition", P("arch_geronimo_panamerican_1901.jpg", "GERONIMO AT THE PAN-AMERICAN EXPOSITION · BUFFALO, 1901", (0.5, 0.2), (0.5, 0.26))),
+         ("at the Pan-American Exposition", P("arch_geronimo_1901.jpg", "GERONIMO · BUFFALO, 1901 · PHOTOGRAPH BY C. D. ARNOLD", (0.45, 0.4), (0.45, 0.42), trim=[0.06, 0.04, 0.06, 0.08])),
          ("and for six months", P("arch_geronimo_stlouis_fair_1904.jpg", "GERONIMO AND APACHES · WORLD'S FAIR, ST. LOUIS, 1904", (0.4, 0.35), (0.5, 0.45), trim=[0.15, 0.17, 0.15, 0.25])),
          ("At St. Louis he sold", P("arch_geronimo_1904_c.jpg", "GERONIMO · PHOTOGRAPH, 1904", (0.45, 0.25), (0.45, 0.3), trim=[0.06, 0.05, 0.06, 0.1])),
          ("At Omaha he met", P("arch_geronimo_rinehart_1898.jpg", "GERONIMO · OMAHA, 1898 · RINEHART STUDIO", (0.5, 0.36), (0.5, 0.38))),
          ("In nineteen oh three", P("arch_apache_mission_fort_sill.jpg", "THE APACHE MISSION · FORT SILL", (0.5, 0.5), move="right")),
          ("I am glad I went", CARD("quote_fair.jpg"))],
- "ch7-5": [(None, P("arch_six_chiefs_geronimo_c1905.jpg", "SIX CHIEFS OF THE INAUGURAL PARADE · PHOTOGRAPH BY E. S. CURTIS, 1905", (0.5, 0.4), (0.5, 0.45), trim=[0.15, 0.13, 0.15, 0.25])),
+ "ch7-5": [(None, P("arch_geronimo_standing_1903.jpg", "GERONIMO · PHOTOGRAPH, 1903", (0.5, 0.22), (0.5, 0.26))),
          ("Great Father", CARD("quote_ropes.jpg")),
          ("Roosevelt said no", P("arch_roosevelt_1905.jpg", "PRESIDENT THEODORE ROOSEVELT · 1905", (0.5, 0.3), (0.5, 0.33)))],
  "ch8-2": [(None, P("arch_news_death_ardmoreite_1909.jpg", "THE DAILY ARDMOREITE · ARDMORE, OKLAHOMA, 18 FEBRUARY 1909", (0.37, 0.72), (0.45, 0.5), trim=[0.0, 0.0, 0.0, 0.79])),
-         ("his kinsman Asa Daklugie", P("arch_three_chieftains.jpg", "ASA DAKLUGIE (CENTRE) · PHOTOGRAPH, 1906", (0.5, 0.32), (0.5, 0.4))),
+         ("his kinsman Asa Daklugie", P("arch_daklugie_family_1906.jpg", "ASA DAKLUGIE, HIS WIFE AND CHILDREN · 1906", (0.37, 0.27), (0.45, 0.3), trim=[0.095, 0.105, 0.165, 0.18])),
          ("There is also a story", P("arch_geronimo_grave_highsmith_2020.jpg", "GERONIMO'S GRAVE · FORT SILL · PHOTOGRAPH, 2020", (0.48, 0.5), move="out")),
          ("Nothing has ever been proved", CARD("dark_neverproved.jpg"))],
  "ch8-5": [(None, P("arch_apache_camp_fort_sill.jpg", "A CHIRICAHUA FAMILY · FORT SILL", (0.6, 0.45), (0.5, 0.5))),
@@ -116,6 +117,7 @@ A = {
 }
 # short archive blocks inside MAP paragraphs (assemble_full.py places them by character position: from .. to + 0.4 s)
 INS = {
+ "ch7-4": ("I wanted to give", "a good show.", [P("arch_six_chiefs_geronimo_c1905.jpg", "SIX CHIEFS OF THE INAUGURAL PARADE · PHOTOGRAPH BY E. S. CURTIS, 1905", (0.5, 0.4), (0.5, 0.45), trim=[0.15, 0.13, 0.15, 0.25])]),
  "ch6-6": ("Among the dead, it is said, was Lozen", "Victorio's sister.", [CARD("dark_lozen.jpg")]),
  "ch7-6": ("to a local school superintendent", "translating.", [P("arch_book_how_made.jpg", "GERONIMO TELLS HIS STORY, WITH S. M. BARRETT AND ASA DAKLUGIE · 1906", (0.55, 0.3), (0.5, 0.4))]),
  "ch8-4": ("Naiche lived at Mescalero", "until nineteen nineteen,", [P("arch_naiche_c1905.jpg", "NAICHE · PHOTOGRAPH, c. 1906", (0.5, 0.25), (0.5, 0.3))]),
@@ -139,7 +141,7 @@ for k, shots in A.items():
         report.append(dict(para=k, idx=i, t=ts[j], abs=round(p["start"] + ts[j], 2), dur=round(d, 2), cue=cue or "(start)", shot=dict(sh)))
     sp = []
     for s in lst:
-        if s["dur"] > 11 and "headline_" not in s["photo"] and "dark_" not in s["photo"] and (s.get("frame") or "quote_" in s["photo"]):
+        if s["dur"] > 11 and "headline_" not in s["photo"] and "dark_" not in s["photo"] and s.get("frame"):
             a = dict(s, dur=round(s["dur"] / 2, 2)); b = dict(s, dur=round(s["dur"] - a["dur"], 2)); b.pop("label", None)
             b["move"] = {"in": "out", "out": "in", "left": "right", "right": "left", "up": "down", "down": "up"}[s["move"]]; sp += [a, b]
         else: sp.append(s)

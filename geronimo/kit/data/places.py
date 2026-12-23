@@ -101,7 +101,7 @@ MAPS = {
         towns={"tucson": ("Tucson", *TUCSON, 6, False, "", 1775), "tombstone": ("Tombstone", *TOMB, 4, False, "", 1879), "bisbee": ("Bisbee", *BISBEE, 3, False, "", 1880),
                "fronteras": ("Fronteras", *FRONT, 3, False, "", 1692), "bavispe": ("Bavispe", *BAVISPE, 3, False, "", 1645), "janos": ("Janos", *JANOS, 3, False, "", 1686),
                "silver_city": ("Silver City", *SILVER, 3, False, "", 1870), "deming": ("Deming", *DEMING, 3, False, "", 1881), "el_paso": ("El Paso", *ELPASO, 4, False, "", 1827)},
-        roads=[], rails=[("sp", SP_RR, "rail")], ferries=[], relief=[], mounds=[], keep=[(*SURR, 3000), (*FTBOWIE, 3000), (*SBRANCH, 2500)],
+        roads=[], rails=[("sp", SP_RR, "line")], ferries=[], relief=[], mounds=[], keep=[(*SURR, 3000), (*FTBOWIE, 3000), (*SBRANCH, 2500)],
         woods=_woods("border"), w_args=W2(0.30, 6),
     ),
     "skel": dict(
@@ -126,7 +126,7 @@ MAPS = {
         creeks=0, swamp=None, ponds=_ne_lakes(("Laguna de Guzmán",)),   # no Salton Sea: it formed in 1905 (1886 = the dry Salton Sink)
         towns={"tucson": ("Tucson", *TUCSON, 5, False, "", 1775), "el_paso": ("El Paso", *ELPASO, 5, False, "", 1827), "tombstone": ("Tombstone", *TOMB, 3, False, "", 1879),
                "phoenix": ("Phoenix", *PHOENIX, 3, False, "", 1868), "silver_city": ("Silver City", *SILVER, 3, False, "", 1870)},
-        roads=[], rails=[("sp", SP_RR, "rail")], ferries=[], relief=[], mounds=[], keep=[], woods=_woods("apacheria"), w_args=W2(0.30, 6),
+        roads=[], rails=[], ferries=[], relief=[], mounds=[], keep=[], woods=_woods("apacheria"), w_args=W2(0.30, 6),
     ),
     "usa": dict(
         s=0.8, ferry_scale=1.5, roads_k=1.4, label_k=1.1, meander_k=0.3, relief_ex=1.6, tie=100,

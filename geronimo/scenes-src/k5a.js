@@ -58,7 +58,7 @@ const NOTE = (kicker, line, t, until, top = 640, fs = 50) => { const el = scr0(`
   tl.to(el, { autoAlpha: 0, duration: 0.4 }, until); SFX("tick", t); return el; };
 // parts of a card / note that appear on their own words: el.querySelector(sel) hidden until t
 const PART = (el, sel, t) => { const e = el.querySelector(sel); gsap.set(e, { autoAlpha: 0 }); tl.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, t); return e; };
-const CHTITLE = (n, name, until) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(14,12,10);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
+const CHTITLE = (n, name, until) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(40,33,26);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">CHAPTER ${n}</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">${name}</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
   slam(el, 0.02, { from: 1.6, shake: 4, until }); return el; };
@@ -84,7 +84,7 @@ const FIRE = (p, t, until) => { const el = pinS(GG.pin(`<div style="position:rel
 const TAGOUT = (id, t) => { const g = B.units[id].el.querySelector(".tag"); if (g) tl.to(g, { autoAlpha: 0, duration: 0.4 }, t); };
 const GREY = (id) => { BLK(id).style.filter = "grayscale(1) brightness(1.12)"; const g = B.units[id].el.querySelector(".tag"); if (g) g.style.background = "#6f6c66"; };
 // ---------------------------------------------------------------------------------------------------------------------------------
-CHTITLE(5, "TWO FORTS IN FLORIDA", 3.7);
+CHTITLE(5, "TWO FORTS IN FLORIDA", 4.6);
 BW.dateNow("19 OCTOBER 1886");
 BW.date("25 OCTOBER 1886", T_25D + 0.3); SFX("tick", T_25D + 0.4);
 BW.legend(T_15 + 3.5, END + 1, [{ name: "US Army", sub: "the order + the guards", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "the prisoners", color: "#bc2528" }]);
@@ -93,10 +93,10 @@ const RAIL = LLYT([[29.42, -98.62], [29.76, -95.37], [30.08, -94.10], [29.95, -9
 RAIL[RAIL.length - 1] = [PEN[0] - 28, PEN[1] - 6];
 UNIT("trn", "british", RAIL[0], "supply", { ech: "" }); SMALL("trn", 0.8);
 // "The order came from General Philip Sheridan, at the President's direction": his banner at Washington (after the card) + the wax seal
-UNIT("sh", "allies", [WASH[0] - 30, WASH[1] + 70], "infantry", { ech: "", t: 3.75 }); SMALL("sh", 0.8);
-BANNER("sheridan", "Philip Sheridan", "us", "sh", 3.8, { side: "sw", until: T_15 - 0.1 });
+UNIT("sh", "allies", [WASH[0] - 30, WASH[1] + 70], "infantry", { ech: "", t: 4.65 }); SMALL("sh", 0.8);
+BANNER("sheridan", "Philip Sheridan", "us", "sh", 4.7, { side: "sw", until: T_15 - 0.1 });
 tl.to(B.units.sh.el, { autoAlpha: 0, duration: 0.5 }, T_15 + 0.2);
-SFX("hit", 3.85);
+SFX("hit", 4.75);
 // "Fifteen men ...": the order card, each part on its words (alone: THE ARMIES waits)
 { const C = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:44px;letter-spacing:0.05em;color:#f7f3ea;white-space:nowrap;line-height:1.35;text-align:center">
     <div><span class="a">15 MEN</span><span class="b"> &middot; FORT PICKENS</span><span class="c"> &middot; CLOSE CUSTODY</span></div>

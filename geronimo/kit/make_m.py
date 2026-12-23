@@ -459,6 +459,10 @@ def rails_layer():
             n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 4))
             dense += [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(n)]
         dense.append(c[-1])
+        if kind == "line":   # GERONIMO r1: a thin quiet rail line (long straight runs, no ties: the tied rail read as a fence at z9)
+            d.line(dense, fill=(214, 204, 168, 90), width=max(2, int(3.4 * US)), joint="curve")
+            d.line(dense, fill=(52, 42, 30, 190), width=max(1, int(1.5 * US)), joint="curve")
+            continue
         if kind == "grade":
             d.line(dense, fill=(92, 80, 52, 150), width=max(3, int(11 * US)), joint="curve")
             d.line(dense, fill=(214, 200, 150, 215), width=max(2, int(6.5 * US)), joint="curve")

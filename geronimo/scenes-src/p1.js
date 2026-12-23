@@ -17,7 +17,9 @@
 // E.final: the script's question "SHOULD HE HAVE KEPT RUNNING?" on the locked engage.final card, TELL US IN THE COMMENTS on "Tell us", the next-film
 //   line NEXT: AFTER THE LITTLE BIGHORN on "what happened after the Little Bighorn"; no corner subscribe (not spoken in this paragraph); the card +
 //   dim leave 0.3 s after the last word: clean map (border country) to the end.
-// Voice (measured word starts, faster-whisper base.en, scene s; p-2 starts 37.26): pauses p-1 1.56-2.08, 6.96-7.56, 9.56-10.20, 15.22-15.58,
+// r2 (full_r1): +0.9 s retime (p-1 and p-2 offsets now +0.9; p-2 at 38.16), apacheria rebaked without the railroad, the PROCLAIMED seal sits over
+//   the reservation point with a ring (camera held there), the Fort Sill labels read "Fort Sill, Oklahoma" (true place, 98.4 W, on this z7 map).
+// Voice (r1 measured word starts; add 0.9, faster-whisper base.en, scene s; p-2 starts 37.26): pauses p-1 1.56-2.08, 6.96-7.56, 9.56-10.20, 15.22-15.58,
 //   18.20-18.62, 23.56-24.14, 27.06-27.82, 30.78-31.10, 31.90-32.34, 32.98-33.52 | p-2 39.32-39.62, 41.96-42.60, 47.36-47.98, 49.86-50.18, 53.10-53.48,
 //   55.08-55.48, 57.52-57.94, 60.62-61.16, 63.48-63.88, 64.86-65.34, 66.04-66.40, 67.56-67.92, 69.22-69.66, last word ends ~73.7, end 75.35.
 // Beats: frame 0 Skeleton Canyon at s 3: the band (small red boxes) and a blue box; "Miles" 2.42: his banner; "their families" 4.1: red family marks;
@@ -39,15 +41,15 @@ const _p = [at(P, "was the promise kept"), at(P, "Miles had promised"), at(P, "t
   at(P, "Skeleton Canyon"), at(Q, "Jeff Haozous"), at(Q, "the start of a long journey home"), at(Q, "twenty twenty-three"), at(Q, "eighteen hundred and eighty acres"),
   at(Q, "September twenty twenty-six"), at(Q, "fifty-five acres in Arizona"), at(Q, "Cochise Stronghold"), at(Q, "the old Chiricahua country"), at(Q, "still buried in Oklahoma"),
   at(Q, "Five thousand soldiers never caught him"), at(Q, "A promise did"), at(Q, "What do you think"), at(Q, "Tell us in the comments"), at(Q, "what happened after the Little Bighorn"), at(Q, "right here")];   // (phrases checked)
-const T_MIL = 2.42, T_FAM = 4.1, T_HOME = 5.24, T_CAME = 7.62, T_NOT = 10.24, T_CENT = 13.44, T_NOV = 16.12, T_2011 = 16.52, T_PROC = 20.0, T_FSAT = 21.88,
-  T_DESC = 24.2, T_OK = 26.2, T_30 = 28.0, T_ACR = 28.36, T_LUNA = 29.92, T_DEM = 32.48, T_125 = 34.1, T_SKEL = 35.48;
-const O2 = 37.26, T_JOUR = O2 + 3.4, T_2023 = O2 + 5.4, T_1880 = O2 + 7.74, T_SEPT = O2 + 10.9, T_2026 = O2 + 11.68, T_55 = O2 + 13.4, T_ARIZ = O2 + 15.04,
+const T_MIL = 3.32, T_FAM = 5.00, T_HOME = 6.14, T_CAME = 8.52, T_NOT = 11.14, T_CENT = 14.34, T_NOV = 17.02, T_2011 = 17.42, T_PROC = 20.90, T_FSAT = 22.78,
+  T_DESC = 25.10, T_OK = 27.10, T_30 = 28.90, T_ACR = 29.26, T_LUNA = 30.82, T_DEM = 33.38, T_125 = 35.00, T_SKEL = 36.38;
+const O2 = 38.16, T_JOUR = O2 + 3.4, T_2023 = O2 + 5.4, T_1880 = O2 + 7.74, T_SEPT = O2 + 10.9, T_2026 = O2 + 11.68, T_55 = O2 + 13.4, T_ARIZ = O2 + 15.04,
   T_COCH = O2 + 16.3, T_OLD = O2 + 18.32, T_BUR = O2 + 21.74, T_OKL = O2 + 22.44, T_NEVER = O2 + 25.24, T_PROM = O2 + 26.66, T_WHAT = O2 + 27.94,
   T_TELL = O2 + 30.7, T_AFTER = O2 + 33.2, T_HERE = O2 + 35.86, T_LASTW = O2 + 36.4;
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.3 });
 const SKEL = [1398, 886], BOWIE = [1365, 827], DEM = [1518, 814], COCH = [1316, 851], FSILL = [2369, 553], AK = LYT(32.25, -107.55);
-camera([[0, 1405, 875, 3.0], [T_NOT, 1410, 872, 3.1, "none"], [T_CENT + 1.6, 1470, 850, 2.6, "sine.inOut"], [T_PROC + 0.5, 1490, 845, 2.5, "none"], [T_FSAT + 0.6, 1950, 700, 1.6, "power2.inOut"], [T_OK + 0.4, 1940, 705, 1.65, "none"],
+camera([[0, 1405, 875, 3.0], [T_NOT, 1410, 872, 3.1, "none"], [T_CENT + 1.6, 1470, 850, 2.6, "sine.inOut"], [T_FSAT - 0.2, 1490, 845, 2.5, "none"], [T_FSAT + 1.4, 1950, 700, 1.6, "power2.inOut"], [T_OK + 0.4, 1940, 705, 1.65, "none"],
   [T_ACR + 0.4, AK[0] - 6, AK[1] + 6, 5.0, "power2.inOut"], [T_125 + 0.4, AK[0] - 8, AK[1] + 8, 5.1, "none"], [T_SKEL + 0.6, 1468, 850, 3.4, "sine.inOut"],
   [T_JOUR - 0.6, 1470, 850, 3.45, "none"], [T_2023 + 1.2, AK[0] + 6, AK[1] + 6, 4.6, "power2.inOut"], [T_SEPT + 1.0, AK[0] + 4, AK[1] + 6, 4.7, "none"],
   [T_COCH - 0.4, COCH[0] + 10, COCH[1] + 6, 4.8, "power2.inOut"], [T_OLD, COCH[0] + 10, COCH[1] + 6, 4.9, "none"], [T_BUR - 1.2, 1400, 860, 2.8, "sine.inOut"],
@@ -138,12 +140,13 @@ B.caption("THE FAMILIES CAME, MONTHS LATE", T_CAME + 0.05, T_NOT - 0.1);
 hideU(["r1", "r2", "r3", "mil"], T_NOT + 0.3); FAM.forEach((m) => tl.to(m, { autoAlpha: 0, duration: 0.5 }, T_NOT + 0.3));
 B.caption("HIS PEOPLE WAITED A CENTURY LONGER", T_CENT + 0.05, T_NOV - 0.2);
 // "proclaimed a reservation for the Fort Sill Apache Tribe, the descendants of the prisoners who stayed in Oklahoma"
-SEALP("PROCLAIMED", "DEPARTMENT OF THE INTERIOR", T_PROC + 0.05, T_DESC - 0.2, "left:0;right:0;top:220px;");
-PLACE_LABEL("Fort Sill", [FSILL[0], FSILL[1] - 14], T_FSAT + 0.05, { size: 28, hold: 3.6 });
+SEALP("PROCLAIMED", "DEPARTMENT OF THE INTERIOR", T_PROC + 0.05, T_FSAT - 0.1, `left:${(AK[0] - 1490) * 2.5 * 2}px;right:0;top:${Math.round((AK[1] - 845) * 2.5 + 540 - 270)}px;`);   // r2: over the reservation point (camera 1490,845 s 2.5 held)
+RINGP(AK, T_PROC + 0.3, 4, 12);
+PLACE_LABEL("Fort Sill, Oklahoma", [FSILL[0], FSILL[1] - 14], T_FSAT + 1.0, { size: 28, hold: 4.6 });   // r2: true position (98.4 W, Oklahoma) on this z7 map; named with its state
 const FSM = [[-8, 4], [6, 8], [10, -4], [-4, -8]].map(([dx, dy], i) => MARK([FSILL[0] + dx, FSILL[1] + dy], T_FSAT + 0.1 + i * 0.08, "#bc2528", null, 6));
 { const a = [FSILL[0] - 8, FSILL[1] + 6], b = [AK[0] + 2, AK[1] - 2], c = [1960, 540], ARC = []; for (let k = 0; k <= 18; k++) { const u = k / 18; ARC.push([(1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1]]); }
   ROUTE_T(ARC, T_DESC + 0.1, 2.6, T_ACR + 0.6, "#bc2528", 3.2); }
-PLACE_LABEL("Oklahoma", [FSILL[0] + 4, FSILL[1] + 40], T_OK + 0.05, { size: 26, dy: 0, hold: 2.4 });
+tl.fromTo(FSM.map((m) => m.querySelector(".dot")), { scale: 1 }, { scale: 1.4, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", stagger: 0.05, immediateRender: false }, T_OK + 0.1);
 FSM.forEach((m) => tl.to(m, { autoAlpha: 0, duration: 0.6 }, T_ACR + 0.4));
 // "It was thirty acres of desert in Luna County, New Mexico, near Deming": card, the tiny red tract, labels
 const SQ = (c, w, h) => [[c[0] - w / 2, c[1] - h / 2], [c[0] + w / 2, c[1] - h / 2], [c[0] + w / 2, c[1] + h / 2], [c[0] - w / 2, c[1] + h / 2]];
@@ -170,7 +173,7 @@ RINGP(COCH, T_COCH + 0.15, 3, 10);
 PLACE_LABEL("COCHISE STRONGHOLD &middot; 2026", COCH, T_COCH + 0.25, { size: 24, dy: -62, hold: 3.4 });
 RINGP([1370, 860], T_OLD + 0.6, 26, 52);
 // "Geronimo is still buried in Oklahoma": wide; ring + label at Fort Sill
-PLACE_LABEL("Oklahoma", [FSILL[0], FSILL[1] - 12], T_OKL + 0.05, { size: 28, hold: 2.8 });
+PLACE_LABEL("Fort Sill, Oklahoma", [FSILL[0], FSILL[1] - 12], T_OKL + 0.05, { size: 28, hold: 2.8 });
 RINGP(FSILL, T_OKL + 0.1, 6, 22);
 // "Five thousand soldiers never caught him. A promise did.": the stamp, then the wax seal + ring on Skeleton Canyon
 { const ST = scr0(`<div style="font-family:Oswald;font-weight:700;font-size:70px;letter-spacing:.16em;color:#b3221c;border:6px solid #b3221c;padding:2px 28px;transform:rotate(-7deg);background:rgba(240,228,200,.14);white-space:nowrap">NEVER CAUGHT &middot; 1886</div>`,
@@ -178,7 +181,7 @@ RINGP(FSILL, T_OKL + 0.1, 6, 22);
   tl.fromTo(ST, { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.92, scale: 1, duration: 0.3, ease: "power4.in", immediateRender: false }, T_NEVER + 0.3);
   tl.to(ST, { autoAlpha: 0, duration: 0.4 }, T_PROM - 0.15); SFX("hit", T_NEVER + 0.6); }
 SEAL_YR = "1886";
-SEALP("THE PROMISE", "SKELETON CANYON &middot; 1886", T_PROM + 0.05, T_WHAT - 0.2, "left:0;right:0;top:300px;");
+SEALP("THE PROMISE", "SKELETON CANYON &middot; 1886", T_PROM + 0.05, T_WHAT - 0.2, "left:0;right:700px;top:190px;");   // r2: clear of the tracts
 RINGP(SKEL, T_PROM + 0.4, 4, 16);
 // "What do you think: should he have kept running? Tell us in the comments. And if you want to see what happened after the Little Bighorn, that
 // film is right here.": the locked engage.final card; the card + dim leave just after the last word: a clean map for the end screen

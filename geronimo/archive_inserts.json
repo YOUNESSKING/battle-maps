@@ -1,4 +1,31 @@
 {
+ "ch7-4": {
+  "from": "I wanted to give",
+  "to": "a good show.",
+  "shots": [
+   {
+    "photo": "assets/media/arch_six_chiefs_geronimo_c1905.jpg",
+    "move": "in",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "depth": true,
+    "frame": true,
+    "label": "SIX CHIEFS OF THE INAUGURAL PARADE \u00b7 PHOTOGRAPH BY E. S. CURTIS, 1905",
+    "start": [
+     0.5,
+     0.45
+    ],
+    "trim": [
+     0.15,
+     0.13,
+     0.15,
+     0.25
+    ]
+   }
+  ]
+ },
  "ch6-6": {
   "from": "Among the dead, it is said, was Lozen",
   "to": "Victorio's sister.",

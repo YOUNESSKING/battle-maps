@@ -19,7 +19,7 @@ const T_TB = at(P, "Tuberculosis"), T_1889 = at(P, "By the end of eighteen eight
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
 const CARL = [2297, 484], MV = [1805, 995];
-camera([[0, 2252, 556, 2.4], [T_TB + 0.4, 2280, 500, 3.0, "sine.inOut"], [T_HOME, 2282, 502, 3.1], [T_HOME + 2.2, 2040, 760, 1.3, "power2.inOut"], [T_OFF, 2010, 780, 1.3],
+camera([[0, 2252, 556, 2.3], [T_TB + 0.4, 2276, 506, 2.4, "sine.inOut"], [T_HOME, 2278, 506, 2.45], [T_HOME + 2.2, 2040, 760, 1.3, "power2.inOut"], [T_OFF, 2010, 780, 1.3],
   [T_SOMANY + 0.5, 1836, 930, 2.0, "sine.inOut"], [END, 1830, 934, 2.1]]);
 // helpers (agent C's shared set)
 const PULSE = (el, t, k = 1.2) => { const s0 = +gsap.getProperty(el, "scale") || 1; return tl.fromTo(el, { scale: s0 }, { scale: s0 * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };

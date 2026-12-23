@@ -7,8 +7,8 @@
 //   The route north = the railway by LLYT (Jacksonville, Savannah, Charleston, Wilmington, Richmond, Washington, Baltimore, Harrisburg): schematic.
 // FACTS (FACT_NOTES_part2 J; FACTCHECK_A): first group to Carlisle Nov 1886, more April 1887; about 110 children and young people in all (some
 //   married, some in their twenties). Plaque NOVEMBER 1886 on "In November eighteen eighty-six", APRIL 1887 on "More followed in April".
-// Beats (voice pauses, scene s: 2.01-2.39, 9.12-9.59, 11.90-12.51, 13.84-14.43, 14.88-15.14, 18.22-18.61, 19.60-19.93, 21.24-21.57, 23.36-end 24.03):
-//   frame 0: the title card CHAPTER 6 / CARLISLE AND MOUNT VERNON alone over the south-east (to the pause 2.0); the prisoners' marks at St. Augustine
+// Beats (voice pauses of the r1 audio, add 0.9 s after the retime; scene s: 2.01-2.39, 9.12-9.59, 11.90-12.51, 13.84-14.43, 14.88-15.14, 18.22-18.61, 19.60-19.93, 21.24-21.57, 23.36-end 24.03):
+//   frame 0: the title card CHAPTER 6 / CARLISLE AND MOUNT VERNON alone over the south-east (0.9 s chapter silence + the first clause, to 3.0 s; panel rgb(40,33,26), off the gate dark-detector colour); the prisoners' marks at St. Augustine
 //   + the guard box; "Fort Marion": label + gold ring; "were taken": four small red marks travel the route north (sepia ink, steady); "Carlisle":
 //   label + gold ring as they arrive; "Pennsylvania": label; "seven hundred miles to the north": caption; "More followed in April": plaque, a
 //   second wave of marks runs the route; "about a hundred and ten": card ABOUT 110 SENT, its second line on its words (SOME MARRIED · SOME IN THEIR
@@ -21,7 +21,7 @@ const T_NOV = at(P, "In November eighteen eighty-six"), T_TAKEN = at(P, "were ta
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
 const STA = [2109, 1058], CARL = [2297, 484], WASH = [2304, 561];
-camera([[0, 2060, 830, 1.3], [T_TAKEN, 2062, 828, 1.32], [T_APR, 2120, 760, 1.42, "sine.inOut"], [T_110, 2120, 760, 1.42], [T_NONE + 0.2, 2250, 560, 2.3, "power2.inOut"], [END, 2252, 556, 2.4]]);
+camera([[0, 2060, 830, 1.3], [T_TAKEN, 2062, 828, 1.32], [T_APR, 2120, 760, 1.42, "sine.inOut"], [T_110, 2120, 760, 1.42], [T_NONE + 0.2, 2250, 560, 2.2, "power2.inOut"], [END, 2252, 556, 2.3]]);
 // helpers (agent C's shared set)
 const PULSE = (el, t, k = 1.2) => { const s0 = +gsap.getProperty(el, "scale") || 1; return tl.fromTo(el, { scale: s0 }, { scale: s0 * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };
 const BLK = (id) => B.units[id].el.querySelector(".blk");
@@ -52,7 +52,7 @@ const NOTE = (kicker, line, t, until, top = 640, fs = 50) => { const el = scr0(`
   tl.to(el, { autoAlpha: 0, duration: 0.4 }, until); SFX("tick", t); return el; };
 // parts of a card / note that appear on their own words: el.querySelector(sel) hidden until t
 const PART = (el, sel, t) => { const e = el.querySelector(sel); gsap.set(e, { autoAlpha: 0 }); tl.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, t); return e; };
-const CHTITLE = (n, name, until, fs = 96) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(14,12,10);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
+const CHTITLE = (n, name, until, fs = 96) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(40,33,26);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">CHAPTER ${n}</div><div style="font-size:${fs}px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">${name}</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
   slam(el, 0.02, { from: 1.6, shake: 4, until }); return el; };
@@ -78,11 +78,11 @@ const FIRE = (p, t, until) => { const el = pinS(GG.pin(`<div style="position:rel
 const TAGOUT = (id, t) => { const g = B.units[id].el.querySelector(".tag"); if (g) tl.to(g, { autoAlpha: 0, duration: 0.4 }, t); };
 const GREY = (id) => { BLK(id).style.filter = "grayscale(1) brightness(1.12)"; const g = B.units[id].el.querySelector(".tag"); if (g) g.style.background = "#6f6c66"; };
 // ---------------------------------------------------------------------------------------------------------------------------------
-CHTITLE(6, "CARLISLE AND MOUNT VERNON", 1.95, 84);
+CHTITLE(6, "CARLISLE AND MOUNT VERNON", 3.0, 84);   // r1: held >= 3 s (0.9 s chapter silence + first clause)
 BW.dateNow("1887");
 BW.date("NOV. 1886", T_NOV + 0.3); SFX("tick", T_NOV + 0.4);
 BW.date("APRIL 1887", T_APR + 0.2); SFX("tick", T_APR + 0.3);
-BW.legend(2.4, END + 1, [{ name: "US Army", sub: "the guards", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "the prisoners + their children", color: "#bc2528" }]);
+BW.legend(3.4, END + 1, [{ name: "US Army", sub: "the guards", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "the prisoners + their children", color: "#bc2528" }]);
 // frame 0: the prisoners at Fort Marion (marks west of the town) + the guard box
 const P0 = [[2058, 1052], [2072, 1060], [2086, 1052], [2064, 1068], [2080, 1074], [2094, 1066]];
 P0.forEach((p) => MARK(p, 0, "#bc2528", null, 5));
@@ -109,10 +109,10 @@ KIDS2.forEach((m, i) => MOVE(m, [null, ...RT.slice(1, -1).map(([x, y]) => [x - (
 // "about a hundred and ten children and young people": the card, the second line on its words
 { const C = GG.card(`<div style="font-family:Oswald;font-weight:700;color:#f7f3ea;white-space:nowrap;text-align:center;line-height:1.3">
     <div style="font-size:64px;letter-spacing:0.06em">ABOUT 110 SENT</div>
-    <div style="font-size:36px;letter-spacing:0.08em;color:#e8dcc0"><span class="a">SOME MARRIED</span><span class="b"> &middot; SOME IN THEIR TWENTIES</span></div></div>`, "", 800, T_110 + 0.05, T_NONE - 0.15);
+    <div style="font-size:36px;letter-spacing:0.08em;color:#e8dcc0"><span class="a">SOME MARRIED</span><span class="b"> &middot; SOME IN THEIR TWENTIES</span></div></div>`, "", 800, T_110 + 0.05, T_NONE - 0.75);   // r1: out before the caption comes in
   C.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; PART(C, ".a", T_MAR + 0.05); PART(C, ".b", T_20S + 0.05); }
 // "almost none of them by choice": caption + the light on the marks at Carlisle
-B.caption("ALMOST NONE BY CHOICE", T_NONE + 0.1, END + 1);
+B.caption("ALMOST NONE BY CHOICE", T_NONE + 0.15, END + 1);
 focus([2300, 476], 50, T_NONE + 0.3, END + 1);
 if (GD.var.audit) LABEL_AUDIT([1, 4, 7, 10, 13, 16, 19, 22], { show: true });
 }

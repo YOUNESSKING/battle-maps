@@ -3,7 +3,7 @@
 // Model: scenes-src-lb-ref/c5.js (the title: the shot dims, BW.goldTitle + its subtitle; NO name slam here).
 // NOTE (LOCK.md 2): a gold-title scene can crash the local snapshot ("Target closed"): judge the title from a rendered mp4.
 // Map `skel` (z12): the surrender bluff 1460,675 at the canyon mouth; the wash runs down from the north to the bluff and on east up the canyon (canyon
-//   point 1568,708); no units (the empty canyon, after the surrender).
+//   point 1568,708); the surrender camp: 3 blue boxes west of the bluff, the band's 3 greyed red boxes beside it (fix full r1, critic A 9a).
 // Voice (voice_kokoro.wav silences + char timing, scene s = film s - 105.51): "Everyone remembers the chase." 0.12-1.93 | pause | "This is the story of how
 //   it really ended," 2.48-5.04 ("how it really ended" ~3.85) | pause | "and of the twenty-seven years that came after it," 5.42-8.00 ("twenty-seven"
 //   ~6.0) | "for him" 8.26-8.79 | "and for his people." 9.04-9.92 | silence to 11.47 (then CHAPTER 1).
@@ -22,7 +22,7 @@ camera([[0, 1420, 610, 2.4], [W_.story, 1455, 660, 2.25, "sine.inOut"], [W_.ende
 // ---------------------------------------------------------------------------------------------------------------------------------
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 // plaque: the date of the surrender (c3's last plate; no day spoken); it steps out with the title
-{ const PQ = BW.dateNow("SEPT 1886"); tl.to(PQ, { autoAlpha: 0, duration: 0.4 }, W_.ended - 0.1); }
+{ const PQ = BW.dateNow("SEPT. 1886"); tl.to(PQ, { autoAlpha: 0, duration: 0.4 }, W_.ended - 0.1); }
 // "Everyone remembers the chase": a pale gold ring breathes once on the surrender bluff (no label: the place is not named here)
 { const c = document.createElementNS(NSs, "circle"); c.setAttribute("cx", 1460); c.setAttribute("cy", 675); c.setAttribute("r", 14);
   Object.entries({ fill: "none", stroke: "#f3cf5a", "stroke-width": 2.2, opacity: 0 }).forEach(([k, v]) => c.setAttribute(k, v));
@@ -41,6 +41,11 @@ const scr0 = (html, css) => { const el = document.createElement("div"); el.style
     tl.to(g, { attr: { opacity: op }, duration: 0.35 }, t);
     tl.fromTo(g, { attr: { "stroke-dashoffset": dash } }, { attr: { "stroke-dashoffset": -L }, duration: dur, ease: "sine.inOut", immediateRender: false }, t);
     tl.to(g, { attr: { opacity: 0 }, duration: 0.4 }, t + dur - 0.4); }); }
+// fix full r1 (critic A 9a): the surrender camp at dusk, as c3 left it: the soldiers' camp west of the bluff, the band beside it (greyed: arms laid down)
+{ const BLK = (id) => B.units[id].el.querySelector(".blk");
+  [["b0", [1418, 680], "cavalry"], ["b2", [1346, 636], "cavalry"], ["b1", [1388, 724], "infantry"]].forEach(([id, p, ty]) => UNIT(id, "allies", p, ty, { ech: "", t: 0 }));
+  [["r0", [1446, 712]], ["r1", [1498, 722]], ["r2", [1550, 706]]].forEach(([id, p]) => { UNIT(id, "british", p, "cavalry", { ech: "", t: 0 }); gsap.set(BLK(id), { scale: 0.82, filter: "saturate(0.45) brightness(0.92)" }); });
+  tl.to(["b0", "b1", "b2", "r0", "r1", "r2"].map((id) => B.units[id].el), { autoAlpha: 0, duration: 0.5 }, W_.ended - 0.15); }   // out under the title (no boxes through the gold letters)
 // THE ARMIES returns on "the chase" (both sides); it steps out for the title (one big thing at a time)
 BW.legend(W_.chase + 0.9, W_.ended - 0.3, [{ name: "US Army", color: "#2c57b7" }, { name: "Chiricahua Apache", color: "#bc2528" }]);
 // "how it really ended": the shot dims, the gold title; "the twenty-seven years": the subtitle

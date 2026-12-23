@@ -48,7 +48,7 @@ const CARD = (txt, t, until) => { const c = GG.card(`<div style="font-family:Osw
   c.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; return c; };
 // ---------------------------------------------------------------------------------------------------------------------------------
 BW.dateNow("1877");
-const ARMIES = [{ name: "US Army", sub: "the garrisons", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "the bands", color: "#bc2528" }];
+const ARMIES = [{ name: "US Army", sub: "", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "", color: "#bc2528" }];
 BW.legend(0, T_38 - 0.2, ARMIES); { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }
 BW.legend(T_38 + 3.6, END + 1, ARMIES);
 // frame 0: the garrison at Fort Apache, the Chiricahua camp marks at Turkey Creek

@@ -27,7 +27,7 @@
 //   ring breathes on the canyon, the camera pushes in.
 {
 const P = "ch3-4", Q = "ch3-5";
-const T_ELSE = at(P, "something else"), T_FA = at(P, "Their families at Fort Apache"), T_FLA = at(P, "already been sent to Florida"), T_NYT = at(P, "not yet true"),
+const T_ELSE = at(P, "something else"), T_FA = at(P, "Their families at Fort Apache"), T_FLA = at(P, "sent to Florida"), T_NYT = at(P, "not yet true"),
   T_WKS = at(P, "The trains would not leave"), T_SOON = at(P, "But it soon would be"), T_KNOW = at(P, "no way of knowing"), T_NORES = at(P, "There was no reservation"),
   T_NIGHT = at(P, "That night"), T_FAMW = at(P, "the families weighed most");
 const T_NEXT = at(Q, "The next day"), T_MILES = at(Q, "General Miles"), T_AMS = at(Q, "on the American side"), T_WEEK = at(Q, "For about a week"),
@@ -37,7 +37,7 @@ const T_NEXT = at(Q, "The next day"), T_MILES = at(Q, "General Miles"), T_AMS = 
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.1, light: "day" });
 const SKEL = [1505, 619], BOWIE = [1373, 385];
-camera([[0, 1485, 960, 1.8], [T_FA - 0.1, 1485, 955, 1.82], [T_FA + 1.6, 1430, 560, 1.0, "power2.inOut"], [T_SOON + 0.4, 1430, 560, 1.0],
+camera([[0, 1485, 960, 1.8], [T_FA - 0.1, 1485, 955, 1.82], [T_FA + 2.6, 1430, 560, 1.0, "power2.inOut"], [T_SOON + 0.4, 1470, 600, 1.05, "sine.inOut"],
   [T_KNOW + 1.4, 1485, 950, 1.75, "power2.inOut"], [T_NIGHT, 1490, 960, 1.85, "sine.inOut"], [T_NEXT + 0.2, 1490, 960, 1.85],
   [T_MILES + 1.2, 1440, 690, 1.05, "power2.inOut"], [T_LAW, 1440, 700, 1.08], [T_CAMP + 1.0, 1440, 840, 1.3, "sine.inOut"], [T_BREATH + 1.0, 1460, 860, 1.4, "sine.inOut"],
   [T_GWP + 1.2, 1450, 790, 1.35, "sine.inOut"], [T_SEPT + 2.8, 1480, 680, 1.4, "sine.inOut"], [END, 1495, 650, 1.6, "sine.inOut"]]);
@@ -71,7 +71,7 @@ const NOTE = (kicker, line, t, until, top = 640, fs = 50) => { const el = scr0(`
   tl.to(el, { autoAlpha: 0, duration: 0.4 }, until); SFX("tick", t); return el; };
 // parts of a card / note that appear on their own words: el.querySelector(sel) hidden until t
 const PART = (el, sel, t) => { const e = el.querySelector(sel); gsap.set(e, { autoAlpha: 0 }); tl.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, t); return e; };
-const CHTITLE = (n, name, until) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(14,12,10);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
+const CHTITLE = (n, name, until) => { const el = scr0(`<div style="text-align:center;font-family:Oswald;font-weight:700;padding:16px 64px 22px;background:rgb(40,33,26);border-top:7px solid #c9b48a;box-shadow:0 24px 50px rgba(0,0,0,.6)">
   <div style="font-size:30px;letter-spacing:0.42em;color:#c9b48a">CHAPTER ${n}</div><div style="font-size:96px;letter-spacing:0.08em;line-height:1.05;color:#f7f3ea">${name}</div></div>`,
   "left:0;right:0;top:300px;display:flex;justify-content:center;transform-origin:50% 40%;");
   slam(el, 0.02, { from: 1.6, shake: 4, until }); return el; };
@@ -113,7 +113,7 @@ focus([1500, 965], 95, 0.2, T_FA + 0.4);
 PULSE(BLK("gw"), T_ELSE + 0.1, 1.25);
 // "Their families at Fort Apache": the camera north; family marks at the north edge + tag
 const FAM = [[1310, 92], [1338, 108], [1366, 90], [1394, 110], [1322, 128], [1352, 134], [1384, 136], [1410, 94]].map((p, i) => MARK(p, T_FA + 0.7 + i * 0.07, "#bc2528", null, 7));
-TAGP("&uarr; FORT APACHE, FARTHER NORTH", [1360, 40], T_FA + 1.0, T_KNOW + 0.6, "rgba(27,25,20,.9)", -150, -14);
+TAGP("&uarr; FORT APACHE, FARTHER NORTH", [1360, 150], T_FA + 1.0, T_KNOW + 0.6, "rgba(27,25,20,.9)", -150, 6);
 // "had already been sent to Florida": a thin red arrow east off the map + label
 arw({ pts: [[1440, 115], [1900, 120], [2400, 140], [2860, 150]], side: "rome", t: T_FLA + 0.1, dur: 1.4, width: AW(1.0, 9) });
 PLACE_LABEL("to Florida", [2150, 132], T_FLA + 0.9, { size: 30, dy: -46, hold: 2.6 });
@@ -142,17 +142,19 @@ LIGHT("morning", T_NEXT + 0.1, 1.8, 0.4);
 LIGHT("day", T_MILES + 2.5, 2.0);
 UNIT("mil", "allies", [BOWIE[0] + 30, BOWIE[1] + 40], "cavalry", { ech: "", t: T_MILES - 0.2 });
 BANNER("miles", "Nelson Miles", "us", "mil", T_MILES + 0.05, { side: "nw", until: T_LAW + 3.0 });
-GLOWLINE(LLYT([[31.333, -110.4], [31.333, -108.208], [31.783, -108.208], [31.783, -107.6]]), T_AMS + 0.1, 1.4, T_AMS + 3.2);
+PLACE_LABEL("the American side", [1440, 690], T_AMS + 0.1, { size: 30 });
 tl.to(B.units.mil.el, { autoAlpha: 0, duration: 0.6 }, T_LAW + 3.2);
 // "For about a week the band rode north beside Lawton's column, still armed, camping apart": two columns ~130 px apart (never crossing)
 const RP = [[1505, 980], [1492, 890], [1474, 800], [1470, 742], [1492, 684], [1512, 640]];
 const BP = RP.map(([x, y]) => [x - 130, y]);
 const SH = (pts, dy) => pts.map(([x, y]) => [x, y + dy]);
 const LW = ["lw1", "lw2", "lw3"], RD = ["r1", "r2", "r3"];
-UNIT("lw1", "allies", BP[0], "cavalry", { ech: "", t: T_LAW - 0.1, name: "CAPT. HENRY LAWTON", nameAt: T_LAW + 0.05 });
+UNIT("lw1", "allies", BP[0], "cavalry", { ech: "", t: T_LAW - 0.1 });
+const TL1 = TAGP("CAPT. HENRY LAWTON", BP[0], T_LAW + 0.05, T_LAW + 3.4, "#2c57b7", -232, -14);
 UNIT("lw2", "allies", SH(BP, 62)[0], "infantry", { ech: "", t: T_LAW + 0.05 });
-UNIT("lw3", "allies", SH(BP, 124)[0], "infantry", { ech: "", t: T_LAW + 0.2, name: "APACHE SCOUTS", nameAt: T_LAW + 0.4 });
-SMALL("lw3"); TAGOUT("lw1", T_LAW + 3.4); TAGOUT("lw3", T_LAW + 3.4);
+UNIT("lw3", "allies", SH(BP, 124)[0], "infantry", { ech: "", t: T_LAW + 0.2 });
+const TL3 = TAGP("APACHE SCOUTS", SH(BP, 124)[0], T_LAW + 0.4, T_LAW + 3.4, "#2c57b7", -178, -14);
+SMALL("lw3");
 // the band forms up in file (r2 leads), Gatewood rides at the rear of Lawton's column
 const RPOS = { r2: 0, r1: 62, r3: 124 };
 const RN = { r1: [1495, 985], r2: [1575, 990], r3: [1535, 1050] };
@@ -165,6 +167,7 @@ const S1 = T_WEEK + 0.6, D1 = Math.max(1.2, T_CAMP - S1 - 0.2);
 Object.entries(RPOS).forEach(([id, dy]) => march(id, SEG(SH(RP, dy), 0, 1), S1, D1, DUST));
 LW.forEach((id, i) => march(id, SEG(SH(BP, 62 * i), 0, 1), S1 + 0.05, D1, DUST));
 march("gw", SEG(SH(BP, 186), 0, 1), S1 + 0.1, D1, DUST);
+MOVE(TL1, SEG(BP, 0, 1), S1 + 0.05, D1); MOVE(TL3, SEG(SH(BP, 124), 0, 1), S1 + 0.05, D1);
 // "camping apart": two camp fires, one per column
 FIRE([RP[1][0] + 34, RP[1][1] + 30], T_CAMP + 0.1, T_CAMP + 2.4); FIRE([BP[1][0] - 34, BP[1][1] + 30], T_CAMP + 0.2, T_CAMP + 2.4);
 // stage 2: on north to the third camp, where the Mexican troops catch up
