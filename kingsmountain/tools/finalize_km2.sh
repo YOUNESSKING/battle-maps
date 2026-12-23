@@ -1,10 +1,10 @@
 #!/bin/bash
 # From build/edit.json to the finished masters. Resumable: rerun the same command after a stop. Run it detached:
 #   setsid nohup bash tools/finalize_km2.sh > logs/finalize.log 2>&1 &
-#   PILOT=1  -> build/KM_pilot_A.mp4 / _B.mp4 (0-95 s)      MIXB=0 -> only mix A      FINAL=0 -> placeholders allowed      H=480 -> quick proof
+#   PILOT=1  -> build/KM_pilot_A.mp4 / _B.mp4 (0-107.2 s, PILOT_TO)      MIXB=0 -> only mix A      FINAL=0 -> placeholders allowed      H=480 -> quick proof
 set -e; cd /home/user/battle-maps/kingsmountain; mkdir -p logs build; exec 9>logs/finalize.lock; flock -n 9 || { echo "already running"; exit 1; }
 H=${H:-1080}; MIXB=${MIXB:-1}; SFX=""; [ "$H" = 1080 ] || SFX="_${H}p"
-if [ -n "$PILOT" ]; then V=build/KM_pilot_video$SFX.mp4; PA="--pilot"; WIN="--from 0 --to 95"; N=KM_pilot; else V=build/KM_video$SFX.mp4; PA=""; WIN=""; N=KingsMountain; fi
+if [ -n "$PILOT" ]; then V=build/KM_pilot_video$SFX.mp4; PA="--pilot"; WIN="--from 0 --to ${PILOT_TO:-107.2}"; N=KM_pilot; else V=build/KM_video$SFX.mp4; PA=""; WIN=""; N=KingsMountain; fi
 [ "${FINAL:-1}" = 0 ] || PA="$PA --final"
 ok=0; for i in 1 2 3; do if nice -n 10 python3 tools/assemble_km.py $PA --height $H; then ok=1; break; fi; sleep 45; done; [ $ok = 1 ]    # retries: a render may be replaced while it is read
 mk(){ # mix letter

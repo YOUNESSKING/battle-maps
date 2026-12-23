@@ -84,6 +84,14 @@ def stale(L):
         d = scene_dir(p) or (f"{K}/desk/scenes/{p.get('scene', p['id'])}" if p["kind"] == "desk" else None)
         if d and p.get("S") and os.path.exists(d + "/index.html") and os.path.getmtime(d + "/index.html") > os.path.getmtime(p["S"]["path"]) + 1: o.append(p["id"])
     return o
+def overlays(E):
+    """readings laid over a battle: [{id, scene, start (film time of the scene's frame 0), f0, f1}]; a scene that is not built is left out"""
+    o = []
+    for v in E.get("overlays", []):
+        v = dict(v); v["scene"] = v.get("scene", v["id"]); d = f"{K}/desk/scenes/{v['scene']}"
+        if not os.path.exists(d + "/scene.json"): print(f"overlay {v['id']}: scene not built", file=sys.stderr); continue
+        q = json.load(open(d + "/scene.json")); v["start"] = tm(v["at"]) if "at" in v else q["t0"]; v["f0"] = fr(v["start"]); v["f1"] = v["f0"] + q["frames"]; v["land"] = json.load(open(d + "/land.json")); o.append(v)
+    return o
 def land(p):
     d = f"{K}/desk/scenes/{p.get('scene', p['id'])}/land.json"; return json.load(open(d)) if p["kind"] == "desk" and os.path.exists(d) else None
 def furniture(L):
@@ -132,4 +140,4 @@ if __name__ == "__main__":
         s = p["S"]; note = ""
         if s: a, b = srcframe(p, p["f0"]), srcframe(p, p["f1"] - 1); note = f"{os.path.relpath(s['path'], K)} [{a}..{b}] of {s['n']}" + ("  <-- SHORT" if max(a, b) >= s["n"] or min(a, b) < 0 else "")
         print(f"{p['f0']:6d} {p['f1']:6d}  {p['f0'] / 30:8.2f}-{p['f1'] / 30:8.2f}  {p['id']:6s} {p['kind']:7s} in:{p['dissolve']:2d} {p['dissolve_from']:6s} {'MISSING' if p['miss'] else note}")
-    print("STALE (scene rebuilt after its render, render again):", stale(L) or "none"); print("optional clips not there:", L["missing_clips"]); F = furniture(L); print("dates", F["dates"]); print("times", F["times"]); print("keys", F["keys"])
+    print("overlays:", [[v["id"], v["f0"], v["f1"]] for v in overlays(L["E"])]); print("STALE (scene rebuilt after its render, render again):", stale(L) or "none"); print("optional clips not there:", L["missing_clips"]); F = furniture(L); print("dates", F["dates"]); print("times", F["times"]); print("keys", F["keys"])

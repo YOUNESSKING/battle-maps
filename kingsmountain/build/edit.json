@@ -38,6 +38,10 @@
  "clips": [
   {"id": "orbit", "at": 0, "in": 0, "dur": 10.5, "src": ["kit_shots/out/orbit.mp4"], "dissolve_out": 15}
  ],
+ "overlays": [
+  {"id": "ovl_q2", "kind": "overlay", "paras": ["q-2", "q-2"]},
+  {"id": "ovl_q3", "kind": "overlay", "paras": ["q-3", "q-3"]}
+ ],
  "cards": [
   {"kicker": "CHAPTER THREE", "title": "QUARTER", "from": "h-5.end +0.05", "kicker_at": "h-5.end +1.0", "title_at": "h-5.end +1.6", "until": "q-1", "lift": 0.333}
  ],

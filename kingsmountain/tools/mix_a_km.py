@@ -53,6 +53,7 @@ if tapf and cf:
         if J is None: nodesk.append(p["id"]); continue
         see = lambda t: p["f0"] <= ED.fr(t) < p["f1"] and T0 <= t < Tn
         ev += [(c["t"] + p["scene_start"], "tap") for c in J["land"] if (c["id"].startswith("pin") or "pin touches" in c["what"]) and see(c["t"] + p["scene_start"])]; ev += [(t + p["scene_start"], "card") for t in J["paper"] if see(t + p["scene_start"])]
+    for v in ED.overlays(L["E"]): ev += [(t + v["start"], "card") for t in v["land"]["paper"] if T0 <= t + v["start"] < Tn]          # the page over the battle
     last = {}; pins = [t for t, q in ev if q == "tap"]
     for t, q in sorted(set(ev)):
         if t - last.get(q, -9) < .3 or q == "card" and any(abs(t - s) < .12 for s in pins): continue

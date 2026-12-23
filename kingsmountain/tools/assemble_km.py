@@ -1,6 +1,6 @@
 """THE PICTURE of the film from build/edit.json: every frame composited on the film's own frame grid, cached in chunks.
 usage: python3 tools/assemble_km.py [--from S --to S | --pilot] [--height 1080|480] [--final] [--no-clips] [--out FILE] [--dry]
-  -> build/KM_video[_FROM-TO][_480p].mp4 (video only)     --pilot = 0-95 s -> build/KM_pilot_video.mp4
+  -> build/KM_video[_FROM-TO][_480p].mp4 (video only)     --pilot = 0-107.2 s (PILOT_TO) -> build/KM_pilot_video.mp4
   --height 480 = quick proof; default 1080 = the master (x264 crf 17, bt709).  --final refuses placeholders and short sources.
 Missing sources become labelled grey cards. Chunks of 30 s in build/seg_km/ are reused while their inputs are unchanged, so a killed run resumes.
 Rules built in: film frame n = round(30 x seconds); a dissolve never adds a frame; furniture (date / time slip, side key) and the chapter card
@@ -8,11 +8,11 @@ are laid over in film time; the tail pushes in 4 % on the last frame."""
 import argparse, glob, hashlib, json, os, subprocess, sys, time
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import edit_km as ED, furniture_km as FU
+import edit_km as ED, furniture_km as FU, overlay_km as OV
 K, FPS = ED.K, 30; VERSION = 6; CHUNK = 900
 a = argparse.ArgumentParser(); a.add_argument("--from", dest="a", type=float, default=0); a.add_argument("--to", dest="b", type=float); a.add_argument("--pilot", action="store_true")
 a.add_argument("--height", type=int, default=1080); a.add_argument("--final", action="store_true"); a.add_argument("--no-clips", action="store_true"); a.add_argument("--out"); a.add_argument("--dry", action="store_true"); a.add_argument("--edit"); a = a.parse_args()
-if a.pilot: a.a, a.b = 0, 95.0
+if a.pilot: a.a, a.b = 0, float(os.environ.get("PILOT_TO", "107.2"))
 H = a.height; W = H * 16 // 9; W += W % 2; THREADS = os.environ.get("THREADS", "2"); cv2.setNumThreads(int(THREADS)); SEG = f"{K}/build/seg_km"; os.makedirs(SEG, exist_ok=True)
 L = ED.load(a.edit, clips=not a.no_clips); R = L["R"]; N0 = ED.fr(a.a); N1 = min(L["n"], ED.fr(a.b)) if a.b else L["n"]; FN = ED.furniture(L)
 A709 = np.array([[.2126, .7152, .0722], [-.114572, -.385428, .5], [.5, -.454153, -.045847]], np.float32)
@@ -120,6 +120,13 @@ def prep():
         jobs[("card", i)] = dict(kind="card", kicker=c["kicker"], title=c["title"], kickerT=round(ED.tm(c["kicker_at"]) - t0, 4), t=round(ED.tm(c["title_at"]) - t0, 4), darkFrom=0, until=round(un - t0, 4), lift=c.get("lift", .333), n=n)
     for k, d in zip(jobs, FU.make(list(jobs.values()))): DIR[k] = d
     for i, c in enumerate(L["E"].get("cards", [])): c["d"] = DIR[("card", i)]; c["m"] = json.load(open(c["d"] + "/card.json"))
+OVL = []
+def ovl(fm, f):
+    for v in OVL:
+        i = f - v["f0"]
+        if 0 <= i < v["f1"] - v["f0"]:
+            if os.path.exists(f"{v['d']}/f{i:04d}.png"): LAY.pop((v["d"], v.get("n")), None); v["n"] = f"f{i:04d}"; fm = over(fm, layer(v["d"], v["n"]), 1.0, f)
+    return fm
 def cards(fm, f):
     for c in L["E"].get("cards", []):
         i = f - c["f0"]
@@ -156,7 +163,7 @@ def frame(p, f):
     fm = raw(p, f); i = f - p["f0"]
     if i < p["dissolve"]:
         q = R[p["i"] - 1]; g = last_of(q) if p["dissolve_from"] == "held" else raw(q, f); fm = mix(g, fm, (i + 1) / (p["dissolve"] + 1))
-    return cards(fm, f)
+    return cards(ovl(fm, f), f)
 # ---------------------------------------------------------------- chunks
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17"] if H >= 720 else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "26"]
 def chunks():
@@ -167,9 +174,12 @@ def key(p, f0, f1):
     pr = R[p["i"] - 1] if p["i"] else None; q = lambda x: x and {k: v for k, v in x.items() if k not in ("i", "src", "miss", "at0", "nat_end", "whoosh", "paras", "from", "to", "_")}
     ev = [furn_state(p, f) for f in range(f0, f1)]; dep = f0 - p["f0"] < p["dissolve"] or p["kind"] == "tail"; ca = [[c["d"], c["f0"]] for c in L["E"].get("cards", []) if c["f0"] < f1 and c["f0"] + c["n"] > f0]
     if dep: ev += [furn_state(pr, pr["f1"] - 1)] + [furn_state(pr, f) for f in range(p["f0"], p["f0"] + p["dissolve"])]
-    return hashlib.md5(json.dumps([VERSION, H, ENC, f0, f1, q(p), q(pr) if dep else 0, ev, ca, sorted(DIR.values()) if any(ev) else 0], sort_keys=True, default=str).encode()).hexdigest()[:16]
+    ov = [[v['id'], v['f0'], v['sig']] for v in OVL if v['f0'] < f1 and v['f1'] > f0]
+    return hashlib.md5(json.dumps([VERSION, H, ENC, f0, f1, q(p), q(pr) if dep else 0, ev, ca, sorted(DIR.values()) if any(ev) else 0] + ([ov] if ov else []), sort_keys=True, default=str).encode()).hexdigest()[:16]
 def count(f): return int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f], capture_output=True, text=True).stdout.strip().split(",")[0] or 0)
 def main():
+    for v in ED.overlays(L["E"]):
+        if v["f0"] < N1 and v["f1"] > N0: v["d"] = OV.make(v["scene"]); v["sig"] = os.path.getmtime(v["d"] + "/ok"); OVL.append(v)
     prep(); bad = []
     for p in R:
         x, y = max(p["f0"], N0), min(p["f1"], N1)
