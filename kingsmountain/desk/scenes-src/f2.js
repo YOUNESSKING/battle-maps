@@ -3,6 +3,7 @@ const P=(k,s,n)=>{ try{ return D.P("DESK: "+k,s,n); }catch(e){ return D.P(k,s,n)
 D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:880,y:275,s:1.2,tilt:10,rot:0}, breathe:false, pages:[["doc_draper_p204.jpg",-760,-520,7],["doc_draper_p177.jpg",-520,2260,5],["doc_draper_p169.jpg",-1760,1180,-4]]});
 const FERG="ferguson_head.png", ABOUT='<span style="display:block;font-size:58px;letter-spacing:10px;line-height:1.1">ABOUT</span>';
 D.date(0,"SEPTEMBER 1780");
+for(const k of ["jonesborough","sycamore_shoals","yellow_mountain_gap","quaker_meadows","salisbury","bethabara","salem","hillsborough","winnsboro","waxhaws_name","river_catawba","river_yadkin","river_broad","camden","ninety_six","blue_ridge"]) D.place(k).nm.v0=0;   // owner: "overcrowded with names": only names the story uses, each on its word
 
 /* ---- f-5 the muster ---- */
 const om=[[985,285],[1010,360],[860,405],[720,265],[1130,330]].map(p=>D.unit("blue",p)), uC=D.unit("red",[1410,915]), uF=D.unit("red",[1000,812]);
@@ -15,7 +16,7 @@ D.hide(om,tGa+.4,.5); D.move(om[0],[[930,330]],tSy-.3,2.6); D.move(om[1],[[950,3
 D.date(t25,"25 SEPTEMBER 1780");
 D.cam(t25-.4,2.0,{x:905,y:345,s:1.4,tilt:8,rot:0}); D.drift(t25+1.7,19,{push:.05});
 D.move(uS,[[855,RY]],t25,1.5); D.move(uV,[[755,RY]],t25,1.5);
-D.place("sycamore_shoals").nm.v0=0; D.tag("sycamore_shoals","SYCAMORE SHOALS",{t:tSy+1/30,dx:-350,dy:-222,size:54,rot:-1,until:t6+.6}); D.pin("sycamore_shoals","blue",{t:tSy,k:1.6,until:t6+1,id:"pin-sycamore"}); D.ring("sycamore_shoals",W("f-5","Watauga"),{w:270,h:170,until:n1-.2});
+D.tag("sycamore_shoals","SYCAMORE SHOALS",{t:tSy+1/30,dx:-350,dy:-222,size:54,rot:-1,until:t6+.6}); D.pin("sycamore_shoals","blue",{t:tSy,k:1.6,until:t6+1,id:"pin-sycamore"}); D.ring("sycamore_shoals",W("f-5","Watauga"),{w:270,h:170,until:n1-.2});
 const uB=D.unit("blue",[955,RY],{t:n3,id:"campbell-400"}), uM=D.unit("blue",[1055,RY],{t:n4,id:"refugees-160"}); D.drop(uS,n1,{id:"shelby-240"}); D.drop(uV,n2,{id:"sevier-240"});
 const T5=[[uS,"240",n1],[uV,"240",n2],[uB,"400",n3],[uM,"160",n4]].map(([u,s,t],i)=>D.tag(u,s,{t,dx:-68,dy:38,size:50,rot:0,until:t6-.4,id:"men-"+s+"-"+i}));
 D.banner(uB,{side:"blue",name:"Campbell",portrait:null,pennant:null,t:tWi,until:t6-.4,k:1.25});
@@ -61,7 +62,7 @@ D.quote(tQ,t8-.3,{text:"“I arrived today at King mountain &amp; have taken a p
 /* ---- f-8 the night ride ---- */
 const tEv=P("f-8","evening"), tCp=P("f-8","Cowpens"), tPi=P("f-8","colonels picked"), t9=P("f-8","about nine"), tRd=P("f-8","rode all"), tAl=P("f-8","all night"), tRn=P("f-8","through the"), tSu=P("f-8","sunrise"), tFo=P("f-8","forded"), tBr=P("f-8","Broad River"), tAf=P("f-8","By the"), t7o=P("f-8","seventh of October"), tFt=P("f-8","at the foot"), tFr=P("f-8","Ferguson's ridge"), tWh=P("f-8","What happened"), tHr=P("f-8","about one hour"), tWa=P("f-8","Watch how"), tEvy=P("f-8","Everything after"), tLa=P("f-8","those last"), wEnd=P("f-8","minutes")+.65;
 D.night(t8-.2,true,1.8); D.to("cowpens",t8-.2,2.1,1.3,{dx:-250,dy:40,tilt:8,rot:0}); D.drift(t8+2,4.6,{push:.06});
-D.time(tEv,"EVENING"); D.pin("cowpens","blue",{t:tCp,k:1.6,until:tSu-.4,id:"pin-cowpens"}); D.torch("cowpens",tCp,tAl+1,{});
+D.time(tEv,"EVENING"); D.place("cowpens",{name:tCp+1/30}); D.pin("cowpens","blue",{t:tCp,k:1.6,until:tSu-.4,id:"pin-cowpens"}); D.torch("cowpens",tCp,tAl+1,{});
 const pk=[[966,925],[1010,942],[1054,948],[1098,936]].map((p,i)=>D.unit("blue",p,{type:"cavalry",t:tPi+.15*i,id:i?null:"picked-men"}));
 D.num(t9,tAl-.1,{n:ABOUT+"900",caption:"PICKED RIFLEMEN",right:110,top:110,size:180,id:"about-900"});
 /* the ride: four mounted boxes one behind the other, by distance along the road */
@@ -70,7 +71,7 @@ SS.v0=L0; pk.forEach((u,i)=>{ const own=u.pos, lag=3-i; const s0=[[966,925],[101
 SS.to(tRd,tFo-tRd-.1,L0+(RP.L-L0)*.62,"sine.inOut").to(tFo+.5,tFt-tFo-.4,RP.L,"sine.inOut"); D.land("the-ride-starts",tRd,"the mounted column moves off");
 D.cam(tRd-.2,3.4,{x:1120,y:885,s:1.75,tilt:8,rot:0},"sine.inOut"); D.time(tAl,"ALL NIGHT"); D.rain(tAl+.2,tAf+1.0);
 D.night(tSu-.6,false,2.0); D.time(tSu,"SUNRISE"); D.date(tSu,"7 OCTOBER 1780");
-D.ring("cherokee_ford",tFo,{w:230,h:140,until:tAf-.1}); D.tag("cherokee_ford","CHEROKEE FORD",{t:tFo,dx:70,dy:70,size:50,rot:0,until:tAf-.1,id:"cherokee-ford"}); D.tag("cherokee_ford","BROAD RIVER",{t:tBr,dx:70,dy:165,size:44,rot:0,until:tAf-.1});
+D.ring("cherokee_ford",tFo,{w:230,h:140,until:tAf-.1}); D.tag("cherokee_ford","BROAD RIVER",{t:tBr,dx:70,dy:70,size:50,rot:0,until:tAf-.1});
 D.time(tAf,"AFTERNOON"); D.cam(tAf-.3,2.6,{x:1195,y:850,s:1.75,tilt:9,rot:0},"sine.inOut");
 D.banner(uF,{side:"red",name:"Ferguson",portrait:FERG,t:tFr,until:tWa-.2,k:1.2,id:"banner-ferguson-ridge"});
 D.cam(tWh-.3,2.6,{x:1211,y:848,s:1.95,tilt:10,rot:0},"sine.inOut");

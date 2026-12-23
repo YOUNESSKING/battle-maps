@@ -98,6 +98,8 @@ def furniture(L):
     """film-time furniture for every Style W / dive / rise piece: dates [[film frame, text]], times [[f, text|None]], keys [[f0, f1, rows]]"""
     F = os.environ.get("KM_FURNITURE", f"{K}/build/furniture.json"); J = json.load(open(F)) if os.path.exists(F) else []
     J = {x["scene"]: x for x in (J.get("scenes", list(J.values()) if "scenes" not in J else J["scenes"]) if isinstance(J, dict) else J)}
+    for k, v in L["E"].get("furniture_patch", {}).items():                                      # corrections found on the assembled picture win over the scene agent's file
+        if k in J: J[k] = {**J[k], **v}
     dates, times, keys, hide = [], [], [], []; over = lambda p: p["kind"] in ("stylew", "dive", "rise")
     for x in L["E"].get("date_track", []): dates.append([fr(tm(x[0])), x[1]])
     prev = None

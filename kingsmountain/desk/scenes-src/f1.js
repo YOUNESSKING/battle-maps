@@ -1,7 +1,7 @@
 /* f1 = chapter 1, first half: f-1..f-4 on the carolinas sheet. */
 const P=(k,s,n)=>{ try{ return D.P("DESK: "+k,s,n); }catch(e){ return D.P(k,s,n); } }, W=P;      // the word file names desk paragraphs "DESK: f-1"
 D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, breathe:false, pages:[["doc_draper_p204.jpg",-760,-520,7],["doc_draper_p177.jpg",-520,2260,5],["doc_draper_p169.jpg",-1760,1180,-4]]});
-D.place("sycamore_shoals").nm.v0=0;                                       // its name lands in f2, on its word
+for(const k of ["jonesborough","sycamore_shoals","yellow_mountain_gap","quaker_meadows","cowpens","salisbury","bethabara","salem","hillsborough","winnsboro","waxhaws_name","river_catawba","river_yadkin","river_broad"]) D.place(k).nm.v0=0;   // owner: "overcrowded with names": only names the story uses, each on its word
 const FERG="ferguson_head.png", S1={right:110,bottom:260,size:56}, S2={right:110,bottom:130,size:56};
 D.date(0,"1780");
 
@@ -24,6 +24,7 @@ const tFr=P("f-1","friends"), fr=[[850,960],[720,1100],[880,1200],[1130,1290]].m
 
 /* ---- f-2 on paper it was working ---- */
 const tCh=W("f-2","Charleston"), tAu=W("f-2","August"), tC=W("f-2","Camden"), tRo=W("f-2","routed"), tOne=P("f-2","In one district"), tNs=P("f-2","Ninety Six"), tSe=P("f-2","seven battalions"), tMo=P("f-2","four thousand"), tLate=P("f-2","In late"), tCw=P("f-2","Lord Cornwallis"), tNo=P("f-2","marched north"), tFe=P("f-2","Ferguson had"), tSo=P("f-2","some seventy"), tGt=P("f-2","Gilbert Town"), t3=P("f-3","Beyond the");
+D.place("camden",{name:tC}); D.place("ninety_six",{name:tNs}); D.place("charlotte",{name:W("f-2","Charlotte")}); D.place("gilbert_town",{name:tGt}); D.place("blue_ridge",{name:P("f-3","Blue Ridge")});
 D.cam(tP2-.1,2.0,{x:1430,y:1110,s:.5,tilt:18,rot:-1}); D.drift(tP2+2,5.2,{push:.05});
 D.hide(fr,tP2,.5);
 const ptr='<span style="display:inline-block;width:0;height:0;margin-left:16px;border-left:15px solid transparent;border-right:15px solid transparent;border-top:24px solid #8b1519"></span>';
@@ -41,7 +42,7 @@ D.num(tMo,tLate-.2,{n:"4,000+",caption:"MEN, BY THE BRITISH COUNT",from:0,to:400
 D.hide(bat,tLate-.1,.5); D.cam(tLate-.2,2.0,{x:1330,y:1010,s:.52,tilt:18,rot:-.8});
 D.date(W("f-2","September"),"SEPTEMBER 1780");
 D.move(uCam,[[1540,1395]],tLate,.7);
-D.banner(uCam,{side:"red",name:"Cornwallis",portrait:"cornwallis_head.png",t:tCw,until:tNo+1.1,k:1.3});
+D.banner(uCam,{side:"red",name:"Cornwallis",portrait:"cornwallis_head.png",t:tCw,until:tNo+.65,k:1.3});
 D.move(uCam,[[1500,1120],[1410,915]],tNo,1.9);
 const uF=D.unit("red",[1145,815],{t:tFe-.3});
 D.cam(tFe-1.0,1.8,{x:1190,y:800,s:.78,tilt:14,rot:-.6}); D.drift(tFe+.9,5.8,{push:.05});
@@ -52,7 +53,7 @@ D.ring("gilbert_town",tGt,{w:220,h:150,until:t3+.3});
 
 /* ---- f-3 the message over the mountains ---- */
 const tSet=P("f-3","settlements"), tRf=P("f-3","riflemen"), tRa=P("f-3","raiding"), tSh=P("f-3","Isaac Shelby"), tPa=P("f-3","paroled a"), tIf=P("f-3","If they"), tMa=P("f-3","march his army"), tHa=P("f-3","hang their"), tLay=P("f-3","and lay"), tTh=P("f-3","Those words"), tSh2=P("f-3","Shelby himself"), tPri=P("f-3","printed forty"), tSu=P("f-3","Ferguson's surviving"), t4=P("f-4","That is how");
-D.cam(t3-.2,2.4,{x:960,y:500,s:.76,tilt:15,rot:-.8}); D.drift(t3+2.2,2.8,{push:.04});
+D.cam(t3-.75,1.75,{x:770,y:510,s:.76,tilt:15,rot:-.8}); D.drift(t3+1.0,4.0,{push:.04});
 D.line(tSet,P("f-3","So Ferguson")-.1,"THE OVERMOUNTAIN SETTLEMENTS",{top:70,left:1130,size:42,spacing:6});
 const om=[[985,285],[1010,360],[860,405]].map((p,i)=>D.unit("blue",p,{t:tRf+.15*i,id:i?null:"overmountain-riflemen"}));
 D.move(om[1],[[960,520],[890,650]],tRa,1.3); D.move(om[1],[[960,520],[1010,360]],tRa+1.8,1.5);

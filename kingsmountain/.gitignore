@@ -90,3 +90,5 @@
 !/sound/
 /sound/*
 !/sound/SOURCES.md
+!/youtube/
+!/critics/

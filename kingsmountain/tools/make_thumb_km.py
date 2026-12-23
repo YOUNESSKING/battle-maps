@@ -1,8 +1,8 @@
 """Kings Mountain #30 thumbnails A (MAIN, In The Margins merge) + B (Grand Maneuver navy), after geronimo/tools/make_thumb_margins_ge.py + make_thumb_v10_ge.py.
 Everything is drawn at 2x (2560x1440 master) and reduced to 1280x720. Coordinates below are in 1280x720 units, K = 2.
-Portraits = book plates of the real paintings (assets/media/archive/SOURCES.md, "Thumbnail portraits"): John Sevier by Charles Willson Peale
-(frontispiece, Turner 1910) and Isaac Shelby by Matthew Harris Jouett (plate, Henderson 1917). Black-and-white halftones: descreened, cut out with
-hand-set outlines and TINTED in code (skin, linen, buff facings, navy coat); no feature is redrawn, nothing AI-made.
+Portrait = a book plate of a real painting (assets/media/archive/SOURCES.md, "Thumbnail portraits"): Isaac Shelby by Matthew Harris Jouett (Henderson
+1917) or John Sevier by Charles Willson Peale (Turner 1910). The black-and-white halftone is descreened, cut out with hand-set outlines and toned to a
+warm sepia (round 2: no colour); no feature is redrawn, nothing AI-made.
 usage (from kingsmountain/): python3 tools/make_thumb_km.py [A|B|sheet ...]   -> youtube/thumb_A_MAIN.jpg, thumb_B.jpg (+ _2560), thumbs_sheet.jpg"""
 import math, sys, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
@@ -32,7 +32,7 @@ def region(shape, polys, feather, curve=True):
     return cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), feather)
 def ramp(l, stops):
     xs = [s[0] for s in stops]; return np.stack([np.interp(l, xs, [s[1][c] / 255 for s in stops]) for c in range(3)], -1)
-SKIN = [(0, (26, 12, 9)), (.22, (92, 46, 30)), (.45, (166, 98, 68)), (.68, (222, 160, 120)), (.88, (247, 209, 172)), (1, (255, 234, 206))]
+SKIN = [(0, (24, 13, 10)), (.2, (76, 43, 31)), (.4, (138, 87, 64)), (.6, (190, 134, 102)), (.8, (227, 180, 145)), (1, (250, 222, 194))]
 LINEN = [(0, (22, 18, 16)), (.4, (126, 112, 96)), (.75, (222, 212, 192)), (1, (255, 250, 236))]
 HAIR = [(0, (20, 18, 20)), (.4, (112, 108, 110)), (.75, (206, 202, 198)), (1, (252, 250, 244))]
 BUFF = [(0, (20, 12, 6)), (.35, (112, 76, 32)), (.65, (196, 146, 72)), (1, (246, 214, 150))]
@@ -41,8 +41,8 @@ GOLDB = [(0, (18, 12, 8)), (.4, (122, 82, 28)), (.75, (214, 166, 74)), (1, (255,
 def sevier():
     """plate coordinates /2 from (600, 500): an 840 x 1270 working frame, kept at 1680 x 2540"""
     g = np.asarray(Image.open(ARC + "portrait_sevier_peale_turner1910.jpg").convert("L").crop((600, 500, 2280, 3040))); s = 2
-    g = cv2.fastNlMeansDenoising(cv2.GaussianBlur(g, (0, 0), 2.6), None, 7, 7, 21).astype(np.float32) / 255
-    l = np.clip((g - .07) / .74, 0, 1); hp = l - cv2.GaussianBlur(l, (0, 0), 7); l = np.clip(l + .55 * hp, 0, 1)
+    g = cv2.fastNlMeansDenoising(cv2.GaussianBlur(g, (0, 0), 2.6), None, 4, 7, 21).astype(np.float32) / 255
+    l = np.clip((g - .07) / .80, 0, 1); hp = l - cv2.GaussianBlur(l, (0, 0), 7); l = np.clip(l + .30 * hp, 0, 1); l = l * (1 - .10 * smooth(.6, 1, l)); dust = np.minimum(cv2.medianBlur((l * 255).astype(np.uint8), 15).astype(np.float32) / 255, .5)
     sc = lambda ps: [[(x * s, y * s) for x, y in p] for p in ps]; sh = l.shape
     face = [(382, 196), (420, 184), (480, 190), (545, 196), (566, 250), (576, 330), (578, 372), (562, 430), (554, 480), (536, 530), (508, 560), (470, 556), (430, 530), (392, 494), (362, 440), (346, 412), (330, 408), (326, 384), (350, 372), (356, 320), (366, 260)]
     stock = [(340, 440), (362, 446), (396, 500), (440, 540), (490, 566), (532, 548), (540, 590), (560, 640), (600, 690), (614, 760), (606, 850), (598, 916), (580, 920), (545, 880), (524, 800), (500, 720), (478, 650), (420, 620), (380, 560), (350, 500)]
@@ -53,36 +53,49 @@ def sevier():
     m = {k: region(sh, sc([v]), f) for k, v, f in [("face", face, 5), ("stock", stock, 5), ("hair", hair, 8), ("buff", buff, 4), ("ep", epl, 5)]}
     m["ep"] = np.maximum(m["ep"], region(sh, sc([epr]), 5))
     inside = region(sh, sc([[(430, 45), (640, 110), (780, 330), (822, 620), (800, 860), (700, 1080), (560, 1215), (430, 1240), (290, 1190), (150, 1020), (50, 800), (26, 620), (60, 380), (190, 140)]]), 3)
-    l_c = l * inside                                                          # outside the printed oval the coat continues as plain dark cloth
-    col = ramp(np.clip(l_c * .8 + .05, 0, 1), COAT)
-    lb = np.clip(l * .95 + .03, 0, 1)
-    for k, rp, ll in [("ep", GOLDB, l), ("buff", BUFF, lb), ("hair", HAIR, l), ("stock", LINEN, l), ("face", SKIN, np.clip(l * 1.04 + .02, 0, 1))]:
+    l_c = dust * inside                                                          # outside the printed oval the coat continues as plain dark cloth
+    col = ramp(np.clip(l_c * .55 + .05, 0, 1), COAT)
+    lb = np.clip(l * .95 + .03, 0, 1); X_ = np.mgrid[0:sh[0], 0:sh[1]][1].astype(np.float32) / s; FS = smooth(470, 590, X_)      # the painting's own shadow side
+    fl = l * .78 + cv2.GaussianBlur(l, (0, 0), 16) * .22 + .07; fl = np.clip(fl * (1 - .20 * FS), 0, 1)      # softer half-tones in the flesh
+    fw = cv2.GaussianBlur(cv2.dilate(region(sh, sc([face]), 1), np.ones((31, 31), np.uint8)), (0, 0), 4)[..., None]; col = col * (1 - fw) + ramp(fl, SKIN) * fw
+    for k, rp, ll in [("ep", GOLDB, l), ("buff", BUFF, lb), ("hair", HAIR, l), ("stock", LINEN, l), ("face", SKIN, fl)]:
         col = col * (1 - m[k][..., None]) + ramp(ll, rp) * m[k][..., None]
+    hd = region(sh, sc([hair]), 18)[..., None] * (1 - m['face'][..., None]) * (1 - m['stock'][..., None]) * (1 - m['buff'][..., None]); col = col * (1 - hd) + ramp(l, HAIR) * hd
     def spot(cx, cy, rx, ry): Y, X = np.mgrid[0:sh[0], 0:sh[1]].astype(np.float32) / s; return np.exp(-((X - cx) / rx) ** 2 - ((Y - cy) / ry) ** 2)
     bl = (spot(420, 420, 42, 40) + .8 * spot(560, 412, 22, 38)) * m["face"]; col *= 1 - bl[..., None] * np.array([.0, .15, .17])
     lip = spot(492, 462, 40, 12) * m["face"]; col *= 1 - lip[..., None] * np.array([.02, .20, .20])
     body = [(250, 318), (238, 270), (262, 240), (268, 190), (296, 140), (350, 100), (420, 80), (500, 84), (560, 116), (606, 160), (628, 215), (620, 262), (596, 296), (577, 312), (579, 372), (566, 430), (556, 480), (541, 528), (533, 556), (566, 582), (598, 625), (606, 682), (650, 694), (720, 716), (768, 776), (786, 880), (806, 1010), (836, 1269), (0, 1269), (6, 1000), (22, 860), (34, 780), (72, 700), (180, 628), (264, 588), (268, 548), (330, 446), (326, 384), (300, 362), (272, 346)]
-    a = region(sh, sc([body]), 2.2); edge = region(sh, sc([hair]), 14)
-    keep = smooth(.10, .34, cv2.GaussianBlur(l, (0, 0), 3)); core = region(sh, sc([[(300, 330), (290, 250), (310, 170), (370, 125), (430, 105), (500, 110), (560, 150), (590, 210), (580, 270), (560, 400), (430, 480), (350, 380)]]), 10)
+    a = region(sh, sc([body]), 2.2); edge = cv2.GaussianBlur(cv2.dilate(region(sh, sc([hair]), 1), np.ones((61, 61), np.uint8)), (0, 0), 5) * (1 - fw[..., 0])
+    keep = smooth(.12, .42, cv2.GaussianBlur(l, (0, 0), 6)); core = region(sh, sc([[(300, 330), (290, 250), (310, 170), (370, 125), (430, 105), (500, 105), (560, 138), (600, 185), (612, 225), (606, 262), (586, 290), (560, 400), (430, 480), (350, 380)]]), 10)
     a = a * (1 - edge * (1 - np.maximum(keep, core)))                          # soft powdered-hair edge follows the painted hair
-    return np.dstack([col, a]), dict(cx=470 * s, top=192 * s, chin=556 * s)
+    return sepia(np.where(inside > .5, l, dust * inside), a, sh), dict(cx=470 * s, top=192 * s, chin=556 * s)
 def shelby():
     g = np.asarray(Image.open(ARC + "portrait_shelby_jouett_henderson1917.jpg").convert("L").crop((240, 390, 1860, 2600))); s = 2
     g = cv2.fastNlMeansDenoising(cv2.GaussianBlur(g, (0, 0), 1.7), None, 6, 7, 21).astype(np.float32) / 255
-    l = np.clip((g - .10) / .74, 0, 1); hp = l - cv2.GaussianBlur(l, (0, 0), 7); l = np.clip(l + .35 * hp, 0, 1); sh = l.shape
-    sc = lambda ps: [[(x * s, y * s) for x, y in p] for p in ps]
+    l = np.clip((g - .09) / .88, 0, 1); PX = 700; l[:, -44:] = 0; l[-44:] = 0; l[900:, :12] = 0; l = np.pad(l, ((0, 300), (PX, PX))); sh = l.shape
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)); clo = cv2.GaussianBlur(cv2.morphologyEx(l, cv2.MORPH_CLOSE, k), (0, 0), 2)
+    Y, X = np.mgrid[0:sh[0], 0:sh[1]].astype(np.float32) / s; X -= PX / s
+    guard = np.zeros(sh, np.float32)                                          # eyes, nose, mouth, ear, chin line stay exactly as painted
+    for cx, cy, rx, ry in [(240, 355, 62, 40), (385, 345, 75, 42), (290, 440, 62, 60), (322, 545, 88, 40), (605, 390, 50, 90), (330, 700, 150, 30)]: guard = np.maximum(guard, np.exp(-(((X - cx) / rx) ** 2 + ((Y - cy) / ry) ** 2) ** 2))
+    l0 = l; l = l + (clo - l) * smooth(.015, .05, clo - l) * .85 * (1 - guard); ope = cv2.GaussianBlur(cv2.morphologyEx(l, cv2.MORPH_OPEN, k), (0, 0), 2); l = l + (ope - l) * smooth(.015, .05, l - ope) * .7 * (1 - guard)   # dark cracks and pale specks settle into the paint
+    soft = cv2.GaussianBlur(cv2.bilateralFilter(cv2.bilateralFilter(l, 0, .10, 9), 0, .10, 9), (0, 0), 2.5); l = soft + (l - soft) * (.58 + .40 * guard); dust = np.minimum(cv2.medianBlur((l0 * 255).astype(np.uint8), 15).astype(np.float32) / 255, .5)
+    sc = lambda ps: [[(x * s + PX, y * s) for x, y in p] for p in ps]
     head = [(262, 690), (240, 640), (222, 590), (206, 520), (194, 440), (190, 370), (200, 310), (206, 240), (232, 170), (290, 112), (360, 76), (440, 68), (510, 88), (566, 136), (606, 208), (626, 300), (646, 330), (642, 400), (624, 450), (606, 490), (560, 540), (480, 630), (400, 690), (320, 716)]
     linen = [(210, 738), (252, 672), (290, 708), (340, 712), (420, 680), (500, 610), (570, 530), (622, 452), (628, 500), (560, 620), (480, 740), (400, 860), (300, 1000), (200, 1105), (122, 1105), (120, 1040), (150, 930), (138, 914), (206, 840), (208, 770), (284, 766), (280, 742)]
     temple = [(560, 140), (606, 208), (626, 300), (590, 310), (560, 330), (520, 330), (524, 260), (540, 200)]
     m = {k: region(sh, sc([v]), f) for k, v, f in [("face", head, 4), ("linen", linen, 4), ("hair", temple, 26)]}
-    col = ramp(np.clip(l * .95, 0, 1), COAT)
+    col = ramp(np.clip(dust * .75 + .03, 0, 1), COAT)
     for k, rp, ll, st in [("linen", LINEN, l, 1), ("face", SKIN, np.clip(l * .98 + .03, 0, 1), 1), ("hair", HAIR, l, .6)]:
         q = m[k][..., None] * st; col = col * (1 - q) + ramp(ll, rp) * q
-    Y, X = np.mgrid[0:sh[0], 0:sh[1]].astype(np.float32) / s
     spot = lambda cx, cy, rx, ry: np.exp(-((X - cx) / rx) ** 2 - ((Y - cy) / ry) ** 2)
     col *= 1 - (spot(440, 460, 80, 70) * m["face"])[..., None] * np.array([0, .10, .12]); col *= 1 - (spot(322, 542, 60, 16) * m["face"])[..., None] * np.array([.02, .16, .16])
-    body = head[1:21][::1]; body = [(262, 690), (240, 640), (222, 590), (206, 520), (194, 440), (190, 370), (200, 310), (206, 240), (232, 170), (290, 112), (360, 76), (440, 68), (510, 88), (566, 136), (606, 208), (626, 300), (646, 330), (642, 400), (624, 450), (632, 505), (644, 570), (668, 738), (716, 780), (764, 816), (809, 830), (809, 1104), (0, 1104), (0, 1030), (70, 945), (140, 866), (206, 772), (208, 736)]
-    a = region(sh, sc([body]), 1.8); return np.dstack([col, a]), dict(cx=400 * s, top=150 * s, chin=690 * s)
+    body = [(262, 690), (240, 640), (222, 590), (206, 520), (194, 440), (190, 370), (200, 310), (206, 240), (232, 170), (290, 112), (360, 76), (440, 68), (510, 88), (566, 136), (606, 208), (626, 300), (646, 330), (642, 400), (624, 450), (632, 505), (644, 570), (668, 738), (716, 780), (764, 812), (850, 846), (960, 900), (1040, 970), (1100, 1254), (-160, 1254), (0, 1022), (70, 945), (140, 866), (206, 772), (208, 736)]
+    a = region(sh, sc([body]), 1); a = cv2.GaussianBlur(cv2.erode(a, np.ones((9, 9), np.uint8)), (0, 0), 2); cloth = np.clip(1 - np.maximum(m["face"], m["linen"]), 0, 1); l = l * (1 - cloth) + dust * cloth
+    return sepia(l, a, sh), dict(cx=400 * s + PX, top=150 * s, chin=690 * s)
+def sepia(l, a, sh):
+    """warm high-contrast sepia, the Geronimo / Little Bighorn treatment: tone only"""
+    lo = cv2.GaussianBlur(l, (0, 0), 45); v = np.clip(.50 + (l - .5) * 1.10 + (lo - .55) * .30, 0, 1)                    # the painting's broad light and shade is lifted, not its texture
+    tone = lambda *y: np.interp(v, (0, .25, .5, .75, 1), y); return np.dstack([tone(.035, .25, .52, .78, .93), tone(.024, .175, .395, .645, .835), tone(.020, .108, .255, .455, .655), a])
 def place(port, face_h, cx, top):
     """scale so that hairline-to-chin = face_h; hairline at y = top, face centre at x = cx"""
     a, q = port; f = face_h * K / (q["chin"] - q["top"]); M = np.float32([[f, 0, cx * K - q["cx"] * f], [0, f, top * K - q["top"] * f]])
@@ -102,74 +115,61 @@ def finish(im, name, seed):
     a = np.asarray(im.convert("RGB")).astype(np.float32) + np.random.default_rng(seed).normal(0, 4, (H, W, 1)); o = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     o.save(f"youtube/{name}_2560x1440.jpg", quality=94, subsampling=0); o.resize((1280, 720), Image.LANCZOS).save(f"youtube/{name}.jpg", quality=93, subsampling=0); print("saved", name)
 # ================= A =================
+T3 = "WHAT HISTORY LEFT OUT · KINGS MOUNTAIN 1780"; L1 = [("THEY WON IN ONE HOUR", INK)]; L2 = [("THEN ", INK), ("HANGED", CRED), (" 9 PRISONERS", INK)]
+def size_for(t, w): return w * K / ImageFont.truetype(AN, 1000).getlength(t) * 1000 / K
+def strip(im, x, y, parts, size, pad=(15, 8), bg=CREAM, track=0):
+    f = font(AN, size); d = ImageDraw.Draw(im); tr = track * K; tw = sum(sum(d.textlength(c, font=f) + tr for c in t) if tr else d.textlength(t, font=f) for t, _ in parts) - tr; bb = f.getbbox("HEAKW09"); x1 = x * K + tw + 2 * pad[0] * K; y1 = y * K + bb[3] - bb[1] + 2 * pad[1] * K
+    s = blank(); ImageDraw.Draw(s).rectangle([(x + 4) * K, (y + 7) * K, x1 + 5 * K, y1 + 7 * K], fill=(0, 0, 0, 200)); im = over(im, blur(s, 6)); d = ImageDraw.Draw(im); d.rectangle([x * K, y * K, x1, y1], fill=bg + (255,)); cx = (x + pad[0]) * K
+    for t, c in parts:
+        for ch in (t if tr else [t]): d.text((cx, (y + pad[1]) * K - bb[1]), ch, font=f, fill=c + (255,)); cx += d.textlength(ch, font=f) + tr
+    return im, x1 / K, y1 / K
 def make_A():
-    rng = np.random.default_rng(30)
-    PL = dict(km=(1211, 858), big=(1049, 726), gil=(1007, 741), qm=(1089, 585), beth=(1605, 405))       # carolinas map px (kit/PLACES.md)
-    sc, kx, ky = .92, 268, 372; X0, Y0 = PL["km"][0] - kx / sc, PL["km"][1] - ky / sc; g2 = lambda p: ((p[0] - X0) * sc, (p[1] - Y0) * sc)
-    crop = [int(v * 2) for v in (X0, Y0, X0 + 1280 / sc, Y0 + 720 / sc)]
-    p = arr(Image.open("assets/carolinas_m.jpg").convert("RGB").crop(crop).resize((W, H), Image.LANCZOS)); r = arr(Image.open("assets/carolinas_hd_lift.jpg").convert("L").crop(crop).resize((W, H), Image.LANCZOS)); r = (r - r.mean()) / r.std()
-    wm = arr(Image.open("assets/carolinas_m_water.png").split()[3].crop([v // 2 for v in crop]).resize((W, H), Image.LANCZOS))
-    lum = p @ np.array([.3, .59, .11], np.float32); base = np.stack([lum * .62 + .012, lum * .86 + .03, lum * 1.12 + .065], -1) * (1 + .16 * r[..., None])
-    base = base * (1 - .75 * wm[..., None]) + np.array([.20, .40, .58], np.float32) * wm[..., None] * .75
-    vig = 1 - .6 * np.clip(((xx - 330) / 900) ** 2 + ((yy - 260) / 620) ** 2, 0, 1); im = img(base * vig[..., None] * 1.02).convert("RGBA")
-    # the route: Kings Mountain -> west and north by Gilbert Town -> Biggerstaff's -> Quaker Meadows -> on north-east (Bethabara lies behind the disc's upper left)
-    route = [g2(q) for q in [PL["km"], (1160, 838), (1090, 790), PL["gil"], PL["big"], (1062, 660), PL["qm"], (1170, 540), (1290, 505), (1420, 465), (1540, 425), PL["beth"]]]
-    q = catmull(route, 40); n = len(q); wob = np.cumsum(rng.normal(0, .75, (n, 2)), 0); wob -= np.linspace(0, 1, n)[:, None] * wob[-1]; kk = np.ones(11) / 11
-    wob = np.stack([np.convolve(wob[:, i], kk, "same") for i in (0, 1)], 1) * np.minimum(1, np.minimum(np.arange(n), n - 1 - np.arange(n)) / 12)[:, None]; q = q + wob
-    b = g2(PL["big"]); i_ = 160; q = q + np.exp(-((np.arange(n) - i_) / 14.) ** 2)[:, None] * (np.array(b) - q[i_])
-    q = q[q[:, 0] < AX_END] if AX_END else q
+    rng = np.random.default_rng(30); sc = .40; KM, BG = (1787, 1040), (1140, 509); kx, ky = 500, 300          # kmwide map px (kit/PLACES.md)
+    X0, Y0 = KM[0] - kx / sc, KM[1] - ky / sc; g2 = lambda p: ((p[0] - X0) * sc, (p[1] - Y0) * sc); M = np.float32([[K * sc / 2, 0, -X0 * sc * K], [0, K * sc / 2, -Y0 * sc * K]])
+    warp = lambda a, f=1: cv2.warpAffine(cv2.GaussianBlur(a, (0, 0), .8), M @ np.diag([f, f, 1]).astype(np.float32), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    p = warp(arr(Image.open("assets/kmwide_m.jpg").convert("RGB"))); r = warp(arr(Image.open("assets/kmwide_hd_lift.jpg").convert("L").resize((5760, 3240)))); wm = warp(arr(Image.open("assets/kmwide_m_water.png").split()[3].resize((2880, 1620))), 2)
+    g_ = cv2.GaussianBlur(cv2.medianBlur((p * 255).astype(np.uint8), 151).astype(np.float32) / 255, (0, 0), 20); tr = smooth(.02, .07, (g_ - p) @ np.array([.3, .59, .11], np.float32)); tr = cv2.GaussianBlur(tr, (0, 0), 1.5)[..., None]; p = p + (g_ - p) * .5 * tr      # tree blots at half contrast (round 3)
+    r = np.clip((r - r.mean()) / r.std(), -2.5, 2.5); lum = p @ np.array([.3, .59, .11], np.float32); lm = lum.mean()
+    base = np.clip(lm + (p * .55 + lum[..., None] * .45 - lm) * 1.12, 0, 1) * np.array([1.58, 1.40, 1.12], np.float32) * .72 * (1 + .17 * r[..., None])
+    wv = cv2.GaussianBlur(wm, (0, 0), 1.2)[..., None]; bank = cv2.GaussianBlur(wm, (0, 0), 5)[..., None]; base = base * (1 - .35 * np.clip(bank * 1.6, 0, 1)); base = base * (1 - wv) + np.array([.36, .60, .74], np.float32) * wv
+    lit = np.exp(-((xx - kx) / 330) ** 2 - ((yy - ky) / 230) ** 2); base = base * (.86 + .34 * lit)[..., None]                       # lamp light on the battle ground
+    fade = smooth(915, 760, xx) * smooth(530, 460, yy); dark = np.array([.075, .070, .062], np.float32); im = img(base * fade[..., None] + dark * (1 - fade[..., None])).convert("RGBA")   # the bake ends at the right and bottom: it falls into shadow there
+    # ONE red route, Kings Mountain -> Biggerstaff's (simplified; the arrow stops at the marker)
+    b = np.array(g2(BG)); q = catmull([(kx, ky), g2((1660, 960)), g2((1530, 820)), g2((1380, 720)), g2((1270, 590)), tuple(b)], 40); n = len(q); wob = np.cumsum(rng.normal(0, .8, (n, 2)), 0); wob -= np.linspace(0, 1, n)[:, None] * wob[-1]; kk = np.ones(11) / 11
+    q = q + np.stack([np.convolve(wob[:, i], kk, "same") for i in (0, 1)], 1) * np.minimum(1, np.minimum(np.arange(n), n - 1 - np.arange(n)) / 12)[:, None]; q = q[np.hypot(*(q - b).T) > 40]
     lay = blank(); d = ImageDraw.Draw(lay)
     for i in range(len(q) - 1):
-        w = K * (9 + 1.5 * math.sin(i * .17) + rng.random()); d.line([tuple(q[i] * K), tuple(q[i + 1] * K)], fill=(232, 34, 26, 255), width=int(w)); x, y = q[i] * K; d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=(232, 34, 26, 255))
-    e = q[-1]; v = e - q[-14]; an = math.atan2(v[1], v[0]); hl, hw = 34, 21; tip = lambda f, s: ((e[0] + math.cos(an) * hl * f - math.sin(an) * hw * s) * K, (e[1] + math.sin(an) * hl * f + math.cos(an) * hw * s) * K)
-    d.polygon([tip(.85, 0), tip(-.2, 1), tip(-.2, -1)], fill=(232, 34, 26, 255)); a_ = lay.split()[3]
-    sh = blank(); sh.paste(blank((0, 0, 0, 200)), (4 * K, 6 * K), a_); im = over(im, blur(sh, 4)); gl = blank((255, 60, 40, 0)); gl.putalpha(a_.filter(ImageFilter.GaussianBlur(11 * K)).point(lambda v: int(v * .6))); im = over(over(im, gl), lay)
-    # Kings Mountain: red on the ridge, blue all round it (schematic), glowing dot
-    for (dx, dy), c, an in [((-112, 6), NAVY, 0), ((-58, -58), NAVY, 0), ((30, -62), NAVY, 0), ((112, -34), NAVY, 0), ((100, 40), NAVY, 0), ((-48, 44), VERM, 0), ((52, -12), VERM, 0)]:
-        if (dx, dy) in A_BOX: im = ubox(im, (kx + dx, ky + dy), c, 66, 42, an)
-    for (dx, dy), c in A_BOX2: im = ubox(im, (kx + dx, ky + dy), c, 66, 42)
-    for rr, al in [(46, 90), (28, 130), (16, 200)]: g = blank(); ImageDraw.Draw(g).ellipse([(kx - rr) * K, (ky - rr) * K, (kx + rr) * K, (ky + rr) * K], fill=(255, 150, 80, al)); im = over(im, blur(g, rr * .5))
-    d = ImageDraw.Draw(im); d.ellipse([(kx - 13) * K, (ky - 13) * K, (kx + 13) * K, (ky + 13) * K], fill=(255, 244, 224, 255), outline=(232, 34, 26, 255), width=5 * K)
-    d.ellipse([(b[0] - 13) * K, (b[1] - 13) * K, (b[0] + 13) * K, (b[1] + 13) * K], fill=(250, 238, 206, 255), outline=(40, 16, 10, 255), width=4 * K); d.ellipse([(b[0] - 5.5) * K, (b[1] - 5.5) * K, (b[0] + 5.5) * K, (b[1] + 5.5) * K], fill=(200, 26, 22, 255))
-    im = label(im, (b[0] + 24, b[1] - 6), "14 OCT", 38, anchor="lm"); im = label(im, (kx + A_L7[0], ky + A_L7[1]), "7 OCT", 38, anchor="lm")
-    # disc + portrait
+        w = K * (12 + 1.6 * math.sin(i * .17) + rng.random()); d.line([tuple(q[i] * K), tuple(q[i + 1] * K)], fill=(232, 30, 22, 255), width=int(w)); x, y = q[i] * K; d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=(232, 30, 22, 255))
+    e = q[-1]; v = b - e; an = math.atan2(v[1], v[0]); hl, hw = 36, 23; tip = lambda f, s: ((e[0] + math.cos(an) * hl * f - math.sin(an) * hw * s) * K, (e[1] + math.sin(an) * hl * f + math.cos(an) * hw * s) * K)
+    d.polygon([tip(.62, 0), tip(-.4, 1), tip(-.4, -1)], fill=(232, 30, 22, 255)); a_ = lay.split()[3]
+    sh = blank(); sh.paste(blank((0, 0, 0, 210)), (4 * K, 6 * K), a_); im = over(im, blur(sh, 4)); gl = blank((255, 60, 40, 0)); gl.putalpha(a_.filter(ImageFilter.GaussianBlur(9 * K)).point(lambda v: int(v * .5))); im = over(over(im, gl), lay)
+    for rr, al in [(50, 90), (30, 130), (17, 200)]: g = blank(); ImageDraw.Draw(g).ellipse([(kx - rr) * K, (ky - rr) * K, (kx + rr) * K, (ky + rr) * K], fill=(255, 170, 90, al)); im = over(im, blur(g, rr * .5))
+    for (dx, dy), c in A_BOX: im = ubox(im, (kx + dx, ky + dy), c, 70, 45)
+    d = ImageDraw.Draw(im); dot = lambda x, y, r, f, o, w: d.ellipse([(x - r) * K, (y - r) * K, (x + r) * K, (y + r) * K], fill=f, outline=o, width=int(w * K))
+    dot(kx, ky, 13, (255, 246, 228, 255), (232, 30, 22, 255), 5); dot(*b, 17, (250, 240, 214, 255), (30, 14, 10, 255), 4); dot(*b, 8, (205, 22, 18, 255), None, 0)
+    im, *_ = strip(im, 30, b[1] - 78, [("BIGGERSTAFF'S · 14 OCT", INK)], 44, pad=(12, 8)); im, *_ = strip(im, kx - 58, ky + 111, [("7 OCT", INK)], 40, pad=(12, 6))
     CX, CY, CR = A_DISC; g = blank(); ImageDraw.Draw(g).ellipse([(CX - CR) * K, (CY - CR + 10) * K, (CX + CR) * K, (CY + CR + 10) * K], fill=(0, 0, 0, 220)); im = over(im, blur(g, 20))
-    S = 2; D = Image.new("RGBA", (W * S // 1, H * S // 1)); dd = ImageDraw.Draw(D); el = lambda r, c: dd.ellipse([(CX - r) * K * S, (CY - r) * K * S, (CX + r) * K * S, (CY + r) * K * S], fill=c)
-    el(CR + 9, (222, 176, 78, 255)); el(CR + 1, (90, 10, 12, 255)); el(CR - 1, (150, 15, 19, 255)); im = over(im, D.resize((W, H), Image.LANCZOS))
-    g = blank(); ImageDraw.Draw(g).ellipse([(CX - CR * .9) * K, (CY - CR * .9) * K, (CX + CR * .3) * K, (CY + CR * .2) * K], fill=(226, 44, 36, 130)); g.putalpha(ImageChops.multiply(blur(g, 50).split()[3], img(((xx - CX) ** 2 + (yy - CY) ** 2 < (CR - 2) ** 2).astype(np.float32)))); im = over(im, g)
+    S = 2; D = Image.new("RGBA", (W * S, H * S)); dd = ImageDraw.Draw(D); el = lambda r, c: dd.ellipse([(CX - r) * K * S, (CY - r) * K * S, (CX + r) * K * S, (CY + r) * K * S], fill=c)
+    el(CR + 9, (222, 176, 78, 255)); el(CR + 1, (90, 10, 12, 255)); el(CR - 1, (158, 14, 18, 255)); im = over(im, D.resize((W, H), Image.LANCZOS))
+    g = blank((236, 44, 36, 0)); ImageDraw.Draw(g).ellipse([(CX - CR * .9) * K, (CY - CR * .9) * K, (CX + CR * .5) * K, (CY + CR * .2) * K], fill=(236, 44, 36, 150)); g.putalpha(ImageChops.multiply(blur(g, 50).split()[3], img(((xx - CX) ** 2 + (yy - CY) ** 2 < (CR - 2) ** 2).astype(np.float32)))); im = over(im, g)
     o, f = place(PORT[A_WHO](), *A_FACE); al = o[..., 3]
-    inside = smooth(1.5, -1.5, np.sqrt((xx - CX) ** 2 + (yy - CY) ** 2) - (CR - 1)); al = al * np.where(yy < CY - 20, 1, np.maximum(inside, smooth(CY + 20, CY - 20, yy)))   # head breaks out of the top, body stays in the disc
-    o[..., :3] *= (1 - .45 * smooth(470, 700, yy))[..., None]; lay = img(np.dstack([o[..., :3], al])); A_ = lay.split()[3]
-    sh = blank(); sh.paste(blank((20, 0, 0, 200)), (-8 * K, 8 * K), A_); im = over(im, blur(sh, 10)); im = over(im, lay)
-    rim = blank((255, 222, 170, 0)); rim.putalpha(ImageChops.subtract(A_, A_.filter(ImageFilter.GaussianBlur(2 * K))).point(lambda v: int(min(255, v * 1.1)))); im = over(im, rim)
-    # caption, bottom-left
-    def strip(im, x, y, parts, size, pad=(15, 8), width=None):
-        f = font(AN, size); d = ImageDraw.Draw(im); tw = sum(d.textlength(t, font=f) for t, _ in parts); bb = f.getbbox("HEAKW09"); x1 = x * K + tw + 2 * pad[0] * K; y1 = y * K + bb[3] - bb[1] + 2 * pad[1] * K
-        s = blank(); ImageDraw.Draw(s).rectangle([(x + 4) * K, (y + 7) * K, x1 + 5 * K, y1 + 7 * K], fill=(0, 0, 0, 210)); im = over(im, blur(s, 6)); d = ImageDraw.Draw(im); d.rectangle([x * K, y * K, x1, y1], fill=CREAM + (255,)); cx = (x + pad[0]) * K
-        for t, c in parts: d.text((cx, (y + pad[1]) * K - bb[1]), t, font=f, fill=c + (255,)); cx += d.textlength(t, font=f)
-        return im, x1 / K, y1 / K
-    def size_for(t, w): return w * K / ImageFont.truetype(AN, 1000).getlength(t) * 1000 / K
-    x = 26; WD = 752; s1, s2 = size_for("900 WON IN ONE HOUR", WD - 30), size_for("A WEEK LATER: THE HANGINGS", WD - 30); y = CAP_Y
-    im, r1, y1 = strip(im, x, y, [("900 WON IN ONE HOUR", INK)], s1); im, r2, y2 = strip(im, x, y1 + 7, [("A WEEK LATER: THE ", INK), ("HANGINGS", CRED)], s2)
-    t3 = "KINGS MOUNTAIN · 1780"; f3 = font(AN, 36); d = ImageDraw.Draw(im); bb = f3.getbbox(t3); tr = 3.2 * K; w3 = sum(d.textlength(c, font=f3) + tr for c in t3); y3 = y2 + 7
-    d.rectangle([x * K, y3 * K, x * K + w3 + 28 * K, y3 * K + bb[3] - bb[1] + 14 * K], fill=(10, 8, 8, 255)); cx = (x + 14) * K
-    for c in t3: d.text((cx, (y3 + 7) * K - bb[1]), c, font=f3, fill=(250, 246, 236, 255)); cx += d.textlength(c, font=f3) + tr
-    print("A caption", round(s1), round(s2), "bottom", y3 + (bb[3] - bb[1]) / K + 14, "right", r1, r2, "route", [tuple(round(v) for v in g2(PL[k])) for k in PL]); finish(im, "thumb_A_MAIN", 1)
+    if A_CLIP: ins = smooth(1.5, -1.5, np.sqrt((xx - CX) ** 2 + (yy - CY) ** 2) - (CR - 1)); al = al * np.where(yy < CY - 20, 1, np.maximum(ins, smooth(CY + 20, CY - 20, yy)))
+    o[..., :3] *= (1 - .80 * smooth(520, 715, yy))[..., None]; im = portrait(im, np.dstack([o[..., :3], al]), 8)
+    x, WD = 22, 796; im, r1, y1 = strip(im, x, CAP_Y, L1, size_for("THEY WON IN ONE HOUR", WD - 30)); im, r2, y2 = strip(im, x, y1 + 6, L2, size_for("THEN HANGED 9 PRISONERS", WD - 30)); im, r3, y3 = strip(im, x, y2 + 6, [(T3, (250, 246, 236))], 29, pad=(12, 6), bg=(10, 8, 8), track=1.2)
+    print("A caption right", r1, r2, r3, "bottom", y3, "marker", b); finish(im, "thumb_A_MAIN", 1)
+def portrait(im, o, dx):
+    lay = img(o); A_ = lay.split()[3]; sh = blank(); sh.paste(blank((12, 0, 0, 215)), (dx * K, 9 * K), A_); im = over(over(im, blur(sh, 11)), lay)
+    e = ImageChops.subtract(A_, A_.filter(ImageFilter.GaussianBlur(6 * K))); side = img(smooth(640, 420, yy)); rim = blank((255, 190, 120, 0)); rim.putalpha(ImageChops.multiply(e, side).point(lambda v: int(min(255, v * .75)))); return over(im, rim)
 # ================= B =================
-def seal(im, c, R, mid, top, bottom, msize):
+def seal(im, c, R):
     S = 2; N = int(R * 3 * K) * S; lay = Image.new("RGBA", (N, N)); d = ImageDraw.Draw(lay); m = N / 2; u = R * K * S; r2 = np.random.default_rng(int(c[0]))
     el = lambda x, y, r, **k: d.ellipse([m + (x - r) * u, m + (y - r) * u, m + (x + r) * u, m + (y + r) * u], **k)
     for i in range(26): a = i / 26 * 2 * math.pi + r2.uniform(-.06, .06); el(math.cos(a) * .97, math.sin(a) * .97, r2.uniform(.15, .24), fill=(128, 10, 16, 255))
     for i in range(90, 0, -1): t = i / 90; el(-(1 - t) * .15, -(1 - t) * .15, t, fill=(int(120 + 84 * (1 - t)), int(10 + 20 * (1 - t)), int(16 + 20 * (1 - t)), 255))
     el(0, 0, .68, outline=(84, 6, 10, 255), width=int(4 * K * S)); el(0, 0, .655, outline=(226, 80, 70, 90), width=int(1.5 * K * S))
-    f = ImageFont.truetype(CIN, int(msize * K * S)); 
-    for dx, col in ((2.5, (70, 4, 8, 255)), (0, (252, 232, 176, 255))): d.text((m + dx * K * S, m + dx * K * S), mid, font=f, fill=col, anchor="mm", stroke_width=int(1.2 * K * S), stroke_fill=col)
-    fz = int(R * .20 * K * S); f = ImageFont.truetype(CIN, fz)
-    for txt, midA, sg in [(top, -90, 1), (bottom, 90, -1)]:
-        gap = 2.2 * K * S; ws = [f.getlength(ch) for ch in txt]; rr = .84 * u; ang = midA - sg * math.degrees((sum(ws) + gap * (len(txt) - 1)) / 2 / rr)
-        for ch, w_ in zip(txt, ws):
-            a = ang + sg * math.degrees(w_ / 2 / rr); g = Image.new("RGBA", (fz * 3, fz * 3)); gd = ImageDraw.Draw(g); gd.text((fz * 1.5, fz * 1.5), ch, font=f, fill=(255, 238, 190, 255), anchor="mm", stroke_width=int(.9 * K * S), stroke_fill=(255, 238, 190, 255))
-            g = g.rotate(-(a + 90) if sg > 0 else -(a - 90), resample=Image.BICUBIC); lay.alpha_composite(g, (int(m + rr * math.cos(math.radians(a)) - fz * 1.5), int(m + rr * math.sin(math.radians(a)) - fz * 1.5))); ang += sg * math.degrees((w_ + gap) / rr)
+    for txt, size, dy in [("7 OCT", .60, -.10)]:
+        f = ImageFont.truetype(AN, int(size * u))
+        for dx, col in ((3, (70, 4, 8, 255)), (0, (255, 238, 190, 255))): d.text((m + dx * K * S, m + dy * u + dx * K * S), txt, font=f, fill=col, anchor="mm")
     lay = lay.resize((N // S, N // S), Image.LANCZOS); x, y = int(c[0] * K - N / S / 2), int(c[1] * K - N / S / 2); full = blank(); full.alpha_composite(lay, (max(0, x), max(0, y))) if x >= 0 and y >= 0 else None
     sh = blank(); sh.paste(blank((0, 0, 0, 220)), (5 * K, 9 * K), full.split()[3]); return over(over(im, blur(sh, 8)), full)
 def gold_arc(im, bz, w0, w1):
@@ -178,23 +178,30 @@ def gold_arc(im, bz, w0, w1):
     dr = (q[-1] - q[cut]) / np.hypot(*(q[-1] - q[cut])); nn = np.array([-dr[1], dr[0]]); bs = q[-1] - dr * hl; L = (q + Nn * w)[:cut]; R = (q - Nn * w)[:cut][::-1]
     poly = [tuple(v * K) for v in [*L, bs + nn * w1 * 1.25, q[-1], bs - nn * w1 * 1.25, *R]]; m = Image.new("L", (W, H)); ImageDraw.Draw(m).polygon(poly, fill=255); m = m.filter(ImageFilter.GaussianBlur(.8))
     sh = blank(); sh.paste(blank((0, 0, 0, 190)), (4 * K, 7 * K), m); gl = blank((255, 190, 90, 0)); gl.putalpha(m.filter(ImageFilter.GaussianBlur(12 * K)).point(lambda v: min(255, int(v * 1.2)))); bd = blank((250, 214, 120, 255)); bd.putalpha(m); return over(over(over(im, blur(sh, 5)), gl), bd)
+def tally_slip(im, c, w, h, ang):
+    """the film's own tally slip: nine marks, three by three (they were hanged three at a time)"""
+    S = 2; u = K * S; B = int(max(w, h) * 1.5 * u); L = Image.new("RGBA", (B, B)); d = ImageDraw.Draw(L); m = B / 2; rg = np.random.default_rng(9); d.rectangle([m - w * u / 2, m - h * u / 2, m + w * u / 2, m + h * u / 2], fill=CREAM + (255,))
+    xs = [g * (w * .318) + k * (w * .080) for g in (-1, 0, 1) for k in (-1, 0, 1)]
+    for x in xs:
+        x = x * u + m; y0, y1 = m - h * .40 * u, m + h * .12 * u; ww = w * .024 * u; ln = 5 * u; d.polygon([(x - ww * .85 + ln, y0), (x + ww * .85 + ln, y0), (x + ww, y1), (x - ww, y1)], fill=CRED + (255,))
+    d.text((m, m + h * .325 * u), "14 OCT", font=ImageFont.truetype(AN, int(h * .27 * u)), fill=INK + (255,), anchor="mm"); L = L.rotate(ang, resample=Image.BICUBIC).resize((B // S, B // S), Image.LANCZOS)
+    full = blank(); full.alpha_composite(L, (int(c[0] * K - B / S / 2), int(c[1] * K - B / S / 2))) if c[0] * K - B / S / 2 >= 0 else None; sh = blank(); sh.paste(blank((0, 0, 0, 220)), (6 * K, 10 * K), full.split()[3]); return over(over(im, blur(sh, 9)), full)
 def make_B():
     sc, X0, Y0 = .80, 560, 330; crop = [int(v * 2) for v in (X0, Y0, X0 + 1280 / sc, Y0 + 720 / sc)]
-    r = arr(Image.open("assets/carolinas_hd_lift.jpg").convert("L").crop(crop).resize((W, H), Image.LANCZOS)); r = np.clip((r - r.mean()) / r.std(), -2, 2); wm = arr(Image.open("assets/carolinas_m_water.png").split()[3].crop([v // 2 for v in crop]).resize((W, H), Image.LANCZOS)); ld = arr(Image.open("assets/carolinas_m_land.png").split()[3].crop([v // 2 for v in crop]).resize((W, H), Image.LANCZOS)); ld = np.maximum(ld, 0)
-    base = np.array([20, 40, 86], np.float32) / 255 * (1 + .20 * r[..., None]); base = base + wm[..., None] * np.array([.10, .18, .30], np.float32) * .8
+    r = arr(Image.open("assets/carolinas_hd_lift.jpg").convert("L").crop(crop).resize((W, H), Image.LANCZOS)); r = np.clip((r - r.mean()) / r.std(), -2, 2); wm = arr(Image.open("assets/carolinas_m_water.png").split()[3].crop([v // 2 for v in crop]).resize((W, H), Image.LANCZOS))
+    base = np.array([17, 36, 80], np.float32) / 255 * (1 + .18 * r[..., None]); base = base + wm[..., None] * np.array([.10, .18, .30], np.float32) * .7
     vig = 1.12 - .55 * np.clip(((xx - 820) / 900) ** 2 + ((yy - 330) / 560) ** 2, 0, 1); im = img(base * vig[..., None]).convert("RGBA")
-    g = blank(); ImageDraw.Draw(g).ellipse([-120 * K, 20 * K, 560 * K, 760 * K], fill=(120, 150, 210, 90)); im = over(im, blur(g, 70))
-    o, f = place(PORT[B_WHO](), *B_FACE); o[..., :3] *= (1 - .35 * smooth(520, 720, yy))[..., None]; lay = img(o); A_ = lay.split()[3]
-    sh = blank(); sh.paste(blank((0, 0, 0, 230)), (14 * K, 10 * K), A_); im = over(over(im, blur(sh, 16)), lay)
-    rim = blank((255, 226, 176, 0)); rim.putalpha(ImageChops.subtract(A_, A_.filter(ImageFilter.GaussianBlur(2 * K)))); im = over(im, rim)
+    g = blank((110, 145, 215, 0)); ImageDraw.Draw(g).ellipse([-120 * K, 20 * K, 560 * K, 700 * K], fill=(110, 145, 215, 110)); im = over(im, blur(g, 70))
+    a_, q_ = PORT[B_WHO](); o, f = place((a_[:, ::-1], dict(q_, cx=a_.shape[1] - q_['cx'])) if B_FLIP else (a_, q_), *B_FACE); o[..., :3] *= (1 - .6 * smooth(560, 720, yy))[..., None]; im = portrait(im, o, 12)
     def line(im, y, parts, width, x1):
         t = "".join(p for p, _ in parts); s = width / ImageFont.truetype(AN, 1000).getlength(t) * 1000; f = font(AN, s); bb = f.getbbox("HEAKW09"); x = x1 * K - f.getlength(t); g = blank(); ImageDraw.Draw(g).text((x + 5 * K, y * K - bb[1] + 8 * K), t, font=f, fill=(0, 0, 0, 240), stroke_width=5 * K, stroke_fill=(0, 0, 0, 240)); im = over(im, blur(g, 8)); d = ImageDraw.Draw(im)
         for p, c in parts: d.text((x, y * K - bb[1]), p, font=f, fill=c + (255,), stroke_width=4 * K, stroke_fill=(10, 8, 16, 255)); x += f.getlength(p)
         return im, y + (bb[3] - bb[1]) / K
-    WH = (250, 243, 226); RD = (255, 52, 38); X1 = 1248
-    im, y = line(im, 28, [("900 WON IN ONE HOUR", WH)], B_W[0], X1); im, y = line(im, y + 20, [("A WEEK LATER:", WH)], B_W[1], X1) ; im, y = line(im, y + 16, [("THE ", WH), ("HANGINGS", RD)], B_W[2], X1); print("B text bottom", y)
-    (ax, ay), (bx, by), R = B_SEAL; im = gold_arc(im, [(ax + 66, ay - R * .98), (ax + 120, ay - R * 1.45), (bx - 130, by - R * 1.40), (bx - 74, by - R * .98)], 9, 19)
-    im = seal(im, (ax, ay), R, "7 OCT", "KINGS MOUNTAIN", "1780", 38); im = seal(im, (bx, by), R, "14 OCT", "NINE HANGED", "1780", 36); finish(im, "thumb_B", 2)
+    WH = (250, 243, 226); RD = (255, 48, 34); X1 = 1250; w_ = B_W
+    im, y = line(im, 26, [("THEY WON IN ONE HOUR", WH)], w_, X1); im, y = line(im, y + 18, [("THEN ", WH), ("HANGED", RD)], w_, X1); im, y = line(im, y + 18, [("9 PRISONERS", WH)], w_, X1)
+    im, r3, y3 = strip(im, X1 - w_, y + 16, [(T3, (250, 246, 236))], 28, pad=(10, 6), bg=(8, 8, 12), track=1.0); print("B text bottom", y, y3, r3)
+    (ax, ay), R, (bx, by), (sw, sh_) = B_LOW; im = gold_arc(im, [(ax + R * .9, ay - 6), (ax + R * 1.5, ay - 38), (bx - sw / 2 - 90, by - 38), (bx - sw / 2 - 12, by - 4)], 18, 32)
+    im = seal(im, (ax, ay), R); t = "KINGS MOUNTAIN"; f = 40; wd = ImageFont.truetype(AN, 1000).getlength(t) * f / 1000 + 24; im, *_ = strip(im, ax - wd / 2, ay + R * .74, [(t, INK)], f, pad=(12, 7)); im = tally_slip(im, (bx, by), sw, sh_, -2.5); finish(im, "thumb_B", 2)
 # ================= sheet =================
 def sheet():
     A, B = [Image.open(f"youtube/{n}.jpg") for n in ("thumb_A_MAIN", "thumb_B")]
@@ -211,9 +218,10 @@ def sheet():
     s.save("youtube/thumbs_sheet.jpg", quality=90); print("sheet")
 # ================= settings =================
 PORT = dict(sevier=sevier, shelby=shelby)
-A_WHO, A_FACE, A_DISC = "sevier", (286, 985, 150), (985, 430, 310); AX_END = 622; CAP_Y = 478
-A_BOX = []; A_BOX2 = [((-62, 46), VERM), ((62, -4), VERM), ((-116, -22), NAVY), ((20, 62), NAVY), ((134, 44), NAVY)]; A_L7 = (24, -52)
-B_WHO, B_FACE = "shelby", (380, 235, 170); B_W = (700, 470, 610); B_SEAL = ((690, 575), (1090, 575), 104)
+A_WHO, A_FACE, A_DISC, A_CLIP = "shelby", (345, 1035, 92), (1030, 415, 302), True; CAP_Y = 464
+A_BOX = [((50, -26), VERM), ((-50, 28), VERM), ((-8, -84), NAVY), ((82, -84), NAVY), ((138, -18), NAVY), ((112, 48), NAVY), ((26, 78), NAVY), ((-64, 84), NAVY), ((-136, 26), NAVY)]
+B_FLIP = True      # the painting is mirrored in B so that he faces the caption (plain civilian coat, no insignia)
+B_WHO, B_FACE, B_W, B_LOW = "shelby", (415, 262, 118), 640, ((668, 540), 96, (1080, 548), (290, 200))
 if __name__ == "__main__":
     for a in sys.argv[1:] or ["A", "B", "sheet"]:
         if "=" in a: k, v = a.split("=", 1); globals()[k] = eval(v)

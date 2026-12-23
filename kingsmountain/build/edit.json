@@ -38,6 +38,10 @@
  "clips": [
   {"id": "orbit", "at": 0, "in": 0, "dur": 10.5, "src": ["kit_shots/out/orbit.mp4"], "dissolve_out": 15}
  ],
+ "furniture_patch": {
+  "_": "s2: the key steps away while the tag VIRGINIA passes under it (film frames 818-884); s4: it comes in once the boxes have left the corner (frame 1842)",
+  "s2": {"key": [[2.96, 6.05], [8.5, 24.56]]}, "s4": {"key": [[1.04, 11.2]]}
+ },
  "overlays": [
   {"id": "ovl_q2", "kind": "overlay", "paras": ["q-2", "q-2"]},
   {"id": "ovl_q3", "kind": "overlay", "paras": ["q-3", "q-3"]}

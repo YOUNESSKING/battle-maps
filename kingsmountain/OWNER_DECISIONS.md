@@ -75,3 +75,13 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
 15. **Re-voice in place, r-4:** "put it in three words" was wrong (the quotation "their infamous mock jury" has four): the paragraph was
     re-voiced with "four words" inside its own time slot (23.45 s both times), so no other timing moved. TO DO when voice A's conversion
     ends: convert `audio/revoice_r-4_kokoro.wav` alone with the same reference and splice it into `audio/voice_A.wav` at r-4's start.
+16. **Thumbnails** (3 critic rounds, two independent critics; reports `critics/thumb_r*.md`; sheet `youtube/thumbs_sheet.jpg`): round 1
+    A 7.0 / 7.3, B 7.3 / 7.1; round 2 A 8.2 / 8.0, B 8.3 / 8.2; round 3 **A 8.5 / 8.3, B 8.6 / 8.5**; critic 2's one blocker on A (the
+    bright map competing with the units) was fixed after round 3 and not re-scored. Caption on both, changed from the brief's "900 WON IN
+    ONE HOUR / A WEEK LATER: THE HANGINGS" because both critics asked for who did what: **THEY WON IN ONE HOUR / THEN HANGED 9 PRISONERS**
+    (red: HANGED) / WHAT HISTORY LEFT OUT · KINGS MOUNTAIN 1780. Portrait: Isaac Shelby after Matthew Harris Jouett (a public-domain 1917
+    plate, sepia; mirrored on B to face the caption: a plain coat, no insignia); the colourised Sevier of round 1 read as a cut-out. The
+    Tennessee State Museum's colour photograph of Peale's Sevier needs a signed agreement and a fee: not used. Never say Shelby presided
+    over or ordered the hangings (Campbell commanded; Shelby says he stopped them after nine): the caption's THEY is the victors' army.
+    A = MAIN (our painted map, the ridge ringed by navy boxes, the red route 7 OCT -> BIGGERSTAFF'S · 14 OCT); B = Test & Compare
+    (navy, seal 7 OCT -> gold arrow -> nine red tally marks 14 OCT). Nothing AI-made.
