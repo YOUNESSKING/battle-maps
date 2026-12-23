@@ -29,9 +29,9 @@ __V3CSS__
   <div id="l_king" class="scr line ox" style="top:820px">AMERICANS WHO WOULD FIGHT FOR THE KING</div>
   <div id="l_rest" class="scr line raised" style="top:916px;font-size:72px;letter-spacing:12px">WHERE DID THE REST GO?</div>
   <div id="n65" class="slip num"><div class="n">65</div><div class="c">MINUTES</div></div>
-  <div id="n600" class="slip num" style="right:auto;left:90px;top:190px;transform:rotate(-1.2deg)"><div class="n" id="n600v">600+</div><div class="c">PRISONERS</div>
+  <div id="n600" class="slip num" style="top:150px;transform:rotate(-1.2deg)"><div class="n" id="n600v">600+</div><div class="c">PRISONERS</div>
     <svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="ringp" d="M8,52 C6,18 40,4 62,6 C92,9 98,36 94,58 C90,88 54,97 30,93 C8,89 4,66 12,44" fill="none" stroke="#a3161a" stroke-width="1.3" stroke-linecap="round" pathLength="100" style="stroke-dasharray:100 120;stroke-dashoffset:110"/></svg></div>
-  <div id="n130" class="slip num" style="right:auto;left:130px;top:566px;transform:rotate(1.3deg)"><div class="n" style="color:#8b1519" id="n130v">130</div><div class="c">TWO MONTHS LATER</div></div>
+  <div id="n130" class="slip num" style="right:150px;top:566px;transform:rotate(1.3deg)"><div class="n" style="color:#8b1519" id="n130v">130</div><div class="c">TWO MONTHS LATER</div></div>
   <div id="tally" class="slip"><div class="h">MORE THAN THIRTY<br>CONDEMNED</div><div class="rows" id="trows"></div><div class="h2">NINE HANGED</div><div class="nine" id="tnine"></div></div>
   <div id="d510" class="slip doc" style="top:560px;transform:rotate(-1.1deg)"><div class="win" style="height:356px"><div class="pg" id="d510pg"><img src="assets/p510.jpg" alt=""><div class="hl" id="h65" style="left:360px;top:1168px;width:1300px"></div><div class="hl" id="h600" style="left:590px;top:2674px;width:1030px"></div></div></div><div class="cap">Lt Anthony Allaire’s diary, 7 October 1780 · as printed in 1881</div></div>
   <div id="d511" class="slip doc" style="top:575px;transform:rotate(1deg)"><div class="win" style="height:356px"><div class="pg" id="d511pg"><img src="assets/p511.jpg" alt=""><div class="hl" id="h30" style="left:425px;top:790px;width:2010px"></div></div></div><div class="cap">Allaire’s diary, 14 October 1780 · as printed in 1881</div></div>
@@ -99,7 +99,7 @@ dateTo(P("k-1|Britain was close")+1.7,"");
 show("#l_south", land("the-american-south",WD("k-1","American",1)-0.10,"line THE AMERICAN SOUTH"),{d:0.3}); hide("#l_south",P("k-1|and the plan rested")-0.25,0.25);
 show("#l_king", land("for-the-king",P("k-1|and the plan rested"),"line AMERICANS WHO WOULD FIGHT FOR THE KING"),{d:0.3}); hide("#l_king",T_DIVE-0.35,0.25);
 // more red boxes set down across the upcountry on "Americans who would fight for the King"
-const scat=[[2700,2550],[3050,1400],[4350,2400],[4000,1150],[1500,2500]].map(p=>unit("r",p[0],p[1]));
+const scat=[[3150,2420],[3050,1400],[4350,2180],[4000,1150],[1500,2150]].map(p=>unit("r",p[0],p[1]));
 scat.forEach((u,i)=>drop(u,WD("k-1","Americans",1)+0.16*i));
 // the push towards the ridge that hands over to the cloud dive (V1's film from T_DIVE)
 camTo(8.4,T_DIVE+0.6-8.4,{x:KM[0],y:KM[1],s:2.6,tilt:10,rot:0},"power3.in"); tl.to("#lamp",{opacity:0,duration:0.5},T_DIVE);
@@ -114,8 +114,8 @@ function docIn(id,t){ window.PAPER.push(+t.toFixed(3)); tl.fromTo("#"+id,{opacit
 function mark(hid,t,d){ tl.to("#"+hid,{scaleX:1,duration:d||0.55,ease:"power1.inOut"},t); }
 docSet("d510",300,1150); docSet("d511",330,700); docSet("d340",330,960);
 const t5=P("k-5|In sixty-five minutes");
-tl.set(cam,{x:KM[0],y:KM[1],s:2.3,tilt:10,rot:0},T_RISE-0.4); tl.set("#lamp",{opacity:1},T_RISE-0.4); tl.set([uW.b,...scat.map(u=>u.b)],{opacity:0},T_RISE-0.4);
-camTo(T_RISE-0.35,2.2,{x:HOME.x-250,y:HOME.y,s:0.33,tilt:23,rot:-1.5},"power3.out");
+tl.set(cam,{x:KM[0],y:KM[1],s:2.3,tilt:10,rot:0},T_RISE-0.4); tl.set("#lamp",{opacity:1},T_RISE-0.4); tl.set([uW.b,uKM.b,...scat.map(u=>u.b)],{opacity:0},T_RISE-0.4);
+camTo(T_RISE-0.35,2.2,{x:HOME.x+750,y:HOME.y,s:0.33,tilt:23,rot:-1.5},"power3.out");
 dateTo(T_RISE-0.3,"7 OCTOBER 1780",true);
 slam("#n65", land("65-minutes",t5+0.5,"the number 65 is readable (after the rise; the word 'sixty-five' is being spoken)"),0.3);
 docIn("d510",t5+0.85); mark("h65",land("mark-hour-and-five",t5+1.0,"marker starts on the diary line 'The action continued an hour and five minutes' (done +0.55 s)")); hide("#n65",P("k-5|More than six hundred")-0.35,0.25);
@@ -129,21 +129,21 @@ const th1=thread(`M${B1[0]} C${B1[1]} ${B1[2]} ${B1[3]}`,7), th2=thread(`M${B2[0
 tl.to("#d510pg",{y:-2420*DS,duration:0.7,ease:"power2.inOut"},P("k-5|More than six hundred")-0.75);
 const tM=P("k-5|More than six hundred"), tSix=land("600-prisoners",WD("k-5","six",1),"the number 600+ is readable (count-up finished)");
 const c600={v:0}; tl.set("#n600",{opacity:1,y:0,scale:1},tSix-0.5).fromTo("#n600",{opacity:0},{opacity:1,duration:0.12},tSix-0.5).fromTo(c600,{v:0},{v:600,duration:0.42,ease:"power2.out",onUpdate:()=>{ $("#n600v").textContent=(c600.v>=599.5?"600+":String(Math.round(c600.v/10)*10)); }},tSix-0.45);
-mark("h600",land("mark-about-six-hundred",tSix,"marker starts on the diary line 'taken prisoners, about six hundred' (done +0.55 s)")); hide("#d510",P("k-5|Two months later")-0.6,0.3);
-const col=["b","r","r","r","r","r","b"].map(sd=>unit(sd,KM[0],KM[1])), GAP=0.075, mar={u:0,v:0};
-function colUpd(){ col.forEach((u,i)=>{ const a=mar.u-i*GAP, q=mar.v-i*0.05; const pt=(mar.v>0&&q>0)?bez(...B2,q):bez(...B1,a); u.p.x=pt[0]; u.p.y=pt[1]; }); }
+mark("h600",land("mark-about-six-hundred",tSix,"marker starts on the diary line 'taken prisoners, about six hundred' (done +0.55 s)")); hide("#d510",tSix+1.7,0.3);
+const col=["b","r","r","r","r","r","b"].map(sd=>unit(sd,KM[0],KM[1])), GAP=0.115, mar={u:0,v:0};
+function colUpd(){ col.forEach((u,i)=>{ const p=mar.u+mar.v-i*GAP; const pt=p>1?bez(...B2,p-1):bez(...B1,p); u.p.x=pt[0]; u.p.y=pt[1]; }); }   // one line of march: thread 1, then thread 2
 tl.to(uKM.b,{opacity:0,duration:0.3},tM+0.2);
 col.forEach((u,i)=>tl.to(u.b,{opacity:1,duration:0.2},tM+0.25+0.28*i));
 tl.to(th1,{strokeDashoffset:0,duration:3.6,ease:"power1.inOut",autoRound:false},tM+0.3);
-tl.to(mar,{u:1+GAP*6,duration:5.6,ease:"power1.inOut",onUpdate:colUpd},land("column-leaves",tM+0.3,"the prisoner column starts off the ridge (red between blue)"));
-camTo(tM+0.5,4.6,{x:(KM[0]+BIG[0])/2-520,y:(KM[1]+BIG[1])/2+60,s:0.62,tilt:11,rot:0},"sine.inOut");
+tl.to(mar,{u:1,duration:5.6,ease:"power1.inOut",onUpdate:colUpd},land("column-leaves",tM+0.3,"the prisoner column starts off the ridge (red between blue)"));
+camTo(tM-0.6,2.6,{x:3600,y:1500,s:0.5,tilt:13,rot:0},"sine.inOut");   // the whole route on the left, clear of the slips and the diary page (critic B)
 tl.to("#ringp",{strokeDashoffset:0,duration:0.5,ease:"power2.out"},land("hold-that-number",P("k-5|Hold on"),"the red ring is drawn round 600+ (finished +0.5 s)"));
 // two months later: the thread runs on north-east and off the map; the column thins to one red box
 const tTw=P("k-5|Two months later");
 dateTo(land("date-december",tTw,"date slip reads DECEMBER 1780"),"DECEMBER 1780");
 tl.to(th2,{strokeDashoffset:0,duration:3.2,ease:"power2.inOut",autoRound:false},tTw-0.3);
-tl.to(mar,{v:0.62,duration:4.4,ease:"power1.inOut",onUpdate:colUpd},tTw-0.2);
-camTo(tTw-0.4,3.4,{x:HOME.x-200,y:HOME.y-80,s:0.31,tilt:24,rot:-1.5},"power2.inOut");
+tl.to(mar,{v:0.78,duration:4.4,ease:"power1.inOut",onUpdate:colUpd},tTw-0.2);
+camTo(tTw-0.4,3.4,{x:HOME.x+420,y:HOME.y-80,s:0.31,tilt:24,rot:-1.5},"power2.inOut");
 const t130=land("130-left",WD("k-5","hundred",2),"the number 130 is readable; one red box is left in the column");
 [1,3,5,2].forEach((i,k)=>tl.to(col[i].b,{opacity:0,scale:.6,duration:0.3,ease:"power1.in"},P("k-5|the American army")+0.1+0.5*k));
 slam("#n130",t130,0.3);
@@ -157,13 +157,14 @@ const t6=P("k-6|One week after");
 col.forEach(u=>tl.to(u.b,{opacity:0,duration:0.3},t6-0.5)); tl.to(th2,{opacity:0,duration:0.4},t6-0.5);
 dateTo(land("date-14-october",t6,"date slip reads 14 OCTOBER 1780"),"14 OCTOBER 1780");
 const tBg=land("pin-biggerstaffs",WD("k-6","Biggerstaff's",1)-2*F,"the pin touches the map at Biggerstaff's");
-camTo(t6-0.4,tBg-0.2-(t6-0.4),{x:BIG[0]+300,y:BIG[1]+10,s:1.05,tilt:6,rot:0},"power2.inOut");
-tl.to("#night",{opacity:.88,duration:2.6,ease:"sine.inOut"},t6-0.2).to("#lamp",{opacity:.25,duration:2.6},t6-0.2);
+camTo(t6-0.4,tBg-0.2-(t6-0.4),{x:BIG[0]+470,y:BIG[1]+90,s:1.05,tilt:6,rot:0},"power2.inOut");
+tl.to("#night",{opacity:.8,duration:2.6,ease:"sine.inOut"},t6-0.2).to("#lamp",{opacity:.25,duration:2.6},t6-0.2);
 const pB=pin(BIG[0],BIG[1],"red",1.3); pinLand(pB,tBg);
 const cB=tag(BIG[0],BIG[1],"BIGGERSTAFF’S",40,-150,1.2);
 tl.fromTo(cB.c,{opacity:0},{opacity:1,duration:0.2},land("label-biggerstaffs",WD("k-6","Biggerstaff's",1)+2*F,"lettering BIGGERSTAFF'S readable")-0.2);
 // the victors and their prisoners at the farm
 const camp=[["b",-150,70],["b",-70,150],["b",110,130],["b",170,-30],["r",-40,40],["r",30,70],["r",70,10]].map(([sd,dx,dy])=>unit(sd,BIG[0]+dx,BIG[1]+dy));
+camp.forEach(u=>gsap.set(u.b,{filter:"brightness(2.1) saturate(1.5)"})); gsap.set(cB.c,{filter:"brightness(1.7)"});
 camp.forEach((u,i)=>drop(u,land(i?null:"victors-and-prisoners",P("k-6|the victors put")+0.12*i,"unit boxes at the farm: the victors (blue) round their prisoners (red)")));
 window.LAND=window.LAND.filter(c=>c.id);
 const torch=$("#torch"); const tTor=P("k-6|the victors put");
@@ -189,7 +190,7 @@ camTo(tBg,12,{s:1.2},"none");
 const t7=P("k-7|Everyone remembers");
 hide(["#tally",cB.c,"#d340"],t7-0.5,0.35); tl.to(torch,{opacity:0,duration:1.0},t7-0.6); camp.forEach(u=>tl.to(u.b,{opacity:0,duration:0.5},t7-0.5)); tl.to(pB.pin,{opacity:0,duration:0.5},t7-0.5);
 tl.to("#night",{opacity:.0,duration:2.4,ease:"sine.inOut"},t7-0.4).to("#lamp",{opacity:1,duration:2.4},t7-0.4); tl.to(th1,{opacity:0,duration:0.6},t7-0.4);
-camTo(t7-0.5,4.6,{x:HOME.x+1150,y:HOME.y-150,s:0.40,tilt:20,rot:-1},"power2.inOut");
+camTo(t7-0.5,4.6,{x:HOME.x+850,y:HOME.y-150,s:0.40,tilt:20,rot:-1},"power2.inOut");
 const pKM=pin(KM[0],KM[1],"",1.6), cKM=tag(KM[0],KM[1],"KINGS MOUNTAIN",50,-130,-1.5); gsap.set(cKM.c,{fontSize:64,letterSpacing:10});
 const tK=land("pin-kings-mountain",WD("k-7","Kings",1)-2*F,"the brass pin touches the map at Kings Mountain");
 pinLand(pKM,tK); tl.fromTo(cKM.c,{opacity:0},{opacity:1,duration:0.2},land("label-kings-mountain",WD("k-7","Kings",1)+2*F,"lettering KINGS MOUNTAIN readable")-0.2);
