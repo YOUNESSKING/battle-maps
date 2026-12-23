@@ -116,15 +116,14 @@ march("sct", [SCT_END, [CAMP[0] - 10, CAMP[1] - 70]], T_SURP + 0.1, 2.2, { trail
 // r2 (critic B 5): the people slip EAST over the ridge on "got away" (slow, readable), still visible through "horses and supplies"; no shots,
 //   no dead; then they fade beyond the ridge
 const ESC = { r1: [CAMP[0] + 250, CAMP[1] - 10], r2: [CAMP[0] + 270, CAMP[1] + 70], r3: [CAMP[0] + 200, CAMP[1] + 100] };
-Object.keys(RB2).forEach((id, i) => { march(id, [RB2[id], [RB2[id][0] + 60, RB2[id][1] + 10], ESC[id]], T_SURP + 0.5 + i * 0.12, T_HORSE - T_SURP + 0.6, { trail: false, dustSize: 24, dustOp: 0.5 });
+Object.keys(RB2).forEach((id, i) => { march(id, [RB2[id], [RB2[id][0] + 60, RB2[id][1] + 10], ESC[id]], T_AWAY + 0.05 + i * 0.1, T_HORSE - T_AWAY + 1.0, { trail: false, dustSize: 24, dustOp: 0.5 });
   tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.8 }, T_HORSE + 1.6 + i * 0.1); });
-CM.forEach((m, i) => { MOVE(m, [null, [CAMP[0] + 150 + i * 18, CAMP[1] + 40 + (i % 2) * 26]], T_SURP + 0.6 + i * 0.08, T_HORSE - T_SURP + 0.4); tl.to(m, { autoAlpha: 0, duration: 0.8 }, T_HORSE + 1.5); });
+CM.forEach((m, i) => { MOVE(m, [null, [CAMP[0] + 150 + i * 18, CAMP[1] + 40 + (i % 2) * 26]], T_AWAY + i * 0.06, T_HORSE - T_AWAY + 0.6); tl.to(m, { autoAlpha: 0, duration: 0.8 }, T_HORSE + 1.5); });
 focus([CAMP[0] + 20, CAMP[1]], 90, T_SURP + 0.2, T_HORSE + 2.6);
 // "All Lawton took were horses and supplies": the red supply box is captured (grey), moves beside the scouts + a tag
 BW.captured("hs", T_HORSE + 0.1); PULSE(BLK("hs"), T_HORSE + 0.3, 1.2);
-march("hs", [[CAMP[0] + 50, CAMP[1] + 4], [CAMP[0] + 60, CAMP[1] - 60]], T_HORSE + 0.6, 1.6, { trail: false, dustSize: 18, dustOp: 0.35 });
-{ const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:30px;top:-14px;white-space:nowrap;font-family:Oswald;font-weight:700;font-size:20px;letter-spacing:.12em;color:#f4eedd;background:rgba(27,25,20,.92);padding:2px 10px;border-left:3px solid #2c57b7">HORSES &middot; SUPPLIES</div></div>`, CAMP[0] + 60, CAMP[1] - 60, {}));
-  gsap.set(el, { autoAlpha: 0 }); tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_HORSE + 2.2); tl.to(el, { autoAlpha: 0, duration: 0.4 }, T_HORSE + 5.0); }
+{ const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:30px;top:-14px;white-space:nowrap;font-family:Oswald;font-weight:700;font-size:20px;letter-spacing:.12em;color:#f4eedd;background:rgba(27,25,20,.92);padding:2px 10px;border-left:3px solid #2c57b7">HORSES &middot; SUPPLIES</div></div>`, CAMP[0] + 50, CAMP[1] + 4, {}));
+  gsap.set(el, { autoAlpha: 0 }); tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_HORSE + 0.05); tl.to(el, { autoAlpha: 0, duration: 0.4 }, T_HORSE + 3.4); }   // r3 (critic B 3): on its words
 // "By late July his infantry was down to fourteen men, most of them without shoes": the infantry box shrinks; caption
 tl.to(BLK("inf"), { scale: 0.62, opacity: 0.75, duration: 1.0, ease: "power2.inOut" }, T_14 + 0.1);
 B.caption("THE INFANTRY: 14 MEN LEFT", T_14 + 0.2, T_REP - 0.1);

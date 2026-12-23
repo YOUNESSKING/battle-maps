@@ -96,6 +96,8 @@ TAGOUT("s2", T_SCT + 3.4);
 { const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><div style="position:absolute;left:22px;top:-40px;white-space:nowrap;font-family:Oswald;font-weight:700;font-size:18px;letter-spacing:.12em;color:#f4eedd;background:#bc2528;padding:2px 9px">GERONIMO</div></div>`, RB1.r1[0], RB1.r1[1], {}));
   gsap.set(el, { autoAlpha: 0 }); tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, T_FIND + 0.1); tl.to(el, { autoAlpha: 0, duration: 0.4 }, T_FIND + 3.4); }
 focus([1505, 1010], 90, T_FIND + 0.2, T_GW - 0.2);
+// r3 (critic A 6): Lawton's and the Mexican boxes leave while the camera is north (they were cut by the bottom edge), back on "find Geronimo"
+["l1", "l2", "l3", "mx1", "mx2", "mx3"].forEach((id) => { tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.5 }, T_MIL + 0.1); tl.to(B.units[id].el, { autoAlpha: 1, duration: 0.5 }, T_FIND + 0.4); });
 // the reservation group leaves the frame story (no clutter round the Gatewood banner)
 ["g1", "g2", "g3", "g4", "g5", "s1", "s2"].forEach((id, i) => tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_FIND + 0.2 + i * 0.05));
 FAM.forEach((m) => tl.to(m, { autoAlpha: 0, duration: 0.6 }, T_FIND + 0.3));

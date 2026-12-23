@@ -39,7 +39,7 @@ L += ["", "## Dive (border -> skel, 8x)", "",
       f"- gulf: Fort Pickens ({px('gulf', PL.FTPICK)}), Pensacola ({px('gulf', PL.PENSA)}), Mobile ({px('gulf', PL.MOBILE)}), Mount Vernon Barracks ({px('gulf', PL.MTVERN)}); St. Augustine off-map at ({px('gulf', PL.STAUG)})",
       f"- sill: old post ({px('sill', PL.FTSILL)}), Geronimo's grave ({px('sill', PL.GRAVE)}), Medicine Bluffs ({px('sill', PL.MEDBL)}), Mount Scott ({px('sill', PL.MTSCOTT)}), Lawton (1901, not baked) ({px('sill', PL.LAWTON)})",
       "- Baked: NO names at all on any map (every name is a live PLACE_LABEL / RIVER); painted unlabelled towns (border, apacheria, usa, gulf: see the table);",
-      "  the Southern Pacific (1880-81) as a thin dark rail on border + apacheria; the dashed 1854 US - Mexico land boundary on border, skel, apacheria, usa.",
+      "  the Southern Pacific (1880-81) as a thin dark rail on border + apacheria; the dashed 1854 US - Mexico land boundary on border, skel, usa (apacheria: overlay only, see the end).",
       "- Carved river names (`RIVER(key, ...)`): " + ", ".join(sorted(RIVER_LINES)) + ".", ""]
 for m in MAPS:
     L += [f"## {m}", "", "| PLACE key | lat, lon | map px | acc |", "|---|---|---|---|"]
@@ -50,4 +50,10 @@ for m in MAPS:
             edge = " (edge)" if min(x, y, 2880 - x, 1620 - y) < 60 else ""
             L.append(f"| `{k}` | {la:.4f}, {lo:.4f} | {x:.0f}, {y:.0f}{edge} | {acc} |")
     L.append("")
+L += ["## apacheria border polyline (overlay)", "",
+      "NOT baked on apacheria (round 2 critic A: the map also serves the 1820s-1851 beats). Draw it as a dashed overlay only in post-1854 beats. Same points",
+      "as `tools/draw_border_ge.py` (places.py BORDER = research/GEO.json lines.us_mexico_border, the 1853/54 Gadsden line), apacheria map px, in order",
+      "(El Paso on the Rio Grande -> 108 12 30 W -> 31 20 N -> 111 04 29 W -> the Colorado); east of El Paso the boundary is the Rio Grande itself:", "",
+      "`[" + ", ".join(f"[{ll2px('apacheria', la, lo)[0]:.1f}, {ll2px('apacheria', la, lo)[1]:.1f}]" for la, lo in PL.BORDER) + "]`", "",
+      "(lat/lon: " + ", ".join(f"({la}, {lo})" for la, lo in PL.BORDER) + "). Still baked on border, skel and usa.", ""]
 open("kit/PLACES.md", "w").write("\n".join(L) + "\n"); print("kit/PLACES.md", len(L))

@@ -11,7 +11,7 @@
 //   until morning; pneumonia; died 17 Feb 1909 at Fort Sill (post hospital); "somewhere around eighty" (as spoken); still a prisoner of war.
 //   Plaque FEBRUARY 1909 at frame 0 (spoken at once), 17 FEBRUARY 1909 on "the seventeenth of February".
 // r2 (full_r1): +0.9 s retime (0.9 s silence before the first word), title card held to 3.1 s with its panel lifted to rgb(40,33,26) (gate), camera
-//   kept at s <= 2 (no soft up-scale; villages, Lawton and the post stay in frame). Voice (measured word starts (r1 timings; add 0.9), faster-whisper base.en on voice_kokoro.wav, scene s; pauses 1.50-1.76, 7.04-7.68, 9.04-9.42, 12.28-12.80,
+//   kept at s <= 1.6 (r3: native scale, no soft up-scale; villages, Lawton and the post stay in frame). Voice (measured word starts (r1 timings; add 0.9), faster-whisper base.en on voice_kokoro.wav, scene s; pauses 1.50-1.76, 7.04-7.68, 9.04-9.42, 12.28-12.80,
 //   13.92-14.62, 19.24-19.58, 20.38-21.10, 23.22-23.48, 25.20-end 25.97):
 //   frame 0: the title card CHAPTER 8 / STILL A PRISONER alone over Fort Sill at dusk (to the pause 1.50): the garrison box at the post, the red
 //   family marks at the villages; a small red mounted box leaves the villages; "Geronimo" 1.66: its tag GERONIMO; "Lawton" 3.34: label, the box
@@ -32,8 +32,8 @@ LIVING({ clouds: 0.07, light: "dusk", lightK: 0.35 });
 LIGHT("night", T_RIDE - 0.2, 2.2, 0.6);
 LIGHT("morning", T_MORN, 2.2, 0.4);
 const POST = [1586, 966], LAW = [1598, 1152], CREEK = LYT(34.665, -98.3725), VIL = [1712, 772];
-camera([[0, 1650, 945, 1.65], [T_LAW, 1645, 950, 1.72, "sine.inOut"], [T_FELL + 0.3, 1650, 935, 1.85, "sine.inOut"], [T_PNEU, 1648, 932, 1.9, "none"],
-  [T_FS, 1640, 920, 2.0, "sine.inOut"], [T_80, 1650, 890, 1.95, "sine.inOut"], [END, 1652, 888, 1.98, "none"]]);
+camera([[0, 1650, 950, 1.5], [T_LAW, 1645, 950, 1.52, "sine.inOut"], [T_FELL + 0.3, 1648, 945, 1.56, "sine.inOut"], [T_PNEU, 1646, 942, 1.57, "none"],
+  [T_FS, 1640, 935, 1.6, "sine.inOut"], [T_80, 1650, 922, 1.58, "sine.inOut"], [END, 1650, 920, 1.6, "none"]]);
 // helpers (copied from agent C's scenes; SEALP year = SEAL_YR)
 const PULSE = (el, t, k = 1.2) => { const s0 = +gsap.getProperty(el, "scale") || 1; return tl.fromTo(el, { scale: s0 }, { scale: s0 * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };
 const BLK = (id) => B.units[id].el.querySelector(".blk");

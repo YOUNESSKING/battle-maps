@@ -39,7 +39,7 @@ LIVING({ clouds: 0.1, light: "day" });
 const SKEL = [1505, 619], BOWIE = [1373, 385];
 camera([[0, 1485, 960, 1.8], [T_FA - 0.1, 1485, 955, 1.82], [T_FA + 2.6, 1430, 560, 1.0, "power2.inOut"], [T_SOON + 0.4, 1470, 600, 1.05, "sine.inOut"],
   [T_KNOW + 1.4, 1485, 950, 1.75, "power2.inOut"], [T_NIGHT, 1490, 960, 1.85, "sine.inOut"], [T_NEXT + 0.2, 1490, 960, 1.85],
-  [T_MILES + 1.2, 1440, 690, 1.05, "power2.inOut"], [T_LAW, 1440, 700, 1.08], [T_CAMP + 1.0, 1440, 840, 1.3, "sine.inOut"], [T_BREATH + 1.0, 1460, 860, 1.4, "sine.inOut"],
+  [T_MILES + 1.2, 1440, 640, 1.05, "power2.inOut"], [T_LAW, 1440, 700, 1.08], [T_CAMP + 1.0, 1440, 840, 1.3, "sine.inOut"], [T_BREATH + 1.0, 1460, 860, 1.4, "sine.inOut"],
   [T_GWP + 1.2, 1450, 790, 1.35, "sine.inOut"], [T_SEPT + 2.8, 1480, 680, 1.4, "sine.inOut"], [END, 1495, 650, 1.6, "sine.inOut"]]);
 // helpers (shared by agent C's scenes)
 const PULSE = (el, t, k = 1.2) => { const s0 = +gsap.getProperty(el, "scale") || 1; return tl.fromTo(el, { scale: s0 }, { scale: s0 * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };
@@ -141,8 +141,9 @@ tl.fromTo(CFAM, { scale: 1 }, { scale: 1.45, duration: 0.3, yoyo: true, repeat: 
 LIGHT("morning", T_NEXT + 0.1, 1.8, 0.4);
 LIGHT("day", T_MILES + 2.5, 2.0);
 UNIT("mil", "allies", [BOWIE[0] + 30, BOWIE[1] + 40], "cavalry", { ech: "", t: T_MILES - 0.2 });
-BANNER("miles", "Nelson Miles", "us", "mil", T_MILES + 0.05, { side: "nw", until: T_LAW + 3.0 });
-PLACE_LABEL("the American side", [1440, 690], T_AMS + 0.1, { size: 30 });
+BANNER("miles", "Nelson Miles", "us", "mil", T_MILES + 0.05, { side: "west", until: T_LAW + 3.0 });
+GLOWLINE(LLYT([[31.3333, -111.0747], [31.3333, -108.2083], [31.7833, -108.2083], [31.7833, -106.5283]]), T_AMS + 0.05, 1.4, T_AMS + 3.2);
+PLACE_LABEL("the American side", [1440, 726], T_AMS + 0.3, { size: 28 });
 tl.to(B.units.mil.el, { autoAlpha: 0, duration: 0.6 }, T_LAW + 3.2);
 // "For about a week the band rode north beside Lawton's column, still armed, camping apart": two columns ~130 px apart (never crossing)
 const RP = [[1505, 980], [1492, 890], [1474, 800], [1470, 742], [1492, 684], [1512, 640]];

@@ -14,7 +14,7 @@
 //   57.95-58.28, 63.79-64.12, 65.38-65.75, 66.89-67.63, 69.16-69.55, 74.81-75.33, 78.18-78.81, 81.44-end 82.13):
 //   frame 0: title card CHAPTER 1 / THE LAST BREAKOUT alone over the theatre (to the pause 3.08); "He was born": the camera to the head of the
 //   Gila, a small red family mark + tag GOYAHKLA; "eighteen twenties": plaque 1820s; "Gila River": carved GILA; "a medicine man": caption
-//   MEDICINE MAN · WAR LEADER; "In March eighteen fifty-one": plaque MARCH 1851, camera to Janos; "soldiers from the Mexican state": grey box
+//   MEDICINE MAN · WAR LEADER; "In March eighteen fifty-one": plaque MAR. 1851, camera to Janos; "soldiers from the Mexican state": grey box
 //   MEXICAN TROOPS in the west + THE ARMIES (Chiricahua + Mexican troops); "camp": the camp marks beside Janos; "Janos": label; "away trading":
 //   two red boxes ride into the town; "attacked" beat: the grey boxes close on the camp; "among the dead": the marks fade (no shake); "I had no
 //   purpose left": the parchment note.
@@ -76,7 +76,7 @@ RIVER("gila_a", "Gila", T_GILA + 0.6, { near: [GILA[0] - 60, GILA[1] + 20], side
 B.caption("MEDICINE MAN &middot; WAR LEADER", T_MED + 0.1, T_1851 - 0.1);
 tl.to(GY, { autoAlpha: 0, duration: 0.6 }, T_1851 + 0.3);
 // "In March eighteen fifty-one": the plaque; the camera to Janos
-BW.date("MARCH 1851", T_1851 + 0.3); SFX("tick", T_1851 + 0.4);
+BW.date("MAR. 1851", T_1851 + 0.3); SFX("tick", T_1851 + 0.4);
 // "soldiers from the Mexican state of Sonora": grey boxes in the west (Sonora) + their tag; THE ARMIES (no US row yet)
 UNIT("mx1", "allies", [1352, 990], "infantry", { ech: "", t: T_SOLD + 0.1, name: "MEXICAN TROOPS", nameAt: T_SOLD + 0.15 }); GREY("mx1");
 UNIT("mx2", "allies", [1330, 1050], "cavalry", { ech: "", t: T_SOLD + 0.3 }); GREY("mx2");
@@ -119,7 +119,15 @@ greyArw([[1310, 1090], [1360, 1065], [1412, 1030]], T_MEXR + 0.1); greyArw([[153
   arw({ pts, side: "rome", t: T_BOTH + 0.1 + i * 0.2, dur: 0.9, width: AW(2.1, 13) }));
 PULSE(BLK("ra1"), T_BOTH + 1.2, 1.15); PULSE(BLK("ra2"), T_BOTH + 1.3, 1.15);
 // "By the eighteen seventies": plaque; the raiders fade; "the United States": THE ARMIES with the US row
+// r3 (critic A 2): apacheria is baked WITHOUT the 1854 line; it is drawn here as a thin dark dashed overlay (kit/PLACES.md "apacheria border
+//   polyline (overlay)"), styled like the painted dashed border, only from a post-1854 beat on
+const BORDER_OV = (t, sc) => { const g = document.createElementNS(NSs, "path"), P = [[1629.6, 866.1], [1476.6, 866.1], [1476.6, 914.2], [1215.7, 914.2], [875.5, 790.4]];
+  g.setAttribute("d", "M" + P.map((q) => q.join(" ")).join(" L"));
+  Object.entries({ fill: "none", stroke: "#342c1e", "stroke-width": (2.2 / sc).toFixed(2), "stroke-dasharray": `${(14 / sc).toFixed(1)} ${(9 / sc).toFixed(1)}`, "stroke-linecap": "butt", opacity: 0 }).forEach(([k, v]) => g.setAttribute(k, v));
+  g.style.filter = "drop-shadow(0 0 1.5px rgba(214,206,170,.55))"; OVL.appendChild(g);
+  if (t > 0) tl.to(g, { opacity: 0.6, duration: 0.8 }, t); else gsap.set(g, { opacity: 0.6 }); return g; };
 BW.date("1870s", T_70S + 0.2); SFX("tick", T_70S + 0.3);
+BORDER_OV(T_70S + 0.3, 2.2);
 ["ra1", "ra2"].forEach((id, i) => tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.6 }, T_70S + 0.4 + i * 0.1)); RF.forEach((el) => tl.to(el, { autoAlpha: 0, duration: 0.6 }, T_70S + 0.5));
 BW.legend(T_US + 0.6, END + 1, [{ name: "US Army", sub: "", color: "#2c57b7" }, { name: "Chiricahua Apache", sub: "", color: "#bc2528" }]);
 // "onto a reservation in Arizona called San Carlos": the label + red hatching (the Chiricahua confined); red family marks walk in

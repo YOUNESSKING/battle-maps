@@ -54,7 +54,7 @@ def CARD(f, move="in"): return {"photo": M + f, "move": move, "focus": [0.5, 0.3
 ST = [0.05, 0.15, 0.5, 0.15]   # left half of a stereograph card
 A = {
  "c-4": [(None, P("arch_geronimo_1886.jpg", "GERONIMO · PHOTOGRAPH, 1886", (0.5, 0.38), (0.5, 0.38))),
-         ("as a prisoner of war", CARD("headline_pow.jpg")),
+         (("prisoner of war for", 0.15), CARD("headline_pow.jpg")),
          ("He rode in a President's", P("arch_inaugural_chiefs_review_1905.jpg", "INAUGURAL PARADE · WASHINGTON, 4 MARCH 1905", (0.45, 0.72), (0.5, 0.55), trim=[0.07, 0.08, 0.52, 0.16])),
          ("He sold his autograph", P("arch_geronimo_worlds_fair_1904.jpg", "GERONIMO · WORLD'S FAIR, ST. LOUIS, 1904", (0.5, 0.3), (0.5, 0.33), trim=ST)),
          ("And when he died", P("arch_geronimo_halflength_1907.jpg", "GERONIMO · PHOTOGRAPH, 1907", (0.5, 0.46), (0.5, 0.43), trim=[0.12, 0.1, 0.12, 0.2])),
@@ -79,7 +79,7 @@ A = {
          ("The Army had never caught him", P("arch_prisoners_train_nueces_1886.jpg", "THE PRISONERS · NUECES RIVER, TEXAS, 10 SEPTEMBER 1886", (0.55, 0.6), (0.5, 0.55), move="right")),
          ("going to Florida", CARD("headline_florida.jpg"))],
  "ch5-4": [(None, P("arch_print_scouts_trail_1886.jpg", "\"INDIAN SCOUTS ON GERONIMO'S TRAIL\" · HARPER'S WEEKLY, 1886", (0.5, 0.55), (0.5, 0.5), trim=[0.04, 0.17, 0.04, 0.04])),
-         ("including Kayitah and Martine", P("arch_kayitah_martine.jpg", "KAYITAH AND MARTINE · PHOTOGRAPHED YEARS LATER", (0.5, 0.3), (0.5, 0.4), trim=[0.02, 0.0, 0.02, 0.12])),
+         ("including Kayitah and Martine", P("arch_kayitah_martine.jpg", "KAYITAH AND MARTINE · PHOTOGRAPHED YEARS LATER", (0.5, 0.35), (0.5, 0.5), trim=[0.03, 0.07, 0.03, 0.12])),
          ("were shipped east", P("arch_fort_marion_1880s.jpg", "FORT MARION · ST. AUGUSTINE, FLORIDA", (0.5, 0.45), move="right")),
          ("A former scout sergeant", P("arch_chatto_1884.jpg", "CHATTO · PHOTOGRAPH BY A. F. RANDALL, 1884", (0.5, 0.32), (0.5, 0.33))),
          ("Years later, holding out", P("arch_crook.jpg", "GEN. GEORGE CROOK", (0.5, 0.33), (0.5, 0.38))),
@@ -100,7 +100,9 @@ A = {
          ("at the Pan-American Exposition", P("arch_geronimo_1901.jpg", "GERONIMO · BUFFALO, 1901 · PHOTOGRAPH BY C. D. ARNOLD", (0.45, 0.4), (0.45, 0.42), trim=[0.06, 0.04, 0.06, 0.08])),
          ("and for six months", P("arch_geronimo_stlouis_fair_1904.jpg", "GERONIMO AND APACHES · WORLD'S FAIR, ST. LOUIS, 1904", (0.4, 0.35), (0.5, 0.45), trim=[0.15, 0.17, 0.15, 0.25])),
          ("At St. Louis he sold", P("arch_geronimo_1904_c.jpg", "GERONIMO · PHOTOGRAPH, 1904", (0.45, 0.25), (0.45, 0.3), trim=[0.06, 0.05, 0.06, 0.1])),
-         ("At Omaha he met", P("arch_geronimo_rinehart_1898.jpg", "GERONIMO · OMAHA, 1898 · RINEHART STUDIO", (0.5, 0.36), (0.5, 0.38))),
+         ("He signed his name", P("arch_geronimo_bow_stlouis_1904.jpg", "GERONIMO · ST. LOUIS, 1904 · PHOTOGRAPH BY W. H. RAU", (0.55, 0.3), (0.5, 0.35), trim=[0.04, 0.03, 0.04, 0.14])),
+         ("Nelson Miles again", P("arch_miles_1898.jpg", "GEN. NELSON A. MILES", (0.5, 0.42), (0.5, 0.45), move="out", trim=[0.1, 0.12, 0.1, 0.12])),
+         ("Another witness said", P("arch_geronimo_rinehart_1898.jpg", "GERONIMO · OMAHA, 1898 · RINEHART STUDIO", (0.5, 0.36), (0.5, 0.38))),
          ("In nineteen oh three", P("arch_apache_mission_fort_sill.jpg", "THE APACHE MISSION · FORT SILL", (0.5, 0.5), move="right")),
          ("I am glad I went", CARD("quote_fair.jpg"))],
  "ch7-5": [(None, P("arch_geronimo_standing_1903.jpg", "GERONIMO · PHOTOGRAPH, 1903", (0.5, 0.22), (0.5, 0.26))),
@@ -117,7 +119,7 @@ A = {
 }
 # short archive blocks inside MAP paragraphs (assemble_full.py places them by character position: from .. to + 0.4 s)
 INS = {
- "ch7-4": ("I wanted to give", "a good show.", [P("arch_six_chiefs_geronimo_c1905.jpg", "SIX CHIEFS OF THE INAUGURAL PARADE · PHOTOGRAPH BY E. S. CURTIS, 1905", (0.5, 0.4), (0.5, 0.45), trim=[0.15, 0.13, 0.15, 0.25])]),
+ "ch7-4": ("replied: I wanted to give", "a good show.", [P("arch_six_chiefs_geronimo_c1905.jpg", "SIX CHIEFS OF THE INAUGURAL PARADE · PHOTOGRAPH BY E. S. CURTIS, 1905", (0.5, 0.4), (0.5, 0.45), trim=[0.15, 0.13, 0.15, 0.25])]),
  "ch6-6": ("Among the dead, it is said, was Lozen", "Victorio's sister.", [CARD("dark_lozen.jpg")]),
  "ch7-6": ("to a local school superintendent", "translating.", [P("arch_book_how_made.jpg", "GERONIMO TELLS HIS STORY, WITH S. M. BARRETT AND ASA DAKLUGIE · 1906", (0.55, 0.3), (0.5, 0.4))]),
  "ch8-4": ("Naiche lived at Mescalero", "until nineteen nineteen,", [P("arch_naiche_c1905.jpg", "NAICHE · PHOTOGRAPH, c. 1906", (0.5, 0.25), (0.5, 0.3))]),
@@ -129,8 +131,10 @@ for k, shots in A.items():
     ts = []
     for cue, sh in shots:
         if cue is None: ts.append(0.0); continue
+        off = 0.0
+        if isinstance(cue, tuple): cue, off = cue
         t, est = cue_time(k, cue)
-        t = round(t - 0.1, 2)
+        t = round(t - 0.1 + off, 2)
         if ts and t < ts[-1] + 2.6: print(f"  !! {k} '{cue}' pushed {t} -> {ts[-1] + 2.6:.2f}")
         ts.append(round(max(t, ts[-1] + 2.6), 2))
         if abs(t + 0.1 - est) > 1.5: print(f"  (whisper {t + 0.1:.2f} vs char-estimate {est:.2f} for '{cue}')")
@@ -138,7 +142,7 @@ for k, shots in A.items():
     for j, (cue, sh) in enumerate(shots):
         d = (ts[j + 1] if j + 1 < len(shots) else slot) - ts[j]
         lst.append(dict(sh, dur=round(d, 2)))
-        report.append(dict(para=k, idx=i, t=ts[j], abs=round(p["start"] + ts[j], 2), dur=round(d, 2), cue=cue or "(start)", shot=dict(sh)))
+        report.append(dict(para=k, idx=i, t=ts[j], abs=round(p["start"] + ts[j], 2), dur=round(d, 2), cue=(cue if isinstance(cue, str) else (cue[0] if cue else None)) or "(start)", shot=dict(sh)))
     sp = []
     for s in lst:
         if s["dur"] > 11 and "headline_" not in s["photo"] and "dark_" not in s["photo"] and s.get("frame"):

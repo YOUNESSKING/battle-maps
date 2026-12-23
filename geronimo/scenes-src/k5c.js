@@ -26,9 +26,9 @@ const T_STA = at(P, "in St. Augustine"), T_FM = at(P, "Fort Marion was filling u
   T_DIED = at(P, "had died"), T_KIDS = at(P, "most of them children.");
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "day" });
-const STA = [2109, 1058], FA = [804, 849], HOL = LYT(34.90, -110.16), FT = [2124, 1044];
-camera([[0, 1460, 900, 1.05], [T_FM, 1480, 910, 1.06], [T_FA, 1660, 950, 1.2, "sine.inOut"], [T_FA + 1.6, 1460, 900, 1.05, "sine.inOut"], [T_380 + 0.6, 1500, 930, 1.1], [T_WC + 0.6, 1960, 1030, 1.9, "sine.inOut"], [T_150 - 0.6, 2120, 1048, 5.4, "power2.inOut"],
-  [END, 2121, 1048, 5.8, "sine.inOut"]]);
+const STA = [2109, 1058], FA = [804, 849], HOL = LYT(34.90, -110.16), FT = [2094, 1048];
+camera([[0, 1460, 900, 1.05], [T_FM, 1480, 910, 1.06], [T_FA, 1660, 950, 1.2, "sine.inOut"], [T_FA + 1.6, 1460, 900, 1.05, "sine.inOut"], [T_380 + 0.6, 1500, 930, 1.1], [T_WC + 0.6, 1960, 1030, 1.9, "sine.inOut"], [T_150 - 0.6, 2096, 1050, 5.4, "power2.inOut"],
+  [END, 2097, 1050, 5.8, "sine.inOut"]]);
 // helpers (shared by agent C's scenes)
 const PULSE = (el, t, k = 1.2) => { const s0 = +gsap.getProperty(el, "scale") || 1; return tl.fromTo(el, { scale: s0 }, { scale: s0 * k, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };
 const BLK = (id) => B.units[id].el.querySelector(".blk");
@@ -90,7 +90,7 @@ BW.date("SEPT. 1886", T_SEPT + 0.3); SFX("tick", T_SEPT + 0.4);
 BW.legend(0, T_380 - 0.1, [{ name: "Chiricahua Apache", sub: "prisoners in Florida", color: "#bc2528" }]);
 { const LG = [...BW.O.root.querySelectorAll(".legend")].pop(); tl.getTweensOf(LG).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(LG, { autoAlpha: 1, opacity: 1, y: 0 }); }
 // frame 0: Chihuahua's people at St. Augustine (since April)
-const C0 = [[2124, 1040], [2134, 1048], [2126, 1054], [2138, 1038]].map((p) => MARK(p, 0, "#bc2528", null, 5));
+const C0 = [[2092, 1042], [2102, 1050], [2094, 1056], [2104, 1040]].map((p) => MARK(p, 0, "#bc2528", null, 5));
 // "in St. Augustine": label; "the old Spanish fortress of Fort Marion was filling up": label + gold ring
 PLACE_LABEL("St. Augustine", [STA[0] - 10, STA[1] + 54], T_STA + 0.05, { size: 26 });
 PLACE_LABEL("Fort Marion", [FT[0] + 4, FT[1] - 16], T_FM + 0.05, { size: 26 });
@@ -108,7 +108,7 @@ G.forEach((m, i) => MOVE(m, [null, ...ARC.slice(1).map(([x, y]) => [x + OFF[i][0
 // "about three hundred and eighty of them": card
 CARD("ABOUT 380", T_380 + 0.05, T_CHI - 0.1);
 // "With Chihuahua's people and the others": tag on the earlier marks
-TAGP("CHIHUAHUA&rsquo;S PEOPLE", [2134, 1048], T_CHI + 0.05, T_CHI + 3.0, "#bc2528", 16, 10);
+TAGP("CHIHUAHUA&rsquo;S PEOPLE", [2104, 1048], T_CHI + 0.05, T_CHI + 3.0, "#bc2528", 16, 10);
 tl.fromTo(C0.map((m) => m.querySelector(".dot")), { scale: 1 }, { scale: 1.45, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", stagger: 0.05, immediateRender: false }, T_CHI + 0.2);
 // "about five hundred Chiricahua were now held in Florida": card; "most of them women and children": every mark pulses
 CARD("ABOUT 500 HELD IN FLORIDA", T_500 + 0.05, T_150 - 0.9);

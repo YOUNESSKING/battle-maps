@@ -14,7 +14,7 @@
     0.5,
     0.38
    ],
-   "dur": 5.56
+   "dur": 6.11
   },
   {
    "photo": "assets/media/headline_pow.jpg",
@@ -23,7 +23,7 @@
     0.5,
     0.36
    ],
-   "dur": 7.1
+   "dur": 6.55
   },
   {
    "photo": "assets/media/arch_inaugural_chiefs_review_1905.jpg",
@@ -395,19 +395,19 @@
    "move": "in",
    "focus": [
     0.5,
-    0.3
+    0.35
    ],
    "depth": true,
    "frame": true,
    "label": "KAYITAH AND MARTINE \u00b7 PHOTOGRAPHED YEARS LATER",
    "start": [
     0.5,
-    0.4
+    0.5
    ],
    "trim": [
-    0.02,
-    0.0,
-    0.02,
+    0.03,
+    0.07,
+    0.03,
     0.12
    ],
    "dur": 4.18
@@ -709,7 +709,51 @@
     0.06,
     0.1
    ],
-   "dur": 8.76
+   "dur": 5.5
+  },
+  {
+   "photo": "assets/media/arch_geronimo_bow_stlouis_1904.jpg",
+   "move": "in",
+   "focus": [
+    0.55,
+    0.3
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GERONIMO \u00b7 ST. LOUIS, 1904 \u00b7 PHOTOGRAPH BY W. H. RAU",
+   "start": [
+    0.5,
+    0.35
+   ],
+   "trim": [
+    0.04,
+    0.03,
+    0.04,
+    0.14
+   ],
+   "dur": 4.54
+  },
+  {
+   "photo": "assets/media/arch_miles_1898.jpg",
+   "move": "out",
+   "focus": [
+    0.5,
+    0.42
+   ],
+   "depth": true,
+   "frame": true,
+   "label": "GEN. NELSON A. MILES",
+   "start": [
+    0.5,
+    0.45
+   ],
+   "trim": [
+    0.1,
+    0.12,
+    0.1,
+    0.12
+   ],
+   "dur": 5.68
   },
   {
    "photo": "assets/media/arch_geronimo_rinehart_1898.jpg",
@@ -725,22 +769,7 @@
     0.5,
     0.38
    ],
-   "dur": 6.31
-  },
-  {
-   "photo": "assets/media/arch_geronimo_rinehart_1898.jpg",
-   "move": "out",
-   "focus": [
-    0.5,
-    0.36
-   ],
-   "depth": true,
-   "frame": true,
-   "start": [
-    0.5,
-    0.38
-   ],
-   "dur": 6.31
+   "dur": 5.66
   },
   {
    "photo": "assets/media/arch_apache_mission_fort_sill.jpg",

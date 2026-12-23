@@ -108,8 +108,8 @@ B.units.m1.el.querySelector(".tag").style.fontSize = "24px";   // phone size
 Object.keys(MS).forEach((id, i) => march(id, [MS[id], MF[id]], W_.mex + 0.4 + 0.1 * i, W_.twice - W_.mex - 0.2, { ...DUST, dustOp: 0.3 }));
 // THE FIGHTS (the pause after "died in the shooting"): blue at Santa Cruz, the band's reply at the Pinito Mountains, blue there (auto-aim, no shake)
 VFRONT([BF.b0], RF.r0, VA, { seed: 291, span: 0.12 });
-VFRONT([RF.r1, RF.r2], BF.b1, VA + 0.15, { seed: 292, span: 0.12 });
-VFRONT([BF.b1], RF.r1, VA + 0.3, { seed: 293, span: 0.12 });
+VFRONT([RF.r1, RF.r2], BF.b1, VA + 0.14, { seed: 292, span: 0.1 });
+VFRONT([BF.b1], RF.r1, VA + 0.27, { seed: 293, span: 0.1 });   // fix full r2 (critic B 11): more room before "Each"
 // gun smoke: ONE preset (musket day = carbines); K = 1 / the camera scale at the fights
 BW.gl({ mpu: 16, volley: BW.smoke("musket.day", { K: 1 / 1.58, wind: [36, -18] }) });
 camera(_camH(KEYS));

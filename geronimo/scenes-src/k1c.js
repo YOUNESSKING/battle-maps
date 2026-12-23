@@ -19,7 +19,7 @@
 //   facing the blue boxes; "Cañón de los Embudos": label; "twenty-five miles south": an ink line to the border + label 25 miles.
 {
 const P = "ch1-4";
-const T_CROOK = at(P, "General George Crook"), T_SCOUT = at(P, "Apache scouts"), T_SM = at(P, "the Sierra Madre"), T_LINE = at(P, "on both sides of the line"),
+const T_CROOK = at(P, "General George Crook"), T_ONEW = at(P, "one weapon"), T_SCOUT = at(P, "Apache scouts"), T_SM = at(P, "the Sierra Madre"), T_LINE = at(P, "on both sides of the line"),
   T_JAN = at(P, "In January eighteen eighty-six"), T_FOUND = at(P, "found the band's camp"), T_MEX = at(P, "Mexican irregulars"),
   T_CRAW = at(P, "Captain Emmet Crawford"), T_WEEK = at(P, "He died a week later"), T_MAR = at(P, "by March"), T_25 = at(P, "the twenty-fifth of March"),
   T_TALK = at(P, "Geronimo and Naiche came to talk"), T_EMB = at(P, "the Cañón de los Embudos"), T_25M = at(P, "twenty-five miles south");
@@ -54,12 +54,12 @@ UNIT("cr2", "allies", [BOWIE[0] + 40, BOWIE[1] + 40], "cavalry", { ech: "" });
 BANNER("crook", "George Crook", "us", "cr1", T_CROOK + 0.05, { side: "sw" });   // r2 (critic A 6): off the rail
 // r2 (critic B 13): the column starts south as soon as the banner lands (no 6 s hold)
 const CR1 = [BOWIE[0] - 30, BOWIE[1] + 95], CR2 = [BOWIE[0] + 50, BOWIE[1] + 100];
-march("cr1", [[BOWIE[0] - 40, BOWIE[1] + 30], CR1], T_CROOK + 0.5, 2.4, DUST); march("cr2", [[BOWIE[0] + 40, BOWIE[1] + 40], CR2], T_CROOK + 0.6, 2.4, DUST);
+march("cr1", [[BOWIE[0] - 40, BOWIE[1] + 30], CR1], T_CROOK + 0.2, 3.6, DUST); march("cr2", [[BOWIE[0] + 40, BOWIE[1] + 40], CR2], T_CROOK + 0.3, 3.6, DUST);
 // "Apache scouts, many of them Chiricahua themselves": three blue scout boxes + tag
 const SC0 = { sc1: [1290, 570], sc2: [1380, 590], sc3: [1470, 570] };
-UNIT("sc1", "allies", SC0.sc1, "infantry", { ech: "", t: T_SCOUT + 0.05 });
-UNIT("sc2", "allies", SC0.sc2, "infantry", { ech: "", t: T_SCOUT + 0.15, name: "APACHE SCOUTS", nameAt: T_SCOUT + 0.2 });
-UNIT("sc3", "allies", SC0.sc3, "infantry", { ech: "", t: T_SCOUT + 0.25 });
+UNIT("sc1", "allies", SC0.sc1, "infantry", { ech: "", t: T_ONEW + 0.05 });   // r3 (critic B 2): the scouts come in on "one weapon"; the tag waits for "Apache scouts"
+UNIT("sc2", "allies", SC0.sc2, "infantry", { ech: "", t: T_ONEW + 0.2, name: "APACHE SCOUTS", nameAt: T_SCOUT + 0.2 });
+UNIT("sc3", "allies", SC0.sc3, "infantry", { ech: "", t: T_ONEW + 0.35 });
 TAGOUT("sc2", T_SCOUT + 3.4);
 PLACE_LABEL("Sierra Madre", [1700, 1150], T_SM + 0.1, { size: 30 });
 // "It was dangerous work on both sides of the line" (r2: no drawn line, critic B 1): the scouts and the column pulse on the US side

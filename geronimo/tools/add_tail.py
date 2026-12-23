@@ -23,7 +23,8 @@ sf.write("build/film_audio_tail.wav", np.concatenate([fa, seg]), sr)
 print(f"tail {TAIL} s, music gain {20 * np.log10(g):.1f} dB")
 # picture: the last frame held as a still clip, same encoding, concatenated without re-encoding the film
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-sseof", "-0.2", "-i", V, "-frames:v", "1", "build/last_frame.png"], check=True)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", "build/last_frame.png", "-frames:v", str(int(TAIL * FPS)), "-c:v", "libx264", "-preset",
+N = int(TAIL * FPS)   # geronimo r3 (critic B r2 #5): a slow 4 % push-in on the clean end map instead of a frozen still
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "build/last_frame.png", "-vf", f"scale=3840:2160:flags=lanczos,zoompan=z='1+0.04*on/{N}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={N}:s=1920x1080:fps={FPS}", "-frames:v", str(N), "-c:v", "libx264", "-preset",
                 "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", str(FPS), "build/tail.mp4"], check=True)
 open("build/tail_list.txt", "w").write(f"file '{os.path.abspath(V)}'\nfile '{os.path.abspath('build/tail.mp4')}'\n")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "build/tail_list.txt", "-c", "copy", "build/video_tail.mp4"], check=True)
