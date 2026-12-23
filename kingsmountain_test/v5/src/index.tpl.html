@@ -69,7 +69,7 @@ const KM=[3574,2080], BIG=[2280,1018], GILB=[1942,1142], COW=[2304,2096];
 /* ---------- helpers ---------- */
 function el(tag,cls,parent,html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html) e.innerHTML=html; (parent||ov).appendChild(e); return e; }
 function fx(x,y,k){ const w=el("div","fx"); const f={el:w,p:{x,y},k:k||1}; FX.push(f); return f; }          // a map-space anchor that keeps its screen size
-function unit(side,x,y){ const f=fx(x,y,1.25); f.b=el("div","blk "+side,f.el,"<i></i>"); return f; }   // V3's wooden blocks, constant screen size
+function unit(side,x,y){ const f=fx(x,y,__UK__); f.b=el("div","blk "+side,f.el,"<i></i>"); return f; }   // V3's wooden blocks, constant screen size
 function drop(u,t){ tl.fromTo(u.b,{opacity:0,scale:1.9,y:-26},{opacity:1,scale:1,y:0,duration:0.26,ease:"power3.in"},t-0.26); }
 function pin(x,y,cls,k){ const f=fx(x,y,k||1.5); const e=el("div","pin "+(cls||""),f.el); e.innerHTML='<div class="sh"></div><div class="nd"></div><div class="hd"></div>'; gsap.set(e,{opacity:0}); f.pin=e; return f; }
 function pinLand(f,t){ const e=f.pin, nd=e.querySelector(".nd"), hd=e.querySelector(".hd"), sh=e.querySelector(".sh");

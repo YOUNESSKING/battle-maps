@@ -8,5 +8,10 @@ wt = [[p["key"], w["w"], round(w["start"], 3), round(w["end"], 3)] for p in W["p
 v3 = open(os.path.join(R, "..", "v3", "src", "index.tpl.html")).read()
 css = re.search(r"<style>(.*?)</style>", v3, re.S).group(1)
 s = open(f"{R}/src/index.tpl.html").read()
+U = json.load(open(os.path.join(R, "..", "units.json")))   # the ONE unit setting (size + side colours), shared with the battle scenes
+wood = "repeating-linear-gradient(94deg,rgba(255,255,255,.08) 0 2px,rgba(0,0,0,.07) 2px 5px,rgba(255,255,255,0) 5px 9px),linear-gradient(168deg,rgba(255,255,255,.16),rgba(0,0,0,0) 55%,rgba(0,0,0,.14)),"
+css += f""".fx .blk.b{{background:{wood}{U["blue"]}}} .fx .blk.r{{background:{wood}{U["red"]}}} .fx .blk i{{border-color:{U["edge"]}}}
+.fx .blk{{box-shadow:1px 1px 0 rgba(0,0,0,.55),2px 2px 0 rgba(0,0,0,.55),3px 4px 0 rgba(0,0,0,.5),9px 12px 9px rgba(20,10,0,.5),inset 0 1px 1px rgba(255,255,255,.4)}}"""
+s = s.replace("__UK__", str(round(1.15 * U["scale"], 3)))
 s = s.replace("__V3CSS__", css).replace("__WT__", json.dumps(wt)).replace("__CUES__", json.dumps(C)).replace("__DUR__", "121.5")
 open(f"{R}/index.html", "w").write(s); print("built", len(s))
