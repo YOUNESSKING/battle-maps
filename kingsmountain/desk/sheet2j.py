@@ -3,7 +3,7 @@ Called by `python3 desk/make_sheet.py <map>` when desk/places_<map>.json has "lo
 coordinates stay valid. Everything PAINTED (roads, lanes, border, towns, ridge, key plate) goes into sheet.jpg at one size; places.json carries only the NAMES (and the
 one dot marker), which follow the view. A place with no `name` in the config keeps its key (scenes list it) but has no label at all.
 All px constants of the test are print px (3 per map px); here q = 2/3 turns them into plate px; `fs` = the sheet's own size factor for painted things."""
-import json, math, os, sys
+import json, math, os, shutil, sys
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 K = os.path.dirname(os.path.abspath(__file__)); KM = os.path.dirname(K); R = os.path.dirname(KM); L = Image.LANCZOS; W, H = 5760, 3240; Q = 2 / 3
@@ -53,6 +53,7 @@ def paint(m, C):
         l = [tuple(v) for v in RD[r["id"]]["map_px"]]
         if r.get("cut_at"): u = RD[r["cut_at"]]["map_px"][0]; l = l[:min(range(len(l)), key=lambda i: math.dist(l[i], u)) + 1]
         if r.get("drop"): l = [v for i, v in enumerate(l) if i not in r["drop"]]
+        if r.get("tail"): l = l[:-len(r["tail"])] + [tuple(v) for v in r["tail"]]                    # the end as traced, not led to the marker
         lines.append(chaikin([conv(v) for v in l]))
     road = band(lines, RW) if lines else np.zeros((H, W), np.uint8); lane = cv2.dilate(road, E(8 * q)); old = [[PX(v) for v in G["lines"][k]["ll"]] for k in C.get("erase_lines", [])]
     # ---- crossings: at the big rivers of 1780 the road stops at each bank (ford or ferry); a creek passes under
@@ -108,17 +109,17 @@ def keyplate(im, Y):
     if not os.path.exists(TITLE):
         from fontTools.ttLib import TTFont
         f = TTFont(f"{KM}/kit/fonts/cinzel-latin-700-normal.woff2"); f.flavor = None; f.save(TITLE)
-    k = Q * Y.get("k", 1.2); x, y = [2 * v for v in Y["xy"]]; GOLD = (188, 154, 92, 255); IV = (239, 227, 200, 255); ft = ImageFont.truetype(TITLE, int(108 * k)); fr = ImageFont.truetype(FONT, int(100 * k)); rows = Y["rows"]; bar = Y["miles"] * 1.609344 * Y["px_per_km"] * 2
-    w = max(ft.getlength(Y["title"]) + 120 * k, max(336 * k + fr.getlength(t) for _, t in rows) + 60 * k, 100 * k + bar + 34 * k + fr.getlength(f"{Y['miles']} miles") + 60 * k); h = (214 + 114 * (len(rows) + 1)) * k; sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle((x + 10 * k, y + 14 * k, x + w + 10 * k, y + h + 14 * k), fill=(0, 0, 0, 150)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12 * k)))
+    k = Q * Y.get("k", 1.2); x, y = [2 * v for v in Y["xy"]]; GOLD = (188, 154, 92, 255); IV = (239, 227, 200, 255); ft = ImageFont.truetype(TITLE, int(108 * k)); fr = ImageFont.truetype(FONT, int(116 * k)); rows = Y["rows"]; bar = Y["miles"] * 1.609344 * Y["px_per_km"] * 2
+    w = max(ft.getlength(Y["title"]) + 120 * k, max([336 * k + fr.getlength(t) for _, t in rows] or [0]) + 60 * k, 100 * k + bar + 34 * k + fr.getlength(f"{Y['miles']} miles") + 60 * k); h = (218 + 124 * (len(rows) + 1)) * k; sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle((x + 10 * k, y + 14 * k, x + w + 10 * k, y + h + 14 * k), fill=(0, 0, 0, 150)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12 * k)))
     pn = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(pn); lw = max(2, round(3 * k)); d.rectangle((x, y, x + w, y + h), fill=(30, 26, 22, 240)); d.rectangle((x + 12 * k, y + 12 * k, x + w - 12 * k, y + h - 12 * k), outline=GOLD, width=lw); d.rectangle((x, y, x + 14 * k, y + h), fill=GOLD); px = x + 66 * k
     d.text((px, y + 34 * k), Y["title"], font=ft, fill=IV); d.line([(px, y + 172 * k), (x + w - 54 * k, y + 172 * k)], fill=GOLD, width=lw)
     for i, (kind, t) in enumerate(rows + [("scale", f"{Y['miles']} miles")]):
-        cy = y + (252 + i * 114) * k
+        cy = y + (256 + i * 124) * k
         if kind == "road":
             rw = 40 * k; d.rectangle((px, cy - rw / 2, px + 222 * k, cy + rw / 2), fill=(148, 136, 96, 255)); [d.rectangle((px, cy + o * rw * .28 - 3 * k, px + 222 * k, cy + o * rw * .28 + 3 * k), fill=(92, 77, 50, 255)) for o in (-1, 1)]
         elif kind == "line": [d.line([(px + j * 86.4 * k, cy), (px + (j * 86.4 + 50) * k, cy)], fill=BORDER_RGB + (255,), width=int(10 * k)) for j in range(3)]
         else: d.line([(px, cy + 8 * k), (px + bar, cy + 8 * k)], fill=IV, width=int(6 * k)); [d.line([(q, cy - 14 * k), (q, cy + 11 * k)], fill=IV, width=int(6 * k)) for q in (px, px + bar)]
-        d.text((px + (270 * k if kind != "scale" else bar + 34 * k), cy - 68 * k), t, font=fr, fill=IV)
+        d.text((px + (270 * k if kind != "scale" else bar + 34 * k), cy - 79 * k), t, font=fr, fill=IV)
     im.alpha_composite(pn); print("key plate map px", [round(v / 2) for v in (x, y, x + w, y + h)])
 def name(t, size):
     """one quiet lettering: cream, a tight dark halo (the test's); returns (image, w, ascent box) with a pad"""
@@ -132,10 +133,12 @@ def main(m, C, md, out):
     im.save(f"{out}/sheet.jpg", quality=93); Image.new("RGBA", (4, 4), (0, 0, 0, 0)).save(f"{out}/pl_none.png"); dot().save(f"{out}/pl_dot.png"); P = []; gap = 14
     for p in C["places"]:
         x, y = [round(2 * v) for v in C["_xy"][p["key"]]]; mk = p.get("sym") == "dot"; e = dict(key=p["key"], x=x, y=y, sym="pl_dot.png" if mk else "pl_none.png", w=70 if mk else 4, ar=1, side="at", ldx=0, ldy=0)
+        if p.get("hidden"): e["hidden"] = 1          # the name exists but starts off (desk.js placeSprite): it comes only with D.place(key, {name: t})
         if p.get("name"):
             size = p.get("size", 150); lb, w, pad = name(p["name"], size); lb.save(f"{out}/lb_{p['key']}.png"); x0, y0, x1, y1 = half.get(p["key"], [0, 0, 0, 0]); s = p.get("side", "r"); mid = pad + size * .70; g = gap + (30 if mk else 0)
             # `lab` = where the name hangs, plate px from the place (fixed on the map: the edge of the painted town); the name itself keeps the view's size
             lab, ax, ay = dict(r=([x1, 0], pad - g, mid), l=([x0, 0], pad + w + g, mid), t=([(x0 + x1) / 2, y0], pad + w / 2, pad + size * 1.12), b=([(x0 + x1) / 2, y1], pad + w / 2, pad + size * .16), c=([0, 0], pad + w / 2, mid))[s]
             e.update(label=f"lb_{p['key']}.png", lw=lb.width, lh=lb.height, ax=round(ax, 1), ay=round(ay, 1), ldx=p.get("ldx", 0), ldy=p.get("ldy", 0), lab=[round(v) for v in lab])
         P.append(e)
+    for f in C.get("keep", []): shutil.copy(f"{K}/sheets_old/{m}/{f}", f"{out}/{f}")          # a drawn symbol a scene asks for by file name
     json.dump({"map": m, "places": P, "xy": md}, open(f"{out}/places.json", "w"), indent=1); print("2j sheet", out, "|", [p["name"] for p in C["places"] if p.get("name")])

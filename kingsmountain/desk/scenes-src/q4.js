@@ -15,7 +15,7 @@ D.night(0,true,3.2);
 D.cam(0,3.6,{x:1960,y:800,s:.34,tilt:23,rot:-1.4},"power2.inOut");
 D.pin(KM,"brass",{t:tHill,k:1.6,until:P("q-6","the army")-.35,id:"pin-ridge"});
 /* the ridge's name, above the night layer */
-(()=>{ const f=D.tag(KM,"KINGS MOUNTAIN",{t:tHill+2/30,dx:-690,dy:-96,size:50,rot:0,until:P("q-5","Ferguson was")-.6,id:"kings-mountain"}), e=f.c.cloneNode(true); SCR.insertBefore(e,SCR.firstChild); f.c.style.visibility="hidden"; e.style.left=e.style.top="0"; e.style.transform="none";
+(()=>{ const f=D.tag(KM,"KINGS MOUNTAIN",{t:tHill+2/30,dx:-690,dy:-96,size:50,rot:0,until:P("q-5","Ferguson was")-.6,id:"kings-mountain"}), e=f.c.cloneNode(true); SCR.insertBefore(e,SCR.firstChild); f.c.style.visibility="hidden"; window.LAND_EL["kings-mountain"]=e; e.style.left=e.style.top="0"; e.style.transform="none";
   D.always(()=>{ e.style.opacity=f.c.style.opacity; if(+e.style.opacity<=0) return; const b=f.c.getBoundingClientRect(); e.style.transform=`translate(${b.left.toFixed(1)}px,${b.top.toFixed(1)}px)`; }); })();
 D.cam(3.9,3.0,{x:1900,y:960,s:.5,tilt:18,rot:-1},"sine.inOut"); D.drift(6.9,6.2,{push:.06});
 D.slip(tUz,tJa-.35,"DR UZAL JOHNSON",{sub:"Loyalist surgeon",right:110,top:150,size:58});

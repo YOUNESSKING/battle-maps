@@ -1,6 +1,6 @@
 """Proof sheet of the assembled pilot. usage: python3 tools/pilot_sheet_km.py FILM.mp4 OUT.jpg   (tiles 640 x 360 with film time and frame; the last row = whole frames at phone size, 640 px)"""
 import cv2, numpy as np, sys
-T = [(0, "first frame"), (31, "1780 on its word"), (72, "THE CAROLINAS"), (260, "red boxes drop"), (325, "7 OCTOBER 1780"), (474, "pin + KINGS MOUNTAIN 15.8 s"), (526, "the dive leaves the desk"), (545, "mid-cloud"), (592, "bare ridge (flaw)"),
+T = [(0, "first frame"), (31, "1780 on its word"), (72, "THE CAROLINAS"), (260, "red boxes drop"), (325, "7 OCTOBER 1780"), (474, "pin + KINGS MOUNTAIN 15.8 s"), (526, "the dive leaves the desk"), (545, "mid-cloud"), (584, "the ring through the cloud"),
      (604, "landing"), (640, "cut to s2"), (893, "the ring closes"), (1072, "volley + smoke"), (1125, "bayonet charge"), (1425, "Ferguson banner"), (1690, "shot at Ferguson"), (1875, "white flags"), (2258, "Campbell banner"), (2325, "the rise"),
      (2341, "back on the desk"), (2390, "the diary, marked"), (2520, "prisoners march"), (2590, "600+ with the ring"), (2680, "130"), (2735, "WHERE DID THE REST GO?"), (2960, "Biggerstaff's"), (3170, "nine hanged, the reading")]
 PH = [31, 474, 893, 1425, 2258, 2390]

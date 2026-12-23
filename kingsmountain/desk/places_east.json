@@ -1,136 +1,76 @@
 {
- "_": "east sheet (1.04 px per km), chapters 6 and 7. Not printed because they did not exist or were barely founded in 1780: Knoxville, Nashville, Danville, Frankfort. The Cowpens and the Thames land in the film. Hillsborough left out (it would crowd Guilford Courthouse).",
+ "_": "east sheet, look 2j, chapters 6-7 (1780-1813). Printed: Charlotte, Yorktown, and for bearings Philadelphia, New York, Charleston. Guilford Courthouse on its word. Kings Mountain, the Cowpens, the Overhill towns, Franklin, Tennessee, Kentucky, the Thames = the film's own tags. No roads (none sourced at this scale), no borders (they changed between 1780 and 1813), rivers unnamed.",
+ "look": "2j",
  "plate": [
   "kingsmountain/assets/east_m.jpg"
  ],
+ "fs": 1.0,
+ "town_k": 0.8,
  "places": [
   {
    "key": "charlotte",
-   "sym": "town",
-   "w": 290,
    "name": "Charlotte",
-   "side": "at",
-   "size": 84,
-   "tracking": 0.09,
-   "sdx": 42,
-   "sdy": 6,
-   "ldx": 342,
-   "ldy": 221,
-   "lift": 1.22,
-   "was": "1780: a small town, seat of Mecklenburg County (courthouse at Trade and Tryon)",
-   "src": "Trade and Tryon crossing (research/GEO.json kmw/charlotte)"
-  },
-  {
-   "key": "guilford_courthouse",
-   "sym": "court",
-   "w": 240,
-   "name": "Guilford\nCourthouse",
-   "side": "at",
-   "size": 74,
-   "tracking": 0.09,
-   "ldx": 437,
-   "ldy": 21,
-   "lift": 1.22,
-   "was": "1781: a county courthouse hamlet in the woods; battle of 15 March 1781.",
-   "src": "hmdb.org m=218338 (36 7.875 N, 79 50.787 W); recreation.gov 36.13226,-79.84246 (research/GEO.json ea/guilford_courthouse)"
+   "side": "l",
+   "size": 165,
+   "was": "1780: small town, seat of Mecklenburg County"
   },
   {
    "key": "yorktown",
-   "sym": "town",
-   "w": 310,
    "name": "Yorktown",
-   "side": "at",
-   "size": 92,
-   "tracking": 0.09,
-   "ldx": -552,
-   "ldy": -104,
-   "lift": 1.22,
-   "was": "1781: tobacco port; Cornwallis surrendered 19 Oct 1781.",
-   "src": "hmdb.org m=11035 (Main St, 37 13.967 N, 76 30.321 W); recreation.gov battlefield 37.2195,-76.4983 (research/GEO.json ea/yorktown)"
-  },
-  {
-   "key": "jonesborough",
-   "sym": "town",
-   "w": 280,
-   "name": "Jonesborough",
-   "side": "at",
-   "size": 80,
-   "tracking": 0.09,
-   "ldx": -681,
-   "ldy": 87,
-   "lift": 1.22,
-   "was": "Laid out 1779, seat of Washington County NC; first capital of the State of Franklin (1784).",
-   "src": "USGS GNIS 1328594 (36.2942722,-82.4734787) (research/GEO.json ea/jonesborough)"
-  },
-  {
-   "key": "charleston",
-   "sym": "town",
-   "w": 340,
-   "name": "Charleston",
-   "side": "at",
-   "size": 92,
-   "tracking": 0.09,
-   "xy": [
-    1565.5,
-    1429.2
-   ],
-   "ll": [
-    32.776,
-    -79.931
-   ],
-   "ldx": 601,
-   "ldy": 86,
-   "lift": 1.22,
-   "was": "1780: Charles Town, the largest town of the South, British-held since 12 May 1780 (renamed Charleston 1783: the film uses Charleston)",
-   "src": "marion/kit/PLACES.md charleston; not in GEO.json"
+   "side": "r",
+   "size": 175,
+   "was": "1781: tobacco port; surrender of 19 Oct 1781"
   },
   {
    "key": "philadelphia",
-   "sym": "town",
-   "w": 340,
-   "name": "Philadelphia",
-   "side": "at",
-   "size": 90,
-   "tracking": 0.09,
    "xy": [
     2001.1,
     617.2
    ],
-   "ll": [
-    39.95,
-    -75.145
-   ],
-   "sdx": -14,
-   "sdy": 8,
-   "ldx": 709,
-   "ldy": 121,
-   "lift": 1.22,
-   "was": "1780: the largest city in the states, seat of Congress",
-   "src": "wayne/research/GEO.json east/philadelphia"
+   "name": "Philadelphia",
+   "side": "r",
+   "size": 160,
+   "was": "seat of Congress, 1780",
+   "ldy": 25
   },
   {
    "key": "new_york",
-   "sym": "town",
-   "w": 340,
-   "name": "New York",
-   "side": "at",
-   "size": 90,
-   "tracking": 0.09,
    "xy": [
     2104.4,
     526.8
    ],
-   "ll": [
-    40.7075,
-    -74.011
+   "name": "New York",
+   "side": "r",
+   "size": 160,
+   "was": "British headquarters, 1780",
+   "ldy": -30
+  },
+  {
+   "key": "charleston",
+   "xy": [
+    1565.5,
+    1429.2
    ],
-   "sdx": 6,
-   "sdy": -8,
-   "ldx": 568,
-   "ldy": 93,
-   "lift": 1.22,
-   "was": "1780: city, British headquarters (Clinton)",
-   "src": "wayne/research/GEO.json east/new_york"
+   "name": "Charleston",
+   "side": "l",
+   "size": 160,
+   "was": "Charles Town, British from 12 May 1780"
+  },
+  {
+   "key": "guilford_courthouse",
+   "name": "Guilford Courthouse",
+   "side": "r",
+   "size": 150,
+   "hidden": true,
+   "was": "1781: a court house hamlet in the woods; battle of 15 March 1781"
+  },
+  {
+   "key": "jonesborough",
+   "was": "county seat laid out 1779; never spoken, so painted without a name"
+  },
+  {
+   "key": "kings_mountain",
+   "was": "never spoken: key only"
   },
   {
    "key": "chesapeake_name",
@@ -138,20 +78,7 @@
     1960,
     860
    ],
-   "sym": "none",
-   "name": "Chesapeake Bay",
-   "side": "at",
-   "size": 66,
-   "tracking": 0.14,
-   "colour": [
-    206,
-    222,
-    222
-   ],
-   "ldx": 600,
-   "ldy": 40,
-   "was": "bay",
-   "src": "shape of the bake"
+   "was": "never spoken: key only"
   },
   {
    "key": "atlantic_name",
@@ -159,36 +86,7 @@
     2430,
     1095
    ],
-   "sym": "none",
-   "name": "ATLANTIC OCEAN",
-   "side": "at",
-   "size": 68,
-   "tracking": 0.18,
-   "colour": [
-    206,
-    222,
-    222
-   ],
-   "curve": [
-    [
-     -420,
-     66
-    ],
-    [
-     -140,
-     22
-    ],
-    [
-     140,
-     -24
-    ],
-    [
-     420,
-     -76
-    ]
-   ],
-   "was": "ocean",
-   "src": "shape of the bake"
+   "was": "never spoken: key only"
   },
   {
    "key": "lake_erie_name",
@@ -196,36 +94,7 @@
     1435,
     350
    ],
-   "sym": "none",
-   "name": "Lake Erie",
-   "side": "at",
-   "size": 52,
-   "tracking": 0.1,
-   "colour": [
-    206,
-    222,
-    222
-   ],
-   "curve": [
-    [
-     -200,
-     85
-    ],
-    [
-     -70,
-     38
-    ],
-    [
-     70,
-     -15
-    ],
-    [
-     200,
-     -75
-    ]
-   ],
-   "was": "lake",
-   "src": "shape of the bake"
+   "was": "never spoken: key only"
   },
   {
    "key": "lake_michigan_name",
@@ -233,36 +102,7 @@
     952,
     215
    ],
-   "sym": "none",
-   "name": "Lake Michigan",
-   "side": "at",
-   "size": 52,
-   "tracking": 0.1,
-   "colour": [
-    206,
-    222,
-    222
-   ],
-   "curve": [
-    [
-     -12,
-     240
-    ],
-    [
-     -5,
-     80
-    ],
-    [
-     5,
-     -80
-    ],
-    [
-     20,
-     -240
-    ]
-   ],
-   "was": "lake",
-   "src": "shape of the bake"
+   "was": "never spoken: key only"
   },
   {
    "key": "mississippi_name",
@@ -270,36 +110,7 @@
     590,
     1120
    ],
-   "sym": "none",
-   "name": "Mississippi R.",
-   "side": "at",
-   "size": 54,
-   "tracking": 0.14,
-   "colour": [
-    196,
-    216,
-    214
-   ],
-   "curve": [
-    [
-     -90,
-     300
-    ],
-    [
-     -50,
-     100
-    ],
-    [
-     10,
-     -100
-    ],
-    [
-     90,
-     -280
-    ]
-   ],
-   "was": "river",
-   "src": "shape of the bake"
+   "was": "never spoken: key only"
   },
   {
    "key": "river_ohio",
@@ -307,75 +118,46 @@
     879.0,
     857.0
    ],
-   "sym": "none",
-   "name": "Ohio",
-   "side": "at",
-   "size": 58,
-   "tracking": 0.2,
-   "colour": [
-    196,
-    216,
-    214
-   ],
-   "curve": [
-    [
-     -111.0,
-     93.7
-    ],
-    [
-     -101.0,
-     -64.5
-    ],
-    [
-     60.4,
-     -11.1
-    ],
-    [
-     127.3,
-     -46.4
-    ]
-   ],
-   "was": "river",
-   "src": "kit/data/river_lines.json ohio_e"
-  },
-  {
-   "key": "kings_mountain",
-   "sym": "battle",
-   "w": 230,
-   "name": "Kings Mountain",
-   "side": "at",
-   "size": 84,
-   "tracking": 0.09,
-   "ldx": -813,
-   "ldy": 115,
-   "lift": 1.22,
-   "was": "1780: a wooded ridge, no settlement; battle of 7 Oct 1780",
-   "src": "= km/ridge_centre (research/GEO.json kmw/kings_mountain)"
+   "was": "never spoken: key only"
   }
  ],
- "compass": {
-  "xy": [
-   2650,
-   1275
-  ],
-  "r": 88
+ "towns": {
+  "yorktown": {
+   "art": "yorktown"
+  },
+  "philadelphia": {
+   "art": "philadelphia"
+  },
+  "new_york": {
+   "art": "new_york"
+  },
+  "charleston": {
+   "art": "charleston"
+  },
+  "guilford_courthouse": {
+   "art": "guilford_courthouse"
+  },
+  "jonesborough": {
+   "art": "jonesborough"
+  },
+  "charlotte": {
+   "art": "charlotte",
+   "k": 0.75
+  }
  },
- "scale": {
+ "roads": [],
+ "keep": [
+  "pl_battle_l122.png"
+ ],
+ "key": {
+  "title": "EASTERN NORTH AMERICA",
   "xy": [
-   2290,
-   1582
+   1930,
+   1360
   ],
+  "k": 1.62,
+  "rows": [],
   "miles": 200,
-  "px_per_km": 1.04,
-  "font": 84,
-  "mid": false
- },
- "title": {
-  "text": "EASTERN NORTH AMERICA",
-  "xy": [
-   2495,
-   1450
-  ],
-  "size": 78
+  "px_per_km": 1.04
  }
 }

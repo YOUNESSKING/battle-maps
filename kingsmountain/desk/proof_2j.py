@@ -18,7 +18,7 @@ def view(d, box, W, only=None):
             b = Image.new("RGBA", im.size, (0, 0, 0, 0)); b.paste(i, (round(X), round(Y))); im.alpha_composite(b)
     return im.convert("RGB")
 if __name__ == "__main__":
-    W = 1500; H = 844; PRINTED = {"carolinas": ("sycamore_shoals", "gilbert_town", "charlotte", "bethabara", "hillsborough"), "kmwide": ("gilbert_town", "charlotte")}; rows = [("THE CAROLINAS SHEET, WHOLE", "carolinas", (0, 0, 2880)), ("THE CAROLINAS SHEET, CLOSER", "carolinas", (850, 500, 850)), ("THE BORDER SHEET (kmwide), WHOLE", "kmwide", (0, 0, 2880))]
+    W = 1500; H = 844; PRINTED = {"carolinas": ("sycamore_shoals", "gilbert_town", "charlotte", "bethabara", "hillsborough"), "kmwide": ("gilbert_town", "charlotte"), "east": ("charlotte", "yorktown", "philadelphia", "new_york", "charleston")}; rows = [("THE CAROLINAS SHEET, WHOLE", "carolinas", (0, 0, 2880)), ("THE CAROLINAS SHEET, CLOSER", "carolinas", (850, 500, 850)), ("THE BORDER SHEET (kmwide), WHOLE", "kmwide", (0, 0, 2880)), ("THE EASTERN SHEET, WHOLE", "east", (0, 0, 2880)), ("THE EASTERN SHEET, CLOSER", "east", (1180, 720, 1000))]
     st = [("ON THE DESK, HOME VIEW (film scene f1; names land on their words)", "0.5"), ("ON THE DESK, IN THE SCENE (f1 at “Charlotte”)", "46")] if D else []; S = Image.new("RGB", (2 * W + 60, (len(rows) + len(st)) * (H + 70) + 80), (22, 20, 18)); d = ImageDraw.Draw(S); [d.text((20 + i * (W + 20), 14), t, font=F(46), fill=(240, 230, 205)) for i, t in enumerate(("OLD", "NEW (look 2j)"))]; y = 80
     for t, m, b in rows:
         d.text((20, y + 6), t, font=F(36), fill=(214, 184, 120)); S.paste(view(f"{K}/sheets_old/{m}", b, W), (20, y + 54)); S.paste(view(f"{K}/sheets/{m}", b, W, PRINTED[m]), (W + 40, y + 54)); y += H + 70

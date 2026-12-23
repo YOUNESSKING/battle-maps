@@ -27,3 +27,10 @@ if __name__ == "__main__":
     town("cowpens", 8, 1, 13, [line(20, 200)])                                   # a cattle pasture: one herdsman's cabin
     town("quaker_meadows", 5, 2, 15, [line(-20, 160)])                           # the McDowell farm
     town("biggerstaffs", 14, 2, 15, [line(60, 240)])                             # a farm
+    # east sheet
+    town("philadelphia", 1682, 95, 58, [line(0, 180), line(90, 270)], lobes=False)      # the largest town of the thirteen states
+    town("new_york", 1664, 70, 52, [line(-60, 120), line(-20, 200)])                     # the town at the island's south end
+    town("charleston", 1670, 58, 48, [line(-45, 135), line(45, 225)])                    # Charles Town on its neck of land
+    town("yorktown", 1691, 22, 33, [line(-40, 140)])                                     # a small tobacco port: one main street above the river
+    town("guilford_courthouse", 1774, 4, 17, [line(-15, 165)])                           # a court house and a few houses in the woods
+    town("jonesborough", 1779, 7, 20, [line(-25, 155)])                                  # log houses along one street

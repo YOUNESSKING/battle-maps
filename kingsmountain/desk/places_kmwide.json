@@ -14,7 +14,8 @@
     571
    ],
    "name": "Gilbert Town",
-   "side": "l"
+   "side": "l",
+   "size": 170
   },
   {
    "key": "charlotte",
@@ -24,7 +25,8 @@
    ],
    "name": "Charlotte",
    "side": "t",
-   "ldx": -60
+   "ldx": -60,
+   "size": 185
   },
   {
    "key": "cowpens",
@@ -74,7 +76,30 @@
  },
  "roads": [
   {
-   "id": "king_mountain_gilbert_town"
+   "id": "king_mountain_gilbert_town",
+   "tail": [
+    [
+     1043.9,
+     795.7
+    ],
+    [
+     1013.6,
+     793.1
+    ],
+    [
+     989.0,
+     789.8
+    ],
+    [
+     987.4,
+     773.8
+    ],
+    [
+     997.2,
+     753.8
+    ]
+   ],
+   "why": "traced position (carolinas map px, tools/print_roads_km.py before the end correction): the road passes about 4 km south-west of Gilbert Town, inside the trace's own error; it is not led to the marker"
   },
   {
    "id": "salisbury_catawba_king_mountain"
@@ -127,10 +152,10 @@
  "key": {
   "title": "THE CAROLINA BORDER, 1780",
   "xy": [
-   70,
-   1352
+   60,
+   1258
   ],
-  "k": 1.2,
+  "k": 1.62,
   "rows": [
    [
     "road",

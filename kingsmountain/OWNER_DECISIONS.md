@@ -109,3 +109,11 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
     touched. Order: sheets -> one old/new proof sheet to the orchestrator -> ONE re-render of the desk scenes together with the V9
     opening. The desk renders on the old sheets were stopped, except the four scenes still missing (p1, p2, c1, c2), which are rendered
     once on the old sheets so that a first full cut exists for the critics to judge story, sync and sound while the sheets are rebuilt.
+21. **Home-map sheets rebuilt (2j)**, `build/sheets/sheets_2j_proof.jpg` (old beside new; shown to the owner by the orchestrator, who
+    said to go ahead): carolinas, kmwide and east. Settled before the re-render, as asked: (a) NAME SIZE measured on 1920 frames: closer
+    desk shots 49-57 px, the key plate's lines about 26 px at the home view; both read at 640 px wide. (b) NINETY SIX is drawn as a
+    village inside a stockade and WITHOUT the Star Fort: Cruger had the village stockaded by October 1780 (historical marker text; the
+    marker page itself could not be opened, a search extract only), the Star Fort was begun in December 1780 (National Park Service).
+    (c) The Cowpens has no printed road (no sourced trace); the riflemen's route is the film's own overlay. Roads follow the Mouzon 1775
+    traces (about 10 km accuracy): nothing is bent to a marker; on kmwide the Gilbert Town road stops just short of the town where its
+    trace ends. The east sheet prints five names, no roads and no borders. Every desk scene gets one adaptation pass (`DESK_2J_PASS.md`).
