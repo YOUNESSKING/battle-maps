@@ -1,5 +1,6 @@
 # Longstreet #22: "James Longstreet's Top 3 Legendary Tactical Moves"
 
+Fresh Gofile 2026-12-22: https://gofile.io/d/RQk0DpKl
 Finished 2026-12-02 (brief: `research/START_BATTLE_22_LONGSTREET.md`). Style W borrow look lock v2 (r22), voice A, 11:08 (10:52 narration +
 16 s clean end-screen tail), 1080p30, -14.1 LUFS. **v3 STAKES HOOK (2026-12-06, owner: the hook had no stakes; STYLE_LOCK 1a STAKES TEST): new hook-1 line "... had to beat one Union
 army before another joined it. So he split his army ..." (voice A, 0-10.98 s), McClellan's column drops in at 4.6 s, no SPLIT IN TWO stamp,
