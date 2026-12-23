@@ -1,0 +1,236 @@
+{
+ "prints": [
+  "print_carolinas_A.jpg",
+  "print_carolinas_B.jpg"
+ ],
+ "size": [
+  5400,
+  4050
+ ],
+ "window_map_px": {
+  "x": 560,
+  "y": 135,
+  "w": 1800,
+  "h": 1350
+ },
+ "formula": "print_x = (map_x - 560) * 3; print_y = (map_y - 135) * 3   (map px = the 2880 x 1620 `carolinas` map, kit/PLACES.md)",
+ "note": "print_px = the true spot of the place (not the middle of its name). printed = false: the place has no printed name (it lands on its spoken word); Biggerstaff's has a homestead mark. B: the live map ends at the neatline, 146 px inside the edge.",
+ "places": {
+  "kings_mountain": {
+   "name": "Kings Mountain",
+   "map_px": [
+    1210.8,
+    858.4
+   ],
+   "print_px": [
+    1952,
+    2170
+   ],
+   "printed": false
+  },
+  "gilbert_town": {
+   "name": "Gilbert Town",
+   "map_px": [
+    1006.9,
+    741.3
+   ],
+   "print_px": [
+    1341,
+    1819
+   ],
+   "printed": true
+  },
+  "biggerstaffs": {
+   "name": "Biggerstaff's",
+   "map_px": [
+    1048.9,
+    725.7
+   ],
+   "print_px": [
+    1467,
+    1772
+   ],
+   "printed": false
+  },
+  "charlotte": {
+   "name": "Charlotte",
+   "map_px": [
+    1406.9,
+    820.3
+   ],
+   "print_px": [
+    2541,
+    2056
+   ],
+   "printed": true
+  },
+  "cowpens": {
+   "name": "The Cowpens",
+   "map_px": [
+    1052.0,
+    860.4
+   ],
+   "print_px": [
+    1476,
+    2176
+   ],
+   "printed": true
+  },
+  "sycamore_shoals": {
+   "name": "Sycamore Shoals",
+   "map_px": [
+    894.5,
+    319.3
+   ],
+   "print_px": [
+    1003,
+    553
+   ],
+   "printed": true
+  },
+  "yellow_mountain_gap": {
+   "name": "Yellow Mountain Gap",
+   "map_px": [
+    966.3,
+    418.0
+   ],
+   "print_px": [
+    1219,
+    849
+   ],
+   "printed": true
+  },
+  "quaker_meadows": {
+   "name": "Quaker Meadows",
+   "map_px": [
+    1088.8,
+    584.6
+   ],
+   "print_px": [
+    1587,
+    1349
+   ],
+   "printed": true
+  },
+  "bethabara": {
+   "name": "Bethabara",
+   "map_px": [
+    1604.5,
+    404.6
+   ],
+   "print_px": [
+    3134,
+    809
+   ],
+   "printed": true
+  },
+  "salem": {
+   "name": "Salem",
+   "map_px": [
+    1626.1,
+    435.0
+   ],
+   "print_px": [
+    3198,
+    900
+   ],
+   "printed": true
+  },
+  "salisbury": {
+   "name": "Salisbury",
+   "map_px": [
+    1542.8,
+    623.5
+   ],
+   "print_px": [
+    2948,
+    1465
+   ],
+   "printed": true
+  },
+  "hillsborough": {
+   "name": "Hillsborough",
+   "map_px": [
+    2042.1,
+    432.2
+   ],
+   "print_px": [
+    4446,
+    892
+   ],
+   "printed": true
+  },
+  "camden": {
+   "name": "Camden",
+   "map_px": [
+    1494.2,
+    1260.3
+   ],
+   "print_px": [
+    2803,
+    3376
+   ],
+   "printed": true
+  },
+  "winnsboro": {
+   "name": "Winnsboro",
+   "map_px": [
+    1318.3,
+    1195.6
+   ],
+   "print_px": [
+    2275,
+    3182
+   ],
+   "printed": true
+  },
+  "ninety_six": {
+   "name": "Ninety Six",
+   "map_px": [
+    976.9,
+    1298.5
+   ],
+   "print_px": [
+    1251,
+    3491
+   ],
+   "printed": true
+  },
+  "waxhaws": {
+   "name": "The Waxhaws",
+   "map_px": [
+    1486.0,
+    1035.9
+   ],
+   "print_px": [
+    2778,
+    2703
+   ],
+   "printed": true
+  },
+  "cherokee_ford": {
+   "name": "Cherokee Ford",
+   "map_px": [
+    1146.4,
+    888.7
+   ],
+   "print_px": [
+    1759,
+    2261
+   ],
+   "printed": false
+  },
+  "jonesborough": {
+   "name": "Jonesborough",
+   "map_px": [
+    813.3,
+    341.4
+   ],
+   "print_px": [
+    760,
+    619
+   ],
+   "printed": true
+  }
+ }
+}
