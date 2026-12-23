@@ -1,0 +1,44 @@
+#!/bin/bash
+# V8 = V7 + the First Light kit's 3D shots (rendered in this container, OUTSIDE the repo: /home/user/kits/first-light/work_kingsmountain/out).
+#   0.00- 6.80 s  kit ORBIT title (shot1_orbit.mp4, rendered --dur 7.0): 1780 at 1.02 s, THE CAROLINAS 2.28 s, THE AMERICAN SOUTH 5.24 s
+#   6.60-10.70 s  our drawn desk with the unit boxes and the card AMERICANS WHO WOULD FIGHT FOR THE KING (renders_v5/v5_0-10.5.mp4, same film times)
+#  10.50-17.00 s  kit ATLAS = the real 3D desk with OUR sheet (shot2_atlas.mp4, 6.5 s): date card from its first frame, pin + thread touch at
+#                 15.80 s ("Kings Mountain"), raised name down 16.10 s
+#  16.80-19.30 s  the cloud dive: V1's frames 9.3-11.8 s (frames 279-353), its "1780" plate blurred out
+#  19.30-77.30 s  the battle (renders_v5/s1 from its frame 549 = film frame 579, then s2, s3, s4 on their V1 film frames), new look's slips over it
+#  77.30 s on     the rise and the desk parts exactly as V7 (assemble_v5_km.sh)
+# Every join is a 6-frame dissolve; each clip keeps its own film time, so the landings stay on their words.
+# usage: bash tools/assemble_v8_km.sh -> build/KingsMountain_V8_kit.mp4 (+ qa_gates). PRIVATE kit renders: never commit the result.
+set -e; cd /home/user/battle-maps/kingsmountain_test
+KW=/home/user/kits/first-light/work_kingsmountain/out; A=renders_v5/v5_0-10.5.mp4; C=renders_v5/v5_77-121.5.mp4; V=build/KingsMountain_V1_ours.mp4; R=renders_v5
+N="fps=30,format=yuv420p,settb=AVTB,setsar=1"
+ffmpeg -v error -y -i $V -i $R/s1.mp4 -i $R/s2.mp4 -i $R/s3.mp4 -i $R/s4.mp4 -filter_complex "
+[0:v]trim=start_frame=279:end_frame=354,setpts=PTS-STARTPTS,delogo=x=50:y=55:w=330:h=112,$N[d];
+[1:v]trim=start_frame=549:end_frame=599,setpts=PTS-STARTPTS,$N[s1];
+[2:v]trim=end_frame=737,setpts=PTS-STARTPTS,$N[s2];
+[3:v]trim=end_frame=445,setpts=PTS-STARTPTS,$N[s3];
+[4:v]trim=end_frame=517,setpts=PTS-STARTPTS,$N[s4];
+[d][s1][s2][s3][s4]concat=n=5:v=1:a=0[b]" -map "[b]" -c:v libx264 -preset medium -crf 13 -pix_fmt yuv420p -r 30 -an build/v8_battle.mp4
+echo "battle frames (want 1824): $(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 build/v8_battle.mp4)"
+L="-loop 1 -framerate 30 -t 121.5"; G=build/v5furn
+ffmpeg -v error -y -i $KW/shot1_orbit.mp4 -i $A -i $KW/shot2_atlas.mp4 -i build/v8_battle.mp4 -i $C -i $V $L -i $G/d7oct.png $L -i $G/time3.png $L -i $G/key2.png $L -i $G/key2.png -filter_complex "
+[0:v]trim=0:6.8,setpts=PTS-STARTPTS,$N[o];
+[1:v]trim=6.6:10.7,setpts=PTS-STARTPTS,$N[a];
+[2:v]trim=0:6.5,setpts=PTS-STARTPTS,$N[t];
+[3:v]trim=0:60.7,setpts=PTS-STARTPTS,$N[v];
+[5:v]trim=9.7:11.7,setpts=PTS-STARTPTS,reverse,setpts=PTS/3,scale=2400:1350:flags=lanczos,crop=1920:1080:480:270,$N[r];
+[4:v]trim=start=0.63333,setpts=PTS-STARTPTS,$N[c];
+[o][a]xfade=transition=fade:duration=0.2:offset=6.6[x0];
+[x0][t]xfade=transition=fade:duration=0.2:offset=10.5[x1];
+[x1][v]xfade=transition=fade:duration=0.2:offset=16.8[x2];
+[x2][r]xfade=transition=fade:duration=0.2:offset=77.3[x3];
+[x3][c]xfade=transition=fade:duration=0.33333:offset=77.63333[x4];
+[6:v]format=rgba,fade=in:st=19.25:d=0.15:alpha=1,fade=out:st=77.3:d=0.12:alpha=1[o2];
+[7:v]format=rgba,fade=in:st=29.2:d=0.15:alpha=1,fade=out:st=60.0:d=0.3:alpha=1[o3];
+[8:v]format=rgba,fade=in:st=23.78:d=0.15:alpha=1,fade=out:st=45.3:d=0.2:alpha=1[o4];
+[9:v]format=rgba,fade=in:st=60.3:d=0.2:alpha=1,fade=out:st=74.7:d=0.2:alpha=1[o5];
+[x4][o2]overlay[y2];[y2][o3]overlay[y3];[y3][o4]overlay[y4];[y4][o5]overlay=shortest=1,format=yuv420p[x5]" -map "[x5]" -c:v libx264 -preset medium -crf 15 -pix_fmt yuv420p -r 30 -an build/v8_video.mp4
+python3 tools/mix_v8_km.py
+ffmpeg -v error -y -i build/v8_video.mp4 -i build/v8_audio.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart build/KingsMountain_V8_kit.mp4
+ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames,duration -of csv=p=0 build/KingsMountain_V8_kit.mp4
+python3 ../tools/doc_kit/qa_gates.py build/KingsMountain_V8_kit.mp4 | tail -4
