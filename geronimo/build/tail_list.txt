@@ -1,0 +1,2 @@
+file '/home/user/battle-maps/geronimo/build/video_only_1080p.mp4'
+file '/home/user/battle-maps/geronimo/build/tail.mp4'

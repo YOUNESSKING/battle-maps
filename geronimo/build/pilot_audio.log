@@ -1,0 +1,24 @@
+cannon impact -29.4 dB, raw volley -23.3 dB -> musket stem gain -2.1 dB
+SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHAKE, levels and music (see STYLE_LOCK.md)
+/home/user/battle-maps/geronimo/tools/make_film_audio.py:112: RuntimeWarning: invalid value encountered in sqrt
+  w = int(0.05 * SR); env = np.sqrt(np.convolve((vo ** 2).mean(1), np.ones(w) / w, "same")); env = (env > 0.01).astype(np.float32)
+  stems (100 ms max RMS, pre-mix): voice -17.6 dB | cannon -120.0 dB | muskets -120.0 dB
+  stems (100 ms max RMS): voice -17.6 | cannon -120.0 | muskets -120.0 dB
+c1                  0.00-  21.46  kit cues   1  musket shots   0 in 0 ripples
+SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHAKE, levels and music (see STYLE_LOCK.md)
+/home/user/battle-maps/geronimo/tools/make_film_audio.py:112: RuntimeWarning: invalid value encountered in sqrt
+  w = int(0.05 * SR); env = np.sqrt(np.convolve((vo ** 2).mean(1), np.ones(w) / w, "same")); env = (env > 0.01).astype(np.float32)
+  stems (100 ms max RMS, pre-mix): voice -15.8 dB | cannon -120.0 dB | muskets -27.0 dB
+  stems (100 ms max RMS): voice -15.8 | cannon -120.0 | muskets -16.8 dB
+  3D-film sound: ambience cand5 distant-warfare   -27 dB at 30.06 (film s)
+c2                 18.46-  53.79  kit cues   1  musket shots  18 in 1 ripples
+SOUND LOCK OK: locked artillery / ship-gun / bomb / aircraft sounds, bombing SHAKE, levels and music (see STYLE_LOCK.md)
+/home/user/battle-maps/geronimo/tools/make_film_audio.py:112: RuntimeWarning: invalid value encountered in sqrt
+  w = int(0.05 * SR); env = np.sqrt(np.convolve((vo ** 2).mean(1), np.ones(w) / w, "same")); env = (env > 0.01).astype(np.float32)
+  stems (100 ms max RMS, pre-mix): voice -15.4 dB | cannon -120.0 dB | muskets -120.0 dB
+  stems (100 ms max RMS): voice -15.4 | cannon -120.0 | muskets -120.0 dB
+c3                 50.79-  74.08  kit cues   3  musket shots   0 in 0 ripples
+  loudness pass: gain +9.80 dB -> -14.60 LUFS
+  loudness pass: gain +10.40 dB -> -14.20 LUFS
+  loudness pass: gain +10.60 dB -> -14.00 LUFS
+wrote build/pilot_audio.wav 71.08 s
