@@ -86,3 +86,9 @@ What was built (my choices, the owner has not yet seen them):
 - Unit boxes on the overview are drawn in the kit's look and the date plate copies the Style W plate, so both halves read as one film.
 - `kmwide` does not reach Hillsborough: the thread runs off the map to the north-east and no place name is shown there (it is not spoken either).
 - Proof sheet first: `build/sheets/v5_proof.jpg`.
+
+## 22. V5 addition (owner, 2026-12-23, relayed by the parent session): "and keep the elements of the new look."
+
+So only the map ARTWORK changes; V3's look stays. Rebuilt the home view: our painted `kmwide` map lies on the desk as the sheet (paper margin, desk, lamp light, shadow, vignette, grain), V3's wooden blocks, pins, red thread, date slip, paper slips, raised lettering and diary readings on top. The rise from the battle lands on the same desk view. Second proof sheet: `build/sheets/v5_proof2.jpg`.
+- V3 itself had no magnifier, pencil or other desk props (the desk, the lamp light, the sheet, pins, thread, blocks and paper only), so none were added: nothing invented beyond the look the owner saw.
+- Battle furniture, the owner's pick (stills 4A / 4B on the sheet): A = the Style W pocket-watch plaque + THE ARMIES key (what the locked look carries), B = the new look's date slip + side key over the same Style W scene. The test film is built with A, because V1's battle scenes are already rendered and pass the look lock with it; B needs the four battle scenes rendered again with their furniture hidden (my judgment: B reads more as one film; A keeps the locked look untouched).

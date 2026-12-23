@@ -6,35 +6,23 @@
 <script src="assets/gsap.min.js"></script>
 <style>
 __V3CSS__
-/* ---- V5: our painted overview map is the sheet; no desk, no lamp ---- */
-html,body,#root{background:#2c3216}
-#persp{perspective:3000px;perspective-origin:50% 46%}
-#under{position:absolute;left:-9000px;top:-9000px;width:24000px;height:22000px;background:#39401d}
-#sheet{width:5760px;height:3240px;box-shadow:none}
+/* ---- V5: V3's desk staging, with OUR painted overview map (kmwide) lying on the desk as the sheet ---- */
+#desk{left:-30000px;top:-30000px;width:66000px;height:64000px;background:repeating-linear-gradient(91deg,rgba(255,220,170,.035) 0 3px,rgba(0,0,0,.05) 3px 9px,rgba(255,220,170,.02) 9px 17px,rgba(0,0,0,.04) 17px 31px),repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 1180px,rgba(0,0,0,.35) 1180px 1186px),linear-gradient(180deg,#3a2415,#2a180d)}
+#sheet{left:-70px;top:-70px;width:5760px;height:3240px;border:70px solid #e9dfc6;box-shadow:0 60px 160px 40px rgba(0,0,0,.75),0 0 0 6px rgba(60,40,20,.25),inset 0 0 0 3px rgba(60,40,20,.5)}
 #ov{width:5760px;height:3240px}
-#vig{background:radial-gradient(ellipse 82% 80% at 50% 48%,rgba(0,0,0,0) 46%,rgba(6,8,2,.34) 76%,rgba(4,5,0,.72) 100%)}
-#grain{opacity:.06}
 .fx{position:absolute;left:0;top:0;width:0;height:0}
-/* unit boxes in the kit's look (blue / red box, white cross, white edge) */
-.ub{position:absolute;width:54px;height:38px;margin:-19px 0 0 -27px;border:3px solid #f4f1e8;box-sizing:border-box;box-shadow:0 0 0 1.5px rgba(20,20,20,.75),3px 5px 7px rgba(0,0,0,.5);opacity:0}
-.ub.b{background:linear-gradient(to top right,rgba(0,0,0,0) 46.5%,#f4f1e8 46.5%,#f4f1e8 53.5%,rgba(0,0,0,0) 53.5%),linear-gradient(to top left,rgba(0,0,0,0) 46.5%,#f4f1e8 46.5%,#f4f1e8 53.5%,rgba(0,0,0,0) 53.5%),#2a55c8}
-.ub.r{background:linear-gradient(to top right,rgba(0,0,0,0) 46.5%,#f4f1e8 46.5%,#f4f1e8 53.5%,rgba(0,0,0,0) 53.5%),linear-gradient(to top left,rgba(0,0,0,0) 46.5%,#f4f1e8 46.5%,#f4f1e8 53.5%,rgba(0,0,0,0) 53.5%),#cf2233}
+.fx .blk{opacity:0}
 .carve{font-size:44px;letter-spacing:7px}
-/* the date plaque: the same plate as the Style W scenes (cream plate, small year over the day) */
-.dslip{left:60px;top:66px;min-width:250px;padding:12px 26px 12px 22px;text-align:left;border:2px solid #b6a377;border-left:2px solid #b6a377;border-radius:4px;background:linear-gradient(178deg,#f4ecd6,#e3d6b4);box-shadow:0 6px 14px rgba(0,0,0,.55),inset 0 0 0 3px rgba(255,255,255,.25);font:600 40px/1 "Garamond",serif;letter-spacing:1px;color:#2b2218}
-.dslip small{display:block;font:600 19px/1 "Garamond",serif;letter-spacing:6px;color:#6f6249;margin-bottom:7px;border-bottom:1px solid rgba(110,95,60,.45);padding-bottom:5px}
-#t1780{top:230px}
-#tcar{top:670px}
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="__DUR__" data-width="1920" data-height="1080">
   <div id="persp"><div id="tilt"><div id="world">
-    <div id="under"></div>
+    <div id="desk"></div>
     <img id="sheet" src="assets/kmwide_m.jpg" alt="">
     <div id="ov"></div>
   </div></div></div>
-  <div id="night"></div><div id="torch"></div><div id="vig"></div>
+  <div id="lamp"></div><div id="night"></div><div id="torch"></div><div id="vig"></div>
   <div id="t1780" class="scr raised">1780</div>
   <div id="tcar" class="scr raised">THE CAROLINAS</div>
   <div id="l_south" class="scr line raised" style="top:800px">THE AMERICAN SOUTH</div>
@@ -69,8 +57,8 @@ window.LAND=[]; window.SHOTS=[]; window.PAPER=[];
 const land=(id,t,what)=>{ window.LAND.push({id,t:+t.toFixed(3),frame:Math.round(t*30),what}); return t; };
 
 /* ---------- camera (px of the 5760 x 3240 overview plate = 2 x the kmwide map px of kit/PLACES.md) ---------- */
-const HOME={x:2960,y:1560,s:0.405,tilt:7,rot:0};
-const cam={x:3100,y:1800,s:0.50,tilt:10,rot:-1};
+const HOME={x:2880,y:1700,s:0.285,tilt:25,rot:-2};            // the whole sheet lying on the desk
+const cam={x:2880,y:1720,s:0.27,tilt:27,rot:-2.5};
 const world=$("#world"), tilt=$("#tilt"), FX=[];
 function applyCam(){ world.style.transform=`translate(${960-cam.x*cam.s}px,${540-cam.y*cam.s}px) scale(${cam.s})`; tilt.style.transform=`rotateX(${cam.tilt}deg) rotateZ(${cam.rot}deg)`;
   for(const f of FX) f.el.style.transform=`translate(${f.p.x}px,${f.p.y}px) scale(${f.k/cam.s})`; }
@@ -81,7 +69,7 @@ const KM=[3574,2080], BIG=[2280,1018], GILB=[1942,1142], COW=[2304,2096];
 /* ---------- helpers ---------- */
 function el(tag,cls,parent,html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html) e.innerHTML=html; (parent||ov).appendChild(e); return e; }
 function fx(x,y,k){ const w=el("div","fx"); const f={el:w,p:{x,y},k:k||1}; FX.push(f); return f; }          // a map-space anchor that keeps its screen size
-function unit(side,x,y){ const f=fx(x,y); f.b=el("div","ub "+side,f.el); return f; }
+function unit(side,x,y){ const f=fx(x,y,1.25); f.b=el("div","blk "+side,f.el,"<i></i>"); return f; }   // V3's wooden blocks, constant screen size
 function drop(u,t){ tl.fromTo(u.b,{opacity:0,scale:1.9,y:-26},{opacity:1,scale:1,y:0,duration:0.26,ease:"power3.in"},t-0.26); }
 function pin(x,y,cls,k){ const f=fx(x,y,k||1.5); const e=el("div","pin "+(cls||""),f.el); e.innerHTML='<div class="sh"></div><div class="nd"></div><div class="hd"></div>'; gsap.set(e,{opacity:0}); f.pin=e; return f; }
 function pinLand(f,t){ const e=f.pin, nd=e.querySelector(".nd"), hd=e.querySelector(".hd"), sh=e.querySelector(".sh");
@@ -92,7 +80,7 @@ function tag(x,y,txt,dx,dy,rot){ const f=fx(x,y); const c=el("div","carve",f.el,
 function show(sel,t,o){ window.PAPER.push(+t.toFixed(3)); o=o||{}; tl.fromTo(sel,{opacity:0,y:o.y==null?26:o.y,scale:o.s||1.04},{opacity:1,y:0,scale:1,duration:Math.min(o.d||0.3,0.14),ease:"power3.out"},t-Math.min(o.d||0.3,0.14)); }
 function hide(sel,t,d){ tl.to(sel,{opacity:0,duration:d||0.3,ease:"power1.in"},t); }
 function slam(sel,t,d){ window.PAPER.push(+t.toFixed(3)); d=Math.min(d||0.32,0.2); tl.fromTo(sel,{opacity:0,scale:1.28,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:d,ease:"power4.in"},t-d); }
-let dateCur=null; function dateTo(t,day,quick){ const d=el("div","slip dslip",$("#root"),(day?"<small>1780</small>"+day:"1780")); $("#root").insertBefore(d,$("#n65"));
+let dateCur=null; function dateTo(t,day,quick){ const d=el("div","slip dslip",$("#root"),day||"1780"); $("#root").insertBefore(d,$("#n65"));
   if(dateCur) tl.to(dateCur,{rotationX:88,opacity:0,duration:0.14,ease:"power2.in"},t-0.30);
   if(quick) tl.set(d,{opacity:1},t); else tl.fromTo(d,{rotationX:-88,opacity:0},{rotationX:0,opacity:1,duration:0.16,ease:"back.out(2)"},t-0.16); dateCur=d; return d; }
 function bez(p0,p1,p2,p3,u){ u=Math.max(0,Math.min(1,u)); const a=1-u; return [a*a*a*p0[0]+3*a*a*u*p1[0]+3*a*u*u*p2[0]+u*u*u*p3[0], a*a*a*p0[1]+3*a*a*u*p1[1]+3*a*u*u*p2[1]+u*u*u*p3[1]]; }
@@ -103,7 +91,7 @@ function bez(p0,p1,p2,p3,u){ u=Math.max(0,Math.min(1,u)); const a=1-u; return [a
 const uKM=unit("r",KM[0],KM[1]); gsap.set(uKM.b,{opacity:1});                      // the Loyalist force on the ridge
 const uW=unit("b",COW[0]-520,COW[1]-150); gsap.set(uW.b,{opacity:1});              // the riflemen riding in from the west
 tl.to(uW.p,{x:COW[0]+250,y:COW[1]+10,duration:9.6,ease:"none"},0);
-camTo(0,8.4,{x:HOME.x+60,y:HOME.y+140,s:0.44,tilt:7,rot:0},"sine.inOut");
+camTo(0,8.4,{x:HOME.x+120,y:HOME.y+60,s:0.33,tilt:22,rot:-1},"sine.inOut");
 slam("#t1780", land("year-1780",P("k-1|In seventeen eighty"),"the raised year 1780 has landed"), 0.5);
 slam("#tcar",  land("the-carolinas",P("k-1|in the Carolinas"),"THE CAROLINAS has landed under the year"), 0.4);
 tl.to(["#t1780","#tcar"],{y:-120,scale:0.86,opacity:0,duration:0.7,ease:"power2.in"},P("k-1|Britain was close")+0.9);
@@ -111,10 +99,10 @@ dateTo(P("k-1|Britain was close")+1.7,"");
 show("#l_south", land("the-american-south",WD("k-1","American",1)-0.10,"line THE AMERICAN SOUTH"),{d:0.3}); hide("#l_south",P("k-1|and the plan rested")-0.25,0.25);
 show("#l_king", land("for-the-king",P("k-1|and the plan rested"),"line AMERICANS WHO WOULD FIGHT FOR THE KING"),{d:0.3}); hide("#l_king",T_DIVE-0.35,0.25);
 // more red boxes set down across the upcountry on "Americans who would fight for the King"
-const scat=[[2700,2450],[3050,1500],[4150,2300],[3900,1250]].map(p=>unit("r",p[0],p[1]));
+const scat=[[2700,2550],[3050,1400],[4350,2400],[4000,1150],[1500,2500]].map(p=>unit("r",p[0],p[1]));
 scat.forEach((u,i)=>drop(u,WD("k-1","Americans",1)+0.16*i));
 // the push towards the ridge that hands over to the cloud dive (V1's film from T_DIVE)
-camTo(8.4,T_DIVE+0.6-8.4,{x:KM[0],y:KM[1],s:2.6,tilt:16},"power3.in");
+camTo(8.4,T_DIVE+0.6-8.4,{x:KM[0],y:KM[1],s:2.6,tilt:10,rot:0},"power3.in"); tl.to("#lamp",{opacity:0,duration:0.5},T_DIVE);
 tl.to(".dslip",{opacity:0,duration:0.2},T_DIVE-0.3);
 
 /* =====================================================================================
@@ -126,9 +114,9 @@ function docIn(id,t){ window.PAPER.push(+t.toFixed(3)); tl.fromTo("#"+id,{opacit
 function mark(hid,t,d){ tl.to("#"+hid,{scaleX:1,duration:d||0.55,ease:"power1.inOut"},t); }
 docSet("d510",300,1150); docSet("d511",330,700); docSet("d340",330,960);
 const t5=P("k-5|In sixty-five minutes");
-tl.set(cam,{x:KM[0],y:KM[1],s:2.3,tilt:14,rot:0},T_RISE-0.4); tl.set([uW.b,...scat.map(u=>u.b)],{opacity:0},T_RISE-0.4);
-camTo(T_RISE-0.35,2.3,{x:KM[0]-560,y:KM[1]-200,s:0.66,tilt:7},"power3.out");
-dateTo(T_RISE-0.3,"7 October",true);
+tl.set(cam,{x:KM[0],y:KM[1],s:2.3,tilt:10,rot:0},T_RISE-0.4); tl.set("#lamp",{opacity:1},T_RISE-0.4); tl.set([uW.b,...scat.map(u=>u.b)],{opacity:0},T_RISE-0.4);
+camTo(T_RISE-0.35,2.2,{x:HOME.x-250,y:HOME.y,s:0.33,tilt:23,rot:-1.5},"power3.out");
+dateTo(T_RISE-0.3,"7 OCTOBER 1780",true);
 slam("#n65", land("65-minutes",t5+0.5,"the number 65 is readable (after the rise; the word 'sixty-five' is being spoken)"),0.3);
 docIn("d510",t5+0.85); mark("h65",land("mark-hour-and-five",t5+1.0,"marker starts on the diary line 'The action continued an hour and five minutes' (done +0.55 s)")); hide("#n65",P("k-5|More than six hundred")-0.35,0.25);
 // the prisoners' march: a red thread leaves the ridge, the column walks along it (escort blue, prisoners red)
@@ -136,7 +124,7 @@ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setA
 function thread(d,w){ const sh=document.createElementNS(svg.namespaceURI,"path"), p=document.createElementNS(svg.namespaceURI,"path");
   for(const [e,st,sw,o] of [[sh,"rgba(10,8,0,.38)",w+2,3],[p,"#c41f25",w,0]]){ e.setAttribute("d",d); e.setAttribute("fill","none"); e.setAttribute("stroke",st); e.setAttribute("stroke-width",sw); e.setAttribute("stroke-linecap","round"); e.setAttribute("pathLength","100"); e.style.strokeDasharray="100 120"; e.style.strokeDashoffset="110"; if(o) e.setAttribute("transform",`translate(${o},${o+4})`); svg.appendChild(e); }
   return [sh,p]; }
-const B1=[KM,[KM[0]-520,KM[1]-120],[GILB[0]+560,GILB[1]+420],BIG], B2=[BIG,[BIG[0]+520,BIG[1]-520],[3500,620],[4560,-140]];
+const B1=[KM,[KM[0]-520,KM[1]-120],[GILB[0]+560,GILB[1]+420],BIG], B2=[BIG,[BIG[0]+520,BIG[1]-520],[3400,560],[4300,0]];
 const th1=thread(`M${B1[0]} C${B1[1]} ${B1[2]} ${B1[3]}`,7), th2=thread(`M${B2[0]} C${B2[1]} ${B2[2]} ${B2[3]}`,7);
 tl.to("#d510pg",{y:-2420*DS,duration:0.7,ease:"power2.inOut"},P("k-5|More than six hundred")-0.75);
 const tM=P("k-5|More than six hundred"), tSix=land("600-prisoners",WD("k-5","six",1),"the number 600+ is readable (count-up finished)");
@@ -148,14 +136,14 @@ tl.to(uKM.b,{opacity:0,duration:0.3},tM+0.2);
 col.forEach((u,i)=>tl.to(u.b,{opacity:1,duration:0.2},tM+0.25+0.28*i));
 tl.to(th1,{strokeDashoffset:0,duration:3.6,ease:"power1.inOut",autoRound:false},tM+0.3);
 tl.to(mar,{u:1+GAP*6,duration:5.6,ease:"power1.inOut",onUpdate:colUpd},land("column-leaves",tM+0.3,"the prisoner column starts off the ridge (red between blue)"));
-camTo(tM+0.6,4.6,{x:(KM[0]+BIG[0])/2-520,y:(KM[1]+BIG[1])/2+60,s:0.62,tilt:8},"sine.inOut");
+camTo(tM+0.5,4.6,{x:(KM[0]+BIG[0])/2-520,y:(KM[1]+BIG[1])/2+60,s:0.62,tilt:11,rot:0},"sine.inOut");
 tl.to("#ringp",{strokeDashoffset:0,duration:0.5,ease:"power2.out"},land("hold-that-number",P("k-5|Hold on"),"the red ring is drawn round 600+ (finished +0.5 s)"));
 // two months later: the thread runs on north-east and off the map; the column thins to one red box
 const tTw=P("k-5|Two months later");
-dateTo(land("date-december",tTw,"date plate reads DECEMBER"),"December");
+dateTo(land("date-december",tTw,"date slip reads DECEMBER 1780"),"DECEMBER 1780");
 tl.to(th2,{strokeDashoffset:0,duration:3.2,ease:"power2.inOut",autoRound:false},tTw-0.3);
 tl.to(mar,{v:0.62,duration:4.4,ease:"power1.inOut",onUpdate:colUpd},tTw-0.2);
-camTo(tTw-0.4,3.4,{x:HOME.x,y:HOME.y-120,s:HOME.s,tilt:8,rot:0},"power2.inOut");
+camTo(tTw-0.4,3.4,{x:HOME.x-200,y:HOME.y-80,s:0.31,tilt:24,rot:-1.5},"power2.inOut");
 const t130=land("130-left",WD("k-5","hundred",2),"the number 130 is readable; one red box is left in the column");
 [1,3,5,2].forEach((i,k)=>tl.to(col[i].b,{opacity:0,scale:.6,duration:0.3,ease:"power1.in"},P("k-5|the American army")+0.1+0.5*k));
 slam("#n130",t130,0.3);
@@ -167,10 +155,10 @@ hide(["#n600","#n130","#l_rest"],P("k-6|One week after")-0.45,0.3);
    ===================================================================================== */
 const t6=P("k-6|One week after");
 col.forEach(u=>tl.to(u.b,{opacity:0,duration:0.3},t6-0.5)); tl.to(th2,{opacity:0,duration:0.4},t6-0.5);
-dateTo(land("date-14-october",t6,"date plate reads 14 OCTOBER"),"14 October");
+dateTo(land("date-14-october",t6,"date slip reads 14 OCTOBER 1780"),"14 OCTOBER 1780");
 const tBg=land("pin-biggerstaffs",WD("k-6","Biggerstaff's",1)-2*F,"the pin touches the map at Biggerstaff's");
 camTo(t6-0.4,tBg-0.2-(t6-0.4),{x:BIG[0]+300,y:BIG[1]+10,s:1.05,tilt:6,rot:0},"power2.inOut");
-tl.to("#night",{opacity:.88,duration:2.6,ease:"sine.inOut"},t6-0.2);
+tl.to("#night",{opacity:.88,duration:2.6,ease:"sine.inOut"},t6-0.2).to("#lamp",{opacity:.25,duration:2.6},t6-0.2);
 const pB=pin(BIG[0],BIG[1],"red",1.3); pinLand(pB,tBg);
 const cB=tag(BIG[0],BIG[1],"BIGGERSTAFF’S",40,-150,1.2);
 tl.fromTo(cB.c,{opacity:0},{opacity:1,duration:0.2},land("label-biggerstaffs",WD("k-6","Biggerstaff's",1)+2*F,"lettering BIGGERSTAFF'S readable")-0.2);
@@ -200,15 +188,15 @@ camTo(tBg,12,{s:1.2},"none");
    ===================================================================================== */
 const t7=P("k-7|Everyone remembers");
 hide(["#tally",cB.c,"#d340"],t7-0.5,0.35); tl.to(torch,{opacity:0,duration:1.0},t7-0.6); camp.forEach(u=>tl.to(u.b,{opacity:0,duration:0.5},t7-0.5)); tl.to(pB.pin,{opacity:0,duration:0.5},t7-0.5);
-tl.to("#night",{opacity:.0,duration:2.4,ease:"sine.inOut"},t7-0.4); tl.to(th1,{opacity:0,duration:0.6},t7-0.4);
-camTo(t7-0.5,4.6,{x:HOME.x+460,y:HOME.y+120,s:0.47,tilt:9,rot:-0.6},"power2.inOut");
-const pKM=pin(KM[0],KM[1],"",1.6), cKM=tag(KM[0],KM[1],"KINGS MOUNTAIN",50,-190,-1.5); gsap.set(cKM.c,{fontSize:64,letterSpacing:10});
+tl.to("#night",{opacity:.0,duration:2.4,ease:"sine.inOut"},t7-0.4).to("#lamp",{opacity:1,duration:2.4},t7-0.4); tl.to(th1,{opacity:0,duration:0.6},t7-0.4);
+camTo(t7-0.5,4.6,{x:HOME.x+1150,y:HOME.y-150,s:0.40,tilt:20,rot:-1},"power2.inOut");
+const pKM=pin(KM[0],KM[1],"",1.6), cKM=tag(KM[0],KM[1],"KINGS MOUNTAIN",50,-130,-1.5); gsap.set(cKM.c,{fontSize:64,letterSpacing:10});
 const tK=land("pin-kings-mountain",WD("k-7","Kings",1)-2*F,"the brass pin touches the map at Kings Mountain");
 pinLand(pKM,tK); tl.fromTo(cKM.c,{opacity:0},{opacity:1,duration:0.2},land("label-kings-mountain",WD("k-7","Kings",1)+2*F,"lettering KINGS MOUNTAIN readable")-0.2);
 tl.to(".dslip",{autoAlpha:0,duration:0.3},t7+0.2);
 show("#endl", land("what-happened-next",WD("k-7","what",1),"line WHAT HAPPENED NEXT"),{d:0.3});
 show("#endl2", land("to-both-armies",P("k-7|to both armies"),"line TO BOTH ARMIES"),{d:0.3});
-camTo(t7+4.1,9.4,{x:HOME.x+200,y:HOME.y,s:HOME.s,tilt:12,rot:-1.5},"sine.inOut");
+camTo(t7+4.1,9.4,{x:HOME.x,y:HOME.y+80,s:0.26,tilt:27,rot:-2.5},"sine.inOut");
 hide(["#endl","#endl2",cKM.c],P("k-7|And it begins")-0.2,0.4); tl.to(pKM.pin,{opacity:0,duration:0.4},P("k-7|And it begins")-0.2);
 const tCh=land("chapter-fire-and-sword",P("k-7|fire and sword"),"chapter title FIRE AND SWORD has landed");
 tl.to("#dark",{opacity:.86,duration:2.3,ease:"sine.inOut"},P("k-7|And it begins")+0.1);
