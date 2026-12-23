@@ -16,6 +16,7 @@ What a new film changes in its copy of the spec:
 - `root`, `kit_work` (or env `KIT_WORK`), `film`, `word_times`.
 - `title.words`: its own title words and the times they are spoken (also given to `render_hero.sh orbit`).
 - `clips`: its orbit and desk-shot renders, the desk shot's `--dump-uv` file, its composition's first part, its plate still and corners file, its map sheet.
+- The map sheet is an input (`clips.sheet`, and the plate and desk shot rendered with it as their print): any print image, e.g. the film's STYLE_LOCK 2j sheet.
 - `cloud`: a rendered cloud dive of the film itself (our v6 dive block) and the frame numbers on each side of its white inside. Measure them: print the mean and spread of each frame's luma; the white inside is where the mean is over 175 and the spread under 25.
 - `dive1`, `move`, `dive2`: the film frames. Keep the shape (drop 25.5 frames, cloud in 15 frames after the drop starts, swap 9 frames later); move the times so that the last title word has landed before the drop and the first thing on the map lands on its word after it. `ring` = where the kit's marker ring is in the orbit frame; `pin` = where the pin is in the desk shot's last frame.
 - `opening_cues`: every title word, the first landing on the map and the pin, with the words they belong to.

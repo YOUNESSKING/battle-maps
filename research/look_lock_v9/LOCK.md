@@ -29,6 +29,8 @@ Blender 4.4.1 official build (check its sha256 against download.blender.org). Ki
 - **The sheet's position in the desk shot**: `bash render_hero.sh atlas <the same options> --check --dump-uv build/v9_atlas_uv.json` (no render, seconds). The move into the desk shot and the gate's name check both need it.
 - **Desk plate** (the home view's background): print = `kingsmountain_test/tools/make_plate_print_km.py` (the sheet 1:1, symbols printed, names left off because our composition draws them). `bash render_plate.sh plates/km_print.jpg plates/km_whole --res 5760x3240 --samples 16 --sheet print --props loupe,notes` (13.5 min). `km_whole.corners.json` (`print_corners_flat`) says where the sheet is in the picture.
 
+**The look of the map itself is governed by STYLE_LOCK 2j** (owner: "Yes the film shoud take the new look"; reference `research/style_tests/map_six_places/`). V9's sheet predates 2j and was not re-rendered for it. The sheet is only an input here: the prints (`make_atlas_print_km.py`, `make_plate_print_km.py`) and the opening block (`clips.sheet`, `clips.plate` in the spec) take any map image, so a film passes its own 2j sheet.
+
 ## 3. Our composition on the plate (plate mode)
 
 `V8=1 python3 kingsmountain_test/v5/build_v5.py` builds the desk composition with the plate still as its background: everything that lives on the sheet (unit boxes, names, town symbols, the column, slips) is glued to the printed sheet through the homography from `print_corners_flat`, and the camera stays inside the plate. The plate's light is evened a little at build time (a flat-field from a very wide blur, exponent 0.55, gain 0.85-1.6). Render with `tools/doc_kit/render_queue.sh`.
