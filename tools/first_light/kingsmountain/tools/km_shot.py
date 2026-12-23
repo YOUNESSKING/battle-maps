@@ -103,7 +103,8 @@ cam.data.sensor_height = q.sensor if q.sensor > 0 else {'orbit': 26.0, 'atlas': 
 def named(prefix): return [o for o in sc.objects if o.name.startswith(prefix)]
 def remove(prefix):
     for o in named(prefix):
-        for c in list(o.users_collection): c.objects.unlink(o)     # unlink: the kit animates hide_render, a plain hide would be overridden
+        for x in [o] + list(o.children_recursive):                 # a prop is often an EMPTY with its meshes as children: take them all
+            for c in list(x.users_collection): c.objects.unlink(x)     # unlink: the kit animates hide_render, a plain hide would be overridden
         print('REMOVED', o.name, flush=True)
 def bag(idb):
     """Blender 4.4 keeps an object and its data in ONE action with a slot each: read the curves of this ID's own slot."""

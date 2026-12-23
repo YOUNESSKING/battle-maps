@@ -3,16 +3,18 @@ The kit's print is 5400 x 4050 (4:3) and its pin is fixed at 51 % across / 45 % 
 canvas with Kings Mountain (plate px 3574, 2080) exactly under the pin: the west 514 px (Blue Ridge) and the top 55 px are trimmed, and
 the paper margin on the right and below carries real map furniture: the title block, a key to the symbols and the scale bar.
 Places are printed at their wide-view size (v5/places.json; FACT_NOTES 20-25). KINGS MOUNTAIN and BIGGERSTAFF'S are NOT printed:
-those names land on their spoken words. usage (from kingsmountain_test/): python3 tools/make_atlas_print_km.py OUT.jpg"""
+those names land on their spoken words. usage (from kingsmountain_test/): python3 tools/make_atlas_print_km.py OUT.jpg [key,key]   (keys of v5/places.json whose NAME is left off,
+e.g. cowpens,alexanders for the close desk shot, where the date card lies over them)"""
 import sys, json, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 R = "/home/user/battle-maps"; M = f"{R}/kingsmountain_test"; A = f"{M}/v5/assets"; Image.MAX_IMAGE_PIXELS = None
 sheet = Image.open(f"{A}/kmwide_towns.jpg").convert("RGBA")           # the plate with compass rose
 sheet.paste(sheet.crop((260, 2700, 1200, 2860)), (260, 2880))   # its own small scale bar would be cut by the trim: covered with the ground just above it
+SKIP = set(sys.argv[2].split(",")) if len(sys.argv) > 2 else set()   # names NOT printed (a name under a desk prop would be half-covered)
 for p in json.load(open(f"{M}/v5/places.json")):
     sym = Image.open(f"{A}/{p['sym']}").convert("RGBA"); w = p["w"]; h = int(sym.height * w / sym.width); sym = sym.resize((w, h), Image.LANCZOS)
     sheet.alpha_composite(sym, (int(p["x"] - w / 2), int(p["y"] - h / 2)))
-    if p.get("label"):
+    if p.get("label") and p["key"] not in SKIP:
         lb = Image.open(f"{A}/{p['label']}").convert("RGBA"); x = int(p["x"] - p["ax"] - (170 if p["key"] == "charlotte" else 0)); y = int(p["y"] + (-h / 2 - p["lh"] + 10 if p["above"] else h / 2 - 6))
         sheet.alpha_composite(lb, (max(0, x), max(0, y)))
 W, H, PX, PY, KX, KY = 6000, 4500, 0.51, 0.45, 3574, 2080
