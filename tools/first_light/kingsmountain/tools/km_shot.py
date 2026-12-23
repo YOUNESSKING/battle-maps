@@ -48,6 +48,7 @@ ap.add_argument('--thread-sag', type=float, default=-1.0, help='atlas: how far t
 ap.add_argument('--move', default='', help='atlas: "name prefix:dx:dy[:drot]" ; ... (shift desk props; desk units, degrees)')
 ap.add_argument('--hide', default='', help='comma list of object-name prefixes to remove')
 ap.add_argument('--name-color', default='', help='atlas: R,G,B (0-1) of the raised place name; default = the kit\'s dark enamel (use a pale colour on a dark print, e.g. 0.93,0.87,0.70)')
+ap.add_argument('--dump-uv', default='', help='atlas: write {frame: [[u, v, x, y], ...]} (sheet UV -> picture px at 1920x1080) for output frames 0 and last; used to join our own shots to this one')
 ap.add_argument('--save-blend', default='', help='also save the directed scene here')
 q = ap.parse_args(sys.argv[sys.argv.index('--') + 1:])
 
@@ -324,6 +325,18 @@ print('LANDING CHECK', json.dumps(checks), flush=True)
 os.makedirs(q.out, exist_ok=True)
 json.dump(plan, open(os.path.join(q.out, 'shot_plan.json'), 'w'), indent=1)
 if q.save_blend: bpy.ops.wm.save_as_mainfile(filepath=q.save_blend, compress=True, copy=True)
+if q.dump_uv:
+    from bpy_extras.object_utils import world_to_camera_view
+    o = named('New England')[0]; res = {}
+    for n in (0, N - 1):
+        st = src(n); sc.frame_set(int(math.floor(st)), subframe=st - math.floor(st)); bpy.context.view_layer.update()
+        oe = o.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = oe.to_mesh(); uv = me.uv_layers.active.data; pts = []
+        for poly in me.polygons:
+            for li in poly.loop_indices:
+                c = world_to_camera_view(sc, cam, oe.matrix_world @ me.vertices[me.loops[li].vertex_index].co)
+                if c.z > 0: pts.append([round(uv[li].uv.x, 5), round(uv[li].uv.y, 5), round(c.x * 1920, 2), round((1 - c.y) * 1080, 2)])
+        res[n] = pts[::max(1, len(pts) // 3000)]; oe.to_mesh_clear()
+    json.dump(res, open(q.dump_uv, 'w')); print('UV dump', q.dump_uv, {k: len(v) for k, v in res.items()}, flush=True)
 if q.check: sys.exit(0)
 
 # ---------------------------------------------------------------- frames (resume: complete PNGs of the right size are kept)
