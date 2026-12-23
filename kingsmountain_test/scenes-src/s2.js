@@ -27,7 +27,7 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 //   "Each time, the riflemen gave ground," 19.55-21.6 ("gave" 21.06) | "then came back," 21.84-22.6 | "from tree to tree." 22.70-23.80 |
 //   silence to 24.56 (VOLLEY 3).
 // Beats (LAND ON THE WORD; rows in SPEC_V1.md): frame 0 = the ridge, 7 red boxes along the bare crest, plaque 7 OCTOBER 1780;
-//   "about nine hundred riflemen" 0.76: 8 blue boxes drop in at the west, in two columns; "Patriot militia" 2.96: THE ARMIES steps in, the two
+//   "about nine hundred riflemen" 0.76: 8 blue boxes drop in at the west, in two columns (r2: the 0.6 s drops start 0.2 s early: they LAND on the word); "Patriot militia" 2.96: THE ARMIES steps in, the two
 //   columns ride round the ridge (right column round the SW end, left column along the NW side); "At about three" 8.38: the plaque turns to the
 //   watch, 3 PM; the ring CLOSES on "surrounded" 10.94; the SE side climbs, landing on "climbed" 12.56, the NW side + the NE end land on "every"
 //   13.36; VOLLEY 1 in the pause 13.97 (blue from every side, the crest answers); the SW red boxes start downhill on "The Loyalists" and land on
@@ -99,14 +99,14 @@ const NEAR = (L, p) => { let best = 0, bd = 1e9, acc = 0;   // arc length of the
 const ROUTE = {};
 BLUE.forEach((id, i) => { const L = BS[id][1] < 0 ? LR : LL, end = ST(id, RING), s1 = id === "chr" ? LLEN(LL) : NEAR(L, end);
   ROUTE[id] = [...SLICE(L, S0[id], s1), end];
-  UNIT(id, "allies", ROUTE[id][0], "infantry", { ech: "", t: W_.about + 0.02 + 0.09 * [3, 2, 1, 0, 3, 2, 1, 0][i] }); });   // the column heads first
+  UNIT(id, "allies", ROUTE[id][0], "infantry", { ech: "", t: W_.about - 0.2 + 0.09 * [3, 2, 1, 0, 3, 2, 1, 0][i] }); });   // the column heads first
 // "Patriot militia ...": the two columns ride round the ridge; the ring CLOSES on "surrounded"
 const T_RIDE = W_.patriot + 0.05;
-BLUE.forEach((id) => march(id, ROUTE[id], T_RIDE, W_.surr - T_RIDE, { n: 60, dustOp: 0.4 }));
+BLUE.forEach((id) => march(id, ROUTE[id], T_RIDE, W_.surr - T_RIDE, { n: 60, dust: false }));
 // "and climbed it": the SE side lands on "climbed"; "from every side": the NW side and the NE end land on "every"
 const SE = ["cam", "sev", "mcd", "win"], NW = ["she", "wil", "cle", "chr"];
-SE.forEach((id, i) => march(id, [ST(id, RING), ST(id, CLIMB)], W_.climbed - 0.85 + 0.03 * i, 0.82 - 0.03 * i, { trail: false, dustOp: 0.4 }));
-NW.forEach((id, i) => march(id, [ST(id, RING), ST(id, CLIMB)], W_.every - 0.85 + 0.03 * i, 0.82 - 0.03 * i, { trail: false, dustOp: 0.4 }));
+SE.forEach((id, i) => march(id, [ST(id, RING), ST(id, CLIMB)], W_.climbed - 0.85 + 0.03 * i, 0.82 - 0.03 * i, { trail: false, dust: false }));
+NW.forEach((id, i) => march(id, [ST(id, RING), ST(id, CLIMB)], W_.every - 0.85 + 0.03 * i, 0.82 - 0.03 * i, { trail: false, dust: false }));
 // VOLLEY 1 (the pause after "from every side."): the riflemen fire uphill from both sides and the NE end; the crest answers downhill
 const AT = (ids, d) => ids.map((id) => ST(id, d));
 VFRONT(AT(SE, CLIMB), RP(0.5, 0), V1, { seed: 21, shake: RED, span: 0.26 });
@@ -114,7 +114,7 @@ VFRONT(AT(["she", "wil", "cle"], CLIMB), RP(0.4, 0), V1 + 0.06, { seed: 22, shak
 VFRONT([ST("chr", CLIMB)], RC[6], V1 + 0.1, { seed: 23, span: 0.2, wide: 14 });
 VFRONT(RC.slice(0, 4), RP(0.3, -CLIMB), V1 + 0.3, { seed: 24, shake: SE, span: 0.2 });
 // "The Loyalists charged downhill": the SW boxes go down the SE slope, landing on "charged"; the riflemen below give ground
-const DUSTC = { trail: false, dustOp: 0.45 };
+const DUSTC = { trail: false, dust: false };   // r2 (critic A 4): no march dust in this scene (it read as sand stains bigger than the boxes)
 const CH = (ids, d, t0, t1) => ids.forEach((i, k) => march(RED[i], [RC[i], RP(RU[i], d)], t0 + 0.03 * k, t1 - t0 - 0.03 * k, DUSTC));
 const UP = (ids, d, t0, t1) => ids.forEach((i) => march(RED[i], [RP(RU[i], d), RC[i]], t0, t1 - t0, { trail: false, dust: false }));
 const GIVE = (ids, d0, d1, t0, t1) => ids.forEach((id) => march(id, [ST(id, d0), ST(id, d1)], t0, t1 - t0, { trail: false, dust: false }));
@@ -141,7 +141,7 @@ GIVE(["wil", "cle", "win", "mcd", "chr"], BACK, CLIMB, V2 + 0.65, 20.2);
 RED.forEach((id, i) => { const d = (i % 2 ? 1 : -1) * 13; B.move(id, W_.gave - 0.6, 0.55, ...RP(RU[i], d)); B.move(id, W_.back - 0.6, 0.5, ...RC[i]); });
 GIVE(BLUE, CLIMB, STEP, W_.gave - 0.55, W_.gave);
 // "then came back": every blue box is back at close range ON the phrase
-BLUE.forEach((id) => march(id, [ST(id, STEP), ST(id, CLIMB)], W_.back - 0.5, 0.5, { trail: false, dustOp: 0.4 }));
+BLUE.forEach((id) => march(id, [ST(id, STEP), ST(id, CLIMB)], W_.back - 0.5, 0.5, { trail: false, dust: false }));
 // "from tree to tree": short bounds forward, one side then the other
 SE.forEach((id, i) => B.move(id, W_.tree + 0.05 + 0.06 * i, 0.3, ...ST(id, TREE)));
 NW.forEach((id, i) => B.move(id, W_.tree + 0.45 + 0.06 * i, 0.3, ...ST(id, TREE)));

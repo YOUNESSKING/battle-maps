@@ -21,8 +21,8 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 //   on the field." 2.60-4.42 | pause | "Every other man," 4.97 | "on both sides," 5.76 | "was an American." 6.82-7.88 | pause 7.88-8.55 (VOLLEY) |
 //   "Ferguson tried to cut his way out," 8.55-10.6 ("out" 10.02) | "and was shot from the saddle," 10.84-12.05 | pause | "hit by at least six
 //   bullets." 12.42-14.15 | silence to 14.83.
-// Beats (LAND ON THE WORD; rows in SPEC_V1.md): frame 0 = s2's end (7 red on the crest, 8 blue close round it, the watch 3 PM, THE ARMIES); the
-//   camera closes on the north-east end; "Major Patrick Ferguson" 0.83: his mounted red box drops in at his camp (in place of the box there) with the tag FERGUSON;
+// Beats (LAND ON THE WORD; rows in SPEC_V1.md): frame 0 = s2's end (7 red on the crest, 8 blue close round it, THE ARMIES; the plaque is back on the date 7 OCTOBER 1780); the
+//   camera closes on the north-east end; "Major Patrick Ferguson" 0.83: his mounted red box drops in at his camp (in place of the box there) ; the tag FERGUSON on his surname 1.52;
 //   "was the only Briton" 2.60: the light circle on him; "Every other man" 4.97: every other box, red and blue, pulses; "on both sides" 5.76: both
 //   rows of THE ARMIES pulse; "was an American" 6.82: the card AMERICANS ON BOTH SIDES; the volley in the pause 7.9; "Ferguson tried" 8.55: his
 //   box rides along the crest for the gap at the north-east end, arriving on "out" 10.02; six single shots in the breath 10.56-10.80; "and was
@@ -31,8 +31,8 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 const P = "k-3";
 const _p = [at(P, "Major Patrick Ferguson"), at(P, "was the only Briton"), at(P, "Every other man"), at(P, "on both sides"), at(P, "was an American"),
   at(P, "Ferguson tried"), at(P, "and was shot"), at(P, "hit by at least six bullets")];   // (the phrases, checked to exist)
-const W_ = { ferg: 0.83, briton: 2.60, every: 4.97, both: 5.76, amer: 6.82, tried: 8.55, out: 10.02, shot: 10.84, six: 12.42 };   // measured onsets (scene s)
-const V1 = 7.9;   // the voice pause 7.88-8.55
+const W_ = { ferg: 0.83, surname: 1.52, briton: 2.60, every: 4.97, both: 5.76, amer: 6.82, tried: 8.55, out: 10.02, shot: 10.84, six: 12.42 };   // measured onsets (scene s)
+const V1 = 8.0;   // the voice pause 7.88-8.55 (r2: after the card has left)
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
 const KEYS = [[0, 1440, 808, 2.56], [W_.briton, 1490, 774, 3.05, "sine.inOut"], [V1 - 0.2, 1494, 772, 3.1, "sine.inOut"], [W_.out, 1522, 752, 3.3, "sine.inOut"],
@@ -50,13 +50,16 @@ const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.
   const n = Math.max(6, Math.min(22, Math.round(18 * L * s / 320))), span = o.span ?? Math.max(0.2, n / 70); const { span: _sp, wide: _wd, ...oo } = o;
   BW.musketVolley(pts, t0, span, n, oo); };
 const NOW0 = (el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, opacity: 1, y: 0 }); };
+const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
+// parchment card (the quote card's family: r2, critic A 8: no black slab beside the ivory plaque / ledger); 0.45 s rise
+const PCARD = (txt, top, t, until, size = 58) => { const el = scr0(`<div style="padding:16px 44px 18px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);text-align:center">
+  <div style="font-family:Oswald;font-weight:700;font-size:${size}px;letter-spacing:.06em;color:#2a2014;white-space:nowrap">${txt}</div></div>`, `left:0;right:0;top:${top}px;display:flex;justify-content:center;`);
+  tl.fromTo(el, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, t);
+  if (until != null) tl.to(el, { autoAlpha: 0, duration: 0.4 }, until); return el; };
 const PULSE = (el, t, k = 1.22) => tl.fromTo(el, { scale: 1 }, { scale: k, duration: 0.22, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 // plaque + THE ARMIES as s2 left them
-BW.time(0, { hands: "15:00", header: "7 OCTOBER 1780" });
-// (the watch is ON at frame 0, as the scene before left it: the plaque's opening fade is removed)
-tl.getChildren(true, true, false).filter((tw) => tw.startTime() < 0.05 && tw.vars.autoAlpha === 1 && tw.targets().some((el) => el instanceof Element && BW.O.root.contains(el)))
-  .forEach((tw) => { gsap.set(tw.targets(), { autoAlpha: 1, y: 0 }); tw.kill(); });
+BW.dateNow("7 OCTOBER 1780");   // r2 (critic B 7): the date plaque, not the watch (Ferguson fell about an hour after three)
 const ARMIES = [{ name: "Patriot militia", sub: "about 900 riflemen", color: "#2c57b7" }, { name: "Loyalist militia", sub: "about 1,000 on the ridge", color: "#bc2528" }];
 BW.legend(0, END + 1, ARMIES); const LEG = [...BW.O.root.querySelectorAll(".legend")].pop(); NOW0(LEG);
 // the boxes as s2 left them: 7 red on the crest, 8 blue 30 px off it
@@ -70,22 +73,21 @@ BLUE.forEach((id) => UNIT(id, "allies", ST(id, TREE), "infantry", { ech: "" }));
 //   drop-in starts 0.22 s early so the box LANDS on his name)
 const F0 = RC[5], FPATH = [F0, RP(0.9, 20), RP(0.99, 30)], FEND = FPATH[FPATH.length - 1];
 tl.to(B.units.r5.el, { autoAlpha: 0, duration: 0.2 }, W_.ferg - 0.2);
-UNIT("fg", "british", F0, "cavalry", { ech: "", t: W_.ferg - 0.22, name: "FERGUSON", nameAt: W_.ferg });
+UNIT("fg", "british", F0, "cavalry", { ech: "", t: W_.ferg - 0.22, name: "FERGUSON", nameAt: W_.surname - 0.1 });
 // "was the only Briton on the field": the light circle on him
 focus(F0, 46, W_.briton, W_.every - 0.2);
 // "Every other man": every other box pulses, red and blue; "on both sides": both rows of THE ARMIES
 [...RED, ...BLUE].forEach((id, i) => PULSE(BLK(id), W_.every + 0.012 * i));
 PULSE(LEG, W_.both, 1.12);
 // "was an American": the card (the spoken words)
-{ const GC = GG.card(`<div style="font-family:Oswald;font-weight:700;font-size:62px;letter-spacing:0.06em;color:#f7f3ea;white-space:nowrap">AMERICANS &middot; ON BOTH SIDES</div>`, "", 860, W_.amer, V1 - 0.15);
-  GC.querySelector(".inner").style.background = "rgba(18,16,12,0.97)"; }
+PCARD("AMERICANS &middot; ON BOTH SIDES", 956, W_.amer - 0.3, W_.amer + 0.85);   // r2 (critics A 3 / B 3): low in the frame (clear of every box), in 0.3 s early, gone before the volley
 // the volley in the pause (the fight goes on round him)
 const AT = (ids) => ids.map((id) => ST(id, TREE));
 VFRONT(AT(["cam", "sev", "mcd", "win"]), RP(0.5, 0), V1, { seed: 51, shake: RED, span: 0.24 });
 VFRONT(AT(["she", "wil", "cle"]), RP(0.4, 0), V1 + 0.06, { seed: 52, shake: RED, span: 0.24 });
 VFRONT(RC.slice(2, 6), RP(0.6, -TREE), V1 + 0.26, { seed: 53, span: 0.2 });
 // "Ferguson tried to cut his way out": he rides along the crest for the gap at the north-east end, arriving on "out"
-march("fg", FPATH, W_.tried + 0.05, W_.out - W_.tried - 0.05, { n: 40, trail: false, dustOp: 0.45 });
+march("fg", FPATH, W_.tried + 0.05, W_.out - W_.tried - 0.05, { n: 40, trail: false, dust: false });
 // six single shots in the breath before "and was shot" (from the three nearest blue boxes, aimed at him)
 { const M = (id, k) => { const p = ST(id, TREE), l = Math.hypot(FEND[0] - p[0], FEND[1] - p[1]); return [p[0] + (FEND[0] - p[0]) / l * 8 + (k - 1) * 2.5, p[1] + (FEND[1] - p[1]) / l * 8 - (k - 1) * 2]; };
   [["chr", 0, 10.57], ["cle", 0, 10.61], ["win", 0, 10.65], ["chr", 2, 10.7], ["win", 2, 10.74], ["chr", 1, 10.79]].forEach(([id, k, t]) => BW.musketShot(M(id, k), t, { aim: FEND })); }

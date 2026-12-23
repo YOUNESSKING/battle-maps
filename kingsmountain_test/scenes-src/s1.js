@@ -2,29 +2,30 @@
 // Build (from kingsmountain_test/): python3 kit/build_scene.py s1 kmwide k-1 k-1 --borrow --inset km14
 // Model: littlebighorn/scenes-src/c1.js (dive scene + camera segments).
 // TIME BASE: the narration has a 1.0 s lead-in, so this scene starts at film 1.0: SCENE s = FILM s - 1.0. The dive file
-//   dive/films/kingsmountain_test.json is in FILM seconds (sw 14.4, landing 15.80 = "Kings Mountain"); here SW = 13.4, landing 14.8.
-// The film's first ~16 s are the DIVE BLOCK (the v6 3D world + clouds + dive over `kmwide`, landing on `km14` on the ridge), composited over
+//   dive/films/kingsmountain_test.json is in FILM seconds (r2: sw 10.4, landing 11.8); here SW = 9.4, landing 10.8.
+// The film's first ~12 s are the DIVE BLOCK (the v6 3D world + clouds + dive over `kmwide`, landing on `km14` on the ridge), composited over
 //   this scene; the seam hands off to THIS scene at SW + 1.0 .. + 1.6, so this scene's camera is the r22 path (wide -> fall -> land) and HOLDS the
-//   landed framing CEND from SW + 0.75 to SW + 1.8 (= the dive's landKey: km14 x3.2 = kmwide x25.6, dist 45.98).
+//   landed framing CEND from SW + 0.75 to SW + 1.8 (= the dive's landKey: km14 x3.2 = kmwide x25.6, dist 45.98), then pushes in slowly to the end.
 // Voice (word_times.json, SCENE s): "In seventeen eighty," 0.02-1.02 | "in the Carolinas," 1.28-2.26 | "Britain was close to winning back the
-//   American South," 2.64-5.39 | "and the plan rested on Americans who would fight for the King." 5.78-8.93 ("Americans" 7.04, "for the King"
-//   8.32) | pause | "On the seventh of October," 9.80-11.2 | "about a thousand of them held a wooded ridge on the border:" 11.25-14.35 | pause |
+//   American South," 2.64-5.39 | "and the plan rested on Americans who would fight for the King." 5.78-8.93 ("Americans" 7.04) | pause |
+//   "On the seventh of October," 9.80-11.07 | "about a thousand of them held a wooded ridge on the border:" 11.25-14.35 | pause |
 //   "Kings Mountain." 14.80-15.62 | pause | "One hour later," 16.24-17.2 | "that army no longer existed." 17.36-19.22 ("no" 17.90, "longer"
 //   18.20, "existed" 18.58) | silence to 19.97.
-// Beats (LAND ON THE WORD; rows in SPEC_V1.md). Under the dive (the json pins, film s): one red box on the ridge from frame 0, three blue boxes
-//   on the road west of it (static flag pins), plaque 1780 on "In seventeen eighty" (1.02), the riders' road traced 3.64-5.3, the second red box
-//   drops on "Americans" (8.04), stamp FOR THE KING on "for the King" (9.32), deck, white-out, the LANDING 15.80 ON "Kings Mountain".
-//   2D (from the hand-off, scene s): the ridge on `km14`, three red boxes along the crest, the riders' column on the road end north-west of it;
-//   the label KINGS MOUNTAIN is in from 14.42 UNDER the dive cover, so the seam's crossfade (14.8-15.0) reveals it ON its word; the plaque
-//   reads 7 OCTOBER 1780 from "On the seventh of October" (9.80: under the dive, whose own plaque carries only 1780; the seam shows it from
-//   ~14.4); the blue boxes ride round both sides and the ring CLOSES on "One hour later" 16.24; "no longer existed": the three red boxes fade
-//   one by one on "no" 17.90, "longer" 18.20, "existed" 18.58 (BW.wipe, no marks, no slam).
+// Beats (r2, critics A 1-2 / B 1, 5; LAND ON THE WORD, rows in SPEC_V1.md). Under the dive (the json pins, film s): one red box on the ridge
+//   from frame 0, three blue boxes on the road west of it (static flag pins), plaque 1780 (1.02), the riders' road traced 1.5-3.0, the camera
+//   moving from ~3 s, stamp THE AMERICAN SOUTH on its words (5.24), the second red box drops on "Americans" (8.04), deck, white-out, the
+//   LANDING at film 11.8 right after "On the seventh of October,".
+//   2D (from the hand-off, scene s): the bare ridge on `km14`, the plaque still 1780 alone through the seam (no ghost plate); "about a thousand
+//   of them" 11.25: the plaque turns to 7 OCTOBER 1780 and three red boxes drop onto the crest; a slow push-in from 11.2 to the end; the riders
+//   come down the road from 12.6; "Kings Mountain" 14.80: the label, its fade started 0.45 s early (in the pause) so it is fully readable ON the
+//   word; the ring CLOSES on "One hour later" 16.24; "no longer existed": the three red boxes fade one by one on "no" 17.90, "longer" 18.20,
+//   "existed" 18.58 (BW.wipe, no marks, no slam).
 //   NO THE ARMIES key in this scene: neither side's name is spoken in k-1 (STYLE_LOCK 1c); it steps in on "Patriot militia" in s2.
 {
 const P = "k-1";
 const _p = [at(P, "In seventeen eighty"), at(P, "in the Carolinas"), at(P, "and the plan rested"), at(P, "On the seventh of October"), at(P, "Kings Mountain"),
   at(P, "One hour later"), at(P, "no longer existed")];   // (the phrases, checked to exist)
-const W_ = { y1780: 0.02, plan: 5.78, amer: 7.04, king: 8.32, oct7: 9.80, km: 14.80, hour: 16.24, no: 17.90, longer: 18.20, existed: 18.58 };   // measured onsets (scene s = film s - 1.0)
+const W_ = { y1780: 0.02, plan: 5.78, amer: 7.04, king: 8.32, oct7: 9.80, thou: 11.25, km: 14.80, hour: 16.24, no: 17.90, longer: 18.20, existed: 18.58 };   // measured onsets (scene s = film s - 1.0)
 // ---------------------------------------------------------------------------------------------------------------------------------
 // maps + camera (one camera over `kmwide`; the km14 map sits in its true place inside it, 8x)
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -41,13 +42,13 @@ const camAt = (t) => { let c = SEGS[0].a;
 const camKeys = () => { const ts = new Set(); for (let t = 0; t <= END + 1e-6; t += 0.05) ts.add(+t.toFixed(3));
   SEGS.forEach((g) => { ts.add(g.t0); if (g.t0 > 0.003) ts.add(+(g.t0 - 0.002).toFixed(4)); ts.add(Math.min(END, g.t1)); });
   return [...ts].filter((t) => t >= 0 && t <= END).sort((a, b) => a - b).map((t) => [t, ...camAt(t), "none"]); };
-// the dive (films/kingsmountain_test.json): target = the ridge centre km14 (1440, 810) = kmwide (1787.125, 1039.5); SW = 13.4 scene (14.4 film);
-//   landing SW + 1.4 = 14.8 scene = 15.80 film = "Kings Mountain"; CEND (= landKey) held SW + 0.75 .. SW + 1.8
-const SW = 13.4, LAND = [1440, 810], TGT = PP(...LAND), KL = 3.2;
+// the dive (films/kingsmountain_test.json): target = the ridge centre km14 (1440, 810) = kmwide (1787.125, 1039.5); SW = 9.4 scene (10.4 film);
+//   landing SW + 1.4 = 10.8 scene = 11.8 film; CEND (= landKey) held SW + 0.75 .. SW + 1.8 (the seam needs it from SW + 1.0)
+const SW = 9.4, LAND = [1440, 810], TGT = PP(...LAND), KL = 3.2;
 const TZ1 = SW + 0.75, THOLD = SW + 1.8;
 const CEND = [...TGT, SP(KL)];                           // landed (= landKey): the ridge in the centre, the road end north-west of it
-const CRING = [...PP(1440, 812), SP(3.5)];               // "One hour later": a slow push while the ring closes
-const CENDX = [...PP(1440, 812), SP(3.7)];
+const CRING = [...PP(1440, 812), SP(3.62)];              // the slow push-in from the hand-off to "no longer existed" (nothing stands still)
+const CENDX = [...PP(1440, 812), SP(3.8)];
 { const A0 = [TGT[0] - 150, TGT[1] - 110, 1.05], A1 = [TGT[0] - 75, TGT[1] - 55, 1.15], AD = [TGT[0], TGT[1] - 1, SP(KL) * 0.77];
   seg(0, SW - 1.4, A0, A1, "sine.inOut");
   seg(SW - 1.4, SW, A1, AD, "power2.in", true);
@@ -55,13 +56,14 @@ const CENDX = [...PP(1440, 812), SP(3.7)];
 seg(TZ1 + 0.02, THOLD, CEND, CEND, "none");             // the hand-off hold (the seam warps the dive onto this framing)
 seg(THOLD + 0.02, W_.no, CEND, CRING, "sine.inOut");
 seg(W_.no + 0.02, END, CRING, CENDX, "sine.inOut");
+CAM_KEYS = camKeys();   // (the drop-ins below size their fall by the camera scale at their time)
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the plaque: "In seventeen eighty" -> 1780 (= the dive's plaque, film 1.02); "On the seventh of October" -> 7 OCTOBER 1780 (under the dive)
 // ---------------------------------------------------------------------------------------------------------------------------------
 { const TP = W_.y1780, d = B.date("1780", TP);
   tl.fromTo(d, { scale: 1.7, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.22, ease: "power4.in", immediateRender: false }, TP);
   SFX("hit", TP + 0.24); K.shake(TP + 0.24, 3, 0.25); }
-BW.date("7 OCTOBER 1780", W_.oct7);
+BW.date("7 OCTOBER 1780", W_.thou);   // r2 (critic A 2): 1780 alone through the seam (the dive plaque says 1780); the day turns on "about a thousand" (spoken at 9.80: on-or-after its word)
 // ---------------------------------------------------------------------------------------------------------------------------------
 // the wide layout (kmwide px) = the json pins: under the dive from frame 0, hidden before the swap
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -95,21 +97,21 @@ const NEAR = (L, p) => { let best = 0, bd = 1e9, acc = 0;
   return best; };
 // the Loyalists: three red boxes along the crest (26 km14 px apart = ~84 screen px)
 const RED = { r0: RK(0.1, 0), r1: RK(0.5, 0), r2: RK(0.9, 0) };
-Object.entries(RED).forEach(([id, p], i) => UNITF(id, "british", PP(...p), "infantry", { ech: "", t: TIN + 0.04 * i, fade: 0.3 }));
+Object.entries(RED).forEach(([id, p], i) => UNIT(id, "british", PP(...p), "infantry", { ech: "", t: W_.thou - 0.2 + 0.1 * i }));   // r2: they drop onto the crest on "about a thousand of them" (the 0.6 s drop starts 0.2 s early)
 // the riders: 8 blue boxes on the baked road (it ends north-west of the ridge), the right column leading
 const ROAD = [[1108, 451], [1149, 450], [1162, 492], [1165, 537], [1187, 571], [1228, 607], [1265, 638], [1302, 670], [1337, 694], [1368, 722]];
 const LANE_R = [...ROAD, [1366, 776], RK(-0.78, 14), RK(-0.62, -30), RK(0, -46), RK(0.5, -46), RK(1, -46)];      // round the SW end, along the SE side
 const LANE_L = [...ROAD, [1384, 760], RK(0.1, 46), RK(0.5, 46), RK(1, 46), RK(1.5, 34), RK(1.72, 0)];            // along the NW side, round the NE end
 const FORK = LLEN(ROAD), RING = 30;
 const BLUE = {   // id: [lane, station, start offset behind the fork]
-  b0: [LANE_R, RK(1, -RING), 0], b1: [LANE_R, RK(0.5, -RING), 34], b2: [LANE_R, RK(0, -RING), 68], b3: [LANE_R, RK(-0.46, 0), 102],
-  b4: [LANE_L, RK(1.46, 0), 136], b5: [LANE_L, RK(1, RING), 170], b6: [LANE_L, RK(0.5, RING), 204], b7: [LANE_L, RK(0, RING), 238] };
-const TRIDE = SW + 1.05;   // the ride starts under the cover and is under way at the hand-off; the ring CLOSES on "One hour later"
+  b0: [LANE_R, RK(1, -RING), 140], b1: [LANE_R, RK(0.5, -RING), 174], b2: [LANE_R, RK(0, -RING), 208], b3: [LANE_R, RK(-0.46, 0), 242],
+  b4: [LANE_L, RK(1.46, 0), 276], b5: [LANE_L, RK(1, RING), 310], b6: [LANE_L, RK(0.5, RING), 344], b7: [LANE_L, RK(0, RING), 378] };
+const TRIDE = 12.6;   // r2: the column starts beyond the frame's top edge and rides down the road; the ring CLOSES on "One hour later"
 Object.entries(BLUE).forEach(([id, [L, st, off]], i) => { const route = [...SLICE(L, FORK - off, NEAR(L, st)), st].map((q) => PP(...q));
-  UNITF(id, "allies", route[0], "infantry", { ech: "", t: TIN + 0.03 * i, fade: 0.3 });
+  UNITF(id, "allies", route[0], "infantry", { ech: "", t: TRIDE - 0.3, fade: 0.3 });
   march(id, route, TRIDE, W_.hour - TRIDE, DUST); });
-// "Kings Mountain": the label (in from SW + 1.02 under the dive cover: the seam's crossfade reveals it on the word)
-PLACE_LABEL("Kings Mountain", TGT, SW + 1.02, { size: 38, dy: 196, hold: W_.no - 0.4 - (SW + 1.02) });
+// "Kings Mountain": the label, its fade started 0.45 s early (in the pause 14.35-14.80) so it is fully readable ON the word
+PLACE_LABEL("Kings Mountain", TGT, W_.km - 0.45, { size: 38, dy: 226, hold: W_.no - 0.4 - (W_.km - 0.45) });
 // "that army no longer existed": the red boxes fade one by one (no marks, no slam)
 [["r0", W_.no], ["r1", W_.longer], ["r2", W_.existed]].forEach(([id, t]) => BW.wipe(id, t, { at: PP(...RED[id]), marks: 0 }));
 // ---------------------------------------------------------------------------------------------------------------------------------

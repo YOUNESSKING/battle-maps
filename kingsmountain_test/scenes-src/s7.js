@@ -19,7 +19,7 @@ const _p = [at(P, "who won at Kings Mountain"), at(P, "This is the story of what
 const W_ = { km: 1.81, story: 3.27, next: 4.46, both: 5.34, begins: 7.08, threat: 9.70, fire: 10.81 };   // measured onsets (scene s)
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
-camera([[0, 1560, 840, 1.0], [W_.story, 1540, 830, 1.04, "sine.inOut"], [W_.fire, 1500, 810, 1.12, "sine.inOut"], [END, 1496, 808, 1.14, "sine.inOut"]]);
+camera([[0, 1560, 840, 1.0], [W_.story, 1548, 834, 1.04, "sine.inOut"], [W_.threat, 1500, 810, 1.26, "none"], [END, 1490, 806, 1.34, "none"]]);   // r2 (critic B 9): a steady push-in under the title (nothing holds still)
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 // plaque: the year; it steps out with the title
 { const PQ = BW.dateNow("1780"); tl.to(PQ, { autoAlpha: 0, duration: 0.4 }, W_.next - 0.5); }

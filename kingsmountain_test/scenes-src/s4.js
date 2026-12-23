@@ -24,15 +24,15 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 //   "rode among them," 12.86-13.9 ("them" 13.54) | "shouting:" 13.92-14.45 | pause | "It is murder to kill them now." 14.96-16.52 | to 17.24.
 // Beats (LAND ON THE WORD; rows in SPEC_V1.md): frame 0 = s3's end (6 red on the crest: Ferguson's is gone; 8 blue close round it), the camera pulls back over the whole
 //   ridge; "White flags" 0.12: white flags rise over the red boxes, the first on the phrase, all up by "up" 1.06; a ragged volley in the pause 1.30
-//   ("The firing did not stop" names it); VOLLEY 1 in the pause 3.59, two red boxes fade (4.0, 5.56 "Patriots"); "kept shooting" 8.82 -> VOLLEY 2 in
-//   the pause 9.52, a third red box fades; "Colonel William Campbell" 11.42: the blue tag CAMPBELL on his box; "rode among them" 12.86: his box
+//   ("The firing did not stop" names it); VOLLEY 1 in the pause 3.59, two red boxes fade (4.0, 7.14 "surrendering"); "kept shooting" 8.82 -> VOLLEY 2 in
+//   the pause 9.52, a third red box fades; "Colonel William Campbell": the blue tag CAMPBELL on his box, on the surname 12.0; "rode among them" 12.86: his box
 //   rides up among the surrendered, arriving on "them" 13.54; THE ARMIES steps out; "It is murder" 14.96: the parchment card, fully in 3 frames
 //   after the phrase start; after the quote the three red boxes left turn grey (prisoners).
 {
 const P = "k-4";
 const _p = [at(P, "White flags"), at(P, "The firing did not stop"), at(P, "remembering Patriots"), at(P, "kept shooting"), at(P, "Colonel William Campbell"),
   at(P, "rode among them"), at(P, "It is murder to kill them now")];   // (the phrases, checked to exist)
-const W_ = { white: 0.12, up: 1.06, firing: 1.89, patriots: 5.56, kept: 8.82, camp: 11.42, rode: 12.86, them: 13.54, murder: 14.96, now: 16.14 };   // measured onsets (scene s)
+const W_ = { white: 0.12, up: 1.06, firing: 1.89, patriots: 5.56, surr: 7.14, surname: 12.0, kept: 8.82, camp: 11.42, rode: 12.86, them: 13.54, murder: 14.96, now: 16.14 };   // measured onsets (scene s)
 const V0 = 1.3, V1 = 3.59, V2 = 9.52;   // the voice pauses 1.25-1.89, 3.57-4.06, 9.50-9.85
 // ---------------------------------------------------------------------------------------------------------------------------------
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
@@ -53,10 +53,7 @@ const VFRONT = (boxes, foe, t0, o = {}) => { const s = CAM_AT(t0)[2], m = boxes.
 const NOW0 = (el) => { tl.getTweensOf(el).filter((tw) => tw.startTime() < 0.05).forEach((tw) => tw.kill()); gsap.set(el, { autoAlpha: 1, opacity: 1, y: 0 }); };
 const scr0 = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); gsap.set(el, { autoAlpha: 0 }); return el; };
 // plaque + THE ARMIES as s3 left them; the key steps out for the quote card (one big card at a time)
-BW.time(0, { hands: "15:00", header: "7 OCTOBER 1780" });
-// (the watch is ON at frame 0, as the scene before left it: the plaque's opening fade is removed)
-tl.getChildren(true, true, false).filter((tw) => tw.startTime() < 0.05 && tw.vars.autoAlpha === 1 && tw.targets().some((el) => el instanceof Element && BW.O.root.contains(el)))
-  .forEach((tw) => { gsap.set(tw.targets(), { autoAlpha: 1, y: 0 }); tw.kill(); });
+BW.dateNow("7 OCTOBER 1780");   // r2 (critic B 7): the date plaque, as s3
 const ARMIES = [{ name: "Patriot militia", sub: "about 900 riflemen", color: "#2c57b7" }, { name: "Loyalist militia", sub: "about 1,000 on the ridge", color: "#bc2528" }];
 BW.legend(0, W_.murder - 0.75, ARMIES); NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
 // the boxes as s3 left them
@@ -65,12 +62,12 @@ const REDL = RED.filter((_, i) => i !== 5);   // r5 = Ferguson's box: gone (s3)
 REDL.forEach((id) => UNIT(id, "british", RC[RED.indexOf(id)], "infantry", { ech: "" }));
 const BS = { cam: [0.08, -1], sev: [0.36, -1], mcd: [0.64, -1], win: [0.92, -1], she: [0.08, 1], wil: [0.36, 1], cle: [0.64, 1], chr: [1, 0] }, BLUE = Object.keys(BS), TREE = 30;
 const ST = (id, d) => { const [u, sd] = BS[id]; return sd ? RP(u, sd * d) : RP(1 + (d - 10) / LEN_AB, 0); };
-BLUE.forEach((id) => UNIT(id, "allies", ST(id, TREE), "infantry", { ech: "", ...(id === "cam" ? { name: "CAMPBELL", nameAt: W_.camp - 0.12 } : {}) }));
+BLUE.forEach((id) => UNIT(id, "allies", ST(id, TREE), "infantry", { ech: "", ...(id === "cam" ? { name: "CAMPBELL", nameAt: W_.surname - 0.1 } : {}) }));
 // "White flags went up": a white flag over every red box (the first on the phrase, the last by "up")
-const FLAG_T = [W_.white, W_.white + 0.1, 0.34, 0.5, 0.66, 0.8, 0.94], FLAG = {};
-REDL.forEach((id) => { const i = RED.indexOf(id); const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><svg width="34" height="40" viewBox="0 0 34 40" style="position:absolute;left:8px;top:-50px;overflow:visible">
+const FLAG_T = [0.02, 0.06, 0.2, 0.34, 0.5, 0.64, 0.78], FLAG = {};   // r2 (critic B 2): from the scene's first frames (the phrase starts at 0.12)
+REDL.forEach((id) => { const i = RED.indexOf(id); const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><svg width="66" height="78" viewBox="0 0 34 40" style="position:absolute;left:6px;top:-84px;overflow:visible;transform-origin:10% 100%">
   <path d="M3 39 L3 2" stroke="#2b2116" stroke-width="2.4" stroke-linecap="round"/><path d="M4 3 Q13 0 20 4 T32 5 L32 19 Q25 16 18 19 T4 19 Z" fill="#f6f2e6" stroke="#3a2e20" stroke-width="1.3"/></svg></div>`, RC[i][0], RC[i][1], { t: FLAG_T[i] }));
-  FLAG[id] = el; });
+  FLAG[id] = el; tl.fromTo(el.querySelector("svg"), { scale: 1.7 }, { scale: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, FLAG_T[i]); });   // r2 (critic A 6): twice the size + a small pop
 // the firing does not stop: a ragged volley in the first pause, VOLLEY 1 after "did not stop.", VOLLEY 2 after "kept shooting,"
 const AT = (ids) => ids.map((id) => ST(id, TREE));
 VFRONT(AT(["she", "wil", "cle"]), RP(0.4, 0), V0, { seed: 61, shake: REDL, span: 0.3 });
@@ -80,9 +77,9 @@ VFRONT(AT(["mcd", "win"]), RP(0.8, 0), V2, { seed: 64, shake: REDL, span: 0.2 })
 VFRONT(AT(["wil", "cle"]), RP(0.6, 0), V2 + 0.05, { seed: 65, shake: REDL, span: 0.2 });
 // the men cut down under the flags: three red boxes fade, their flags fall with them (no marks, no slam)
 const FALL = (i, t) => { BW.wipe(RED[i], t, { at: RC[i], marks: 0 }); tl.to(FLAG[RED[i]], { autoAlpha: 0, duration: 0.5 }, t + 0.1); };
-FALL(1, V1 + 0.42); FALL(4, W_.patriots); FALL(6, V2 + 0.4);
+FALL(1, V1 + 0.42); FALL(4, W_.surr); FALL(6, V2 + 0.4);   // r2 (critic B 9): the second on "surrendering" 7.14 (was 5.56: nothing new 5.5-9.5); no fourth box (three of six already overstates the dead)
 // "Colonel William Campbell": the blue tag (UNIT nameAt); "rode among them": his box rides up among the surrendered, arriving on "them"
-march("cam", [ST("cam", TREE), RP(0.15, -13), RP(0.19, -1)], W_.rode + 0.03, W_.them - W_.rode - 0.03, { trail: false, dustOp: 0.4 });
+march("cam", [ST("cam", TREE), RP(0.15, -13), RP(0.19, -1)], W_.rode + 0.03, W_.them - W_.rode - 0.03, { trail: false, dust: false });
 // "It is murder to kill them now": the parchment card (the spoken words; remembered in 1823). In 0.45 s, started 0.35 s early (in the pause): fully in 3 frames after the phrase start.
 const NOTE = scr0(`<div style="padding:20px 46px 24px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);text-align:center;transform:rotate(-1.2deg)">
   <div style="font-family:Oswald;font-weight:700;font-size:21px;letter-spacing:.3em;color:#7a2f1c">COLONEL WILLIAM CAMPBELL &middot; AS A SOLDIER REMEMBERED IT, 1823</div>

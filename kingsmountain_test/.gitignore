@@ -30,6 +30,7 @@
 !/tools/land_check.py
 !/tools/clone_pipeline.sh
 !/tools/assemble_v2.py
+!/tools/assemble_full.py
 !/tools/map_slots.py
 !/v3/
 /v3/*

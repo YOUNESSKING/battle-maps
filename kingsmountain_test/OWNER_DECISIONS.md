@@ -48,6 +48,30 @@ V1 OURS (locked r22 look), V2 DOCUMENTARY MIX, V3 FREE STYLE, V4 KIT (V3 + two B
     name); it is an approximate position on a period map, not a period label.
 14. **The dive renderer's browser.** `dive/tools/frames18.mjs` (locked) looks for hyperframes' own headless Chrome, which this container's
     image does not have; a link to the installed headless shell (Playwright's, Chromium 1243) was placed where it looks. No locked file changed.
-15. **Dive timing (V1):** `sw` 14.4, so that the LANDING (sw + 1.4 s) is ON "Kings Mountain" (15.80 s); the dive camera starts moving at about
-    7 s. LOCK.md suggests a swap near 7 s after the opening line; this test puts "land on the word" first (the brief), within the lock's rule
-    that only `sw` is a film's choice.
+15. **Dive timing (V1).** First cut: `sw` 14.4, so the dive LANDED on "Kings Mountain" (15.80 s). Both critics: MUST, the opening held still
+    for 12 s (the locked dive's camera move is fixed at about 7 s, and with a late swap its first key is held). Final cut: `sw` 10.4, the
+    dive starts moving at about 3 s and lands on the ridge at 11.8 s (right after "On the seventh of October,"); the carved NAME lands on its
+    word at 15.80 s. The hook rule (a dive early) won over landing the dive itself on the name; the lock allows only `sw` to be chosen.
+16. **The 1.0 s lead-in and our pipeline.** Scenes start on their paragraph (film 1.0 s), the dive runs on film seconds: the first V1
+    opening landed the dive 1 s late. Fixed without touching a locked file: the seam chain runs on the scene padded by the lead-in second
+    (`tools/opening_chain_km.sh`), and the assembly and the mix start the film at 0 (`tools/finalize_km.sh`).
+17. **V2 structure.** The V1 picture with archive-led blocks cut in on phrase starts (`tools/assemble_v2.py`): Lt Allaire's printed diary
+    with a marker on the spoken line ("Maj. Ferguson" / "an hour and five minutes" / "taken prisoners, about six hundred" / "They condemed
+    thirty" / "swung off three at a time"), charcoal cards (Campbell: no portrait is known; ONLY ABOUT 130; the question; the date; the
+    chapter), the 1775 map with our red ring (Hillsborough; the printed "King Mountain"), the 1881 monument engraving (later material,
+    labelled). After critic A (39 s without a map): the film returns to the map for the prisoners' march and for Biggerstaff's at night.
+    Sound: the locked mix; under the archive blocks only voice and music (no map effects).
+18. **No face in any version.** Wikimedia Commons' image host refused every request (HTTP 429) over three hours, so Ferguson's miniature
+    and the 1863 engraving were not fetched; nothing was done to get around it. Ferguson is shown by the Loyalist diarist's own words.
+19. **Critics: ONE round per version, then fixes** (the brief). Scores (overall):
+
+    | Version | Critic A (look) | Critic B (story, sync) | Must-fixes, all applied |
+    |---|---|---|---|
+    | V1 OURS | 6 (look vs r22 7: "no drift in the locked blocks") | 7 (sound 9) | static 12 s opening -> earlier dive; seam plaque ghost |
+    | V2 DOCUMENTARY MIX | 5.5 (realism 8) | 7.5 (story + sync 8), judged after A's fixes | broken headline card; 39 s without a map; illegible Hillsborough shot |
+    | V3 FREE STYLE | 6.5 (realism 7) | 7 (sound 8) | white flags invisible (a CSS zoom bug); soft battle close-up; Ferguson's fall late |
+
+    The scores are for the cuts BEFORE the fixes; no second round was run (time-box). Stakes line: PASS from critic B in all three.
+20. **Not done after the critics (owner backlog):** V1: tags, stamp, carved labels and key sub-lines are small on a phone (locked kit
+    sizes); the dive's blue column cannot step (the locked pin set has timed red boxes only). V2: the diary pages show 12-17 lines (only
+    the marked line reads on a phone); one black frame before each archive fade-in. V3: the wooden blocks are still CSS blocks, not 3D.
