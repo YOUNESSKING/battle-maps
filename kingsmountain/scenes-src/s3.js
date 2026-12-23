@@ -61,7 +61,7 @@ const FLAGPOLE = (w) => gsap.set(w.firstElementChild, { scale: BSC, transformOri
 const GONE = (id, t, from, dx, dy) => { B.move(id, t, 0.5, from[0] + dx, from[1] + dy, "power1.out"); tl.to(B.units[id].el, { autoAlpha: 0, duration: 0.42, ease: "power1.in" }, t + 0.08); };
 // parchment card; 0.45 s rise
 const PCARD = (txt, top, t, until, size = 62) => { const el = scr0(`<div style="padding:16px 44px 18px;background:linear-gradient(#f2e8cd,#e2d0a6);border:2px solid #8a6d3b;box-shadow:0 22px 44px rgba(0,0,0,.55);text-align:center">
-  <div style="font-family:Oswald;font-weight:700;font-size:${size}px;letter-spacing:.06em;color:#2a2014;white-space:nowrap">${txt}</div></div>`, `left:0;right:0;top:${top}px;display:flex;justify-content:center;`);
+  <div style="font-family:Oswald;font-weight:700;font-size:${size}px;letter-spacing:.06em;color:#2a2014;white-space:nowrap">${txt}</div></div>`, `left:360px;right:0;top:${top}px;display:flex;justify-content:center;`);   // right of the south-west end: clear of every box
   tl.fromTo(el, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, t);
   if (until != null) tl.to(el, { autoAlpha: 0, duration: 0.3 }, until); return el; };
 const PULSE = (el, t, k = 1.22) => { const s0 = +gsap.getProperty(el, "scale") || 1; tl.fromTo(el, { scale: s0 }, { scale: s0 * k, duration: 0.22, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };   // from the box's own scale (2h: 1.5)

@@ -1,0 +1,70 @@
+[
+ {
+  "scene": "s1",
+  "date": [
+   [
+    0,
+    "7 OCTOBER 1780"
+   ]
+  ],
+  "time": [],
+  "key": [],
+  "hide": []
+ },
+ {
+  "scene": "s2",
+  "date": [
+   [
+    0,
+    "7 OCTOBER 1780"
+   ]
+  ],
+  "time": [
+   [
+    8.38,
+    "3 IN THE AFTERNOON"
+   ]
+  ],
+  "key": [
+   [
+    2.96,
+    24.56
+   ]
+  ],
+  "hide": []
+ },
+ {
+  "scene": "s3",
+  "date": [
+   [
+    0,
+    "7 OCTOBER 1780"
+   ]
+  ],
+  "time": [
+   [
+    0,
+    "3 IN THE AFTERNOON"
+   ]
+  ],
+  "key": [],
+  "hide": []
+ },
+ {
+  "scene": "s4",
+  "date": [
+   [
+    0,
+    "7 OCTOBER 1780"
+   ]
+  ],
+  "time": [],
+  "key": [
+   [
+    0.3,
+    11.2
+   ]
+  ],
+  "hide": []
+ }
+]

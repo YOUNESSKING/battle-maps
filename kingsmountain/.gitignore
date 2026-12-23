@@ -81,3 +81,6 @@
 !/build/sheets/
 !/build/maps_proof.jpg
 !/build/furniture.json
+
+!/kit_shots/
+!/research/*.json

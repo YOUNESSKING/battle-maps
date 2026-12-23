@@ -39,7 +39,7 @@ const W_ = { about: 0.76, patriot: 2.96, virginia: 4.10, carolinas: 5.16, beyond
   downhill: 15.88, again1: 17.83, again2: 18.44, each: 19.55, gave: 21.06, ground: 21.34, then: 21.84, back: 22.34, tree: 22.70, tree2: 23.26 };   // measured onsets (scene s)
 const V1 = 13.97, V2 = 18.83, V3 = 23.83;   // the voice pauses
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
-const KEYS = [[0, 1386, 800, 2.15], [W_.patriot, 1376, 806, 2.1, "sine.inOut"], [W_.three - 0.3, 1420, 808, 2.3, "sine.inOut"], [W_.surr, 1442, 808, 2.75, "sine.inOut"], [V1 - 0.2, 1442, 806, 3.0, "sine.inOut"],
+const KEYS = [[0, 1366, 804, 2.45], [W_.patriot, 1358, 808, 2.4, "sine.inOut"], [W_.three - 0.3, 1420, 808, 2.45, "sine.inOut"], [W_.surr, 1442, 808, 2.75, "sine.inOut"], [V1 - 0.2, 1442, 806, 3.0, "sine.inOut"],
   [W_.downhill, 1420, 832, 3.2, "sine.inOut"], [16.9, 1424, 822, 3.15, "sine.inOut"], [W_.again2, 1452, 786, 3.15, "sine.inOut"], [20.3, 1444, 802, 3.05, "sine.inOut"],
   [W_.ground, 1442, 806, 2.95, "sine.inOut"], [V3 - 0.2, 1442, 806, 3.2, "sine.inOut"], [END, 1446, 804, 3.24, "sine.inOut"]];
 CAM_KEYS = KEYS;   // CAM_AT (VFRONT) reads the path before camera() at the end (after the volleys fill _VT)
@@ -64,8 +64,8 @@ const SLICE = (L, s0, s1) => { const out = []; let acc = 0;   // the part of pol
   return out; };
 const LLEN = (L) => L.reduce((a, p, i) => (i ? a + Math.hypot(p[0] - L[i - 1][0], p[1] - L[i - 1][1]) : 0), 0);
 // a paper tag under / over a unit box (screen px, it travels with the box), on its spoken word
-const TAG = (id, text, dy, t, until) => { const d = document.createElement("div");
-  d.style.cssText = `position:absolute;left:50%;top:${dy}px;transform:translate(-50%,0);padding:3px 14px 5px;background:linear-gradient(#f2e8cd,#e2d0a6);border:1.5px solid #8a6d3b;box-shadow:0 6px 14px rgba(0,0,0,.5);font-family:Oswald;font-weight:700;font-size:32px;letter-spacing:.05em;color:#2a2014;white-space:nowrap`;
+const TAG = (id, text, dx, dy, t, until) => { const d = document.createElement("div");
+  d.style.cssText = `position:absolute;left:calc(50% + ${dx}px);top:${dy}px;transform:translate(-50%,0);padding:3px 14px 5px;background:linear-gradient(#f2e8cd,#e2d0a6);border:1.5px solid #8a6d3b;box-shadow:0 6px 14px rgba(0,0,0,.5);font-family:Oswald;font-weight:700;font-size:32px;letter-spacing:.05em;color:#2a2014;white-space:nowrap`;
   d.textContent = text; B.units[id].el.firstElementChild.appendChild(d); gsap.set(d, { autoAlpha: 0 }); tl.to(d, { autoAlpha: 1, duration: 0.1 }, t); tl.to(d, { autoAlpha: 0, duration: 0.3 }, until); B.units[id].el.style.zIndex = 30; };
 BW.dateNow("7 OCTOBER 1780");
 BW.time(W_.three - 0.55, { hands: "15:00", header: "7 OCTOBER 1780" }); SFX("tick", W_.three);
@@ -91,7 +91,7 @@ const ROUTE = {}, Q = { trail: false, dust: false };
 BLUE.forEach((id, i) => { const L = BS[id][1] < 0 ? LR : LL, end = ST(id, RING), s1 = id === "chr" ? LLEN(LL) : NEAR(L, end);
   ROUTE[id] = [...SLICE(L, S0[id], s1), end];
   UNIT(id, "allies", ROUTE[id][0], "infantry", { ech: "", t: W_.about - 0.2 + 0.09 * [3, 2, 1, 0, 3, 2, 1, 0][i] }); });   // the column heads first
-TAG("cam", "VIRGINIA", 62, W_.virginia, W_.three - 0.2); TAG("win", "THE CAROLINAS", 62, W_.carolinas, W_.three - 0.2); TAG("she", "BEYOND THE MOUNTAINS", -62, W_.beyond, W_.three - 0.2);
+TAG("cam", "VIRGINIA", -92, 46, W_.virginia, W_.three - 0.2); TAG("win", "THE CAROLINAS", 120, 58, W_.carolinas, W_.three - 0.2); TAG("she", "BEYOND THE MOUNTAINS", -110, -84, W_.beyond, W_.three - 0.35);
 const T_RIDE = W_.patriot + 0.05;
 BLUE.forEach((id) => march(id, ROUTE[id], T_RIDE, W_.surr - T_RIDE, { n: 60, dust: false }));
 // the climb: the SE side lands on "climbed", the NW side and the NE end on "every"
