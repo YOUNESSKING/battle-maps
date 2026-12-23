@@ -1,5 +1,7 @@
 # START HERE: flag fix for Custer #23, Hancock #26 and Buford #28 (owner 2026-12-23)
 
+**STOPPED BY THE OWNER on 2026-12-23 after Custer ("Stop fixing any other flags in the other ones").** Custer #23 was fixed and re-delivered (PR #225). Hancock #26 and Buford #28 are NOT fixed and stay as delivered; the housekeeping step for `littlebighorn/` and `geronimo/` is cancelled. Do not resume this brief unless the owner asks.
+
 You are the session **"Flag fix Custer Hancock Buford"**. Read this file, then `CLAUDE.md` (the line "CONFEDERATE FLAG = THE FIRST NATIONAL ONLY"), then each film's `README.md` and `OWNER_DECISIONS.md` before you change anything.
 
 ## 0. The owner's decisions (binding)
