@@ -49,7 +49,7 @@ ffmpeg -v error -y -i $KW/shot1_orbit.mp4 -i $A -i $KW/shot2_atlas.mp4 -i build/
 [7:v]format=rgba,fade=in:st=29.34:d=0.15:alpha=1,fade=out:st=60.0:d=0.3:alpha=1,$O[o3];
 [14:v]format=rgba,fade=in:st=23.9:d=0.1:alpha=1,fade=out:st=35.85:d=0.1:alpha=1,$O[o4a];
 [8:v]format=rgba,fade=in:st=35.76:d=0.1:alpha=1,fade=out:st=45.3:d=0.2:alpha=1,$O[o4];
-[9:v]format=rgba,fade=in:st=60.55:d=0.2:alpha=1,fade=out:st=74.7:d=0.2:alpha=1,$O[o5];
+[9:v]format=rgba,fade=in:st=60.9:d=0.2:alpha=1,fade=out:st=74.7:d=0.2:alpha=1,$O[o5];
 [x4][o2]overlay[y2];[y2][o3]overlay[y3];[y3][o4a]overlay[y3a];[y3a][o4]overlay[y4];[y4][o5]overlay=shortest=1,format=yuv420p[x5]" -map "[x5]" -c:v libx264 -preset medium -crf 15 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -r 30 -an build/v9_video.mp4
 python3 tools/mix_v9_km.py
 ffmpeg -v error -y -i build/v9_video.mp4 -i build/v9_audio.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart build/KingsMountain_V9_kit.mp4

@@ -174,6 +174,9 @@ def pictures(spec_path):
     for n in range(B0, B1):
         u = (n - B0) / D2["push_frames"]; under = zoom(last, 1 + D2.get("push", 3.0) * u * u, *D2["pin"]).astype(np.float32)
         col, a = cloud(n_in * min(1.0, (n - ci) / (jf - ci))); a = a * sm((n - ci) / 5)
+        # where the cloud is being CLOSED by force, the colour must be cloud too: the keyed source still holds its own ground (dark forest)
+        # wherever its cloud had a gap, which flashed as hard-edged dark holes (round 4). Gaps take the colour of the cloud around them.
+        fill = cv2.GaussianBlur(col * a, (0, 0), 45) / np.maximum(cv2.GaussianBlur(a, (0, 0), 45), 1e-3)[..., None]; col = col * a + fill * (1 - a)
         a = np.maximum(a, sm((n - jf + 6) / 7))                                # closed cloud from jump_f on: nothing of the desk is left to ghost over the battle
         if n > jf:                                                             # the closed cloud keeps coming at the camera (no stall before the battle film's cloud)
             zc = 1 + 0.5 * ((n - jf) / (B1 - 1 - jf)) ** 1.3; col, a = zoom(col, zc, 0.5, 0.5).astype(np.float32), zoom(a, zc, 0.5, 0.5).reshape(H, W, 1)

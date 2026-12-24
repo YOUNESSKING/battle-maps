@@ -132,6 +132,11 @@ Not measured, and why: a ghost or double exposure inside a join. The best linear
 - **When two mixes are joined, slide one onto the voice as it sits in the other MIX**, not onto a stem (the free mix's voice sat 95 samples behind its own stem). Gate A12 looks in two bands.
 - A dissolve between two battle scenes on the same framing is 5 frames at most (longer shows twin boxes).
 
+### Round 4 of the critics
+
+- **Where cloud is closed by force, its colour is cloud.** A keyed cloud frame still holds the source film's ground wherever its cloud had a gap; forcing the alpha up showed that ground as hard-edged dark holes for single frames. The block fills gaps with the colour of the cloud around them before it closes the cloud.
+- A furniture plate that comes back after a camera move comes back when the boxes are clear of its place (the side key at 60.9 s).
+
 ## 10. Known limits of the reference (say so in a new film's notes if they remain)
 
 See the end of `kingsmountain_test/NOTES.md` (V9 section) for the list that was true when V9 was delivered.

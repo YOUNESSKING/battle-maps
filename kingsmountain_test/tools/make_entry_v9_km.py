@@ -9,7 +9,8 @@ def frames(a, b):
                         "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True, check=True).stdout
     return [np.frombuffer(r, np.uint8, W * H * 3, k * W * H * 3).reshape(H, W, 3).astype(np.float32) for k in range(b - a)]
 src = frames(303, 304)[0][222:1077, 400:1920]; src = cv2.flip(cv2.resize(src, (W, H), interpolation=cv2.INTER_CUBIC), 1)   # thick cloud, the block's crop
-a0 = cv2.GaussianBlur(np.clip((src[..., 0] - 92) / 80, 0, 1), (0, 0), 2.5)
+a0 = cv2.GaussianBlur(np.clip((src[..., 0] - 92) / 80, 0, 1), (0, 0), 14)      # a soft rim (round 4: the puff had one hard edge)
+src = cv2.GaussianBlur(src, (0, 0), 3)
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); cx, cy = 0.93 * W, 0.36 * H
 mask = np.clip(1.25 - np.hypot((xx - cx) / 520, (yy - cy) / 400), 0, 1); mask = mask * mask * (3 - 2 * mask)
 p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "12",
