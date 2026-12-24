@@ -164,3 +164,9 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
     renders: the lamp's light, fall-off and shadows stay, half of its warmth stays, rivers and sea read blue, the ground a warm green.
     One number (`WARMTH` in `desk/plate_tools/plate_colour.py`) drives the plates and the three moving desk shots; proof
     `build/sheets/plates_colour_proof3.jpg`. All desk scenes are rendered once more with it.
+30. **Three words voice A had changed are fixed** ("rode" heard as "rolled", "army" as "arming", "out of" losing "of"). The plain
+    voice was right; the conversion was not, and converting again gave the same result. Cure: one phoneme of each sentence re-spoken
+    in the plain voice, that sentence converted alone, level-matched and spliced into its own time span (`tools/voice_splice_km.py`).
+    Film length unchanged; word starts moved by at most 60 ms, in one sentence only. Two transcription models now hear all three
+    right. No one in the build can listen: a human ear on voice A before publishing is still advised (also "shot from the saddle"
+    at 7:07, which one of the two models hears as "shocked").
