@@ -57,10 +57,19 @@ const th1=D.thread(B1,tMar-.1,2.3), th2=D.thread(B2,tMar+1.9,1.9,{ease:"none"});
 D.cam(tMar-.6,2.2,{x:1690,y:640,s:.36,tilt:20,rot:-1},"sine.inOut"); D.drift(tMar+1.6,2.4,{push:.03});
 D.cam(tTw-.3,3.2,{x:1660,y:720,s:.33,tilt:23,rot:-1.5}); D.drift(tTw+2.9,3.4,{push:.03});
 show(CH,tMar+.6,tTw-.3);
+/* no two boxes ever touch: a box stands on its road at the nearest place behind the one ahead that leaves both free ON SCREEN (WB x HB px = a box and a little air), whatever the zoom or the view */
+const WB=115, HB=70, c01=v=>Math.max(0,Math.min(1,v)), onScr=(q,t)=>{ if(D.toScreen) return D.toScreen([q[0]/2,q[1]/2]); const c=D.camAt(t); return [(q[0]-c.x)*c.s,(q[1]-c.y)*c.s*Math.cos(c.tilt*Math.PI/180)]; };
+const behind=(path,s,q,t,m)=>{ const free=v=>{ const a=onScr(path.at(v),t); return Math.max(Math.abs(a[0]-q[0])/WB,Math.abs(a[1]-q[1])/HB)>=m; }; if(m<=0||free(s)) return s; let d=6; while(!free(s-d)){ d+=6; if(d>s+6) return -1; } let a=d-6, b=d; for(let i=0;i<9;i++){ const c=(a+b)/2; if(free(s-c)) b=c; else a=c; } return s-b; };
+/* the same without any leap in a bend: follow(s) <= behind(s), and a box never goes more than 1.35 times as fast as the one ahead */
+const FOLLOW=(path)=>{ const m={t:null}; return (s,t)=>{ if(m.t!==t){ m.t=t; m.f=new Map(); } const G=14, f=k=>{ let v=m.f.get(k); if(v==null){ const u=k*G; v=u<=0?-1:behind(path,Math.min(u,path.L),onScr(path.at(u),t),t,1)+Math.max(0,u-path.L); m.f.set(k,v); } return v; }; const k0=Math.floor(s/G); let r=s<=0?-1:behind(path,Math.min(s,path.L),onScr(path.at(s),t),t,1)+Math.max(0,s-path.L); for(let k=k0-32;k<=k0+33;k++){ const v=f(k)+1.35*Math.abs(s-k*G); if(v<r) r=v; } return Math.max(-1,r); }; };
+/* a column on a road: lead = the first box's way along it; every box keeps clear of the one ahead and shows once it is on the road; edge = where they go out */
+const FILE=(P,units,lead,t0,edge)=>{ const FO=FOLLOW(P), m={t:null}; const at=t=>{ if(m.t===t) return m.s; const s=[lead.at(t)]; for(let i=1;i<units.length;i++) s.push(s[i-1]<=0?-1:FO(s[i-1],t)); m.t=t; m.s=s; return s; }; units.forEach((u,i)=>{ const o=u.op; u.pos=t=>P.at(Math.max(0,at(t)[i])); o.v0=1; u.op={at:t=>o.at(t)*c01((t-t0)/.2)*(i?c01(at(t)[i]/40):1)*(edge?c01((edge-at(t)[i])/60):1),to:(...a)=>o.to(...a)}; }); };
+/* boxes set down side by side land without the big swing of the kit's hit (1.9x and from above), which would lie over the neighbour for 3-8 frames: only a small press */
+const flat=u=>{ const s=u.sc, p=u.pos, e=t=>u.dt!=null&&t<u.dt?1-Math.pow(Math.max(0,Math.min(1,(t-u.dt+.26)/.26)),3):0; u.sc={at:t=>s.at(t)*(1+.02*e(t))/(1+.9*e(t)),to:(...a)=>s.to(...a)}; u.pos=t=>{ const q=p(t), k=e(t); if(!k) return q; const c=D.camAt(t); return [q[0],q[1]+45*k/(c.s*Math.cos(c.tilt*Math.PI/180))]; }; return u; };
 const GAPC=114, NC=6, col=D.column(["b","r","r","r","r","b"],[B1,B2,B2X],{t:tMar-.1,stagger:.18,gap:GAPC}), edge=(col.P.ends[1])/col.P.L*.985;
 D.land("column-leaves",tMar,"the prisoner column starts off the ridge");
-const tail=(NC-1)*GAPC/.36, Smax=col.P.L*edge+tail, SC=D.track(0).to(tMar,tTw-.25-tMar,Smax,"sine.inOut"), S6=u=>SC.at(u);
-col.units.forEach((u,i)=>{ const s=t=>S6(t)-i*GAPC/D.camAt(t).s; u.pos=t=>col.P.at(s(t)); let q=tMar; while(q<tTw&&s(q)<col.P.L*edge) q+=1/30; u.op.to(q-.12,.25,0,"power1.in"); });
+const tail=(NC-1)*GAPC/.36, Smax=col.P.L*edge+tail+250, SC=D.track(0).to(tMar,tTw-.25-tMar,Smax,"sine.inOut"), S6=u=>SC.at(u);
+FILE(col.P,col.units,SC,tMar-.1,col.P.L*edge); D.hide(col.units,tTw-.35,.3);   // the last one is gone before the slip says December
 D.date(tTw,"DECEMBER 1780");
 D.num(W("k-5","hundred",2),t6-.35,{n:ABOUT+"130",caption:"STILL PRISONERS",colour:"ox",size:180,right:150,top:492,rot:1.3,id:"130-left"});
 D.line(P("k-5","So where"),t6-.35,"WHERE DID THE REST GO?",{top:926,left:1150,size:58,spacing:10,slam:true});
@@ -75,7 +84,7 @@ D.slip(tB+2/30,t7-.4,"BIGGERSTAFF’S",{left:556,top:228,rot:1.2,size:52});   //
 /* the 2h colours must survive the torch: the boxes are drawn ABOVE the night and torch layers, on the spot of their map box */
 const lift=(u)=>{ const e=document.createElement("div"); e.className=u.b.className; e.style.margin="0"; e.style.transformOrigin="0 0"; e.style.left=e.style.top="0"; const l=document.querySelector("#scr"); l.insertBefore(e,l.firstChild); u.b.style.visibility="hidden";
   D.always(()=>{ const o=u.b.style.opacity; e.style.opacity=o; if(+o<=0) return; const b=u.b.getBoundingClientRect(); e.style.transform=`translate(${b.left.toFixed(2)}px,${b.top.toFixed(2)}px) scale(${(b.width/54).toFixed(4)},${(b.height/36).toFixed(4)})`; e.style.filter="brightness(.9)"; }); return u; };
-const camp=[["b",-208,58],["b",-160,-52],["b",160,-52],["b",208,58],["r",-104,58],["r",0,62],["r",104,58]].map(([s,x,y],i)=>D.unit(s,[1140+x/2,509+y/2],{t:tV+.12*i,id:i?null:"victors-and-prisoners"})).map(lift);
+const camp=[["b",-208,58],["b",-160,-52],["b",160,-52],["b",208,58],["r",-104,58],["r",0,62],["r",104,58]].map(([s,x,y],i)=>flat(D.unit(s,[1140+x/2,509+y/2],{t:tV+.12*i,id:i?null:"victors-and-prisoners"}))).map(lift);
 D.slip(W("k-6","trial"),tTh-.05,"ON TRIAL",{ox:true,left:300,top:640,size:56,rot:-1});
 D.torch(BIG,P("k-6","at a farm"),t7-.5,{swell:P("k-6","by torchlight")});
 D.tally(tTh,t7-.4,{h:"THIRTY OR MORE<br>CONDEMNED",n:30,h2:"NINE HANGED",t2:tNi,n2:9,top:70,right:110,groups:[[3,tNi+.3],[3,t3],[3,P("k-6","from an oak")]],id:"thirty-condemned"});
@@ -92,12 +101,12 @@ D.tag(KM,"KINGS MOUNTAIN",{t:tKm+2/30,dx:-880,dy:-30,size:60,until:tPr-.2,rot:-1
 D.line(tWh,tPr-.25,"WHAT HAPPENED NEXT",{top:250,size:64,spacing:12});
 D.line(tBo,tPr-.25,"TO BOTH ARMIES",{top:365,size:50,spacing:14});
 D.cam(tPr-.5,2.2,{x:1560,y:700,s:.36,tilt:22,rot:-1.4});
-const th3=D.thread([B1,B2],tPr-.1,2.6,{until:tHu-.3}), c3=D.column(["r","r","r"],[B1,B2],{t:tPr,gap:138}); c3.march(tPr,3.6,.62); c3.hide(tMen+1.2,.6);
+const th3=D.thread([B1,B2],tPr-.1,2.6,{until:tHu-.3}), c3=D.column(["r","r","r"],[B1,B2],{t:tPr,gap:138}), LD3=D.track(0).to(tPr,3.6,.62*c3.P.L,"power1.inOut"); FILE(c3.P,c3.units,LD3,tPr); c3.hide(tMen+1.2,.6);
 D.land("prisoners-go",tPr,"the red column starts again");
 D.slip(P("k-7","prisoners"),tMen-.25,"THE PRISONERS",{size:60,right:130,bottom:150});
 D.cam(tMen-.3,2.6,{x:1240,y:770,s:.37,tilt:21,rot:-1.6});
-const w1=D.unit("blue",[1540,985],{t:tMen+2/30,id:"winners-1"}), w2=D.unit("blue",[1705,1040],{t:tMen+.2});
-D.move(w1,[[1040,690],[640,430],[330,300]],tMen+.4,3.2); D.move(w2,[[1180,800],[800,560],[480,400]],tMen+.4,3.2); D.hide([w1,w2],tHu-.5,.35);   // gone before the big 1930
+const w1=flat(D.unit("blue",[1540,1000],{t:tMen+2/30,id:"winners-1"})), w2=flat(D.unit("blue",[1705,1055],{t:tMen+.2}));
+D.move(w1,[[1220,960],[800,740],[330,420]],tMen+.4,3.2); D.move(w2,[[1390,1030],[960,850],[480,540]],tMen+.4,3.2); D.hide([w1,w2],tHu-.5,.35);   // gone before the big 1930
 D.slip(P("k-7","the men who beat"),tHu-.3,"THE MEN WHO BEAT THEM",{size:50,right:130,bottom:150});
 D.big(tHu,tRi-.5,"1930",{id:"year-1930",out:.4,top:230}); D.date(P("k-7","fifty years later"),"1930");
 D.big(tPres,tRi-.5,"AN AMERICAN PRESIDENT",{sub:true,top:660,size:80,spacing:16,out:.4});
