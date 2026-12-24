@@ -99,7 +99,7 @@ def slip(ev, f):
         prev = [e for e in ev if e[0] < cur[0]]; return (prev[-1][1], f"out{f - cur[0]}") if prev and prev[-1][1] else None
     return (cur[1], "full") if cur and cur[1] else None
 def furn_state(p, f):
-    if p["kind"] not in ("stylew", "dive", "rise"): return []
+    if p["kind"] not in ("stylew", "dive", "rise") and not (p["kind"] == "clip" and p.get("furniture")): return []
     out = []; s = slip(FN["dates"], f)
     if s: out.append(("date", s[0], s[1], 1.0))
     s = slip(FN["times"], f)
@@ -189,7 +189,8 @@ def main():
         if u < 0 or v > p["S"]["n"]: bad.append(f"{p['id']}: needs source frames {u}..{v} of {p['S']['n']}")         # one held frame at the very end (rounding) is allowed
     short = [b for b in bad if "needs" in b]; print(f"film frames {N0}..{N1} of {L['n']}, {W}x{H}; missing: {', '.join(b.split(':')[0] for b in bad if 'no render' in b) or 'none'}; optional clips not there: {L['missing_clips'] or 'none'}", flush=True)
     for b in short: print("WARNING short source (the last frame is held):", b, flush=True)
-    st = ED.stale(L)
+    st = ED.stale(L); fb = ED.fallbacks(L)
+    if fb: print("NOTE drawn desk used, plate render missing:", ", ".join(fb), flush=True)
     if st: print("WARNING stale renders (the scene was rebuilt later; picture and sounds may disagree):", ", ".join(st), flush=True)
     if a.final and bad: raise SystemExit("--final: fix these first:\n  " + "\n  ".join(bad))
     if a.dry: return

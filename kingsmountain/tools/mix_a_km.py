@@ -5,7 +5,7 @@ usage: python3 tools/mix_a_km.py [--from S --to S] [--voice auto|A|plain] [--sta
   --stand-in = the locked music instead of sound/es/ (when the Epidemic files are not there)"""
 import argparse, glob, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import sound_km as S, numpy as np, soundfile as sf
-from scipy.ndimage import uniform_filter1d
+from scipy.ndimage import uniform_filter1d, maximum_filter1d
 a = argparse.ArgumentParser(); a.add_argument("--from", dest="a", type=float, default=0); a.add_argument("--to", dest="b", type=float); a.add_argument("--voice", default="auto"); a.add_argument("--stand-in", action="store_true"); a.add_argument("--out", default=f"{S.K}/build/KM_mix_A.wav"); a = a.parse_args()
 SR, db, ED = S.SR, S.db, S.ED; L = ED.load(); f0, f1 = S.window(L, a.a, a.b); T0 = f0 / 30; n = int(round((f1 - f0) / 30 * SR)); F = 1 / 30; ES = f"{S.K}/sound/es"
 rms = lambda x: float(np.sqrt(np.mean(x.astype(np.float64) ** 2)) + 1e-9); dB = lambda x: 20 * np.log10(x + 1e-9)
@@ -40,6 +40,15 @@ else:
         p = int(round((lo - T0) * SR)); y *= w[:, None]; u0, u1 = max(0, p), min(n, p + m); mu[u0:u1] += y[u0 - p:u1 - p]; used.append(f"{b['track']} {max(lo, T0):.0f}-{min(hi, Tn):.0f} s"); short = o + m - len(x)
         if short > 3 * SR: print(f"WARNING bed {b['track']} ends {short / SR:.1f} s before its section does")
 mu *= (db(2.0 * gap) * (1 - (1 - db(-4)) * env))[:, None]                                              # 4 dB down under the voice, 2 dB up in the chapter gaps
+# no holes: where the bed itself falls quiet (a rest, a dying tail) it is lifted to within 4 dB of its usual level, by at most 22 dB, slowly
+_h = SR // 10; _m = n // _h; _e = np.array([rms(mu[i * _h:(i + 1) * _h]) for i in range(_m)]) ** 2; _d = dB(np.sqrt(uniform_filter1d(_e, 15, mode="nearest"))); _ref = np.median(_d); _g = np.clip(_ref - 4 - _d, 0, 22)
+_t = T0 + np.arange(_m) * .1; _g[(_t < 1.5) | (_t > L["n"] / 30 - 5)] = 0; _g = uniform_filter1d(maximum_filter1d(_g, 9), 13, mode="nearest"); mu *= db(np.interp(np.arange(n), np.arange(_m) * _h + _h / 2, _g)).astype(np.float32)[:, None]
+MW = SR * 2; mw = np.array([dB(rms(mu[j:j + MW])) for j in range(0, n - MW + 1, SR // 2)])                 # the music stem alone, 2 s windows every 0.5 s
+inn = np.array([(T0 + j * .5 >= 2) and (T0 + j * .5 + 2 <= L["n"] / 30 - 4) for j in range(len(mw))]); od = [j for j in np.argsort(mw) if inn[j]]; q5 = []
+for j in od:
+    if all(abs(j - i) > 8 for i in q5): q5.append(j)
+    if len(q5) == 6: break
+print("music stem, quietest 2 s windows:", ", ".join(f"{mw[j]:.1f} dB at {T0 + j * .5:.1f} s" for j in q5), f"| median {np.median(mw[inn]):.1f} dB")
 # ------------------------------------------------ effects on visible actions
 fx = np.zeros((n, 2), np.float32); onset = lambda x: int(np.argmax(np.abs(x).max(1) > .25 * np.abs(x).max()))
 def put(x, t, g, on):
@@ -47,11 +56,12 @@ def put(x, t, g, on):
 tapf = glob.glob(f"{ES}/ES_*Tap On Paper*.wav"); cf = sorted(glob.glob(f"{ES}/ES_*Card*.wav")); ntap = ncard = 0; gapv = []; nodesk = []
 if tapf and cf:
     tap = S.load(tapf[0]); C = [S.load(f) for f in cf]; ev = []
-    for p in L["R"]:
+    mute = [(c["f0"], c["f1"]) for c in L["clips"] if not c.get("sounds")]
+    for p in L["R0"]:
         if p["kind"] != "desk" or p["miss"] and not ED.land(p): nodesk += [p["id"]] * (p["kind"] == "desk"); continue
         J = ED.land(p)
         if J is None: nodesk.append(p["id"]); continue
-        see = lambda t: p["f0"] <= ED.fr(t) < p["f1"] and T0 <= t < Tn
+        see = lambda t: p["f0"] <= ED.fr(t) < p["f1"] and T0 <= t < Tn and not any(x <= ED.fr(t) < y for x, y in mute)
         ev += [(c["t"] + p["scene_start"], "tap") for c in J["land"] if (c["id"].startswith("pin") or "pin touches" in c["what"]) and see(c["t"] + p["scene_start"])]; ev += [(t + p["scene_start"], "card") for t in J["paper"] if see(t + p["scene_start"])]
     for v in ED.overlays(L["E"]): ev += [(t + v["start"], "card") for t in v["land"]["paper"] if T0 <= t + v["start"] < Tn]          # the page over the battle
     hits = [ED.tm(v["t"]) for v in L["E"].get("fx", [])]; last = {}; pins = [t for t, q in ev if q == "tap"]
@@ -70,14 +80,26 @@ if tapf and cf:
         if v.get("sync"): x[:m] *= np.linspace(0, 1, m)[:, None] ** 2
         on = int(np.argmax(uniform_filter1d((x ** 2).mean(1), SR // 5))) if v.get("sync") == "loudest" else onset(x); put(x, t if v.get("sync") else t + F, db(v["db"]) / np.abs(x).max(), on); print(f"fx {t:7.2f} s  {v['what']}")
     fx *= (1 - .35 * env)[:, None]
-w = SR // 20; q = lambda x: np.sqrt(np.maximum(uniform_filter1d((x ** 2).mean(1), w), 0))[::w]; ve, fe = q(vo), q(fx); masked = int(((fe > ve * db(-3)) & (ve > db(-30))).sum())
-sp = env > .25; lv = dB(rms(mu[sp])) - dB(rms(vo[sp])); h = SR * 10; ml = [dB(rms(mu[j:j + h])) for j in range(0, n - h // 2, h)]; g = np.float32(db(-20) / vr)
+g = np.float32(db(-20) / vr); kit = S.fit(S.load(k["fx"]), n); kit *= g; kit *= (1 - .35 * env)[:, None]                    # the kit cues (zoom sound, ticks)
+from scipy.ndimage import maximum_filter1d
+w = SR // 20; q = lambda x: np.sqrt(np.maximum(uniform_filter1d((x ** 2).mean(1), w), 0))[::w]; ve = q(vo); vv = maximum_filter1d(ve, 7)      # the word's own level, +-0.15 s
+def close(): fe = q(fx + kit); return fe, (fe > vv * db(-6)) & (vv > db(-30)) & (fe > db(-60))
+fe, m = close(); before = int(m.sum()); at = np.nonzero(m)[0] * .05 + T0
+for _ in range(3):                                                                                                                  # effects stay 6 dB under the word they touch (the guns are not touched)
+    if not m.any(): break
+    a_ = np.where(m, np.minimum(1, vv * db(-6.7) / np.maximum(fe, 1e-9)), 1); a_ = np.minimum(np.minimum(a_, np.roll(a_, 1)), np.roll(a_, -1)); a_ = np.interp(np.arange(n), np.arange(len(a_)) * w, a_).astype(np.float32)[:, None]; fx *= a_; kit *= a_; fe, m = close()
+print("effects closer than 6 dB to a word:", before, "slots of 50 ms before", [round(float(x), 1) for i_, x in enumerate(at) if not i_ or x - at[i_ - 1] > .3][:40], "->", int(m.sum()), "after")
+masked = int(m.sum())
+sp = env > .25; lv = dB(rms(mu[sp])) - dB(rms(vo[sp])); h = SR * 10; ml = [dB(rms(mu[j:j + h])) for j in range(0, n - h // 2, h)]
 DUMP = os.environ.get('DUMP_FX')          # effects + kit cues against the voice, for a level check
-if DUMP: np.save(DUMP, np.stack([vo[:, 0], fx.mean(1) + (S.fit(S.load(k['fx']), n) * (1 - .35 * env)[:, None] * g).mean(1), fx.mean(1)]))
+if DUMP: np.save(DUMP, np.stack([vo[:, 0], fx.mean(1) + kit.mean(1), fx.mean(1)]))
 mix = mu; mix += vo; mix += fx; del vo, fx
-x = S.fit(S.load(k["vo"]), n); x -= S.fit(S.load(k["vk"]), n); x *= g; mix += x; del x                                       # the gun stem = the locked mix without its voice, same balance against the voice
-x = S.fit(S.load(k["fx"]), n); x *= g; x *= (1 - .35 * env)[:, None]; mix += x; del x                                          # the kit cues (zoom sound, ticks)
+x = S.fit(S.load(k["vo"]), n); x -= S.fit(S.load(k["vk"]), n); 
+_r = [dB(rms(x[int((p["f0"] / 30 - T0) * SR) + 3 * SR:int((p["f1"] / 30 - T0) * SR)])) for p in L["R"] if p["kind"] == "desk" and p["f0"] / 30 >= T0 and p["f1"] / 30 <= Tn and p["f1"] - p["f0"] > 300]
+print(f"voice is in the mix once: the locked mix's own copy is taken out of the gun stem (left over in the desk parts, no guns there: {max(_r) if _r else -180:.0f} dB)")
+x *= g; mix += x; del x                                       # the gun stem = the locked mix without its voice, same balance against the voice
+mix += kit; del kit
 pre = a.out + ".pre.wav"; sf.write(pre, mix, SR, subtype="FLOAT"); del mix; I, gg, i, p = S.master(pre, a.out); os.remove(pre)
-print(f"MIX A ({vn}): {n / SR:.3f} s -> {i:.1f} LUFS, true peak {p:.1f} dBTP | {ntap} taps, {ncard} cards, {k['shots']} flintlock shots | music under the voice {lv:.1f} dB | desk effects within 3 dB of a word: {masked} of {len(ve)} 50 ms slots")
+print(f"MIX A ({vn}): {n / SR:.3f} s -> {i:.1f} LUFS, true peak {p:.1f} dBTP | {ntap} taps, {ncard} cards, {k['shots']} flintlock shots | music under the voice {lv:.1f} dB | effects closer than 6 dB to a word: {masked} of {len(ve)} slots")
 print("beds:", "; ".join(used)); nodesk and print("no land.json yet (no taps / cards) for:", ", ".join(nodesk)); print("wrote", os.path.relpath(a.out, S.K))
 print("music level per 10 s (dB):", " ".join(f"{x:.0f}" for x in ml))

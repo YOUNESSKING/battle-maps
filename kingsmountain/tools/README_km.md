@@ -8,6 +8,7 @@ python3 tools/assemble_km.py --from 340 --to 360          # a part (film seconds
 python3 tools/mix_a_km.py [--from S --to S]               # V5-style sound                 python3 tools/mix_b_km.py = the locked-music master
 PILOT=1 setsid nohup bash tools/finalize_km2.sh > logs/pilot.log 2>&1 &       # pilot 0-95 s, both mixes, gates
 setsid nohup bash tools/finalize_km2.sh > logs/finalize.log 2>&1 &            # the film (stops if a render is missing); MIXB=0 = mix A only
+NAME=KingsMountain_cut2 H=720 MIXB=0 setsid nohup flock /tmp/render.lock bash tools/finalize_km2.sh > logs/cut2.log 2>&1 &   # a 720p working cut under its own name
 python3 tools/gates_km.py FILM.mp4                        # gates alone
 ```
 Everything resumes: picture chunks (30 s) in `build/seg_km/`, furniture pictures in `build/furn/`, gun stems in `build/audio/`. A chunk is made
@@ -22,7 +23,9 @@ Times: film seconds, or `"q-1"` (paragraph start), `"h-5.end"`, with ` +s` / ` -
     at the piece's first frame and the play speed (-3 = backwards, 3x).
   - `dissolve` = frames blended over the start of the piece (default 10), `dissolve_from`: `held` (the old piece's last frame) or `moving` (it plays on).
   - `whoosh` = film second of the locked zoom sound (dives and rises only).
-- `clips`: optional 3D clips laid over the pieces: `at`, `in`, `dur`, `src`, `dissolve`, `dissolve_out`. File missing = the drawn desk scene shows.
+- `clips`: optional 3D clips laid over the pieces, used as soon as the file exists (nothing is re-timed): `at` (seconds, a paragraph id, or `"end"` = last narrated frame), `in`, `dur`, `src`, `dissolve`, `dissolve_out`,
+  `furniture` (date slip laid over the clip), `sounds` (keep the taps / cards of the scene under it). 1920x1080, 30 fps, video only. File missing = the piece under it shows.
+- `src` entries with `"fallback": true` (drawn desk) are used only when the plate render is missing; edit_km.py lists every one used, and every scene rebuilt after its render (STALE).
 - `cards`: full-frame chapter cards over a battle (`from` = the dark begins, `kicker_at`, `title_at`, `until`, `lift`).
 - `furniture_patch`: per scene, fields that replace those of `build/furniture.json` (collisions seen on the assembled picture).
 - `overlays`: readings over a battle: `{"id": "ovl_q2", "paras": [...]}` = the desk-kit scene `desk/scenes-src/ovl_q2.js` (only `D.doc` / `D.slip`, `D.init({pages:[],places:[],breathe:false})`),

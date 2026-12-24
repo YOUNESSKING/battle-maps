@@ -11,6 +11,7 @@ def nextstart(k): i = KEYS.index(k); return PARA[i + 1]["start"] if i + 1 < len(
 def tm(v):
     """a film time: a number, or "q-1" (paragraph start), "h-5.end", either with +s / -s ("k-5-0.21" is not allowed: write "k-5 -0.21")"""
     if v is None or isinstance(v, (int, float)): return v
+    if v == "end": return fr(T["duration"]) / FPS                        # the end of the narration = the start of the tail
     m = re.fullmatch(r"\s*([\w-]+?)(\.end)?\s*(?:\s([+-]\s*[\d.]+))?\s*", v)
     if not m or m[1] not in START: raise SystemExit(f"edit.json: cannot read the film time {v!r}")
     return (END if m[2] else START)[m[1]] + (float(m[3].replace(" ", "")) if m[3] else 0)
@@ -54,34 +55,39 @@ def load(edit=None, clips=True):
         if p["f1"] <= p["f0"]: raise SystemExit(f"edit.json: piece {p['id']} is empty or out of order ({p['f0']}..{p['f1']})")
         if "to" in p and fr(tm(p["to"])) != p["f1"]: raise SystemExit(f"edit.json: {p['id']} ends at frame {fr(tm(p['to']))} but the next piece starts at {p['f1']}")
     if R[0]["f0"] != 0: raise SystemExit("edit.json: the first piece must start at 0")
-    miss = []
+    miss = []; R0 = [dict(p) for p in R]; CL = []; zl = total - n_voice
+    if tail: R.append(dict(id="tail", kind="tail", f0=n_voice, f1=total, dissolve=0, zoom=E.get("tail_zoom", 0.04), miss=False, S=None))
     if clips:
         for c in E.get("clips", []):
             c = dict(c); c["at0"] = tm(c["at"]); c["S"] = sources(c)
             if c["S"] is None: miss.append(c["id"]); continue
-            n = c["S"]["n"] - fr(c.get("in", 0)); n = min(n, fr(c["dur"])) if c.get("dur") else n; a = fr(c["at0"]); b = min(a + n, n_voice)
-            c.update(kind="clip", f0=a, f1=b, miss=False, scene_start=None); c["S"]["start"] = c["at0"] - c.get("in", 0); c.setdefault("dissolve", 0 if a == 0 else 10); out = []
+            n = c["S"]["n"] - fr(c.get("in", 0)); n = min(n, fr(c["dur"])) if c.get("dur") else n; a = fr(c["at0"]); b = min(a + n, total)
+            c.update(kind="clip", f0=a, f1=b, miss=False, scene_start=None); c["S"]["start"] = c["at0"] - c.get("in", 0); c.setdefault("dissolve", 0 if a == 0 else 10); out = []; put = False
             for p in R:
                 if p["f1"] <= a or p["f0"] >= b: out.append(p); continue
                 if p["f0"] < a: out.append(dict(p, f1=a))
-                if p["f0"] <= a < p["f1"]: out.append(c)
-                if p["f1"] > b: out.append(dict(p, f0=b, dissolve=c.get("dissolve_out", 10), dissolve_from="held", after_clip=True))
-            R = out
-    if tail: R.append(dict(id="tail", kind="tail", f0=n_voice, f1=total, dissolve=0, zoom=E.get("tail_zoom", 0.04), miss=False, S=None))
+                if not put: out.append(c); put = True
+                if p["f1"] > b:
+                    q = dict(p, f0=b, dissolve=c.get("dissolve_out", 10), dissolve_from="held", after_clip=True)
+                    if p["kind"] == "tail": q.update(dissolve=0, zoom=p["zoom"] * (p["f1"] - b) / zl)
+                    if "src_in" in p: q["src_in"] = p["src_in"] + (b - p["f0"]) / FPS * p.get("speed", 1)
+                    out.append(q)
+            R = out; CL.append(c)
     for i, p in enumerate(R):
         if i and p["f0"] != R[i - 1]["f1"]: raise SystemExit(f"timeline hole before {p['id']}")
         p.setdefault("dissolve", 0 if i == 0 else 10); p.setdefault("dissolve_from", "held"); p.setdefault("speed", 1); p["i"] = i
-    return dict(E=E, R=R, n=total, n_voice=n_voice, missing_clips=miss)
+    return dict(E=E, R=R, R0=R0, clips=CL, n=total, n_voice=n_voice, missing_clips=miss)
 def srcframe(p, f):
     """film frame f of piece p -> frame number in its source (before clamping)"""
     if "src_in" in p: return int(round(p["src_in"] * FPS + (f - p["f0"]) * p["speed"]))      # src_in = source seconds at the piece's first frame
     return f - fr(p["S"]["start"])
 def scene_dir(p): return next((d for d in (f"{K}/scenes_v5/{p.get('scene', p['id'])}", f"{K}/scenes/{p.get('scene', p['id'])}") if os.path.isdir(d)), None) if p["kind"] == "stylew" else None
+def fallbacks(L): return sorted({p.get("scene", p["id"]) for p in L["R"] if p.get("S") and p["S"].get("fallback")})
 def stale(L):
     """renders older than their built scene: the picture and the shot log / land.json (sounds) no longer belong together"""
     o = []
     for p in L["R"]:
-        d = scene_dir(p) or (f"{K}/desk/scenes/{p.get('scene', p['id'])}" if p["kind"] == "desk" else None)
+        d = scene_dir(p) or (desk_dir(p) if p["kind"] == "desk" else None)
         if d and p.get("S") and os.path.exists(d + "/index.html") and os.path.getmtime(d + "/index.html") > os.path.getmtime(p["S"]["path"]) + 1: o.append(p["id"])
     return o
 def overlays(E):
@@ -92,6 +98,9 @@ def overlays(E):
         if not os.path.exists(d + "/scene.json"): print(f"overlay {v['id']}: scene not built", file=sys.stderr); continue
         q = json.load(open(d + "/scene.json")); v["start"] = tm(v["at"]) if "at" in v else q["t0"]; v["f0"] = fr(v["start"]); v["f1"] = v["f0"] + q["frames"]; v["land"] = json.load(open(d + "/land.json")); o.append(v)
     return o
+def desk_dir(p):
+    """the built scene behind a desk render: desk/scenes_p for a plate render, desk/scenes for a drawn one"""
+    s = p.get("scene", p["id"]); q = f"{K}/desk/scenes_p/{s}"; return q if p.get("S") and "/renders_p/" in p["S"]["path"] and os.path.exists(q + "/land.json") else f"{K}/desk/scenes/{s}"
 def logged(p, d, read):
     """a scene's log (land.json, shot log) AS IT WAS WHEN ITS RENDER WAS MADE: kept in build/audio/logs/ per render, so a later rebuild of the scene cannot move the sounds of an old picture"""
     S = p.get("S")
@@ -102,7 +111,7 @@ def logged(p, d, read):
     if fresh and not os.path.exists(c): os.makedirs(os.path.dirname(c), exist_ok=True); json.dump(v, open(c, "w"))
     return v
 def land(p):
-    d = f"{K}/desk/scenes/{p.get('scene', p['id'])}"; return logged(p, d, lambda: json.load(open(d + "/land.json"))) if p["kind"] == "desk" and os.path.exists(d + "/land.json") else None
+    d = desk_dir(p); return logged(p, d, lambda: json.load(open(d + "/land.json"))) if p["kind"] == "desk" and os.path.exists(d + "/land.json") else None
 def furniture(L):
     """film-time furniture for every Style W / dive / rise piece: dates [[film frame, text]], times [[f, text|None]], keys [[f0, f1, rows]]"""
     F = os.environ.get("KM_FURNITURE", f"{K}/build/furniture.json"); J = json.load(open(F)) if os.path.exists(F) else []
@@ -112,13 +121,14 @@ def furniture(L):
     dates, times, keys, hide = [], [], [], []; over = lambda p: p["kind"] in ("stylew", "dive", "rise")
     for x in L["E"].get("date_track", []): dates.append([fr(tm(x[0])), x[1]])
     prev = None
-    for p in L["R"]:
-        inside = lambda f: p["f0"] <= f < p["f1"]
+    for p in L["R0"]:                                                                              # dates of the desk scenes, also under a clip (a clip with "furniture" shows them)
         if p["kind"] == "desk" and land(p):
             for c in land(p)["land"]:
                 if c["what"].startswith("slip reads ") and c["id"].startswith("date-"):
                     f = fr(c["t"] + p["scene_start"])
-                    if inside(f): dates.append([f, c["what"][11:]])
+                    if p["f0"] <= f < p["f1"]: dates.append([f, c["what"][11:]])
+    for p in L["R"]:
+        inside = lambda f: p["f0"] <= f < p["f1"]
         if over(p):
             if prev is None or not over(prev): times.append([p["f0"], None, "cut"])      # the time slip never carries over from a desk scene
             x = J.get(p.get("scene", p["id"]))
@@ -151,4 +161,4 @@ if __name__ == "__main__":
         s = p["S"]; note = ""
         if s: a, b = srcframe(p, p["f0"]), srcframe(p, p["f1"] - 1); note = f"{os.path.relpath(s['path'], K)} [{a}..{b}] of {s['n']}" + ("  <-- SHORT" if max(a, b) >= s["n"] or min(a, b) < 0 else "")
         print(f"{p['f0']:6d} {p['f1']:6d}  {p['f0'] / 30:8.2f}-{p['f1'] / 30:8.2f}  {p['id']:6s} {p['kind']:7s} in:{p['dissolve']:2d} {p['dissolve_from']:6s} {'MISSING' if p['miss'] else note}")
-    print("overlays:", [[v["id"], v["f0"], v["f1"]] for v in overlays(L["E"])]); print("STALE (scene rebuilt after its render, render again):", stale(L) or "none"); print("optional clips not there:", L["missing_clips"]); F = furniture(L); print("dates", F["dates"]); print("times", F["times"]); print("keys", F["keys"])
+    print("drawn desk used instead of a plate render:", fallbacks(L) or "none"); print("overlays:", [[v["id"], v["f0"], v["f1"]] for v in overlays(L["E"])]); print("STALE (scene rebuilt after its render, render again):", stale(L) or "none"); print("optional clips not there:", L["missing_clips"]); F = furniture(L); print("dates", F["dates"]); print("times", F["times"]); print("keys", F["keys"])

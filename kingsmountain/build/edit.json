@@ -3,588 +3,70 @@
  "tail": 16,
  "tail_zoom": 0.04,
  "pieces": [
-  {
-   "id": "d0",
-   "kind": "desk",
-   "paras": [
-    "k-1",
-    "k-7"
-   ],
-   "pre": 1.0,
-   "from": 0,
-   "src": [
-    "desk/renders/d0.mp4"
-   ]
-  },
-  {
-   "id": "dive1",
-   "kind": "dive",
-   "from": 17.0,
-   "src": [
-    {
-     "path": "renders_v5/s1_open.mp4",
-     "start": 0,
-     "matrix": "bt601"
-    },
-    {
-     "path": "dive/frames_v2/f%04d.jpg",
-     "start": 0,
-     "min_frames": 580
-    }
-   ],
-   "dissolve": 15,
-   "dissolve_from": "moving",
-   "whoosh": 17.9
-  },
-  {
-   "id": "s1",
-   "kind": "stylew",
-   "paras": [
-    "k-1",
-    "k-1"
-   ],
-   "from": 19.2,
-   "src": [
-    "renders_v5/s1.mp4"
-   ],
-   "dissolve": 16,
-   "dissolve_from": "moving",
-   "_": "s1 comes in through the thinning cloud (frames 576-591): no bare ridge before the ring"
-  },
-  {
-   "id": "s2",
-   "kind": "stylew",
-   "paras": [
-    "k-2",
-    "k-2"
-   ],
-   "src": [
-    "renders_v5/s2.mp4"
-   ]
-  },
-  {
-   "id": "s3",
-   "kind": "stylew",
-   "paras": [
-    "k-3",
-    "k-3"
-   ],
-   "src": [
-    "renders_v5/s3.mp4"
-   ]
-  },
-  {
-   "id": "s4",
-   "kind": "stylew",
-   "paras": [
-    "k-4",
-    "k-4"
-   ],
-   "src": [
-    "renders_v5/s4.mp4"
-   ]
-  },
-  {
-   "id": "rise1",
-   "kind": "rise",
-   "from": "k-5 -0.21",
-   "src": [
-    {
-     "path": "build/dive_clean.mp4"
-    },
-    {
-     "path": "build/dive/clean/f%04d.jpg",
-     "min_frames": 291
-    }
-   ],
-   "src_in": 8.8,
-   "speed": -3,
-   "dissolve": 6,
-   "whoosh": 77.3
-  },
-  {
-   "id": "d0b",
-   "scene": "d0",
-   "kind": "desk",
-   "paras": [
-    "k-1",
-    "k-7"
-   ],
-   "pre": 1.0,
-   "from": "k-5 +0.123",
-   "src": [
-    "desk/renders/d0.mp4"
-   ],
-   "dissolve": 10,
-   "dissolve_from": "moving"
-  },
-  {
-   "id": "f1",
-   "kind": "desk",
-   "paras": [
-    "f-1",
-    "f-4"
-   ],
-   "src": [
-    "desk/renders/f1.mp4"
-   ]
-  },
-  {
-   "id": "f2",
-   "kind": "desk",
-   "paras": [
-    "f-5",
-    "f-8"
-   ],
-   "src": [
-    "desk/renders/f2.mp4"
-   ]
-  },
-  {
-   "id": "dive2",
-   "kind": "dive",
-   "from": "h-1",
-   "src": [
-    {
-     "path": "build/dive_clean.mp4"
-    },
-    {
-     "path": "build/dive/clean/f%04d.jpg",
-     "min_frames": 291
-    }
-   ],
-   "src_in": 6.4,
-   "speed": 1,
-   "dissolve": 15,
-   "whoosh": 349.25
-  },
-  {
-   "id": "h1",
-   "kind": "stylew",
-   "paras": [
-    "h-1",
-    "h-1"
-   ],
-   "from": "h-1 +1.17",
-   "src": [
-    "renders_v5/h1.mp4"
-   ],
-   "dissolve": 10,
-   "dissolve_from": "moving"
-  },
-  {
-   "id": "h2",
-   "kind": "stylew",
-   "paras": [
-    "h-2",
-    "h-2"
-   ],
-   "src": [
-    "renders_v5/h2.mp4"
-   ]
-  },
-  {
-   "id": "h3",
-   "kind": "stylew",
-   "paras": [
-    "h-3",
-    "h-3"
-   ],
-   "src": [
-    "renders_v5/h3.mp4"
-   ]
-  },
-  {
-   "id": "h4",
-   "kind": "stylew",
-   "paras": [
-    "h-4",
-    "h-4"
-   ],
-   "src": [
-    "renders_v5/h4.mp4"
-   ]
-  },
-  {
-   "id": "h5",
-   "kind": "stylew",
-   "paras": [
-    "h-5",
-    "h-5"
-   ],
-   "src": [
-    "renders_v5/h5.mp4"
-   ]
-  },
-  {
-   "id": "q1",
-   "kind": "stylew",
-   "paras": [
-    "q-1",
-    "q-1"
-   ],
-   "src": [
-    "renders_v5/q1.mp4"
-   ]
-  },
-  {
-   "id": "q2",
-   "kind": "stylew",
-   "paras": [
-    "q-2",
-    "q-2"
-   ],
-   "src": [
-    "renders_v5/q2.mp4"
-   ]
-  },
-  {
-   "id": "q3",
-   "kind": "stylew",
-   "paras": [
-    "q-3",
-    "q-3"
-   ],
-   "src": [
-    "renders_v5/q3.mp4"
-   ]
-  },
-  {
-   "id": "rise2",
-   "kind": "rise",
-   "from": "q-4 -0.21",
-   "src": [
-    {
-     "path": "build/dive_clean.mp4"
-    },
-    {
-     "path": "build/dive/clean/f%04d.jpg",
-     "min_frames": 291
-    }
-   ],
-   "src_in": 8.8,
-   "speed": -3,
-   "dissolve": 6,
-   "whoosh": 538.07
-  },
-  {
-   "id": "q4",
-   "kind": "desk",
-   "paras": [
-    "q-4",
-    "q-6"
-   ],
-   "from": "q-4 +0.123",
-   "src": [
-    "desk/renders/q4.mp4"
-   ],
-   "dissolve": 10,
-   "dissolve_from": "moving"
-  },
-  {
-   "id": "r1",
-   "kind": "desk",
-   "paras": [
-    "r-1",
-    "r-4"
-   ],
-   "src": [
-    "desk/renders/r1.mp4"
-   ]
-  },
-  {
-   "id": "r2",
-   "kind": "desk",
-   "paras": [
-    "r-5",
-    "r-6"
-   ],
-   "src": [
-    "desk/renders/r2.mp4"
-   ]
-  },
-  {
-   "id": "r3",
-   "kind": "desk",
-   "paras": [
-    "r-7",
-    "r-7"
-   ],
-   "src": [
-    "desk/renders/r3.mp4"
-   ]
-  },
-  {
-   "id": "p1",
-   "kind": "desk",
-   "paras": [
-    "p-1",
-    "p-4"
-   ],
-   "src": [
-    "desk/renders/p1.mp4"
-   ]
-  },
-  {
-   "id": "p2",
-   "kind": "desk",
-   "paras": [
-    "p-5",
-    "p-7"
-   ],
-   "src": [
-    "desk/renders/p2.mp4"
-   ]
-  },
-  {
-   "id": "c1",
-   "kind": "desk",
-   "paras": [
-    "c-1",
-    "c-3"
-   ],
-   "src": [
-    "desk/renders/c1.mp4"
-   ]
-  },
-  {
-   "id": "c2",
-   "kind": "desk",
-   "paras": [
-    "c-4",
-    "c-5"
-   ],
-   "src": [
-    "desk/renders/c2.mp4"
-   ]
-  },
-  {
-   "id": "m1",
-   "kind": "desk",
-   "paras": [
-    "m-1",
-    "m-4"
-   ],
-   "src": [
-    "desk/renders/m1.mp4"
-   ]
-  },
-  {
-   "id": "m2",
-   "kind": "desk",
-   "paras": [
-    "m-5",
-    "m-5"
-   ],
-   "src": [
-    "desk/renders/m2.mp4"
-   ]
-  },
-  {
-   "id": "s8a",
-   "kind": "desk",
-   "paras": [
-    "s-1",
-    "s-3"
-   ],
-   "src": [
-    "desk/renders/s8a.mp4"
-   ]
-  },
-  {
-   "id": "s8b",
-   "kind": "desk",
-   "paras": [
-    "s-4",
-    "s-5"
-   ],
-   "src": [
-    "desk/renders/s8b.mp4"
-   ]
-  }
+  {"id": "d0", "kind": "desk", "paras": ["k-1", "k-7"], "pre": 1.0, "from": 0, "src": ["desk/renders_p/d0.mp4", {"path": "desk/renders/d0.mp4", "fallback": true}]},
+  {"id": "dive1", "kind": "dive", "from": 17.0, "src": [{"path": "renders_v5/s1_open.mp4", "start": 0, "matrix": "bt601"}, {"path": "dive/frames_v2/f%04d.jpg", "start": 0, "min_frames": 580}], "dissolve": 15, "dissolve_from": "moving", "whoosh": 17.9},
+  {"id": "s1", "kind": "stylew", "paras": ["k-1", "k-1"], "from": 19.2, "src": ["renders_v5/s1.mp4"], "dissolve": 16, "dissolve_from": "moving", "_": "s1 comes in through the thinning cloud (frames 576-591): no bare ridge before the ring"},
+  {"id": "s2", "kind": "stylew", "paras": ["k-2", "k-2"], "src": ["renders_v5/s2.mp4"]},
+  {"id": "s3", "kind": "stylew", "paras": ["k-3", "k-3"], "src": ["renders_v5/s3.mp4"]},
+  {"id": "s4", "kind": "stylew", "paras": ["k-4", "k-4"], "src": ["renders_v5/s4.mp4"]},
+  {"id": "rise1", "kind": "rise", "from": "k-5 -0.21", "src": [{"path": "build/dive_clean.mp4"}, {"path": "build/dive/clean/f%04d.jpg", "min_frames": 291}], "src_in": 8.8, "speed": -3, "dissolve": 6, "dissolve_from": "moving", "whoosh": 77.3},
+  {"id": "d0b", "scene": "d0", "kind": "desk", "paras": ["k-1", "k-7"], "pre": 1.0, "from": "k-5 +0.123", "src": ["desk/renders_p/d0.mp4", {"path": "desk/renders/d0.mp4", "fallback": true}], "dissolve": 10, "dissolve_from": "moving"},
+  {"id": "f1", "kind": "desk", "paras": ["f-1", "f-4"], "src": ["desk/renders_p/f1.mp4", {"path": "desk/renders/f1.mp4", "fallback": true}]},
+  {"id": "f2", "kind": "desk", "paras": ["f-5", "f-8"], "src": ["desk/renders_p/f2.mp4", {"path": "desk/renders/f2.mp4", "fallback": true}]},
+  {"id": "dive2", "kind": "dive", "from": "h-1", "src": [{"path": "build/dive_clean.mp4"}, {"path": "build/dive/clean/f%04d.jpg", "min_frames": 291}], "src_in": 6.4, "speed": 1, "dissolve": 15, "whoosh": 349.25},
+  {"id": "h1", "kind": "stylew", "paras": ["h-1", "h-1"], "from": "h-1 +1.17", "src": ["renders_v5/h1.mp4"], "dissolve": 10, "dissolve_from": "moving"},
+  {"id": "h2", "kind": "stylew", "paras": ["h-2", "h-2"], "src": ["renders_v5/h2.mp4"]},
+  {"id": "h3", "kind": "stylew", "paras": ["h-3", "h-3"], "src": ["renders_v5/h3.mp4"]},
+  {"id": "h4", "kind": "stylew", "paras": ["h-4", "h-4"], "src": ["renders_v5/h4.mp4"]},
+  {"id": "h5", "kind": "stylew", "paras": ["h-5", "h-5"], "src": ["renders_v5/h5.mp4"]},
+  {"id": "q1", "kind": "stylew", "paras": ["q-1", "q-1"], "src": ["renders_v5/q1.mp4"]},
+  {"id": "q2", "kind": "stylew", "paras": ["q-2", "q-2"], "src": ["renders_v5/q2.mp4"]},
+  {"id": "q3", "kind": "stylew", "paras": ["q-3", "q-3"], "src": ["renders_v5/q3.mp4"]},
+  {"id": "rise2", "kind": "rise", "from": "q-4 -0.21", "src": [{"path": "build/dive_clean.mp4"}, {"path": "build/dive/clean/f%04d.jpg", "min_frames": 291}], "src_in": 8.8, "speed": -3, "dissolve": 6, "dissolve_from": "moving", "whoosh": 538.07},
+  {"id": "q4", "kind": "desk", "paras": ["q-4", "q-6"], "from": "q-4 +0.123", "src": ["desk/renders_p/q4.mp4", {"path": "desk/renders/q4.mp4", "fallback": true}], "dissolve": 10, "dissolve_from": "moving"},
+  {"id": "r1", "kind": "desk", "paras": ["r-1", "r-4"], "src": ["desk/renders_p/r1.mp4", {"path": "desk/renders/r1.mp4", "fallback": true}]},
+  {"id": "r2", "kind": "desk", "paras": ["r-5", "r-6"], "src": ["desk/renders_p/r2.mp4", {"path": "desk/renders/r2.mp4", "fallback": true}]},
+  {"id": "r3", "kind": "desk", "paras": ["r-7", "r-7"], "src": ["desk/renders_p/r3.mp4", {"path": "desk/renders/r3.mp4", "fallback": true}]},
+  {"id": "p1", "kind": "desk", "paras": ["p-1", "p-4"], "src": ["desk/renders_p/p1.mp4", {"path": "desk/renders/p1.mp4", "fallback": true}]},
+  {"id": "p2", "kind": "desk", "paras": ["p-5", "p-7"], "src": ["desk/renders_p/p2.mp4", {"path": "desk/renders/p2.mp4", "fallback": true}]},
+  {"id": "c1", "kind": "desk", "paras": ["c-1", "c-3"], "src": ["desk/renders_p/c1.mp4", {"path": "desk/renders/c1.mp4", "fallback": true}]},
+  {"id": "c2", "kind": "desk", "paras": ["c-4", "c-5"], "src": ["desk/renders_p/c2.mp4", {"path": "desk/renders/c2.mp4", "fallback": true}]},
+  {"id": "m1", "kind": "desk", "paras": ["m-1", "m-4"], "src": ["desk/renders_p/m1.mp4", {"path": "desk/renders/m1.mp4", "fallback": true}]},
+  {"id": "m2", "kind": "desk", "paras": ["m-5", "m-5"], "src": ["desk/renders_p/m2.mp4", {"path": "desk/renders/m2.mp4", "fallback": true}]},
+  {"id": "s8a", "kind": "desk", "paras": ["s-1", "s-3"], "src": ["desk/renders_p/s8a.mp4", {"path": "desk/renders/s8a.mp4", "fallback": true}]},
+  {"id": "s8b", "kind": "desk", "paras": ["s-4", "s-5"], "src": ["desk/renders_p/s8b.mp4", {"path": "desk/renders/s8b.mp4", "fallback": true}]}
  ],
  "clips": [
-  {
-   "id": "orbit",
-   "at": 0,
-   "in": 0,
-   "dur": 10.5,
-   "src": [
-    "kit_shots/out/orbit.mp4"
-   ],
-   "dissolve_out": 15
-  }
+  {"id": "v9_opening", "at": 0, "in": 0, "dur": 17.5, "src": ["kit_shots/out/v9_opening.mp4"], "furniture": true, "sounds": true, "_": "orbit title + the moving desk shot; must run to 17.5 s: the dive (from 17.0 s) dissolves 15 frames out of it"},
+  {"id": "rise_q4", "at": "q-4", "in": 0, "dur": 3.6, "src": ["kit_shots/out/rise_q4.mp4"], "dissolve": 10, "dissolve_from": "moving", "dissolve_out": 4, "furniture": true, "sounds": true, "_": "108 frames = q4 frames 0-107; the clouds of rise2 dissolve into it, q4 goes on at its frame 108"},
+  {"id": "pullback", "at": "end", "in": 0, "dur": 7.0, "src": ["kit_shots/out/pullback.mp4"], "dissolve": 6, "_": "after s8b's last frame; the tail then holds and pushes in on the clip's last frame"}
  ],
- "furniture_patch": {
-  "_": "s2: the key steps away while the tag VIRGINIA passes under it (film frames 818-884); s4: it comes in once the boxes have left the corner (frame 1842)",
-  "s2": {
-   "key": [
-    [
-     2.96,
-     6.05
-    ],
-    [
-     8.5,
-     24.56
-    ]
-   ]
-  },
-  "s4": {
-   "key": [
-    [
-     1.04,
-     11.2
-    ]
-   ]
-  }
- },
+ "furniture_patch": {"_": "s2: the key steps away while the tag VIRGINIA passes under it (film frames 818-884); s4: it comes in once the boxes have left the corner (frame 1842)", "s2": {"key": [[2.96, 6.05], [8.5, 24.56]]}, "s4": {"key": [[1.04, 11.2]]}},
  "overlays": [
-  {
-   "id": "ovl_q2",
-   "kind": "overlay",
-   "paras": [
-    "q-2",
-    "q-2"
-   ]
-  },
-  {
-   "id": "ovl_q3",
-   "kind": "overlay",
-   "paras": [
-    "q-3",
-    "q-3"
-   ]
-  }
+  {"id": "ovl_q2", "kind": "overlay", "paras": ["q-2", "q-2"]},
+  {"id": "ovl_q3", "kind": "overlay", "paras": ["q-3", "q-3"]}
  ],
  "cards": [
-  {
-   "kicker": "CHAPTER THREE",
-   "title": "QUARTER",
-   "from": "h-5.end +0.05",
-   "kicker_at": "h-5.end +1.0",
-   "title_at": "h-5.end +1.6",
-   "until": "q-1",
-   "lift": 0.333
-  }
+  {"kicker": "CHAPTER THREE", "title": "QUARTER", "from": "h-5.end +0.05", "kicker_at": "h-5.end +1.0", "title_at": "h-5.end +1.6", "until": "q-1", "lift": 0.333}
  ],
  "fx": [
-  {
-   "t": 1.02,
-   "sound": "Books, Small Pile, Heavy",
-   "db": -10,
-   "lowpass": 900,
-   "what": "1780 lands: soft low hit"
-  },
-  {
-   "t": 2.28,
-   "sound": "Books, Small Pile, Down On Table 02",
-   "db": -14,
-   "to": 0.27,
-   "lowpass": 1500,
-   "what": "THE CAROLINAS lands: lighter"
-  },
-  {
-   "t": 18.4,
-   "sound": "Organic, Wind, Strong - ",
-   "db": -13,
-   "from": 0.9,
-   "to": 5.4,
-   "sync": "loudest",
-   "what": "the dive: air rush, loudest in the cloud"
-  },
-  {
-   "t": 19.9,
-   "sound": "Rocks, Impact, Heavy, Drop On Ground",
-   "db": -11,
-   "to": 0.45,
-   "lowpass": 280,
-   "what": "the landing: soft thump"
-  },
-  {
-   "t": 349.7,
-   "sound": "Organic, Wind, Strong Medium",
-   "db": -16,
-   "from": 0.9,
-   "to": 3.9,
-   "sync": "loudest",
-   "what": "chapter 2 dive"
-  },
-  {
-   "t": 77.6,
-   "sound": "Organic, Wind, Strong Medium",
-   "db": -18,
-   "from": 0.9,
-   "to": 3.6,
-   "sync": "loudest",
-   "reverse": true,
-   "what": "rise 1"
-  },
-  {
-   "t": 538.37,
-   "sound": "Organic, Wind, Strong Medium",
-   "db": -18,
-   "from": 0.9,
-   "to": 3.6,
-   "sync": "loudest",
-   "reverse": true,
-   "what": "rise 2"
-  }
+  {"t": 1.02, "sound": "Books, Small Pile, Heavy", "db": -10, "lowpass": 900, "what": "1780 lands: soft low hit"},
+  {"t": 2.28, "sound": "Books, Small Pile, Down On Table 02", "db": -14, "to": 0.27, "lowpass": 1500, "what": "THE CAROLINAS lands: lighter"},
+  {"t": 18.4, "sound": "Organic, Wind, Strong - ", "db": -13, "from": 0.9, "to": 5.4, "sync": "loudest", "what": "the dive: air rush, loudest in the cloud"},
+  {"t": 19.9, "sound": "Rocks, Impact, Heavy, Drop On Ground", "db": -11, "to": 0.45, "lowpass": 280, "what": "the landing: soft thump"},
+  {"t": 349.7, "sound": "Organic, Wind, Strong Medium", "db": -16, "from": 0.9, "to": 3.9, "sync": "loudest", "what": "chapter 2 dive"},
+  {"t": 77.6, "sound": "Organic, Wind, Strong Medium", "db": -18, "from": 0.9, "to": 3.6, "sync": "loudest", "reverse": true, "what": "rise 1"},
+  {"t": 538.37, "sound": "Organic, Wind, Strong Medium", "db": -18, "from": 0.9, "to": 3.6, "sync": "loudest", "reverse": true, "what": "rise 2"}
  ],
  "beds": [
-  {
-   "track": "Down to Seconds",
-   "from": 0,
-   "to": "f-1 -2.0",
-   "in": 26,
-   "fade_in": 1.5
-  },
-  {
-   "track": "There Is Still Time",
-   "from": "f-1 -2.0",
-   "to": "h-1 -2.0",
-   "in": -1.5
-  },
-  {
-   "track": "Mystic Denial",
-   "from": "h-1 -2.0",
-   "to": "q-1 -2.0",
-   "in": 0
-  },
-  {
-   "track": "Incertitude",
-   "from": "q-1 -2.0",
-   "to": "r-1 -2.0",
-   "in": 8.0
-  },
-  {
-   "track": "Seasick",
-   "from": "r-1 -2.0",
-   "to": "p-1 -2.0",
-   "in": -1.5
-  },
-  {
-   "track": "Eaux",
-   "from": "p-1 -2.0",
-   "to": "c-1 -2.0",
-   "in": 0
-  },
-  {
-   "track": "Incertitude",
-   "from": "c-1 -2.0",
-   "to": "m-1 -2.0",
-   "in": 112.0
-  },
-  {
-   "track": "Whispering Horizon",
-   "from": "m-1 -2.0",
-   "to": "s-1 -2.0",
-   "in": 28.0
-  },
-  {
-   "track": "Boxes of Memories",
-   "from": "s-1 -2.0",
-   "to": "end",
-   "in": "align_end"
-  }
+  {"track": "Down to Seconds", "from": 0, "to": "f-1 -2.0", "in": 26, "fade_in": 1.5},
+  {"track": "There Is Still Time", "from": "f-1 -2.0", "to": "h-1 -11.0", "in": 0},
+  {"track": "Mystic Denial", "from": "h-1 -11.0", "to": "q-1 -2.0", "in": 0},
+  {"track": "Incertitude", "from": "q-1 -2.0", "to": "r-1 -2.0", "in": 8.0},
+  {"track": "Seasick", "from": "r-1 -2.0", "to": "p-1 -2.0", "in": -1.5},
+  {"track": "Eaux", "from": "p-1 -2.0", "to": "c-1 -2.0", "in": 0},
+  {"track": "Incertitude", "from": "c-1 -2.0", "to": "m-1 -2.0", "in": 112.0},
+  {"track": "Whispering Horizon", "from": "m-1 -2.0", "to": "s-1 -2.0", "in": 28.0},
+  {"track": "Boxes of Memories", "from": "s-1 -2.0", "to": "end", "in": "align_end"}
  ]
 }
