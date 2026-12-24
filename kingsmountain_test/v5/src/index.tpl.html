@@ -141,7 +141,7 @@ tl.to(["#t1780","#tcar"],{y:-120,scale:0.86,opacity:0,duration:0.7,ease:"power2.
 dateTo(P("k-1|Britain was close")+1.7,"");
 show("#l_south", land("the-american-south",WD("k-1","American",1)+0.05,"line THE AMERICAN SOUTH"),{d:0.3}); hide("#l_south",P("k-1|and the plan rested")-0.25,0.25);
 } else dateTo(7.35,"");   // the year slip comes in once the dive has landed (it slid in cut by the frame edge while the map was still falling)
-show("#l_king", land("for-the-king",PLATE?WD("k-1","Americans",1):P("k-1|and the plan rested"),"line AMERICANS WHO WOULD FIGHT FOR THE KING"),{d:0.3}); hide("#l_king",PLATE?9.6:T_DIVE-0.35,PLATE?0.15:0.25);   // V9 (plate build): the card lands on its own first word, not a sentence early
+show("#l_king", land("for-the-king",PLATE?WD("k-1","Americans",1):P("k-1|and the plan rested"),"line AMERICANS WHO WOULD FIGHT FOR THE KING"),{d:0.3}); hide("#l_king",PLATE?10.0:T_DIVE-0.35,PLATE?0.15:0.25);   // V9 (plate build): the card lands on its own first word, not a sentence early
 // more red boxes set down across the upcountry on "Americans who would fight for the King"
 const scat=[[3150,PLATE?2290:2420],[3050,1400],[4350,2180],[4000,1150],[1500,2150]].map(p=>unit("r",p[0],p[1]));
 scat.forEach((u,i)=>drop(u,WD("k-1","Americans",1)+0.16*i));
@@ -253,7 +253,7 @@ hide(["#endl","#endl2",cKM.c],P("k-7|And it begins")-0.2,0.4); tl.to(pKM.pin,{op
 const tCh=land("chapter-fire-and-sword",P("k-7|fire and sword"),"chapter title FIRE AND SWORD has landed");
 tl.to("#dark",{opacity:.86,duration:2.3,ease:"sine.inOut"},P("k-7|And it begins")+0.1);
 if(PLATE) tl.to("#ov",{opacity:0,duration:0.4},P("k-7|with a threat")-0.3);   // V9: no map lettering ghosting through the chapter card
-tl.set("#ch",{opacity:1},P("k-7|with a threat")-0.3).to("#ch .k",{opacity:1,duration:0.4},land("chapter-one",P("k-7|with a threat"),"kicker CHAPTER ONE")-0.4).to("#ch .rule",{scaleX:1,duration:0.5,ease:"power2.out"},P("k-7|with a threat"));
+tl.set("#ch",{opacity:1},P("k-7|with a threat")-0.3).to("#ch .k",{opacity:1,duration:0.3},land("chapter-one",P("k-7|with a threat"),"kicker CHAPTER ONE")-F).to("#ch .rule",{scaleX:1,duration:0.5,ease:"power2.out"},P("k-7|with a threat"));
 slam("#ch .t",tCh,0.38);
 tl.fromTo("#leak",{opacity:0,xPercent:-10},{opacity:.75,xPercent:8,duration:1.1,ease:"sine.inOut"},tCh-0.15).to("#leak",{opacity:0,xPercent:24,duration:1.0,ease:"sine.in"},tCh+0.95);
 tl.fromTo("#ch .t",{scale:1},{scale:1.045,duration:DUR-tCh-0.02,ease:"none",immediateRender:false},tCh+0.01);

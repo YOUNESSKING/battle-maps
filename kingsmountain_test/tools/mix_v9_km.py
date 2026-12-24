@@ -21,8 +21,16 @@ subprocess.run(["python3", f"{B}/opening_v9.py", "sfx", f"{B}/kingsmountain.json
 subprocess.run(["python3", f"{B}/opening_v9.py", "manifest", f"{B}/kingsmountain.json"], check=True)  # v9_lock_manifest.json for tools/check_v9_lock.py
 fx = rd("build/v9_fx_stem.wav"); t = np.arange(n) / SR
 fr, v1 = rd("build/v9_free.wav"), rd("build/v9_v1a.wav")
+# Round 2 (critic B): (1) the voice is in both mixes; the two copies were 1 ms apart and comb-filtered the voice inside both crossfades.
+# The battle mix is now slid onto the free mix's voice (lag measured by cross-correlation on 30-40 s), so the two voices add in phase.
+# (2) the battle mix carries voice and shots only, so the music stopped at the first join and came back at the second: the free mix's bed
+# now carries on under the battle at its own level (my choice, OWNER_DECISIONS 30).
+vs, mus = rd("build/v9_free.voice.wav"), rd("build/v9_free.music.wav")
+a0, a1 = 30 * SR, 40 * SR; x = v1[a0:a1].mean(1); y = vs[a0:a1].mean(1); K = 600
+cc = [float(np.dot(x[K + k: len(x) - K + k], y[K: len(y) - K])) for k in range(-K, K + 1)]; lag = int(np.argmax(cc)) - K
+v1 = np.roll(v1, -lag, axis=0); print("battle mix slid by %d samples onto the free mix's voice" % -lag)
 w = np.clip((t - 19.0) / 0.6, 0, 1) * np.clip((78.0 - t) / 1.0, 0, 1)                             # weight of the V1 mix: in 19.0-19.6, out 77.0-78.0
-sf.write("build/v9_pre.wav", fr * (1 - w)[:, None] + v1 * w[:, None] + fx, SR)
+sf.write("build/v9_pre.wav", fr * (1 - w)[:, None] + (v1 + mus) * w[:, None] + fx, SR)
 def lufs(f):
     r = subprocess.run(["ffmpeg", "-nostats", "-i", f, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r)[-1])

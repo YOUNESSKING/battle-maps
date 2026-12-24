@@ -1,0 +1,48 @@
+### check_v9_lock.py on V8 (must fail)
+kingsmountain_test/../tools/check_v9_lock.py:169: SyntaxWarning: invalid escape sequence '\,'
+  "scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,170)\,0\,255)'", "scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,150)\,0\,255)'")):  # the last two: pale raised lettering cut out by brightness
+kingsmountain_test/../tools/check_v9_lock.py:169: SyntaxWarning: invalid escape sequence '\,'
+  "scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,170)\,0\,255)'", "scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,150)\,0\,255)'")):  # the last two: pale raised lettering cut out by brightness
+V9 LOCK CHECK  film: build/KingsMountain_V8_kit.mp4  manifest: v8_lock_manifest.json
+  ok    loudness -14.0 LUFS
+  FAIL  A1  SILENT OPENING: the film has no sound-effect cue list for its first 20 s (voice and music only)
+  FAIL  B1  GLOBE TO MAP IS NOT THE DIVE: the first join is 'fade to white' made with 'ffmpeg xfade fadewhite (a bloom)' (must be type 'dive', block opening_v9.dive1)
+  FAIL  B2  join 'globe to map' at 6.50 s is a fade to white: every join between a kit shot and our own shot must be a move (dive, move, rise or push), not a fade to white
+  FAIL  B2  join 'our sheet view to the kit desk shot' at 10.50 s is a dissolve: every join between a kit shot and our own shot must be a move (dive, move, rise or push), not a dissolve
+  FAIL  B3  WHITE FLASH in the opening: 23 near-white frames at 6.57-6.80 s, 17.77-18.30 s
+  FAIL  B3  WHITE FLASH in join 'battle back to the desk': 3 near-white frames at 77.60-77.70 s
+  FAIL  C2  'card-for-the-king' lands 38 frames BEFORE its words "Americans who would fight for the King" (6.78 s; the words start 8.04 s)
+  FAIL  D3  PLACE NAME CUT BY THE FRAME EDGE in the desk shot: "Charlotte" on desk-shot frame 0; "Charlotte" on desk-shot frame 9
+  FAIL  F1  ONE-FRAME POP at a join: 19.30 s in 'desk to battle' (step 16 against 0 before and 1 after)
+V9 LOCK BROKEN (9)
+
+### on V9 draft 3 (the new checks must fail)
+kingsmountain_test/../tools/check_v9_lock.py:169: SyntaxWarning: invalid escape sequence '\,'
+  "scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,170)\,0\,255)'", "scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,150)\,0\,255)'")):  # the last two: pale raised lettering cut out by brightness
+kingsmountain_test/../tools/check_v9_lock.py:169: SyntaxWarning: invalid escape sequence '\,'
+  "scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,170)\,0\,255)'", "scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,150)\,0\,255)'")):  # the last two: pale raised lettering cut out by brightness
+V9 LOCK CHECK  film: build/KingsMountain_V9_draft.mp4  manifest: build/v9_draft3_manifest.json
+  ok    joins: dive 5.50 s, move 9.47 s, dive 17.00 s, rise 77.30 s; no near-white frame in the opening or in any join
+  ok    on the word: 5 opening cues, each inside its spoken words
+  ok    desk shot: 2 printed names, none cut by the frame edge on its first or last frame
+  ok    loudness -14.1 LUFS
+  FAIL  A11  cannot compare the effects with the voice: sfx.voice_stem (the voice alone at its level in the mix) is missing
+  FAIL  F1  ONE-FRAME POP at a join: 19.30 s in 'desk to battle' (step 16 against 0 before and 1 after)
+V9 LOCK BROKEN (2)
+
+### on the final V9 (must pass)
+kingsmountain_test/../tools/check_v9_lock.py:169: SyntaxWarning: invalid escape sequence '\,'
+  "scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,170)\,0\,255)'", "scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,150)\,0\,255)'")):  # the last two: pale raised lettering cut out by brightness
+kingsmountain_test/../tools/check_v9_lock.py:169: SyntaxWarning: invalid escape sequence '\,'
+  "scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,170)\,0\,255)'", "scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,150)\,0\,255)'")):  # the last two: pale raised lettering cut out by brightness
+V9 LOCK CHECK  film: build/KingsMountain_V9_kit.mp4  manifest: kingsmountain_test/build/../v9_lock_manifest.json
+  ok    sound: 10 cues in the first 20 s (bed x1, hit x3, rise x1, wind x2, landing x2); stem has energy at every cue; all found in the film's audio
+  ok    joins: dive 5.50 s, move 10.33 s, dive 17.00 s, rise 77.30 s; no near-white frame in the opening or in any join
+  ok    on the word: 5 opening cues, each inside its spoken words
+  ok    desk shot: 2 printed names, none cut by the frame edge on its first or last frame
+  ok    effects stay at least 6 dB under the voice on every word of the opening (speech band)
+  ok    no one-frame pop in or just after any join
+  ok    first visible frame: 1 cards checked in the picture, none before its words
+  ok    labels: 3 read back from the film exactly as written
+  ok    loudness -14.1 LUFS
+V9 LOCK OK

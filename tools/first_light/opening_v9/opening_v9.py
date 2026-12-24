@@ -44,7 +44,8 @@ def pictures(spec_path):
     def writer(path):
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(sp["fps"]), "-i", "-",
-                                 "-c:v", "libx264", "-preset", "medium", "-crf", "12", "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
+                                 "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "12", "-pix_fmt", "yuv420p",
+                                 "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", path], stdin=subprocess.PIPE)
     def zoom(img, z, ax, ay):
         M = np.float32([[z, 0, ax * W * (1 - z)], [0, z, ay * H * (1 - z)]])
         return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR if z > 1 else cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
@@ -53,11 +54,17 @@ def pictures(spec_path):
     # the cloud
     K = sp["cloud"]; n_in, n_out = K["in_frames"], K["out_frames"]            # frames coming in / thinning out, without the white inside
     src = frames(P(K["clip"]), K["first"], K["first"] + K["out_from"] + n_out + 1)
+    if K.get("crop"):                                                         # use only this part of the source frame (leaves its furniture and its edge outside)
+        cx0, cy0, cx1, cy1 = K["crop"]; src = [cv2.resize(f[cy0:cy1, cx0:cx1], (W, H), interpolation=cv2.INTER_CUBIC) for f in src]
     PLQ = np.zeros((H, W), np.uint8)
     if K.get("paint_out"): x0, y0, x1, y1 = K["paint_out"]; PLQ[y0:y1, x0:x1] = 255     # furniture of the source film (a date plate), painted out
     CUT = cv2.GaussianBlur(cv2.flip(cv2.dilate(PLQ, np.ones((41, 41), np.uint8)), 1).astype(np.float32) / 255, (0, 0), 30)
-    def cloud(i):
-        f = src[int(np.clip(i, 0, len(src) - 1))]
+    def cloud(i):                                                             # i may be fractional: two source frames are mixed, so the
+        i = float(np.clip(i, 0, len(src) - 1)); i0 = int(i); w1 = i - i0        # cloud moves on every film frame (no half-rate strobing)
+        if w1 > 1e-3 and i0 + 1 < len(src): (c0, a0), (c1, a1) = cloud1(i0), cloud1(i0 + 1); return c0 * (1 - w1) + c1 * w1, a0 * (1 - w1) + a1 * w1
+        return cloud1(i0)
+    def cloud1(i):
+        f = src[i]
         if PLQ.any(): f = cv2.inpaint(f, PLQ, 9, cv2.INPAINT_TELEA)
         f = cv2.flip(f, 1); b = f[..., 0].astype(np.float32)                 # cloud = bright and grey; ground = green with little blue
         a = cv2.GaussianBlur(np.clip((b - K.get("key_lo", 92)) / K.get("key_span", 80), 0, 1), (0, 0), 2.5)
@@ -153,7 +160,8 @@ def pictures(spec_path):
     last = frames(P(C["desk_shot"]), nlast, nlast + 1)[0]; out = writer(P(sp["out"]["dive2"])); ci, jf = D2["cloud_in_f"], D2["jump_f"]
     for n in range(B0, B1):
         u = (n - B0) / D2["push_frames"]; under = zoom(last, 1 + D2.get("push", 3.0) * u * u, *D2["pin"]).astype(np.float32)
-        col, a = cloud_pass((n - ci) / (jf - ci), (n - jf) / (B1 - 1 - jf), 0); a = a * sm((n - ci) / 5)
+        col, a = cloud(n_in * min(1.0, (n - ci) / (jf - ci))); a = a * sm((n - ci) / 5)
+        a = np.maximum(a, sm((n - jf + 4) / (B1 - 2 - jf + 4)))                # the last frames are closed cloud: nothing of the desk is left to ghost over the battle
         out.stdin.write(np.clip(under * (1 - a) + col * a, 0, 255).astype(np.uint8).tobytes())
     out.stdin.close(); out.wait(); print(sp["out"]["dive2"], B1 - B0, "frames, film frames %d-%d" % (B0, B1 - 1))
 
@@ -161,7 +169,7 @@ def pictures(spec_path):
     # thinning away. The assembly plays the battle film's dive reversed up to its cloud, then dissolves 3 frames into this piece.
     R = sp["rise"]; R0, R1 = R["start_f"], R["end_f"]; cf = frames(P(C["comp_after"]), R0 - R["comp_first_f"], R1 - R["comp_first_f"]); out = writer(P(sp["out"]["rise"]))
     for n in range(R0, R1):
-        u = (n - R0) / R["cloud_frames"]; col, a = cloud(n_in * (1 - np.clip(u, 0, 1))); a = a * (1 - sm(u))
+        u = (n - R0) / R["cloud_frames"]; col, a = cloud(n_in * (1 - np.clip(u, 0, 1))); a = a * (1 - sm(u)) ** 2
         out.stdin.write(np.clip(cf[n - R0].astype(np.float32) * (1 - a) + col * a, 0, 255).astype(np.uint8).tobytes())
     out.stdin.close(); out.wait(); print(sp["out"]["rise"], R1 - R0, "frames, film frames %d-%d" % (R0, R1 - 1))
 
@@ -207,7 +215,7 @@ def manifest(spec_path):
                    {"name": "our sheet view to the kit desk shot", "from": T(sp["move"]["start_f"]), "to": T(sp["move"]["end_f"]), "type": "move", "block": "opening_v9.move"},
                    {"name": "desk to battle", "from": T(sp["dive2"]["start_f"]), "to": sp["dive2"]["lands_t"], "type": "dive", "block": "opening_v9.dive2"}] + [{"name": "battle back to the desk", "from": sp["rise"]["from_t"], "to": T(sp["rise"]["end_f"]), "type": "rise", "block": "opening_v9.rise"}] + sp.get("later_joins", []),
          "opening_cues": sp["opening_cues"], "word_times": sp["word_times"],
-         "labels": sp.get("labels", []), "cards": sp.get("cards", []),
+         "labels": sp.get("labels", []), "cards": sp.get("cards", []), "cuts": sp.get("cuts", []),
          "sfx": {"stem": S["stem"], "voice_stem": S.get("voice_stem", ""), "cues": [{k: c[k] for k in ("kind", "t", "file", "source", "db", "tail") if k in c} | ({"to": c["to"]} if "to" in c else {}) for c in S["cues"]]},
          "desk_shot": sp["desk_shot"]}
     out = P(sp["manifest"]); json.dump(m, open(out, "w"), indent=1); print("manifest:", sp["manifest"])

@@ -17,10 +17,18 @@ V7 = {
 # V9 (critics on the draft): (1) the box size is set with CSS zoom, not `scale`: GSAP takes over the element's own `scale` as soon as it animates a box (a pulse,
 # a hit), which dropped the boxes back to the kit's size for the rest of scene 3 (46-60 s) and made them jump at the next scene;
 # (2) Campbell's quote card became readable 8 frames before "It is murder": it now starts 2 frames before the word.
-V9 = {"s4": [('duration: 0.45, ease: "power3.out", immediateRender: false }, W_.murder - 0.35);', 'duration: 0.2, ease: "power3.out", immediateRender: false }, W_.murder - 0.06);')]}
+# (3) round 2: the card AMERICANS - ON BOTH SIDES showed 20 frames before the word "American": it now lands on the word and stays to "Ferguson tried";
+# (4) round 2 (a truth fix): the kit's flag slot us_flag_13star.png held a later many-star US flag in this folder; the 1780 film flies the 13-star
+# flag (the file the Revolution films use, marion/assets/media), copied into every scene copy below and checked by its size on disk.
+FLAG13 = "../marion/assets/media/us_flag_13star.png"
+V9 = {"s3": [('W_.amer - 0.3, W_.amer + 0.85);', 'W_.amer + 0.44, W_.tried - 0.1);')],
+      "s4": [('duration: 0.45, ease: "power3.out", immediateRender: false }, W_.murder - 0.35);', 'duration: 0.2, ease: "power3.out", immediateRender: false }, W_.murder - 0.06);')]}
 for s in sys.argv[1:]:
     d = f"scenes_v5/{s}"; shutil.rmtree(d, ignore_errors=True); shutil.copytree(f"scenes/{s}", d, symlinks=True)
     shutil.rmtree(f"{d}/renders", ignore_errors=True)
+    ff = f"{d}/assets/media/us_flag_13star.png"
+    if os.path.lexists(ff): os.remove(ff)
+    shutil.copyfile(FLAG13, ff)
     h = open(f"{d}/index.html").read(); n = (h.count(OLD_B), h.count(OLD_R))
     h = h.replace(OLD_B, U["blue"]).replace(OLD_R, U["red"]).replace("</head>", CSS + "</head>", 1)
     # V7 (owner: "keep the portrait on a pole too of the commanders"): the kit's BANNER (2f) in place of the name tags.

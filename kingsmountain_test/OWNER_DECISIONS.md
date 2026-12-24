@@ -143,3 +143,12 @@ The owner's words, verbatim: "it lacks sound effect at the beginning and the tra
 - My choices: the dive drops on the kit's ring over the Carolinas, passes through the v6 dive's own cloud and comes out on our map on the 3D desk (5.5-7.2 s); the title's last line therefore has 0.3 s at rest before the drop starts.
 - The dissolve between the two desk views at 10.5 s is replaced by one computed camera move (9.47-10.5 s); our unit boxes leave during it.
 - Seven Epidemic Sound effects on 0-19.3 s (list in NOTES.md, V9 section); the paper taps on the title landings are replaced by low hits. Nothing in the battle's sound is changed.
+
+## 30. V9 is the locked reference (owner, 2026-12-23, relayed by the parent session)
+
+The owner's words, verbatim: "The v9 should be a lock one now and make sure no future vidoe get it wrong."
+
+- Delivered with V9: `research/look_lock_v9/LOCK.md` + reference sheet + the two critics' reports + the gate's outputs; `tools/first_light/opening_v9/` (the reusable opening block); `tools/check_v9_lock.py` (prints `V9 LOCK OK`).
+- Relayed decisions: the whip swing at the desk join stays for now, the one-move version stays buildable (`"style": "blend"`); the kit title words stay as they are, no orbit re-render; the diary slip and Campbell's faceless banner stay; the tally card reads THIRTY OR MORE CONDEMNED so that it agrees with the diary passage beside it.
+- My choices in the final rounds (pre-approved; listed for the owner): unit boxes sized with CSS zoom so they never shrink; the battle's date slip is the desk part's own slip; a 12-frame dissolve between battle scenes 3 and 4 (same framing, different vignette); the music bed carries on under the battle (it used to stop at the first join); the 13-star US flag replaces the many-star file in the kit slot (a truth fix); the soft landing at 19.30 s lowered to -15 dB; tesseract installed in this container for the gate's label check (`apt-get install -y tesseract-ocr`).
+

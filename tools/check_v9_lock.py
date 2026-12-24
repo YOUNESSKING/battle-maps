@@ -165,7 +165,8 @@ def check_labels(m, film):
     for lb in L:
         x0, y0, x1, y1 = lb["roi"]; best = (0.0, "")
         with tempfile.TemporaryDirectory() as td:
-            for k, vf in enumerate(("scale=iw*3:ih*3:flags=lanczos,format=gray", "scale=iw*3:ih*3:flags=lanczos,format=gray,negate", "scale=iw*3:ih*3:flags=lanczos,format=gray,eq=contrast=2.2")):
+            for k, vf in enumerate(("scale=iw*3:ih*3:flags=lanczos,format=gray", "scale=iw*3:ih*3:flags=lanczos,format=gray,negate", "scale=iw*3:ih*3:flags=lanczos,format=gray,eq=contrast=2.2",
+                                  "scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,170)\,0\,255)'", "scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,150)\,0\,255)'")):  # the last two: pale raised lettering cut out by brightness
                 png = os.path.join(td, "l%d.png" % k)
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(lb["t"]), "-i", film, "-frames:v", "1", "-vf", "crop=%d:%d:%d:%d,%s" % (x1 - x0, y1 - y0, x0, y0, vf), png], check=True)
                 for psm in ("7", "6"):
@@ -191,6 +192,35 @@ def check_voice(m, base):
         if rv > -60 and rs > rv - 6: close.append("\"%s\" %.2f s (%.1f dB under)" % (w["w"], w["start"], rv - rs))
     if close: fail("A11", "EFFECTS TOO CLOSE TO THE VOICE (less than 6 dB under it, speech band): " + ", ".join(close))
     else: note("effects stay at least 6 dB under the voice on every word of the opening (speech band)", "A")
+
+def check_steps(m, film):
+    """F2: a one-frame jump of the whole picture's brightness anywhere in the film that is not a listed cut (manifest "cuts": [seconds])"""
+    fps = m["fps"]; _, mean, _ = luma_frames(film, 0, 1e6, fps); d = np.diff(mean); cuts = m.get("cuts", []); bad = []
+    for i in range(2, len(d) - 2):
+        t = (i + 1) / fps
+        if abs(d[i]) >= 5 and max(abs(d[i - 1]), abs(d[i + 1])) < 1.2 and not any(abs(t - c) <= 2.5 / fps for c in cuts): bad.append("%.2f s (%+.1f levels in one frame)" % (t, d[i]))
+    if bad: fail("F2", "ONE-FRAME LIGHT STEP outside the listed cuts: " + "; ".join(bad))
+    else: note("no one-frame light step outside the %d listed cut(s)" % len(cuts), "F")
+
+def check_colour(film):
+    """I1: one colour matrix. The finished film must be tagged bt709; pieces written with another matrix show as a colour step at a join"""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_space", "-of", "csv=p=0", film], capture_output=True, text=True).stdout.strip()
+    if r != "bt709": fail("I1", "COLOUR MATRIX NOT STATED: the film's video is tagged '%s' (must be bt709: convert every bt601 clip and tag the output)" % (r or "unknown"))
+    else: note("colour: the film is tagged bt709", "I")
+
+def check_doubled_voice(m, base, film):
+    """A12: the voice must not be doubled (two mixes crossfaded with the voice in both, a few samples apart, hollow it out). In every 0.1 s
+    window where the voice is loud, the film's level in 400-700 Hz must not fall more than 2.8 dB under its usual level against the voice."""
+    S = m.get("sfx") or {}; vp = S.get("voice_stem")
+    if not vp or not os.path.exists(os.path.join(base, vp)): return
+    def band(p): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vn", "-af", "highpass=f=400,lowpass=f=700", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"], capture_output=True, check=True).stdout, np.float32)
+    v, f = band(os.path.join(base, vp)), band(film); n = min(len(v), len(f)); w = int(0.1 * SR); k = n // w
+    ev = np.sqrt((v[: k * w].reshape(k, w) ** 2).mean(1) + 1e-12); ef = np.sqrt((f[: k * w].reshape(k, w) ** 2).mean(1) + 1e-12)
+    loud = ev > 0.5 * np.percentile(ev, 90)
+    if loud.sum() < 20: return
+    r = 20 * np.log10(ef / ev); med = float(np.median(r[loud])); bad = ["%.1f s (%.1f dB)" % (i * 0.1, r[i] - med) for i in range(k) if loud[i] and r[i] - med < -2.8]
+    if bad: fail("A12", "VOICE HOLLOWED OUT (two copies of the voice a few samples apart?): " + "; ".join(bad[:8]))
+    else: note("voice: not doubled or hollowed out anywhere (400-700 Hz against the voice stem)", "A")
 
 def check_loudness(film):
     r = subprocess.run(["ffmpeg", "-nostats", "-i", film, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
@@ -220,7 +250,7 @@ def main():
         if film is not None and not os.path.exists(film): fail("M1", "no such film: " + film); film = None
         check_sound(m, base, film); check_joins(m, film); check_words(m, film); check_names(m, base)
         check_voice(m, base)
-        if film: check_clean_joins(m, film); check_first_visible(m, film); check_labels(m, film); check_loudness(film)
+        if film: check_clean_joins(m, film); check_first_visible(m, film); check_labels(m, film); check_steps(m, film); check_colour(film); check_doubled_voice(m, base, film); check_loudness(film)
     bad = {f.split()[0][0] for f in FAILS}
     for n in NOTES:
         if NOTE_OF[n] not in bad: print("  ok    " + n)
