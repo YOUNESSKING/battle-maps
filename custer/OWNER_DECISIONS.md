@@ -14,7 +14,7 @@ overrule any of them.
    worded exactly as the NPS "Union counterattack" page has it: his cavalry "came sweeping in beyond the Confederate left and turned that retreat
    into a panic". Sheridan's ride is one supporting beat; no "twenty miles"; no "lifted Sheridan" story (unverified). Winchester gets one line in
    the bridge. Tom's Brook (Rosser, the West Point friend) is the set-up; Rosser across from Custer again at dawn is the pay-off.
-4. **Sides / flags:** Union (Custer) BLUE = kit side "allies", nation "us"; Confederates RED = "british", nation "gb". The kit draws the "us" flag
+4. **Sides / flags (the red-side flag was changed to the First National on 2026-12-23, decision 27):** Union (Custer) BLUE = kit side "allies", nation "us"; Confederates RED = "british", nation "gb". The kit draws the "us" flag
    from `assets/media/us_flag_13star.png` (here: US 34-star; `tools/flag_dates.py` swaps a scene's copy to the 35-star for 1864-65 and the 37-star
    for 1876) and the "gb" flag from `gb_flag_1606.png` (here: the Confederate battle flag, drawn by us, `csa_battle_flag.png`), as the brief
    asks. At the Little Bighorn: 7th Cavalry BLUE, Lakota / Cheyenne / Arapaho RED, named in THE ARMIES; no flag and no portrait for the Native
@@ -98,3 +98,19 @@ overrule any of them.
     the seam matches v1 frame for frame. hook-a re-rendered on one pod (A4000, WORKERS=1, ~$0.05, terminated); dive rendered locally.
     Audio: the full film mix rebuilt (same loudness gain +8.2 dB as v1; only 0-20 s differs, the voice-keyed ducking around the new line).
     Gate v2: LOOK LOCK OK, flash 225 / 225, SOUND LOCK OK, -14.2 LUFS, TP -2.5 dBTP; dark = the same card panels as v1.
+27. **FLAG FIX v2-flagfix (owner rule, restated 2026-12-23: the Confederate flag is the First National only; brief
+    `research/START_FLAG_FIX_2026-12-23.md`).** The red-side slot `assets/media/gb_flag_1606.png` held the battle flag (decision 4); it now
+    holds the First National (`csa1_13_flag.png`, md5 db3deb95...). `csa_battle_flag.png` stays in the repo unused and is removed from every
+    built scene. It showed in 22 places: the pennant under 19 Confederate generals' banners in 15 scenes (hook-a, hook-b x2, hook-c, hook-d,
+    m1a x3, m1b, m1d, m1e, m2a x2, m2b, m2b2, m2c, m3a, m3c, sub), the red side flag in hook-a (x2) and the red flag pin of the opening dive.
+    Thumbnails A/B, the thumbnail sheet and the guide PDF show no flag: not rebuilt. Nothing else changed (script, timing, look, packaging).
+    Gofile's download side was unreachable from the build machine (5 tries over 20 min), so the film was rebuilt from the repo instead of
+    spliced: maps re-baked (byte-identical where a committed copy exists; Gettysburg from the delivered copies in `marion/assets`), Kokoro
+    narration regenerated (every paragraph within 0.01 s of `audio/timing.json`, hook-1 at atempo 1.06 as in v2) and converted to voice A
+    again, all 18 scenes rendered locally (`tools/build_all_flagfix.sh`, render queue), the dive re-rendered with the committed plate track,
+    same seam, same mix chain. Result: 21351 frames / 711.72 s, identical to v2 to the frame. Gate (`build/gate_flagfix.log`): LOOK LOCK OK,
+    flash 225 / 225, dark = the same card panels as v2, SOUND LOCK OK, -14.1 LUFS (gain +8.1 dB; v2 +8.2), qa_gates = only the designed
+    dark cut-ins and the end-screen hold, no battle-flag file in any built scene. Before/after sheet of every banner: `build/sheet-flagfix.jpg`
+    (`tools/flagfix/` at the repo root; two "before" stills, m2b and m3c, could not be made, the scenes are too heavy for a single still).
+    NOT identical to v2: the voice A conversion is a new run (same words and timing, not the same samples; true peak -1.2 dBTP, v2 -2.5),
+    and the scenes were rendered locally (hyperframes 0.10.65, chrome 159) instead of partly on RunPod.
