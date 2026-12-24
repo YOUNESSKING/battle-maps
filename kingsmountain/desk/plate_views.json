@@ -1,0 +1,9 @@
+{
+ "_": "Film-level overrides of the automatic desk view, per scene, without touching the scene script: [{t, until, name}] in scene seconds; name = a class (whole, half, low, top, desk, corner) or a plate name.",
+ "s8b": [
+  {
+   "t": 37.4,
+   "name": "corner"
+  }
+ ]
+}

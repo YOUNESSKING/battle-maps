@@ -1,4 +1,6 @@
-"""Bake a desk sheet from desk/places_<MAP>.json: python3 desk/make_sheet.py MAP
+"""Bake a desk sheet from desk/places_<MAP>.json: python3 desk/make_sheet.py MAP [--no-key]
+--no-key (look 2j) writes ONLY sheet_nokey.jpg = the same sheet without the key plate, for the desk plates where the frame would cut the key; run it after
+a normal bake (that one empties the folder).
 Writes desk/sheets/<MAP>/: sheet.jpg (plate + compass + scale bar + optional title cartouche), places.json, pl_*.png (symbols), lb_*.png (carved
 names). Generalised from tools/make_sheet_km.py (V6). Coordinates in the config = MAP px (kit/PLACES.md); the plate is 5760 x 3240 = 2 x map px.
 Config: plate (path or list, first that exists, relative to the repo), places [{key, xy?, sym, name?, side?, size?, w?, angle?, ldx?, ldy?}],
@@ -99,8 +101,9 @@ def carved(text, size):   # cream lettering with a dark carved edge (V6)
     pad = 14; b = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), ZERO); b.alpha_composite(im, (pad, pad))
     edge = b.getchannel("A").filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(2.2)).point(lambda v: min(255, int(v * 1.5)))
     out = Image.new("RGBA", b.size, (24, 22, 10, 0)); out.putalpha(edge); out.alpha_composite(b); return out, (ax + pad, ay + pad)
-def main(m):
+def main(m, nokey=False):
     C = json.load(open(f"{K}/places_{m}.json")); out = f"{K}/sheets/{m}"; os.makedirs(out, exist_ok=True)
+    if C.get("look") == "2j" and nokey: import sheet2j; return sheet2j.nokey(m, C, places_md(m), out)
     if C.get("look") == "2j": import sheet2j; return sheet2j.main(m, C, places_md(m), out)      # STYLE_LOCK 2j
     for f in os.listdir(out): os.remove(f"{out}/{f}")
     pl = C["plate"] if isinstance(C["plate"], list) else [C["plate"]]; src = next((f"{R}/{p}" for p in pl if os.path.exists(f"{R}/{p}")), None)
@@ -141,5 +144,6 @@ def main(m):
     sh = fx.filter(ImageFilter.GaussianBlur(3)); dark = Image.new("RGBA", plate.size, (20, 22, 8, 0)); dark.putalpha(sh.getchannel("A").point(lambda v: int(v * 0.6)))
     plate.alpha_composite(dark, (3, 4)); plate.alpha_composite(fx); plate.convert("RGB").save(f"{out}/sheet.jpg", quality=93); print("sheet", out, "| plate", os.path.relpath(src, R), "|", len(P), "places,", len(md), "keys of PLACES.md")
 if __name__ == "__main__":
-    if len(sys.argv) != 2: raise SystemExit(__doc__)
-    main(sys.argv[1])
+    a = [x for x in sys.argv[1:] if x != "--no-key"]
+    if len(a) != 1: raise SystemExit(__doc__)
+    main(a[0], "--no-key" in sys.argv)

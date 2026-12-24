@@ -1,4 +1,5 @@
 # DESK KIT COPY of tools/first_light/kingsmountain/tools/km_plate.py + two options: --aim U,V --cover C (a camera on any place of the print).
+# --pages FILE = our printed scans laid on the desk beside the sheet (class desk).
 # Own Blender driver (not from the kit; private test): the "Atlas" desk set as a STILL PLATE with any map image as the print.
 # It opens the Scene.blend that the kit's `film.py editable` built for projects/km_plate, swaps the print, removes everything
 # that belongs to the kit's own story (pin, thread, raised lettering, date card, note card), frames the sheet, renders ONE still
@@ -45,6 +46,7 @@ ap.add_argument('--frame-margin', type=float, default=0.06, help='whole: free pa
 ap.add_argument('--sensor', type=float, default=30.0, help='sensor height in mm (30 = our 16:9 Atlas shot; 36 = the kit portrait gate)')
 ap.add_argument('--aim', default='', help='U,V = look at this point of the print (fractions, v down) instead of framing the whole sheet; needs --cover')
 ap.add_argument('--cover', type=float, default=0.0, help='with --aim: how much of the print width the frame spans at the aim (0.3 = close)')
+ap.add_argument('--pages', default='', help='JSON (desk/desk_pages.json): printed pages laid on the desk beside the sheet, in sheet px; the glue matrix is then taken on the desk plane')
 ap.add_argument('--close-frame', type=float, default=258.0); ap.add_argument('--light-frame', type=float, default=207.0)
 ap.add_argument('--dof', default='auto', help='auto (whole: sharp; close: kit) | sharp (stopped down until the sheet corners blur by under 1 px at 1080p) | kit | off | F-STOP')
 ap.add_argument('--relief', type=float, default=1.0, help='1 = the kit sheet (folds, curled edges); 0 = flat sheet')
@@ -159,6 +161,27 @@ if 'card' not in wanted: remove('Research   /   card')
 elif wanted['card'] == 'desk':
     g = named('Research   /   card')[0]; g.location = (half_w + 2.4, 0.55 * half_h, TABLE_Z + 0.103); g.rotation_euler[2] = math.radians(84.0)
 
+# ---------------------------------------------------------------- printed pages on the desk (our scans), placed in the sheet's own px
+PAGE_Z = TABLE_Z + 0.012
+def desk_at(X, Y, z=None):                               # sheet px (5760 x 3240, may lie outside the sheet) -> world, on the desk
+    a, b, c = on_print(0, 0), on_print(1, 0), on_print(0, 1); s, t = X / 5760.0, Y / 3240.0
+    return V((a.x + (b.x - a.x) * s, a.y + (c.y - a.y) * t, PAGE_Z if z is None else z))
+if q.pages:
+    J = json.load(open(q.pages)); base = [os.path.join(os.path.dirname(os.path.abspath(q.pages)), d) for d in ('assets', '../assets/media/archive')]
+    for n, g in enumerate(J['pages']):
+        f = next(os.path.join(d, g['img']) for d in base if os.path.exists(os.path.join(d, g['img']))); im = bpy.data.images.load(f); w = g['w']; h = w * im.size[1] / im.size[0]; cx, cy = g['left'] + w / 2, g['top'] + h / 2; a = math.radians(g.get('rot', 0)); NU, NV = 25, 41; vs = []; uv = []; fs = []
+        for j in range(NV):
+            for i in range(NU):
+                u, v = i / (NU - 1), j / (NV - 1); x, y = (u - .5) * w, (v - .5) * h; p = desk_at(cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a), PAGE_Z + 0.007 * n)
+                e = max(abs(2 * u - 1) ** 6 * abs(2 * v - 1) ** 3, 0); p.z += 0.05 * e * (1 if (i > NU / 2) == (j > NV / 2) else .35) + 0.004 * math.sin(5 * u + 3 * v + n); vs.append(p); uv.append((u, 1 - v))
+        for j in range(NV - 1):
+            for i in range(NU - 1): k = j * NU + i; fs.append((k + NU, k + NU + 1, k + 1, k))
+        me = bpy.data.meshes.new('Our page %d' % n); me.from_pydata(vs, [], fs); lay = me.uv_layers.new(name='UVMap')
+        for l in me.loops: lay.data[l.index].uv = uv[l.vertex_index]
+        for pl in me.polygons: pl.use_smooth = True
+        mt = bpy.data.materials.new('Our page %d' % n); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes['Principled BSDF']; tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = im; mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0; mx.inputs[7].default_value = (.80, .76, .68, 1)
+        nt.links.new(tx.outputs['Color'], mx.inputs[6]); nt.links.new(mx.outputs[2], bs.inputs['Base Color']); bs.inputs['Roughness'].default_value = .82; me.materials.append(mt); o = bpy.data.objects.new('Our page %d' % n, me); sc.collection.objects.link(o)
+    for o, (X, Y, r) in zip(pens[:2], J.get('pencils', [])): p = desk_at(X, Y); pencil(o, p.x, p.y, r); o.location.z += 0.02
 # ---------------------------------------------------------------- camera
 set_time(q.close_frame)
 kit_pos = cam.matrix_world.translation.copy(); kit_rot = cam.matrix_world.to_quaternion(); kit_lens = cd.lens
@@ -277,6 +300,8 @@ def best_fit(src, dst):                               # least-squares flat mappi
 seen = [k for k, r in enumerate(real) if -0.1 * W <= r[0] <= 1.1 * W and -0.1 * H <= r[1] <= 1.1 * H]   # the part of the print in (or just outside) the frame
 if len(seen) < 40: seen = list(range(len(lat)))
 Hb = best_fit([lat[k] for k in seen], [real[k] for k in seen])
+if q.pages:                                              # what is glued on lies on the desk: the matrix of the DESK plane (the lattice still says where the print really is)
+    lat = [(-.55 + .6 * i / 64, -.15 + 1.25 * j / 40) for j in range(41) for i in range(65)]; real = [to_px(desk_at(a * 5760, b * 3240, PAGE_Z + 0.02)) for a, b in lat]; seen = list(range(len(lat))); Hb = best_fit(lat, real)
 def through(M, s, t):
     v = M @ np.array([s, t, 1.0]); return v[0] / v[2], v[1] / v[2]
 def spread(M, ks):

@@ -48,7 +48,7 @@ D.px=(p)=>{ if(typeof p==="string"){ if(!XY[p]) throw new Error("no place "+p+" 
 const posOf=(p)=>p&&p.pos?p.pos:((q)=>()=>q)(D.px(p));                 // a unit (its tag, ring, torch or banner follows it), a place name or map px
 D.init=(o)=>{ const root=$("#root"); o=o||{};
   const pages=o.pages||[["p340.jpg",-760,-520,7],["p511.jpg",-700,2060,-10],["p510.jpg",-520,2260,5]];
-  root.innerHTML=`<div id="persp"><div id="tilt"><div id="world"><div id="desk"></div>`+pages.map(p=>`<img class="dpage" src="assets/${p[0]}" alt="" style="left:${p[1]}px;top:${p[2]}px;transform:rotate(${p[3]}deg)">`).join("")+
+  root.innerHTML=`<div id="persp"><div id="tilt"><div id="world"><div id="desk"></div>`+pages.map(p=>`<img class="dpage kpage" src="assets/${p[0]}" alt="" style="left:${p[1]}px;top:${p[2]}px;transform:rotate(${p[3]}deg)">`).join("")+
   `<div id="candle"><div class="glow"></div><div class="dish"></div><div class="wax"></div><div class="fl"></div></div>
   <svg id="divd" viewBox="0 0 700 300" width="840" height="360"><g fill="none" stroke-linecap="round">
   <path d="M40 150 L640 40" stroke="#1a1208" stroke-width="20" opacity=".45" transform="translate(10,16)"/><path d="M40 150 L640 262" stroke="#1a1208" stroke-width="20" opacity=".45" transform="translate(10,16)"/>
@@ -92,7 +92,7 @@ const glow=(t,b,s)=>{ const n=D.nightT.at(t)/0.8; return n<0.01?"none":`brightne
 /* places: painted symbols + carved names, large on the wide view, easing down as the camera comes close */
 function placeSprite(p){ const f=fx([p.x/2,p.y/2]); f.pl=true; XY[p.key]=[p.x/2,p.y/2]; const im=mk("img","",f.el); im.src="assets/"+p.sym; const h=p.w*(p.ar||1);
   im.style.cssText=`position:absolute;width:${p.w}px;left:${-p.w/2}px;top:${-h/2}px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))`; const pl={f,im,op:new Track(1),nm:new Track(p.hidden?0:1)}; LB[p.key]=pl;
-  if(p.label){ const g=p.lab?fx([(p.x+p.lab[0])/2,(p.y+p.lab[1])/2]):f; g.pl=true; const lb=mk("img","",g.el);   /* 2j: p.lab = the name hangs at the edge of its painted town (plate px) */ lb.src="assets/"+p.label; pl.lb=lb; const side=p.side||"below";
+  if(p.label){ const g=p.lab?fx([(p.x+p.lab[0])/2,(p.y+p.lab[1])/2]):f; g.pl=true; g.up=1; const lb=mk("img","",g.el);   /* 2j: p.lab = the name hangs at the edge of its painted town (plate px) */ lb.src="assets/"+p.label; pl.lb=lb; const side=p.side||"below";
     const x=side==="right"?p.w/2+6:side==="left"?-p.w/2-p.lw-6:-p.ax+(p.ldx||0), y=side==="above"?-h/2-p.lh+10:side==="below"?h/2-6:-p.ay; lb.style.cssText=`position:absolute;left:${x}px;top:${y+(p.ldy||0)}px`; }
   UPD.push(t=>{ sty(im,"opacity",pl.op.at(t).toFixed(3)); }); }
 D.place=(key,o)=>{ const p=LB[key]; if(!p) throw new Error("no place symbol "+key+" on this sheet"); o=o||{};                       // {t}: symbol + name arrive on the word; {name:t}: only the name; {hide:t}
@@ -217,7 +217,7 @@ D.banner=(p,o)=>{ if(!window.DeskBanner) throw new Error("kit/banner.js missing"
 /* ---------- one frame ---------- */
 D._frame=(t)=>{ camAt(t); if(PM) PM.frame(t); else { world.style.transform=`translate(${960-cam.x*cam.s}px,${540-cam.y*cam.s}px) scale(${cam.s})`; tilt.style.transform=`rotateX(${cam.tilt}deg) rotateZ(${cam.rot}deg)`;
   for(const f of FX){ const p=f.pos(t); f.el.style.transform=`translate(${p[0]}px,${p[1]}px) scale(${f.pl?plScale(cam.s):f.k/cam.s})`; } }
-  for(const u of UPD) u(t); for(const u of LATE) u(t); weather(t); clearNames(t); };
+  for(const u of UPD) u(t); for(const u of LATE) u(t); if(PM) PM.late(); weather(t); clearNames(t); };
 D.finish=()=>{ window.LAND.sort((a,b)=>a.t-b.t); for(const c of window.LAND) if(c.t<-0.05||c.t>D.DUR+0.05) warn(`landing ${c.id} at ${c.t}s is outside the scene (0-${D.DUR})`);
   const P=[...window.PAPER,...window.SHOTS,...window.LAND.map(c=>c.t)].filter(t=>t>=0&&t<=D.DUR).sort((a,b)=>a-b); let q=0; for(const t of P.concat([D.DUR])){ if(t-q>4.5) warn(`nothing new between ${q.toFixed(1)} and ${t.toFixed(1)} s (rule: something every 2-4 s)`); q=t; }
   if(DATA.PLATES&&window.DeskPlates) PM=window.DeskPlates({D,DATA,CT,cam,FX,THR,plScale,world,sty,clamp,lerp,ez,warn,VIEWS,camAt});

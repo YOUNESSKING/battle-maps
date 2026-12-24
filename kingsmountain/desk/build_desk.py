@@ -18,7 +18,7 @@ if t0 < -1e-6: sys.exit(f"--pre {a.pre} starts before the film")
 n = round((t1 - t0) * 30); dur = n / 30
 PLATES = None
 if a.plates:      # stills of the real desk (outside the repo); a missing one = the drawn desk for this scene
-    PD = os.environ.get("PLATES_DIR", "/home/user/kits/first-light/work_kingsmountain/plates"); reg = {k: v for k, v in json.load(open(f"{K}/plates.json"))["plates"].items() if k.split("/")[0] == a.sheet}
+    PD = os.environ.get("PLATES_DIR", "/home/user/kits/first-light/work_kingsmountain/plates"); reg = {k: v for k, v in json.load(open(os.environ.get("PLATES_JSON", f"{K}/plates.json")))["plates"].items() if k.split("/")[0] == a.sheet}
     have = {k: v for k, v in reg.items() if os.path.exists(f"{PD}/{k}.jpg") and os.path.exists(f"{PD}/{k}.corners.json")}; pf = f"{K}/plates_plan.json"
     need = json.load(open(pf))["scenes"].get(a.scene, {}).get("plates") if os.path.exists(pf) else None; miss = [k for k in (need or reg) if k not in have]
     if miss: print("PLATES MISSING for", a.scene + ":", ", ".join(miss))
@@ -43,14 +43,15 @@ for f in sorted(names):
     s = next((p for p in (f"{d}/{x}" for d in (f"{K}/assets", f"{KM}/assets/media/archive", f"{KM}/assets/media", f"{KM}/assets") for x in (f, ALIAS.get(f, f))) if os.path.exists(p)), None)
     if not s: sys.exit(f"image {f} not found in desk/assets, assets/media/archive, assets/media, assets")
     os.makedirs(os.path.dirname(f"{out}/assets/{f}"), exist_ok=True); link(s, f"{out}/assets/{f}")
-pj = []
+pj = []; vf = f"{K}/plate_views.json"; VW = json.load(open(vf)).get(a.scene, []) if os.path.exists(vf) else []
+KEYBOX = {"carolinas": [120, 2516, 1566, 3166], "kmwide": [120, 2516, 2048, 3167], "east": [3860, 2720, 5639, 3099]}.get(a.sheet)          # sheet px of the printed key plate (sheet.jpg against sheet_nokey.jpg)
 for k, v in (PLATES or {}).items():
     c = json.load(open(f"{PD}/{k}.corners.json")); fn = "plate_" + k.replace("/", "_") + ".jpg"; link(f"{PD}/{k}.jpg", f"{out}/assets/{fn}")
-    pj.append(dict(name=k.split("/")[1], cls=v["cls"], img=fn, w=c["width"], h=c["height"], q=c["width"] / int(v["res"].split("x")[0]), M=[x for r in c["flat_mapping"]["through_print_corners_flat"]["matrix_print_unit_square_to_pixels"] for x in r], grid=c["print_grid"]["points"]))
+    pj.append(dict(key=v.get('print') != 'nokey', name=k.split("/")[1], cls=v["cls"], img=fn, w=c["width"], h=c["height"], q=c["width"] / int(v["res"].split("x")[0]), M=[x for r in c["flat_mapping"]["through_print_corners_flat"]["matrix_print_unit_square_to_pixels"] for x in r], grid=c["print_grid"]["points"]))
 PL = json.load(open(f"{sh}/places.json")); U = json.load(open(f"{KM}/units.json"))
 wt = [[p["key"], w["w"], round(w["start"] - t0, 3)] for p in W["paragraphs"] for w in p["words"]]
 json.dump({"scene": a.scene, "t0": round(t0, 4), "duration": dur, "frames": n, "sheet": a.sheet, "words": wt}, open(f"{out}/scene.json", "w"))
-open(f"{out}/data.js", "w").write("window.DESK_DATA=" + json.dumps(dict(SCENE=a.scene, SHEET="sheet.jpg", T0=round(t0, 4), DUR=dur, WT=wt, PLACES=PL["places"], XY=PL["xy"], U=U, PLATES=pj or None)) + ";\n")
+open(f"{out}/data.js", "w").write("window.DESK_DATA=" + json.dumps(dict(SCENE=a.scene, SHEET="sheet.jpg", T0=round(t0, 4), DUR=dur, WT=wt, PLACES=PL["places"], XY=PL["xy"], U=U, PLATES=pj or None, KEY=KEYBOX, VIEWS=VW)) + ";\n")
 for f in ("desk.js", "banner.js", "plates.js"): shutil.copy(f"{K}/kit/{f}", f"{out}/kit/{f}")
 shutil.copy(src, f"{out}/scene.js"); css = open(f"{K}/kit/desk.css").read()
 open(f"{out}/hyperframes.json", "w").write("{}\n")
@@ -78,7 +79,7 @@ window.__timelines["main"] = D.finish();
 </html>
 """)
 print(f"built {out}  film {t0:.3f}-{t0 + dur:.3f} s  duration {dur:.3f} s  {n} frames  {len(names)} images")
-r = subprocess.run(["node", f"{K}/kit/probe.cjs", out], capture_output=True, text=True); print(r.stdout.strip()); 
+r = subprocess.run(["node", f"{K}/kit/probe.cjs", out] + (["--furniture"] if PLATES else []), capture_output=True, text=True); print(r.stdout.strip()); 
 if r.returncode: sys.exit("the page does not run:\n" + r.stderr[-1500:])
 if not a.no_lint:
     r = subprocess.run(["hyperframes", "lint", out], capture_output=True, text=True, env={**os.environ, "HYPERFRAMES_NO_TELEMETRY": "1"}); print((r.stdout + r.stderr).strip()[-2500:])

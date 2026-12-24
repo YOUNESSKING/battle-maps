@@ -127,6 +127,9 @@ def name(t, size):
     im = im.filter(ImageFilter.GaussianBlur(max(2, size * .041))); ImageDraw.Draw(im).text((p, p), t, font=f, fill=CREAM, stroke_width=max(1, int(size * .022)), stroke_fill=(26, 24, 16, 150)); return im, w, p
 def dot(r=25):
     n = int(r * 2.8) * 4; im = Image.new("RGBA", (n, n), (0, 0, 0, 0)); d = ImageDraw.Draw(im); c = n / 2; o = r * 4; q = o * .72; d.ellipse((c - o, c - o, c + o, c + o), fill=INK); q = o * .87; d.ellipse((c - q, c - q, c + q, c + q), fill=(246, 238, 218, 255)); return im.resize((n // 4, n // 4), L)
+def nokey(m, C, md, out):
+    """the same painted sheet without the key plate -> sheet_nokey.jpg; nothing else is touched"""
+    C["_xy"] = {p["key"]: p.get("xy") or md[p["key"]] for p in C["places"]}; C.pop("key", None); im, _ = paint(m, C); t = f"{out}/sheet_nokey.tmp.jpg"; im.save(t, quality=93); os.replace(t, f"{out}/sheet_nokey.jpg"); print("sheet without the key:", f"{out}/sheet_nokey.jpg")
 def main(m, C, md, out):
     os.makedirs(out, exist_ok=True); C["_xy"] = {p["key"]: p.get("xy") or md[p["key"]] for p in C["places"]}; im, half = paint(m, C)
     for f in os.listdir(out): os.remove(f"{out}/{f}")          # a fresh file each time: built scenes hold hard links to the old one

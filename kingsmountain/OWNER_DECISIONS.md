@@ -126,3 +126,8 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
     from the V9 block); the return from the battle and the film's last shot are laid out so that each could be swapped for a moving 3D
     shot later without re-timing. Kit files, kit renders and clips stay outside the repo; still sheets are committed. A proof sheet of
     the desk views goes to the orchestrator before the one big re-render, which still waits for the V9 lock files.
+23. **Adaptation pass done for all 16 desk scenes** (new sheets + the pilot critics' lessons): names land on their words in the new
+    lettering; columns and threads follow the printed roads where one runs their way; boxes keep their colours at night. Two points of
+    the scenes rest on general history rather than on FACT_NOTES and are accepted: Cornwallis's route from Guilford Courthouse to
+    Virginia by way of Wilmington (c2; April-May 1781, standard accounts), and his retreat leaving the Camden road cross-country for
+    Winnsboro (c1; no sourced trace: drawn as the film's own line, not as a road).

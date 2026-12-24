@@ -1,9 +1,15 @@
 /* c1 = chapter 6, first half: c-1..c-3 on the carolinas sheet (the desk corner, Charlotte, Winnsboro, Ninety Six). */
 const P=(k,s,n)=>D.P("DESK: "+k,s,n), W=P, KM="kings_mountain", CH="charlotte", WI="winnsboro", N6="ninety_six";
 D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:-760,y:900,s:.46,tilt:14,rot:1.4}, breathe:false, pages:[["doc_draper_p204.jpg",-760,-520,7],["doc_draper_p177.jpg",-520,2260,5],["doc_draper_p169.jpg",-1760,1180,-4]]});
-for(const k of ["sycamore_shoals","yellow_mountain_gap","jonesborough","quaker_meadows","gilbert_town","cowpens","salisbury","hillsborough","waxhaws_name","blue_ridge","river_catawba","river_yadkin","river_broad","salem","bethabara","camden"]) D.place(k).nm.v0=0;   // sparse names
-D.place("salem").op.v0=0;
-const NUM={right:110,top:110};
+for(const k of ["sycamore_shoals","gilbert_town","cowpens","charlotte","bethabara","hillsborough","camden","ninety_six","winnsboro","blue_ridge","river_catawba","river_broad","river_watauga"]) D.place(k).nm.v0=0;   // sparse names: each one is switched on by hand below
+/* shared local helpers (as d0, r3). lift: the box is drawn ABOVE the night, torch and rain layers, on the spot of its map box, so red stays red and navy stays navy */
+const SCR=document.querySelector("#scr"), lift=(u)=>{ const e=document.createElement("div"); e.className=u.b.className; e.style.cssText="margin:0;left:0;top:0;transform-origin:0 0"; SCR.insertBefore(e,SCR.firstChild); u.b.style.visibility="hidden";
+  D.always(t=>{ const o=u.b.style.opacity; e.style.opacity=o; if(+o<=0) return; const b=u.b.getBoundingClientRect(); e.style.transform=`translate(${b.left.toFixed(2)}px,${b.top.toFixed(2)}px) scale(${(b.width/54).toFixed(4)},${(b.height/36).toFixed(4)})`; e.style.filter=`brightness(${(1-.12*D.nightT.at(t)).toFixed(3)})`; }); return u; };
+const plainUnit=D.unit; D.unit=(...a)=>lift(plainUnit(...a));                                                       // every box of this scene, D.column's too
+const CAP=(d)=>{ const c=d.el.querySelector(".cap"); c.style.fontSize="50px"; c.style.lineHeight="1.1"; return d; };   // the source line, readable on a phone
+const cdoc=D.doc; D.doc=(...a)=>CAP(cdoc(...a));
+const N=(k)=>D.place(k).nm;
+N(CH).to(.1,.1,1); const NUM={right:110,top:110};
 
 /* ---- c-1 the desk corner: the pages of this film are laid on the pile ---- */
 const tNow=P("c-1","Now"), tCo=P("c-1","Cornwallis"), tArm=P("c-1","main British"), tNo=P("c-1","march north"), tTen=P("c-1","tenth of"), tRu=P("c-1","rumour"), tFe=P("c-1","Ferguson"), tRo=P("c-1","routed"), tKi=P("c-1","killed"), t2=P("c-2","Within days");
@@ -17,42 +23,42 @@ D.land("page-mark",P("c-1","the page"),"the marker runs on the page on the desk"
 D.cam(.1,5.0,{x:-740,y:930,s:.54,tilt:12,rot:1.2},"sine.inOut"); D.cam(P("c-1","show you")-.5,2.6,{x:-650,y:880,s:.9,tilt:8,rot:.6},"sine.inOut"); D.drift(P("c-1","show you")+2.1,tNow-P("c-1","show you")-2.85,{push:.03});
 D.cam(tNow-.7,1.95,{x:1450,y:850,s:.95,tilt:13,rot:-.4},"power2.inOut"); D.drift(tNow+2.4,9,{push:.05});
 /* the main army = one column, from Charlotte to Winnsboro */
-const RW=[[1500,893],[1455,902],[1403,910],[1352,928],[1326,990],[1335,1060],[1372,1120],[1392,1190],[1376,1262]], col=D.column(["r","r","r","r"],RW,{gap:92}); const at0=.29; col.march(0,0,at0);
-D.banner([1290,862],{side:"red",name:"Cornwallis",portrait:"cornwallis_head.png",t:tCo,until:t2+.5,k:1.4});
+const RW=[[1650,903],[1600,901],[1551,899],[1503,895],[1455,889],[1424,905],[1419,950],[1434,985],[1414,1010],[1392,1020],[1345,1052],[1306,1085],[1309,1114]], col=D.column(["r","r","r","r"],RW,{gap:92}); const at0=D.path(RW.slice(0,5)).L/col.P.L; col.march(0,0,at0);
+D.banner([1308,880],{side:"red",name:"Cornwallis",portrait:"cornwallis_head.png",t:tCo,until:t2+.5,k:1.4});
 col.units.forEach((u,i)=>D.drop(u,tArm+.12*i,{id:i?null:"main-british-army"}));
-D.thread([[1420,770],[1440,690],[1490,600],[1540,500]],tNo-.2,1.4,{w:8,until:tRu-.2}); D.slip(tNo,tRu-.3,"ABOUT TO MARCH NORTH",{right:110,bottom:130,size:58});
+D.thread([[1436,762],[1452,738],[1484,731],[1488,700],[1506,660],[1535,626],[1574,600]],tNo-.2,1.4,{w:8,until:tRu-.2}); D.slip(tNo,tRu-.3,"ABOUT TO MARCH NORTH",{right:110,bottom:130,size:58});
 D.date(tTen,"10 OCTOBER 1780");
 D.slip(tRu,t2-.1,"A RUMOUR",{right:110,bottom:130,size:66});
 D.pin(KM,"brass",{t:tFe,k:1.5,until:t2+.3,id:"pin-the-ridge"});
-D.tag(KM,"FERGUSON ROUTED",{t:tRo,dx:-425,dy:62,size:46,rot:0,until:t2+.3,id:"routed"}); D.tag(KM,"AND KILLED",{t:tKi,dx:-425,dy:146,size:46,rot:0,colour:"ox",until:t2+.3,id:"killed"});
+D.tag(KM,"FERGUSON ROUTED",{t:tRo,dx:-425,dy:76,size:46,rot:0,until:t2+.3,id:"routed"}); D.tag(KM,"AND KILLED",{t:tKi,dx:-425,dy:160,size:46,rot:0,colour:"ox",until:t2+.3,id:"killed"});
 
 /* ---- c-2 back to the south ---- */
 const tGv=P("c-2","gave up"), tTu=P("c-2","turned back"), tRain=P("c-2","rained"), tRec=P("c-2","recorded"), tNe=P("c-2","near"), tDs=P("c-2","destroyed"), tFv=P("c-2","a dangerous"), tCar=P("c-2","He was carried"), tEnd=P("c-2","At the end"), tWi=P("c-2","Winnsboro"), tSC=P("c-2","South Carolina"), tOff=P("c-2","off"), t3m=P("c-2","for three"), t3=P("c-3","But ground");
 D.date(P("c-2","days"),"OCTOBER 1780");
 D.cam(tGv-.3,2.6,{x:1440,y:1075,s:.8,tilt:15,rot:-.5},"sine.inOut"); D.drift(tGv+2.4,11.5,{push:.05});
-col.march(tGv,tCar-tGv,.66,"sine.inOut"); D.land("the-army-leaves",tGv,"the red column leaves Charlotte"); const thW=D.thread(RW.slice(2),tTu,tEnd+1.6-tTu,{w:6,ease:"none"});
+col.march(tGv,tCar-tGv,.74,"sine.inOut"); D.land("the-army-leaves",tGv,"the red column leaves Charlotte"); const thW=D.thread(RW.slice(4),tTu,tEnd+1.6-tTu,{w:6,ease:"none"});
 D.slip(tTu,tRec-.3,"HE TURNS BACK",{right:110,bottom:130,size:66});
 D.rain(tRain-.4,tCar+.5); D.land("rain",tRain,"the rain is on the map");
-D.doc(tRec,tCar-.1,{img:"doc_tarleton_p167.jpg",pageW:2164,pageH:2969,xh:24,pitch:79,lines:4,textR:1790,crop:[640,756],scrollTo:[{t:tNe+.12,x:96,dur:.35},{t:P("c-2","of supplies"),x:640,dur:.5},{t:tFv-.75,x:155,y:1688,dur:.65},{t:P("c-2","attacked"),x:500,dur:.7}],cap:"Banastre Tarleton, A History of the Campaigns of 1780 and 1781 (1787), p. 167",
+D.doc(tRec,tCar-.1,{img:"doc_tarleton_p167.jpg",pageW:2164,pageH:2969,xh:24,pitch:79,lines:4,textR:1790,crop:[640,756],scrollTo:[{t:tNe+.12,x:96,dur:.35},{t:P("c-2","of supplies"),x:640,dur:.5},{t:tFv-.75,x:155,y:1688,dur:.65},{t:P("c-2","attacked"),x:500,dur:.7}],cap:"Tarleton, A History of the Campaigns of 1780 and 1781 (1787)",
   marks:[{rect:[1648,830,110,54],t:tNe,dur:.15,id:"mark-near"},{rect:[146,905,412,62],t:P("c-2","twenty")+.06,dur:.75,id:"mark-twenty-waggons"},{rect:[1000,830,628,54],t:tDs,dur:1.4,id:"mark-destroyed-or-left"},{rect:[205,1772,1390,62],t:tFv,dur:3.2,id:"mark-fever"}]});
 D.cam(tCar-.4,2.4,{x:1420,y:1165,s:.8,tilt:15,rot:-.5},"sine.inOut"); D.drift(tCar+2.0,9,{push:.05});
-D.banner(col.units[1],{side:"red",name:"Cornwallis",portrait:"cornwallis_head.png",t:tCar,until:tSC+.8,k:1.3,dx:165,dy:30,id:"banner-carried-south"});
+D.banner(col.units[1],{side:"red",name:"Cornwallis",portrait:"cornwallis_head.png",t:tCar,until:tSC+.8,k:1.3,dx:270,dy:135,id:"banner-carried-south"});
 col.march(tCar,tWi-tCar-.2,1,"sine.inOut");
-D.place(WI,{name:tWi}); D.pin(WI,"red",{t:tWi,k:1.4,until:t3+1,id:"pin-winnsboro"}); D.ring(WI,tSC,{w:250,h:170,until:tOff-.3,id:"ring-winnsboro"});
+D.place(WI,{name:tWi}); N(WI).to(t3,.5,0); D.slip(tSC,tOff-.3,"SOUTH CAROLINA",{right:110,bottom:130,size:58});
 D.slip(tOff,t3-.2,"THE INVASION IS OFF",{right:110,bottom:240,size:64,ox:true}); D.slip(t3m,t3-.2,"FOR THREE MONTHS",{right:110,bottom:120,size:56});
 
 /* ---- c-3 the real loss ---- */
 const tAm=P("c-3","Americans"), tDe=P("c-3","December"), tCw=P("c-3","Cornwallis"), t96=P("c-3","Ninety Six"), tIt=P("c-3","It was"), tSo=P("c-3","so totally"), tWe=P("c-3","we could"), tHu=P("c-3","a hundred men"), tSu=P("c-3","In the summer"), t4k=P("c-3","four thousand");
-D.cam(t3-.2,2.6,{x:1110,y:1190,s:.64,tilt:17,rot:-.8},"sine.inOut"); D.drift(t3+2.4,8.5,{push:.04}); D.place(CH).nm.to(t3,.5,0);
-const bat=[[850,1180],[930,1145],[1010,1165],[1085,1210],[1110,1285],[1085,1365],[1000,1400]].map(p=>{ const u=D.unit("red",p,{hidden:true}); u.op.to(t3+.1,.8,1); return u; }); D.land("seven-battalions",t3+.1,"the seven militia boxes of chapter 1 stand there");
-D.line(tAm,tDe-.4,"AMERICANS WHO WOULD FIGHT FOR THE KING",{ox:true,top:890,size:50});
+D.cam(t3-.2,2.6,{x:1110,y:1190,s:.64,tilt:17,rot:-.8},"sine.inOut"); D.drift(t3+2.4,8.5,{push:.04}); N(CH).to(t3,.5,0);
+const bat=[[850,1130],[937,1130],[1024,1130],[1111,1130],[893,1197],[980,1197],[1067,1197]].map(p=>{ const u=D.unit("red",p,{hidden:true}); u.op.to(t3+.1,.8,1); return u; }); D.land("seven-battalions",t3+.1,"the seven militia boxes of chapter 1 stand there");
+D.line(tAm,tDe-.4,"AMERICANS WHO WOULD FIGHT FOR THE KING",{ox:true,top:890,size:38,left:1190});
 D.date(tDe,"DECEMBER 1780");
-D.banner(col.units[1],{side:"red",name:"Cornwallis",portrait:"cornwallis_head.png",t:tCw,until:tIt-.4,k:1.3,dx:165,dy:30,id:"banner-cornwallis-reports"});
-D.ring(N6,t96,{w:250,h:180,until:tSo,id:"ring-ninety-six"});
-D.hide(col,tIt-.5,.5); thW.op.to(tIt-.5,.5,0); D.cam(tIt-.7,1.7,{x:1130,y:1420,s:.64,tilt:17,rot:-.8},"sine.inOut"); D.drift(tIt+1.1,8,{push:.03});
-D.doc(tIt-.1,tSu-.1,{img:"doc_cornwallis_p498.jpg",pageW:1878,pageH:3218,xh:22,pitch:53,lines:4,textR:1740,crop:[560,552],scrollTo:[{t:P("c-3","by the defeat"),x:650,dur:.8}],cap:"Cornwallis to Clinton, 3 December 1780 · Correspondence of Cornwallis, vol. 1 (1859)",
+D.banner(col.units[1],{side:"red",name:"Cornwallis",portrait:"cornwallis_head.png",t:tCw,until:tIt-.4,k:1.3,dx:290,dy:0,id:"banner-cornwallis-reports"});
+D.place(N6,{name:t96});
+D.hide(col,tIt-.5,.5); thW.op.to(tIt-.5,.5,0); D.cam(tIt-.7,1.7,{x:1130,y:1392,s:.64,tilt:17,rot:-.8},"sine.inOut"); D.drift(tIt+1.1,8,{push:.03});
+D.doc(tIt-.1,tSu-.1,{img:"doc_cornwallis_p498.jpg",pageW:1878,pageH:3218,xh:22,pitch:53,lines:4,textR:1740,crop:[560,552],scrollTo:[{t:P("c-3","by the defeat"),x:650,dur:.8}],cap:"Cornwallis to Clinton, 3 December 1780 · Correspondence (1859)",
   marks:[{rect:[650,608,1074,54],t:tSo,dur:2.9,id:"mark-disheartened"},{rect:[669,662,838,54],t:tWe,dur:2.3,id:"mark-assemble-100"}]});
-[0,6,1,5,2,4].forEach((i,k)=>{ const t=tSo+.8+.85*k; D.hide(bat[i],t,.7); D.land("militia-gone-"+(k+1),t,"a militia box fades"); });
+[0,6,1,5,2,4].forEach((i,k)=>{ const t=[P("c-3","disheartened"),P("c-3","defeat"),P("c-3","Ferguson"),P("c-3","wrote"),P("c-3","whole district"),tWe][k]; D.hide(bat[i],t,.7); D.land("militia-gone-"+(k+1),t,"a militia box fades"); });
 D.num(tHu,D.DUR-.2,Object.assign({n:"100",caption:"NINETY SIX DISTRICT",from:4000,to:100,lead:1.7,size:190,colour:"ox",id:"4000-to-100"},NUM));
 D.cam(tSu-.4,2.4,{x:1140,y:1250,s:.66,tilt:16,rot:-.7},"sine.inOut"); D.drift(tSu+1.9,2.2,{push:.03});
 D.num(t4k,D.DUR-.2,{n:"4,000+",caption:"IN THE SUMMER",size:120,right:110,top:470,rot:-1,id:"4000-in-summer"});
