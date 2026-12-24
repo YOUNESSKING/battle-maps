@@ -120,6 +120,9 @@
   }
  ],
  "cards": [],
+ "cuts": [
+  20.97
+ ],
  "sfx": {
   "stem": "build/v9_fx_stem.wav",
   "voice_stem": "build/v9_free.voice.wav",
@@ -158,10 +161,10 @@
    },
    {
     "kind": "rise",
-    "t": 6.3,
+    "t": 6.42,
     "file": "ES_Designed, Riser, Transition, Whoosh, Fast, Short 02 - Epidemic Sound.wav",
     "source": "Epidemic Sound",
-    "db": -15
+    "db": -16
    },
    {
     "kind": "wind",
@@ -197,7 +200,7 @@
     "t": 19.3,
     "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
     "source": "Epidemic Sound",
-    "db": -12
+    "db": -15
    }
   ]
  },

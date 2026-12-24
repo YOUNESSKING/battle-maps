@@ -106,8 +106,22 @@ And what the two critics found on the first V9 draft, all put right in V9: a one
 | F | no one-frame pop in or just after a join |
 | G | a card with a box in the manifest is not visible before its words |
 | H | every label in the manifest reads back by OCR exactly as written |
+| F2 | no one-frame light step anywhere in the film outside the cuts the manifest lists (`"cuts"`) |
+| I | the film is tagged bt709 (one colour matrix for kit clips, our renders, the block's pieces and the overlays) |
+| A12 | the voice is not doubled or hollowed out (two mixes crossfaded with the voice in both) |
 
 Not measured, and why: a ghost or double exposure inside a join. The best linear mix of the frames before and after fitted a ghosted join no better than a clean dive, so it would prove nothing; it is left to rule B and to the join frames on the proof sheet. Run on V8 (`kingsmountain_test/v8_lock_manifest.json`) the gate reports eight failures; on V9 it prints `V9 LOCK OK`. The Style W battle keeps its own check (`check_look_lock.py`, STYLE_LOCK 2g).
+
+### Round 2 of the critics (on the first final), all rules from now on
+
+- **The cloud source is cropped** (`"cloud": {"crop": [...]}`) so the source film's own furniture and frame edge never enter the cloud layer; no painting out. Cloud frames are mixed between source frames, so the cloud moves on every film frame.
+- **The dive into the battle ends in closed cloud**: nothing of the desk (label, thread, cards) may be visible in the frames that dissolve into the battle film's own cloud.
+- **One date slip.** The battle's slip is the desk part's own slip (cut out of the rendered composition), in the same place, held across the rise; a slip never doubles or changes design at a join.
+- **One colour matrix, bt709.** The kit's clips are bt601 data and are converted in the assembly; the block writes bt709; the film is tagged (gate I).
+- **Two mixes are never crossfaded with the voice in both unless the voices are sample-aligned** (gate A12). The music bed carries on under the battle.
+- **A join between two battle scenes on the same framing is a short dissolve**, not a cut (different vignettes pop); a real change of framing is a cut and is listed in `"cuts"`.
+- **Open and look at every flag file** (CLAUDE.md): the kit's `us_flag_13star.png` slot held a many-star flag in this folder; a 1780 film flies the 13-star flag. The gate cannot see this; a critic must.
+- A card lands on ITS key word (AMERICANS - ON BOTH SIDES on "American", not on the phrase before it) and stays until the phrase is finished.
 
 ## 10. Known limits of the reference (say so in a new film's notes if they remain)
 

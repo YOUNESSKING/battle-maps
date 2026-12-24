@@ -61,7 +61,7 @@ def pictures(spec_path):
     CUT = cv2.GaussianBlur(cv2.flip(cv2.dilate(PLQ, np.ones((41, 41), np.uint8)), 1).astype(np.float32) / 255, (0, 0), 30)
     def cloud(i):                                                             # i may be fractional: two source frames are mixed, so the
         i = float(np.clip(i, 0, len(src) - 1)); i0 = int(i); w1 = i - i0        # cloud moves on every film frame (no half-rate strobing)
-        if w1 > 1e-3 and i0 + 1 < len(src): (c0, a0), (c1, a1) = cloud1(i0), cloud1(i0 + 1); return c0 * (1 - w1) + c1 * w1, a0 * (1 - w1) + a1 * w1
+        if w1 > 1e-3 and i0 + 1 < len(src): (c0, a0), (c1, a1) = cloud1(i0), cloud1(i0 + 1); a = a0 * (1 - w1) + a1 * w1; return (c0 * a0 * (1 - w1) + c1 * a1 * w1) / np.maximum(a, 1e-3), a   # mixed as light, not as paint
         return cloud1(i0)
     def cloud1(i):
         f = src[i]
@@ -169,7 +169,7 @@ def pictures(spec_path):
     # thinning away. The assembly plays the battle film's dive reversed up to its cloud, then dissolves 3 frames into this piece.
     R = sp["rise"]; R0, R1 = R["start_f"], R["end_f"]; cf = frames(P(C["comp_after"]), R0 - R["comp_first_f"], R1 - R["comp_first_f"]); out = writer(P(sp["out"]["rise"]))
     for n in range(R0, R1):
-        u = (n - R0) / R["cloud_frames"]; col, a = cloud(n_in * (1 - np.clip(u, 0, 1))); a = a * (1 - sm(u)) ** 2
+        u = (n - R0) / R["cloud_frames"]; col, a = cloud(n_in * (1 - np.clip(u, 0, 1))); a = np.clip((a * (1 - sm(u)) ** 2 - 0.12 * sm(u)) / (1 - 0.12 * sm(u)), 0, 1)     # thin wisps go first: no grey smudge left at the end
         out.stdin.write(np.clip(cf[n - R0].astype(np.float32) * (1 - a) + col * a, 0, 255).astype(np.uint8).tobytes())
     out.stdin.close(); out.wait(); print(sp["out"]["rise"], R1 - R0, "frames, film frames %d-%d" % (R0, R1 - 1))
 

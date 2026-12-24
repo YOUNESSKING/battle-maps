@@ -30,6 +30,11 @@ What it checks, and which V8 flaw each would have caught:
     match its source string (the draft's raised lettering read BIGGER8TAFF'8).
  A11 (with A) EFFECTS UNDER THE VOICE: in the speech band (300-4000 Hz) the effects stem is at least 6 dB under the voice on every spoken
     word of the opening (needs sfx.voice_stem: the voice alone at its level in the mix).
+ A12 VOICE NOT DOUBLED: in every 0.1 s where the voice is loud, the film's 400-700 Hz level stays within 2.8 dB of its usual level against
+    the voice stem (round 2: two mixes crossfaded with the voice in both, 1 ms apart, hollowed the voice at 19.1-19.5 s).
+ F2 NO ONE-FRAME LIGHT STEP anywhere in the film outside the manifest's "cuts" (round 2: two battle scenes with different vignettes met on
+    a cut at 60.40 s; a cloud layer moving at half frame rate).
+ I  ONE COLOUR MATRIX: the film is tagged bt709 (round 2: pieces written bt601 next to bt709 renders showed as a colour step at 7.2 s).
 """
 import sys, os, json, re, subprocess
 import numpy as np
@@ -166,7 +171,7 @@ def check_labels(m, film):
         x0, y0, x1, y1 = lb["roi"]; best = (0.0, "")
         with tempfile.TemporaryDirectory() as td:
             for k, vf in enumerate(("scale=iw*3:ih*3:flags=lanczos,format=gray", "scale=iw*3:ih*3:flags=lanczos,format=gray,negate", "scale=iw*3:ih*3:flags=lanczos,format=gray,eq=contrast=2.2",
-                                  "scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,170)\,0\,255)'", "scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,150)\,0\,255)'")):  # the last two: pale raised lettering cut out by brightness
+                                  r"scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,170)\,0\,255)'", r"scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,150)\,0\,255)'")):  # the last two: pale raised lettering cut out by brightness
                 png = os.path.join(td, "l%d.png" % k)
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(lb["t"]), "-i", film, "-frames:v", "1", "-vf", "crop=%d:%d:%d:%d,%s" % (x1 - x0, y1 - y0, x0, y0, vf), png], check=True)
                 for psm in ("7", "6"):
@@ -198,8 +203,16 @@ def check_steps(m, film):
     fps = m["fps"]; _, mean, _ = luma_frames(film, 0, 1e6, fps); d = np.diff(mean); cuts = m.get("cuts", []); bad = []
     for i in range(2, len(d) - 2):
         t = (i + 1) / fps
+        if any(j["from"] - 0.1 <= t <= j["to"] + 0.1 for j in m.get("joins", [])): continue      # inside a join things do leave the frame in one step; F1, F3 and B look there
         if abs(d[i]) >= 5 and max(abs(d[i - 1]), abs(d[i + 1])) < 1.2 and not any(abs(t - c) <= 2.5 / fps for c in cuts): bad.append("%.2f s (%+.1f levels in one frame)" % (t, d[i]))
-    if bad: fail("F2", "ONE-FRAME LIGHT STEP outside the listed cuts: " + "; ".join(bad))
+    # F3: a layer moving at half the frame rate inside a join (a cloud stepping every second frame under a camera that moves every frame)
+    for j in m.get("joins", []):
+        a = gray_frames(film, j["from"], j["to"]); dd = np.abs(a[1:] - a[:-1]).mean(1) if len(a) > 8 else []; run = 0
+        for i in range(len(dd) - 1):
+            hi, lo = max(dd[i], dd[i + 1]), min(dd[i], dd[i + 1]); alt = hi >= 1.6 * max(lo, 0.5) and (i == 0 or (dd[i] > dd[i + 1]) != (dd[i - 1] > dd[i]))
+            run = run + 1 if alt else 0
+            if run >= 7: bad.append("%.2f s in '%s' (the picture changes strongly only every second frame)" % (j["from"] + i / fps, j["name"])); break
+    if bad: fail("F2", "ONE-FRAME LIGHT STEP outside the listed cuts, or a layer at half frame rate in a join: " + "; ".join(bad))
     else: note("no one-frame light step outside the %d listed cut(s)" % len(cuts), "F")
 
 def check_colour(film):

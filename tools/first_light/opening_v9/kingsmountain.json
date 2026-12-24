@@ -20,7 +20,7 @@
           "print_canvas": [6000, 4500], "print_offset": [514, 55]},
  "dive2": {"start_f": 510, "end_f": 554, "desk_last_frame": 194, "pin": [0.505, 0.39], "push": 3.0, "push_frames": 39,
            "cloud_in_f": 525, "jump_f": 547, "lands_t": 19.3},
- "rise": {"_": "comp_after is the composition part that starts at film frame comp_first_f", "from_t": 77.3, "start_f": 2327, "end_f": 2345, "comp_first_f": 2310, "cloud_frames": 14},
+ "rise": {"_": "comp_after is the composition part that starts at film frame comp_first_f", "from_t": 77.3, "start_f": 2327, "end_f": 2345, "comp_first_f": 2310, "cloud_frames": 11},
  "out": {"dive1": "build/v9_dive1.mp4", "move": "build/v9_move2.mp4", "dive2": "build/v9_dive2a.mp4", "rise": "build/v9_rise.mp4"},
  "opening_cues": [
   {"id": "title-1780", "t": 1.02, "frame": 30, "words": "In seventeen eighty", "word_start": 1.02, "word_end": 2.02},
