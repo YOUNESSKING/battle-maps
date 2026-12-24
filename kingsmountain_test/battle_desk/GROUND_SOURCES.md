@@ -27,3 +27,14 @@ The map shows the ridge of Kings Mountain on the afternoon of 7 October 1780. Wi
 
 ## What the critics checked (round 1, viewer and historian)
 The road's course past the north-east foot and its ford beside the place where Chronicle fell agree with the National Register text and with Lossing's 1849 view as the Park Service describes it; the crest measures about 570 yards on the trace against "about 600"; no modern trace was found on the picture. Both slopes are wooded almost to the top since round 2 (Shelby: "the sides of the mountain ... covered with trees"; NPS handbook: "the tree line stood almost to its top").
+
+
+## The look of the woods on the ridge: the owner's choice (24 December)
+
+The sources say the slopes were timbered almost to the top, in open timber with little undergrowth, and the country around was forest
+(National Park Service studies, the Army staff-ride handbook, Shelby). A bake that showed this as a wooded belt on the slopes (b2) and
+one as forest everywhere (b3) were made. The owner looked at the wooded ridge and said: "You shouldn't put a lot of trees at the ridge.
+It doesn't look right." So from bake b4 on the ridge carries only a thin open scatter (single trees and a few small groups, thinning
+toward the top), the top is bare, open ground is kept round the foot of the ridge, and the country around is painted the desk sheet's
+way (wood masses and stands with open ground between). This is a choice of look by the owner, the lighter reading of "open timber";
+the narration's "from tree to tree" stays true to the eye. A critic should not ask for the belt or the forest back.

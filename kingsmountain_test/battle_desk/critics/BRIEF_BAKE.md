@@ -17,11 +17,15 @@ the target hand; panel 6 is what not to do). Open the full files too: `research/
 Vicksburg reference film or on the desk sheet without anyone noticing a change of hand? A picture that fails this cannot score above 6,
 whatever its detail.
 
-**A decision already taken (do not reopen it; judge how well it is carried out):** the sources say the country was forest with little
-undergrowth and the slopes were timbered almost to the top. So the map is forest nearly everywhere, painted as a few large calm masses:
-one soft canopy tone with a quiet crown texture and no ink inside a mass, inked crowns only along the rim and as a few accents inside;
-the top bare and pale; breaks only where the ground gives them (the brook bottoms, the road as a lane, a few glades). Unit boxes
-(about 71 x 45 px on a 1920 frame, vermilion and navy with a cream edge) and smoke must sit calmly on the canopy tone and on the top.
+**A decision already taken BY THE OWNER (do not reopen it; judge how well it is carried out).** The sources say the slopes were
+timbered almost to the top in open timber with little undergrowth, and the country around was forest. Two bakes showed that (b2: a
+wooded belt on the slopes; b3: forest everywhere). The owner looked and said: "You shouldn't put a lot of trees at the ridge. It doesn't
+look right." So from b4 on: the top bare; on the slopes only a thin open scatter (single trees and a few small groups with the painted
+ground between, lighter than the big woods, thinning toward the top), enough that "from tree to tree" is still true to the eye; open
+ground kept round the foot of the ridge so it stands free; the country around painted the desk sheet's way (wood masses and stands with
+open painted ground between them, calm, none crowding the ridge). The ridge must be the calmest, clearest place in the frame, carried
+by its relief (gentle shade on both flanks, the club shape, the rocks), not by trees. Do not ask for the belt or the forest back. Unit
+boxes (about 71 x 45 px on a 1920 frame, vermilion and navy with a cream edge) and smoke must sit calmly on the ridge and round it.
 
 **Pictures of the round (folder `kingsmountain_test/battle_desk/rounds/`, TAG = the round):** `TAG_ridge_bake_5760.jpg` (the sheet, crop
 it at full size), `TAG_ridge_bake_wide_2880.jpg` (the battle's wide view), `TAG_ridge_bake_closest_1920.jpg` and
