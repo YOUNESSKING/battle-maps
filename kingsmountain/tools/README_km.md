@@ -28,6 +28,10 @@ Times: film seconds, or `"q-1"` (paragraph start), `"h-5.end"`, with ` +s` / ` -
 - `passes`: cloud passes (`tools/cloudpass_km.py`): `{"id", "dir": "down" | "up", "cut"}`: real cloud of our own dive page, lifted off its ground, laid over the film's pictures around the
   base's hard cut at `cut` (give the piece that starts there `"dissolve": 0`). `down` = dive (the clouds part over the battle), `up` = rise (they open over the next desk picture or clip).
   The page's blank white core is never shown; the date slip is laid above the clouds. Window: cut -10..+8 frames (up), 0..+14 (down).
+- `swing` (even number of frames, on the piece that starts at the join; with `"dissolve": 0`): one fast sideways camera swing with motion blur over the cut, for a change of view between two desk maps.
+- `switches` + `with` / `without` / `if`: parts of the edit that depend on a file: once `build/v9/opening.mp4` exists (`bash tools/assemble_v9_km.sh`, spec `build/v9_spec.json`) the V9 opening replaces
+  the old one by itself, with its overlay, cloud pass, effects stem and pin tap. Gate: `python3 ../tools/check_v9_lock.py v9_lock_manifest.json --plan`, then on the film `python3 tools/v9_gate_km.py FILM.mp4`
+  (the same gate without its 9.5 GB of memory; NEVER run the plain gate on the long film while a kit render is running: the kernel kills the render).
 - `src` entries with `"fallback": true` (drawn desk) are used only when the plate render is missing; edit_km.py lists every one used, and every scene rebuilt after its render (STALE).
 - `cards`: full-frame chapter cards over a battle (`from` = the dark begins, `kicker_at`, `title_at`, `until`, `lift`).
 - `furniture_patch`: per scene, fields that replace those of `build/furniture.json` (collisions seen on the assembled picture).

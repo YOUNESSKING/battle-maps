@@ -2,17 +2,18 @@
 rise goes through textured cloud and the clouds part over the REAL next picture. The page's blank white core (its frames 219-238) is never used.
 edit.json "passes": {"id", "cut": film time of the base's hard cut (hidden under full cloud), "dir": "down" (map -> battle) | "up" (battle -> map)}.
   down: the piece before the cut is the dive itself and ends on page frame 218 (full cloud); after it the big cloud flies past and the clouds part over the battle.
+  "slow" (down): 1.7 = the clouds take 1.7x as long to part.
   up:   clouds gather over the battle (page 259 -> 239), the big cloud closes, and opens again over the desk picture (page 218 -> 207).
 Everything is a function of the film frame. usage: python3 tools/cloudpass_km.py   -> a sheet of the lifted clouds (scratch check)"""
 import os
 import cv2, numpy as np
-K = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); VER = 5; FULL = 218
+K = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); VER = 6; FULL = 218
 #  recipe rows: (film frame - cut, [(page frame, zoom, opacity, solid?), ...])  bottom layer first
-DOWN = [(i, [(239 + 1.35 * i, 1 + .30 * (1 - min(1, i / 11)) ** 2, 1, 0)] + ([(FULL, 1.10 * 1.16 ** i, (.94, .72, .42, .16)[i], 1)] if i < 4 else [])) for i in range(0, 15)]
+def down(slow=1): return [(k, [(239 + 1.35 * i, 1 + .30 * (1 - min(1, i / 11)) ** 2, 1, 0)] + ([(FULL, 1.10 * 1.16 ** i, float(np.interp(i, (0, 1, 2, 3, 4), (.94, .72, .42, .16, .0))), 1)] if i < 4 else [])) for k in range(0, int(round(15 * slow))) for i in [k / slow]]
 UP = [(-10 + i, [(259 - 2.5 * i, 1 + .02 * i, 1, 0)] + ([(FULL, 1.42 - .11 * (i - 6), (.22, .5, .78, .95)[i - 6], 1)] if i >= 6 else [])) for i in range(0, 10)] + \
      [(0, [(FULL, 1.03, 1, 1)])] + [(i, [(FULL - 1.35 * i, 1, 1, 0)]) for i in range(1, 9)]
-ROWS = dict(down=DOWN, up=UP)
-def window(p): r = ROWS[p["dir"]]; return p["cutf"] + r[0][0], p["cutf"] + r[-1][0] + 1
+rows = lambda p: UP if p["dir"] == "up" else down(p.get("slow", 1))
+def window(p): r = rows(p); return p["cutf"] + r[0][0], p["cutf"] + r[-1][0] + 1
 _c = {}
 def page(n):
     if n not in _c:
@@ -39,7 +40,7 @@ def layer(n, z, W, H, solid):
     h, w = a.shape; s = W / w * z; M = np.float32([[s, 0, (W - s * w) / 2], [0, s, (H - s * h) / 2]]); f = lambda x: cv2.warpAffine(x, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); return f(rgb), np.clip(f(a), 0, 1)
 def over(p, f, rgb):
     """rgb float HxWx3 (0..255) of the base picture at film frame f -> with the clouds of pass p"""
-    row = next((r for r in ROWS[p["dir"]] if r[0] == f - p["cutf"]), None)
+    row = next((r for r in rows(p) if r[0] == f - p["cutf"]), None)
     if row is None: return rgb
     H, W = rgb.shape[:2]
     for n, z, op, solid in row[1]:

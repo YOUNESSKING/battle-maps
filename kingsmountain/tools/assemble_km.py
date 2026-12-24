@@ -154,20 +154,34 @@ LASTF = {}
 def last_of(p):                                                                        # the held last frame of a piece, furnished, before any card
     if p["i"] not in LASTF: LASTF.clear(); LASTF[p["i"]] = raw(p, p["f1"] - 1, True)
     return LASTF[p["i"]]
-def raw(p, f, fresh=False):
+def raw(p, f, fresh=False, passes=True):
     if p["kind"] == "tail":
         b = last_of(R[p["i"] - 1]); u = (f - p["f0"] + 1) / (p["f1"] - p["f0"]); z = 1 + p["zoom"] * u; g = lambda im, w, h: cv2.warpAffine(im, np.float32([[z, 0, (1 - z) * (w - 1) / 2], [0, z, (1 - z) * (h - 1) / 2]]), (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         return g(b[0], W, H), g(b[1], W // 2, H // 2)
     if p["miss"]: fm = text_card(p, f)
     elif fresh: s = Src(p["S"]); fm = s.get(ED.srcframe(p, f)); fm = tuple(x.copy() for x in fm); s.close()
     else: fm = src(p).get(ED.srcframe(p, f))
-    v = passing(f)
+    v = passing(f) if passes else None
     if v: fm = rgb2yuv(CP.over(v, f, yuv2rgb(fm)).astype(np.float32))
     return furnish(fm, p, f)
+SW = {q["f0"]: q["swing"] for q in R if q.get("swing")}
+def swing(fm, f):
+    """ONE fast camera swing at a join that changes the view (LOCK.md 4 "move"): the old picture leaves sideways with real motion blur, the new one comes to rest;
+    they change over at the cut, on the two fastest frames. Half of the frames before the cut, half after it; nothing is re-timed."""
+    for c, n in SW.items():
+        if not c - n // 2 <= f < c + n // 2: continue
+        i = f - (c - n // 2); u = lambda k: (k + 1) / (n + 1); d = lambda x: (-.9 * W * (2 * x) ** 2 if f < c else .9 * W * (2 * (1 - x)) ** 2); x, h = u(i), .5 / (n + 1)
+        dx, bl = int(round(d(x))) // 2 * 2, int(abs(d(x + h) - d(x - h)))
+        def g(im, s):
+            im = np.roll(im, dx // s, axis=1); k = max(1, bl // s) | 1
+            if k < 3: return im
+            return cv2.blur(np.concatenate([im[:, -k:], im, im[:, :k]], 1), (k, 1))[:, k:-k]
+        return g(fm[0], 1), g(fm[1], 2)
+    return fm
 def frame(p, f):
-    fm = raw(p, f); i = f - p["f0"]
+    fm = swing(raw(p, f), f); i = f - p["f0"]
     if i < p["dissolve"]:
-        q = R[p["i"] - 1]; g = last_of(q) if p["dissolve_from"] == "held" else raw(q, f); fm = mix(g, fm, (i + 1) / (p["dissolve"] + 1))
+        q = R[p["i"] - 1]; g = last_of(q) if p["dissolve_from"] == "held" else raw(q, f, passes=not (passing(f) and passing(f)["dir"] == "down")); fm = mix(g, fm, (i + 1) / (p["dissolve"] + 1))
     return cards(ovl(fm, f), f)
 # ---------------------------------------------------------------- chunks
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17"] if H >= 720 else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "26"]
@@ -180,7 +194,7 @@ def key(p, f0, f1):
     ev = [furn_state(p, f) for f in range(f0, f1)]; dep = f0 - p["f0"] < p["dissolve"] or p["kind"] == "tail"; ca = [[c["d"], c["f0"]] for c in L["E"].get("cards", []) if c["f0"] < f1 and c["f0"] + c["n"] > f0]
     if dep: ev += [furn_state(pr, pr["f1"] - 1)] + [furn_state(pr, f) for f in range(p["f0"], p["f0"] + p["dissolve"])]
     ov = [[v['id'], v['f0'], v['sig']] for v in OVL if v['f0'] < f1 and v['f1'] > f0]
-    return hashlib.md5(json.dumps([VERSION, H, ENC, f0, f1, q(p), q(pr) if dep else 0, ev, ca, sorted(DIR.values()) if any(ev) else 0] + ([ov] if ov else []) + [[CP.VER, v["dir"], v["cutf"]] for v in PASS if v["w"][0] < f1 and v["w"][1] > f0], sort_keys=True, default=str).encode()).hexdigest()[:16]
+    return hashlib.md5(json.dumps([VERSION, H, ENC, f0, f1, q(p), q(pr) if dep else 0, ev, ca, sorted(DIR.values()) if any(ev) else 0] + ([ov] if ov else []) + [[CP.VER, v["dir"], v["cutf"], v.get("slow", 1)] for v in PASS if v["w"][0] < f1 and v["w"][1] > f0] + [["swing", c, n_] for c, n_ in SW.items() if c - n_ // 2 < f1 and c + n_ // 2 > f0], sort_keys=True, default=str).encode()).hexdigest()[:16]
 def count(f): return int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f], capture_output=True, text=True).stdout.strip().split(",")[0] or 0)
 def main():
     for v in ED.overlays(L["E"]):

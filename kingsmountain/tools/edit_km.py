@@ -46,6 +46,10 @@ def sources(p):
     return None
 def load(edit=None, clips=True):
     E = json.load(open(edit or f"{K}/build/edit.json")); tail = E.get("tail", 16); n_voice = fr(T["duration"]); total = fr(T["duration"] + tail); R = []
+    on = {k for k, f in E.get("switches", {}).items() if clips and os.path.exists(P_(f))}                          # e.g. "v9_opening": in the film as soon as its picture is there
+    use = lambda x: isinstance(x, str) or x.get("with", None) in on | {None} and x.get("without", "") not in on
+    for k in ("pieces", "passes", "overlays", "fx", "clips", "later_joins"): E[k] = [({**x, **{q: v for s in on for q, v in x.get("if", {}).get(s, {}).items()}} if isinstance(x, dict) else x) for x in E.get(k, []) if use(x)]
+    off = sorted(set(E.get("switches", {})) - on)
     for p in E["pieces"]:
         p = dict(p); a, b = p.get("paras", [None, None]); p["at0"] = START[a] - p.get("pre", 0) if a else None
         p["scene_start"] = tm(p.get("scene_start", p["at0"])); p["f0"] = fr(tm(p.get("from", p["at0"]))); p["S"] = sources(p); p["miss"] = p["S"] is None; R.append(p)
@@ -76,7 +80,7 @@ def load(edit=None, clips=True):
     for i, p in enumerate(R):
         if i and p["f0"] != R[i - 1]["f1"]: raise SystemExit(f"timeline hole before {p['id']}")
         p.setdefault("dissolve", 0 if i == 0 else 10); p.setdefault("dissolve_from", "held"); p.setdefault("speed", 1); p["i"] = i
-    return dict(E=E, R=R, R0=R0, clips=CL, n=total, n_voice=n_voice, missing_clips=miss)
+    return dict(E=E, R=R, R0=R0, clips=CL, n=total, n_voice=n_voice, missing_clips=off + miss, on=on)
 def srcframe(p, f):
     """film frame f of piece p -> frame number in its source (before clamping)"""
     if "src_in" in p: return int(round(p["src_in"] * FPS + (f - p["f0"]) * p["speed"]))      # src_in = source seconds at the piece's first frame

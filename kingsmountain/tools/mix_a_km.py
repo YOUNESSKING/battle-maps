@@ -93,13 +93,16 @@ masked = int(m.sum())
 sp = env > .25; lv = dB(rms(mu[sp])) - dB(rms(vo[sp])); h = SR * 10; ml = [dB(rms(mu[j:j + h])) for j in range(0, n - h // 2, h)]
 DUMP = os.environ.get('DUMP_FX')          # effects + kit cues against the voice, for a level check
 if DUMP: np.save(DUMP, np.stack([vo[:, 0], fx.mean(1) + kit.mean(1), fx.mean(1)]))
-mix = mu; mix += vo; mix += fx; del vo, fx
+VO = vo.copy() if "v9_opening" in L["on"] else None; mix = mu; mix += vo; mix += fx; del vo, fx
 x = S.fit(S.load(k["vo"]), n); x -= S.fit(S.load(k["vk"]), n); 
 _r = [dB(rms(x[int((p["f0"] / 30 - T0) * SR) + 3 * SR:int((p["f1"] / 30 - T0) * SR)])) for p in L["R"] if p["kind"] == "desk" and p["f0"] / 30 >= T0 and p["f1"] / 30 <= Tn and p["f1"] - p["f0"] > 300]
 print(f"voice is in the mix once: the locked mix's own copy is taken out of the gun stem (left over in the desk parts, no guns there: {max(_r) if _r else -180:.0f} dB)")
 x *= g; mix += x; del x                                       # the gun stem = the locked mix without its voice, same balance against the voice
 mix += kit; del kit
-pre = a.out + ".pre.wav"; sf.write(pre, mix, SR, subtype="FLOAT"); del mix; I, gg, i, p = S.master(pre, a.out); os.remove(pre)
+pre = a.out + ".pre.wav"; sf.write(pre, mix, SR, subtype="FLOAT")
+if "v9_opening" in L["on"] and T0 == 0:          # the opening's effects stem (opening_v9.py sfx): its levels are peak dBFS against the film at -14 LUFS, so it is laid in under the gain that is still to come
+    g9 = db(-14.0 - S.lufs(pre)[0]); st = S.fit(S.load(f"{S.K}/build/v9/fx_stem.wav"), n); mix += st / g9; sf.write(pre, mix, SR, subtype="FLOAT"); sf.write(f"{S.K}/build/v9/voice_stem.wav", VO * g9, SR); print(f"V9 opening: effects stem in, voice stem written (gain {dB(g9):+.1f} dB)")
+del mix; I, gg, i, p = S.master(pre, a.out); os.remove(pre)
 print(f"MIX A ({vn}): {n / SR:.3f} s -> {i:.1f} LUFS, true peak {p:.1f} dBTP | {ntap} taps, {ncard} cards, {k['shots']} flintlock shots | music under the voice {lv:.1f} dB | effects closer than 6 dB to a word: {masked} of {len(ve)} slots")
 print("beds:", "; ".join(used)); nodesk and print("no land.json yet (no taps / cards) for:", ", ".join(nodesk)); print("wrote", os.path.relpath(a.out, S.K))
 print("music level per 10 s (dB):", " ".join(f"{x:.0f}" for x in ml))
