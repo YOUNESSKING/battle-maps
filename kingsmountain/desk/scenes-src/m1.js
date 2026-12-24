@@ -27,15 +27,15 @@ const raised=(p,text,o)=>{ const f=D.tag(p,text,Object.assign({rot:0},o)); Objec
 D.darkT.v0=.86; D.darkT.to(0,.36,0,"sine.inOut"); D.date(0,"1781");
 
 /* ---- m-1 William Campbell ---- */
-const tG=W("m-1","Guilford"), tDie=P("m-1","died of"), tAug=W("m-1","August"), tYo=W("m-1","Yorktown"), t35=W("m-1","thirty-five"), tCo=W("m-1","Congress"), tBy=P("m-1","by name"), tOt=P("m-1","other colonels'"), tCr=W("m-1","crossed"), tFo=P("m-1","Forty years"), tIs=W("m-1","Isaac"), tCl=P("m-1","claimed in"), tAn=W("m-1","answered"), tSw=W("m-1","sworn"), tWh=P("m-1","which is"), tCh=P("m-1","The charge"), tNe=P("m-1","never proved"), t2=P("m-2","John");
+const tG=W("m-1","Guilford"), tDie=P("m-1","died of"), tAug=W("m-1","August"), tYo=W("m-1","Yorktown"), t35=W("m-1","thirty-five"), tCo=W("m-1","Congress"), tTk=W("m-1","thanked"), tBy=P("m-1","by name"), tOt=P("m-1","other colonels'"), tCr=W("m-1","crossed"), tFo=P("m-1","Forty years"), tIs=W("m-1","Isaac"), tCl=P("m-1","claimed in"), tAn=W("m-1","answered"), tSw=W("m-1","sworn"), tWh=P("m-1","which is"), tCh=P("m-1","The charge"), tNe=P("m-1","never proved"), t2=P("m-2","John");
 const uC=D.unit("blue",[1448,1066],{hidden:true}); D.banner(uC,{side:"blue",name:"Campbell",portrait:null,...NOP,t:W("m-1","Campbell"),until:tCo-.5,k:1.3});
 D.slip(P("m-1","fought"),tDie+.2,"NO LIKENESS OF HIM IS KNOWN",{right:110,top:150,size:46});
 D.drift(0,4.2,{push:.04}); name(GC,tG,tYo-.2); D.pin(GC,"blue",{t:tG,k:1.6,until:tYo-.2,id:"pin-guilford"});
 D.cam(tDie-.3,2.2,{x:1700,y:862,s:.86,tilt:13,rot:-.4},"sine.inOut"); D.move(uC,[[1580,950],[1722,850]],tDie-.2,1.9,"sine.inOut"); D.drift(tDie+1.9,5.4,{push:.05});
 D.date(tAug,"AUGUST 1781"); D.pin(ROCKY,"red",{t:W("m-1","illness"),k:1.6,until:tCo-.4,id:"pin-virginia"});
 name("yorktown",tYo,tCo-.3);
-D.slip(t35,tBy-.7,"AGED 35",{right:110,top:150,size:64});
-D.date(tCo,"NOVEMBER 1780");
+D.slip(t35,tTk-.4,"AGED 35",{right:110,top:150,size:64});
+D.date(tTk,"NOVEMBER 1780");   // after AGED 35 has left: he was 35 in August 1781
 CAP(D.doc(tCo-.75,tFo-.15,{img:"doc_jcc18_p1048.jpg",pageW:2700,pageH:3977,full:true,hold:.95,xh:46,pitch:94,lines:5,w:1720,crop:[245,2672],textR:2420,cap:"Journals of the Continental Congress, 13 November 1780",
   marks:[{rect:[1471,2963,612,74],t:tBy,dur:.55,id:"mark-colonel-campbell"},{rect:[712,2871,1701,72],t:tOt,dur:1.2,id:"mark-struck-names-1"},{rect:[291,2963,1158,74],t:tCr,dur:.7,id:"mark-struck-names-2"}]}),tCo-.75);
 { const h=document.querySelectorAll(".doc .hl"); for(const i of [1,2]) h[i].style.background="rgba(200,40,30,.26)"; }   // struck-through names in red, the name that stayed in the yellow marker
@@ -87,7 +87,7 @@ const SR={right:110,size:56}, SL={left:110,size:56};   // SL: bottom left, off t
 D.date(t88,"1788"); D.slip(tAr,tEi-.2,"ARRESTED FOR TREASON",{...SL,top:790,ox:true}); D.slip(tNt,tEi-.2,"NEVER TRIED",{...SL,top:906,rot:.5});
 D.date(tEi,"1796"); D.cam(tEi-.2,3.4,{x:1240,y:1030,s:.74,tilt:15,rot:-.6},"sine.inOut"); D.drift(tEi+3.2,6.2,{push:.05});
 D.pin("jonesborough","blue",{t:tEn,k:1.5,until:t4-.2,id:"pin-the-union"});
-raised([1170,1060],"TENNESSEE",{t:tTn,dx:-420,dy:-20,size:104,sp:20,until:t4+.4,id:"tennessee"});
+raised([1170,1060],"TENNESSEE",{t:tTn,dx:-420,dy:-20,size:104,sp:20,until:t4-.3,id:"tennessee"});
 D.slip(tFg,t4-.2,"FIRST GOVERNOR",{...SL,top:790}); D.slip(tSix,t4-.2,"SIX TERMS",{...SL,top:906,rot:.5});
 
 /* ---- m-4 Isaac Shelby ---- */
@@ -97,7 +97,7 @@ const uS=D.unit("blue",[1385,1000],{hidden:true}); D.banner(uS,{side:"blue",name
 D.move(uS,[[1290,985],[1180,930],[1130,905]],tMo,1.9,"sine.inOut"); D.thread([[1385,1000],[1290,985],[1180,930],[1130,905]],tMo,1.9,{colour:"blue",w:6,until:tTw});
 D.cam(t4-.3,3.0,{x:1190,y:920,s:.86,tilt:13,rot:-.4},"sine.inOut"); D.drift(t4+2.7,7.6,{push:.05});
 const ky=raised([1130,905],"KENTUCKY",{t:tKy,dx:-330,dy:34,size:100,sp:20,until:t13-.3,id:"kentucky"});
-D.date(t92,"1792"); D.slip(tF4,tTw-.2,"FIRST GOVERNOR",{...SR,top:150});
+D.date(t4-.2,null); D.date(t92,"1792"); D.slip(tF4,tTw-.2,"FIRST GOVERNOR",{...SR,top:150});
 D.date(tTw,"1812"); D.slip(tEl,t13-.3,"ELECTED AGAIN",{...SR,top:150});
 D.date(t13,"1813"); D.cam(t13-.3,3.2,{x:1270,y:610,s:.55,tilt:18,rot:-1},"sine.inOut"); D.drift(t13+2.9,5.6,{push:.05});
 D.slip(t62,tTr-.3,"AGED 62",{size:72,left:110,top:830});
