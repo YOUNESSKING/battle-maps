@@ -35,7 +35,7 @@
    "from": 77.3,
    "to": 77.97,
    "type": "rise",
-   "block": "V1 dive reversed 3x, dissolving into the desk composition"
+   "block": "the battle film's cloud dive reversed, without its white inside, dissolving into the desk composition"
   }
  ],
  "opening_cues": [
@@ -132,7 +132,7 @@
     "t": 6.95,
     "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
     "source": "Epidemic Sound",
-    "db": -17
+    "db": -15
    },
    {
     "kind": "wind",
@@ -146,7 +146,7 @@
     "t": 19.3,
     "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
     "source": "Epidemic Sound",
-    "db": -17
+    "db": -12
    }
   ]
  },
