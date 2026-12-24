@@ -5,5 +5,18 @@
    "t": 37.4,
    "name": "corner"
   }
- ]
+ ],
+ "_joins": {
+  "_": "r2 -> r3: one pull-back over the cut, from the kmwide to the carolinas sheet. k = carolinas px per kmwide px; at = the place held; out / in = seconds of the scene over which its view becomes flat / leaves the flat view; guest = the plate the next scene starts on, laid over in the last `fade` seconds.",
+  "r2": {
+   "out": 1.5267,
+   "fade": 0.5,
+   "k": 0.24985,
+   "at": "biggerstaffs",
+   "guest": "carolinas/low_b"
+  },
+  "r3": {
+   "in": 1.3
+  }
+ }
 }

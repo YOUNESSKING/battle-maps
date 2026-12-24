@@ -48,10 +48,14 @@ KEYBOX = {"carolinas": [120, 2516, 1566, 3166], "kmwide": [120, 2516, 2048, 3167
 for k, v in (PLATES or {}).items():
     c = json.load(open(f"{PD}/{k}.corners.json")); fn = "plate_" + k.replace("/", "_") + ".jpg"; link(f"{PD}/{k}.jpg", f"{out}/assets/{fn}")
     pj.append(dict(key=v.get('print') != 'nokey', name=k.split("/")[1], cls=v["cls"], img=fn, w=c["width"], h=c["height"], q=c["width"] / int(v["res"].split("x")[0]), M=[x for r in c["flat_mapping"]["through_print_corners_flat"]["matrix_print_unit_square_to_pixels"] for x in r], grid=c["print_grid"]["points"]))
+JOIN = (json.load(open(vf)).get("_joins", {}).get(a.scene) if os.path.exists(vf) else None) if pj else None
+if JOIN and JOIN.get("guest"):      # the other sheet's plate for a join (kit/plates.js)
+    k = JOIN["guest"]; c = json.load(open(f"{PD}/{k}.corners.json")); fn = "guest_" + k.replace("/", "_") + ".jpg"; link(f"{PD}/{k}.jpg", f"{out}/assets/{fn}"); XYs = [json.load(open(f"{K}/sheets/{m}/places.json"))["xy"][JOIN["at"]] for m in (a.sheet, k.split("/")[0])]
+    JOIN = {**JOIN, "here": XYs[0], "there": XYs[1], "guest": dict(img=fn, w=c["width"], h=c["height"], M=[x for r in c["flat_mapping"]["through_print_corners_flat"]["matrix_print_unit_square_to_pixels"] for x in r])}
 PL = json.load(open(f"{sh}/places.json")); U = json.load(open(f"{KM}/units.json"))
 wt = [[p["key"], w["w"], round(w["start"] - t0, 3)] for p in W["paragraphs"] for w in p["words"]]
 json.dump({"scene": a.scene, "t0": round(t0, 4), "duration": dur, "frames": n, "sheet": a.sheet, "words": wt}, open(f"{out}/scene.json", "w"))
-open(f"{out}/data.js", "w").write("window.DESK_DATA=" + json.dumps(dict(SCENE=a.scene, SHEET="sheet.jpg", T0=round(t0, 4), DUR=dur, WT=wt, PLACES=PL["places"], XY=PL["xy"], U=U, PLATES=pj or None, KEY=KEYBOX, VIEWS=VW)) + ";\n")
+open(f"{out}/data.js", "w").write("window.DESK_DATA=" + json.dumps(dict(SCENE=a.scene, SHEET="sheet.jpg", T0=round(t0, 4), DUR=dur, WT=wt, PLACES=PL["places"], XY=PL["xy"], U=U, PLATES=pj or None, KEY=KEYBOX, VIEWS=VW, JOIN=JOIN)) + ";\n")
 for f in ("desk.js", "banner.js", "plates.js"): shutil.copy(f"{K}/kit/{f}", f"{out}/kit/{f}")
 shutil.copy(src, f"{out}/scene.js"); css = open(f"{K}/kit/desk.css").read()
 open(f"{out}/hyperframes.json", "w").write("{}\n")

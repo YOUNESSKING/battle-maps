@@ -73,6 +73,12 @@ D.init=(o)=>{ const root=$("#root"); o=o||{};
 /* ---------- camera: keyed moves; a new move takes over from wherever the camera is ---------- */
 D.cam=(t,d,v,ease)=>{ const q=Object.assign({},v); if(q.at){ const c=D.px(q.at); q.X=c[0]; q.Y=c[1]; } else { if(q.x!=null) q.X=q.x*2; if(q.y!=null) q.Y=q.y*2; } ease=ease||"power2.inOut";
   if(q.X!=null) CT.x.to(t,d,q.X,ease); if(q.Y!=null) CT.y.to(t,d,q.Y,ease); for(const k of ["s","tilt","rot"]) if(q[k]!=null) CT[k].to(t,d,q[k],ease); window.SHOTS.push(+t.toFixed(3)); return t+d; };
+/* one zoom about a place: the scale runs evenly (as a factor), the place slides from where it is on the frame to dx, dy (px from the centre). o.from = {s,dx,dy} (default: the camera as it is), o.ease = name or function */
+D.glide=(p,t,d,s,o)=>{ const c=D.px(p), e=ez(o.ease||"sine.inOut"), F=o.from||{s:CT.s.at(t),dx:(c[0]-CT.x.at(t))*CT.s.at(t),dy:(c[1]-CT.y.at(t))*CT.s.at(t)}, S=u=>F.s*Math.pow(s/F.s,e(u)), X=[u=>c[0]-lerp(F.dx,o.dx,e(u))/S(u),u=>c[1]-lerp(F.dy,o.dy,e(u))/S(u)];
+  if(o.from){ CT.x.set(t-1e-3,X[0](0)); CT.y.set(t-1e-3,X[1](0)); CT.s.set(t-1e-3,F.s); }
+  const n=(f)=>{ const a=f(0), b=f(1); return Math.abs(b-a)<1e-9?(u=>u):(u=>(f(u)-a)/(b-a)); }; CT.x.to(t,d,X[0](1),n(X[0])); CT.y.to(t,d,X[1](1),n(X[1])); CT.s.to(t,d,s,n(S)); for(const k of ["tilt","rot"]) if(o[k]!=null) CT[k].to(t,d,o[k],e); window.SHOTS.push(+t.toFixed(3)); return t+d; };
+/* the two halves of ONE eased move cut at fraction a of its time (the first scene plays D.half(a)[0], the next one D.half(a)[1]); [2] = how far the move is at the cut */
+D.half=(a,name)=>{ const E=ez(name||"sine.inOut"), m=E(a); return [u=>E(u*a)/m,u=>(E(a+u*(1-a))-m)/(1-m),m]; };
 D.home=(t,d,o)=>D.cam(t,d,Object.assign({},HOME,o||{}),(o||{}).ease);
 D.to=(p,t,d,s,o)=>{ o=o||{}; const c=D.px(p), tl_=o.tilt!=null?o.tilt:clamp(26-(s-0.28)*26,6,26), r=o.rot!=null?o.rot:clamp(-2+(s-0.28)*2.6,-2,0);   // o.dx, o.dy: where the place sits on the frame, px from the centre
   return D.cam(t,d,{x:(c[0]-(o.dx||0)/s)/2,y:(c[1]-(o.dy||0)/s)/2,s,tilt:tl_,rot:r},o.ease); };

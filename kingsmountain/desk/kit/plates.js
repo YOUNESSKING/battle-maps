@@ -60,6 +60,8 @@ for(const w of SWT){ const lo=w.a, hi=w.b, len=hi-lo; let best=1e9, pick=null;
 /* the pictures */
 const root=document.querySelector("#root"), box=document.createElement("div"); box.id="plates"; root.insertBefore(box,root.firstChild); root.classList.add("pm");
 const base=L.find(p=>p.cls==="whole"&&!p.key)||L.find(p=>p.cls==="whole"), used=[...new Set([base,...RUN.map(r=>r.p),...RUN.map(r=>r.p.twin)])].filter(Boolean); used.forEach(p=>{ const im=document.createElement("img"); im.src="assets/"+p.img; im.alt=""; im.decoding="sync"; im.style.cssText=`position:absolute;left:0;top:0;width:${p.w}px;height:${p.h}px;transform-origin:0 0;visibility:hidden`; box.appendChild(im); p.el=im; });
+/* the whole sheet lying under a closer plate is its own picture: the same file may also be needed ON TOP (the print without the key), and one element cannot be in two places */
+const under=base?Object.create(base):null; if(under){ under.el=base.el.cloneNode(); under.under=true; box.insertBefore(under.el,box.firstChild); used.push(under); }
 let V=null, mix=null;
 /* papers a scene laid on the desk itself (not the kit's own: those are printed in the desk plate) show only on a desk plate */
 const pap=document.createElement("div"); pap.id="papers"; pap.style.cssText="position:absolute;left:0;top:0;width:0;height:0;filter:sepia(.32) saturate(1.05) brightness(.97)"; [...world.children].forEach(e=>{ if(!e.id&&!e.classList.contains("crn")&&!e.classList.contains("kpage")) pap.appendChild(e); }); world.insertBefore(pap,world.firstChild);
@@ -67,15 +69,22 @@ const report=[]; { for(const r of RUN){ let e=0,g=1,m=0; for(const c of S) if(c.
 window.PLATE_RUNS=report; window.PLATE_SWITCH=SWT.map(w=>({t:+w.m.toFixed(3),a:+w.a.toFixed(3),b:+w.b.toFixed(3),from:w.A.p.name,to:w.B.p.name}));
 const local=(X,Y)=>jac(V,X,Y); D.toScreen=(p)=>{ const q=D.px(p), d=mix(q[0],q[1]); return ap(V,q[0]+d[0],q[1]+d[1]); }; D.plate={L,get V(){ return V; },ap,inv,mul};
 /* when would the frame cut the key plate? sampled on every frame; the picture without it is fully up before the first cut frame */
-const state=(c)=>{ let w=null; for(const q of SWT) if(c.t>=q.a&&c.t<q.b) w=q; if(w) return [w,blend(w,c)]; let r=RUN[0]; for(let i=1;i<RUN.length;i++) if(c.t>=SWT[i-1].b) r=RUN[i]; return [null,viewOf(r.p,c,winOf(r)),r]; };
+const state0=(c)=>{ let w=null; for(const q of SWT) if(c.t>=q.a&&c.t<q.b) w=q; if(w) return [w,blend(w,c)]; let r=RUN[0]; for(let i=1;i<RUN.length;i++) if(c.t>=SWT[i-1].b) r=RUN[i]; return [null,viewOf(r.p,c,winOf(r)),r]; };
+/* a join with the scene of another sheet (plate_views.json "_joins"): the view eases to a flat one (straight down, no perspective) that both sheets can show exactly alike, and the
+   other sheet's plate (guest) comes up over this one just before the cut: the next scene starts on the very same picture. The cameras of the two scenes must meet (D.glide). */
+const J=DATA.JOIN, G=J&&J.guest?(()=>{ const H=mul(J.guest.M,[1/SW,0,0,0,1/SH,0,0,0,1]), k=J.k, [a,b]=J.here, [c,d]=J.there, im=document.createElement("img"); im.src="assets/"+J.guest.img; im.alt=""; im.style.cssText=`position:absolute;left:0;top:0;width:${J.guest.w}px;height:${J.guest.h}px;transform-origin:0 0;visibility:hidden;z-index:9`; box.appendChild(im); return {im,Hi:mul([1/k,0,2*a-2*c/k,0,1/k,2*b-2*d/k,0,0,1],inv(H))}; })():null;
+const joinU=(t)=>!J?0:J.out?ss(clamp((t-(D.DUR-J.out))/(J.out-1/30),0,1)):1-ss(clamp(t/J.in,0,1));
+const state=(c)=>{ const r=state0(c), u=joinU(c.t); if(u>0){ const X=clamp(c.x,0,SW), Y=clamp(c.y,0,SH), a=wn(r[1],X,Y), b=[c.s,0,960-c.x*c.s,0,c.s,540-c.y*c.s,0,0,1]; r[1]=a.map((v,i)=>v*(1-u)+b[i]*u); } return r; };
 const CUTS=[]; if(KEY&&L.some(p=>p.twin)) for(let i=0,n=Math.round(D.DUR*30);i<=n;i++){ const t=i/30; if(!cut(box4(state(st(t))[1],KEY))) continue; const l=CUTS[CUTS.length-1]; if(l&&t-l[1]<1.6) l[1]=t; else CUTS.push([t,t]); }
 if(CUTS.length&&CUTS[0][0]<1) CUTS[0][0]=0; const hideKey=(t)=>{ let k=0; for(const [a,b] of CUTS) k=Math.max(k,t<a?clamp(1-(a-1/30-t)/XF,0,1):t>b?clamp(1-(t-b-1/30)/XF,0,1):1); return k; };
 const frame=(t)=>{ const c={t,x:cam.x,y:cam.y,s:cam.s}; const [w,V0,r]=state(c); let show; V=V0;
-  if(!w){ mix=(X,Y)=>curl(r.p,X,Y); mix.id=r.p.name; show=[[r.p,1]]; if(base&&r.p!==base&&gap(r.p,V)>0) show.unshift([base,1]); }
+  if(!w){ mix=(X,Y)=>curl(r.p,X,Y); mix.id=r.p.name; show=[[r.p,1]]; if(base&&r.p!==base&&gap(r.p,V)>0) show.unshift([under,1]); }
   else { const f=clamp((t-w.m)/XF+.5,0,1);
-    mix=(x,y)=>{ const p=curl(w.A.p,x,y), q=curl(w.B.p,x,y); return [lerp(p[0],q[0],f),lerp(p[1],q[1],f)]; }; mix.id=w.A.p.name+w.B.p.name+f.toFixed(3); show=f<=0?[[w.A.p,1]]:[[w.A.p,1],[w.B.p,f]]; if(base&&!show.some(q=>q[0]===base)) show.unshift([base,1]); }
-  { const kh=hideKey(t); show=show.flatMap(q=>q[0].twin?(kh>=1?[[q[0].twin,q[1]]]:kh>0?[q,[q[0].twin,q[1]*kh]]:[q]):[q]); const seen=new Set(); show=show.filter(q=>seen.has(q[0])?false:seen.add(q[0])); }
+    mix=(x,y)=>{ const p=curl(w.A.p,x,y), q=curl(w.B.p,x,y); return [lerp(p[0],q[0],f),lerp(p[1],q[1],f)]; }; mix.id=w.A.p.name+w.B.p.name+f.toFixed(3); show=f<=0?[[w.A.p,1]]:[[w.A.p,1],[w.B.p,f]]; if(base&&!show.some(q=>q[0]===base)) show.unshift([under,1]); }
+  /* key plate -> no key: the twin comes up on top while its partner leaves under it, so that the two together always weigh q[1] (no step at either end, also inside a dissolve) */
+  { const kh=hideKey(t); show=show.flatMap(q=>q[0].twin?(kh>=1?[[q[0].twin,q[1]]]:kh>0?[[q[0],q[1]*(1-kh)/(1-q[1]*kh)],[q[0].twin,q[1]*kh]]:[q]):[q]); window.PLATE_SHOW=show.map(q=>[(q[0].under?"under:":"")+q[0].name,+q[1].toFixed(4)]); }
   for(const p of used){ const i=show.findIndex(q=>q[0]===p); if(i<0){ sty(p.el,"visibility","hidden"); continue; } sty(p.el,"visibility","visible"); sty(p.el,"zIndex",String(i)); sty(p.el,"opacity",show[i][1].toFixed(3)); sty(p.el,"transform",css(mul(V,p.Hi))); }
+  if(G){ const f=clamp((t-(D.DUR-1/30-J.fade))/J.fade,0,1), o=f*f*(3-2*f); sty(G.im,"visibility",o>0?"visible":"hidden"); sty(G.im,"opacity",o.toFixed(3)); if(o>0) sty(G.im,"transform",css(mul(V,G.Hi))); }
   let dk=0; for(const q of show) if(q[0].cls==="desk") dk=q[1]; if(w&&w.A.p.cls==="desk"&&w.B.p.cls!=="desk") dk=1-clamp((t-w.b)/.2+1.2,0,1); sty(pap,"visibility",dk>0?"visible":"hidden"); sty(pap,"opacity",dk.toFixed(3));
   sty(world,"transform",css(V));
   for(const f of FX){ const p=f.pos(t), d=mix(p[0],p[1]), x=p[0]+d[0], y=p[1]+d[1], J=local(x,y), h=Math.hypot(J[0],J[2]), k=f.pl?plScale(cam.s)*cam.s:f.k;

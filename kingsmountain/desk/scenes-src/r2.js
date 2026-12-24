@@ -48,5 +48,8 @@ const nm=[...nine.el.querySelectorAll(".nm")]; nm.forEach((e,i)=>{ if(i%3===2&&i
 const SW={right:110,size:56}; D.slip(tWf,tCp-.3,"THE FARMER’S WIFE",{...SW,top:640}); D.slip(tTr,tCp-.3,"LOCAL TRADITION",{...SW,top:752,size:44,rot:.5});
 D.slip(tCp,END-.5,"A LOYALIST CAPTAIN",{sub:"Her husband",...SW,top:640}); D.slip(tMw,END-.5,"MORTALLY WOUNDED",{...SW,top:818,rot:.5,ox:true});
 
+/* one pull-back over the cut into r3 (same place, same frame position, same speed there): JO = the camera at the cut; the red thread is not on r3's sheet and leaves first */
+const JO={s:.46,dx:-365,dy:-75}, TJ=1.5267; D.glide(BIG,END-TJ,TJ,JO.s,{dx:JO.dx,dy:JO.dy,tilt:16,rot:0,ease:D.half(.449)[0]}); th.op.to(END-TJ,.8,0);
+
 /* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in, or frame 0 shows a name that frame 1 hides */
 window.addEventListener("load",()=>D._frame(D.tl.time())); document.fonts.ready.then(()=>D._frame(D.tl.time()));
