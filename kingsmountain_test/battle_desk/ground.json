@@ -263,6 +263,14 @@
  "points_note": "kingsmountain/kit/PLACES.md, kmridge table. Camp: accuracy 80 m (a monument's position moved onto the crest); 'Tents and wagons on the broad NE end' = FACT_NOTES_part1 row 99. No spring is sourced: the sourced water is the head of Long Branch (NHD). No road is sourced at the ridge.",
  "road": [
   [
+   1262,
+   446
+  ],
+  [
+   1292,
+   478
+  ],
+  [
    1318,
    505
   ],
@@ -337,6 +345,10 @@
   [
    1881,
    915
+  ],
+  [
+   1940,
+   950
   ]
  ],
  "road_note": "The old dirt road past the north-east foot of the ridge (NPS Cultural Landscapes Inventory 2010 and Historic Resource Study: 'Battleground Road was a dirt trace' in 1780, 'passing through Hambright's Gap at the north end of Battleground Ridge', surviving dirt segments follow the original course). Its bed is read off the USGS 3DEP surface (kmridge_hd_elev.npy, high-pass): clear from about (1338,530) to (1690,772), accuracy about 15 m; the first point and everything after (1690,772) are carried on in the same line (inferred: a modern road lies over it).",
