@@ -16,17 +16,36 @@ class Frame:
         px0, py0 = (s.x0 - WIN[0]) * S, (s.y0 - WIN[1]) * S; pw = wmap * S; ph = pw * FH / FW
         s.im = mp.crop((int(px0), int(py0), int(px0 + pw), int(py0 + ph))).resize((FW, FH), Image.LANCZOS).convert("RGBA")
     def xy(s, p): return ((p[0] - s.x0) * s.k, (p[1] - s.y0) * s.k)
-def box_png(side, kind="inf", grey=False, k=1.0, shadow=True):
-    """one unit box at screen size (71 x 45 px on a 1920 frame): side colour, cream edge, cream cross (foot) or one diagonal (mounted), a soft shadow"""
-    q = 2; w, h = int(71 * k * q), int(45 * k * q); pad = 14 * q; im = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
+BOXK = 1.0; STYLE = "desk"                                                                      # "desk" = option 1 (the desk scenes' box); "counter" = option 2 (the same box as a thin counter)
+_rs = np.random.default_rng(3); _LINEN = None
+def box_png(side, kind="inf", grey=False, k=1.0, shadow=True, style=None):
+    """one unit box at screen size (71 x 45 px on a 1920 frame): side colour, cream edge, cream cross (foot) or one diagonal (mounted), a soft contact
+    shadow on the side away from the light (the map is lit from the north-west). style "counter": the same box with 3 px of thickness on its south
+    and east sides, a faint linen grain and the cross very slightly pressed in."""
+    global _LINEN
+    style = style or STYLE; k = k * BOXK; q = 2; w, h = int(71 * k * q), int(45 * k * q); pad = 16 * q; im = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0)); th = int(3 * k * q) if style == "counter" else 0
     if shadow:
-        sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle([pad + 3 * q, pad + 5 * q, pad + w + 3 * q, pad + h + 5 * q], fill=(0, 0, 0, 150)); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(4 * q)))
+        o = (4 * q, 6 * q) if style == "counter" else (3 * q, 5 * q)
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle([pad + o[0], pad + o[1], pad + w + o[0] + th, pad + h + o[1] + th], fill=(20, 16, 6, 150)); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur((3.2 if style == "counter" else 4) * q)))
     d = ImageDraw.Draw(im); col = RED if side == "red" else BLUE
     if grey: g = int(.3 * col[0] + .59 * col[1] + .11 * col[2]); col = tuple(int(.25 * c + .75 * (g * .9 + 40)) for c in col)
+    if th:                                                                           # the counter's thickness, seen on the two sides away from the light
+        dk = tuple(int(c * .50) for c in col); ed = tuple(int(c * .66) for c in EDGE)
+        d.polygon([(pad + w, pad), (pad + w + th, pad + th), (pad + w + th, pad + h + th), (pad + th, pad + h + th), (pad, pad + h), (pad + w, pad + h)], fill=INK + (255,))
+        d.polygon([(pad + w, pad + q), (pad + w + th - q, pad + th), (pad + w + th - q, pad + h + th - q), (pad + w, pad + h)], fill=ed + (255,)); d.polygon([(pad + q, pad + h), (pad + th, pad + h + th - q), (pad + w + th - q, pad + h + th - q), (pad + w, pad + h)], fill=tuple(int(c * .85) for c in ed) + (255,))
     d.rectangle([pad - q, pad - q, pad + w + q, pad + h + q], fill=INK + (255,)); d.rectangle([pad, pad, pad + w, pad + h], fill=EDGE + (255,)); e = int(4.2 * k * q); d.rectangle([pad + e, pad + e, pad + w - e, pad + h - e], fill=col + (255,))
-    lw = int(3.6 * k * q); d.line([pad + e, pad + e, pad + w - e, pad + h - e], fill=EDGE + (255,), width=lw)
+    lw = int(3.6 * k * q)
+    if th:                                                                           # the cross pressed in: a thin dark line on its lit side
+        pr = tuple(int(c * .62) for c in col) + (255,); d.line([pad + e - q, pad + e - q * 2, pad + w - e - q, pad + h - e - q * 2], fill=pr, width=lw)
+        if kind == "inf": d.line([pad + e - q, pad + h - e - q * 2, pad + w - e - q, pad + e - q * 2], fill=pr, width=lw)
+    d.line([pad + e, pad + e, pad + w - e, pad + h - e], fill=EDGE + (255,), width=lw)
     if kind == "inf": d.line([pad + e, pad + h - e, pad + w - e, pad + e], fill=EDGE + (255,), width=lw)
     d.rectangle([pad, pad, pad + w, pad + h], outline=EDGE + (255,), width=e)
+    if th:                                                                           # a faint linen grain and the light across the face (brighter toward the north-west corner)
+        a = np.asarray(im).astype(np.float32)
+        if _LINEN is None: n = _rs.standard_normal((400, 600)).astype(np.float32); _LINEN = n * .6 + np.roll(n, 1, 0) * .2 + np.roll(n, 1, 1) * .2
+        gy, gx = np.mgrid[0:a.shape[0], 0:a.shape[1]]; weave = 2.2 * (np.sin(gx * 2.1) + np.sin(gy * 2.1)) + _LINEN[:a.shape[0], :a.shape[1]] * 9; lightg = 1.05 - .10 * ((gx - pad) / w + (gy - pad) / h) / 2
+        face = (gx >= pad) & (gx <= pad + w) & (gy >= pad) & (gy <= pad + h); a[..., :3] = np.where(face[..., None], np.clip(a[..., :3] * lightg[..., None] + weave[..., None], 0, 255), a[..., :3]); im = Image.fromarray(a.astype(np.uint8), "RGBA")
     return im.resize((im.width // q, im.height // q), Image.LANCZOS)
 def put(layer, sprite, xy, rot=0, alpha=1.0):
     if rot: sprite = sprite.rotate(rot, resample=Image.BICUBIC, expand=True)
