@@ -112,12 +112,12 @@ function pinLand(f,t){ const e=f.pin, nd=e.querySelector(".nd"), hd=e.querySelec
     .fromTo(sh,{x:150,y:40,scale:3.0,opacity:.0},{x:0,y:0,scale:1,opacity:1,duration:0.8,ease:"power2.in"},t-0.8)
     .fromTo([nd,hd],{rotation:0},{rotation:5,duration:0.05,yoyo:true,repeat:3,transformOrigin:"50% 100%",ease:"sine.inOut"},t); }
 function tag(x,y,txt,dx,dy,rot){ const f=fx(x,y); const c=el("div","carve",f.el,txt); gsap.set(c,{x:dx,y:dy,rotation:rot||0}); f.c=c; return f; }
-function show(sel,t,o){ window.PAPER.push(+t.toFixed(3)); o=o||{}; tl.fromTo(sel,{opacity:0,y:o.y==null?26:o.y,scale:o.s||1.04},{opacity:1,y:0,scale:1,duration:Math.min(o.d||0.3,0.14),ease:"power3.out"},t-Math.min(o.d||0.3,0.14)); }
+function show(sel,t,o){ window.PAPER.push(+t.toFixed(3)); o=o||{}; tl.fromTo(sel,{opacity:0,y:o.y==null?26:o.y,scale:o.s||1.04},{opacity:1,y:0,scale:1,duration:Math.min(o.d||0.3,0.14),ease:"power3.out"},PLATE?t-F:t-Math.min(o.d||0.3,0.14)); }
 function hide(sel,t,d){ tl.to(sel,{opacity:0,duration:d||0.3,ease:"power1.in"},t); }
 function slam(sel,t,d){ window.PAPER.push(+t.toFixed(3)); d=Math.min(d||0.32,0.2); tl.fromTo(sel,{opacity:0,scale:1.28,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:d,ease:"power4.in"},t-d); }
 let dateCur=null; function dateTo(t,day,quick){ const d=el("div","slip dslip",$("#root"),(__DATEHTML__)(day)); $("#root").insertBefore(d,$("#n65"));
   if(dateCur) tl.to(dateCur,{rotationX:88,opacity:0,duration:0.14,ease:"power2.in"},t-0.30);
-  if(quick) tl.set(d,{opacity:1},t); else tl.fromTo(d,{rotationX:-88,opacity:0},{rotationX:0,opacity:1,duration:0.16,ease:"back.out(2)"},t-0.16); dateCur=d; return d; }
+  if(quick) tl.set(d,{opacity:1},t); else tl.fromTo(d,{rotationX:-88,opacity:0},{rotationX:0,opacity:1,duration:0.16,ease:"back.out(2)"},PLATE?t-F:t-0.16); dateCur=d; return d; }
 function bez(p0,p1,p2,p3,u){ u=Math.max(0,Math.min(1,u)); const a=1-u; return [a*a*a*p0[0]+3*a*a*u*p1[0]+3*a*u*u*p2[0]+u*u*u*p3[0], a*a*a*p0[1]+3*a*a*u*p1[1]+3*a*u*u*p2[1]+u*u*u*p3[1]]; }
 
 /* ---------- the places on the sheet: painted towns, smaller marks for what was not a town, carved names. Large on the wide view,
@@ -134,18 +134,20 @@ const uKM=unit("r",KM[0],KM[1]); gsap.set(uKM.b,{opacity:1});                   
 const uW=unit("b",COW[0]-450,COW[1]-100); gsap.set(uW.b,{opacity:1});              // the riflemen riding in from the west
 tl.to(uW.p,{x:COW[0]+260,y:COW[1]-200,duration:9.6,ease:"none"},0);
 camTo(0,8.4,{x:HOME.x+120,y:HOME.y+60,s:0.33,tilt:22,rot:-1},"sine.inOut");
+if(!PLATE){ // V9 (plate build): the title is the kit's orbit shot; these slips are never on screen, so they are not drawn at all
 slam("#t1780", land("year-1780",P("k-1|In seventeen eighty"),"the raised year 1780 has landed"), 0.5);
 slam("#tcar",  land("the-carolinas",P("k-1|in the Carolinas"),"THE CAROLINAS has landed under the year"), 0.4);
 tl.to(["#t1780","#tcar"],{y:-120,scale:0.86,opacity:0,duration:0.7,ease:"power2.in"},P("k-1|Britain was close")+0.9);
 dateTo(P("k-1|Britain was close")+1.7,"");
 show("#l_south", land("the-american-south",WD("k-1","American",1)+0.05,"line THE AMERICAN SOUTH"),{d:0.3}); hide("#l_south",P("k-1|and the plan rested")-0.25,0.25);
-show("#l_king", land("for-the-king",P("k-1|and the plan rested"),"line AMERICANS WHO WOULD FIGHT FOR THE KING"),{d:0.3}); hide("#l_king",T_DIVE-0.35,0.25);
+} else dateTo(7.35,"");   // the year slip comes in once the dive has landed (it slid in cut by the frame edge while the map was still falling)
+show("#l_king", land("for-the-king",PLATE?WD("k-1","Americans",1):P("k-1|and the plan rested"),"line AMERICANS WHO WOULD FIGHT FOR THE KING"),{d:0.3}); hide("#l_king",PLATE?10.0:T_DIVE-0.35,PLATE?0.15:0.25);   // V9 (plate build): the card lands on its own first word, not a sentence early
 // more red boxes set down across the upcountry on "Americans who would fight for the King"
-const scat=[[3150,2420],[3050,1400],[4350,2180],[4000,1150],[1500,2150]].map(p=>unit("r",p[0],p[1]));
+const scat=[[3150,PLATE?2290:2420],[3050,1400],[4350,2180],[4000,1150],[1500,2150]].map(p=>unit("r",p[0],p[1]));
 scat.forEach((u,i)=>drop(u,WD("k-1","Americans",1)+0.16*i));
 // the push towards the ridge that hands over to the cloud dive (V1's film from T_DIVE)
-camTo(8.4,T_DIVE+0.6-8.4,{x:KM[0],y:KM[1],s:2.6,tilt:10,rot:0},"power3.in"); tl.to("#lamp",{opacity:0,duration:0.5},T_DIVE);
-tl.to(".dslip",{opacity:0,duration:0.2},T_DIVE-0.3);
+if(!PLATE) camTo(8.4,T_DIVE+0.6-8.4,{x:KM[0],y:KM[1],s:2.6,tilt:10,rot:0},"power3.in");   // V9: the block's own camera move takes over at 9.8 s tl.to("#lamp",{opacity:0,duration:0.5},T_DIVE);
+tl.to(".dslip",{opacity:0,duration:0.2},PLATE?9.62:T_DIVE-0.3);
 
 /* =====================================================================================
    F. k-5  the rise back to the overview; the numbers and the open loop
@@ -208,7 +210,8 @@ camTo(t6-0.4,tBg-0.2-(t6-0.4),{x:BIG[0]+620,y:BIG[1]-150,s:1.05,tilt:6,rot:0},"p
 tl.to("#night",{opacity:.8,duration:2.6,ease:"sine.inOut"},t6-0.2).to("#lamp",{opacity:.25,duration:2.6},t6-0.2);
 const pB=pin(BIG[0],BIG[1],"red",1.3); pinLand(pB,tBg);
 const cB=tag(BIG[0],BIG[1],"BIGGERSTAFF’S",10,-235,1.2);
-tl.fromTo(cB.c,{opacity:0},{opacity:1,duration:0.2},land("label-biggerstaffs",WD("k-6","Biggerstaff's",1)+2*F,"lettering BIGGERSTAFF'S readable")-0.2);
+if(PLATE) gsap.set(cB.c,{fontSize:58,letterSpacing:7,textShadow:"0 1px 0 #b0a27e,0 2px 0 #6a6048,2px 6px 6px rgba(0,0,0,.7)"});   // V9: a lighter raise, so the S does not close up into an 8
+tl.fromTo(cB.c,{opacity:0},{opacity:1,duration:0.2},land("label-biggerstaffs",WD("k-6","Biggerstaff's",1)+2*F,"lettering BIGGERSTAFF'S readable")-(PLATE?F:0.2));
 // the victors and their prisoners at the farm
 const camp=[["b",-150,70],["b",-70,150],["b",110,130],["b",170,-30],["r",-40,40],["r",30,70],["r",70,10]].map(([sd,dx,dy])=>unit(sd,BIG[0]+dx,BIG[1]+dy));
 camp.forEach(u=>gsap.set(u.b,{filter:"brightness(2.1) saturate(1.5)"})); gsap.set(cB.c,{filter:"brightness(1.7)"});
@@ -216,16 +219,17 @@ camp.forEach((u,i)=>drop(u,land(i?null:"victors-and-prisoners",P("k-6|the victor
 window.LAND=window.LAND.filter(c=>c.id);
 const torch=$("#torch"); const tTor=P("k-6|the victors put");
 tl.fromTo(torch,{opacity:0},{opacity:1,duration:1.2},tTor);
-const rows=$("#trows"); for(let i=0;i<32;i++){ rows.appendChild(document.createElement("s")); if(i%5===4) rows.lastChild.style.marginRight="16px"; }
+if(PLATE) $("#tally .h").innerHTML="THIRTY OR MORE<br>CONDEMNED";   // V9: the card agrees with the passage read beside it (Allaire: "condemned thirty"; others 32 and 36, FACT_NOTES 17)
+const rows=$("#trows"); for(let i=0;i<(PLATE?30:32);i++){ rows.appendChild(document.createElement("s")); if(i%5===4) rows.lastChild.style.marginRight="16px"; }
 const nine=$("#tnine"); for(let i=0;i<9;i++) nine.appendChild(document.createElement("s"));
 const tTh=land("thirty-condemned",P("k-6|More than thirty"),"heading MORE THAN THIRTY CONDEMNED");
 window.PAPER.push(+tTh.toFixed(3));
-tl.fromTo("#tally",{opacity:0,y:40},{opacity:1,y:0,duration:0.14,ease:"power3.out"},tTh-0.14).to("#tally .h",{opacity:1,duration:0.1},tTh-0.1);
+tl.fromTo("#tally",{opacity:0,y:40},{opacity:1,y:0,duration:0.14,ease:"power3.out"},PLATE?tTh-F:tTh-0.14).to("#tally .h",{opacity:1,duration:0.1},PLATE?tTh-F:tTh-0.1);
 tl.to("#trows s",{scaleY:1,duration:0.12,stagger:0.045,ease:"power2.out",transform:"rotate(4deg) scaleY(1)"},tTh+0.1);
 docIn("d511",tTh+0.3); mark("h30",land("mark-condemed-thirty",tTh+0.5,"marker starts on the diary line 'They condemed thirty' (done +0.7 s)"),0.7); hide("#d511",P("k-6|three at a time")-0.55,0.2);
 docIn("d340",P("k-6|three at a time")-0.05); mark("h3",land("mark-three-at-a-time",P("k-6|three at a time")+0.05,"marker starts on 'They were swung off three at a time' (done +0.5 s)"),0.5);
 const tNi=land("nine-hanged",P("k-6|Nine were hanged"),"heading NINE HANGED + the first three marks");
-tl.to("#tally .h2",{opacity:1,duration:0.2},tNi-0.2);
+tl.to("#tally .h2",{opacity:1,duration:PLATE?0.1:0.2},PLATE?tNi-F:tNi-0.2);
 const n9=[...nine.children];
 [[0,tNi],[3,land("three-at-a-time",P("k-6|three at a time"),"the second three marks")],[6,land("from-an-oak",P("k-6|from an oak"),"the last three marks")]].forEach(([i0,t])=>{ tl.to(n9.slice(i0,i0+3),{scaleY:1,duration:0.16,stagger:0.03,ease:"power3.in"},t-0.16); });
 tl.to(torch,{scale:1.25,duration:0.3},land("torchlight",P("k-6|by torchlight"),"the torch glow swells"));
@@ -237,9 +241,9 @@ camTo(tBg,12,{s:1.2},"none");
 const t7=P("k-7|Everyone remembers");
 hide(["#tally",cB.c,"#d340"],t7-0.5,0.35); tl.to(torch,{opacity:0,duration:1.0},t7-0.6); camp.forEach(u=>tl.to(u.b,{opacity:0,duration:0.5},t7-0.5)); tl.to(pB.pin,{opacity:0,duration:0.5},t7-0.5);
 tl.to("#night",{opacity:.0,duration:2.4,ease:"sine.inOut"},t7-0.4).to("#lamp",{opacity:1,duration:2.4},t7-0.4); tl.to(th1,{opacity:0,duration:0.6},t7-0.4);
-camTo(t7-0.5,4.6,{x:HOME.x+850,y:HOME.y-150,s:0.40,tilt:20,rot:-1},"power2.inOut");
-const pKM=pin(KM[0],KM[1],"",1.6), cKM=tag(KM[0],KM[1],"KINGS MOUNTAIN",50,-130,-1.5); gsap.set(cKM.c,{fontSize:64,letterSpacing:10});
-const tK=land("pin-kings-mountain",WD("k-7","Kings",1)-2*F,"the brass pin touches the map at Kings Mountain");
+camTo(t7-0.5,PLATE?1.5:4.6,{x:HOME.x+850,y:HOME.y-150,s:0.40,tilt:20,rot:-1},"power2.inOut");   // V9: the camera has arrived before the pin lands (the pin landed off screen)
+const pKM=pin(KM[0],KM[1],"",1.6), cKM=tag(KM[0],KM[1],"KINGS MOUNTAIN",50,-130,-1.5); gsap.set(cKM.c,{fontSize:PLATE?56:64,letterSpacing:PLATE?4:10});
+const tK=land("pin-kings-mountain",WD("k-7","Kings",1)-(PLATE?0:2*F),"the brass pin touches the map at Kings Mountain");
 pinLand(pKM,tK); tl.fromTo(cKM.c,{opacity:0},{opacity:1,duration:0.2},land("label-kings-mountain",WD("k-7","Kings",1)+2*F,"lettering KINGS MOUNTAIN readable")-0.2);
 tl.to(".dslip",{autoAlpha:0,duration:0.3},t7+0.2);
 show("#endl", land("what-happened-next",WD("k-7","what",1),"line WHAT HAPPENED NEXT"),{d:0.3});
@@ -248,7 +252,8 @@ camTo(t7+4.1,9.4,{x:HOME.x,y:HOME.y+80,s:0.26,tilt:27,rot:-2.5},"sine.inOut");
 hide(["#endl","#endl2",cKM.c],P("k-7|And it begins")-0.2,0.4); tl.to(pKM.pin,{opacity:0,duration:0.4},P("k-7|And it begins")-0.2);
 const tCh=land("chapter-fire-and-sword",P("k-7|fire and sword"),"chapter title FIRE AND SWORD has landed");
 tl.to("#dark",{opacity:.86,duration:2.3,ease:"sine.inOut"},P("k-7|And it begins")+0.1);
-tl.set("#ch",{opacity:1},P("k-7|with a threat")-0.3).to("#ch .k",{opacity:1,duration:0.4},land("chapter-one",P("k-7|with a threat"),"kicker CHAPTER ONE")-0.4).to("#ch .rule",{scaleX:1,duration:0.5,ease:"power2.out"},P("k-7|with a threat"));
+if(PLATE) tl.to("#ov",{opacity:0,duration:0.4},P("k-7|with a threat")-0.3);   // V9: no map lettering ghosting through the chapter card
+tl.set("#ch",{opacity:1},P("k-7|with a threat")-0.3).to("#ch .k",{opacity:1,duration:0.3},land("chapter-one",P("k-7|with a threat"),"kicker CHAPTER ONE")-F).to("#ch .rule",{scaleX:1,duration:0.5,ease:"power2.out"},P("k-7|with a threat"));
 slam("#ch .t",tCh,0.38);
 tl.fromTo("#leak",{opacity:0,xPercent:-10},{opacity:.75,xPercent:8,duration:1.1,ease:"sine.inOut"},tCh-0.15).to("#leak",{opacity:0,xPercent:24,duration:1.0,ease:"sine.in"},tCh+0.95);
 tl.fromTo("#ch .t",{scale:1},{scale:1.045,duration:DUR-tCh-0.02,ease:"none",immediateRender:false},tCh+0.01);
