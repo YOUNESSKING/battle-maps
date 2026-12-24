@@ -30,13 +30,13 @@ D.line(tLi,tBu-.2,"EACH SIDE HAD ITS LIST",{top:830,size:60,spacing:10});
 /* the prisoners begin to vanish, the army goes home */
 D.date(tLb,"OCTOBER 1780"); D.cam(tBu-.1,3.0,{x:1095,y:735,s:1.45,tilt:9,rot:0},"sine.inOut"); D.drift(tBu+2.9,2.0,{push:-.02});
 /* the prisoners stand below the farm, above the printed road; the column has only begun to move north-east, where no road is printed: p1 takes the march of the 15th up again */
-const RT=[[1098,728],[1098,692],[1106,658],[1124,625],[1146,602]], th=D.thread(RT,tPr+.2,1.8,{w:5});
-const RP=D.path(RT), LEAD=D.track(0).to(tPr+.4,D.DUR-tPr-.4,.85*RP.L,"sine.inOut"), FORM=[[1060,750],[1096,750],[1060,772],[1096,772],[1132,750],[1132,772]].map(D.px), c01=v=>Math.max(0,Math.min(1,v));
-["b","r","r","r","r","b"].forEach((c,i)=>{ const u=lift(D.unit(c,[1060,750],{t:tPr+.05*i,k:.95,id:i?null:"prisoners-below-the-farm"})); u.pos=t=>{ const q=LEAD.at(t)-i*92/D.camAt(t).s, k=c01(q/90), w=k*k*(3-2*k), p=RP.at(Math.max(0,q)), f=FORM[i]; return [f[0]+(p[0]-f[0])*w,f[1]+(p[1]-f[1])*w]; }; });
-const esc=lift(D.unit("red",[1172,732],{t:tPr+.2,k:.95})); D.move(esc,[[1210,722],[1255,712]],tBe,2.2); D.hide(esc,tVa+.5,.8); D.land("a-red-box-slips-away",tBe,"one red box leaves the others");
-const g=[[1172,762],[1172,784]].map((p,i)=>lift(D.unit("blue",p,{t:tPr+.1*i,k:.95})));
+const RT=[[1100,714],[1100,690],[1106,658],[1124,625],[1146,602]], th=D.thread(RT,tPr+.2,1.8,{w:5});
+const RP=D.path(RT), LEAD=D.track(0).to(tPr+.4,D.DUR-tPr-.4,.85*RP.L,"sine.inOut"), FORM=[[1100,748],[1058,748],[1142,748],[1100,783],[1058,783],[1142,783]].map(D.px), c01=v=>Math.max(0,Math.min(1,v));
+["b","r","r","r","r","b"].forEach((c,i)=>{ const u=lift(D.unit(c,[1060,750],{t:tPr+.05*i,k:.95,id:i?null:"prisoners-below-the-farm"})); u.pos=t=>{ const q=LEAD.at(t)-i*150/D.camAt(t).s, k=c01(q/90), w=k*k*(3-2*k), p=RP.at(Math.max(0,q)), f=FORM[i]; return [f[0]+(p[0]-f[0])*w,f[1]+(p[1]-f[1])*w]; }; });
+const esc=lift(D.unit("red",[1184,748],{t:tPr+.2,k:.95})); D.move(esc,[[1225,732],[1272,716]],tBe,2.2); D.hide(esc,tVa+.5,.8); D.land("a-red-box-slips-away",tBe,"one red box leaves the others");
+const g=[[1184,783],[1226,783]].map((p,i)=>lift(D.unit("blue",p,{t:tPr+.1*i,k:.95})));
 D.rain(tAr-.3,D.DUR,{a:.7});
-D.move(g[0],[[1120,806],[985,812],[880,782],[790,735]],tGo-.3,3.2,"power2.out"); D.move(g[1],[[1125,834],[1000,840],[900,815],[805,770]],tGo-.3,3.2,"power2.out"); D.land("guards-go-home",tGo,"blue boxes peel away to the west");
+D.move(g[0],[[1165,822],[1060,828],[900,800],[760,735]],tGo-.3,3.2,"power2.out"); D.move(g[1],[[1205,824],[1090,830],[930,808],[812,765]],tGo-.3,3.2,"power2.out"); D.land("guards-go-home",tGo,"blue boxes peel away to the west");
 D.cam(tAr-.2,D.DUR-tAr+.2,{x:1085,y:690,s:1.35,tilt:9,rot:0},"sine.inOut");
 D.date(wEnd+.1,null);
 D.chapter(wEnd+.5,{kicker:"CHAPTER FIVE",kickerT:wEnd+.15,title:"THIRTY-TWO MILES<br>OF RAIN",size:120,darkFrom:wEnd-.4,darkDur:.8});

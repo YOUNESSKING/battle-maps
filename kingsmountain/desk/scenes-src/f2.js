@@ -3,7 +3,7 @@ const P=(k,s,n)=>{ try{ return D.P("DESK: "+k,s,n); }catch(e){ return D.P(k,s,n)
 D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:880,y:275,s:1.2,tilt:10,rot:0}, breathe:false, pages:[["doc_draper_p204.jpg",-760,-520,7],["doc_draper_p177.jpg",-520,2260,5],["doc_draper_p169.jpg",-1760,1180,-4]]});
 const FERG="ferguson_head.png", ABOUT='<span style="display:block;font-size:58px;letter-spacing:10px;line-height:1.1">ABOUT</span>';
 D.date(0,"SEPTEMBER 1780");
-for(const k of ["winnsboro","river_catawba","river_broad","camden","ninety_six","blue_ridge"]) D.place(k).nm.v0=0;   // 2j: five names are printed; the others land on their word or stay hidden
+for(const k of ["sycamore_shoals","bethabara","cowpens","winnsboro","river_catawba","river_broad","camden","ninety_six","blue_ridge"]) D.place(k).nm.v0=0;   // 2j: five names are printed; the others land on their word or stay hidden
 const CAP=(d,t0)=>{ const c=d.el.querySelector(".cap"); c.style.lineHeight="1.1"; D.always(t=>{ const v=t0!=null&&t<t0+1.3?"34px":"50px"; if(c.__v!==v){ c.__v=v; c.style.fontSize=v; } }); return d; };   // the source line at phone size (small only while the whole page is shown)
 /* the 2h colours must survive the night: each box is drawn again above the night, torch and rain layers, as strong as the night is */
 const lift=(u)=>{ const e=document.createElement("div"); e.className=u.b.className; e.style.margin="0"; e.style.transformOrigin="0 0"; e.style.left=e.style.top="0"; const l=document.querySelector("#scr"); l.insertBefore(e,l.firstChild); e.style.filter="brightness(.88)";
@@ -19,15 +19,15 @@ D.thread([[925,205],[965,290],[925,370]],P("f-5","rode"),1.7,{colour:"blue",unti
 D.hide(om,t25,.8);   // the scattered men leave; the counted units are set down at the muster
 D.date(t25,"25 SEPTEMBER 1780");
 D.cam(t25-.4,2.0,{x:905,y:345,s:1.4,tilt:8,rot:0}); D.drift(t25+1.7,19,{push:.05});
-D.move(uS,[[855,RY]],t25,1.5); D.move(uV,[[755,RY]],t25,1.5);
-const SY=D.place("sycamore_shoals"); SY.nm.to(.1,.3,0);   /* the printed name steps out while the banners ride over it; on its word the same lettering lands above the pin */
+D.move(uS,[[800,RY]],t25,1.5); D.move(uV,[[695,RY]],t25,1.5);   // the pin of the shoals stands free between Shelby and Campbell
+const SY=D.place("sycamore_shoals"); /* on its word the printed lettering lands, above the pin; never before */
 const syT=D.tag("sycamore_shoals",'<img alt="" style="width:684px;display:block">',{t:tSy+1/30,dx:-342,dy:-262,rot:0,until:t6+.6,id:"name-sycamore-shoals"}); syT.c.querySelector("img").src=SY.lb.getAttribute("src"); Object.assign(syT.c.style,{background:"none",boxShadow:"none",padding:"0"});
 const WT=D.place("river_watauga",{name:W("f-5","Watauga")}); WT.nm.to(n3-.6,.4,0);
 D.pin("sycamore_shoals","blue",{t:tSy,k:1.6,until:t6+1,id:"pin-sycamore"});
-const uB=D.unit("blue",[955,RY],{t:n3,id:"campbell-400"}), uM=D.unit("blue",[1055,RY],{t:n4,id:"refugees-160"}); D.drop(uS,n1,{id:"shelby-240"}); D.drop(uV,n2,{id:"sevier-240"});
+const uB=D.unit("blue",[970,RY],{t:n3,id:"campbell-400"}), uM=D.unit("blue",[1072,RY],{t:n4,id:"refugees-160"}); D.drop(uS,n1,{id:"shelby-240"}); D.drop(uV,n2,{id:"sevier-240"});
 const T5=[[uS,"240",n1],[uV,"240",n2],[uB,"400",n3],[uM,"160",n4]].map(([u,s,t],i)=>D.tag(u,s,{t,dx:-68,dy:38,size:50,rot:0,until:t6-.4,id:"men-"+s+"-"+i}));
 D.banner(uB,{side:"blue",name:"Campbell",portrait:null,pennant:null,t:tWi,until:t6-.4,k:1.25});
-D.slip(P("f-5","and a hundred"),tNoU-.4,"NO LIKENESS OF HIM IS KNOWN",{right:110,top:150,size:42});
+D.slip(P("f-5","and a hundred"),tNoU-.4,"NO LIKENESS OF HIM IS KNOWN",{right:110,top:84,size:42});
 const R={right:110,size:52}; D.slip(tNoU,t6-.4,"NO UNIFORMS",Object.assign({top:130},R)); D.slip(P("f-5","no pay"),t6-.4,"NO PAY",Object.assign({top:232},R)); D.slip(P("f-5","no orders"),t6-.4,"NO ORDERS",Object.assign({top:334},R));
 
 /* ---- f-6 over the mountains ---- */
@@ -57,24 +57,27 @@ const oF={side:"red",name:"Ferguson",portrait:FERG,t:t7,until:tQ+6.0,k:1.3}, xF=
 D.to([1010,832],t7+.2,1.9,.9,{dx:-80,dy:-88}); D.drift(t7+2.1,16.6,{push:.05});
 D.hide(col.units.concat(nc),t7+.4,.6);
 D.date(t1o,"1 OCTOBER 1780");
-CAP(D.doc(tMn,tThen-.2,{img:"doc_draper_p204.jpg",full:true,hold:.9,xh:33,pitch:88,textR:2465,cap:"Ferguson’s proclamation, 1 October 1780 · Draper (1881)",
+CAP(D.doc(tMn,tThen-.2,{img:"doc_draper_p204.jpg",full:true,hold:.9,xh:33,pitch:88,scale:.905,w:1840,h:398,crop:[402,2032],cap:"Ferguson’s proclamation, 1 October 1780 · Draper (1881)",
   marks:[{rect:[426,2128,1987,84],t:m1,dur:2.5,id:"mark-degraded"},{rect:[425,2218,1988,84],t:m2,dur:3.7,id:"mark-mongrels"},{rect:[424,2308,1990,84],t:m3,dur:3.2,id:"mark-real-men"},{rect:[425,2398,194,70],t:P("f-7","protect them")+.3,dur:.3,id:"mark-them"}]}),tMn);
 D.move(uF,[[1050,798],[1160,801],[1226,818],KM],tThen+.1,tStop-tThen-.1); D.cam(tThen-.3,2.8,{x:1210,y:810,s:.85,tilt:13,rot:-.4}); D.drift(tThen+2.6,5.2,{push:.05});
 D.thread([KM,[1238,822],[1300,797],[1352,822]],t35-.2,1.5,{until:tQ-.4}); D.tag([1290,740],"ABOUT 35 MILES",{t:t35,dx:0,dy:-60,size:46,rot:0,until:tQ-.4,id:"35-miles"});
 D.tag(KM,"KINGS MOUNTAIN",{t:tRid,dx:-410,dy:52,size:50,rot:0,until:tQ-.4});
 D.date(tSix,"6 OCTOBER 1780"); for(const k of ["charlotte","gilbert_town"]) D.place(k).nm.to(tSix+.4,.4,0);   // the quote card would cross them
 D.to(KM,tSix+.5,1.9,.95,{dx:-600,dy:300}); D.drift(tSix+2.5,6.1,{push:.04});
-D.quote(tQ,t8-.3,{text:"“I arrived today at King mountain &amp; have taken a post where I do not think I can be <em>forced by a stronger enemy</em> than that against us.”",by:"FERGUSON TO CORNWALLIS<br>6 OCTOBER 1780",left:660,top:260,width:980,size:72,id:"quote-ferguson-post"}); D.ring(KM,P("f-7","forced"),{w:240,h:150,until:t8-.3,id:"ring-his-post"});
+/* the marker runs over the words of a quote card as they are spoken: [selector order = list order], t, duration */
+const MARKQ=(list)=>[...document.querySelectorAll(".mq")].forEach((e,i)=>{ const [t,d,id]=list[i]; e.style.background="linear-gradient(rgba(255,205,40,.55),rgba(255,205,40,.55)) no-repeat 0 60%/0% 86%"; D.always(q=>{ const k=(100*Math.max(0,Math.min(1,(q-t)/d))).toFixed(2); if(e.__k!==k){ e.__k=k; e.style.backgroundSize=k+"% 86%"; } }); D.land(id,t,"marker starts"); });
+D.quote(tQ,t8-.3,{text:'“I arrived today at King mountain &amp; <span class="mq">have taken a post </span><span class="mq">where I do not think </span><span class="mq">I can be </span><em class="mq">forced by a stronger enemy</em> <span class="mq">than that against us.</span>”',by:"FERGUSON TO CORNWALLIS<br>6 OCTOBER 1780",left:660,top:180,width:980,size:72,id:"quote-ferguson-post"});
+MARKQ([[P("f-7","have taken"),.75,"mark-taken-a-post"],[P("f-7","where I"),1.0,"mark-do-not-think"],[P("f-7","I can be"),.45,"mark-i-can-be"],[P("f-7","forced by"),1.55,"mark-forced"],[P("f-7","than that"),1.35,"mark-than-that"]]); D.ring(KM,P("f-7","forced"),{w:240,h:150,until:t8-.3,id:"ring-his-post"});
 
 /* ---- f-8 the night ride ---- */
 const tEv=P("f-8","evening"), tCp=P("f-8","Cowpens"), tPi=P("f-8","colonels picked"), t9=P("f-8","about nine"), tRd=P("f-8","rode all"), tAl=P("f-8","all night"), tRn=P("f-8","through the"), tSu=P("f-8","sunrise"), tFo=P("f-8","forded"), tBr=P("f-8","Broad River"), tAf=P("f-8","By the"), t7o=P("f-8","seventh of October"), tFt=P("f-8","at the foot"), tFr=P("f-8","Ferguson's ridge"), tWh=P("f-8","What happened"), tHr=P("f-8","about one hour"), tWa=P("f-8","Watch how"), tEvy=P("f-8","Everything after"), tLa=P("f-8","those last"), wEnd=P("f-8","minutes")+.65;
 D.night(t8-.2,true,1.8); D.to("cowpens",t8-.2,2.1,1.3,{dx:-250,dy:40,tilt:8,rot:0}); D.drift(t8+2,4.6,{push:.06});
-D.time(tEv,"EVENING"); D.place("cowpens",{name:tCp+1/30}); D.pin("cowpens","blue",{t:tCp,k:1.6,until:tSu-.4,id:"pin-cowpens"}); D.torch("cowpens",tCp,tAl+1,{});
-const pk=[[960,950],[1006,962],[1052,966],[1098,956]].map((p,i)=>lift(D.unit("blue",p,{type:"cavalry",t:tPi+.15*i,id:i?null:"picked-men"})));
+D.time(tEv,"EVENING"); D.slip(tCp,tRd-.1,"THE COWPENS",{left:100,top:372,rot:-1,size:54});   /* a paper slip above the night layer: the printed name goes dark in the lamp glow */ D.pin("cowpens","blue",{t:tCp,k:1.6,until:tSu-.4,id:"pin-cowpens"}); D.torch("cowpens",tCp,tAl+1,{});
+const pk=[[942,948],[994,962],[1046,966],[1098,956]].map((p,i)=>lift(D.unit("blue",p,{type:"cavalry",t:tPi+.15*i,id:i?null:"picked-men"})));
 D.num(t9,tAl-.1,{n:ABOUT+"900",caption:"PICKED RIFLEMEN",right:110,top:110,size:180,id:"about-900"});
 /* the ride: four mounted boxes one behind the other, by distance along the road */
-const RP=D.path([[900,925],[1000,958],[1098,956],[1120,926],[1146,889],[1163,884],[1178,890]]), SS=D.track(0), GAP=108; const L0=(()=>{ let best=0,bd=1e9; for(let q=0;q<=400;q++){ const s=RP.L*q/400,p=RP.at(s),d=Math.hypot(p[0]-2196,p[1]-1912); if(d<bd){bd=d;best=s;} } return best; })();
-SS.v0=L0; pk.forEach((u,i)=>{ const own=u.pos, lag=3-i; const s0=[[960,950],[1006,962],[1052,966],[1098,956]][i]; u.pos=t=>{ const a=Math.max(0,Math.min(1,(t-tRd+.1)/.6)), sc=D.camAt(t).s, q=RP.at(SS.at(t)-lag*GAP/sc); return [s0[0]*2+(q[0]-s0[0]*2)*a, s0[1]*2+(q[1]-s0[1]*2)*a]; }; });
+const RP=D.path([[900,925],[1000,958],[1098,956],[1120,926],[1146,889],[1163,884],[1178,890]]), SS=D.track(0), GAP=135; const L0=(()=>{ let best=0,bd=1e9; for(let q=0;q<=400;q++){ const s=RP.L*q/400,p=RP.at(s),d=Math.hypot(p[0]-2196,p[1]-1912); if(d<bd){bd=d;best=s;} } return best; })();
+SS.v0=L0; pk.forEach((u,i)=>{ const own=u.pos, lag=3-i; const s0=[[942,948],[994,962],[1046,966],[1098,956]][i]; u.pos=t=>{ const a=Math.max(0,Math.min(1,(t-tRd+.1)/.6)), sc=D.camAt(t).s, q=RP.at(SS.at(t)-lag*GAP/sc); return [s0[0]*2+(q[0]-s0[0]*2)*a, s0[1]*2+(q[1]-s0[1]*2)*a]; }; });
 SS.to(tRd,tFo-tRd-.1,L0+(RP.L-L0)*.62,"sine.inOut").to(tFo+.5,tFt-tFo-.4,RP.L,"sine.inOut"); D.land("the-ride-starts",tRd,"the mounted column moves off");
 D.cam(tRd-.2,3.4,{x:1120,y:885,s:1.75,tilt:8,rot:0},"sine.inOut"); D.time(tAl,"ALL NIGHT"); D.rain(tAl+.2,tAf+1.0);
 D.night(tSu-.6,false,2.0); D.time(tSu,"SUNRISE"); D.date(tSu,"7 OCTOBER 1780");
@@ -84,7 +87,7 @@ D.banner(uF,{side:"red",name:"Ferguson",portrait:FERG,t:tFr,until:tWa-.2,k:1.2,i
 D.cam(tWh-.3,2.6,{x:1211,y:848,s:1.95,tilt:10,rot:0},"sine.inOut");
 D.slip(tHr,tWa-.2,"ABOUT ONE HOUR",{right:110,bottom:130,size:60}); D.time(tWa-.1,null);
 D.ring(KM,tWa,{w:330,h:220,until:wEnd+.4}); D.cam(tWa,3.0,{at:KM,s:2.2,tilt:10,rot:0},"sine.inOut"); D.drift(tEvy+1.3,3.0,{push:.04});
-D.line(P("f-8","last few"),wEnd-.1,"THE LAST FEW MINUTES",{top:850,size:58});
+D.slip(P("f-8","last few"),wEnd-.1,"THE LAST FEW MINUTES",{left:790,top:865,rot:0,size:58});
 D.cam(wEnd-.2,D.DUR-wEnd+.2,{at:KM,s:2.6,tilt:10,rot:0},"sine.in"); D.date(wEnd+.2,null);
 D.chapter(wEnd+.45,{kicker:"CHAPTER TWO",kickerT:wEnd+.1,title:"ONE HOUR",darkFrom:wEnd-.4,darkDur:.8});
 

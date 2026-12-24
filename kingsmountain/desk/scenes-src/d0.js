@@ -57,7 +57,7 @@ const th1=D.thread(B1,tMar-.1,2.3), th2=D.thread(B2,tMar+1.9,1.9,{ease:"none"});
 D.cam(tMar-.6,2.2,{x:1690,y:640,s:.36,tilt:20,rot:-1},"sine.inOut"); D.drift(tMar+1.6,2.4,{push:.03});
 D.cam(tTw-.3,3.2,{x:1660,y:720,s:.33,tilt:23,rot:-1.5}); D.drift(tTw+2.9,3.4,{push:.03});
 show(CH,tMar+.6,tTw-.3);
-const GAPC=100, NC=6, col=D.column(["b","r","r","r","r","b"],[B1,B2,B2X],{t:tMar-.1,stagger:.18,gap:GAPC}), edge=(col.P.ends[1])/col.P.L*.985;
+const GAPC=114, NC=6, col=D.column(["b","r","r","r","r","b"],[B1,B2,B2X],{t:tMar-.1,stagger:.18,gap:GAPC}), edge=(col.P.ends[1])/col.P.L*.985;
 D.land("column-leaves",tMar,"the prisoner column starts off the ridge");
 const tail=(NC-1)*GAPC/.36, Smax=col.P.L*edge+tail, SC=D.track(0).to(tMar,tTw-.25-tMar,Smax,"sine.inOut"), S6=u=>SC.at(u);
 col.units.forEach((u,i)=>{ const s=t=>S6(t)-i*GAPC/D.camAt(t).s; u.pos=t=>col.P.at(s(t)); let q=tMar; while(q<tTw&&s(q)<col.P.L*edge) q+=1/30; u.op.to(q-.12,.25,0,"power1.in"); });
@@ -75,7 +75,7 @@ D.slip(tB+2/30,t7-.4,"BIGGERSTAFF’S",{left:556,top:228,rot:1.2,size:52});   //
 /* the 2h colours must survive the torch: the boxes are drawn ABOVE the night and torch layers, on the spot of their map box */
 const lift=(u)=>{ const e=document.createElement("div"); e.className=u.b.className; e.style.margin="0"; e.style.transformOrigin="0 0"; e.style.left=e.style.top="0"; const l=document.querySelector("#scr"); l.insertBefore(e,l.firstChild); u.b.style.visibility="hidden";
   D.always(()=>{ const o=u.b.style.opacity; e.style.opacity=o; if(+o<=0) return; const b=u.b.getBoundingClientRect(); e.style.transform=`translate(${b.left.toFixed(2)}px,${b.top.toFixed(2)}px) scale(${(b.width/54).toFixed(4)},${(b.height/36).toFixed(4)})`; e.style.filter="brightness(.9)"; }); return u; };
-const camp=[["b",-208,58],["b",-104,132],["b",104,132],["b",208,58],["r",-104,58],["r",0,62],["r",104,58]].map(([s,x,y],i)=>D.unit(s,[1140+x/2,509+y/2],{t:tV+.12*i,id:i?null:"victors-and-prisoners"})).map(lift);
+const camp=[["b",-208,58],["b",-160,-52],["b",160,-52],["b",208,58],["r",-104,58],["r",0,62],["r",104,58]].map(([s,x,y],i)=>D.unit(s,[1140+x/2,509+y/2],{t:tV+.12*i,id:i?null:"victors-and-prisoners"})).map(lift);
 D.slip(W("k-6","trial"),tTh-.05,"ON TRIAL",{ox:true,left:300,top:640,size:56,rot:-1});
 D.torch(BIG,P("k-6","at a farm"),t7-.5,{swell:P("k-6","by torchlight")});
 D.tally(tTh,t7-.4,{h:"THIRTY OR MORE<br>CONDEMNED",n:30,h2:"NINE HANGED",t2:tNi,n2:9,top:70,right:110,groups:[[3,tNi+.3],[3,t3],[3,P("k-6","from an oak")]],id:"thirty-condemned"});
@@ -83,7 +83,7 @@ CAP(D.doc(P("k-6","or more"),t3-.5,{img:"doc_draper_p511.jpg",lines:4,cap:"Lt Al
 CAP(D.doc(t3,t7-.4,{img:"doc_draper_p340.jpg",lines:4,xh:33,pitch:88,w:1770,crop:[392,962],cap:"L. C. Draper, King’s Mountain and Its Heroes (1881), p. 340",marks:[{rect:[735,1056,1340,76],t:t3+1/30,dur:.8,id:"mark-three-at-a-time"}]}));
 
 /* ---- k-7: the overview, both armies, the three promises, the stone ---- */
-D.hide(camp,t7-.4,.5); D.night(t7-.4,false,2.2); D.date(t7-.1,null); th1.op.to(t7-.4,.6,0); th2.op.to(t7-.4,.6,0);
+D.hide(camp,t7-.4,.5); D.night(t7-.4,false,2.2); D.date(t7,"1780"); th1.op.to(t7-.4,.6,0); th2.op.to(t7-.4,.6,0);
 D.cam(t7-.45,2.0,{x:1790,y:830,s:.40,tilt:20,rot:-1}); D.drift(t7+1.6,4.2,{push:.05});
 const tKm=W("k-7","Kings"), tWh=P("k-7","what happened next"), tBo=P("k-7","to both armies"), tPr=P("k-7","where those prisoners"), tMen=P("k-7","what became"), tHu=P("k-7","a hundred and fifty"), tPres=P("k-7","an American president"), tRi=P("k-7","this ridge"), tSt=W("k-7","stone"), tHo=P("k-7","Hold on"), tE=P("k-7","The story begins");
 show(CH,t7+1.0,tPr-.3);
@@ -92,12 +92,12 @@ D.tag(KM,"KINGS MOUNTAIN",{t:tKm+2/30,dx:-880,dy:-30,size:60,until:tPr-.2,rot:-1
 D.line(tWh,tPr-.25,"WHAT HAPPENED NEXT",{top:250,size:64,spacing:12});
 D.line(tBo,tPr-.25,"TO BOTH ARMIES",{top:365,size:50,spacing:14});
 D.cam(tPr-.5,2.2,{x:1560,y:700,s:.36,tilt:22,rot:-1.4});
-const th3=D.thread([B1,B2],tPr-.1,2.6,{until:tHu-.3}), c3=D.column(["r","r","r"],[B1,B2],{t:tPr}); c3.march(tPr,3.6,.62); c3.hide(tMen+1.2,.6);
+const th3=D.thread([B1,B2],tPr-.1,2.6,{until:tHu-.3}), c3=D.column(["r","r","r"],[B1,B2],{t:tPr,gap:138}); c3.march(tPr,3.6,.62); c3.hide(tMen+1.2,.6);
 D.land("prisoners-go",tPr,"the red column starts again");
 D.slip(P("k-7","prisoners"),tMen-.25,"THE PRISONERS",{size:60,right:130,bottom:150});
 D.cam(tMen-.3,2.6,{x:1240,y:770,s:.37,tilt:21,rot:-1.6});
-const w1=D.unit("blue",[1540,985],{t:tMen+2/30,id:"winners-1"}), w2=D.unit("blue",[1670,1030],{t:tMen+.2});
-D.move(w1,[[1040,690],[640,430],[330,300]],tMen+.5,5); D.move(w2,[[1180,800],[800,560],[480,400]],tMen+.5,5); D.hide([w1,w2],tHu+1.2,.8);
+const w1=D.unit("blue",[1540,985],{t:tMen+2/30,id:"winners-1"}), w2=D.unit("blue",[1705,1040],{t:tMen+.2});
+D.move(w1,[[1040,690],[640,430],[330,300]],tMen+.4,3.2); D.move(w2,[[1180,800],[800,560],[480,400]],tMen+.4,3.2); D.hide([w1,w2],tHu-.5,.35);   // gone before the big 1930
 D.slip(P("k-7","the men who beat"),tHu-.3,"THE MEN WHO BEAT THEM",{size:50,right:130,bottom:150});
 D.big(tHu,tRi-.5,"1930",{id:"year-1930",out:.4,top:230}); D.date(P("k-7","fifty years later"),"1930");
 D.big(tPres,tRi-.5,"AN AMERICAN PRESIDENT",{sub:true,top:660,size:80,spacing:16,out:.4});

@@ -1,7 +1,7 @@
 /* f1 = chapter 1, first half: f-1..f-4 on the carolinas sheet. */
 const P=(k,s,n)=>{ try{ return D.P("DESK: "+k,s,n); }catch(e){ return D.P(k,s,n); } }, W=P;      // the word file names desk paragraphs "DESK: f-1"
 D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, breathe:false, pages:[["doc_draper_p204.jpg",-760,-520,7],["doc_draper_p177.jpg",-520,2260,5],["doc_draper_p169.jpg",-1760,1180,-4]]});
-for(const k of ["cowpens","winnsboro","river_catawba","river_broad","river_watauga"]) D.place(k).nm.v0=0;   // 2j: five names are printed; the others land on their word or stay hidden
+for(const k of ["sycamore_shoals","bethabara","cowpens","winnsboro","river_catawba","river_broad","river_watauga"]) D.place(k).nm.v0=0;   // 2j: five names are printed; the others land on their word or stay hidden
 const CAP=(d,t0)=>{ const c=d.el.querySelector(".cap"); c.style.lineHeight="1.1"; D.always(t=>{ const v=t0!=null&&t<t0+1.3?"34px":"50px"; if(c.__v!==v){ c.__v=v; c.style.fontSize=v; } }); return d; };   // the source line at phone size (small only while the whole page is shown)
 const FERG="ferguson_head.png", S1={right:110,bottom:260,size:56}, S2={right:110,bottom:130,size:56};
 D.date(0,"1780");
@@ -21,11 +21,11 @@ D.cam(tMay-.3,2.4,{x:1230,y:1010,s:.46,tilt:20,rot:-1}); D.drift(tMay+2.2,7.6,{p
 D.date(W("f-1","May"),"MAY 1780");
 D.slip(tIn,tP2-.2,"INSPECTOR OF MILITIA",{right:110,bottom:130,size:60});
 const tFr=P("f-1","friends"), fr=[[880,1000],[720,1110],[885,1205],[1370,1060]].map((p,i)=>D.unit("red",p,{t:tFr+.15*i,id:i?null:"kings-friends"}));
-[[775,1060],[885,1060],[775,1135],[885,1135]].forEach((p,i)=>D.move(fr[i],[p],P("f-1","into an army"),1.1));
+[[770,1045],[885,1045],[770,1145],[885,1145]].forEach((p,i)=>D.move(fr[i],[p],P("f-1","into an army"),1.1));
 
 /* ---- f-2 on paper it was working ---- */
 const tCh=W("f-2","Charleston"), tAu=W("f-2","August"), tC=W("f-2","Camden"), tRo=W("f-2","routed"), tOne=P("f-2","In one district"), tNs=P("f-2","Ninety Six"), tSe=P("f-2","seven battalions"), tMo=P("f-2","four thousand"), tLate=P("f-2","In late"), tCw=P("f-2","Lord Cornwallis"), tNo=P("f-2","marched north"), tFe=P("f-2","Ferguson had"), tSo=P("f-2","some seventy"), tGt=P("f-2","Gilbert Town"), t3=P("f-3","Beyond the");
-D.place("camden",{name:tC}); D.place("ninety_six",{name:tNs}); D.place("gilbert_town").nm.to(tTa-.2,.3,0); D.place("gilbert_town").nm.to(tGt-4/30,4/30,1); D.land("name-gilbert_town",tGt,"carved name gilbert_town",{el:D.place("gilbert_town").lb});   /* back on its word */ D.place("hillsborough").nm.to(tMay-.3,.3,0); D.place("bethabara").nm.to(tMay-.3,.3,0); D.place("charlotte").nm.to(tOne-.3,.35,0).to(tLate+1.2,.4,1);   /* the 4,000+ slip would cross it */ D.place("camden").nm.to(tLate-.2,.35,0).to(tFe-1.4,.3,1);   /* Cornwallis's banner stands there */ D.place("blue_ridge",{name:P("f-3","Blue Ridge")});
+D.place("camden",{name:tC}); D.place("ninety_six",{name:tNs}); D.place("gilbert_town").nm.to(tTa-.2,.3,0); D.place("gilbert_town").nm.to(tGt-4/30,4/30,1); D.land("name-gilbert_town",tGt,"carved name gilbert_town",{el:D.place("gilbert_town").lb});   /* back on its word */ D.place("hillsborough").nm.to(tMay-.3,.3,0); D.place("charlotte").nm.to(tOne-.3,.35,0).to(W("f-2","Charlotte")-4/30,4/30,1); D.land("name-charlotte",W("f-2","Charlotte"),"carved name charlotte",{el:D.place("charlotte").lb});   /* the 4,000+ slip and then the Cornwallis banner would cross it: it comes back on its word */ D.place("blue_ridge",{name:P("f-3","Blue Ridge")});
 D.cam(tP2-.1,2.0,{x:1430,y:1110,s:.5,tilt:18,rot:-1}); D.drift(tP2+2,5.2,{push:.05});
 D.hide(fr,tP2,.5);
 const ptr='<span style="display:inline-block;width:0;height:0;margin-left:16px;border-left:15px solid transparent;border-right:15px solid transparent;border-top:24px solid #8b1519"></span>';
@@ -36,15 +36,15 @@ D.ring([1496,1260],tC,{w:124,h:140,until:tOne-.1}); D.move(uCam,[[1590,1330],[16
 D.move(uGa,[[1980,1010],[2350,850]],tRo-.1,2.2); D.land("americans-routed",tRo,"the blue box is driven back north");
 D.cam(tOne-.2,2.0,{x:1380,y:1150,s:.62,tilt:17,rot:-.8}); D.hide([u96,uCh],tOne-.2,.5);
 D.ring([978,1298],tNs,{w:150,h:112,until:tLate-.1});
-const bat=[[850,1130],[937,1130],[1024,1130],[1111,1130],[893,1197],[980,1197],[1067,1197]].map((p,i)=>D.unit("red",p,{t:tSe+.16*i,id:i?null:"seven-battalions"}));
+const bat=[[846,1112],[937,1112],[1028,1112],[1119,1112],[892,1192],[983,1192],[1074,1192]].map((p,i)=>D.unit("red",p,{t:tSe+.16*i,id:i?null:"seven-battalions"}));
 D.drift(tOne+2,7,{push:.05});
 D.num(tMo,tLate-.2,{n:"4,000+",caption:"MEN, BY THE BRITISH COUNT",from:0,to:4000,size:170,right:90,top:110,id:"4000-men"});
 /* Cornwallis goes north, Ferguson stands west */
 D.hide(bat,tLate-.1,.5); D.cam(tLate-.2,2.0,{x:1330,y:1010,s:.52,tilt:18,rot:-.8});
 D.date(W("f-2","September"),"SEPTEMBER 1780");
-D.move(uCam,[[1650,1390]],tLate,.7);
-D.banner(uCam,{side:"red",name:"Cornwallis",portrait:"cornwallis_head.png",t:tCw,until:tNo+.65,k:1.3});
-D.move(uCam,[[1572,1320],[1545,1210],[1488,1150],[1478,1085],[1440,1000],[1418,950],[1422,925]],tNo,2.1);
+/* he stands north of Camden since the battle: his box never goes back south */
+D.banner(uCam,{side:"red",name:"Cornwallis",portrait:"cornwallis_head.png",t:tCw,until:tNo+.55,k:1.3});
+D.move(uCam,[[1560,1105],[1478,1070],[1440,1000],[1418,950],[1422,925]],tNo,2.1);
 const uF=D.unit("red",[1125,798],{t:tFe-.3});
 D.cam(tFe-1.0,1.8,{x:1190,y:800,s:.78,tilt:14,rot:-.6}); D.drift(tFe+.9,5.8,{push:.05});
 D.banner(uF,{side:"red",name:"Ferguson",portrait:FERG,t:tFe,until:P("f-3","paroled")-.3,k:1.3,id:"banner-ferguson-west"});
@@ -60,13 +60,12 @@ const om=[[1080,290],[1010,360],[860,405]].map((p,i)=>D.unit("blue",p,{t:tRf+.15
 D.move(om[1],[[960,520],[890,650]],tRa,1.3); D.move(om[1],[[960,520],[1010,360]],tRa+1.8,1.5);
 D.cam(P("f-3","So Ferguson")+.3,1.6,{x:960,y:300,s:1.0,tilt:12,rot:-.4});
 D.banner([1190,330],{side:"blue",name:"Shelby",portrait:"shelby_head.png",pennant:null,t:tSh,until:tPa-.1,k:1.3});
-const SY=D.place("sycamore_shoals").nm; SY.to(tFe,.3,0).to(tSh-.5,.4,1).to(tPa-1.0,.3,0).to(tTh+1.0,.4,1).to(tSu-1.75,.3,0).to(P("f-4","Now whatever")+1.4,.4,1);   /* shown in the two Shelby shots and at the end, off while papers and boxes pass it */
 D.cam(tPa-1.0,1.6,{x:1010,y:540,s:.82,tilt:14,rot:-.6}); D.drift(tPa+1.2,2.2,{push:.04});
 const pr=D.unit("blue",[1040,790],{t:W("f-3","prisoner"),k:.8,id:"the-paroled-man"}), PRP=[[1040,790],[1018,690],[1040,620],[985,470],[915,365]];
 D.tag(pr,"PAROLED",{t:W("f-3","prisoner"),dx:10,dy:-100,size:40,rot:0,until:tIf-.1,id:"paroled"});
 D.move(pr,PRP.slice(1),P("f-3","sent him"),2.2); const thp=D.thread(PRP,P("f-3","sent him"),2.2,{colour:"blue",until:tTh-.2});
 D.hide(pr,tTh-.3);
-CAP(D.doc(tIf,tTh-.2,{img:"doc_draper_p169.jpg",full:true,hold:.9,xh:33,pitch:88,crop:[199,2856],scrollTo:[{t:tHa-.5,x:678,dur:.5},{t:tLay-.2,x:275,dur:.6}],cap:"Ferguson’s message, as Shelby told it · Draper (1881)",
+CAP(D.doc(tIf,tTh-.2,{img:"doc_draper_p169.jpg",full:true,hold:.9,xh:33,pitch:88,scale:.905,w:1840,h:398,crop:[215,2856],cap:"Ferguson’s message, as Shelby told it · Draper (1881)",
   marks:[{rect:[249,2950,1280,84],t:tMa,dur:1.5,id:"mark-march-his-army"},{rect:[1555,2950,660,84],t:tHa,dur:.8,id:"mark-hang-their-leaders"},{rect:[249,3036,1700,84],t:tLay,dur:2.3,id:"mark-fire-and-sword"}]}),tIf);
 D.cam(tTh-.3,1.7,{x:960,y:300,s:1.0,tilt:12,rot:-.4}); D.drift(tTh+1.4,3.2,{push:.05});
 D.banner([1190,330],{side:"blue",name:"Shelby",portrait:"shelby_head.png",pennant:null,t:tSh2,until:tSu-1.75,k:1.3,id:"banner-shelby-2"});
