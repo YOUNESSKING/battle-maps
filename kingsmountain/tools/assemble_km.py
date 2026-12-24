@@ -190,13 +190,18 @@ def swing(fm, f):
             return cv2.blur(np.concatenate([im[:, -k:], im, im[:, :k]], 1), (k, 1))[:, k:-k]
         return g(fm[0], 1), g(fm[1], 2)
     return fm
+def endfade(f):                                                       # edit.json "end_fade": seconds; picture (here) and music (mix_a_km.py) go out together, the last frame is black
+    n = ED.fr(L["E"].get("end_fade", 0)); u = (L["n"] - 1 - f) / n if n else 1
+    return 1 if u >= 1 else u * u * (3 - 2 * u)
 def frame(p, f):
     fm = swing(raw(p, f), f)
     if swinging(f): fm = furnish(fm, p, f)
     i = f - p["f0"]
     if i < p["dissolve"]:
         q = R[p["i"] - 1]; g = last_of(q) if p["dissolve_from"] == "held" else raw(q, f, passes=not (passing(f) and passing(f)["dir"] == "down")); fm = mix(g, fm, (i + 1) / (p["dissolve"] + 1))
-    return cards(ovl(fm, f), f)
+    fm = cards(ovl(fm, f), f); k = endfade(f)
+    if k < 1: fm = (np.clip(16 + (fm[0].astype(np.float32) - 16) * k + .5, 0, 255).astype(np.uint8), np.clip(128 + (fm[1].astype(np.float32) - 128) * k + .5, 0, 255).astype(np.uint8))
+    return fm
 # ---------------------------------------------------------------- chunks
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17"] if H >= 720 else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "26"]
 def chunks():
@@ -208,7 +213,7 @@ def key(p, f0, f1):
     ev = [furn_state(p, f) for f in range(f0, f1)]; dep = f0 - p["f0"] < p["dissolve"] or p["kind"] == "tail"; ca = [[c["d"], c["f0"]] for c in L["E"].get("cards", []) if c["f0"] < f1 and c["f0"] + c["n"] > f0]
     if dep: ev += [furn_state(pr, pr["f1"] - 1)] + [furn_state(pr, f) for f in range(p["f0"], p["f0"] + p["dissolve"])]
     ov = [[v['id'], v['f0'], v['sig']] for v in OVL if v['f0'] < f1 and v['f1'] > f0]
-    return hashlib.md5(json.dumps([VERSION, H, ENC, f0, f1, q(p), q(pr) if dep else 0, ev, ca, sorted(DIR.values()) if any(ev) else 0] + ([ov] if ov else []) + [[CP.VER, v["dir"], v["cutf"], v.get("slow", 1)] for v in PASS if v["w"][0] < f1 and v["w"][1] > f0] + [["patch", q["frames"], q["rect"]] for q in L["E"].get("patches", []) if q["frames"][0] < f1 and q["frames"][1] >= f0] + [["swing3", c, n_, c in STAND] for c, n_ in SW.items() if c - n_ // 2 < f1 and c + n_ // 2 > f0], sort_keys=True, default=str).encode()).hexdigest()[:16]
+    return hashlib.md5(json.dumps([VERSION, H, ENC, f0, f1, q(p), q(pr) if dep else 0, ev, ca, sorted(DIR.values()) if any(ev) else 0] + ([ov] if ov else []) + [[CP.VER, v["dir"], v["cutf"], v.get("slow", 1)] for v in PASS if v["w"][0] < f1 and v["w"][1] > f0] + [["patch", q["frames"], q["rect"]] for q in L["E"].get("patches", []) if q["frames"][0] < f1 and q["frames"][1] >= f0] + ([["end_fade", L["E"]["end_fade"]]] if L["E"].get("end_fade") and f1 > L["n"] - ED.fr(L["E"]["end_fade"]) else []) + [["swing3", c, n_, c in STAND] for c, n_ in SW.items() if c - n_ // 2 < f1 and c + n_ // 2 > f0], sort_keys=True, default=str).encode()).hexdigest()[:16]
 def count(f): return int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f], capture_output=True, text=True).stdout.strip().split(",")[0] or 0)
 def main():
     for v in ED.overlays(L["E"]):

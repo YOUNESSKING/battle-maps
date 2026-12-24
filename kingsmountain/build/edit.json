@@ -2,6 +2,7 @@
  "_": "THE EDIT of the film (format: tools/README_km.md). Times are film seconds, or a paragraph id with an offset ('q-1', 'h-5.end +0.1'). A piece runs from its 'from' to the next piece's 'from'.",
  "tail": 16,
  "tail_zoom": 0.04,
+ "end_fade": 1.5,
  "pieces": [
   {"id": "open", "kind": "clip", "with": "v9_opening", "from": 0, "src": [{"path": "build/v9/opening.mp4", "start": 0}], "_": "the V9 opening (tools/assemble_v9_km.sh): orbit, dive, home view, swing, kit desk shot, dive 2; film frames 0-557"},
   {"id": "d0", "without": "v9_opening", "kind": "desk", "paras": ["k-1", "k-7"], "pre": 1.0, "from": 0, "src": ["desk/renders_p/d0.mp4", {"path": "desk/renders/d0.mp4", "fallback": true}]},
