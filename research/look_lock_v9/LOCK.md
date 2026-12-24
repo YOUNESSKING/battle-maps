@@ -11,14 +11,14 @@ Everything below was built in `kingsmountain_test/` (notes of the whole road V1-
 | film time | what is on screen | made with |
 |---|---|---|
 | 0.00-5.50 s | the title from space: the kit's Orbit shot. 1780 lands 1.02 s, THE CAROLINAS 2.28 s, THE AMERICAN SOUTH 5.24 s, each on its spoken word | kit render (2) |
-| 5.50-7.20 s | THE DIVE: the camera drops on the ring over the Carolinas, goes through our cloud, comes out above OUR map on the desk and settles | `opening_v9.py pictures` (dive1) |
-| 7.20-9.47 s | home view: our painted sheet on the kit's 3D desk, unit boxes set down, the card AMERICANS WHO WOULD FIGHT FOR THE KING on "Americans" (8.04 s) | our composition on the desk plate (3) |
-| 9.47-10.50 s | ONE camera move to the kit's desk shot | `opening_v9.py pictures` (move) |
-| 10.50-17.00 s | the kit's real 3D desk with our sheet: date card 7 OCTOBER 1780, pin and thread land on "Kings Mountain" 15.80 s, raised name down 16.1 s | kit render (2) |
+| 5.50-7.20 s | THE DIVE: the title rests 0.45 s, then the camera drops on the ring over the Carolinas (from 5.70 s), goes through our cloud, comes out above OUR map on the desk and settles | `opening_v9.py pictures` (dive1) |
+| 7.20-10.33 s | home view: our painted sheet on the kit's 3D desk, the year slip from 7.35 s, unit boxes set down, the card AMERICANS WHO WOULD FIGHT FOR THE KING on "Americans" (8.04 s) | our composition on the desk plate (3) |
+| 10.33-10.80 s | ONE fast camera swing to the kit's desk shot (its frame 9), a soft whoosh on it | `opening_v9.py pictures` (move) |
+| 10.80-17.00 s | the kit's real 3D desk with our sheet: date card 7 OCTOBER 1780, pin and thread land on "Kings Mountain" 15.80 s, raised name down 16.1 s | kit render (2) |
 | 17.00-19.30 s | push-in on the pin, our cloud, out above the ridge: the dive into the battle | `opening_v9.py pictures` (dive2) + the battle film's own dive after its white frames |
 | 19.30-77.30 s | the battle: the Style W borrow look (STYLE_LOCK 2g) with the 2h unit boxes, banners on poles, the new look's date card / time card / side key | the battle scenes, graded (6) |
-| 77.30-77.97 s | the rise back through the cloud | the battle film's dive reversed, without its white frames |
-| 77.63 s-end | the desk again: counters, the diary reading with the passage marked, the prisoners' column, the next place named, the chapter card | our composition on the desk plate (3) |
+| 77.30-78.17 s | the rise back through the cloud onto the desk | the battle film's dive reversed up to its cloud, then `opening_v9.py pictures` (rise) |
+| 78.17 s-end | the desk again: counters, the diary reading with the passage marked, the prisoners' column, the next place named, the chapter card | our composition on the desk plate (3) |
 
 ## 2. The kit shots (First Light kit; each film session downloads the kit and renders its own; nothing of the kit is in this repo)
 
@@ -39,11 +39,11 @@ Blender 4.4.1 official build (check its sha256 against download.blender.org). Ki
 
 `python3 tools/first_light/opening_v9/opening_v9.py pictures SPEC.json` (reference spec: `kingsmountain.json`).
 
-- **dive1 (5.50-7.20 s, 51 frames)**. The orbit shot keeps playing; zoom = 12^(u^1.8) about the ring (0.507, 0.795 of the frame), u running 0..1 over 25.5 frames: 1.9x at 5.9 s, 12x at 6.35 s. Cloud in from frame 180, only once space has left the picture. Globe swapped for our map under the thickest cloud (frames 189-192). The map falls from 1.9x to rest over 25.5 frames: first the bare plate still, from frames 199-203 the composition's own frames at their own film time.
+- **dive1 (5.50-7.20 s, 51 frames)**. The orbit shot keeps playing; from frame 171 (5.70 s) zoom = 12^(u^1.8) about the ring (0.507, 0.795 of the frame), u running 0..1 over 20 frames. Cloud in from frame 182, only once space has left the picture. Globe swapped for our map under the thickest cloud (frames 190-193). The map falls from 1.9x to rest over 24 frames: first the bare plate still, from frames 196-200 the composition's own frames at their own film time. In the plate build the composition draws no title slips of its own in this stretch (an old slip flickered at 6.7 s in the first draft) and its year slip comes in at 7.35 s, after the fall.
 - **The cloud** is the cloud of our v6 dive: the film's own rendered cloud dive (V9: V1 film frames 294-344), keyed by the blue channel (cloud is grey-white, ground is green), mirrored, the source film's date plate painted out. **Its white inside is never shown** (V1 frames 306-323 are flat near-white): the block uses the frames coming in (294-305) and thinning out (325-344) and crosses between them in 3 frames.
-- **move (9.47-10.50 s, 31 frames)**. One camera move from our whole-sheet view to the desk shot's first frame, computed on the paper: sheet -> plate (corners file), sheet -> our frame (feature matching; expect about 1000 agreeing matches), sheet -> kit frame 0 (`--dump-uv`). Four sheet points travel smoothly from one view to the other; the plate still carries the move, our frame rides on it and fades in the first half, the kit frame comes up in the second half and is exact on the last frame.
-- **dive2 (17.00-18.47 s, 44 frames)**. The desk shot's last frame pushed in on the pin (1 + 3u^2 about 0.505, 0.39), cloud in from frame 525. The assembly dissolves its last 4 frames (18.33-18.47 s) into the battle film's dive from the first frame after its white inside (V1 frame 325); the battle map is reached at 19.30 s.
-- **The rise (77.30-77.97 s)**: the same dive reversed at 1.95x, again without the white frames (351-325, then 305-294), dissolving into the desk composition.
+- **move (10.33-10.80 s, 15 frames): a fast camera swing.** The two desk views have almost the same scale and differ in tilt, light and what lies on the desk, so any blend of them shows ghost cards (first draft; the critic rejected it) and a purely geometric move has nothing to travel. The block therefore swings the camera: the sheet still travels exactly from our view to the kit view (sheet -> plate from the corners file, sheet -> our frame by feature matching with about 1000 agreeing matches, sheet -> kit frame from `--dump-uv --dump-frames 9`), the picture leaves sideways with real motion blur (up to about 250 px a frame), the plate is graded toward the kit frame's light as it goes, and the two pictures are exchanged on the two fastest frames. First frame = our frame, last frame = the kit desk shot's frame 9, both exact; the desk shot then plays from its frame 10, so its frame k is film frame 315 + k and the pin still lands 15.80 s. `"style": "blend"` in the spec builds the earlier mixed version.
+- **dive2 (17.00-18.47 s, 44 frames)**. The desk shot's last frame pushed in on the pin (1 + 3u^2 about 0.505, 0.39), cloud in from frame 525. The assembly dissolves its last 4 frames (18.33-18.47 s) into the battle film's dive from the first frame after its white inside (V1 frame 325). The battle film's dive ends on a soft, empty map: the battle scene comes in over an 8-frame dissolve (19.30-19.57 s), never in one frame, and the battle's date card is up from 18.45 s.
+- **The rise (77.30-78.17 s)**: the battle film's dive reversed up to its cloud (V1 frames 351-325 in 11 frames), a 3-frame dissolve into the block's rise piece (film frames 2327-2344: our cloud thinning away over the composition's own pull-back from the place), then the composition. Never a dissolve between the battle map and the desk map themselves.
 - Do not judge a geometric match by eye on a side-by-side sheet: use a checkerboard mix, or two independent methods that agree.
 
 ## 5. Sound of the opening (the film is never voice and music only there)
@@ -53,29 +53,32 @@ Blender 4.4.1 official build (check its sha256 against download.blender.org). Ki
 | film time | kind | Epidemic Sound title | peak | on screen |
 |---|---|---|---|---|
 | 0.0-7.2 s | bed | Ambience, Scifi, Space, Dark, Airy Tone, Drone | -27 | low bed under the globe, fading out through the dive |
-| 1.02 s | hit | Designed, Boom, Cinematic Hit, Low Boom | -11 | 1780 lands |
-| 2.28 s | hit | Designed, Boom, Cinematic, Deep, Boom, Impact | -15 | THE CAROLINAS lands |
-| 5.24 s | hit | Designed, Boom, Cinematic, Deep, Boom, Impact | -14 | THE AMERICAN SOUTH lands |
+| 1.02 s | hit | Designed, Boom, Cinematic Hit, Low Boom (tail cut 1.6 s after the peak) | -12 | 1780 lands |
+| 2.28 s | hit | Designed, Boom, Cinematic, Deep, Boom, Impact (tail cut 0.9 s after the peak) | -17 | THE CAROLINAS lands |
+| 5.24 s | hit | Designed, Boom, Cinematic, Deep, Boom, Impact (tail cut 0.9 s after the peak) | -17 | THE AMERICAN SOUTH lands |
 | peak 6.30 s | rise | Designed, Riser, Transition, Whoosh, Fast, Short 02 | -15 | rise into the dive |
 | peak 6.45 s | wind | Swooshes, Whoosh, Wind Pass By 18 | -13 | wind through the cloud, dive 1 |
 | 6.95 s | landing | Cloth, Impact, Coat, Childs, Land On Floor 01 | -15 | soft landing on our map |
+| peak 10.57 s | whoosh | Swooshes, Whoosh, Wind Pass By 18 (0.5 s after its peak, then cut) | -19 | the camera swings to the desk shot |
 | peak 18.30 s | wind | Swooshes, Whoosh, Wind, Crisp, Cinematic 03 | -13 | wind through the cloud, dive 2 |
 | 19.30 s | landing | Cloth, Impact, Coat, Childs, Land On Floor 01 | -12 | soft landing on the battle map |
 
-Also: the card's paper sound on 8.04 s and the pin's tap on 15.80 s (the test's free mix); the battle's locked mix (19.3-77.3 s) is untouched. Film loudness -14 LUFS, true peak under -1.5 dBTP. The levels were set by measurement; a session that can listen should confirm the balance.
+Also: the card's paper sound on 8.04 s and the pin's tap on 15.80 s (the test's free mix); the battle's locked mix (19.3-77.3 s) is untouched. The hits' tails are cut short so they do not lie on the next words; in the speech band (300-4000 Hz) the effects stay at least 6 dB under the voice on every word (the gate measures it). Film loudness -14 LUFS, true peak under -1.5 dBTP. The levels were set by measurement; a session that can listen should confirm the balance.
 
 ## 6. Joins, the grade, the furniture
 
-- Every join between a kit shot and our own shot is a MOVE: the dive (5.5 s), the camera move (9.47 s), the dive into the battle (17.0 s), the rise (77.3 s). No bloom, no fade to white, no dissolve between two framings. Each join is shown as a group of frames on the proof sheet.
-- Pieces that are continuous pictures are cut frame to frame (V9: 165 + 51 + 68 + 31 frames = 315 = 10.5 s). Before any `xfade`, every piece must be at least offset + duration long: a short piece silently slides every later join.
+- Every join between a kit shot and our own shot is a MOVE: the dive (5.5 s), the camera swing (10.33 s), the dive into the battle (17.0 s), the rise (77.3 s). No bloom, no fade to white, no dissolve between two framings. Each join is shown as a group of frames on the proof sheet.
+- Pieces that are continuous pictures are cut frame to frame (V9: orbit 165 + dive 51 + composition 94 + swing 15 frames = 325, then the desk shot from its frame 10). Before any `xfade`, every piece must be at least offset + duration long: a short piece silently slides every later join.
 - A push-in made with ffmpeg must compute its crop from `t` (a crop after an `eval=frame` scale stays top-left).
 - **Grade**: the battle and the rise are graded toward the lamp-lit desk: `colorbalance=rs=0.05:gs=0.02:bs=-0.06:rm=0.06:gm=0.02:bm=-0.07:rh=0.03:bh=-0.05,eq=brightness=0.035:contrast=0.97:saturation=1.06`. The plate parts are not graded.
-- **Battle furniture**: flat twins of the kit's date card, time card and side key in the kit's fonts (`kingsmountain_test/tools/make_furn_v8_km.py`), so the same cards are on the desk and over the battle.
+- **Battle furniture**: flat twins of the kit's date card, time card and side key in the kit's fonts (`kingsmountain_test/tools/make_furn_v8_km.py`), so the same cards are on the desk and over the battle. The key shows a side only once it is named: the Patriot line alone from "Patriot militia" (23.93 s), both lines from "Loyalists" (35.79 s).
+- **Unit boxes in the battle** keep the 2h size through every scene. Set the size with CSS `zoom` on `.unit .blk`, never with `scale`: GSAP takes over the element's own `scale` as soon as it animates a box (a pulse, a hit), which dropped the boxes back to the kit's size for the rest of a scene and made them jump at the next one (`kingsmountain_test/tools/apply_units_km.py`).
+- **Edit an assembly script only when it is not running**: bash reads a script as it goes, and an edit during a 10-minute encode broke the steps after it.
 - Assembly of the reference: `kingsmountain_test/tools/assemble_v9_km.sh`; sound: `tools/mix_v9_km.py`.
 
 ## 7. On the word
 
-Titles, cards, pins and counters land inside their own spoken words, never before the first of them (`kingsmountain_test/tools/land_check.py` makes the sheet; the gate checks the opening cues in numbers). A card naming a thing lands on the first word of that thing, not at the start of the sentence.
+Titles, cards, pins and counters land inside their own spoken words, never before the first of them (`kingsmountain_test/tools/land_check.py` makes the sheet; the gate checks the opening cues in numbers). A card naming a thing lands on the first word of that thing, not at the start of the sentence. A fade must START on the word (one frame before it at most), not end on it: a card whose fade ended on the word was readable 2-5 frames early. A pin or name must be in the frame when it lands (the camera arrives first). The kit's title words are the one exception by design: they begin to stand up before their word and STOP on it. A card beside a reading must agree with the passage shown (V9: THIRTY OR MORE CONDEMNED beside Allaire's "condemned thirty").
 
 ## 8. What V8 got wrong (the gate fails each of these)
 
@@ -85,11 +88,26 @@ Titles, cards, pins and counters land inside their own spoken words, never befor
 4. Half a second of flat near-white inside the cloud of the dive into the battle, and three such frames in the rise (B3).
 5. No wind on the dive (A4).
 6. A place name ("Charlotte") cut by the frame edge on the desk shot (D3).
-7. The first card landed 38 frames before its own words (C2). (My V8 note "the 65 MINUTES card lands 5 frames early" was wrong: it lands inside "sixty-five"; the check sheet had compared it with the next word.)
+7. The first card landed 38 frames before its own words (C2).
+
+And what the two critics found on the first V9 draft, all put right in V9: a one-frame pop from the dive into the battle (gate F1); ghost cards in a blended desk join and a double-exposed rise; an old slip flickering under the dive; cards readable 2-5 frames before their words (G1); the end pin landing off screen; unit boxes dropping to the kit size after a pulse and jumping at the next scene; Campbell's quote card 8 frames early; the key naming the Loyalists before the narrator; a card and a reading that disagreed; effect tails lying on the next words (A11); map lettering ghosting through the chapter card. (My V8 note "the 65 MINUTES card lands 5 frames early" was wrong: it lands inside "sixty-five".) The critics' reports are in this folder (`critic_*.md`).
 
 ## 9. The gate
 
-`python3 tools/check_v9_lock.py FILM.mp4` on the finished film; `python3 tools/check_v9_lock.py v9_lock_manifest.json --plan` before assembly. The manifest is written by `opening_v9.py manifest SPEC.json`. Run on V8 (described in `kingsmountain_test/v8_lock_manifest.json`) it reports the seven flaws above; on V9 it prints `V9 LOCK OK`. The Style W battle keeps its own check (`check_look_lock.py`, STYLE_LOCK 2g).
+`python3 tools/check_v9_lock.py FILM.mp4` on the finished film; `python3 tools/check_v9_lock.py v9_lock_manifest.json --plan` before assembly. The manifest is written by `opening_v9.py manifest SPEC.json`. It needs `tesseract` (`apt-get install -y tesseract-ocr`) for the label check and fails, with that instruction, when it is missing.
+
+| group | what it checks |
+|---|---|
+| A | sound on the opening: the cue kinds (bed, a hit per title landing, rise, wind in each dive, landing after each), no synthesized source, energy in the stem at every cue, the stem really in the film's audio, and (A11) effects at least 6 dB under the voice on every word, speech band |
+| B | globe to map is the dive block; every join is declared as a move; no near-white frame in the opening or in any join |
+| C | every opening cue lands inside its spoken words; the picture changes there |
+| D | no printed name cut by the frame edge on the desk shot's first and last frame |
+| E | loudness -14 LUFS +/- 1 |
+| F | no one-frame pop in or just after a join |
+| G | a card with a box in the manifest is not visible before its words |
+| H | every label in the manifest reads back by OCR exactly as written |
+
+Not measured, and why: a ghost or double exposure inside a join. The best linear mix of the frames before and after fitted a ghosted join no better than a clean dive, so it would prove nothing; it is left to rule B and to the join frames on the proof sheet. Run on V8 (`kingsmountain_test/v8_lock_manifest.json`) the gate reports eight failures; on V9 it prints `V9 LOCK OK`. The Style W battle keeps its own check (`check_look_lock.py`, STYLE_LOCK 2g).
 
 ## 10. Known limits of the reference (say so in a new film's notes if they remain)
 
