@@ -114,3 +114,4 @@ overrule any of them.
     (`tools/flagfix/` at the repo root; two "before" stills, m2b and m3c, could not be made, the scenes are too heavy for a single still).
     NOT identical to v2: the voice A conversion is a new run (same words and timing, not the same samples; true peak -1.2 dBTP, v2 -2.5),
     and the scenes were rendered locally (hyperframes 0.10.65, chrome 159) instead of partly on RunPod.
+28. **Thumbnails remade in the film's look (owner 2026-12-24: "I don't like the thumbnails, remake them, use the film's look ... run it through the critics").** "The 3 one" was read as all three variants. C = MAIN (both critics' pick), A + B = Test & Compare. Same word HE CORNERED LEE. No AI images. Four critic rounds: C 7.8 / 7.9 in the last scored round (target 8.5 not reached); small fixes after it not re-scored. `youtube/THUMB_FILM_NOTES.md`.

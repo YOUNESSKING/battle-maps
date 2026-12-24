@@ -73,3 +73,4 @@ Gofile (uploaded 2026-12-06): https://gofile.io/d/Qy8Hb5Aj (1080p master custer.
 
 v2 (stakes opening, 2026-12-06): https://gofile.io/d/C5vDm3bd (custer-v2.mp4 1080p md5 3c1d2c1c786e36bcb835dd665c28b6fa, 720p, PDF guide, thumbnails A/B). Critic B v2 opening: stakes PASS, 8 / 8.5, SHIP (`critics/v2_opening_criticB.md`).
 Fresh Gofile 2026-12-22: https://gofile.io/d/3Of57RBz
+Delivery 2026-12-24: `custer-v2-flagfix` (1080p md5 9e577a1f73da23efe6779ad8fbfbd8f2, 720p md5 8be2701928d3c71ce8c79a3814ca1aab) + film-look thumbnails + corrected guide, in one new folder (link sent to the owner, not kept here). The older folders listed above hold the OLD master with the wrong Confederate flag: do not publish their videos.
