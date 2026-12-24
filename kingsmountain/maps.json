@@ -1,0 +1,11 @@
+{
+ "_": "The windows of this film's maps, read by tools/film_maps/make_maps.py (the same numbers as tools/bake_km.sh). kmwide and km14 are the dive art baked by the test film and committed in marion/assets: their woods cannot be baked again (the river service of that day is gone), so the committed files ARE the maps; the chain only makes their masks and projection.",
+ "maps": {
+  "kmwide": {"kind": "desk", "lat": 35.27, "lon": -81.62, "zoom": 11, "border": true, "hu4": ["0304", "0306", "0601", "0303", "0302", "0301", "0307", "0313", "0315", "0602", "0513", "0505", "0208", "0305"], "art": {"": "marion/assets/kmwide_m.jpg", "_close": "marion/assets/kmwide_m_close.jpg"}},
+  "km14": {"kind": "dive", "lat": 35.1415, "lon": -81.3818, "zoom": 14, "hu4": ["0305"], "art": {"": "marion/assets/km14_m.jpg", "_close": "marion/assets/km14_m2.jpg"}},
+  "kmridge": {"kind": "battle", "lat": 35.1415, "lon": -81.3818, "zoom": 16, "survey_dem": true, "hu4": ["0305"]},
+  "carolinas": {"kind": "desk", "lat": 35.25, "lon": -80.75, "zoom": 9, "border": true, "smooth": 2.2, "hu4": ["0304", "0306", "0601", "0303", "0302", "0301", "0307", "0313", "0315", "0602", "0513", "0505", "0208", "0305"]},
+  "east": {"kind": "desk", "lat": 38.3, "lon": -81.3, "zoom": 7, "smooth": 1.4, "natural_earth": true, "hu4": ["0208", "0301", "0304", "0305"]}
+ },
+ "sheets": ["kmwide", "carolinas", "east"]
+}

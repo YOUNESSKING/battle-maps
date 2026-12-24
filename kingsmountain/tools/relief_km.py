@@ -57,7 +57,7 @@ sys.path.insert(0, f"{LB}/kit"); sys.path.insert(0, f"{LB}/kit/data")
 from proj import ll2px  # noqa
 from places import CREST  # noqa
 B, R_ = MH.Blob, MH.Ridge
-if m == "km14":                                          # modern open-pit mines NW of the battlefield + the mined Henry Knob: ground rebuilt from its surroundings
+if m == "km14" and A_ == m:                               # modern open-pit mines NW of the battlefield + the mined Henry Knob: ground rebuilt from its surroundings
     from scipy.interpolate import griddata
     for x0, y0, x1, y1 in [(655, 425, 945, 610), (425, 590, 610, 715), (2635, 905, 2755, 1040)]:
         cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
@@ -65,26 +65,32 @@ if m == "km14":                                          # modern open-pit mines
         d0 = cv2.GaussianBlur(dem, (0, 0), 6); ys, xs = np.nonzero(ring); ys, xs = ys[::40], xs[::40]
         fill = griddata((xs, ys), d0[ys, xs], (X[ins], Y[ins]), method="linear", fill_value=float(d0[ys, xs].mean())); a = np.clip((1.18 - r2[ins]) / 0.15, 0, 1)
         dem[ins] = dem[ins] * (1 - a) + fill.astype(np.float32) * a
+A_ = os.environ.get("RELIEF_AS", m)                      # NEW FILM: the painter settings of the Kings Mountain map of the same scale (kmridge, km14, kmwide, carolinas, east); see tools/film_maps/README.md
 CP = [tuple(map(float, ll2px(m, la, lo))) for la, lo in CREST]; CP = CP[::2] if len(CP) % 2 else CP
+if A_ != m or os.environ.get("RELIEF_CREST") == "0":    # another film's crest line: 7 evenly spaced points, as the widths below expect; no crest = no named ridge
+    if CREST:
+        _p = np.array([ll2px(m, la, lo) for la, lo in CREST], float); _d = np.r_[0, np.cumsum(np.hypot(*np.diff(_p, axis=0).T))]
+        CP = [(float(np.interp(t, _d, _p[:, 0])), float(np.interp(t, _d, _p[:, 1]))) for t in np.linspace(0, _d[-1], 7)]
+    else: CP = [(400.0 + 340 * i, 810.0) for i in range(7)]
 REG = np.ones((H, W), np.float32)
-if m == "kmridge":                                       # 1.95 m / map px
+if A_ == "kmridge":                                      # 1.95 m / map px
     rel = rel_height(dem, 130, 5.0)
     hn = 1 - np.exp(-np.maximum(rel - 3, 0) / 26.0)
     BG = (hn, [CP[0], CP[3], (700, 300), (2300, 1200)], 60.0, 0.95)
     GROUPS = [(lambda: [R_(CP, 56, widths=[84, 90, 84, 78, 72, 68, 58], heights=[0.95, 1.1, 1.0, 0.95, 0.9, 0.85, 0.7], irregular=0.16)], 71,
                dict(crest=0.3, lit=1.15, gain=0.72))]
     SLOPE = (4.0, 1.954, 0.40, 0.22)
-elif m == "km14":                                        # 7.81 m / map px
+elif A_ == "km14":                                       # 7.81 m / map px
     rel = rel_height(dem, 90, 3.0)
     hn = 0.75 * (1 - np.exp(-np.maximum(rel - 4, 0) / 32.0)) + 0.25 * np.clip(rel / 120.0, 0, 1)
     BG = (hn, [CP[3], (700, 1200), (2200, 400), (600, 300)], 30.0, 0.8)
     GROUPS = [(lambda: [R_(CP, 17, widths=[22, 23, 22, 21, 20, 18, 16], heights=[1.0, 1.15, 1.05, 1.0, 0.95, 0.9, 0.75], irregular=0.14)], 72,
                dict(crest=0.3, lit=1.25, gain=1.0))]
     SLOPE = (2.0, 7.81, 0.30, 0.18)
-elif m in ("carolinas", "east"):                         # FULL FILM: 250 m / 979 m per map px. The Appalachian wall = one DEM shape painted as mountains; the Piedmont keeps its soft swells
+elif A_ in ("carolinas", "east"):                         # FULL FILM: 250 m / 979 m per map px. The Appalachian wall = one DEM shape painted as mountains; the Piedmont keeps its soft swells
     # (floor radius px, smoothing px, soft ground: dead band m, saturating m, linear m | mountains: from m, full at m, painter radius px | slope m/px, full-shade slope, strength)
     fr, sm_, dead, sat, lin, MT0, MT1, MRSZ, mpp_, s1_, sk_ = dict(
-        carolinas=(40, 1.2, 5, 60.0, 1000.0, 170, 950, 30.0, 249.7, 0.22, 0.22), east=(26, 1.0, 14, 110.0, 1000.0, 170, 850, 26.0, 960.0, 0.09, 0.20))[m]
+        carolinas=(40, 1.2, 5, 60.0, 1000.0, 170, 950, 30.0, 249.7, 0.22, 0.22), east=(26, 1.0, 14, 110.0, 1000.0, 170, 850, 26.0, 960.0, 0.09, 0.20))[A_]
     dem = np.maximum(dem, 0); rel = rel_height(dem, fr, sm_)
     r = np.maximum(rel - dead, 0); hn = 0.62 * (1 - np.exp(-r / sat)) + 0.38 * np.clip(r / lin, 0, 1)
     A5 = [(400, 300), (1440, 810), (2400, 1300), (2500, 300), (300, 1400)]
@@ -100,6 +106,7 @@ else:                                                    # 62.4 m / map px
     GROUPS = []
     SLOPE = (2.0, 62.41, 0.25, 0.15)
 KW = dict(clean=False, rough=0.3, blur=0.7, warm=0.9, crest=0.25, lit=1.12, hi_desat=0.45, mass=1.0, weight=0.6, rim=0.6, shadow=0.8)  # = hills_hc.py
+if os.environ.get("RELIEF_CREST") == "0" and A_ in ("kmridge", "km14"): GROUPS = []
 GAIN = float(os.environ.get("RELIEF_GAIN", 1.0))
 
 FLAT = np.array([108, 112, 61], np.float32)            # the Style W turf
@@ -134,8 +141,8 @@ for k in SRC:                                          # back up the pre-relief 
     if not os.path.exists(SRC[k]): os.makedirs(os.path.dirname(SRC[k]), exist_ok=True); shutil.copy2(f"{LB}/assets/{m}_m{k}.jpg", SRC[k])
 MA = f"{LB}/../marion/assets"
 DST = {"": [f"{LB}/assets/{m}_m.jpg"], "_close": [f"{LB}/assets/{m}_m_close.jpg"]}
-if m == "carolinas": DST[""].append(f"{MA}/carolinas_m.jpg"); DST["_close"].append(f"{MA}/carolinas_m_close.jpg")
-if m in ("kmwide", "km14"): DST[""].append(f"{MA}/{m}_m.jpg"); DST["_close"].append(f"{MA}/km14_m2.jpg" if m == "km14" else f"{MA}/kmwide_m_close.jpg")
+if m == "carolinas" and A_ == m: DST[""].append(f"{MA}/carolinas_m.jpg"); DST["_close"].append(f"{MA}/carolinas_m_close.jpg")
+if m in ("kmwide", "km14") and A_ == m: DST[""].append(f"{MA}/{m}_m.jpg"); DST["_close"].append(f"{MA}/km14_m2.jpg" if m == "km14" else f"{MA}/kmwide_m_close.jpg")
 DST = {k: [d for d in v if not (d.startswith(MA) and os.path.exists(d))] for k, v in DST.items()}   # FULL FILM: the committed dive art is never overwritten
 if PREVIEW: DST = {k: [f"{LB}/build/relief_preview_{m}{k}.jpg"] for k in DST}
 for k, src in SRC.items():

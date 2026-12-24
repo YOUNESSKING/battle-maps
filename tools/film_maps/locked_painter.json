@@ -1,0 +1,23 @@
+{
+ "_": "sha256 of the locked map painter, film folder names taken out (tools/check_map_lock.py --lock-painter; only with the owner's approval)",
+ "code": {
+  "kit/make_w.py": "59dceb114f7ab4687a950827c1d1400c0ce5aeabc3b236ac7dc75afe878bf5e1",
+  "kit/make_m.py": "b3dcf2738d7acaad209f8fc20860dc20609d185c271cf1c3c093f986bc7e1f36",
+  "kit/water.py": "23ec2474df4e84ec952d6bfb01361480b6e715684fe9e203ee2e5685daf544f2",
+  "kit/swamp.py": "7d678bb258ba07309a3a117e90ec6b300826fd99ea5de7d9637e496c12d014cd",
+  "kit/proj.py": "f34938790fb584df2c0a9a37fd6dacff195f0bc5a4784ded16ee8ade5327be9f",
+  "kit/lib/make_texture.py": "c76f657224d20a4ff52985144de8c271619973eaffd7c0f30a00480766ffdaca",
+  "tools/bake.py": "15dec1be5c8e27b0a7ec3e7fb61216285964dc4dd0380bab6c4d38e3064f6887",
+  "tools/bake_hd.py": "f88886376da3c71fd7ea984025d1681b0343ab71bcf971b146fe16dea1971c56",
+  "tools/make_land.py": "9f1852d27127d5fc588618efe13614b15bbc51e974c34bb02eafeafa0eab12cb",
+  "tools/fetch_3dep_km.py": "d8dd1d4ff91293382fca2a9d44139e741d6700fc8bd9467fbecb6e87689161fc",
+  "tools/draw_border_km.py": "0284fee4a763429e3dd1bf050691ccfa63925c636fe586252f94269abdc6b5bb",
+  "tools/relief_km.py": "10eb44e33cebc769244a8f6d8ef3e8fe80e9f2008428a4f78a0e66d00ccdc6c3",
+  "desk/make_sheet.py": "3d4fd21d03a6c37cd42843cc7fbce1babc494db8c562325a38f7e64a227b58a0",
+  "desk/sheet2j.py": "c7a0785fb77bf568edf820044ee3d28d052967763286bb02b42cf3cb23a15c61",
+  "kit/lib/towns/label.py": "947c970bc1aa76c702106d302282c81925a44eff77e983e220808a8c4a890325",
+  "kit/lib/towns/make_town.py": "c7fc27b4c39acab22c6568b0f74a4640ae27311ef4c522044a3fa1e25007bb37",
+  "research/style_tests/roads_towns/hills/make_hill.py": "c45101a24930050172df90163a5ab411368e4546ee9fd9a914015d693ca85256",
+  "research/style_tests/roads_towns/towns/make_town.py": "c7fc27b4c39acab22c6568b0f74a4640ae27311ef4c522044a3fa1e25007bb37"
+ }
+}

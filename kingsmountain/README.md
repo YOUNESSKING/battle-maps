@@ -20,6 +20,7 @@ Brief: `research/START_BATTLE_30_KINGS_MOUNTAIN.md`. Every decision taken on the
 
 ## Build order
 
+0. Maps (not in git): `bash kingsmountain/tools/clone_pipeline.sh`, then `python3 tools/film_maps/make_maps.py kingsmountain` from the repo root (about 25 min); `python3 tools/check_map_lock.py kingsmountain` must print `MAP LOCK OK` (STYLE_LOCK 2k).
 1. `tools/narrate.py` (Kokoro), then voice A with `tts/convert_voice.py`; word times with `tools/doc_kit/word_times.py`.
 2. Battle scenes: `kit/build_scene.py --borrow`, `tools/apply_units_km.py`, `check_look_lock.py`, render with the pinned hyperframes 0.10.4.
 3. Desk scenes: `PLATES=1 bash tools/desk_rq_km.sh <scene>` (plates from the 3D desk; see `desk/README.md`). Drawn desk = fallback.

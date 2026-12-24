@@ -1,0 +1,673 @@
+{
+ "_": "Written by: python3 tools/check_map_lock.py kingsmountain --record (never by hand). The bake record of every map: STYLE_LOCK 2k.",
+ "film": "kingsmountain",
+ "recorded": "2026-12-24T23:01Z",
+ "python_packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "cv2": "5.1.0",
+  "PIL": "13.0.0",
+  "skimage": "0.26.0"
+ },
+ "inputs": {
+  "maps.json": {
+   "sha256": "6ccaed4b6cc561152acf73a98707d5f2f55e6f4ba81d9ab33030da269b10c6d9",
+   "bytes": 1381
+  },
+  "kit/data/places.py": {
+   "sha256": "8ceecfbee1aab31b56721a2d7d0ff1a2ad45cf891eb3f6732f86dfc5404efe90",
+   "bytes": 16049
+  },
+  "research/GEO.json": {
+   "sha256": "6d2c1dcffe99f1a137a025cb1819812bc96f555c40141aca1879876bbce4ac8b",
+   "bytes": 153479
+  },
+  "kit/data/rivers_kmwide.json": {
+   "sha256": "5b7d3b2b64535c51f160b8c0f3eb22981a8623c3f9baa7882ebcbbcf74a44832",
+   "bytes": 534002
+  },
+  "kit/data/rivers_km14.json": {
+   "sha256": "c997444d5bbe701ca56212f7903ba97711a665396e8cdf2cf4e5e2b7a58aa347",
+   "bytes": 64178
+  },
+  "kit/data/rivers_kmridge.json": {
+   "sha256": "e1e518af21c871bf85896b224cf841a3626e8baa4013c05e78bf48adcd743e46",
+   "bytes": 9303
+  },
+  "kit/data/rivers_carolinas.json": {
+   "sha256": "88c9b2df9c74993fe7270eb1dab111db24ed3b764d2fdd4c71333da33cfe0a0f",
+   "bytes": 1019315
+  },
+  "kit/data/rivers_east.json": {
+   "sha256": "39bb4adb13bcffd6492ec68faf23d08dbbefd760a687c1cfa236b9739215af61",
+   "bytes": 456132
+  },
+  "desk/places_kmwide.json": {
+   "sha256": "2a87d621c187c79bd83b23fd489c412c60ab78b123be2da2fb0f57ee013116d2",
+   "bytes": 2497
+  },
+  "desk/places_carolinas.json": {
+   "sha256": "5e3ca688256004b8dc39c62f136b0908ba277dd0677c352128fb9e8af41a348e",
+   "bytes": 8771
+  },
+  "desk/places_east.json": {
+   "sha256": "e9b2d63b151d4cae5a14cbdcf13b3d2a72fee1b9d713c002357c648c98a36cc6",
+   "bytes": 2934
+  },
+  "desk/towns_2j/bethabara.png": {
+   "sha256": "94121994dcf97485f3063ea94e701643ed1a6ff5bdbcd52f9f9c87c106d13c67",
+   "bytes": 119692
+  },
+  "desk/towns_2j/biggerstaffs.png": {
+   "sha256": "d570efb8583de37bbc5e9e96045db55245cd4f13b219dadf4b0ced70d344ff17",
+   "bytes": 61243
+  },
+  "desk/towns_2j/camden.png": {
+   "sha256": "c76a533216d878d451f9b62907520072c6e2c10b480a74c6474fbcf8936ba340",
+   "bytes": 239535
+  },
+  "desk/towns_2j/charleston.png": {
+   "sha256": "a2aa8de2d37cdab33e52a9c2dd4403b69fefa452ff9d45fa6557ca922ffff361",
+   "bytes": 486177
+  },
+  "desk/towns_2j/charlotte.png": {
+   "sha256": "b349f8d426f2f00111fc4f4da55a4fcf6139fe4733e4709ad81ee9906689153c",
+   "bytes": 237983
+  },
+  "desk/towns_2j/cowpens.png": {
+   "sha256": "caaa914e7c3ebcc3777bd628342a50d0673b8be85181c773da15466a2dbd8cd9",
+   "bytes": 42666
+  },
+  "desk/towns_2j/gilbert_town.png": {
+   "sha256": "6ed1730c1184b04878a84781bbe505a5be0e6ad06d1c946769dd67b6639f06fb",
+   "bytes": 60600
+  },
+  "desk/towns_2j/guilford_courthouse.png": {
+   "sha256": "5f780b95ecc38d6ca1d311738af679f53d4484cafec614fd2779e19ac91722ba",
+   "bytes": 88135
+  },
+  "desk/towns_2j/hillsborough.png": {
+   "sha256": "79c568e02c589ee6f1b21c8076d8256be34e12ed475ad880fbe7243bfa9c9f8c",
+   "bytes": 305063
+  },
+  "desk/towns_2j/jonesborough.png": {
+   "sha256": "adf9e09d952439661f3c2141d7b058956f0b62768463e2576480d3a757dd9e93",
+   "bytes": 99052
+  },
+  "desk/towns_2j/new_york.png": {
+   "sha256": "ab64e79c1b782420f53fcdb10baf5333a7d3434dddbd184a194d50ca79b57e3a",
+   "bytes": 513778
+  },
+  "desk/towns_2j/ninety_six.png": {
+   "sha256": "4010d21283319f6a2b37dd1be4eb4c769306dc3a3c9c67a828e7d3b9a1b32212",
+   "bytes": 178304
+  },
+  "desk/towns_2j/philadelphia.png": {
+   "sha256": "7f1bd0185536a0411f17dd80edb125ac58e9d66d3c623e531f620f52cc3f47d3",
+   "bytes": 494718
+  },
+  "desk/towns_2j/quaker_meadows.png": {
+   "sha256": "4a6213b160788bf8054bdfbd7ed9d2df66141f345c006437556d84377cba825e",
+   "bytes": 58170
+  },
+  "desk/towns_2j/winnsboro.png": {
+   "sha256": "0c4cdcc03585d1cfbc20018a7d125c573f76440f3663264eadde3cfcb33de37f",
+   "bytes": 187943
+  },
+  "desk/towns_2j/yorktown.png": {
+   "sha256": "4b1d7939ac3d5139e8b767414fb0a7cef04e2d8c58d9fc4ad23ef002208f0c88",
+   "bytes": 237067
+  },
+  "research/ROADS_carolinas_B.json": {
+   "sha256": "c8517aadc737dee959b9ef481b03584b9916095ed99e8bec61270cf248c5ebaf",
+   "bytes": 41698
+  },
+  "kit/data/ne_lakes.json": {
+   "sha256": "ab3f4c8c1d2f07e1e21baedfb2236b3b551c838782764e7e287d558771512068",
+   "bytes": 293369
+  }
+ },
+ "maps": {
+  "kmwide": {
+   "window": {
+    "lat": 35.27,
+    "lon": -81.62,
+    "zoom": 11
+   },
+   "made_by": "committed art marion/assets/kmwide_m.jpg, marion/assets/kmwide_m_close.jpg",
+   "files": {
+    "assets/kmwide.json": {
+     "sha256": "c23c1e733691965e92c08f30941350fa1fe88412fe9b34cc4639e27b4c35c3ba",
+     "bytes": 250
+    },
+    "assets/kmwide_m.jpg": {
+     "sha256": "77d0a953c7d8e8363ec520571d213cb16dd295e2819169329d93dddf4ddcaf54",
+     "bytes": 4143797
+    },
+    "assets/kmwide_m_close.jpg": {
+     "sha256": "9b42451028d86b740a1fe44207d70484019bec7cc8f4a05421be99a57f2f095d",
+     "bytes": 5504488
+    },
+    "assets/kmwide_m.json": {
+     "sha256": "00248b64da0223c236cb20023aeb6ea25c99390ba4728251e9d58fe55aac4d2b",
+     "bytes": 293
+    },
+    "assets/kmwide_m_water.png": {
+     "sha256": "90b9c410489d3048112c27fd29a2d32a7f866a1277bfe4c310f1953197184b99",
+     "bytes": 154132
+    },
+    "assets/kmwide_m_land.png": {
+     "sha256": "d252f5c14a936971c4a3cbd241641081ff0abe0b34393bd6b976a7c80e098c1d",
+     "bytes": 155430
+    },
+    "assets/kmwide_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/kmwide_bake.json": {
+     "sha256": "44c2a8477374f2546442e678d99ab980c3f2f48165e3517f40da4b193741ca4b",
+     "bytes": 12171
+    },
+    "kit/data/masks_kmwide/rivers_w.png": {
+     "sha256": "0831ea8e1eb0a4fd27e420d471e9dc6e3a72f4784b2cfa6c230ab4f5ea77e2d8",
+     "bytes": 141599
+    },
+    "kit/data/masks_kmwide/woods_w.png": {
+     "sha256": "26c95b004ceb69b4b982f27b82cf0956af2198a798e321f3327397dfecb71826",
+     "bytes": 199828
+    },
+    "kit/data/masks_kmwide/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_kmwide/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_kmwide/roads.png": {
+     "sha256": "711097de7068c81202e5cbea56a94b7072ad49a8bf20fc5c4e84b8d8d99c9350",
+     "bytes": 24359
+    }
+   }
+  },
+  "km14": {
+   "window": {
+    "lat": 35.1415,
+    "lon": -81.3818,
+    "zoom": 14
+   },
+   "made_by": "committed art marion/assets/km14_m.jpg, marion/assets/km14_m2.jpg",
+   "files": {
+    "assets/km14.json": {
+     "sha256": "d30a5407b3165f42602dcebc6e83769b4251f12d628a850e8534381c25d2572c",
+     "bytes": 253
+    },
+    "assets/km14_m.jpg": {
+     "sha256": "26deb817c0e4281b9319679bef01ed2adf17fb38525ebf35ed0e626e181b78a6",
+     "bytes": 4251577
+    },
+    "assets/km14_m_close.jpg": {
+     "sha256": "372c94bb6fba764de82b9dacee4d735de0fb5b912d3a3de4ba32a5d67620d602",
+     "bytes": 5375270
+    },
+    "assets/km14_m.json": {
+     "sha256": "9757a5137e919ff4507244ed0f9c343a41e9616f20102a63347f4f20d9338f95",
+     "bytes": 296
+    },
+    "assets/km14_m_water.png": {
+     "sha256": "1f608bd1044994126d092248ae25e5ecd630ed13b7b572b7a5ff669c8e81fdda",
+     "bytes": 73823
+    },
+    "assets/km14_m_land.png": {
+     "sha256": "da0c7fd8b33804cbbac174a75f69d488909d596ab5d20a866fc460d1b5069329",
+     "bytes": 74727
+    },
+    "assets/km14_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/km14_bake.json": {
+     "sha256": "95e3b73af75e556613e2d00987ca8255641490069cbb657731b37c449e93b710",
+     "bytes": 107439
+    },
+    "kit/data/masks_km14/rivers_w.png": {
+     "sha256": "5daca0a709fa3ed496304d46fc1f6ce46b127b73d48c64c2b254180abf0f750b",
+     "bytes": 68901
+    },
+    "kit/data/masks_km14/woods_w.png": {
+     "sha256": "e8d587825292e82277b7d76a6f75ceba95efc1d9d26714417d5c858dbed86e77",
+     "bytes": 222772
+    },
+    "kit/data/masks_km14/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_km14/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_km14/roads.png": {
+     "sha256": "f8c2f2a8f659735854e94b06f66dd8d1fd232ba82c2857ff54b7eb20e94b153a",
+     "bytes": 37537
+    }
+   }
+  },
+  "kmridge": {
+   "window": {
+    "lat": 35.1415,
+    "lon": -81.3818,
+    "zoom": 16
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py kingsmountain kmridge",
+   "files": {
+    "assets/kmridge.json": {
+     "sha256": "6288ec5198dadef3ab0d7530e605baeaa0d0757f2aea0a9f0a5b494f82beb527",
+     "bytes": 256
+    },
+    "assets/kmridge_m.jpg": {
+     "sha256": "90d8c0bd160897ec2bc3dbc7ecb4c7ec98b309158d9ec33e90a3b027054af3b1",
+     "bytes": 4154012
+    },
+    "assets/kmridge_m_close.jpg": {
+     "sha256": "f02eb4ca1df25f9a88dc9483e3bc5c8a5a48c550fa3bbec6c1b0400ccc5d9220",
+     "bytes": 5272801
+    },
+    "assets/kmridge_m.json": {
+     "sha256": "e7efed30f384585f6c9f4cd0ff8f643f27d1483d86cc14d7504cad609b2de99e",
+     "bytes": 299
+    },
+    "assets/kmridge_m_water.png": {
+     "sha256": "0a08dd7b3abb1c50d887ad2f31d703cec0296de950b379ef798da84803d7f9d1",
+     "bytes": 38825
+    },
+    "assets/kmridge_m_land.png": {
+     "sha256": "e123ea0d0060b8e73ce76c8998c5ec1283d1b5931dcea8b9434d05e779c7d43a",
+     "bytes": 39154
+    },
+    "assets/kmridge_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/kmridge_bake.json": {
+     "sha256": "e37c01cc1d4d45e2b81cd2a7b85a3300c7c28aeef1f0ccc3dc6f502a951aa031",
+     "bytes": 117
+    },
+    "kit/data/masks_kmridge/rivers_w.png": {
+     "sha256": "a46e249d66110ced27dd536f12dd1fd22328616f6122c36c17d2d53cdf494555",
+     "bytes": 37947
+    },
+    "kit/data/masks_kmridge/woods_w.png": {
+     "sha256": "34db57aa547feb68c525793231500147ef0220223c67d609d95ebf812d2537a9",
+     "bytes": 209267
+    },
+    "kit/data/masks_kmridge/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_kmridge/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_kmridge/roads.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "assets/kmridge_w.jpg": {
+     "sha256": "760d307f2c159c21eb3bf337bf4b976e400526c7070c34bd832b4f04d20b5e5a",
+     "bytes": 4365707
+    },
+    "assets/kmridge_w_close.jpg": {
+     "sha256": "9afd7ae679a5466580b0a936569d641318b56598761b3cfa3d2f96d123e2cef9",
+     "bytes": 5539228
+    },
+    "assets/src/kmridge_hd_elev.npy": {
+     "sha256": "d8e52b2bf900e744186f1267f62fac100ebf1eb9a33fef621cbe2102e72553ca",
+     "bytes": 74649728
+    },
+    "build/relief_src/kmridge_m.jpg": {
+     "sha256": "fe23227d86ce84cf0005fa5e0666548b679889bcecf19b9db2377699ecdad43c",
+     "bytes": 4285370
+    },
+    "build/relief_src/kmridge_m_close.jpg": {
+     "sha256": "43f2d011f5c79b0480cd4fb44cbd9e39f97f216b2445f11443cefb2063d435b0",
+     "bytes": 5411925
+    }
+   }
+  },
+  "carolinas": {
+   "window": {
+    "lat": 35.25,
+    "lon": -80.75,
+    "zoom": 9
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py kingsmountain carolinas",
+   "files": {
+    "assets/carolinas.json": {
+     "sha256": "47f42ea23835c320e064e4c9ea27e83842534055dcee79d85149d3f109d6bd6b",
+     "bytes": 251
+    },
+    "assets/carolinas_m.jpg": {
+     "sha256": "c0f9f9d757bd7c6852fc44ea96bc2170aeef23c14a76f596b2227a21bcacca70",
+     "bytes": 4059122
+    },
+    "assets/carolinas_m_close.jpg": {
+     "sha256": "194e008435f244979d35e2467978d094498304eabb9b6aaa3b7c6e2b93e5f8ab",
+     "bytes": 5239515
+    },
+    "assets/carolinas_m.json": {
+     "sha256": "08318ef4ab64fce0d20ccd07c5a8b4dff56f85183a1f140f471de0aaf5d61a39",
+     "bytes": 294
+    },
+    "assets/carolinas_m_water.png": {
+     "sha256": "c35bcfe0326ebfb50442357508a709541352a1bd7b936068a869c9a6b7ec72fc",
+     "bytes": 184170
+    },
+    "assets/carolinas_m_land.png": {
+     "sha256": "f66a0daa30daa98d4a2f39b3c6bcb2935f6226c6185341326d0c7c8c6ae455ac",
+     "bytes": 185984
+    },
+    "assets/carolinas_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/carolinas_bake.json": {
+     "sha256": "fefb8b45e2fe1d2887f8b4e00f8b1a78e0804b22b117040ff0f4a242dc661ec8",
+     "bytes": 119
+    },
+    "kit/data/masks_carolinas/rivers_w.png": {
+     "sha256": "d63348569d82a9bc7060c62b8a8dd3c1962781f2cf7cd4d50bef759953ca58db",
+     "bytes": 169829
+    },
+    "kit/data/masks_carolinas/woods_w.png": {
+     "sha256": "4a1fbc276153ad6f8aa5f70023c8013563b5b3459561fd3c281b12415299a0d8",
+     "bytes": 221700
+    },
+    "kit/data/masks_carolinas/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_carolinas/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_carolinas/roads.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "assets/carolinas_w.jpg": {
+     "sha256": "d9e111b1b1696b8e875bc65eed884ac7b19b042f8c06981ee0aefa82579c2d7e",
+     "bytes": 4201315
+    },
+    "assets/carolinas_w_close.jpg": {
+     "sha256": "329bb126e707e2a92cc670d21447c3c81cb77511f1b7b03384ff618fbb8c6fb8",
+     "bytes": 5470608
+    },
+    "assets/src/carolinas_hd_elev.npy": {
+     "sha256": "115374e35330c6a856507aa1a0465d4af43d84e86225d409105d0ff682361cf0",
+     "bytes": 74649728
+    },
+    "build/relief_src/carolinas_m.jpg": {
+     "sha256": "44fcd29a11b3a3102ae010676282d583ed7799df4723517f8f350a5ae92562d6",
+     "bytes": 4327300
+    },
+    "build/relief_src/carolinas_m_close.jpg": {
+     "sha256": "e493abfc42b026e77d5d83035a1564a4c921937fa13aabd53c973e504073d11e",
+     "bytes": 5563365
+    }
+   }
+  },
+  "east": {
+   "window": {
+    "lat": 38.3,
+    "lon": -81.3,
+    "zoom": 7
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py kingsmountain east",
+   "files": {
+    "assets/east.json": {
+     "sha256": "cdc74f583d3f356a49ed104ebc5088d947ea85419faa5c3464d1b136f2637178",
+     "bytes": 243
+    },
+    "assets/east_m.jpg": {
+     "sha256": "43639e4f5993084608f583cbd44f6091187617fb0a4964f7e15b9a9564c4122e",
+     "bytes": 3119638
+    },
+    "assets/east_m_close.jpg": {
+     "sha256": "6d92c2e76f9bb0c1a6d5d24fcd7abc3a67186eb473160a8dcac74c64294ccb4d",
+     "bytes": 4021089
+    },
+    "assets/east_m.json": {
+     "sha256": "2109799c370ed0c3ec39b4cbb210a0a8728c49731f02604ca791f6e63cac3d1e",
+     "bytes": 286
+    },
+    "assets/east_m_water.png": {
+     "sha256": "c3e66e108ba20e831233f8930d6ae7570f4e9d364fe5dddd65332a62d9d143b9",
+     "bytes": 147696
+    },
+    "assets/east_m_land.png": {
+     "sha256": "d9919457731fc4b590a7cdab1bab87acaa3f39b4675f49b30308c07ceafeb5bc",
+     "bytes": 149194
+    },
+    "assets/east_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/east_bake.json": {
+     "sha256": "1e46ebd7bf10e4133bd78e22068d7ee8fa439e35fedafa83e62c2ef90f0727df",
+     "bytes": 114
+    },
+    "kit/data/masks_east/rivers_w.png": {
+     "sha256": "0ad5884c90bb40ab4cc0c5bb0bb57da930e70f3d364353fd78ac8e76ff3d1bc3",
+     "bytes": 133241
+    },
+    "kit/data/masks_east/woods_w.png": {
+     "sha256": "98bf019e22b36718ffe0bd34353943ddbb8e831b61ce24a44513cc163a20ae17",
+     "bytes": 180968
+    },
+    "kit/data/masks_east/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_east/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_east/roads.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "assets/east_w.jpg": {
+     "sha256": "4da96861f22c19ad35d1041640dd2c330d8443f5741d3a50654374d1eb2228d7",
+     "bytes": 3189848
+    },
+    "assets/east_w_close.jpg": {
+     "sha256": "a6a65399863d7f4abc8e0884be2a094b845bc037852ebbe370d0a0ebb8dc5ac1",
+     "bytes": 4139083
+    },
+    "assets/src/east_hd_elev.npy": {
+     "sha256": "bd9ab3b1e893afbcb2870e4ddb56ae07602bf58b06c1c751f25f3e05734132ad",
+     "bytes": 74649728
+    },
+    "build/relief_src/east_m.jpg": {
+     "sha256": "98f460a3cbb6b9e1be2a086d15540beefaee2a85b82b898f22cc7337a3e3c9f3",
+     "bytes": 3141904
+    },
+    "build/relief_src/east_m_close.jpg": {
+     "sha256": "07fabb2bdc42b7c4cc6df8e6f97d53812f4d5ace18ccb2105e90ebedf73e5424",
+     "bytes": 4054253
+    }
+   }
+  }
+ },
+ "sheets": {
+  "kmwide": {
+   "made_by": "python3 desk/make_sheet.py kmwide",
+   "files": {
+    "desk/sheets/kmwide/lb_charlotte.png": {
+     "sha256": "a932a8d8bd0d3bd48f0c52f212be0ec5f073b6b33952519a74417e53d9289baf",
+     "bytes": 65587
+    },
+    "desk/sheets/kmwide/lb_gilbert_town.png": {
+     "sha256": "211860ba7b883c5a808a213f2a5ddc891970b7a8c8ee738d3fb17cc50cd56ce0",
+     "bytes": 82980
+    },
+    "desk/sheets/kmwide/pl_dot.png": {
+     "sha256": "3e635b817518b8d881222cfe760fca2adf47cb2752026c3dd9ca1f4474e28699",
+     "bytes": 3502
+    },
+    "desk/sheets/kmwide/pl_none.png": {
+     "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634",
+     "bytes": 69
+    },
+    "desk/sheets/kmwide/places.json": {
+     "sha256": "8c4ac80ae67eb429b9d8ba8d6f657728996bbac8fd92730b4cf8faf0d95322a6",
+     "bytes": 2052
+    },
+    "desk/sheets/kmwide/sheet.jpg": {
+     "sha256": "f2eeadc3aba924de2df7d1ca62b2a479f1303a9045fb5b568b5639db199a00fc",
+     "bytes": 4212045
+    },
+    "desk/sheets/kmwide/sheet_nokey.jpg": {
+     "sha256": "2803dbf364117cc965e61299d3872f6551f810fdbd60f124d084236635210232",
+     "bytes": 4347124
+    }
+   }
+  },
+  "carolinas": {
+   "made_by": "python3 desk/make_sheet.py carolinas",
+   "files": {
+    "desk/sheets/carolinas/lb_bethabara.png": {
+     "sha256": "c881b55f515fee0f14487c9d40f35b82b282d7686cbc86198d55057ce688f314",
+     "bytes": 59061
+    },
+    "desk/sheets/carolinas/lb_blue_ridge.png": {
+     "sha256": "429855059b7954d36eb09c673418ce6cff232c035a7072b61c5713ff4b8ef66e",
+     "bytes": 68659
+    },
+    "desk/sheets/carolinas/lb_camden.png": {
+     "sha256": "3c66b0783f59b1bc3fa0d914b223d92d1bf314eff1cb76a7df40d98b16325fb8",
+     "bytes": 50233
+    },
+    "desk/sheets/carolinas/lb_charlotte.png": {
+     "sha256": "a932a8d8bd0d3bd48f0c52f212be0ec5f073b6b33952519a74417e53d9289baf",
+     "bytes": 65587
+    },
+    "desk/sheets/carolinas/lb_cowpens.png": {
+     "sha256": "a4b49f57459790c521c1db659bbfe212dc6bdc5081d5f5d95e345cf6c418f82a",
+     "bytes": 70231
+    },
+    "desk/sheets/carolinas/lb_gilbert_town.png": {
+     "sha256": "7e3d960b84be0951ffe3eee7c59e815f13c060c94daa0ffe40a23a3482f6d6ed",
+     "bytes": 80520
+    },
+    "desk/sheets/carolinas/lb_hillsborough.png": {
+     "sha256": "84cb10c34e75b9e8374faf67856e06714ab5ce63df857d6e2ec1eeda49d89ebf",
+     "bytes": 87052
+    },
+    "desk/sheets/carolinas/lb_ninety_six.png": {
+     "sha256": "92cc10c5737809247ae2b40566908a5cc79bf2755d3810fefad059cd37564030",
+     "bytes": 69588
+    },
+    "desk/sheets/carolinas/lb_river_broad.png": {
+     "sha256": "a35ea0e2bfc79787c354947353a2f013c30838c4029ebe786f7e3af1294222d6",
+     "bytes": 47553
+    },
+    "desk/sheets/carolinas/lb_river_catawba.png": {
+     "sha256": "2b3038fa63d253f7ee9cd841ee88039dae23441dceb6947d066a4ddf95a6e128",
+     "bytes": 57882
+    },
+    "desk/sheets/carolinas/lb_river_watauga.png": {
+     "sha256": "4fc82837bb603e6899bca6828ab26222c0d5d130c217c3e27839ab962add2fbe",
+     "bytes": 62172
+    },
+    "desk/sheets/carolinas/lb_sycamore_shoals.png": {
+     "sha256": "1dd94c2364ab47db36b52f267a438e6d1f392fd701cf4dc720111026aa167aa5",
+     "bytes": 90032
+    },
+    "desk/sheets/carolinas/lb_winnsboro.png": {
+     "sha256": "90b0ef1e6ddc7a4f61f0ccc54e68e83125d578860af7d633b6510e15cfe7b4ec",
+     "bytes": 52629
+    },
+    "desk/sheets/carolinas/pl_dot.png": {
+     "sha256": "3e635b817518b8d881222cfe760fca2adf47cb2752026c3dd9ca1f4474e28699",
+     "bytes": 3502
+    },
+    "desk/sheets/carolinas/pl_none.png": {
+     "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634",
+     "bytes": 69
+    },
+    "desk/sheets/carolinas/places.json": {
+     "sha256": "084a209360cfea4e3b766277ad743f592a99e1b29216ee11f237ee0be5ba24ca",
+     "bytes": 5852
+    },
+    "desk/sheets/carolinas/sheet.jpg": {
+     "sha256": "0f0b84a519a56ab147113b8ee2499d8749b9adc127a292f59d66d6854e504dc3",
+     "bytes": 4167567
+    },
+    "desk/sheets/carolinas/sheet_nokey.jpg": {
+     "sha256": "79755b6d8081f1a9988b58efdeb103e88038a9908d018561776fb0ec1a66444c",
+     "bytes": 4263549
+    }
+   }
+  },
+  "east": {
+   "made_by": "python3 desk/make_sheet.py east",
+   "files": {
+    "desk/sheets/east/lb_charleston.png": {
+     "sha256": "47b8f63f85bdf9da18f853bb985d9aeefbb2dffb5d67af87ad084e42aa3cd202",
+     "bytes": 63653
+    },
+    "desk/sheets/east/lb_charlotte.png": {
+     "sha256": "bc318e63d95d52c8c6028281a4e34830fa498f7723e12e0eca10420a1c2ea6d2",
+     "bytes": 58051
+    },
+    "desk/sheets/east/lb_guilford_courthouse.png": {
+     "sha256": "c97dc98372fba14debd76220ee08883028c9c845f0b58cfe1cffba2d73bfa7ae",
+     "bytes": 91578
+    },
+    "desk/sheets/east/lb_new_york.png": {
+     "sha256": "f3e8000f4c8a04122e04c8e5e3d685c9f8194cefb5d23a27940766fdd0f847c8",
+     "bytes": 61520
+    },
+    "desk/sheets/east/lb_philadelphia.png": {
+     "sha256": "a61917fd89a7e67e89ad4b69a4861674864a02fe34a793109e2829a087dc1015",
+     "bytes": 63000
+    },
+    "desk/sheets/east/lb_yorktown.png": {
+     "sha256": "cdeba9c4c8c8aefa1c617e6d77d3c45c1998e2684e3dd48e97a3d7f4ffd969e5",
+     "bytes": 61222
+    },
+    "desk/sheets/east/pl_battle_l122.png": {
+     "sha256": "181ff23d894c5b912b51fe146a2cdc19535ff610a754d306c64d314d80430003",
+     "bytes": 56868
+    },
+    "desk/sheets/east/pl_dot.png": {
+     "sha256": "3e635b817518b8d881222cfe760fca2adf47cb2752026c3dd9ca1f4474e28699",
+     "bytes": 3502
+    },
+    "desk/sheets/east/pl_none.png": {
+     "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634",
+     "bytes": 69
+    },
+    "desk/sheets/east/places.json": {
+     "sha256": "203eea864e74121ef49c2ddfef664bf2b0f83208324b11238872debd32056d7c",
+     "bytes": 3888
+    },
+    "desk/sheets/east/sheet.jpg": {
+     "sha256": "464125a608b19fc21015c950d7dd2ab17a73ef1b5f5338734ada17ab1c981ed7",
+     "bytes": 3366148
+    },
+    "desk/sheets/east/sheet_nokey.jpg": {
+     "sha256": "1666db6a160d10fb457a6d27b376df540de1d90412f347313f62904938622ffb",
+     "bytes": 3284402
+    }
+   }
+  }
+ },
+ "proof": {
+  "build/maps_proof.jpg": {
+   "sha256": "26de9054b3c8b50b1fe801877c930d366916e6d04717c92c87b28dae8fd5e519",
+   "bytes": 1492291
+  }
+ }
+}
