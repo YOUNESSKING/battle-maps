@@ -1,6 +1,6 @@
 /* p1 = chapter 5, first half: p-1..p-4 on the carolinas sheet (Biggerstaff's -> the Catawba -> Bethabara -> Ninety Six). */
 const P=(k,s,n)=>D.P("DESK: "+k,s,n), W=P, BB="bethabara";
-D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:1085,y:690,s:1.35,tilt:9,rot:0}, breathe:false});
+D.init({sheet:"sheet_nokey.jpg", home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:1085,y:690,s:1.35,tilt:9,rot:0}, breathe:false});
 for(const k of ["sycamore_shoals","gilbert_town","cowpens","charlotte","bethabara","hillsborough","camden","ninety_six","winnsboro","blue_ridge","river_catawba","river_broad","river_watauga"]) D.place(k).nm.v0=0;   // sparse names: each one is switched on by hand below
 /* shared local helpers (as d0, r3). lift: the box is drawn ABOVE the night, torch and rain layers, on the spot of its map box, so red stays red and navy stays navy */
 const SCR=document.querySelector("#scr"), lift=(u)=>{ const e=document.createElement("div"); e.className=u.b.className; e.style.cssText="margin:0;left:0;top:0;transform-origin:0 0"; SCR.insertBefore(e,SCR.firstChild); u.b.style.visibility="hidden";
@@ -27,10 +27,10 @@ const go=(u,t,d,pts)=>{ const c=u.walk(t), p=D.path([[c[0]/2,c[1]/2]].concat(pts
 const gd=[[1.5,-1],[3.5,-1],[1.5,1],[3.5,1]].map(([l,s],i)=>guard(l,s,P("p-1",["Marched all","all day","day through","through the"][i])));
 march(tMv,t32-tMv+.2,FORD-14,"none"); D.land("column-leaves",tMv,"the column moves off, by distance");
 D.rain(-3,tPu+1.2); D.date(0,"OCTOBER 1780"); D.date(t15,"SUNDAY 15 OCTOBER 1780");
-D.cam(.1,tMv+2.2,{x:1100,y:738,s:1.4},"sine.inOut"); D.drift(tMv+2.4,9,{push:.03});
-D.doc(tDi,tHu+1.0,{img:"doc_draper_p511.jpg",lines:4,full:true,hold:.7,crop:[379,1082],textR:2430,cap:"Lt Allaire’s diary · Draper, King’s Mountain and Its Heroes (1881)",
-  scrollTo:[{t:tRn+.2,x:1100,dur:.8},{t:tWas-.12,x:379,dur:.35},{t:P("p-1","All the men")-.1,x:1055,dur:.6},{t:P("p-1","fasting")-.15,x:379,dur:.35},{t:tAb-1.1,x:640,y:1384,dur:.7},{t:tPr,x:1055,dur:1.2},{t:tMar-.15,x:379,dur:.35}],
-  marks:[{rect:[2104,1234,322,62],t:tOur,dur:.45,id:"mark-our-march"},{rect:[429,1310,600,62],t:tWas+.06,dur:.7,id:"mark-thirty-two-miles"},{rect:[1077,1310,1350,62],t:P("p-1","All the men"),dur:2.3,id:"mark-worn-out"},{rect:[429,1386,84,60],t:P("p-1","fasting")+.06,dur:.2,id:"mark-worn-out-2"},{rect:[719,1536,1707,64],t:tAb,dur:2.4,id:"mark-one-hundred-escaped"},{rect:[430,1612,194,58],t:tMar+.06,dur:.25,id:"mark-march"}]});
+D.cam(.1,2.8,{x:1100,y:778,s:1.4},"sine.inOut"); D.cam(tMv+.2,2.2,{x:1100,y:738,s:1.42},"sine.inOut"); D.drift(tMv+2.4,9,{push:.03});
+D.doc(P("p-1","Lieutenant"),tHu+1.0,{img:"doc_draper_p511.jpg",lines:4,full:true,hold:.8,crop:[925,1078],textR:2430,cap:"Lt Allaire’s diary · Draper, King’s Mountain and Its Heroes (1881)",
+  scrollTo:[{t:P("p-1","in the morning"),x:1055,dur:.8},{t:P("p-1","all day")-.24,x:379,dur:.34},{t:P("p-1","rain")+.25,x:1100,dur:.65},{t:tWas-.12,x:379,dur:.35},{t:P("p-1","All the men")-.1,x:1055,dur:.6},{t:P("p-1","fasting")-.15,x:379,dur:.35},{t:tAb-1.1,x:640,y:1384,dur:.7},{t:tPr,x:1055,dur:1.2},{t:tMar-.15,x:379,dur:.35}],
+  marks:[{rect:[975,1084,1135,62],t:tMv,dur:1.8,id:"mark-moved-at-five"},{rect:[2175,1084,248,62],t:P("p-1","Marched all"),dur:.4,id:"mark-marched"},{rect:[430,1160,655,62],t:P("p-1","all day"),dur:1.0,id:"mark-all-day-through-the-rain"},{rect:[2104,1234,322,62],t:tOur,dur:.45,id:"mark-our-march"},{rect:[429,1310,600,62],t:tWas+.06,dur:.7,id:"mark-thirty-two-miles"},{rect:[1077,1310,1350,62],t:P("p-1","All the men"),dur:2.3,id:"mark-worn-out"},{rect:[429,1386,84,60],t:P("p-1","fasting")+.06,dur:.2,id:"mark-worn-out-2"},{rect:[719,1536,1707,64],t:tAb,dur:2.4,id:"mark-one-hundred-escaped"},{rect:[430,1612,194,58],t:tMar+.06,dur:.25,id:"mark-march"}]});
 D.num(t32,tPr-.5,Object.assign({n:"32",caption:"MILES",from:0,to:32,lead:3,size:190,id:"32-miles"},NUM));
 D.num(tPr,tHu-.1,Object.assign({n:"600+",caption:"PRISONERS",size:190,id:"600-prisoners"},NUM));
 /* a red box slips out of the column */
@@ -64,13 +64,13 @@ D.doc(tDy,tBy-.1,{img:"doc_moravians_p1631.jpg",pageW:2529,pageH:4124,xh:30,pitc
 D.num(t300,tRe-.2,Object.assign({n:ABOUT+"300",caption:"A LATER MORAVIAN COUNT",size:190,id:"about-300"},NUM));
 D.num(tMo2,tRe-.2,{n:"600+",caption:"MARCHED OFF THE RIDGE",size:120,right:110,top:520,rot:-1,id:"600-marched-off"});
 D.line(tGo,tRe-.2,"AT LEAST HALF WERE GONE",{top:900,size:56,ox:true});
-D.doc(tRec,t4-.25,{img:"doc_moravians_p1631.jpg",pageW:2529,pageH:4124,xh:22,pitch:45,lines:5,crop:[225,3476],scrollTo:[{t:tPl-.7,x:540,dur:.6},{t:P("p-3","fenced-off"),x:660,dur:.6},{t:tNs-.6,x:225,y:3520,dur:.5}],cap:"A second Moravian record of 1780 · Records of the Moravians, vol. 4 (1930)",
+D.doc(tRec,t4-.25,{img:"doc_moravians_p1631.jpg",pageW:2529,pageH:4124,xh:22,pitch:45,lines:5,crop:[225,3526],scrollTo:[{t:tPl-.7,x:540,dur:.6},{t:P("p-3","fenced-off"),x:660,dur:.6},{t:tNs-.6,x:225,dur:.5}],cap:"A second Moravian record of 1780 · Records of the Moravians, vol. 4 (1930)",
   marks:[{rect:[566,3574,1120,50],t:tPl,dur:2.9,id:"mark-like-cattle"},{rect:[762,3620,470,48],t:tNs,dur:1.0,id:"mark-nearly-starved"}]});
 
 /* ---- p-4 the doctor, then the four officers ---- */
 const tJo=W("p-4","Johnson"), tFi=P("p-4","first of November"), tWr=W("p-4","wrote"), tD2=P("p-4","Doctor Johnson",2), tBt=P("p-4","beaten by"), tCl=P("p-4","Colonel Cleveland"), tCut=P("p-4","cut on"), t4n=P("p-4","Four nights"), tAl=W("p-4","Allaire",2), tTh=P("p-4","three other"), tSl=P("p-4","slipped out"), tWa=P("p-4","They walked"), t18=P("p-4","eighteen days"), tBf=P("p-4","British fort"), t96=P("p-4","Ninety Six");
 D.cam(t4-.2,2.2,{x:1655,y:520,s:1.0,tilt:12,rot:-.3}); D.drift(t4+2.0,11.4,{push:.05});
-D.slip(tJo,tWr-.3,"DOCTOR JOHNSON",{sub:"the Loyalist surgeon",right:110,bottom:130,size:62});
+D.slip(tJo,tWr-.3,"DR UZAL JOHNSON",{sub:"the Loyalist surgeon",right:110,bottom:130,size:62});
 D.date(W("p-4","first"),"1 NOVEMBER 1780");
 D.doc(tWr,t4n-.2,{img:"doc_draper_p512.jpg",lines:4,textR:2400,crop:[1000,3486],scrollTo:[{t:tBt-.5,x:330,dur:.45},{t:P("p-4","to dress"),x:990,dur:1.0},{t:tCut-.2,x:330,dur:.4}],cap:"Allaire’s diary · Draper, King’s Mountain and Its Heroes (1881)",
   marks:[{rect:[1607,3562,752,66],t:tD2,dur:1.8,id:"mark-dr-johnson"},{rect:[378,3637,1980,66],t:tBt,dur:3.7,id:"mark-beaten-by-cleveland"},{rect:[378,3712,478,64],t:tCut,dur:.8,id:"mark-cut-on-the-march"}]});
@@ -83,11 +83,11 @@ const RE=[[1772,472],[1710,472],[1655,470],[1600,464],[1521,470],[1440,545],[131
 off.units.forEach((u,i)=>D.drop(u,[tAl,tTh,P("p-4","other"),P("p-4","officers")][i],{id:"officer-"+(i+1)}));
 D.land("they-slip-out",tSl,"four small red boxes leave Bethabara"); off.march(tSl-.05,2.4,.23); off.march(tWa-.05,t96-tWa-.1,1,"sine.inOut");
 const th4=D.thread(RE,tSl-.2,t96-tSl,{w:9,ease:"sine.inOut"});
-D.cam(tWa-.4,3.6,{x:1235,y:900,s:.385,tilt:20,rot:-1},"sine.inOut");
+D.cam(tWa-.4,3.6,{x:1300,y:900,s:.385,tilt:20,rot:-1},"sine.inOut");
 D.nightT.to(tWa,2.4,.5).to(tBf-.4,1.6,0); D.lampT.to(tBf-.4,1.6,1);
 D.num(t18,D.DUR-.3,Object.assign({n:"18",caption:"DAYS, BY NIGHT",from:0,to:18,lead:.9,size:190,id:"18-days"},NUM,{top:470}));
 D.place("ninety_six",{name:t96});
-D.cam(tWa+3.2,D.DUR-tWa-3.2,{x:1235,y:900,s:.395,tilt:20,rot:-1},"none");      // = the first frame of p2
+D.cam(tWa+3.2,D.DUR-tWa-3.2,{x:1300,y:900,s:.395,tilt:20,rot:-1},"none");      // = the first frame of p2
 
 /* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in, or frame 0 shows a name that frame 1 hides */
 window.addEventListener("load",()=>D._frame(D.tl.time())); document.fonts.ready.then(()=>D._frame(D.tl.time()));

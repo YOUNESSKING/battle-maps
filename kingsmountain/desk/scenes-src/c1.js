@@ -1,6 +1,6 @@
 /* c1 = chapter 6, first half: c-1..c-3 on the carolinas sheet (the desk corner, Charlotte, Winnsboro, Ninety Six). */
 const P=(k,s,n)=>D.P("DESK: "+k,s,n), W=P, KM="kings_mountain", CH="charlotte", WI="winnsboro", N6="ninety_six";
-D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:-760,y:900,s:.46,tilt:14,rot:1.4}, breathe:false, pages:[["doc_draper_p204.jpg",-760,-520,7],["doc_draper_p177.jpg",-520,2260,5],["doc_draper_p169.jpg",-1760,1180,-4]]});
+D.init({sheet:"sheet_nokey.jpg", home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:-760,y:900,s:.46,tilt:14,rot:1.4}, breathe:false, pages:[["doc_draper_p204.jpg",-760,-520,7],["doc_draper_p177.jpg",-520,2260,5],["doc_draper_p169.jpg",-1760,1180,-4]]});
 for(const k of ["sycamore_shoals","gilbert_town","cowpens","charlotte","bethabara","hillsborough","camden","ninety_six","winnsboro","blue_ridge","river_catawba","river_broad","river_watauga"]) D.place(k).nm.v0=0;   // sparse names: each one is switched on by hand below
 /* shared local helpers (as d0, r3). lift: the box is drawn ABOVE the night, torch and rain layers, on the spot of its map box, so red stays red and navy stays navy */
 const SCR=document.querySelector("#scr"), lift=(u)=>{ const e=document.createElement("div"); e.className=u.b.className; e.style.cssText="margin:0;left:0;top:0;transform-origin:0 0"; SCR.insertBefore(e,SCR.firstChild); u.b.style.visibility="hidden";
