@@ -56,7 +56,7 @@ img = np.empty((H, W, 3), np.float32); img[:] = (104, 106, 58)
 img += (fbm(260, 1) * 4)[..., None] * np.array([1.2, .7, .3], np.float32) + (fbm(60, 2) * 2.2)[..., None] * np.array([1, .9, .5], np.float32) + (fbm(420, 7) * 4.5)[..., None] * np.array([1.0, .9, .35], np.float32) + grain
 
 # ================================================================ 2. relief: the real DEM as a hillshade (make_B step 2), light from the north-west
-E0 = np.load(f"{T}/assets/src/kmridge_hd_elev.npy"); ex0, ey0, ew, eh = [int(round(v * 2)) for v in WIN]; e = E0[ey0:ey0 + eh, ex0:ex0 + ew].astype(np.float32)
+ex0, ey0, ew, eh = [int(round(v * 2)) for v in WIN]; e = np.load(f"{K_}/inputs/kmridge_elev_window.npz")["elev"].astype(np.float32) / 20.0      # the window crop of the film's kmridge 3DEP grid (inputs/README.md)
 MOD = np.zeros((eh, ew), np.uint8)                                                  # modern cuts in the surface (park road, car park, visitor centre) take the broad form only
 def mod_line(pts, w): cv2.polylines(MOD, [((np.array(pts, np.float32) - [WIN[0], WIN[1]]) * 2).astype(np.int32)], False, 255, w * 2)
 mod_line([(1140, 480), (1150, 560), (1166, 640), (1196, 760), (1222, 840), (1250, 900), (1300, 958), (1370, 1012)], 30)
@@ -111,7 +111,7 @@ def stream(pts, w0, w1, seed, amp=10, head=0):
     w = np.clip((w0 + (w1 - w0) * u) * (1 + .22 * nz_(6) + .26 * nz_(26)), .4 * w0, 1.8 * w1)
     if head: w *= np.clip(.05 + (np.arange(n) * 6.0 / head) ** .8, 0, 1)
     cv2.fillPoly(water, [np.concatenate([p + nr * (w / 2 + nz_(2.5) * 2)[:, None], (p - nr * (w / 2 + nz_(2.5) * 2)[:, None])[::-1]]).astype(np.int32)], 255, cv2.LINE_AA); return p
-RV = json.load(open(f"{T}/kit/data/rivers_kmridge.json")); merged = []
+RV = json.load(open(f"{K_}/inputs/rivers_kmridge.json")); merged = []
 for nm, v in RV.items():
     for ln in v:
         p = [P(ll2map(*q)) for q in ln]
@@ -156,7 +156,7 @@ def pine(x, y, s, pal):                                # make_w.py `pine`: plain
     d.line([(x - w * 0.6, y + 1 * s), (x + w * 1.6, y + 1.8 * s)], fill=(44, 39, 16, 200), width=max(2, round(2.6 * s)))
     d.line(jit([tp, l, r], s * 4) + [tp], fill=pal["INK"], width=max(1, round(1.3 * s)), joint='curve'); d.line([(x, y), (x, y + 2.5 * s)], fill=pal["INK"], width=max(1, round(1.6 * s)))
 K = 1.8                                                                              # the home print's own glyph scale (a dome about 50 px across on the sheet)
-wd = np.asarray(Image.open(f"{T}/kit/data/masks_kmridge/woods_w.png").convert("L"))[ey0:ey0 + eh, ex0:ex0 + ew]; wd = soft(cv2.resize(wd, (W, H), interpolation=cv2.INTER_CUBIC) / 255.0, 30)
+wd = np.asarray(Image.open(f"{K_}/inputs/woods_w_window.png").convert("L")); wd = soft(cv2.resize(wd, (W, H), interpolation=cv2.INTER_CUBIC) / 255.0, 30)
 slopeband = np.exp(-((dcr - 95) / 70.0) ** 2)                                        # both slopes were wooded almost to the top (NPS; Shelby)
 fn = 1.3 * wd + .75 * fbm(260, 11) + .40 * fbm(90, 12)
 dist_w = cv2.distanceTransform((water == 0).astype(np.uint8), cv2.DIST_L2, 5); fn += .5 * np.clip(1 - dist_w / (90 * K), 0, 1)       # woods hug the brooks
