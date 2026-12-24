@@ -29,8 +29,11 @@ def sepia_cut(face_h, flip=True):
     c = Image.open(f"{HERE}/custer_1865_cut.png").convert("RGBA"); a = c.split()[3]; g = ImageOps.autocontrast(c.convert("L"), cutoff=1); g = g.point([int(255 * (i / 255) ** 1.22) for i in range(256)]); g = ImageEnhance.Contrast(g).enhance(1.16)
     A = np.array(a); dist = cv2.distanceTransform((A > 128).astype(np.uint8), cv2.DIST_L2, 3); yy, xx = np.mgrid[0:A.shape[0], 0:A.shape[1]]
     hair = ((xx < 360) & (yy < 450)) | (yy < 118)                                                  # the back and top of the hair (the face's own outline is left alone)
-    gain = np.where(hair, 0.42 + 0.58 * np.clip(dist / 16.0, 0, 1), 1.0); g = Image.fromarray(np.clip(np.array(g).astype(np.float32) * gain, 0, 255).astype(np.uint8))   # the studio backdrop shone through the hair's edge
-    a3 = np.array(a.filter(ImageFilter.MinFilter(7))); a = Image.fromarray(np.where(hair, a3, np.array(a.filter(ImageFilter.MinFilter(3)))).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.9))
+    hw = cv2.GaussianBlur((hair & (A > 128)).astype(np.float32), (0, 0), 9) * np.clip(1.25 - dist / 150.0, 0, 1)                   # how much each pixel belongs to the hair (soft, so nothing steps)
+    G = np.array(g).astype(np.float32); G = G * (1 - hw) + np.clip((G - 150) * 1.20 + 128, 26, 255) * hw                             # more depth in the pale blond hair
+    gain = np.where(hair, 0.46 + 0.54 * np.clip(dist / 22.0, 0, 1), 1.0); g = Image.fromarray(np.clip(G * gain, 0, 255).astype(np.uint8))   # the studio backdrop shone through the hair's edge
+    a3 = np.clip((np.array(a.filter(ImageFilter.MinFilter(9))).astype(np.float32) - 120) * 2.4, 0, 255)                           # the soft see-through rim of the hair goes
+    a = Image.fromarray(np.where(hair, a3, np.array(a.filter(ImageFilter.MinFilter(3)))).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.9))
     rgb = ImageOps.colorize(g, (24, 15, 9), (247, 233, 205), mid=(150, 118, 84))
     rgb = rgb.convert("RGBA"); rgb.putalpha(a)
     if flip: rgb = rgb.transpose(Image.FLIP_LEFT_RIGHT)
@@ -128,7 +131,7 @@ def thumb_R():
     da.polygon(pts_a, fill=CREAM + (255,)); da.line(pts_a + [pts_a[0]], fill=(20, 14, 8, 255), width=3); put(im, arr, off=(3, 4), r=4, a=0.6)
     im = label(im, (wx + 26, wy + 62 + 68), "APPOMATTOX · 1865", 34)
     # the disc and the head
-    cx, cy, rad = 1012, 404, 322; disc = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(disc)
+    cx, cy, rad = 1034, 404, 322; disc = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(disc)
     dd.ellipse([cx - rad - 9, cy - rad - 9, cx + rad + 9, cy + rad + 9], fill=(214, 172, 92, 255)); dd.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], fill=(150, 20, 24, 255))
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); gr = np.clip(1 - np.hypot(xx - (cx - 60), yy - (cy - 90)) / (rad * 1.5), 0, 1)
     hi = Image.new("RGBA", (W, H), (226, 60, 44, 0)); hi.putalpha(Image.fromarray((gr * 120).astype(np.uint8))); mk = Image.new("L", (W, H), 0); ImageDraw.Draw(mk).ellipse([cx - rad, cy - rad, cx + rad, cy + rad], fill=255)
@@ -138,8 +141,7 @@ def thumb_R():
     pl.putalpha(ImageChops.multiply(pl.split()[3], keep)); put(im, pl, off=(-10, 8), r=12, a=0.55)
     ring = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(ring); dr.arc([cx - rad - 5, cy - rad - 5, cx + rad + 5, cy + rad + 5], 20, 160, fill=(214, 172, 92, 255), width=9); im.alpha_composite(ring)   # the ring passes over the shoulders at the bottom
     # captions
-    b1 = strip(im, (34, 432), "LAST IN HIS CLASS", 88); b2 = strip(im, (34, b1[3] + 8), "HE CORNERED LEE", 88, red_from=3); assert b1[2] < 668, b1
-    f = F(OS_, 27); d = ImageDraw.Draw(im); t = "BEFORE THE LITTLE BIGHORN  ·  1863–1865"; tw = d.textlength(t, font=f); d.rectangle([34, b2[3] + 8, 34 + tw + 28, b2[3] + 8 + 42], fill=(18, 14, 12, 235)); d.text((48, b2[3] + 8 + 21), t, font=f, fill=CREAM + (255,), anchor="lm")
+    b1 = strip(im, (34, 458), "LAST IN HIS CLASS", 96); b2 = strip(im, (34, b1[3] + 8), "HE CORNERED LEE", 96, red_from=3); assert b1[2] < 706 and b2[3] < 704, (b1, b2)
     return im.convert("RGB")
 # =====================================================================================================================
 CUP = (928, 92, 966, 160)        # the cupola the painter invented, in the painting's own pixels
@@ -156,10 +158,10 @@ def thumb_A2():
     for i in range(len(road) - 2): sm += bez(((road[i][0] + road[i + 1][0]) / 2, (road[i][1] + road[i + 1][1]) / 2), road[i + 1], ((road[i + 1][0] + road[i + 2][0]) / 2, (road[i + 1][1] + road[i + 2][1]) / 2), 14)
     def at(t): i = min(len(sm) - 2, int(t * (len(sm) - 1))); return sm[i], -math.degrees(math.atan2(sm[i + 1][1] - sm[i][1], sm[i + 1][0] - sm[i][0]))
     for j, t in enumerate((0.02, 0.15, 0.28, 0.42, 0.58)):                                                                           # Lee's column, growing toward us
-        (x, y), ang = at(t); s_ = 0.62 + 0.40 * t / 0.58; im = block(im, (x, y), RED, 50 * s_, 31 * s_, ang)
+        (x, y), ang = at(t); s_ = 0.74 + 0.52 * t / 0.58; im = block(im, (x, y), RED, 50 * s_, 31 * s_, ang)
     (bx, by), ang = at(0.76); th = math.radians(-ang); dx, dy = math.cos(th), math.sin(th); fs = 0.45                                # the road's direction on screen; the ground is seen at a slant
     wxv, wyv = -dy / fs, dx * fs; n_ = math.hypot(wxv, wyv); wxv, wyv = (wxv / n_, wyv / n_) if wyv > 0 else (-wxv / n_, -wyv / n_)   # a line across the road, lying on the ground, toward us
-    wa = -math.degrees(math.atan2(wyv, wxv)); ws = [54 * (0.84 + 0.13 * i) for i in range(4)]; L = sum(ws) + 3 * 13; E = (bx + wxv * (L / 2 + 34), by + wyv * (L / 2 + 34))
+    wa = -math.degrees(math.atan2(wyv, wxv)); ws = [64 * (0.84 + 0.13 * i) for i in range(4)]; L = sum(ws) + 3 * 13; E = (bx + wxv * (L / 2 + 34), by + wyv * (L / 2 + 34))
     arrow = bez((792, 452), (E[0] + 150, min(540, E[1] + 96)), E, 80); im = sweep(im, arrow, 44, 28, grunge="light")   # the cavalry's ride round to the road
     pos = -L / 2
     for i, w_ in enumerate(ws): c_ = pos + w_ / 2; im = block(im, (bx + wxv * c_, by + wyv * c_), NAVY, w_, w_ * 0.63, wa, "cav"); pos += w_ + 13   # the wall across the road, bigger toward us
@@ -168,9 +170,9 @@ def thumb_A2():
     al = np.array(pl.split()[3]).astype(np.float32) * np.clip((H - 4 - yy) / 90, 0, 1); pl.putalpha(Image.fromarray(al.astype(np.uint8))); put(im, pl, off=(-12, 8), r=14, a=0.7)
     # the red brush band and the word
     rng = np.random.default_rng(11); band = Image.new("RGBA", (W, H), (0, 0, 0, 0)); db = ImageDraw.Draw(band); x1 = 742; y_t, y_b = 552, 690
-    top = [(i * x1 / 40, y_t + rng.uniform(-4, 4)) for i in range(41)]; right = [(x1 + rng.uniform(-14, 16), y_t + j * (y_b - y_t) / 12) for j in range(13)]; bot = [(i * x1 / 40, y_b + rng.uniform(-6, 6)) for i in range(40, -1, -1)]
+    top = [(i * x1 / 40, y_t + rng.uniform(-2, 2)) for i in range(41)]; right = [(x1 + rng.uniform(-14, 16), y_t + j * (y_b - y_t) / 12) for j in range(13)]; bot = [(i * x1 / 40, y_b + rng.uniform(-6, 6)) for i in range(40, -1, -1)]
     db.polygon([(0, y_t)] + top + right + bot + [(0, y_b)], fill=(186, 26, 30, 255))
-    n = cv2.GaussianBlur(rng.random((H // 2, W // 2)).astype(np.float32), (0, 0), 1.6); n = cv2.resize((n - n.min()) / (n.max() - n.min()), (W, H)); al = np.array(band.split()[3]).astype(np.float32) * np.clip(0.92 + 0.5 * (n - 0.35), 0.88, 1.0); band.putalpha(Image.fromarray(al.astype(np.uint8)))
+    n = cv2.GaussianBlur(rng.random((H // 2, W // 2)).astype(np.float32), (0, 0), 1.6); n = cv2.resize((n - n.min()) / (n.max() - n.min()), (W, H)); al = np.array(band.split()[3]).astype(np.float32) * np.clip(0.97 + 0.3 * (n - 0.35), 0.95, 1.0); band.putalpha(Image.fromarray(al.astype(np.uint8)))
     put(im, band, off=(4, 8), r=8, a=0.7); f = F(AN, 116); d = ImageDraw.Draw(im); d.text((36 + 4, 560 + 5), "HE CORNERED LEE.", font=f, fill=(60, 6, 8, 255)); d.text((36, 560), "HE CORNERED LEE.", font=f, fill=CREAM + (255,))
     return im.convert("RGB")
 # =====================================================================================================================
@@ -193,12 +195,16 @@ def thumb_B2():
     f2 = F(OS_, 44); t = "THEN CAME THE WHITE FLAG"; x = W - 34 - d.textlength("HE CORNERED", font=f) + 8; sp = (W - 38 - x - sum(d.textlength(c, font=f2) for c in t)) / (len(t) - 1)
     for c in t: d.text((x + 2, 352 + 3), c, font=f2, fill=(4, 10, 26, 255)); d.text((x, 352), c, font=f2, fill=(240, 212, 140, 255)); x += d.textlength(c, font=f2) + sp
     # the seal (red wax, crossed sabres)
-    sx, sy, sr = 690, 548, 76; seal = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(seal)
+    sx, sy, sr = 690, 544, 86; seal = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(seal)
     ds.polygon([(sx + math.cos(t_) * (sr + 9 * math.sin(t_ * 9) + 3), sy + math.sin(t_) * (sr + 9 * math.sin(t_ * 9) + 3)) for t_ in np.linspace(0, 6.283, 180)], fill=(150, 18, 22, 255))
     ds.ellipse([sx - sr + 10, sy - sr + 10, sx + sr - 10, sy + sr - 10], fill=(186, 28, 30, 255), outline=(110, 10, 14, 255), width=4)
     hl_ = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(hl_).ellipse([sx - sr + 22, sy - sr + 18, sx + 4, sy - 12], fill=(246, 130, 110, 90)); seal.alpha_composite(blur(hl_, 6))
+    sa = np.array(seal.split()[3]).astype(np.float32) / 255; shd = np.clip(((xx - sx) + (yy - sy)) / (2.0 * sr), -1, 1)                 # the wax is lit from the upper left
+    dk = Image.new("RGBA", (W, H), (40, 0, 4, 0)); dk.putalpha(Image.fromarray((np.clip(shd, 0, 1) * 150 * sa).astype(np.uint8))); seal.alpha_composite(dk)
+    lt = Image.new("RGBA", (W, H), (255, 150, 130, 0)); lt.putalpha(Image.fromarray((np.clip(-shd, 0, 1) * 70 * sa).astype(np.uint8))); seal.alpha_composite(lt)
+    ds = ImageDraw.Draw(seal); rb = [sx - sr + 13, sy - sr + 13, sx + sr - 13, sy + sr - 13]; ds.arc(rb, 170, 300, fill=(244, 128, 110, 210), width=3); ds.arc(rb, 350, 120, fill=(92, 6, 10, 230), width=3)
     for sg in (-1, 1):                                                                                                               # two curved sabres
-        pts = [(sx + sg * (-48 + 96 * t_), sy + 37 - 74 * t_ - 15 * math.sin(t_ * math.pi)) for t_ in np.linspace(0, 1, 24)]
+        pts = [(sx + sg * (-54 + 108 * t_), sy + 42 - 84 * t_ - 17 * math.sin(t_ * math.pi)) for t_ in np.linspace(0, 1, 24)]
         ds.line(pts, fill=(34, 26, 22, 255), width=11, joint="curve"); ds.line(pts, fill=(226, 228, 232, 255), width=6, joint="curve")
         hx, hy = pts[0]; ds.line([(hx - 12, hy - 4), (hx + 12, hy + 6)], fill=(214, 172, 92, 255), width=6); ds.ellipse([hx - 8 - sg * 6, hy + 2, hx + 8 - sg * 6, hy + 18], outline=(214, 172, 92, 255), width=4)
     put(im, seal, off=(4, 8), r=9, a=0.7)
