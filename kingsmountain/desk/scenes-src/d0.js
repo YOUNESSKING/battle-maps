@@ -30,6 +30,7 @@ const crest=[[1862,1002],[1634,1118],[1940,962]].map((p,i)=>D.unit("red",p,{t:[t
 D.pin(KM,"brass",{t:tK,k:1.7,until:DIVE+.1,id:"pin-ridge"});
 D.tag(KM,"KINGS MOUNTAIN",{t:tK+2/30,dx:36,dy:44,size:56,rot:-1.2,until:DIVE-.3,id:"kings-mountain-a"});
 D.cam(16.5,1.0,{at:KM,s:2.6,tilt:10,rot:0},"power2.in");
+D.cam(17.2,1.345,{at:KM,s:2.6,tilt:10,rot:0},"power2.out");   // the push eases out from its own speed at 17.2 s (it used to stop dead at 17.5 s: a jerk)
 D.lampT.to(16.6,.9,.25);
 D.hide([uKM,uW,...crest],DIVE-.35,.3);
 D.date(DIVE+1,null);                                                    // under the dive: the battle scene carries its own slip
@@ -50,8 +51,8 @@ CAP(D.doc(CLEAR,tMar-.2,{img:"doc_draper_p510.jpg",lines:4,crop:[310,1088],scrol
 const tTw=P("k-5","Two months later"), t6=P("k-6","One week after");
 D.num(tSix,t6-.35,{n:"600+",caption:"PRISONERS",from:0,to:600,ring:P("k-5","Hold on"),rot:-1.2,top:110,id:"600-prisoners"});
 /* the column goes past Gilbert Town and OFF the sheet's upper edge before the slip turns to December: by then they were far to the north-east */
-/* 2j: the column keeps to the printed road from the ridge toward Gilbert Town, then turns off to Biggerstaff's (no road printed there) */
-const B1=[[1787,1040],[1868,985],[1884,905],[1750,842],[1620,806],[1400,804],[1230,787],[1165,690],[1140,535]], B2={bez:[[1140,535],[1200,330],[1640,230],[1900,-20]]}, B2X={bez:[[1900,-20],[1950,-68],[2000,-116],[2050,-164]]};
+/* the same trace as q4 and r1: the printed road from the ridge toward Gilbert Town, off it below the town, then across country to Biggerstaff's */
+const B1=[[1787,1040],[1868,985],[1884,905],[1750,842],[1620,806],[1400,804],[1230,787],[1100,778],[1010,762],[985,700],[1040,610],[1112,545]], B2={bez:[[1112,545],[1190,490],[1640,230],[1900,-20]]}, B2X={bez:[[1900,-20],[1950,-68],[2000,-116],[2050,-164]]};
 const th1=D.thread(B1,tMar-.1,2.3), th2=D.thread(B2,tMar+1.9,1.9,{ease:"none"});
 D.cam(tMar-.6,2.2,{x:1690,y:640,s:.36,tilt:20,rot:-1},"sine.inOut"); D.drift(tMar+1.6,2.4,{push:.03});
 D.cam(tTw-.3,3.2,{x:1660,y:720,s:.33,tilt:23,rot:-1.5}); D.drift(tTw+2.9,3.4,{push:.03});
@@ -95,7 +96,7 @@ const th3=D.thread([B1,B2],tPr-.1,2.6,{until:tHu-.3}), c3=D.column(["r","r","r"]
 D.land("prisoners-go",tPr,"the red column starts again");
 D.slip(P("k-7","prisoners"),tMen-.25,"THE PRISONERS",{size:60,right:130,bottom:150});
 D.cam(tMen-.3,2.6,{x:1240,y:770,s:.37,tilt:21,rot:-1.6});
-const w1=D.unit("blue",[1500,900],{t:tMen+2/30,id:"winners-1"}), w2=D.unit("blue",[1620,960],{t:tMen+.2});
+const w1=D.unit("blue",[1540,985],{t:tMen+2/30,id:"winners-1"}), w2=D.unit("blue",[1670,1030],{t:tMen+.2});
 D.move(w1,[[1040,690],[640,430],[330,300]],tMen+.5,5); D.move(w2,[[1180,800],[800,560],[480,400]],tMen+.5,5); D.hide([w1,w2],tHu+1.2,.8);
 D.slip(P("k-7","the men who beat"),tHu-.3,"THE MEN WHO BEAT THEM",{size:50,right:130,bottom:150});
 D.big(tHu,tRi-.5,"1930",{id:"year-1930",out:.4,top:230}); D.date(P("k-7","fifty years later"),"1930");

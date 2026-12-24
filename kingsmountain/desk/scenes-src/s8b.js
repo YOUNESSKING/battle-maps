@@ -46,6 +46,9 @@ D.torch([3080,210],tCh-.4,null,{scale:.9,fade:2.6});   // the candle carries the
 left(tCh,"KINGS<br>MOUNTAIN<br>1780",84,84,8);
 const nx=D.slip(tFi,null,"NEXT",{left:90,top:400,size:46,rot:-.6,ox:true,id:"next"});
 left(tDm,"DANIEL MORGAN",60,510,4); left(tCo,"AND THE COWPENS",54,590,4);
+/* the last movement, on the last word: a light and a pin on the Cowpens, and a slow red ring that is still being drawn as the voice stops */
+const tLw=W("s-5","Cowpens"); D.torch("cowpens",tLw-.5,null,{scale:.42,fade:2.2}); D.pin("cowpens","brass",{t:tLw+1/30,k:1.4,id:"pin-the-cowpens"});
+const lastR=D.ring("cowpens",tLw,{w:170,h:120,id:"ring-the-cowpens"}).el.querySelector("path"), eR=gsap.parseEase("sine.inOut"); D.always(t=>{ const u=Math.max(0,Math.min(1,(t-tLw)/3)); lastR.style.strokeDashoffset=t<tLw?"110":(102-102*eR(u)).toFixed(3); });
 
 /* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in, or frame 0 shows a name that frame 1 hides */
 window.addEventListener("load",()=>D._frame(D.tl.time())); document.fonts.ready.then(()=>D._frame(D.tl.time()));

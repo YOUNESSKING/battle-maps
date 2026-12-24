@@ -15,8 +15,13 @@ D.tag(BIG,"BIGGERSTAFF’S",{dx:36,dy:-118,size:38,rot:-1,until:tAm});
 D.cam(0,1.5,{x:1560,y:960,s:.5,tilt:18,rot:-1},"power2.inOut"); D.drift(1.5,4.3,{push:.03});
 D.banner("winnsboro",{side:"red",name:"Cornwallis",portrait:"cornwallis_head.png",t:W("r-7","heard"),until:tAm,k:1.3,dx:0,dy:-58});
 D.date(tHe,"10 NOVEMBER 1780");
-D.quote(tHe,tAm-.15,{text:"“… the hanging poor old Colonel Mills … was <em>an act of the most Savage barbarity.</em>”",by:"CORNWALLIS, 10 NOVEMBER 1780",left:950,top:250,width:735,size:61,id:"quote-cornwallis"});
+D.quote(tHe,tAm-.15,{text:"“… the hanging poor old Colonel Mills … was <em class=\"mk\">an act of the most Savage barbarity.</em>”",by:"CORNWALLIS, 10 NOVEMBER 1780",left:950,top:250,width:735,size:61,id:"quote-cornwallis"});
+/* the marker runs over the quoted words as they are spoken: two lines on the card, "an act of the most" then "Savage barbarity" */
+(()=>{ const m=document.querySelector("em.mk"), W2=[W("r-7","an"),P("r-7","savage")], words=m.textContent.split(" "), cut=words.findIndex(w=>/^savage/i.test(w)); m.textContent="";
+  [[words.slice(0,cut).join(" "),W2[0],1.1],[words.slice(cut).join(" "),W2[1],1.0]].forEach(([s,t,d],i)=>{ const e=document.createElement("span"); e.textContent=s; e.style.cssText="background:linear-gradient(rgba(255,205,40,.55),rgba(255,205,40,.55)) no-repeat 0 60%/0% 86%"; if(i) m.appendChild(document.createTextNode(" ")); m.appendChild(e);
+    D.always(q=>{ const k=Math.max(0,Math.min(1,(q-t)/d)).toFixed(4); if(e.__k!==k){ e.__k=k; e.style.backgroundSize=`${(k*100).toFixed(2)}% 86%`; } }); D.land(i?"mark-savage-barbarity":"mark-an-act",t,"marker starts"); }); })();
 D.cam(tAm-.2,2.6,{x:1600,y:760,s:.42,tilt:20,rot:-1},"sine.inOut"); D.drift(tAm+2.4,3.6,{push:.04});
+D.slip(P("r-7","American general"),tGa-.25,"THE AMERICAN GENERAL",{right:110,top:150,size:58});
 D.slip(tGa,tTh-.3,"HORATIO GATES",{sub:"The American general",right:110,top:150,size:58});
 D.quote(tTh,tEa-.15,{text:"“… this is <em>crying rogue first.</em>”",by:"GENERAL HORATIO GATES TO CONGRESS",left:460,top:330,width:1000,size:96,id:"quote-gates"});
 D.cam(tEa-.2,2.8,{x:1160,y:700,s:.8,tilt:13,rot:-.4},"sine.inOut");

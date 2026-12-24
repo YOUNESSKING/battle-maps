@@ -73,12 +73,12 @@ D.time(tEv,"EVENING"); D.place("cowpens",{name:tCp+1/30}); D.pin("cowpens","blue
 const pk=[[960,950],[1006,962],[1052,966],[1098,956]].map((p,i)=>lift(D.unit("blue",p,{type:"cavalry",t:tPi+.15*i,id:i?null:"picked-men"})));
 D.num(t9,tAl-.1,{n:ABOUT+"900",caption:"PICKED RIFLEMEN",right:110,top:110,size:180,id:"about-900"});
 /* the ride: four mounted boxes one behind the other, by distance along the road */
-const RP=D.path([[900,925],[1000,958],[1098,956],[1135,925],[1168,898],[1178,892]]), SS=D.track(0), GAP=108; const L0=(()=>{ let best=0,bd=1e9; for(let q=0;q<=400;q++){ const s=RP.L*q/400,p=RP.at(s),d=Math.hypot(p[0]-2196,p[1]-1912); if(d<bd){bd=d;best=s;} } return best; })();
+const RP=D.path([[900,925],[1000,958],[1098,956],[1120,926],[1146,889],[1163,884],[1178,890]]), SS=D.track(0), GAP=108; const L0=(()=>{ let best=0,bd=1e9; for(let q=0;q<=400;q++){ const s=RP.L*q/400,p=RP.at(s),d=Math.hypot(p[0]-2196,p[1]-1912); if(d<bd){bd=d;best=s;} } return best; })();
 SS.v0=L0; pk.forEach((u,i)=>{ const own=u.pos, lag=3-i; const s0=[[960,950],[1006,962],[1052,966],[1098,956]][i]; u.pos=t=>{ const a=Math.max(0,Math.min(1,(t-tRd+.1)/.6)), sc=D.camAt(t).s, q=RP.at(SS.at(t)-lag*GAP/sc); return [s0[0]*2+(q[0]-s0[0]*2)*a, s0[1]*2+(q[1]-s0[1]*2)*a]; }; });
 SS.to(tRd,tFo-tRd-.1,L0+(RP.L-L0)*.62,"sine.inOut").to(tFo+.5,tFt-tFo-.4,RP.L,"sine.inOut"); D.land("the-ride-starts",tRd,"the mounted column moves off");
 D.cam(tRd-.2,3.4,{x:1120,y:885,s:1.75,tilt:8,rot:0},"sine.inOut"); D.time(tAl,"ALL NIGHT"); D.rain(tAl+.2,tAf+1.0);
 D.night(tSu-.6,false,2.0); D.time(tSu,"SUNRISE"); D.date(tSu,"7 OCTOBER 1780");
-D.ring([1168,898],tFo,{w:230,h:140,until:tAf-.1}); D.tag([1174,930],"BROAD RIVER",{t:tBr,dx:40,dy:20,size:50,rot:0,until:tAf-.1});
+D.ring("cherokee_ford",tFo,{w:230,h:140,until:tAf-.1}); D.place("river_broad",{name:tBr}).nm.to(tAf-.1,.4,0);   // the printed river name, on its word
 D.time(tAf,"AFTERNOON"); D.cam(tAf-.3,2.6,{x:1195,y:850,s:1.75,tilt:9,rot:0},"sine.inOut");
 D.banner(uF,{side:"red",name:"Ferguson",portrait:FERG,t:tFr,until:tWa-.2,k:1.2,id:"banner-ferguson-ridge"});
 D.cam(tWh-.3,2.6,{x:1211,y:848,s:1.95,tilt:10,rot:0},"sine.inOut");
