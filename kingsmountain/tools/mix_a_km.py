@@ -11,6 +11,10 @@ SR, db, ED = S.SR, S.db, S.ED; L = ED.load(); f0, f1 = S.window(L, a.a, a.b); T0
 rms = lambda x: float(np.sqrt(np.mean(x.astype(np.float64) ** 2)) + 1e-9); dB = lambda x: 20 * np.log10(x + 1e-9)
 vf, vn = S.voice_file(a.voice); k = S.locked(L, f0, f1, vf)
 vo = S.load(vf)[:, :1].copy(); i0 = int(round(T0 * SR)); allv = np.abs(vo).max(1) > .02; vr = rms(vo[allv]); vo = S.fit(vo[i0:], n); voiced = np.abs(vo).max(1) > .02; vo = vo * (db(-20) / vr)     # voice at -20 dB RMS where it speaks
+# the voice's own peaks are caught here, on the voice alone (2 ms look-ahead, 60 ms back): at the film's level they passed full scale and the LAST limiter dipped whole syllables by 3 dB (V9 gate A12)
+from scipy.ndimage import minimum_filter1d
+_c = db(-9.8); _q = np.minimum(1, _c / np.maximum(np.abs(vo[:, 0]), 1e-9)); _q = minimum_filter1d(_q, int(.004 * SR) | 1); _r = minimum_filter1d(_q, int(.06 * SR) | 1); _q = np.minimum(_q, uniform_filter1d(_r, int(.03 * SR))); _q = uniform_filter1d(_q, int(.002 * SR)); vo = np.clip(vo * _q[:, None].astype(np.float32), -_c, _c)
+print(f"voice peaks: held under {dB(_c):.1f} dB before the mix; turned down more than 1 dB during {100 * float((_q < .891).mean()):.2f} % of the film"); del _q, _r
 env = uniform_filter1d(voiced.astype(np.float32), int(.35 * SR)); gap = 1 - np.clip(uniform_filter1d(voiced.astype(np.float32), int(1.6 * SR)) * 8, 0, 1)
 # ------------------------------------------------ music: one bed after another, slow level ride, 4 s crossfades in the chapter gaps
 def track(name):
@@ -101,7 +105,7 @@ x *= g; mix += x; del x                                       # the gun stem = t
 mix += kit; del kit
 pre = a.out + ".pre.wav"; sf.write(pre, mix, SR, subtype="FLOAT")
 if "v9_opening" in L["on"] and T0 == 0:          # the opening's effects stem (opening_v9.py sfx): its levels are peak dBFS against the film at -14 LUFS, so it is laid in under the gain that is still to come
-    g9 = db(-14.0 - S.lufs(pre)[0]); st = S.fit(S.load(f"{S.K}/build/v9/fx_stem.wav"), n); mix += st / g9; sf.write(pre, mix, SR, subtype="FLOAT"); sf.write(f"{S.K}/build/v9/voice_stem.wav", VO * g9, SR); print(f"V9 opening: effects stem in, voice stem written (gain {dB(g9):+.1f} dB)")
+    g9 = db(-14.0 - S.lufs(pre)[0]); st = S.fit(S.load(f"{S.K}/build/v9/fx_stem.wav"), n); mix += st / g9; sf.write(pre, mix, SR, subtype="FLOAT"); sf.write(f"{S.K}/build/v9/voice_stem.wav", VO * g9, SR, subtype="FLOAT"); print(f"V9 opening: effects stem in, voice stem written (gain {dB(g9):+.1f} dB)")
 del mix; I, gg, i, p = S.master(pre, a.out); os.remove(pre)
 print(f"MIX A ({vn}): {n / SR:.3f} s -> {i:.1f} LUFS, true peak {p:.1f} dBTP | {ntap} taps, {ncard} cards, {k['shots']} flintlock shots | music under the voice {lv:.1f} dB | effects closer than 6 dB to a word: {masked} of {len(ve)} slots")
 print("beds:", "; ".join(used)); nodesk and print("no land.json yet (no taps / cards) for:", ", ".join(nodesk)); print("wrote", os.path.relpath(a.out, S.K))

@@ -13,4 +13,12 @@ def luma_frames(path, t0, t1, fps):
         if len(b) < 320 * 180: break
         x = np.frombuffer(b, np.uint8).astype(np.float32); m.append(x.mean()); s.append(x.std())
     return None, np.float32(m), np.float32(s)
-G.luma_frames = luma_frames; G.main()
+G.luma_frames = luma_frames
+_l = G.check_labels
+def check_labels(m, film):                                                            # the label boxes are in 1920 x 1080 px: a 720p working cut is enlarged for the reading (only the part that holds the labels)
+    h = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=height", "-of", "csv=p=0", film], capture_output=True, text=True).stdout.strip().strip(","))
+    if h == 1080 or not m.get("labels"): return _l(m, film)
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        t = d + "/l.mp4"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", film, "-t", str(max(x["t"] for x in m["labels"]) + 1), "-an", "-vf", "scale=1920:1080:flags=lanczos", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", t], check=True); _l(m, t)
+G.check_labels = check_labels; G.main()

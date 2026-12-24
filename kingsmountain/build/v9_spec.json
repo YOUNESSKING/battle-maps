@@ -2,7 +2,7 @@
  "_": "The V9 opening of Battle 30 (STYLE_LOCK 2i, research/look_lock_v9/LOCK.md). Root = kingsmountain/. No kit file is in the repo. Used by tools/assemble_v9_km.sh.",
  "root": "..",
  "kit_work": "/home/user/kits/first-light/work_kingsmountain",
- "film": "build/KingsMountain_cut4_A_720p.mp4",
+ "film": "build/KingsMountain_cut6_A_720p.mp4",
  "manifest": "v9_lock_manifest.json",
  "fps": 30,
  "size": [
@@ -370,6 +370,16 @@
     "source": "Epidemic Sound",
     "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
     "on": "soft landing on the battle map"
+   },
+   {
+    "kind": "landing",
+    "t": 19.3,
+    "db": -12,
+    "tail": 0.35,
+    "tail_fade": 0.25,
+    "source": "Epidemic Sound",
+    "file": "ES_Rocks, Impact, Heavy, Drop On Ground, Grit - Epidemic Sound.wav",
+    "on": "the low body of the landing on the battle map (its upper part is kept under the voice)"
    }
   ]
  },
