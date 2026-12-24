@@ -137,3 +137,10 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
     FACT_NOTES supports "many", not "most", so the line is re-voiced in place as "Many of their prisoners..." (same slot, 25.05 s for
     25.08 s; word times refreshed for that paragraph only). The voice A conversion had already read the old file, so its chunks over
     s-4 are converted again when the run ends, together with the check of the r-4 join.
+25. **Moving 3D desk shots: three planned (the orchestrator's suggestion, pending the owner's word).** (1) the opening desk shot where
+    the pin lands (V9 block); (2) the return from the battle, the rise out of the cloud onto the desk; (3) the film's last shot, a
+    pull-back from the desk (evening light allowed). 2 and 3 are rendered at 1920x1080 after the opening's two renders, with the 2j
+    sheet as the print, and stay swappable: if the film is otherwise finished first, it is delivered with the still-plate version of
+    that moment and the report says so. The opening's two long renders (orbit title, desk shot) were started on 24 Dec before the
+    V9 lock reached main, from the test branch's near-final recipe, at the orchestrator's request; the opening itself is built only
+    once the lock files are on main.
