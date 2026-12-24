@@ -91,3 +91,8 @@ PLATES=1 bash tools/desk_rq_km.sh d0 f1 f2                     # builds, then re
 - Banner cloth is the approved V7 kit red / blue, not exactly the 2h box colours. Its name is about 23 px high type: use `k:1.3` or a `D.tag` when the name must carry alone on a phone.
 - A camera hand-over to the dive needs `breathe:false` in that scene and a matched first dive frame.
 - `D.move` calls of one unit must be written in time order.
+
+## The moving 3D shots (kit renders, outside the repo)
+- All four run from one resumable queue in the kit work folder: `v9/chain.sh` (its first lines give the start/resume command), log `v9/chain.log`. Order: orbit title, opening desk shot, rise, pull-back.
+- Opening desk shot: print = `plate_tools/make_atlas_print.py` (no names: each one is cut by the frame edge, a card or the raised name). For `opening_v9.py`: `print_canvas [4740,3555]`, `print_offset [5,116]`, uv dump `v9/v9_atlas_uv.json`.
+- `tools/first_light/kingsmountain/tools/render_move.py rise|pullback` (+ `km_move.py`): the rise ends on the plate view of q4 at 3.6 s (it replaces q4 frames 0-107), the pull-back starts on the last view of s8b. If the camera of q4 (0-3.9 s), the end of s8b, or their plates change, the numbers in `SHOTS` must be taken again.
