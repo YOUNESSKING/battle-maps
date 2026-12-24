@@ -66,5 +66,5 @@
 !/battle_desk/
 /battle_desk/build/
 /battle_desk/rounds/*_map_5760.jpg
-/battle_desk/voice/*.wav
+/battle_desk/voice_test/*.wav
 /battle_desk/__pycache__/

@@ -1,0 +1,323 @@
+{
+ "wav": "voice_A_pauses.wav",
+ "duration": 78.665,
+ "film_start_of_passage": 369.76,
+ "note": "start/end = seconds inside voice_A_pauses.wav; the first word of each phrase starts within 20 ms of 'start'. Add a lead of your own for a film test.",
+ "phrases": [
+  {
+   "n": 1,
+   "para": "h-2",
+   "text": "The riflemen tied their horses,",
+   "start": 0.0,
+   "end": 1.885,
+   "pause_after": 0.35,
+   "kind": "breath"
+  },
+  {
+   "n": 2,
+   "para": "h-2",
+   "text": "and split into two columns.",
+   "start": 2.235,
+   "end": 3.83,
+   "pause_after": 0.8,
+   "kind": "stop"
+  },
+  {
+   "n": 3,
+   "para": "h-2",
+   "text": "Campbell and Shelby took the narrow south-western end,",
+   "start": 4.63,
+   "end": 7.495,
+   "pause_after": 0.3,
+   "kind": "breath"
+  },
+  {
+   "n": 4,
+   "para": "h-2",
+   "text": "with Sevier beside them.",
+   "start": 7.795,
+   "end": 9.2,
+   "pause_after": 0.7,
+   "kind": "stop"
+  },
+  {
+   "n": 5,
+   "para": "h-2",
+   "text": "Cleveland and Williams walked round to the far side,",
+   "start": 9.9,
+   "end": 12.725,
+   "pause_after": 0.35,
+   "kind": "breath"
+  },
+  {
+   "n": 6,
+   "para": "h-2",
+   "text": "and Winston swung wide to close the last gap.",
+   "start": 13.075,
+   "end": 15.63,
+   "pause_after": 1.0,
+   "kind": "stop"
+  },
+  {
+   "n": 7,
+   "para": "h-2",
+   "text": "At about three in the afternoon,",
+   "start": 16.63,
+   "end": 18.265,
+   "pause_after": 0.4,
+   "kind": "breath"
+  },
+  {
+   "n": 8,
+   "para": "h-2",
+   "text": "the ring closed.",
+   "start": 18.665,
+   "end": 19.66,
+   "pause_after": 0.9,
+   "kind": "stop"
+  },
+  {
+   "n": 9,
+   "para": "h-2",
+   "text": "The ridge was surrounded.",
+   "start": 20.56,
+   "end": 21.865,
+   "pause_after": 1.8,
+   "kind": "held"
+  },
+  {
+   "n": 10,
+   "para": "h-3",
+   "text": "Campbell's and Shelby's men went up first.",
+   "start": 23.665,
+   "end": 25.83,
+   "pause_after": 0.7,
+   "kind": "stop"
+  },
+  {
+   "n": 11,
+   "para": "h-3",
+   "text": "Ferguson answered with a bayonet charge.",
+   "start": 26.53,
+   "end": 28.975,
+   "pause_after": 0.9,
+   "kind": "stop"
+  },
+  {
+   "n": 12,
+   "para": "h-3",
+   "text": "The riflemen had no bayonets,",
+   "start": 29.875,
+   "end": 31.81,
+   "pause_after": 0.35,
+   "kind": "breath"
+  },
+  {
+   "n": 13,
+   "para": "h-3",
+   "text": "so they ran,",
+   "start": 32.16,
+   "end": 33.065,
+   "pause_after": 0.3,
+   "kind": "breath"
+  },
+  {
+   "n": 14,
+   "para": "h-3",
+   "text": "to the bottom of the hill.",
+   "start": 33.365,
+   "end": 34.71,
+   "pause_after": 1.0,
+   "kind": "stop"
+  },
+  {
+   "n": 15,
+   "para": "h-3",
+   "text": "And when the charge was called back,",
+   "start": 35.71,
+   "end": 37.325,
+   "pause_after": 0.35,
+   "kind": "breath"
+  },
+  {
+   "n": 16,
+   "para": "h-3",
+   "text": "they turned,",
+   "start": 37.675,
+   "end": 38.48,
+   "pause_after": 0.4,
+   "kind": "breath"
+  },
+  {
+   "n": 17,
+   "para": "h-3",
+   "text": "and came back up,",
+   "start": 38.88,
+   "end": 39.945,
+   "pause_after": 0.3,
+   "kind": "breath"
+  },
+  {
+   "n": 18,
+   "para": "h-3",
+   "text": "from tree to tree.",
+   "start": 40.245,
+   "end": 41.39,
+   "pause_after": 0.9,
+   "kind": "stop"
+  },
+  {
+   "n": 19,
+   "para": "h-3",
+   "text": "Then again,",
+   "start": 42.29,
+   "end": 43.085,
+   "pause_after": 0.3,
+   "kind": "breath"
+  },
+  {
+   "n": 20,
+   "para": "h-3",
+   "text": "on the other side.",
+   "start": 43.385,
+   "end": 44.43,
+   "pause_after": 0.9,
+   "kind": "stop"
+  },
+  {
+   "n": 21,
+   "para": "h-3",
+   "text": "Each charge left more of Ferguson's men on the slope,",
+   "start": 45.33,
+   "end": 48.215,
+   "pause_after": 0.4,
+   "kind": "breath"
+  },
+  {
+   "n": 22,
+   "para": "h-3",
+   "text": "and each time the ring came back tighter.",
+   "start": 48.615,
+   "end": 50.72,
+   "pause_after": 1.0,
+   "kind": "stop"
+  },
+  {
+   "n": 23,
+   "para": "h-4",
+   "text": "After most of an hour,",
+   "start": 51.72,
+   "end": 53.105,
+   "pause_after": 0.3,
+   "kind": "breath"
+  },
+  {
+   "n": 24,
+   "para": "h-4",
+   "text": "the Loyalists were crowded into their own camp,",
+   "start": 53.405,
+   "end": 55.79,
+   "pause_after": 0.3,
+   "kind": "breath"
+  },
+  {
+   "n": 25,
+   "para": "h-4",
+   "text": "at the north-eastern end.",
+   "start": 56.09,
+   "end": 57.485,
+   "pause_after": 0.8,
+   "kind": "stop"
+  },
+  {
+   "n": 26,
+   "para": "h-4",
+   "text": "White flags went up.",
+   "start": 58.285,
+   "end": 59.54,
+   "pause_after": 0.9,
+   "kind": "stop"
+  },
+  {
+   "n": 27,
+   "para": "h-4",
+   "text": "By several accounts,",
+   "start": 60.44,
+   "end": 61.665,
+   "pause_after": 0.3,
+   "kind": "breath"
+  },
+  {
+   "n": 28,
+   "para": "h-4",
+   "text": "Ferguson cut them down himself.",
+   "start": 61.965,
+   "end": 63.71,
+   "pause_after": 1.5,
+   "kind": "held"
+  },
+  {
+   "n": 29,
+   "para": "h-4",
+   "text": "Then he rode for the line.",
+   "start": 65.21,
+   "end": 66.545,
+   "pause_after": 0.8,
+   "kind": "stop"
+  },
+  {
+   "n": 30,
+   "para": "h-4",
+   "text": "He was shot from the saddle.",
+   "start": 67.345,
+   "end": 68.78,
+   "pause_after": 2.0,
+   "kind": "held"
+  },
+  {
+   "n": 31,
+   "para": "h-4",
+   "text": "His second in command,",
+   "start": 70.78,
+   "end": 72.175,
+   "pause_after": 0.3,
+   "kind": "breath"
+  },
+  {
+   "n": 32,
+   "para": "h-4",
+   "text": "Captain Abraham de Peyster,",
+   "start": 72.475,
+   "end": 74.13,
+   "pause_after": 0.3,
+   "kind": "breath"
+  },
+  {
+   "n": 33,
+   "para": "h-4",
+   "text": "of New York,",
+   "start": 74.43,
+   "end": 75.335,
+   "pause_after": 0.35,
+   "kind": "breath"
+  },
+  {
+   "n": 34,
+   "para": "h-4",
+   "text": "raised a white flag,",
+   "start": 75.685,
+   "end": 76.94,
+   "pause_after": 0.5,
+   "kind": "breath"
+  },
+  {
+   "n": 35,
+   "para": "h-4",
+   "text": "and asked for quarter.",
+   "start": 77.44,
+   "end": 78.665,
+   "pause_after": 0.0,
+   "kind": "end"
+  }
+ ]
+}
