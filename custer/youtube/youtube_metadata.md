@@ -14,12 +14,14 @@ Test (0c item 1: what does the viewer think is true, does the word flip it?). Ca
 | HE NEVER LOST. | invincible | Yes | FALSE (Trevilian Station 1864, Buckland Mills 1863) | Rejected, never use |
 Not used: HE RAN. / HE SNUCK OUT. / HE WON. / HE WAITED. (already used on other films) and anything on the Little Bighorn.
 
-## Titles (vidIQ score, long)
-| | Title | vidIQ |
-|---|---|---|
-| **A** (locked format, recommended MAIN) | George Armstrong Custer's Top 3 Legendary Tactical Moves \| The General Last in His Class Who Beat Jeb Stuart | **91** |
-| B (famous-battle curiosity) | Everyone Knows How Custer Lost. Almost Nobody Knows How He Won. | **92** |
-| C (hybrid: name + the three results) | George Armstrong Custer: How the Man Last in His Class Stopped Jeb Stuart, Routed Early and Cut Off Lee | **94** |
+## Titles (vidIQ score, long) - YouTube limit: 100 characters (`tools/check_titles.py` runs before the guide is built)
+| | Title | vidIQ | Chars |
+|---|---|---|---|
+| **A** (locked format, recommended MAIN, OWNER TO CONFIRM) | Custer's Top 3 Legendary Tactical Moves \| You Know How He Lost, Not How He Won | **93** | 78 |
+| B (famous-battle curiosity) | Everyone Knows How Custer Lost. Almost Nobody Knows How He Won. | **92** | 63 |
+| C (locked format, Stuart angle) | Custer's Top 3 Legendary Tactical Moves \| The General Last in His Class Who Beat Jeb Stuart | **92** | 91 |
+
+Replaced 2026-12-24: the first titles A (108 characters) and C (103) were over YouTube's 100 and could not be typed into Studio. In C, "Stopped" is the safer verb (he led a brigade under Gregg; the fight is often called a draw that stopped Stuart); that wording is not scored. The notes below are about the old titles.
 
 Why A uses "Beat Jeb Stuart" and not "Took Lee's Last Supply Trains" (both 91): per 0c item 2 the title states the famous result and the word supplies the surprising how. "Took Lee's Last Supply Trains" already says Lee + the trains, so HE CORNERED LEE. would repeat it (the Longstreet critics rejected exactly that). "Last in His Class ... Beat Jeb Stuart" + HE CORNERED LEE. reads: the bottom of his class beat Stuart, and then cornered Lee? (how?). "Beat" = East Cavalry Field was a Union win and Stuart never reached the Union rear [V NPS]; if the owner wants a safer verb use "Stopped".
 Other scored, not chosen: "...The Boy General Who Took Lee's Last Supply Trains" 91 (best alternative if the owner wants the Lee story in the title; then it only pairs with a different word); "...The Boy General Who Stopped Jeb Stuart" 84; "...The Boy General Who Saved Gettysburg's Rear" 86 (overstates); "...The Cavalry General Who Beat Jeb Stuart at Gettysburg" 84; "Custer Before the Little Bighorn: The 3 Civil War Battles He Won" 92 (loose: Custer was one part of each battle); "George Armstrong Custer: Gettysburg, Cedar Creek and the Last Road Out for Lee" 87; "... Routed Early and Trapped Lee" 96 (overstates).
