@@ -108,6 +108,8 @@ And what the two critics found on the first V9 draft, all put right in V9: a one
 | H | every label in the manifest reads back by OCR exactly as written |
 | F2 | no one-frame light step anywhere in the film outside the cuts the manifest lists (`"cuts"`) |
 | I | the film is tagged bt709 (one colour matrix for kit clips, our renders, the block's pieces and the overlays) |
+| J | the md5 of every flag file the film draws is on the manifest's allowed list for its date and sides (`"flags"` in the spec) |
+| K | the bed never drops out: no 0.3 s under -45 dBFS between 1 s and 2 s before the end |
 | A12 | the voice is not doubled or hollowed out (two mixes crossfaded with the voice in both) |
 
 Not measured, and why: a ghost or double exposure inside a join. The best linear mix of the frames before and after fitted a ghosted join no better than a clean dive, so it would prove nothing; it is left to rule B and to the join frames on the proof sheet. Run on V8 (`kingsmountain_test/v8_lock_manifest.json`) the gate reports eight failures; on V9 it prints `V9 LOCK OK`. The Style W battle keeps its own check (`check_look_lock.py`, STYLE_LOCK 2g).
