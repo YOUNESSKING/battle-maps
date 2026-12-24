@@ -7,6 +7,7 @@
 Prints exactly "V9 LOCK OK" as its last line (exit 0) when the film follows the lock; otherwise every failure and "V9 LOCK BROKEN" (exit 1).
 The manifest is written by tools/first_light/opening_v9/opening_v9.py manifest SPEC.json; by default it is looked for beside the film as
 <film>.v9lock.json, then as v9_lock_manifest.json in the film's folder and the folder above it.
+Safe on a long film: the whole-film light check reads the picture as a stream, never the whole film at once (it once took 9.5 GB on 23 min).
 
 What it checks, and which V8 flaw each would have caught:
  A  SOUND ON THE OPENING (V8: voice and music only). The cue list of the first 20 s holds a bed under the globe, a hit on every title
@@ -42,6 +43,7 @@ What it checks, and which V8 flaw each would have caught:
 """
 import sys, os, json, re, subprocess
 import numpy as np
+os.environ.setdefault("OMP_THREAD_LIMIT", "1")      # tesseract with many threads crawls beside a render
 
 SR = 48000; FAILS = []; NOTES = []; NOTE_OF = {}
 def fail(code, msg): FAILS.append("%s  %s" % (code, msg))
@@ -50,11 +52,21 @@ def note(msg, group): NOTES.append(msg); NOTE_OF[msg] = group      # a group's "
 def audio(path, t0=0.0, dur=None):
     cmd = ["ffmpeg", "-v", "error", "-ss", str(t0)] + (["-t", str(dur)] if dur else []) + ["-i", path, "-vn", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"]
     return np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32)
+def luma_cmd(path, t0, t1): return ["ffmpeg", "-v", "error", "-ss", "%.4f" % max(0, t0), "-t", "%.4f" % (t1 - max(0, t0)), "-i", path, "-vf", "scale=320:180,format=gray", "-f", "rawvideo", "-"]
 def luma_frames(path, t0, t1, fps):
-    """mean and spread of the luma of every frame in [t0, t1), at 320x180"""
-    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", "%.4f" % max(0, t0), "-t", "%.4f" % (t1 - max(0, t0)), "-i", path, "-vf", "scale=320:180,format=gray", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    """every frame in [t0, t1) at 320x180, with the mean and spread of its luma. Holds all of them in memory: short spans only (a few seconds)"""
+    r = subprocess.run(luma_cmd(path, t0, t1), capture_output=True, check=True).stdout
     a = np.frombuffer(r, np.uint8); n = len(a) // (320 * 180); a = a[: n * 320 * 180].reshape(n, -1).astype(np.float32)
     return a, a.mean(1), a.std(1)
+def luma_levels(path, t0, t1):
+    """only the mean and spread of the luma of every frame in [t0, t1): the same numbers as luma_frames, read 64 frames at a time (any length)"""
+    N = 320 * 180; mean, std = [], []; cmd = luma_cmd(path, t0, t1); p = subprocess.Popen(cmd, stdout=subprocess.PIPE)
+    while True:
+        b = p.stdout.read(64 * N); n = len(b) // N
+        if n: a = np.frombuffer(b, np.uint8, n * N).reshape(n, N).astype(np.float32); mean.append(a.mean(1)); std.append(a.std(1))
+        if len(b) < 64 * N: break
+    if p.wait(): raise subprocess.CalledProcessError(p.returncode, cmd)
+    return (np.concatenate(mean), np.concatenate(std)) if mean else (np.zeros(0, np.float32),) * 2
 def near_white(mean, std): return (mean >= 175 and std <= 25) or mean >= 200
 
 def check_sound(m, base, film):
@@ -102,7 +114,7 @@ def check_joins(m, film):
     if not film: return
     spans = [(0.0, 20.0, "the opening")] + [(j["from"] - 0.3, j["to"] + 0.3, "join '%s'" % j["name"]) for j in joins if j["from"] >= 20.0]
     for t0, t1, name in spans:
-        _, mean, std = luma_frames(film, t0, t1, fps); bad = [i for i in range(len(mean)) if near_white(mean[i], std[i])]
+        mean, std = luma_levels(film, t0, t1); bad = [i for i in range(len(mean)) if near_white(mean[i], std[i])]
         if bad:
             runs = []; s = bad[0]; p = bad[0]
             for i in bad[1:] + [None]:
@@ -171,13 +183,15 @@ def check_labels(m, film):
     import shutil, difflib, tempfile
     if not shutil.which("tesseract"): fail("H0", "cannot read the labels back: tesseract is not installed (apt-get install -y tesseract-ocr)"); return
     norm = lambda s: re.sub(r"[^A-Z0-9]", "", s.upper()); bad = []
+    h = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=height", "-of", "csv=p=0", film], capture_output=True, text=True).stdout.strip().strip(",")
+    big = "" if h == "1080" else "scale=1920:1080:flags=lanczos,"      # the label boxes are in 1920x1080 px: a smaller working cut is enlarged first
     for lb in L:
         x0, y0, x1, y1 = lb["roi"]; best = (0.0, "")
         with tempfile.TemporaryDirectory() as td:
             for k, vf in enumerate(("scale=iw*3:ih*3:flags=lanczos,format=gray", "scale=iw*3:ih*3:flags=lanczos,format=gray,negate", "scale=iw*3:ih*3:flags=lanczos,format=gray,eq=contrast=2.2",
                                   r"scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,170)\,0\,255)'", r"scale=iw*3:ih*3:flags=lanczos,format=gray,lutyuv=y='if(gt(val\,150)\,0\,255)'")):  # the last two: pale raised lettering cut out by brightness
                 png = os.path.join(td, "l%d.png" % k)
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(lb["t"]), "-i", film, "-frames:v", "1", "-vf", "crop=%d:%d:%d:%d,%s" % (x1 - x0, y1 - y0, x0, y0, vf), png], check=True)
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(lb["t"]), "-i", film, "-frames:v", "1", "-vf", big + "crop=%d:%d:%d:%d,%s" % (x1 - x0, y1 - y0, x0, y0, vf), png], check=True)
                 for psm in ("7", "6"):
                     txt = subprocess.run(["tesseract", png, "-", "--psm", psm], capture_output=True, text=True).stdout
                     r = difflib.SequenceMatcher(None, norm(lb["text"]), norm(txt)).ratio()
@@ -204,7 +218,7 @@ def check_voice(m, base):
 
 def check_steps(m, film):
     """F2: a one-frame jump of the whole picture's brightness anywhere in the film that is not a listed cut (manifest "cuts": [seconds])"""
-    fps = m["fps"]; _, mean, _ = luma_frames(film, 0, 1e6, fps); d = np.diff(mean); cuts = m.get("cuts", []); bad = []
+    fps = m["fps"]; mean, _ = luma_levels(film, 0, 1e6); d = np.diff(mean); cuts = m.get("cuts", []); bad = []
     for i in range(2, len(d) - 2):
         t = (i + 1) / fps
         if any(j["from"] - 0.1 <= t <= j["to"] + 0.1 for j in m.get("joins", [])): continue      # inside a join things do leave the frame in one step; F1, F3 and B look there

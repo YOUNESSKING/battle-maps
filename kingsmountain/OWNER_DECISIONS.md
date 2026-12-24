@@ -85,6 +85,8 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
     over or ordered the hangings (Campbell commanded; Shelby says he stopped them after nine): the caption's THEY is the victors' army.
     A = MAIN (our painted map, the ridge ringed by navy boxes, the red route 7 OCT -> BIGGERSTAFF'S · 14 OCT); B = Test & Compare
     (navy, seal 7 OCT -> gold arrow -> nine red tally marks 14 OCT). Nothing AI-made.
+    **Thumbnail check: nothing in the duration-badge corner** (YouTube draws the video length at about x > 1127, y > 634 on 1280x720). B's
+    tally card reached into it: on 2026-12-24 the seal, arrow and card moved up and left and are slightly smaller (not re-scored). A is clear.
 17. **Pilot** (the cold open, film 0-107 s: desk opening, dive, battle s1-s4, rise, desk readings; `build/sheets/pilot_proof.jpg`; mix A
     with the plain voice while voice A converts): gates LOOK LOCK OK on the battle part, 0 dark frames, flash sync 99/99, -14.1 LUFS, true
     peak -2.2 dBTP. **Pilot critics (before fixes):** A LOOK **7.5** / REALISM **7**, YES-with-fixes; B STORY+SYNC **7.5** / SOUND+READ

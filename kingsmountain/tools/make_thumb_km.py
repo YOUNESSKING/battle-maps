@@ -220,8 +220,9 @@ def sheet():
 PORT = dict(sevier=sevier, shelby=shelby)
 A_WHO, A_FACE, A_DISC, A_CLIP = "shelby", (345, 1035, 92), (1030, 415, 302), True; CAP_Y = 464
 A_BOX = [((50, -26), VERM), ((-50, 28), VERM), ((-8, -84), NAVY), ((82, -84), NAVY), ((138, -18), NAVY), ((112, 48), NAVY), ((26, 78), NAVY), ((-64, 84), NAVY), ((-136, 26), NAVY)]
+# CHECK, both thumbnails: nothing in the duration-badge corner (YouTube draws the video length at about x > 1127, y > 634 on 1280x720): no text, card or face there
 B_FLIP = True      # the painting is mirrored in B so that he faces the caption (plain civilian coat, no insignia)
-B_WHO, B_FACE, B_W, B_LOW = "shelby", (415, 262, 118), 640, ((668, 540), 96, (1080, 548), (290, 200))
+B_WHO, B_FACE, B_W, B_LOW = "shelby", (415, 262, 118), 640, ((664, 520), 84, (1030, 522), (270, 178))
 if __name__ == "__main__":
     for a in sys.argv[1:] or ["A", "B", "sheet"]:
         if "=" in a: k, v = a.split("=", 1); globals()[k] = eval(v)
