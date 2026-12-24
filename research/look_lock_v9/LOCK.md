@@ -137,6 +137,10 @@ Not measured, and why: a ghost or double exposure inside a join. The best linear
 - **Where cloud is closed by force, its colour is cloud.** A keyed cloud frame still holds the source film's ground wherever its cloud had a gap; forcing the alpha up showed that ground as hard-edged dark holes for single frames. The block fills gaps with the colour of the cloud around them before it closes the cloud.
 - A furniture plate that comes back after a camera move comes back when the boxes are clear of its place (the side key at 60.9 s).
 
+### Scores of the reference
+
+Final build (md5 in the delivery report): critic A (picture) 8.5 / 10 in round 5, critic B (timing, text, sound) 8.5 / 10 in round 4, no must-fix from either. Rounds: A 5.5, 5.5, 7, 7.5, 8.5; B 5, 6, 7.5, 8.5. The critics were told to treat a list of points as settled; some of those are choices of the building session, not the owner's (listed in `kingsmountain_test/NOTES.md`, V9 section, for the owner to confirm).
+
 ## 10. Known limits of the reference (say so in a new film's notes if they remain)
 
 See the end of `kingsmountain_test/NOTES.md` (V9 section) for the list that was true when V9 was delivered.
