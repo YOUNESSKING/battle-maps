@@ -1,0 +1,213 @@
+[
+ {
+  "scene": "s1",
+  "date": [
+   [
+    0,
+    "7 OCTOBER 1780"
+   ]
+  ],
+  "time": [],
+  "key": [],
+  "hide": []
+ },
+ {
+  "scene": "s2",
+  "date": [
+   [
+    0,
+    "7 OCTOBER 1780"
+   ]
+  ],
+  "time": [
+   [
+    8.78,
+    "3 IN THE AFTERNOON"
+   ]
+  ],
+  "key": [
+   [
+    2.96,
+    24.56
+   ]
+  ],
+  "hide": []
+ },
+ {
+  "scene": "s3",
+  "date": [
+   [
+    0,
+    "7 OCTOBER 1780"
+   ]
+  ],
+  "time": [
+   [
+    0,
+    "3 IN THE AFTERNOON"
+   ]
+  ],
+  "key": [],
+  "hide": []
+ },
+ {
+  "scene": "s4",
+  "date": [
+   [
+    0,
+    "7 OCTOBER 1780"
+   ]
+  ],
+  "time": [],
+  "key": [
+   [
+    0.3,
+    11.2
+   ]
+  ],
+  "hide": []
+ },
+ {
+  "scene": "h1",
+  "date": [
+   [
+    0,
+    "7 OCTOBER 1780"
+   ]
+  ],
+  "time": [],
+  "key": [
+   [
+    9.76,
+    21.15
+   ]
+  ],
+  "hide": []
+ },
+ {
+  "scene": "h2",
+  "date": [
+   [
+    0,
+    "7 OCTOBER 1780"
+   ]
+  ],
+  "time": [
+   [
+    16.06,
+    "3 IN THE AFTERNOON"
+   ]
+  ],
+  "key": [
+   [
+    0,
+    3.9
+   ]
+  ],
+  "hide": []
+ },
+ {
+  "scene": "h3",
+  "date": [
+   [
+    0,
+    "7 OCTOBER 1780"
+   ]
+  ],
+  "time": [
+   [
+    0,
+    "3 IN THE AFTERNOON"
+   ],
+   [
+    5.0,
+    null
+   ]
+  ],
+  "key": [],
+  "hide": []
+ },
+ {
+  "scene": "h4",
+  "date": [
+   [
+    0,
+    "7 OCTOBER 1780"
+   ]
+  ],
+  "time": [],
+  "key": [
+   [
+    0.75,
+    5.0
+   ]
+  ],
+  "hide": []
+ },
+ {
+  "scene": "h5",
+  "date": [
+   [
+    0,
+    "7 OCTOBER 1780"
+   ]
+  ],
+  "time": [],
+  "key": [],
+  "hide": []
+ },
+ {
+  "scene": "q1",
+  "date": [
+   [
+    0,
+    "7 OCTOBER 1780"
+   ],
+   [
+    3.38,
+    "29 MAY 1780"
+   ],
+   [
+    20.74,
+    "7 OCTOBER 1780"
+   ]
+  ],
+  "time": [],
+  "key": [],
+  "hide": []
+ },
+ {
+  "scene": "q2",
+  "date": [
+   [
+    0,
+    "7 OCTOBER 1780"
+   ]
+  ],
+  "time": [],
+  "key": [
+   [
+    0.6,
+    3.1
+   ]
+  ],
+  "hide": []
+ },
+ {
+  "scene": "q3",
+  "date": [
+   [
+    0,
+    "7 OCTOBER 1780"
+   ]
+  ],
+  "time": [],
+  "key": [
+   [
+    0.4,
+    10.9
+   ]
+  ],
+  "hide": []
+ }
+]

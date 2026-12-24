@@ -1,0 +1,10 @@
+{
+ "_": "Printed pages laid on the 3D desk beside the sheet (plate class desk). img = desk/assets or assets/media/archive; left, top, w = sheet px exactly like D.init pages (f1 runs its marker on p.169 at this spot), rot = degrees clockwise. Listed bottom to top. pencils: [x, y, degrees] in sheet px.",
+ "pages": [
+  {"img": "doc_draper_p204.jpg", "left": -760, "top": -520, "w": 1150, "rot": 7},
+  {"img": "doc_draper_p177.jpg", "left": -520, "top": 2260, "w": 1150, "rot": 5},
+  {"img": "doc_draper_p318.jpg", "left": -2960, "top": -760, "w": 1150, "rot": -6},
+  {"img": "doc_draper_p169.jpg", "left": -1760, "top": 1180, "w": 1150, "rot": -4}
+ ],
+ "pencils": [[-330, 1560, 4], [-2150, 3300, 62]]
+}

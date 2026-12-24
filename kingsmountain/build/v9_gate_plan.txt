@@ -1,0 +1,8 @@
+V9 LOCK CHECK  film: (plan only)  manifest: v9_lock_manifest.json  [plan]
+  ok    sound: 11 cues in the first 20 s (bed x1, hit x3, rise x1, wind x2, landing x3); stem has energy at every cue
+  ok    on the word: 6 opening cues, each inside its spoken words
+  ok    desk shot: 0 printed names, none cut by the frame edge on its first or last frame
+  ok    effects stay at least 6 dB under the voice on every word of the opening (speech band)
+  ok    flags: 56 drawn flag files, each an allowed picture for its side in 1780
+  (plan only: run again on the finished film)
+V9 LOCK OK

@@ -1,0 +1,6 @@
+NOT PART OF THE DESCRIPTION. Notes on the credits in description.txt (nothing left to paste).
+
+Published sound: master A (voice A, mix A). Music tracks and recorded effects are from Epidemic Sound (sound/SOURCES.md).
+The owner's statement of 2026-12-23 covers the Epidemic Sound licence; the plan and channel clearance were not checked in the build.
+The battle ambience (CC0) and the zoom sound (Mixkit licence) need no credit. The mix logs show no CC BY recording.
+The 3D desk and the title from space use the licensed First Light kit; its Earth data are credited as NASA / Natural Earth.

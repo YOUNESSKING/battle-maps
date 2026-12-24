@@ -1,0 +1,307 @@
+{
+ "_": "carolinas sheet, look 2j (STYLE_LOCK 2j; desk/sheet2j.py). Printed by default: Sycamore Shoals, Gilbert Town, Charlotte, Bethabara, Hillsborough. The other NAMES exist for their spoken word; every scene hides them first (.nm.v0=0). A place without `name` = key only: never spoken, so no name anywhere. Kings Mountain is never printed.",
+ "look": "2j",
+ "plate": [
+  "kingsmountain/assets/carolinas_m.jpg"
+ ],
+ "fs": 1.0,
+ "town_k": 1.0,
+ "places": [
+  {
+   "key": "sycamore_shoals",
+   "sym": "dot",
+   "name": "Sycamore Shoals",
+   "side": "t",
+   "size": 165,
+   "was": "1780: ford and flats on the Watauga, beside Fort Watauga; the Overmountain men mustered here on 25 Sept 1780.",
+   "src": "hmdb.org m=157870 (36 20.593 N, 82 15.039 W: the shoals lie just north of the marker); tnstateparks.com 36.343921,-82.252801 (research/GEO.json ca/sycamore_shoals)",
+   "ldy": -45
+  },
+  {
+   "key": "gilbert_town",
+   "name": "Gilbert Town",
+   "side": "l",
+   "size": 165,
+   "was": "1780: seat of Rutherford County, a handful of buildings; Ferguson's September headquarters. The Rutherfordton highway marker O-4 (35.3897,-81.9597) is 2 km off the site.",
+   "src": "amrevnc.com/gilbert-town (35.4040,-81.9419); NPS OVVI historic sites layer 35.40465,-81.94242 (research/GEO.json kmw/gilbert_town)"
+  },
+  {
+   "key": "charlotte",
+   "name": "Charlotte",
+   "side": "r",
+   "was": "1780: a small town, seat of Mecklenburg County (courthouse at Trade and Tryon)",
+   "src": "Trade and Tryon crossing (research/GEO.json kmw/charlotte)",
+   "size": 185
+  },
+  {
+   "key": "bethabara",
+   "name": "Bethabara",
+   "side": "t",
+   "was": "1780: Moravian village (founded 1753); the prisoners were held here from late Oct 1780.",
+   "src": "USGS GNIS via topozone (Historic Bethabara Park 36.1543044,-80.3003288); NRHP 78001948 36.15444,-80.29861 (research/GEO.json ca/bethabara)",
+   "size": 175
+  },
+  {
+   "key": "hillsborough",
+   "name": "Hillsborough",
+   "side": "b",
+   "was": "1780: town and seat of Orange County; headquarters of Gates's army after Camden. (The brief's 36.075 is about 2 km south of the old town.)",
+   "src": "NPS NRHP GIS, ref. 71000611 Old Orange County Courthouse (on the old courthouse square, King St) (research/GEO.json ca/hillsborough)",
+   "size": 185
+  },
+  {
+   "key": "camden",
+   "name": "Camden",
+   "side": "r",
+   "size": 165,
+   "was": "1780: fortified British post and village (the 1780 town site, about 1.5 km south of the modern centre).",
+   "src": "NRHP 69000170 Historic Camden 34.23389,-80.60333; hmdb.org m=48897 34.23338,-80.60347 (research/GEO.json ca/camden)"
+  },
+  {
+   "key": "winnsboro",
+   "name": "Winnsboro",
+   "side": "l",
+   "size": 150,
+   "was": "1780: Winnsborough, a village of about twenty houses (Fairfield County marker); Cornwallis's winter quarters Oct 1780 - Jan 1781.",
+   "src": "geonames 4601335 (GNIS); hmdb.org m=14313 British Headquarters 34.3835,-81.0853 (research/GEO.json ca/winnsboro)"
+  },
+  {
+   "key": "ninety_six",
+   "name": "Ninety Six",
+   "side": "b",
+   "size": 165,
+   "was": "October 1780: a village with its court house and jail, held by Cruger's Loyalist garrison. Drawn: about eleven houses inside a stockade, gate on the road side. NOT drawn: the Star Fort (begun December 1780, finished early 1781).",
+   "src": "nps.gov/nisi directions (visitor centre 34 08.820 N, 82 01.445 W; the village and Star Fort lie a few hundred metres south-east) (research/GEO.json ca/ninety_six); stockade: Cruger had by October 1780 'built a stockade and ditch around \"ye Court house and the principle houses\"' (state marker The British Fortifications, hmdb.org m=11183); Star Fort: nps.gov/nisi/learn/historyculture/the-star-fort.htm (construction started December 1780)",
+   "ldx": 70
+  },
+  {
+   "key": "cowpens",
+   "name": "The Cowpens",
+   "side": "b",
+   "size": 150,
+   "was": "1780: an open cattle-grazing ground, not a town; the riders were picked here on 6 Oct 1780.",
+   "src": "Cowpens National Battlefield (map brief; NPS historic route passes it) (research/GEO.json kmw/cowpens)"
+  },
+  {
+   "key": "river_catawba",
+   "xy": [
+    1245,
+    522
+   ],
+   "name": "Catawba River",
+   "side": "c",
+   "size": 120,
+   "was": "river",
+   "src": "shape of the bake"
+  },
+  {
+   "key": "river_broad",
+   "xy": [
+    1183,
+    940
+   ],
+   "name": "Broad River",
+   "side": "r",
+   "size": 120,
+   "was": "river",
+   "src": "kit/data/river_lines.json broad_c"
+  },
+  {
+   "key": "river_watauga",
+   "xy": [
+    1030,
+    432
+   ],
+   "name": "Watauga River",
+   "hidden": true,
+   "side": "c",
+   "size": 120,
+   "was": "river; spoken in f-5",
+   "src": "kit/data/river_lines.json watauga_c"
+  },
+  {
+   "key": "blue_ridge",
+   "xy": [
+    720,
+    560
+   ],
+   "name": "Blue Ridge",
+   "side": "c",
+   "size": 165,
+   "was": "mountain range",
+   "src": "shape of the bake"
+  },
+  {
+   "key": "biggerstaffs",
+   "was": "1780: a farm; the trial and hangings of 14 Oct 1780. Biggerstaff's (Bickerstaff's) Old Fields = Red Chimneys, Whitesides Rd near Sunshine.",
+   "src": "hmdb.org m=316659 (35 26.312 N, 81 49.589 W); amrevnc.com 35.4380,-81.8268; NPS OVVI sites 35.43989,-81.82645 (research/GEO.json kmw/biggerstaffs)"
+  },
+  {
+   "key": "quaker_meadows",
+   "was": "1780: the McDowell family farm on the upper Catawba, not a town; camp of 30 Sept 1780. Exact oak position lost by 1914.",
+   "src": "hmdb.org m=210352 Council Oak (35 45.239 N, 81 43.005 W); amrevnc.com 35.7539,-81.7163; NC marker N-3 hmdb.org m=99602 (research/GEO.json ca/quaker_meadows)"
+  },
+  {
+   "key": "salem",
+   "was": "1780: the chief Moravian town (begun 1766).",
+   "src": "NPS NRHP GIS, ref. 66000591 Old Salem Historic District centre point (research/GEO.json ca/salem)"
+  },
+  {
+   "key": "salisbury",
+   "xy": [
+    1542.8,
+    623.5
+   ],
+   "was": "1780: town, seat of Rowan County and of the Salisbury District, with the district jail",
+   "src": "amrevnc.com/salisbury (Main and Innes, the courthouse crossing); FACT_NOTES_part2 rows on the Salisbury jail; not in GEO.json"
+  },
+  {
+   "key": "jonesborough",
+   "was": "Laid out 1779, seat of Washington County NC; first capital of the State of Franklin (1784).",
+   "src": "USGS GNIS 1328594 (36.2942722,-82.4734787) (research/GEO.json ea/jonesborough)"
+  },
+  {
+   "key": "yellow_mountain_gap",
+   "was": "1780: a bald gap on Bright's Trace over the Roan / Yellow Mountain ridge; the column crossed on 27 Sept 1780. (The brief's 36.11 is about 1.6 km south of the gap.)",
+   "src": "hmdb.org m=3269 (36 7.473 N, 82 3.207 W, on the Appalachian Trail in the gap) (research/GEO.json ca/yellow_mountain_gap)"
+  },
+  {
+   "key": "waxhaws_name",
+   "xy": [
+    1660,
+    1030
+   ],
+   "was": "LOW: the Waxhaws settlement as an area on the east bank of the Catawba; use for a region label only.",
+   "src": "Wikipedia 'Waxhaws' 34 47 N 80 51 W (centre of a loosely defined area) (research/GEO.json ca/waxhaws_settlement)"
+  },
+  {
+   "key": "river_yadkin",
+   "xy": [
+    1265.0,
+    415.0
+   ],
+   "was": "river",
+   "src": "kit/data/river_lines.json yadkin_c"
+  }
+ ],
+ "towns": {
+  "hillsborough": {
+   "art": "hillsborough"
+  },
+  "charlotte": {
+   "art": "charlotte"
+  },
+  "bethabara": {
+   "art": "bethabara"
+  },
+  "gilbert_town": {
+   "art": "gilbert_town",
+   "k": 1.6
+  },
+  "camden": {
+   "art": "camden",
+   "k": 0.9
+  },
+  "winnsboro": {
+   "art": "winnsboro",
+   "k": 0.85
+  },
+  "ninety_six": {
+   "art": "ninety_six"
+  },
+  "cowpens": {
+   "art": "cowpens",
+   "k": 1.1
+  },
+  "quaker_meadows": {
+   "art": "quaker_meadows",
+   "k": 1.1,
+   "dy": -52,
+   "dx": 4
+  },
+  "biggerstaffs": {
+   "art": "biggerstaffs",
+   "k": 1.1
+  }
+ },
+ "roads": [
+  {
+   "id": "salisbury_charlotte"
+  },
+  {
+   "id": "wagon_road_salem_salisbury",
+   "cut_at": "wagon_road_bethabara"
+  },
+  {
+   "id": "wagon_road_bethabara"
+  },
+  {
+   "id": "trading_path_hillsborough"
+  },
+  {
+   "id": "king_mountain_gilbert_town"
+  },
+  {
+   "id": "salisbury_catawba_king_mountain"
+  },
+  {
+   "id": "wagon_road_charlotte_waxhaws_camden"
+  },
+  {
+   "id": "king_mountain_road",
+   "drop": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "king_mountain_winnsboro"
+  },
+  {
+   "id": "winnsboro_congaree_road"
+  },
+  {
+   "id": "crossroads_camden"
+  },
+  {
+   "id": "ninety_six_congarees"
+  }
+ ],
+ "big_rivers": [
+  "Catawba River",
+  "Yadkin River",
+  "South Fork Catawba River",
+  "Wateree River",
+  "Broad River",
+  "Haw River",
+  "Congaree 1780",
+  "Saluda River"
+ ],
+ "ridge": {
+  "k": 1.0
+ },
+ "border": {
+  "line": "ca/nc_sc_line"
+ },
+ "key": {
+  "title": "THE CAROLINAS, 1780",
+  "xy": [
+   60,
+   1258
+  ],
+  "k": 1.62,
+  "rows": [
+   [
+    "road",
+    "Road"
+   ],
+   [
+    "line",
+    "N. / S. Carolina line"
+   ]
+  ],
+  "miles": 25,
+  "px_per_km": 4.0
+ }
+}

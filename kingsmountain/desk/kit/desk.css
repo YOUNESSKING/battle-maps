@@ -1,0 +1,109 @@
+/* DESK KIT look = the V6 test look, copied (kingsmountain_test/v3/src + v5/src/index.tpl.html + v5/build_v5.py). Ids became classes where a
+   scene needs more than one. Unit colours/sizes come from ../units.json as CSS variables (build_desk.py). DO NOT restyle here. */
+@font-face{font-family:"Cinzel";font-weight:600;src:url("assets/fonts/cinzel-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Cinzel";font-weight:700;src:url("assets/fonts/cinzel-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Garamond";font-weight:600;src:url("assets/fonts/eb-garamond-latin-600-normal.ttf") format("truetype")}
+@font-face{font-family:"Garamond";font-style:italic;font-weight:500;src:url("assets/fonts/eb-garamond-latin-500-italic.woff2") format("woff2")}
+html,body{margin:0;background:#0b0705}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0b0705;font-family:"Cinzel",serif;color:#1c140e}
+#persp{position:absolute;inset:0;perspective:2600px;perspective-origin:50% 42%}
+#tilt{position:absolute;inset:0;transform-origin:50% 55%;transform-style:flat}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+/* ---- the desk and the sheet (plate = 5760 x 3240 = 2 x the map px) ---- */
+#desk{position:absolute;left:-30000px;top:-30000px;width:66000px;height:64000px;background:repeating-linear-gradient(91deg,rgba(255,220,170,.035) 0 3px,rgba(0,0,0,.05) 3px 9px,rgba(255,220,170,.02) 9px 17px,rgba(0,0,0,.04) 17px 31px),repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 1180px,rgba(0,0,0,.35) 1180px 1186px),linear-gradient(180deg,#3a2415,#2a180d)}
+#sheet{position:absolute;left:-70px;top:-70px;width:5760px;height:3240px;border:70px solid #e9dfc6;box-shadow:0 60px 160px 40px rgba(0,0,0,.75),0 0 0 6px rgba(60,40,20,.25),inset 0 0 0 3px rgba(60,40,20,.5)}
+#ov{position:absolute;left:0;top:0;width:5760px;height:3240px;overflow:visible}
+.dpage{position:absolute;width:1150px;filter:sepia(.25) brightness(.78);box-shadow:14px 20px 40px rgba(0,0,0,.7)}
+#candle{position:absolute;left:6160px;top:420px;width:0;height:0}
+#candle div{position:absolute;border-radius:50%}
+#candle .glow{left:-900px;top:-900px;width:1800px;height:1800px;background:radial-gradient(circle,rgba(255,190,100,.42),rgba(255,150,60,.16) 40%,rgba(255,140,50,0) 70%);mix-blend-mode:screen}
+#candle .dish{left:-190px;top:-190px;width:380px;height:380px;background:radial-gradient(circle at 40% 35%,#e9cf86,#b08a3a 55%,#6e521c 82%,#3c2c0e);box-shadow:16px 22px 30px rgba(0,0,0,.7)}
+#candle .wax{left:-104px;top:-104px;width:208px;height:208px;background:radial-gradient(circle at 45% 40%,#fff6dc,#ead9ae 60%,#c9b684)}
+#candle .fl{left:-52px;top:-64px;width:104px;height:118px;background:radial-gradient(ellipse at 50% 60%,#fff 0,#ffe9a0 26%,#ff9a2e 52%,rgba(255,120,30,0) 74%)}
+#divd{position:absolute;left:5560px;top:3520px;transform:rotate(-14deg);transform-origin:0 50%}
+.crn{position:absolute;width:0;height:0}
+/* ---- map space ---- */
+.fx{position:absolute;left:0;top:0;width:0;height:0}
+.blk{position:absolute;box-sizing:border-box;width:54px;height:36px;margin:-18px 0 0 -27px;opacity:0;border:3px solid var(--edge);border-radius:2px;box-shadow:1px 1px 0 rgba(0,0,0,.6),2px 2px 0 rgba(0,0,0,.6),3px 4px 0 rgba(0,0,0,.55),9px 12px 9px rgba(20,10,0,.5)}
+.blk,.ksw{--wood:linear-gradient(168deg,rgba(255,255,255,.14),rgba(0,0,0,0) 55%,rgba(0,0,0,.14));
+  --d1:linear-gradient(to top right,rgba(0,0,0,0) 45%,var(--edge) 45%,var(--edge) 55%,rgba(0,0,0,0) 55%);--d2:linear-gradient(to top left,rgba(0,0,0,0) 45%,var(--edge) 45%,var(--edge) 55%,rgba(0,0,0,0) 55%)}
+.b{--side:var(--blue)} .r{--side:var(--red)}
+.blk.inf,.ksw{background:var(--d1),var(--d2),var(--wood),var(--side)}
+.blk.cav{background:var(--d1),var(--wood),var(--side)}
+.blk.plain{background:var(--wood),var(--side)}
+.pin{position:absolute;width:0;height:0}
+.pin .sh{position:absolute;left:-10px;top:-5px;width:20px;height:10px;border-radius:50%;background:rgba(15,8,2,.55);filter:blur(2px)}
+.pin .nd{position:absolute;left:-1.5px;top:-58px;width:3px;height:58px;background:linear-gradient(90deg,#e9dcc0,#8a7a5c);border-radius:1px}
+.pin .hd{position:absolute;left:-13px;top:-78px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d8a437 38%,#8a5a12 78%,#5a380a);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.pin.red .hd{background:radial-gradient(circle at 35% 30%,#ffd0c8,#c5282c 40%,#7c1014 80%,#4a080a)}
+.pin.blue .hd{background:radial-gradient(circle at 35% 30%,#d5e0ff,#2f56bd 40%,#152d70 80%,#0b1a45)}
+svg.th{position:absolute;left:0;top:0;overflow:visible}
+.carve{position:absolute;white-space:nowrap;font:700 44px "Cinzel",serif;letter-spacing:7px;color:#1c140e;padding:.16em .5em .1em;background:linear-gradient(175deg,#f3e9d2,#e2d3b2);box-shadow:0 .16em .34em rgba(0,0,0,.6),inset 0 0 .4em rgba(120,90,40,.25);opacity:0}
+.mring{position:absolute;overflow:visible}
+/* ---- light ---- */
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 74% at 50% 46%,rgba(0,0,0,0) 52%,rgba(8,4,1,.50) 78%,rgba(4,2,0,.90) 100%)}
+#lamp{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 46% 40%,rgba(255,214,150,.20),rgba(255,200,130,.06) 55%,rgba(0,0,0,0) 80%);mix-blend-mode:screen}
+#night{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 66% at 36% 50%,#c79a66 0%,#7a5a3e 34%,#33241b 62%,#0e0907 100%);mix-blend-mode:multiply;opacity:0}
+.torch{position:absolute;left:0;top:0;width:1100px;height:1100px;margin:-550px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,170,70,.55),rgba(255,120,40,.22) 38%,rgba(255,110,30,0) 70%);mix-blend-mode:screen;opacity:0}
+#wx{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+#grain{position:absolute;left:-256px;top:-256px;width:2432px;height:1592px;pointer-events:none;background:url("assets/grain.png");opacity:.11;mix-blend-mode:overlay}
+#leak{position:absolute;left:-100%;top:0;width:300%;height:100%;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(ellipse 16% 80% at 36% 40%,rgba(255,140,50,.85),rgba(255,90,30,.35) 45%,rgba(0,0,0,0) 75%)}
+#dark{position:absolute;inset:0;background:#0a0604;opacity:0}
+/* ---- paper (screen space) ---- */
+#scr,#card{position:absolute;inset:0}
+.scr{position:absolute}
+.raised{color:#efe4c9;text-shadow:0 1px 0 #d6c8a6,0 2px 0 #b9aa83,0 3px 0 #9b8b63,0 4px 0 #7c6d49,0 5px 0 #5f5235,0 6px 0 #463b25,0 7px 0 #2f2718,0 16px 22px rgba(0,0,0,.8),0 0 60px rgba(0,0,0,.55)}
+.big{left:0;width:1920px;text-align:center;font:700 430px/1 "Cinzel",serif;letter-spacing:18px;opacity:0}
+.bigsub{left:0;width:1920px;text-align:center;font:700 96px/1 "Cinzel",serif;letter-spacing:34px;opacity:0;text-shadow:0 1px 0 #d6c8a6,0 2px 0 #b9aa83,0 3px 0 #9b8b63,0 4px 0 #6c5d3d,0 5px 0 #3f3421,0 10px 14px rgba(0,0,0,.9),0 0 34px rgba(20,10,0,.95),0 0 70px rgba(20,10,0,.85)}
+.line{left:960px;white-space:nowrap;padding:16px 44px 13px;font:700 54px/1.2 "Cinzel",serif;letter-spacing:9px;opacity:0;color:#1c140e;background:linear-gradient(175deg,#f3e9d2,#e2d3b2);box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 0 26px rgba(120,90,40,.25)}
+.line.ox{color:#8b1519}
+.slip{position:absolute;background:linear-gradient(175deg,#f3e9d2,#e2d3b2);box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 0 26px rgba(120,90,40,.25);color:#1c140e;opacity:0}
+.dslip{left:70px;top:64px;padding:14px 30px 12px;font:700 40px/1 "Cinzel",serif;letter-spacing:5px;min-width:150px;text-align:center;border-left:8px solid #8b1519;transform-origin:50% 0}
+.tslip{left:78px;top:140px;padding:12px 26px 10px;font:700 36px/1 "Cinzel",serif;letter-spacing:5px;color:#6a1114}
+.key{left:70px;bottom:56px;padding:18px 30px 14px 22px;font:700 34px/1 "Cinzel",serif;letter-spacing:4px}
+.key div{display:flex;align-items:center;gap:18px;height:54px}
+.ksw{display:inline-block;box-sizing:border-box;width:58px;height:38px;border:3px solid var(--edge);border-radius:2px;box-shadow:0 3px 3px rgba(20,10,0,.45),0 0 0 1px rgba(20,10,0,.35)}
+.num{padding:26px 54px 22px;text-align:center}
+.num .n{font:700 210px/0.95 "Cinzel",serif;letter-spacing:2px;color:#1c140e;white-space:nowrap;font-variant-numeric:tabular-nums}
+.num .c{font:700 34px/1.2 "Cinzel",serif;letter-spacing:6px;color:#3b2c1c;margin-top:8px}
+.num .ring{position:absolute;left:-22px;top:-14px;width:calc(100% + 44px);height:calc(100% + 28px);overflow:visible}
+.q{left:300px;top:250px;width:1320px;padding:70px 80px 56px;text-align:center}
+.q .t{font:italic 500 104px/1.12 "Garamond",serif;color:#1c140e}
+.q .t em{font-style:italic;color:#8b1519}
+.q .a{font:700 32px/1.4 "Cinzel",serif;letter-spacing:5px;color:#4a3826;margin-top:34px}
+.lt{padding:18px 34px 16px}
+.lt .n{font:700 44px/1.1 "Cinzel",serif;letter-spacing:5px;white-space:nowrap}
+.lt .c{font:italic 500 42px/1.2 "Garamond",serif;color:#4a3826;margin-top:8px}
+.tally{padding:30px 44px 26px;width:520px}
+.tally .h{font:700 34px/1.15 "Cinzel",serif;letter-spacing:5px}
+.tally .rows{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 11px;width:520px}
+.tally .rows s{display:block;width:7px;height:54px;background:#2a1e14;border-radius:2px;transform-origin:50% 0;text-decoration:none}
+.tally .rows s:nth-child(5n){margin-right:16px}
+.tally .h2{font:700 40px/1.15 "Cinzel",serif;letter-spacing:5px;color:#8b1519;margin-top:22px}
+.tally .nine{margin-top:14px;display:flex;flex-wrap:wrap;gap:12px 16px}
+.tally .nine s{display:block;width:10px;height:74px;background:#8b1519;border-radius:2px;transform-origin:50% 0}
+.tally .nine s:nth-child(3n){margin-right:26px}
+.doc{padding:14px 14px 10px;width:min-content}
+.doc .win{position:relative;margin:0 auto;overflow:hidden;background:#efe6cf}
+.doc .pg{position:absolute;left:0;top:0;transform-origin:0 0}
+.doc .pg img{display:block}
+.doc .hl{position:absolute;height:62px;background:rgba(255,205,40,.50);mix-blend-mode:multiply;transform-origin:0 50%;border-radius:8px}
+.doc .edge{position:absolute;inset:0;background:linear-gradient(90deg,#efe6cf,rgba(239,230,207,0) 34px,rgba(239,230,207,0) calc(100% - 90px),#efe6cf)}
+.doc .cap{font:italic 500 34px/1.2 "Garamond",serif;color:#4a3826;margin-top:8px;text-align:right}
+.print{padding:20px 20px 16px;background:linear-gradient(175deg,#f6eedb,#e6d9bb);box-shadow:0 18px 40px rgba(0,0,0,.7),inset 0 0 26px rgba(120,90,40,.22)}
+.print .win{position:relative;overflow:hidden;background:#d9ccab;box-shadow:inset 0 0 0 2px rgba(60,40,20,.55)}
+.print .win img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.print .n{font:700 34px/1.2 "Cinzel",serif;letter-spacing:3px;margin-top:14px;text-align:center}
+.print .c{font:italic 500 32px/1.2 "Garamond",serif;color:#4a3826;margin-top:4px;text-align:center}
+.chap{left:0;top:0;width:1920px;height:1080px}
+.chap .k{position:absolute;left:0;top:372px;width:1920px;text-align:center;font:600 44px/1 "Cinzel",serif;letter-spacing:26px;color:#c9a35a}
+.chap .rule{position:absolute;left:810px;top:446px;width:300px;height:3px;background:#c9a35a}
+.chap .t{position:absolute;left:0;top:480px;width:1920px;text-align:center;font:700 150px/1 "Cinzel",serif;letter-spacing:16px}
+.chap .s{position:absolute;left:0;width:1920px;text-align:center;font:italic 500 54px/1.2 "Garamond",serif;color:#d8c9a4}
+/* ---- plate mode: the desk is a still of the 3D set; only the map-space overlay and the papers are ours ---- */
+#plates{position:absolute;inset:0;z-index:0;isolation:isolate;overflow:hidden;background:#0b0705}
+.pm #persp{perspective:none;z-index:0}
+.pm #tilt{transform:none!important}
+.pm #world>*:not(#ov):not(.crn):not(#papers){display:none!important}
+.pm #lamp,.pm #vig{display:none}
+.pm #grain{opacity:.06}

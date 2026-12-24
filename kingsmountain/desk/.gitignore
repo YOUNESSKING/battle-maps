@@ -1,0 +1,8 @@
+/scenes/
+/renders/
+/build/
+/sheets/*/sheet.jpg
+__pycache__/
+/scenes_p/
+/sheets/*/sheet_nokey.jpg
+/renders_p/

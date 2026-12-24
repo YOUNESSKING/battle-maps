@@ -1,0 +1,14 @@
+// coordinator pattern (= littlebighorn c2 / hancock m2e): every volley opens with ONE shot on a frame start, the ripple follows 2 frames later;
+// flash-sync camera holds (the camera stands still from 0.13 s before each volley start to 0.03 s after it).
+const _VT = [];
+const _camH = (keys) => { let K = keys.map((k) => k.slice());
+  const pos = (t) => { if (t <= K[0][0]) return K[0].slice(1, 4);
+    for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const a = K[i - 1], b = K[i], p = gsap.parseEase(b[4] || "sine.inOut")((t - a[0]) / Math.max(b[0] - a[0], 0.01));
+      return [1, 2, 3].map((j) => a[j] + (b[j] - a[j]) * p); }
+    return K[K.length - 1].slice(1, 4); };
+  [...new Set(_VT)].sort((a, b) => a - b).forEach((tv) => { const h0 = tv - 0.13, h1 = tv + 0.03, p = pos(h0);
+    K = K.filter((k) => k[0] < h0 - 0.02 || k[0] > h1 + 0.02); const i = K.findIndex((k) => k[0] > h1);
+    const ins = [[h0, ...p, "sine.inOut"], [h1, ...p, "none"]]; if (i < 0) K.push(...ins); else K.splice(i, 0, ...ins); });
+  return K.filter((k, i) => i === 0 || k[0] > 0); };
+{ const _mv = BW.musketVolley; BW.musketVolley = (pts, t0, span, n, o = {}) => { const f0 = Math.round(t0 * 30) / 30 + 0.001; _VT.push(f0);
+    BW.musketShot(pts[0], f0, o.aim ? { aim: o.aim(pts[0][0], pts[0][1]) } : {}); return _mv(pts, f0 + 2 / 30, span, Math.max(1, n - 1), o); }; }

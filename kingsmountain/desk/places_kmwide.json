@@ -1,0 +1,172 @@
+{
+ "_": "kmwide sheet, look 2j. Printed: Gilbert Town, Charlotte. The other places are painted, unnamed: no desk paragraph on this sheet speaks them (Biggerstaff's gets the film's own tag).",
+ "look": "2j",
+ "plate": [
+  "marion/assets/kmwide_m.jpg"
+ ],
+ "fs": 1.25,
+ "town_k": 1.45,
+ "places": [
+  {
+   "key": "gilbert_town",
+   "xy": [
+    971,
+    571
+   ],
+   "name": "Gilbert Town",
+   "side": "l",
+   "size": 170
+  },
+  {
+   "key": "charlotte",
+   "xy": [
+    2572,
+    887
+   ],
+   "name": "Charlotte",
+   "side": "t",
+   "ldx": -60,
+   "size": 185
+  },
+  {
+   "key": "cowpens",
+   "xy": [
+    1152,
+    1048
+   ]
+  },
+  {
+   "key": "biggerstaffs",
+   "xy": [
+    1140,
+    509
+   ]
+  },
+  {
+   "key": "cherokee_ford",
+   "xy": [
+    1530,
+    1161
+   ]
+  },
+  {
+   "key": "alexanders_ford",
+   "xy": [
+    819,
+    757
+   ]
+  }
+ ],
+ "towns": {
+  "gilbert_town": {
+   "art": "gilbert_town",
+   "k": 1.6
+  },
+  "charlotte": {
+   "art": "charlotte"
+  },
+  "cowpens": {
+   "art": "cowpens",
+   "k": 1.1
+  },
+  "biggerstaffs": {
+   "art": "biggerstaffs",
+   "k": 1.2
+  }
+ },
+ "roads": [
+  {
+   "id": "king_mountain_gilbert_town",
+   "tail": [
+    [
+     1043.9,
+     795.7
+    ],
+    [
+     1013.6,
+     793.1
+    ],
+    [
+     989.0,
+     789.8
+    ],
+    [
+     987.4,
+     773.8
+    ],
+    [
+     997.2,
+     753.8
+    ]
+   ],
+   "why": "traced position (carolinas map px, tools/print_roads_km.py before the end correction): the road passes about 4 km south-west of Gilbert Town, inside the trace's own error; it is not led to the marker"
+  },
+  {
+   "id": "salisbury_catawba_king_mountain"
+  },
+  {
+   "id": "king_mountain_road",
+   "drop": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "path_to_king_mountain"
+  },
+  {
+   "id": "charlotte_catawba_path"
+  },
+  {
+   "id": "salisbury_charlotte"
+  },
+  {
+   "id": "wagon_road_charlotte_waxhaws_camden"
+  },
+  {
+   "id": "path_from_the_cherokees"
+  },
+  {
+   "id": "king_mountain_winnsboro"
+  }
+ ],
+ "erase_lines": [
+  "kmw/ovt_cowpens_kings_mountain"
+ ],
+ "big_rivers": [
+  "Catawba River",
+  "South Fork Catawba River",
+  "Broad River",
+  "First Broad River",
+  "Second Broad River"
+ ],
+ "ridge": {
+  "k": 2.0,
+  "a": 0.55
+ },
+ "border": {
+  "line": "kmw/nc_sc_line",
+  "stop_at": "ca/block_house"
+ },
+ "key": {
+  "title": "THE CAROLINA BORDER, 1780",
+  "xy": [
+   60,
+   1258
+  ],
+  "k": 1.62,
+  "rows": [
+   [
+    "road",
+    "Road"
+   ],
+   [
+    "line",
+    "North / South Carolina line"
+   ]
+  ],
+  "miles": 10,
+  "px_per_km": 16.02
+ }
+}

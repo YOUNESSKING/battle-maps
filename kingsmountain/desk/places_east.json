@@ -1,0 +1,163 @@
+{
+ "_": "east sheet, look 2j, chapters 6-7 (1780-1813). Printed: Charlotte, Yorktown, and for bearings Philadelphia, New York, Charleston. Guilford Courthouse on its word. Kings Mountain, the Cowpens, the Overhill towns, Franklin, Tennessee, Kentucky, the Thames = the film's own tags. No roads (none sourced at this scale), no borders (they changed between 1780 and 1813), rivers unnamed.",
+ "look": "2j",
+ "plate": [
+  "kingsmountain/assets/east_m.jpg"
+ ],
+ "fs": 1.0,
+ "town_k": 0.8,
+ "places": [
+  {
+   "key": "charlotte",
+   "name": "Charlotte",
+   "side": "l",
+   "size": 165,
+   "was": "1780: small town, seat of Mecklenburg County"
+  },
+  {
+   "key": "yorktown",
+   "name": "Yorktown",
+   "side": "r",
+   "size": 175,
+   "was": "1781: tobacco port; surrender of 19 Oct 1781"
+  },
+  {
+   "key": "philadelphia",
+   "xy": [
+    2001.1,
+    617.2
+   ],
+   "name": "Philadelphia",
+   "side": "r",
+   "size": 160,
+   "was": "seat of Congress, 1780",
+   "ldy": 25
+  },
+  {
+   "key": "new_york",
+   "xy": [
+    2104.4,
+    526.8
+   ],
+   "name": "New York",
+   "side": "r",
+   "size": 160,
+   "was": "British headquarters, 1780",
+   "ldy": -30
+  },
+  {
+   "key": "charleston",
+   "xy": [
+    1565.5,
+    1429.2
+   ],
+   "name": "Charleston",
+   "side": "l",
+   "size": 160,
+   "was": "Charles Town, British from 12 May 1780"
+  },
+  {
+   "key": "guilford_courthouse",
+   "name": "Guilford Courthouse",
+   "side": "r",
+   "size": 150,
+   "hidden": true,
+   "was": "1781: a court house hamlet in the woods; battle of 15 March 1781"
+  },
+  {
+   "key": "jonesborough",
+   "was": "county seat laid out 1779; never spoken, so painted without a name"
+  },
+  {
+   "key": "kings_mountain",
+   "was": "never spoken: key only"
+  },
+  {
+   "key": "chesapeake_name",
+   "xy": [
+    1960,
+    860
+   ],
+   "was": "never spoken: key only"
+  },
+  {
+   "key": "atlantic_name",
+   "xy": [
+    2430,
+    1095
+   ],
+   "was": "never spoken: key only"
+  },
+  {
+   "key": "lake_erie_name",
+   "xy": [
+    1435,
+    350
+   ],
+   "was": "never spoken: key only"
+  },
+  {
+   "key": "lake_michigan_name",
+   "xy": [
+    952,
+    215
+   ],
+   "was": "never spoken: key only"
+  },
+  {
+   "key": "mississippi_name",
+   "xy": [
+    590,
+    1120
+   ],
+   "was": "never spoken: key only"
+  },
+  {
+   "key": "river_ohio",
+   "xy": [
+    879.0,
+    857.0
+   ],
+   "was": "never spoken: key only"
+  }
+ ],
+ "towns": {
+  "yorktown": {
+   "art": "yorktown"
+  },
+  "philadelphia": {
+   "art": "philadelphia"
+  },
+  "new_york": {
+   "art": "new_york"
+  },
+  "charleston": {
+   "art": "charleston"
+  },
+  "guilford_courthouse": {
+   "art": "guilford_courthouse"
+  },
+  "jonesborough": {
+   "art": "jonesborough"
+  },
+  "charlotte": {
+   "art": "charlotte",
+   "k": 0.75
+  }
+ },
+ "roads": [],
+ "keep": [
+  "pl_battle_l122.png"
+ ],
+ "key": {
+  "title": "EASTERN NORTH AMERICA",
+  "xy": [
+   1930,
+   1360
+  ],
+  "k": 1.62,
+  "rows": [],
+  "miles": 200,
+  "px_per_km": 1.04
+ }
+}

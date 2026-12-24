@@ -1,0 +1,16 @@
+V9 LOCK CHECK  film: build/KingsMountain_master_A_1080p.mp4  manifest: v9_lock_manifest.json
+  ok    sound: 11 cues in the first 20 s (bed x1, hit x3, rise x1, wind x2, landing x3); stem has energy at every cue; all found in the film's audio
+  ok    joins: dive 5.50 s, move 10.33 s, dive 17.00 s, rise 77.17 s, dive 348.60 s, rise 537.93 s, move 1030.97 s, move 1204.30 s, move 1325.70 s, move 1367.47 s; no near-white frame in the opening or in any join
+  ok    on the word: 6 opening cues, each inside its spoken words
+  ok    desk shot: 0 printed names, none cut by the frame edge on its first or last frame
+  ok    effects stay at least 6 dB under the voice on every word of the opening (speech band)
+  ok    flags: 56 drawn flag files, each an allowed picture for its side in 1780
+  ok    no one-frame pop in or just after any join
+  ok    first visible frame: 2 cards checked in the picture, none before its words
+  ok    labels: 3 read back from the film exactly as written
+  ok    no one-frame light step outside the 3 listed cut(s)
+  ok    colour: the film is tagged bt709
+  ok    voice: not doubled or hollowed out anywhere (against the voice stem, 180-900 Hz and 400-700 Hz)
+  ok    bed: no gap of 0.3 s or more under -45 dBFS anywhere in the film
+  ok    loudness -14.1 LUFS
+V9 LOCK OK

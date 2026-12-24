@@ -1,0 +1,517 @@
+{
+ "lock": "V9 (STYLE_LOCK 2i)",
+ "film": "build/KingsMountain_cut6_A_720p.mp4",
+ "fps": 30,
+ "root": "..",
+ "title_landings": [
+  1.02,
+  2.28,
+  5.24
+ ],
+ "joins": [
+  {
+   "name": "globe to map",
+   "from": 5.5,
+   "to": 7.2,
+   "type": "dive",
+   "block": "opening_v9.dive1"
+  },
+  {
+   "name": "our sheet view to the kit desk shot",
+   "from": 10.3333,
+   "to": 10.8333,
+   "type": "move",
+   "block": "opening_v9.move"
+  },
+  {
+   "name": "desk to battle",
+   "from": 17.0,
+   "to": 19.3,
+   "type": "dive",
+   "block": "opening_v9.dive2"
+  },
+  {
+   "name": "battle back to the desk",
+   "from": 77.17,
+   "to": 77.8,
+   "type": "rise",
+   "block": "opening_v9.rise"
+  },
+  {
+   "name": "chapter 2: desk to battle",
+   "from": 348.6,
+   "to": 350.0,
+   "type": "dive",
+   "block": "cloudpass_km.down"
+  },
+  {
+   "name": "battle back to the desk 2, onto the kit's moving rise shot",
+   "from": 537.93,
+   "to": 541.87,
+   "type": "rise",
+   "block": "cloudpass_km.up + kit shotA_rise"
+  },
+  {
+   "name": "east map after the Carolinas map (c1 to c2)",
+   "from": 1030.97,
+   "to": 1031.43,
+   "type": "move",
+   "block": "assemble_km.swing"
+  },
+  {
+   "name": "whole sheet after the close view (m1 to m2)",
+   "from": 1204.3,
+   "to": 1204.76,
+   "type": "move",
+   "block": "assemble_km.swing"
+  },
+  {
+   "name": "the Carolinas after the stone (s8a to s8b)",
+   "from": 1325.7,
+   "to": 1326.36,
+   "type": "move",
+   "block": "assemble_km.swing"
+  },
+  {
+   "name": "the last pull-back over the desk",
+   "from": 1367.47,
+   "to": 1374.47,
+   "type": "move",
+   "block": "kit shotB_pullback"
+  }
+ ],
+ "opening_cues": [
+  {
+   "id": "title-1780",
+   "t": 1.02,
+   "frame": 30,
+   "words": "In seventeen eighty",
+   "word_start": 1.02,
+   "word_end": 2.02
+  },
+  {
+   "id": "title-the-carolinas",
+   "t": 2.28,
+   "frame": 68,
+   "words": "in the Carolinas",
+   "word_start": 2.28,
+   "word_end": 3.26
+  },
+  {
+   "id": "title-the-american-south",
+   "t": 5.24,
+   "frame": 157,
+   "words": "the American South",
+   "word_start": 5.24,
+   "word_end": 6.39
+  },
+  {
+   "id": "card-for-the-king",
+   "roi": [
+    420,
+    250,
+    1700,
+    310
+   ],
+   "t": 8.04,
+   "frame": 241,
+   "words": "Americans who would fight for the King",
+   "word_start": 8.04,
+   "word_end": 9.93
+  },
+  {
+   "id": "about-1000",
+   "roi": [
+    1250,
+    70,
+    1760,
+    370
+   ],
+   "t": 12.25,
+   "frame": 367,
+   "words": "about a thousand",
+   "word_start": 12.25,
+   "word_end": 13.04
+  },
+  {
+   "id": "pin-kings-mountain",
+   "t": 15.8,
+   "frame": 474,
+   "words": "Kings Mountain",
+   "word_start": 15.8,
+   "word_end": 16.62
+  }
+ ],
+ "word_times": "audio/word_times.json",
+ "labels": [
+  {
+   "text": "AMERICANS WHO WOULD FIGHT FOR THE KING",
+   "t": 9.6,
+   "roi": [
+    300,
+    230,
+    1770,
+    330
+   ]
+  },
+  {
+   "text": "LOYALIST MILITIA",
+   "t": 14.0,
+   "roi": [
+    1250,
+    285,
+    1740,
+    375
+   ]
+  },
+  {
+   "text": "KINGS MOUNTAIN",
+   "t": 16.9,
+   "roi": [
+    670,
+    460,
+    1250,
+    640
+   ]
+  }
+ ],
+ "cards": [],
+ "cuts": [
+  20.97,
+  436.97,
+  755.93
+ ],
+ "flags": {
+  "year": 1780,
+  "_": "every US / British flag file in the scenes the film uses, with its side; allowed pictures: research/look_lock_v9/allowed_flags.json",
+  "drawn": [
+   {
+    "file": "desk/scenes_p/c1/assets/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "desk/scenes_p/c1/assets/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "desk/scenes_p/c2/assets/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "desk/scenes_p/c2/assets/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "desk/scenes_p/d0/assets/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "desk/scenes_p/d0/assets/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "desk/scenes_p/f1/assets/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "desk/scenes_p/f1/assets/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "desk/scenes_p/f2/assets/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "desk/scenes_p/f2/assets/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "desk/scenes_p/m1/assets/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "desk/scenes_p/m1/assets/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "desk/scenes_p/m2/assets/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "desk/scenes_p/m2/assets/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "desk/scenes_p/p1/assets/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "desk/scenes_p/p1/assets/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "desk/scenes_p/p2/assets/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "desk/scenes_p/p2/assets/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "desk/scenes_p/q4/assets/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "desk/scenes_p/q4/assets/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "desk/scenes_p/r1/assets/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "desk/scenes_p/r1/assets/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "desk/scenes_p/r2/assets/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "desk/scenes_p/r2/assets/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "desk/scenes_p/r3/assets/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "desk/scenes_p/r3/assets/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "desk/scenes_p/s8a/assets/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "desk/scenes_p/s8a/assets/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "desk/scenes_p/s8b/assets/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "desk/scenes_p/s8b/assets/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "desk/scenes_p/v9_home/assets/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "desk/scenes_p/v9_home/assets/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/h1/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "scenes_v5/h1/assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/h2/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "scenes_v5/h2/assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/h3/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "scenes_v5/h3/assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/h4/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "scenes_v5/h4/assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/h5/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "scenes_v5/h5/assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/q1/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "scenes_v5/q1/assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/q2/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "scenes_v5/q2/assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/q3/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "scenes_v5/q3/assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/s1/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "scenes_v5/s1/assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/s2/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "scenes_v5/s2/assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/s3/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "scenes_v5/s3/assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/s4/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "scenes_v5/s4/assets/media/us_flag_13star.png",
+    "side": "us"
+   }
+  ]
+ },
+ "sfx": {
+  "stem": "build/v9/fx_stem.wav",
+  "voice_stem": "build/v9/voice_stem.wav",
+  "cues": [
+   {
+    "kind": "bed",
+    "t": 0.0,
+    "file": "ES_Ambience, Scifi, Space, Dark, Airy Tone, Drone - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -27,
+    "to": 7.2
+   },
+   {
+    "kind": "hit",
+    "t": 1.02,
+    "file": "ES_Designed, Boom, Cinematic Hit, Low Boom - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -12,
+    "tail": 1.6
+   },
+   {
+    "kind": "hit",
+    "t": 2.28,
+    "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -17,
+    "tail": 0.9
+   },
+   {
+    "kind": "hit",
+    "t": 5.24,
+    "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -17,
+    "tail": 0.9
+   },
+   {
+    "kind": "rise",
+    "t": 6.42,
+    "file": "ES_Designed, Riser, Transition, Whoosh, Fast, Short 02 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -16
+   },
+   {
+    "kind": "wind",
+    "t": 6.45,
+    "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -13
+   },
+   {
+    "kind": "landing",
+    "t": 6.95,
+    "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -15
+   },
+   {
+    "kind": "whoosh",
+    "t": 10.57,
+    "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -19,
+    "tail": 0.5
+   },
+   {
+    "kind": "wind",
+    "t": 18.3,
+    "file": "ES_Swooshes, Whoosh, Wind, Crisp, Cinematic 03 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -13
+   },
+   {
+    "kind": "landing",
+    "t": 19.3,
+    "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -13
+   },
+   {
+    "kind": "landing",
+    "t": 19.3,
+    "file": "ES_Rocks, Impact, Heavy, Drop On Ground, Grit - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -12,
+    "tail": 0.35
+   }
+  ]
+ },
+ "desk_shot": {
+  "from": 10.8,
+  "to": 17.0,
+  "uv_dump": "/home/user/kits/first-light/work_kingsmountain/v9/v9_atlas_uv.json",
+  "print_canvas": [
+   4740,
+   3555
+  ],
+  "print_offset": [
+   5,
+   116
+  ],
+  "printed_names": []
+ }
+}

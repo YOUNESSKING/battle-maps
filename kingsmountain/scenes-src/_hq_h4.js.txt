@@ -1,0 +1,38 @@
+// H4 (h-4). The Loyalists crowded into the camp; two white flags cut down ("by several accounts"); Ferguson rides for the line and is shot from the saddle; De Peyster
+// raises a white flag. Facts: D 274-275, 281; Report D 523. De Peyster's likeness: the plate in Draper 1881 (assets/media/archive/SOURCES.md). Respect: no slam, no shake.
+{
+const W_ = { most: 0.4, crowded: 2.25, camp: 3.0, end: 4.3, white: 5.51, flags: 5.74, up: 6.12, by: 7.24, ferg: 9.18, cut2: 9.45, himself: 9.54, then: 10.76, rode: 11.0, line: 11.7, shot: 12.7, saddle: 13.3, second: 14.6, captain: 16.0, abraham: 16.3, peyster: 17.06, raised: 18.8, wflag: 19.28, asked: 20.4, quarter: 20.9 };
+LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
+const KEYS = [[0, 1440, 780, 3.0], [3.4, 1536, 730, 3.75, "sine.inOut"], [8.4, 1546, 722, 3.95, "sine.inOut"], [W_.line, 1546, 712, 3.95, "sine.inOut"], [14.4, 1544, 716, 4.0, "sine.inOut"], [17.4, 1546, 738, 4.05, "sine.inOut"], [END, 1544, 736, 4.0, "sine.inOut"]];
+CAM_KEYS = KEYS;
+BW.dateNow("7 OCTOBER 1780"); BW.legend(0, 5.0, ARMIES); NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
+PUT(Object.keys(R3), "british", (i) => RP(...R3[i])); PUT(BLUES, "allies", (i) => RP(...B3[i]));
+{ const b = BANNERS3([0, 0, 0]); Object.values(b).forEach((w) => tl.to(w, { autoAlpha: 0, duration: 0.45 }, 0.15)); }
+// pressed back into the camp: the red boxes give way, the ring follows
+const P4 = { ...R4, pv: [0.99, 0] };   // De Peyster's box takes Ferguson's place in the line after his fall
+Object.keys(R4).forEach((id, i) => { const a = R3[id], b = P4[id]; MV(id, RP((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), 0.35 + 0.05 * i, 1.7, "power1.inOut"); MV(id, RP(...b), 1.95 + 0.04 * i, W_.camp + 0.2); });
+BLUES.forEach((id, i) => { const a = RP(...B3[id]), b = EL(id); MV(id, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], 0.55 + 0.04 * i, 1.95, "power1.inOut"); MV(id, b, 2.2 + 0.03 * i, W_.camp + 0.4); });
+const E_ = (id) => EL(id), R_ = (id) => RP(...R4[id]);
+VFRONT([E_("cam"), E_("sev"), E_("mcd")], R_("r6"), 5.0, { seed: 61, span: 0.24 }); VFRONT([E_("she"), E_("wil"), E_("lac"), E_("cle")], R_("r3"), 5.06, { seed: 62, span: 0.24 }); VONE(E_("chr"), R_("r8"), 5.12, 63);
+// two white flags; Ferguson's banner from the first mention of his name in this beat
+const F1 = WFLAG("r5", W_.white, { until: W_.ferg - 0.1 }), F2 = WFLAG("r8", W_.flags, { until: W_.himself - 0.1 });
+const FGB = BNR("ferguson", "Ferguson", "gb", "fg", 0.45, { side: "up" });
+MV("fg", RP(0.93, 28), W_.by + 0.6, W_.ferg - 0.05); FLAGCUT(F1, W_.ferg - 0.02); MV("fg", RP(1.02, 26), W_.ferg + 0.02, W_.himself + 0.02); FLAGCUT(F2, W_.himself);
+// he rides for the line and is stopped AT it, between two blue boxes that close in front of him (critic A r1, 6; the same way as s3): never beyond the ring
+const EA = (a, k = 1) => { const r = a * Math.PI / 180; return RP(CC + 84 * k * Math.cos(r) / LEN_AB, 62 * k * Math.sin(r)); };
+const FEND = RP(CC + 29 / LEN_AB, 43), SHUT = { cle: EA(98), chr: EA(31) }, BP = (id) => SHUT[id] || E_(id);
+MV("fg", RP(0.93, 28), 10.0, 10.75); march("fg", [RP(0.93, 28), RP(1.0, 33), FEND], W_.then + 0.05, W_.line + 0.1 - W_.then, { n: 40, ...Q });
+Object.keys(SHUT).forEach((id) => MV(id, SHUT[id], W_.then + 0.1, W_.line + 0.05));
+[["chr", -14, 12.13], ["cle", 8, 12.2], ["chr", 12, 12.27], ["cle", -10, 12.37], ["win", 6, 12.43], ["chr", 0, 12.5]].forEach(([id, k, t]) => SHOT(BP(id), FEND, t, k));
+tl.to(BLK("fg"), { autoAlpha: 0, duration: 0.45, ease: "power1.in" }, W_.shot + 0.05);
+tl.to(FGB, { rotation: -48, transformOrigin: "50% 100%", duration: 0.7, ease: "power2.in" }, W_.shot); tl.to(FGB, { autoAlpha: 0, duration: 0.4 }, 14.1);
+// the second in command
+PULSE("pv", W_.second, 1.3); MV("pv", R_("pv"), W_.second + 0.5, W_.captain); focus(R_("pv"), 24, W_.second, 16.4);
+const DPB = BNR("depeyster", "De Peyster", "gb", "pv", W_.peyster, { side: "up" }); tl.to(DPB, { autoAlpha: 0, duration: 0.25 }, END - 0.35);   // gone before the join: nothing ghosts under THE COUNT
+SLIP("CAPTAIN ABRAHAM DE PEYSTER", "left:0;right:0;top:952px;display:flex;justify-content:center", W_.peyster, 20.2, 50);
+WFLAG("pv", 19.24, { left: 1, k: 1.25 });
+["cam", "sev", "mcd", "she", "wil", "lac"].forEach((id, i) => { MV(id, EL(id, 0.95), 6.7 + 0.08 * i, 8.4 + 0.08 * i); });   // the ring presses on
+BLUES.forEach((id, i) => MV(id, EL(id, 1.1), W_.asked + 0.04 * i, 21.5));
+BW.gl({ mpu: 2, volley: BW.smoke("musket.day", { K: 1 / 3.9, wind: [38, -18], gone: END - 0.45 }) });
+camera(_camH(KEYS));
+}
