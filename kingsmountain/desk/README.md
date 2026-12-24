@@ -63,6 +63,7 @@ Write `desk/places_<map>.json` (copy `places_kmwide.json`): `plate` (5760 x 3240
 ## Checks
 - `build_desk.py` prints KIT WARNINGs: document text under 34 px x-height, too many lines, nothing new for over 4.5 s, landings outside the scene.
 - `land_check.py` flags EARLY (text visible 5 frames before it lands), LATE, OFFWORD (not 0..+2 frames from a word start) and OFFFRAME.
+- `node desk/box_overlap.cjs desk/scenes_p/SCENE ...`: no two unit boxes may touch, checked on every frame (least gap 3 px). Columns that keep it by themselves: `behind` / `FOLLOW` in q4, r1, r2.
 - A carved map name is fully readable or gone: it fades when a paper, tag, box or banner comes within about 20 px or when it touches the frame edge (the test used 46 px, which left names half faded in still shots).
 
 ## Render speed

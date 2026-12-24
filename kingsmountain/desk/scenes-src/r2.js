@@ -11,9 +11,10 @@ const SHORT="Draper, King’s Mountain and Its Heroes (1881)";
 
 D.night(-9,true,1); D.date(0,"SATURDAY 14 OCTOBER 1780");
 /* the printed road from the ridge toward Gilbert Town (the points of d0), off it below the town, then across country to Biggerstaff's: no road is printed there */
-const RT=[[1787,1040],[1868,985],[1884,905],[1750,842],[1620,806],[1400,804],[1230,787],[1100,778],[1010,762],[985,700],[1040,610],[1112,545]]; const th=D.thread(RT,-20,1); th.op.v0=.3;
+const RT=[[1787,1040],[1868,985],[1884,905],[1750,842],[1620,806],[1400,804],[1230,787],[1100,778],[1040,770],[1003,742],[997,690],[999,625],[1008,568],[1032.7,544],[1086.4,544],[1140,544],[1193.6,544],[1247.3,544]], RTH=RT.slice(0,15);   // the last stretch is the row below the farm
+const th=D.thread(RTH,-20,1); th.op.v0=.3;
 const pin=D.pin(BIG,"red",{k:1.3});
-const F0=[["b",-225,100],["r",-110,100],["r",0,100],["r",110,100],["b",225,100],["b",-170,178],["b",-57,178],["b",57,178],["b",170,178]], fu=F0.map(([s,x,y])=>lift(D.unit(s,at(x,y))));
+const F0=[["b",-236,77],["r",-118,77],["r",0,77],["r",118,77],["b",236,77],["b",-177,170],["b",-59,170],["b",59,170],["b",177,170]], fu=F0.map(([s,x,y])=>lift(D.unit(s,at(x,y))));
 
 /* ---- r-5 by torchlight ---- */
 const tLi=P("r-5","the light"), tTo=W("r-5","torches"), tMi=P("r-5","Colonel Ambrose"), t58=P("r-5","about fifty-eight"), tKg=W("r-5","King"), tSh=P("r-5","Shelby told"), t3=P("r-5","Three men"), tHg=P("r-5","hung at"), tAt=P("r-5","a time"), t9=P("r-5","nine were"), tTi=P("r-5","Three more"), tCs=P("r-5","the colonels"), tSp=P("r-5","stopped it"), tPa=P("r-5","pardoned the"), tAl=P("r-5","Allaire wrote"), tMl=P("r-5","Mills and"), tDd=P("r-5","died like"), t6=P("r-6","At two");
@@ -36,10 +37,17 @@ const t2=P("r-6","two in"), tYo=P("r-6","You have"), tMy=P("r-6","my life"), tTa
 D.time(t2,"2 IN THE MORNING"); D.time(END-.5,null); D.date(t2,"15 OCTOBER 1780");
 CAP(D.doc(tYo-.2,tNt-.15,{img:"doc_draper_p544.jpg",crop:[1110,2392],scrollTo:[{t:tMy-.02,x:412,dur:0.4},{t:tTa-.5,x:1110,dur:0.45},{t:tMo-.2,x:412,dur:0.4}],lines:4,cap:"Shelby’s account (1848) · "+SHORT,marks:[{rect:[1955,2445,505,60],t:tYo,dur:.5,id:"mark-you-have-saved"},{rect:[463,2519,1085,68],t:tMy,dur:2.4,id:"mark-a-secret"},{rect:[1590,2519,870,61],t:tTa,dur:1.2,id:"mark-tarleton"},{rect:[463,2600,255,69],t:tMo,dur:.4,id:"mark-morning"}]}));
 D.line(tNt,tBk+.6,"IT WAS NOT TRUE",{top:800,size:70,spacing:12,ox:true});
-/* the ring opens like two belts: the upper row goes off north-east first, the lower row follows it on the same road; no box crosses another */
-const OUT=[[1262,500],[1290,440],[1330,360],[1385,270],[1440,180]], PA=D.path([at(-225,100),at(-110,100),at(0,100),at(110,100),at(225,100)].concat(OUT)), PB=D.path([at(-170,178),at(-57,178),at(57,178),at(170,178)].concat(OUT));
-const GO=D.track(0).to(tBk-.1,8.6,1900,"sine.in"), belt=(u,P,s0,lag)=>{ const s=t=>s0+Math.max(0,GO.at(t)-lag); u.pos=t=>P.at(s(t)); let q=tBk; while(q<END&&s(q)<P.L-150) q+=1/30; u.op.to(q,.5,0); };
-[0,100,200,300,404.5].forEach((s0,i)=>belt(fu[[0,1,2,3,4][i]],PA,s0,0)); [0,102.7,206.4,309].forEach((s0,i)=>belt(fu[5+i],PB,s0,480));
+/* no two boxes ever touch: a box stands on its road at the nearest place behind the one ahead that leaves both free ON SCREEN (WB x HB px = a box and a little air), whatever the zoom or the view */
+const WB=118, HB=70, c01=v=>Math.max(0,Math.min(1,v)), onScr=(q,t)=>{ if(D.toScreen) return D.toScreen([q[0]/2,q[1]/2]); const c=D.camAt(t); return [(q[0]-c.x)*c.s,(q[1]-c.y)*c.s*Math.cos(c.tilt*Math.PI/180)]; };
+const behind=(path,s,q,t,m)=>{ const free=v=>{ const a=onScr(path.at(v),t); return Math.max(Math.abs(a[0]-q[0])/WB,Math.abs(a[1]-q[1])/HB)>=m; }; if(m<=0||free(s)) return s; let d=6; while(!free(s-d)){ d+=6; if(d>s+6) return -1; } let a=d-6, b=d; for(let i=0;i<9;i++){ const c=(a+b)/2; if(free(s-c)) b=c; else a=c; } return s-b; };
+/* the same without any leap in a bend: follow(s) <= behind(s), and a box never goes more than 1.35 times as fast as the one ahead */
+const FOLLOW=(path)=>{ const m={t:null}; return (s,t)=>{ if(m.t!==t){ m.t=t; m.f=new Map(); } const G=14, f=k=>{ let v=m.f.get(k); if(v==null){ const u=k*G; v=u<=0?-1:behind(path,Math.min(u,path.L),onScr(path.at(u),t),t,1)+Math.max(0,u-path.L); m.f.set(k,v); } return v; }; const k0=Math.floor(s/G); let r=s<=0?-1:behind(path,Math.min(s,path.L),onScr(path.at(s),t),t,1)+Math.max(0,s-path.L); for(let k=k0-32;k<=k0+33;k++){ const v=f(k)+1.35*Math.abs(s-k*G); if(v<r) r=v; } return Math.max(-1,r); }; };
+/* the ring opens like two belts: the upper row goes off north-east first, the lower row follows it on the same road */
+const OUT=[[1285,515],[1312,450],[1350,365],[1400,272],[1450,180],[1560,-20],[1760,-380],[2060,-920]], PA=D.path([-236,-118,0,118,236].map(x=>at(x,77)).concat(OUT)), PB=D.path([-177,-59,59,177].map(x=>at(x,170)).concat([[1285,520]],OUT.slice(1)));
+const GO=D.track(0).to(tBk-.1,8.8,2050,"sine.in"), bm={t:null}, STEP=107.3;
+const FB=[FOLLOW(PA),FOLLOW(PB)], belts=(t)=>{ if(bm.t===t) return bm.s; const g=GO.at(t), s={}; let q=null; [[4,PA,4*STEP,0],[3,PA,3*STEP,0],[2,PA,2*STEP,0],[1,PA,STEP,0],[0,PA,0,0],[8,PB,3*STEP,600],[7,PB,2*STEP,600],[6,PB,STEP,600],[5,PB,0,600]].forEach(([i,P,s0,lag])=>{ const w=s0+Math.max(0,g-lag); s[i]=!(g>0)||!q?w:Math.max(s0,Math.min(w,q.P===P?FB[i<5?0:1](q.s,t):behind(P,w,onScr(q.P.at(q.s),t),t,1))); q={P,s:s[i]}; }); bm.t=t; bm.s=s; return s; };
+const OUTAT=P=>{ if(P.out==null){ let s=0; while(P.at(s)[1]>2*195) s+=5; P.out=s; } return P.out; };      // where the road leaves the frame
+fu.forEach((u,i)=>{ const P=i<5?PA:PB; u.pos=t=>P.at(belts(t)[i]); u.op={at:t=>c01((OUTAT(P)-belts(t)[i])/70),to(){}}; });
 D.land("column-leaves",tBk-1/30,"the column starts away from the farm");
 D.rain(tBu-.6,END-.2,{a:.8});
 D.to(BIG,tBu-.2,2.4,1.05,{dx:-260,dy:40,tilt:8,rot:0,ease:"sine.inOut"}); D.to(BIG,tNi+1,END-tNi-1,1.18,{dx:-260,dy:40,tilt:7,rot:0,ease:"none"});
