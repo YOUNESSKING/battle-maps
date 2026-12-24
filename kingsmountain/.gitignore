@@ -98,3 +98,11 @@
 !/sound/SOURCES.md
 !/youtube/
 !/critics/
+
+# THE MAP LOCK (STYLE_LOCK 2k): the windows, the bake record and the river data the maps were made from (USGS / Natural Earth, public domain)
+!/maps.json
+!/maps_record.json
+!/kit/data/rivers_*.json
+!/kit/data/ne_lakes.json
+!/kit/data/river_lines.json
+!/tools/make_w_all.sh

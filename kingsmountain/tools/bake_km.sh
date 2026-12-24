@@ -1,4 +1,5 @@
 #!/bin/bash
+# THE WHOLE CHAIN IN ORDER, with the bake record: python3 tools/film_maps/make_maps.py kingsmountain (repo root; STYLE_LOCK 2k). This script is its first step only.
 # Kings Mountain basemaps (the test's three + the full film's two overview sheets) (copy of tools/bake_lb.sh): relief + HD lift + land mask, one map at a time.
 # Then: python3 kit/fetch_rivers.py <map>; python3 kit/river_lines.py; bash tools/make_w_all.sh <map> ...; python3 tools/draw_border_km.py kmwide|carolinas; (east: fetch_rivers_ne.py after fetch_rivers.py)
 # python3 tools/relief_km.py <map>; python3 tools/map_slots.py; python3 tools/places_md_km.py; python3 tools/maps_proof.py

@@ -48,7 +48,10 @@ def paint(m, C):
             l = [tuple(v) for v in l]; d.line(l, fill=255, width=w_, joint="curve"); [d.ellipse((u - w_ / 2, v - w_ / 2, u + w_ / 2, v + w_ / 2), fill=255) for u, v in (l[0], l[-1])]
         return (np.asarray(im.filter(ImageFilter.GaussianBlur(max(.6, w_ * .18)))) > 120).astype(np.uint8)
     # ---- roads: the sourced traces, joined; carolinas map px in the file, moved to this sheet through lat / lon
-    RD = json.load(open(f"{KM}/research/ROADS_carolinas_B.json")); conv = (lambda v: (2 * v[0], 2 * v[1])) if m == "carolinas" else (lambda v: PX(px2ll("carolinas", *v))); lines = []
+    conv = (lambda v: (2 * v[0], 2 * v[1])) if m == "carolinas" else (lambda v: PX(px2ll("carolinas", *v))); lines = []
+    if C.get("roads_file"):                                                 # NEW FILM: its own traces {id: {"ll": [[lat, lon], ...], "source": ..., "acc_m": ...}}, path from the film folder
+        conv = PX; RD = {k: {"map_px": v["ll"]} for k, v in json.load(open(f"{KM}/{C['roads_file']}")).items() if isinstance(v, dict) and "ll" in v}
+    else: RD = json.load(open(f"{KM}/research/ROADS_carolinas_B.json")) if C.get("roads") else {}
     for r in C.get("roads", []):
         l = [tuple(v) for v in RD[r["id"]]["map_px"]]
         if r.get("cut_at"): u = RD[r["cut_at"]]["map_px"][0]; l = l[:min(range(len(l)), key=lambda i: math.dist(l[i], u)) + 1]
@@ -76,7 +79,7 @@ def paint(m, C):
     b = erase(b, er | ((road > 0) & (cv2.dilate(water.astype(np.uint8), E(2)) > 0) & (fz == 0))); cut = (cv2.dilate(er.astype(np.uint8), E(1.3)) > 0) & ~er & (body > 0); cm = soft(cut, .7)[..., None] * .85; b = b * (1 - cm) + np.array([40, 35, 20], np.float32) * cm
     # ---- the Kings Mountain range: a small painted ridge, light from the north-west
     if C.get("ridge"):
-        rk = C["ridge"].get("k", 1.0) * Q; ux, uy = .64, -.77; rl, rw = 340 * rk, 23 * rk; c0 = np.array(PX(G["points"]["km/ridge_ne_end"]["ll"])) + 100 * rk * np.array([ux, uy]); Rr = int(260 * rk); x0, y0 = int(c0[0] - Rr), int(c0[1] - Rr); y_, x_ = np.mgrid[0:2 * Rr, 0:2 * Rr].astype(np.float32)
+        rk = C["ridge"].get("k", 1.0) * Q; ux, uy = .64, -.77; rl, rw = 340 * rk, 23 * rk; c0 = np.array(PX(G["points"][C["ridge"].get("at", "km/ridge_ne_end")]["ll"])) + 100 * rk * np.array([ux, uy]); Rr = int(260 * rk); x0, y0 = int(c0[0] - Rr), int(c0[1] - Rr); y_, x_ = np.mgrid[0:2 * Rr, 0:2 * Rr].astype(np.float32)
         u = (x_ - Rr) * ux + (y_ - Rr) * uy; v = -(x_ - Rr) * uy + (y_ - Rr) * ux; rg = np.random.default_rng(31); nn = lambda s: (lambda z: (z - z.mean()) / z.std())(cv2.GaussianBlur(rg.random((2 * Rr, 2 * Rr)).astype(np.float32), (0, 0), s * rk)); v2 = v + 9 * rk * nn(26)
         env = np.clip(1 - (np.abs(u) / (rl / 2)) ** 2.4, 0, 1) ** .9; fl = np.exp(-(v2 / (rw * 2.4)) ** 2); h = env * (np.exp(-(v2 / rw) ** 2) * (1 + .25 * nn(14)) + .34 * fl * np.clip(.5 + .8 * nn(10), 0, 1.5) + .010 * nn(3) * fl); g2, g1 = np.gradient(cv2.GaussianBlur(h * 40 * rk, (0, 0), 1.6 * rk)); nz = 1 / np.sqrt(g1 ** 2 + g2 ** 2 + 1); sd = (.61 * g1 + .61 * g2 + .5) * nz - .5
         kp = (1 - soft(protect[y0:y0 + 2 * Rr, x0:x0 + 2 * Rr], 1.5))[..., None]; lit = np.clip(np.clip(sd, 0, None) / .42, 0, 1)[..., None] * .36 * C['ridge'].get('a', 1) * kp; dk = np.clip(np.clip(-sd, 0, None) / .55, 0, 1)[..., None] * .56 * C['ridge'].get('a', 1) * kp; g = b[y0:y0 + 2 * Rr, x0:x0 + 2 * Rr]; g = g * (1 - dk) + np.array([34, 38, 24], np.float32) * dk; b[y0:y0 + 2 * Rr, x0:x0 + 2 * Rr] = g * (1 - lit) + np.array([186, 180, 134], np.float32) * lit

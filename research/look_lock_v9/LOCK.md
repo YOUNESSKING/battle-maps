@@ -95,6 +95,8 @@ And what the two critics found on the first V9 draft, all put right in V9: a one
 
 ## 9. The gate
 
+**Beside it, the map gate (STYLE_LOCK 2k): `python3 tools/check_map_lock.py FILM` must print `MAP LOCK OK`** before the scenes are built and before assembly: every map and desk sheet came out of the locked chain (`tools/film_maps/README.md`).
+
 `python3 tools/check_v9_lock.py FILM.mp4` on the finished film; `python3 tools/check_v9_lock.py v9_lock_manifest.json --plan` before assembly. The manifest is written by `opening_v9.py manifest SPEC.json`. It needs `tesseract` (`apt-get install -y tesseract-ocr`) for the label check and fails, with that instruction, when it is missing. It reads the picture as a stream, so a long film is safe: 1.4 GB of memory at most and 5 minutes on the 23-minute Kings Mountain master (before 2026-12-24 it took about 9.5 GB there). A working cut smaller than 1920x1080 is enlarged for the label check.
 
 | group | what it checks |
