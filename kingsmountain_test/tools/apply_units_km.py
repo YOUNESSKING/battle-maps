@@ -4,7 +4,7 @@ usage (from kingsmountain_test/): python3 tools/apply_units_km.py s1 s2 s3 s4"""
 import json, os, shutil, sys
 U = json.load(open("units.json")); OLD_B, OLD_R = "#2c57b7", "#bc2528"
 CSS = (f'<style id="v5-units">html:root{{--carth:{U["blue"]};--rome:{U["red"]}}}'
-       f'.unit .blk{{scale:{U["scale"]};border-color:{U["edge"]} !important;box-shadow:0 0 0 1px rgba(20,16,8,.7),0 5px 9px rgba(0,0,0,.55) !important}}'
+       f'.unit .blk{{scale:{U["scale"]} !important;border-color:{U["edge"]} !important;box-shadow:0 0 0 1px rgba(20,16,8,.7),0 5px 9px rgba(0,0,0,.55) !important}}'
        # furniture option B (owner: "keep the elements of the new look"): the Style W date plaque, pocket watch and THE ARMIES key are hidden;
        # the new look's date slip, time slip and side key are laid over the film by tools/assemble_v5_km.sh
        '.plq,.legend,div.abs:has(> svg #gmoCase){visibility:hidden !important}</style>')
@@ -14,6 +14,10 @@ V7 = {
  "s4": [('{ name: "CAMPBELL", nameAt: W_.surname - 0.1 }', '{}'),
         ('// "Colonel William Campbell": the blue tag (UNIT nameAt)', '{ const CB = BANNER("campbell", "Campbell", "us", "cam", W_.surname - 0.1, { photo: "assets/media/campbell_noface.png", side: "up" }); gsap.set(CB.firstElementChild, { scale: BSC, transformOrigin: "50% 100%" }); }\n// "Colonel William Campbell": the blue tag (UNIT nameAt)')],
 }
+# V9 (critics on the draft): (1) the box scale is !important: GSAP sets the element's own `scale` to none as soon as it animates a box (a pulse,
+# a hit), which dropped the boxes back to the kit's size for the rest of scene 3 (46-60 s) and made them jump at the next scene;
+# (2) Campbell's quote card became readable 8 frames before "It is murder": it now starts 2 frames before the word.
+V9 = {"s4": [('duration: 0.45, ease: "power3.out", immediateRender: false }, W_.murder - 0.35);', 'duration: 0.2, ease: "power3.out", immediateRender: false }, W_.murder - 0.06);')]}
 for s in sys.argv[1:]:
     d = f"scenes_v5/{s}"; shutil.rmtree(d, ignore_errors=True); shutil.copytree(f"scenes/{s}", d, symlinks=True)
     shutil.rmtree(f"{d}/renders", ignore_errors=True)
@@ -21,6 +25,7 @@ for s in sys.argv[1:]:
     h = h.replace(OLD_B, U["blue"]).replace(OLD_R, U["red"]).replace("</head>", CSS + "</head>", 1)
     # V7 (owner: "keep the portrait on a pole too of the commanders"): the kit's BANNER (2f) in place of the name tags.
     # Ferguson = his authentic miniature (assets/media/ferguson_head.png; SOURCES.md); Campbell = name + side colour, NO face (no likeness exists).
+    for old, new in V9.get(s, []): assert old in h, (s, old[:50]); h = h.replace(old, new)
     for old, new in V7.get(s, []):
         assert old in h, (s, old[:50]); h = h.replace(old, new.replace("BSC", str(U.get("banner_scale", 1.7))))
     for im in ("ferguson_head.png", "campbell_noface.png"): shutil.copy(f"assets/media/{im}", f"{d}/assets/media/{im}")

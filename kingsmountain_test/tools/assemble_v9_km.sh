@@ -13,6 +13,7 @@
 # Cut frame to frame (continuous pictures): orbit 0-164, dive 165-215, composition 216-309, move 310-324, desk shot from ITS frame 10 at film
 # frame 325 (the desk shot's frame k is film frame 315+k, so the pin still lands 15.80 s). The battle starts with an 8-frame dissolve
 # from the dive's last frame (V8 popped there in one frame); the date card comes in at 18.45 s, over the place where V1's old plate was.
+# Side key: the Patriot line alone from "Patriot militia" (23.93 s), both lines from "Loyalists" (35.79 s): a side is on the key once it is named.
 # Sound: tools/mix_v9_km.py (V8's mix + Epidemic Sound effects on the opening).
 # usage: python3 tools/make_open_v9_km.py && bash tools/assemble_v9_km.sh -> build/KingsMountain_V9_kit.mp4 (+ qa_gates). PRIVATE: never commit the result.
 set -e; cd /home/user/battle-maps/kingsmountain_test
@@ -29,7 +30,7 @@ echo "battle frames (want 1778, film frames 550-2327): $(ffprobe -v error -count
 L="-loop 1 -framerate 30 -t 121.5"; G=build/v8furn
 # ONE light: our 2D parts are graded toward the lamp-lit 3D desk (warmer, a little lifted); checked on stills side by side
 GR="colorbalance=rs=0.05:gs=0.02:bs=-0.06:rm=0.06:gm=0.02:bm=-0.07:rh=0.03:bh=-0.05,eq=brightness=0.035:contrast=0.97:saturation=1.06"
-ffmpeg -v error -y -i $KW/shot1_orbit.mp4 -i $A -i $KW/shot2_atlas.mp4 -i build/v9_battle.mp4 -i $C -i $V $L -i $G/d7oct.png $L -i $G/time3.png $L -i $G/key2.png $L -i $G/key2.png -i build/v9_dive1.mp4 -i build/v9_move2.mp4 -i build/v9_dive2a.mp4 -i build/v9_rise.mp4 -filter_complex "
+ffmpeg -v error -y -i $KW/shot1_orbit.mp4 -i $A -i $KW/shot2_atlas.mp4 -i build/v9_battle.mp4 -i $C -i $V $L -i $G/d7oct.png $L -i $G/time3.png $L -i $G/key2.png $L -i $G/key2.png -i build/v9_dive1.mp4 -i build/v9_move2.mp4 -i build/v9_dive2a.mp4 -i build/v9_rise.mp4 $L -i $G/key1.png -filter_complex "
 [0:v]trim=end_frame=165,setpts=PTS-STARTPTS,$N[o];[10:v]setpts=PTS-STARTPTS,$N[d1];[11:v]setpts=PTS-STARTPTS,$N[m2];
 [1:v]trim=start_frame=216:end_frame=310,setpts=PTS-STARTPTS,$N[a];
 [2:v]trim=start_frame=10:end_frame=195,setpts=PTS-STARTPTS,$N[t0];
@@ -44,9 +45,10 @@ ffmpeg -v error -y -i $KW/shot1_orbit.mp4 -i $A -i $KW/shot2_atlas.mp4 -i build/
 [x3][rz]xfade=transition=fade:duration=0.1:offset=77.56667[x3b];[x3b][c]concat=n=2:v=1:a=0[x4];
 [6:v]format=rgba,fade=in:st=18.45:d=0.2:alpha=1,fade=out:st=77.5:d=0.15:alpha=1[o2];
 [7:v]format=rgba,fade=in:st=29.2:d=0.15:alpha=1,fade=out:st=60.0:d=0.3:alpha=1[o3];
-[8:v]format=rgba,fade=in:st=23.78:d=0.15:alpha=1,fade=out:st=45.3:d=0.2:alpha=1[o4];
+[14:v]format=rgba,fade=in:st=23.9:d=0.1:alpha=1,fade=out:st=35.85:d=0.1:alpha=1[o4a];
+[8:v]format=rgba,fade=in:st=35.76:d=0.1:alpha=1,fade=out:st=45.3:d=0.2:alpha=1[o4];
 [9:v]format=rgba,fade=in:st=60.3:d=0.2:alpha=1,fade=out:st=74.7:d=0.2:alpha=1[o5];
-[x4][o2]overlay[y2];[y2][o3]overlay[y3];[y3][o4]overlay[y4];[y4][o5]overlay=shortest=1,format=yuv420p[x5]" -map "[x5]" -c:v libx264 -preset medium -crf 15 -pix_fmt yuv420p -r 30 -an build/v9_video.mp4
+[x4][o2]overlay[y2];[y2][o3]overlay[y3];[y3][o4a]overlay[y3a];[y3a][o4]overlay[y4];[y4][o5]overlay=shortest=1,format=yuv420p[x5]" -map "[x5]" -c:v libx264 -preset medium -crf 15 -pix_fmt yuv420p -r 30 -an build/v9_video.mp4
 python3 tools/mix_v9_km.py
 ffmpeg -v error -y -i build/v9_video.mp4 -i build/v9_audio.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart build/KingsMountain_V9_kit.mp4
 ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames,duration -of csv=p=0 build/KingsMountain_V9_kit.mp4

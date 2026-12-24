@@ -18,8 +18,8 @@
   },
   {
    "name": "our sheet view to the kit desk shot",
-   "from": 9.4667,
-   "to": 10.5,
+   "from": 10.3333,
+   "to": 10.8333,
    "type": "move",
    "block": "opening_v9.move"
   },
@@ -33,9 +33,9 @@
   {
    "name": "battle back to the desk",
    "from": 77.3,
-   "to": 77.97,
+   "to": 78.1667,
    "type": "rise",
-   "block": "the battle film's cloud dive reversed, without its white inside, dissolving into the desk composition"
+   "block": "opening_v9.rise"
   }
  ],
  "opening_cues": [
@@ -81,8 +81,11 @@
   }
  ],
  "word_times": "audio/word_times.json",
+ "labels": [],
+ "cards": [],
  "sfx": {
   "stem": "build/v9_fx_stem.wav",
+  "voice_stem": "build/v9_free.voice.wav",
   "cues": [
    {
     "kind": "bed",
@@ -97,21 +100,24 @@
     "t": 1.02,
     "file": "ES_Designed, Boom, Cinematic Hit, Low Boom - Epidemic Sound.wav",
     "source": "Epidemic Sound",
-    "db": -11
+    "db": -12,
+    "tail": 1.6
    },
    {
     "kind": "hit",
     "t": 2.28,
     "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
     "source": "Epidemic Sound",
-    "db": -15
+    "db": -17,
+    "tail": 0.9
    },
    {
     "kind": "hit",
     "t": 5.24,
     "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
     "source": "Epidemic Sound",
-    "db": -14
+    "db": -17,
+    "tail": 0.9
    },
    {
     "kind": "rise",
@@ -133,6 +139,14 @@
     "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
     "source": "Epidemic Sound",
     "db": -15
+   },
+   {
+    "kind": "whoosh",
+    "t": 10.57,
+    "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -19,
+    "tail": 0.5
    },
    {
     "kind": "wind",

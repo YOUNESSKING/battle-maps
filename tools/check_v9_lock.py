@@ -19,6 +19,17 @@ What it checks, and which V8 flaw each would have caught:
  D  NO PLACE NAME CUT BY THE FRAME EDGE in the desk shot (V8: "Charlotte"): every name printed on the sheet is either wholly inside the
     frame or wholly outside it, on the first and the last frame of the desk shot (from the shot's own sheet mesh, --dump-uv).
  E  LOUDNESS -14 LUFS +/- 1 (finished film).
+ F  NO ONE-FRAME POP in or just after a join (a frame-difference spike: one step at least 4x both its neighbours; the first V9 draft
+    snapped from the dive into the battle at 19.30 s). A GHOST / double exposure inside a join (that draft's desk join and rise) is NOT
+    measured here: a mix of two pictures could not be told from ordinary camera motion in the numbers (tried: best linear mix of the
+    frames 3 before and after; the residual was the same in a ghosted join and in a clean dive). It is caught by rule B (a join must be
+    declared as a move) and by eye on the proof sheet's join frames.
+ G  FIRST VISIBLE FRAME: a cue that carries a "roi" (a card on a still picture) must not show there before its words (C2 only checks the
+    declared time; the draft's cards ended their fade on the word and were readable 2-5 frames early).
+ H  LABELS READ AS WRITTEN: every label in the manifest ("labels": text, time, box) is read back from the film by OCR (tesseract) and must
+    match its source string (the draft's raised lettering read BIGGER8TAFF'8).
+ A11 (with A) EFFECTS UNDER THE VOICE: in the speech band (300-4000 Hz) the effects stem is at least 6 dB under the voice on every spoken
+    word of the opening (needs sfx.voice_stem: the voice alone at its level in the mix).
 """
 import sys, os, json, re, subprocess
 import numpy as np
@@ -120,6 +131,67 @@ def check_names(m, base):
     if cut: fail("D3", "PLACE NAME CUT BY THE FRAME EDGE in the desk shot: " + "; ".join(cut))
     else: note("desk shot: %d printed names, none cut by the frame edge on its first or last frame" % len(D["printed_names"]), "D")
 
+def gray_frames(path, t0, t1):
+    a, _, _ = luma_frames(path, t0, t1, 30); return a
+
+def check_clean_joins(m, film):
+    fps = m["fps"]; pops = []
+    for j in m.get("joins", []):
+        t0 = max(0, j["from"] - 0.3); a = gray_frames(film, t0, j["to"] + 0.6)
+        if len(a) < 8: continue
+        d = np.abs(a[1:] - a[:-1]).mean(1)
+        for i in range(1, len(d) - 1):
+            if d[i] >= 8 and d[i] >= 4 * max(d[i - 1], d[i + 1], 0.5): pops.append("%.2f s in '%s' (step %.0f against %.0f before and %.0f after)" % (t0 + (i + 1) / fps, j["name"], d[i], d[i - 1], d[i + 1]))
+    if pops: fail("F1", "ONE-FRAME POP at a join: " + "; ".join(pops))
+    else: note("no one-frame pop in or just after any join", "F")
+
+def check_first_visible(m, film):
+    fps = m["fps"]; n = 0
+    for c in m.get("opening_cues", []) + m.get("cards", []):
+        if "roi" not in c: continue
+        n += 1; x0, y0, x1, y1 = [int(v / 6) for v in c["roi"]]; fw = int(round(c["word_start"] * fps)); f0 = fw - 14
+        a = gray_frames(film, f0 / fps, (fw + 6) / fps).reshape(-1, 180, 320)[:, y0:y1, x0:x1]
+        if len(a) < 16: continue
+        d = np.abs(a - a[0]).mean((1, 2)); base = max(1.5, 3 * float(d[1:5].max())); vis = next((i for i in range(len(d)) if d[i] > base), None)
+        if vis is not None and f0 + vis < fw - 1: fail("G1", "'%s' is visible at frame %d, %d frames BEFORE its words \"%s\" (frame %d)" % (c["id"], f0 + vis, fw - (f0 + vis), c["words"], fw))
+    if n: note("first visible frame: %d cards checked in the picture, none before its words" % n, "G")
+
+def check_labels(m, film):
+    L = m.get("labels", [])
+    if not L: return
+    import shutil, difflib, tempfile
+    if not shutil.which("tesseract"): fail("H0", "cannot read the labels back: tesseract is not installed (apt-get install -y tesseract-ocr)"); return
+    norm = lambda s: re.sub(r"[^A-Z0-9]", "", s.upper()); bad = []
+    for lb in L:
+        x0, y0, x1, y1 = lb["roi"]; best = (0.0, "")
+        with tempfile.TemporaryDirectory() as td:
+            for k, vf in enumerate(("scale=iw*3:ih*3:flags=lanczos,format=gray", "scale=iw*3:ih*3:flags=lanczos,format=gray,negate", "scale=iw*3:ih*3:flags=lanczos,format=gray,eq=contrast=2.2")):
+                png = os.path.join(td, "l%d.png" % k)
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(lb["t"]), "-i", film, "-frames:v", "1", "-vf", "crop=%d:%d:%d:%d,%s" % (x1 - x0, y1 - y0, x0, y0, vf), png], check=True)
+                for psm in ("7", "6"):
+                    txt = subprocess.run(["tesseract", png, "-", "--psm", psm], capture_output=True, text=True).stdout
+                    r = difflib.SequenceMatcher(None, norm(lb["text"]), norm(txt)).ratio()
+                    if r > best[0]: best = (r, " ".join(txt.split()))
+        if norm(best[1]) != norm(lb["text"]): bad.append("\"%s\" at %.1f s reads \"%s\"" % (lb["text"], lb["t"], best[1]))
+    if bad: fail("H1", "LABEL DOES NOT READ AS WRITTEN: " + "; ".join(bad))
+    else: note("labels: %d read back from the film exactly as written" % len(L), "H")
+
+def check_voice(m, base):
+    S = m.get("sfx") or {}; vp = S.get("voice_stem")
+    if not S.get("cues"): return
+    if not vp or not os.path.exists(os.path.join(base, vp)) or not os.path.exists(os.path.join(base, S.get("stem", ""))): fail("A11", "cannot compare the effects with the voice: sfx.voice_stem (the voice alone at its level in the mix) is missing"); return
+    band = ["-af", "highpass=f=300,lowpass=f=4000"]
+    def band_audio(p): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-t", "21", "-i", p] + band + ["-f", "f32le", "-ar", str(SR), "-ac", "1", "-"], capture_output=True, check=True).stdout, np.float32)
+    v = band_audio(os.path.join(base, vp)); s = band_audio(os.path.join(base, S["stem"])); W = json.load(open(os.path.join(base, m["word_times"]))); close = []
+    for w in [w for p in W["paragraphs"] for w in p["words"]]:
+        if w["start"] >= 20.0: break
+        a, b = int(w["start"] * SR), int(max(w["end"], w["start"] + 0.08) * SR)
+        if b > len(v) or b > len(s): continue
+        rv = 20 * np.log10(np.sqrt((v[a:b] ** 2).mean()) + 1e-9); rs = 20 * np.log10(np.sqrt((s[a:b] ** 2).mean()) + 1e-9)
+        if rv > -60 and rs > rv - 6: close.append("\"%s\" %.2f s (%.1f dB under)" % (w["w"], w["start"], rv - rs))
+    if close: fail("A11", "EFFECTS TOO CLOSE TO THE VOICE (less than 6 dB under it, speech band): " + ", ".join(close))
+    else: note("effects stay at least 6 dB under the voice on every word of the opening (speech band)", "A")
+
 def check_loudness(film):
     r = subprocess.run(["ffmpeg", "-nostats", "-i", film, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
     I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
@@ -147,7 +219,8 @@ def main():
             if not os.path.exists(film): fail("M1", "the film %s does not exist (use --plan to check the manifest and the stem before assembly)" % m["film"]); film = None
         if film is not None and not os.path.exists(film): fail("M1", "no such film: " + film); film = None
         check_sound(m, base, film); check_joins(m, film); check_words(m, film); check_names(m, base)
-        if film: check_loudness(film)
+        check_voice(m, base)
+        if film: check_clean_joins(m, film); check_first_visible(m, film); check_labels(m, film); check_loudness(film)
     bad = {f.split()[0][0] for f in FAILS}
     for n in NOTES:
         if NOTE_OF[n] not in bad: print("  ok    " + n)

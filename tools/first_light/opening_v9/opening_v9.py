@@ -119,6 +119,17 @@ def pictures(spec_path):
         if blur < 3: return img
         k = int(blur) | 1; pad = np.concatenate([img[:, -k:], img, img[:, :k]], axis=1); return cv2.blur(pad, (k, 1))[:, k:-k]
     swing = M.get("swing", 0.9) * W; dxa = lambda u: -swing * (2 * u) ** 2; dxb = lambda u: swing * (2 * (1 - u)) ** 2
+    if M.get("style", "swing") == "blend":       # the earlier version, kept buildable: the same travel, the two pictures mixed on the way (shows ghosts)
+        for i in range(N):
+            s = sm(i / (N - 1)); q = q0 * (1 - s) + q1 * s; S2F = cv2.getPerspectiveTransform(ref[0], q.astype(np.float32))
+            base = cv2.warpPerspective(plate, S2F @ np.linalg.inv(S2P), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) * gain ** s
+            M0 = S2F @ np.linalg.inv(S2A); a0 = cv2.warpPerspective(fa, M0, (W, H))[..., None] * (1 - sm(s / 0.40))
+            if i == 0: a0[:] = 1
+            base = base * (1 - a0) + cv2.warpPerspective(p0, M0, (W, H)).astype(np.float32) * gain ** s * a0
+            M1 = S2F @ np.linalg.inv(S2K); a1 = cv2.warpPerspective(fa, M1, (W, H))[..., None] * sm((s - 0.5) / 0.4)
+            if i == N - 1: a1[:] = 1
+            out.stdin.write(np.clip(base * (1 - a1) + cv2.warpPerspective(at0, M1, (W, H)).astype(np.float32) * a1, 0, 255).astype(np.uint8).tobytes())
+        N = 0
     for i in range(N):
         u = i / (N - 1); s = sm(u); q = q0 * (1 - s) + q1 * s; S2F = cv2.getPerspectiveTransform(ref[0], q.astype(np.float32))
         base = cv2.warpPerspective(plate, S2F @ np.linalg.inv(S2P), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) * gain ** s
@@ -196,7 +207,8 @@ def manifest(spec_path):
                    {"name": "our sheet view to the kit desk shot", "from": T(sp["move"]["start_f"]), "to": T(sp["move"]["end_f"]), "type": "move", "block": "opening_v9.move"},
                    {"name": "desk to battle", "from": T(sp["dive2"]["start_f"]), "to": sp["dive2"]["lands_t"], "type": "dive", "block": "opening_v9.dive2"}] + [{"name": "battle back to the desk", "from": sp["rise"]["from_t"], "to": T(sp["rise"]["end_f"]), "type": "rise", "block": "opening_v9.rise"}] + sp.get("later_joins", []),
          "opening_cues": sp["opening_cues"], "word_times": sp["word_times"],
-         "sfx": {"stem": S["stem"], "cues": [{k: c[k] for k in ("kind", "t", "file", "source", "db", "tail") if k in c} | ({"to": c["to"]} if "to" in c else {}) for c in S["cues"]]},
+         "labels": sp.get("labels", []), "cards": sp.get("cards", []),
+         "sfx": {"stem": S["stem"], "voice_stem": S.get("voice_stem", ""), "cues": [{k: c[k] for k in ("kind", "t", "file", "source", "db", "tail") if k in c} | ({"to": c["to"]} if "to" in c else {}) for c in S["cues"]]},
          "desk_shot": sp["desk_shot"]}
     out = P(sp["manifest"]); json.dump(m, open(out, "w"), indent=1); print("manifest:", sp["manifest"])
 

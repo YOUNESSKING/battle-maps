@@ -219,16 +219,17 @@ camp.forEach((u,i)=>drop(u,land(i?null:"victors-and-prisoners",P("k-6|the victor
 window.LAND=window.LAND.filter(c=>c.id);
 const torch=$("#torch"); const tTor=P("k-6|the victors put");
 tl.fromTo(torch,{opacity:0},{opacity:1,duration:1.2},tTor);
-const rows=$("#trows"); for(let i=0;i<32;i++){ rows.appendChild(document.createElement("s")); if(i%5===4) rows.lastChild.style.marginRight="16px"; }
+if(PLATE) $("#tally .h").innerHTML="THIRTY OR MORE<br>CONDEMNED";   // V9: the card agrees with the passage read beside it (Allaire: "condemned thirty"; others 32 and 36, FACT_NOTES 17)
+const rows=$("#trows"); for(let i=0;i<(PLATE?30:32);i++){ rows.appendChild(document.createElement("s")); if(i%5===4) rows.lastChild.style.marginRight="16px"; }
 const nine=$("#tnine"); for(let i=0;i<9;i++) nine.appendChild(document.createElement("s"));
 const tTh=land("thirty-condemned",P("k-6|More than thirty"),"heading MORE THAN THIRTY CONDEMNED");
 window.PAPER.push(+tTh.toFixed(3));
-tl.fromTo("#tally",{opacity:0,y:40},{opacity:1,y:0,duration:0.14,ease:"power3.out"},tTh-0.14).to("#tally .h",{opacity:1,duration:0.1},tTh-0.1);
+tl.fromTo("#tally",{opacity:0,y:40},{opacity:1,y:0,duration:0.14,ease:"power3.out"},PLATE?tTh-F:tTh-0.14).to("#tally .h",{opacity:1,duration:0.1},PLATE?tTh-F:tTh-0.1);
 tl.to("#trows s",{scaleY:1,duration:0.12,stagger:0.045,ease:"power2.out",transform:"rotate(4deg) scaleY(1)"},tTh+0.1);
 docIn("d511",tTh+0.3); mark("h30",land("mark-condemed-thirty",tTh+0.5,"marker starts on the diary line 'They condemed thirty' (done +0.7 s)"),0.7); hide("#d511",P("k-6|three at a time")-0.55,0.2);
 docIn("d340",P("k-6|three at a time")-0.05); mark("h3",land("mark-three-at-a-time",P("k-6|three at a time")+0.05,"marker starts on 'They were swung off three at a time' (done +0.5 s)"),0.5);
 const tNi=land("nine-hanged",P("k-6|Nine were hanged"),"heading NINE HANGED + the first three marks");
-tl.to("#tally .h2",{opacity:1,duration:0.2},tNi-0.2);
+tl.to("#tally .h2",{opacity:1,duration:PLATE?0.1:0.2},PLATE?tNi-F:tNi-0.2);
 const n9=[...nine.children];
 [[0,tNi],[3,land("three-at-a-time",P("k-6|three at a time"),"the second three marks")],[6,land("from-an-oak",P("k-6|from an oak"),"the last three marks")]].forEach(([i0,t])=>{ tl.to(n9.slice(i0,i0+3),{scaleY:1,duration:0.16,stagger:0.03,ease:"power3.in"},t-0.16); });
 tl.to(torch,{scale:1.25,duration:0.3},land("torchlight",P("k-6|by torchlight"),"the torch glow swells"));
