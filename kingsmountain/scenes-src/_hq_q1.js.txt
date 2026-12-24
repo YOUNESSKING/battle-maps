@@ -10,7 +10,7 @@ const RL = Object.keys(R4).filter((i) => i !== "fg");
 PUT(RL, "british", (i) => RP(...R4[i])); PUT(BLUES, "allies", (i) => EL(i, 1)); RL.forEach((id) => DISARM(id, 0)); WFLAG("pv", 0, { left: 1, k: 1.25 });
 BLUES.forEach((id, i) => { MV(id, EL(id, 1.05), 0.5 + 0.12 * i, 1.8 + 0.12 * i); MV(id, EL(id, 1), 6.5 + 0.1 * i, 8.4 + 0.1 * i); });   // the guard shifts its feet
 // ---- the sheet: assets/media/waxhaws_sheet.jpg = 2600 x 1500 px of the desk's Carolinas sheet (tools/build_hq_km.sh), the battleground at (1200, 760) ----
-const WX = [1200, 760], AIM = [590, 660], SHEET = document.createElement("div");
+const WX = [1200, 760], AIM = [590, 725], SHEET = document.createElement("div");
 SHEET.style.cssText = "position:absolute;left:-46px;top:-46px;width:1920px;height:1080px;box-sizing:content-box;border:46px solid #e9dfc6;box-shadow:0 -30px 90px rgba(0,0,0,.75);overflow:hidden;background:#4c5a2c";
 SHEET.innerHTML = `<div class="wm" style="position:absolute;left:${AIM[0] - WX[0]}px;top:${AIM[1] - WX[1]}px;width:2600px;height:1500px;transform-origin:${WX[0]}px ${WX[1]}px"><img src="assets/media/waxhaws_sheet.jpg" style="position:absolute;left:0;top:0;width:2600px;height:1500px">
   <div class="ytpl" style="position:absolute;left:1120px;top:300px;font-size:44px;letter-spacing:.12em">Charlotte</div>
