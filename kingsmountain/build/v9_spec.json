@@ -617,5 +617,5 @@
   ],
   "printed_names": []
  },
- "_cuts": "plain cuts between two scenes on matched cameras: s1-s2, h4-h5, r2-r3"
+ "_cuts": "plain cuts between two scenes: s1-s2, h4-h5, r2-r3 (r2-r3 still changes the scale: see the hand-back of cut 4)"
 }

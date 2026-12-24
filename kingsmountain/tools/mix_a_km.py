@@ -36,13 +36,13 @@ else:
         x = cached[b["track"]]; off = len(x) / SR - (hi - lo) if b["in"] == "align_end" else b["in"]; m = int(round((hi - lo) * SR)); o = int(round(off * SR)); y = np.zeros((m, 2), np.float32); q = x[max(0, o):max(0, o) + m - max(0, -o)]; y[max(0, -o):max(0, -o) + len(q)] = q
         t = np.arange(m) / SR; w = np.ones(m, np.float32); fi = XF if j else b.get("fade_in", 1.5); w *= np.sin(np.clip(t / fi, 0, 1) * np.pi / 2)
         if j + 1 < len(B): w *= np.cos(np.clip((t - (m / SR - XF)) / XF, 0, 1) * np.pi / 2)
-        else: w *= np.clip((m / SR - t) / 4, 0, 1)
+        else: w *= np.clip((m / SR - t) / 2, 0, 1)          # the bed holds to 2 s before the end (gate K1), then fades
         p = int(round((lo - T0) * SR)); y *= w[:, None]; u0, u1 = max(0, p), min(n, p + m); mu[u0:u1] += y[u0 - p:u1 - p]; used.append(f"{b['track']} {max(lo, T0):.0f}-{min(hi, Tn):.0f} s"); short = o + m - len(x)
         if short > 3 * SR: print(f"WARNING bed {b['track']} ends {short / SR:.1f} s before its section does")
 mu *= (db(2.0 * gap) * (1 - (1 - db(-4)) * env))[:, None]                                              # 4 dB down under the voice, 2 dB up in the chapter gaps
 # no holes: where the bed itself falls quiet (a rest, a dying tail) it is lifted to within 4 dB of its usual level, by at most 22 dB, slowly
 _h = SR // 10; _m = n // _h; _e = np.array([rms(mu[i * _h:(i + 1) * _h]) for i in range(_m)]) ** 2; _d = dB(np.sqrt(uniform_filter1d(_e, 15, mode="nearest"))); _ref = np.median(_d); _g = np.clip(_ref - 4 - _d, 0, 22)
-_t = T0 + np.arange(_m) * .1; _g[(_t < 1.5) | (_t > L["n"] / 30 - 5)] = 0; _g = uniform_filter1d(maximum_filter1d(_g, 9), 13, mode="nearest"); mu *= db(np.interp(np.arange(n), np.arange(_m) * _h + _h / 2, _g)).astype(np.float32)[:, None]
+_t = T0 + np.arange(_m) * .1; _g[(_t < 1.5) | (_t > L["n"] / 30 - 2.2)] = 0; _g = uniform_filter1d(maximum_filter1d(_g, 9), 13, mode="nearest"); mu *= db(np.interp(np.arange(n), np.arange(_m) * _h + _h / 2, _g)).astype(np.float32)[:, None]
 MW = SR * 2; mw = np.array([dB(rms(mu[j:j + MW])) for j in range(0, n - MW + 1, SR // 2)])                 # the music stem alone, 2 s windows every 0.5 s
 inn = np.array([(T0 + j * .5 >= 2) and (T0 + j * .5 + 2 <= L["n"] / 30 - 4) for j in range(len(mw))]); od = [j for j in np.argsort(mw) if inn[j]]; q5 = []
 for j in od:
