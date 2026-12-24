@@ -93,7 +93,7 @@ Object.keys(SHUT).forEach((id) => { B.move(id, W_.tried + 0.3, 1.05, ...SHUT[id]
 march("fg", FPATH, W_.tried + 0.05, W_.out - W_.tried - 0.05, { n: 40, ...Q });
 // six single shots in the breath before "and was shot" (from the three nearest blue boxes, aimed at him)
 { const M = (id, k) => { const p = BP(id), l = Math.hypot(FEND[0] - p[0], FEND[1] - p[1]); return [p[0] + (FEND[0] - p[0]) / l * 11 + (k - 1) * 2.5, p[1] + (FEND[1] - p[1]) / l * 9 - (k - 1) * 2]; };
-  [["chr", 0, 10.5], ["cle", 0, 10.54], ["win", 0, 10.58], ["chr", 2, 10.63], ["win", 2, 10.67], ["chr", 1, 10.72]].forEach(([id, k, t]) => BW.musketShot(M(id, k), t, { aim: FEND })); }
+  [["chr", 0, 10.5], ["cle", 0, 10.54], ["win", 0, 10.58], ["chr", 2, 10.63], ["win", 2, 10.67], ["chr", 1, 10.72]].forEach(([id, k, t]) => BW.musketShot(M(id, k), t, { aim: FEND })); _VT.push(10.5, 10.72); }   // (the camera stands still under the shots: flash sync)
 // "and was shot from the saddle": the box leaves (its inner block only: the banner hangs on the same pin), the banner goes down
 tl.to(BLK("fg"), { autoAlpha: 0, duration: 0.45, ease: "power1.in" }, W_.shot);
 tl.to(FGB, { rotation: -48, transformOrigin: "50% 100%", duration: 0.7, ease: "power2.in" }, W_.shot);
