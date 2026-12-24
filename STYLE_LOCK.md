@@ -434,7 +434,7 @@ The owner on the Kings Mountain test stills: "these boxes are kind of too small 
 - Every new film brief (`research/START_BATTLE_*.md`) names this section in its first lines. A brief without it is a wrong brief.
 - The film itself is not in this repo (it contains kit renders): the owner has it, and the still sheet is the reference here. Kit files, kit renders and clips never go into the repo; each film session renders its own kit shots in its own container.
 
-**Status (2026-12-23):** the owner locked V9 while it was being built from V8 with the two changes above. The test session (`claude/test-kings-mountain`) writes `LOCK.md`, the reference sheet, the opening block and the check when it delivers V9; until those files are on `main`, this section and the V8 notes in `kingsmountain_test/NOTES.md` are the rule. Kings Mountain #30 is the first film under the lock.
+**Status (2026-12-24):** the lock files are on `main`: `research/look_lock_v9/LOCK.md`, the reference sheet, the critics' reports, `allowed_flags.json`, the opening block `tools/first_light/opening_v9/` and the gate `tools/check_v9_lock.py` (PRs #227, #228 and the one that wrote this line). V9 final scored 8.5 (picture) and 8.5 (timing, text, sound) from the two critics, no must-fix; what is not perfect is listed in `kingsmountain_test/NOTES.md` (V9 section). The choices the test session made itself and that await the owner's word are listed in `kingsmountain_test/OWNER_DECISIONS.md` (30). Kings Mountain #30 is the first film under the lock.
 
 ## 2j. THE HOME MAP: ONLY THE IMPORTANT PLACES (LOCKED, owner 2026-12-23: "Yes the film shoud take the new look")
 
