@@ -73,3 +73,4 @@ Gofile (uploaded 2026-12-06): https://gofile.io/d/Qy8Hb5Aj (1080p master custer.
 
 v2 (stakes opening, 2026-12-06): https://gofile.io/d/C5vDm3bd (custer-v2.mp4 1080p md5 3c1d2c1c786e36bcb835dd665c28b6fa, 720p, PDF guide, thumbnails A/B). Critic B v2 opening: stakes PASS, 8 / 8.5, SHIP (`critics/v2_opening_criticB.md`).
 Fresh Gofile 2026-12-22: https://gofile.io/d/3Of57RBz
+Gofile 2026-12-24 (new film-look thumbnails, film unchanged): https://gofile.io/d/olO1omli
