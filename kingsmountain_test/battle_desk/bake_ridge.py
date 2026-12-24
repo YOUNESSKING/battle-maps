@@ -41,9 +41,19 @@ base = np.asarray(Image.open(f"{R}/research/style_tests/map_six_places/print_bas
 g = cv2.cvtColor(base.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32); PS = 320
 hp = np.abs(g - cv2.GaussianBlur(g, (0, 0), 6)); sc_ = cv2.blur((hp > 14).astype(np.float32), (PS, PS)) + 50 * cv2.blur((g < 62).astype(np.float32), (PS, PS)) + 50 * cv2.blur((base[..., 2] > base[..., 0] + 4).astype(np.float32), (PS, PS))
 sc_[:PS] = 1e9; sc_[-PS:] = 1e9; sc_[:, :PS] = 1e9; sc_[:, -PS:] = 1e9; cy, cx = np.unravel_index(np.argmin(sc_), sc_.shape); patch = base[cy - PS // 2: cy + PS // 2, cx - PS // 2: cx + PS // 2]
-p_ = patch - cv2.GaussianBlur(patch, (0, 0), 18); t2 = np.concatenate([p_, p_[::-1]], 0); t2 = np.concatenate([t2, t2[:, ::-1]], 1); grain = np.tile(t2, (H // (2 * PS) + 1, W // (2 * PS) + 1, 1))[:H, :W]      # make_map.py's mirrored tile
+patch = cv2.medianBlur(patch.astype(np.uint8), 7).astype(np.float32); p_ = patch - cv2.GaussianBlur(patch, (0, 0), 18)                       # the print's grain without its specks
+grain = np.zeros((H, W, 3), np.float32); wsum = np.zeros((H, W, 1), np.float32); win = np.outer(np.hanning(PS), np.hanning(PS)).astype(np.float32)[..., None] + 1e-3; rg_ = np.random.default_rng(3)
+for y in range(-PS // 2, H + PS // 2, PS // 3):                                      # thrown down turned and shifted, blended: no repeating or mirrored cell
+    for x in range(-PS // 2, W + PS // 2, PS // 3):
+        t = p_
+        if rg_.random() < .5: t = t[:, ::-1]
+        if rg_.random() < .5: t = t[::-1]
+        if rg_.random() < .5: t = t.transpose(1, 0, 2)
+        yy, xx = y + int(rg_.integers(-50, 50)), x + int(rg_.integers(-50, 50)); y0, x0 = max(0, yy), max(0, xx); y1, x1 = min(H, yy + PS), min(W, xx + PS)
+        if y1 > y0 and x1 > x0: grain[y0:y1, x0:x1] += (t * win)[y0 - yy:y1 - yy, x0 - xx:x1 - xx]; wsum[y0:y1, x0:x1] += (win * win)[y0 - yy:y1 - yy, x0 - xx:x1 - xx]
+grain = grain / np.sqrt(wsum + 1e-4) * 1.1
 img = np.empty((H, W, 3), np.float32); img[:] = (104, 106, 58)
-img += (fbm(260, 1) * 4)[..., None] * np.array([1.2, .7, .3], np.float32) + (fbm(60, 2) * 2.2)[..., None] * np.array([1, .9, .5], np.float32) + grain
+img += (fbm(260, 1) * 4)[..., None] * np.array([1.2, .7, .3], np.float32) + (fbm(60, 2) * 2.2)[..., None] * np.array([1, .9, .5], np.float32) + (fbm(420, 7) * 4.5)[..., None] * np.array([1.0, .9, .35], np.float32) + grain
 
 # ================================================================ 2. relief: the real DEM as a hillshade (make_B step 2), light from the north-west
 E0 = np.load(f"{T}/assets/src/kmridge_hd_elev.npy"); ex0, ey0, ew, eh = [int(round(v * 2)) for v in WIN]; e = E0[ey0:ey0 + eh, ex0:ex0 + ew].astype(np.float32)
@@ -66,11 +76,11 @@ _sm = cv2.resize(np.stack(np.meshgrid(np.arange(0, W, 8), np.arange(0, H, 8)), -
 cmw = np.zeros((H, W), np.uint8)
 for i in range(n_c - 1): cv2.line(cmw, tuple(crest[i].astype(int)), tuple(crest[i + 1].astype(int)), 255, int((60 + 60 * i / (n_c - 2)) * YD * 1.12))
 topd = ((e_u > czl - 4.2 - 1.2 * fbm(60, 6)) & (cmw > 0)) | (cv2.erode(cm, E(22)) > 0)                    # ground within about ten feet of the crest's own height, inside the sourced width
-topd = cv2.morphologyEx(topd.astype(np.uint8), cv2.MORPH_OPEN, E(12)); cm = (topd * 255).astype(np.uint8)
+topd = cv2.morphologyEx(topd.astype(np.uint8), cv2.MORPH_OPEN, E(12)); topd = (soft(topd, 12) + (.20 * fbm(55, 8) + .11 * fbm(20, 9)) * (soft(topd, 26) > .04)) > .5; cm = (topd * 255).astype(np.uint8)      # shallow bays and shoulders along both lips
 plat = np.clip(soft(cm / 255.0, 6) * 1.1, 0, 1) * np.clip(.88 + .16 * fbm(50, 5), .5, 1.1)
 _m = np.full((H, W), 255, np.uint8); cv2.polylines(_m, [crest.astype(np.int32)], False, 0, 3); dcr = cv2.distanceTransform(_m, cv2.DIST_L2, 5) * MPP
 lg = up(np.clip(sh * 1.1, -.62, .30)); lg = lg * (.12 + .88 * np.exp(-(dcr / 190.0) ** 2))                    # the battle ridge keeps the strongest light and shade on the sheet
-lg = lg * (1 - np.clip(plat * 1.15, 0, 1)) + .04 * np.clip(plat * 1.15, 0, 1)                                      # the top was a fairly level plateau (NPS): lit flat across its sourced width, the shade starts at its rim
+_ps = np.clip(soft(cm / 255.0, 30) * 1.2, 0, 1); lg = lg * (1 - _ps) + .04 * _ps                                      # the top was a fairly level plateau (NPS): lit flat across its sourced width, the shade starts at its rim
 # the ridge as a landform: a crisp, slightly broken crest edge; a light lip on the lit north-west rim, the shade falling away from the south-east rim;
 # the shoulders crumpled like make_hill.py's rocky faces (fine fbm relief, hillshaded with the same light)
 edge_n = fbm(40, 51) * 16 + fbm(12, 52) * 6; cmc = soft(cm / 255.0, 5); gyc, gxc = np.gradient(soft(cm / 255.0, 3.5)); dirl = -(gxc * -.707 + gyc * -.707)      # > 0 on the rim facing the light
@@ -79,11 +89,11 @@ fall = np.clip(soft(np.roll(np.roll(rim_d, 26, 0), 26, 1), 22) * 2.2 + soft(np.r
 shoulder = np.exp(-((dcr - 48) / 34.0) ** 2) * (1 - np.clip(plat * 1.3, 0, 1))
 bump = fbm(5, 54) * 1.0 + fbm(11, 55) * 2.2 + fbm(24, 56) * 3.0; by_, bx_ = np.gradient(bump); crump = np.clip((0.52 * bx_ + 0.52 * by_) * 1.5, -.5, .5) * shoulder
 flk = np.clip(up(np.hypot(*np.gradient(cv2.GaussianBlur(e, (0, 0), 7), CELL))) / .30, 0, 1) * np.exp(-(dcr / 170.0) ** 2) * (1 - np.clip(plat * 1.3, 0, 1))      # both flanks read as slopes: an even, gentle tone by steepness, whatever way they face
-lg = np.clip(lg, -.20, .22) - .07 * fall + .12 * rim_l + .22 * crump - .07 * soft(flk, 6)
-_dt = cv2.distanceTransform((plat < .30).astype(np.uint8), cv2.DIST_L2, 5) * MPP; _c0 = crest[0]; _nw = ((np.arange(W, dtype=np.float32)[None] - _c0[0]) * -.5050 + (np.arange(H, dtype=np.float32)[:, None] - _c0[1]) * -.8631) > 0
-bandf = np.exp(-((_dt - 34) / 38.0) ** 2) * np.clip(_dt / 10.0, 0, 1) * np.clip(.8 + .3 * fbm(140, 57), .4, 1.2); lg = np.clip(soft(lg, 9), -.13, .16) + soft(np.where(_nw, .085, -.12) * bandf, 16)      # one soft lighter band down the north-west flank, one soft shade band down the south-east, both following the top
-lg = np.clip(lg, -.25, .24)                                                         # never more than a quarter darker: olive-brown shade, no black
-over(img, (160, 150, 100), np.clip(plat, 0, 1) * .74)                                                         # the high bare ground turns from green to a warm stone wash
+lg = np.clip(lg, -.20, .22) - .03 * soft(fall, 12) + .17 * rim_l + .16 * crump - .05 * soft(flk, 14)
+_dt = cv2.distanceTransform((plat < .30).astype(np.uint8), cv2.DIST_L2, 5) * MPP; _c0 = crest[0]; _sd = np.tanh(((np.arange(W, dtype=np.float32)[None] - _c0[0]) * -.5050 + (np.arange(H, dtype=np.float32)[:, None] - _c0[1]) * -.8631) / 150.0)      # +1 on the north-west side, -1 on the south-east, turning smoothly round the two ends (no seam)
+bandf = np.exp(-((_dt - 44) / 36.0) ** 2) * np.clip(_dt / 34.0, 0, 1) * np.clip(.8 + .3 * fbm(140, 57), .4, 1.2); lg = np.clip(soft(lg, 16), -.09, .12) + soft(np.where(_sd > 0, .11 * _sd, .105 * _sd) * bandf, 26)      # one soft lighter band down the north-west flank, one soft shade band down the south-east, both following the top
+lg = np.clip(lg, -.21, .24)                                                         # never more than a quarter darker: olive-brown shade, no black
+over(img, (160, 150, 100), np.clip(plat, 0, 1) * (.74 + .07 * np.clip(fbm(70, 58) + .5 * fbm(22, 59), -1.5, 1.5)))                                                         # the high bare ground turns from green to a warm stone wash
 dk = np.clip(-lg, 0, 1); lt = np.clip(lg, 0, 1)
 img *= np.exp(-dk[..., None] * np.array([1.0, 1.06, 1.22], np.float32) * 1.1); img += (np.array([186, 180, 134], np.float32) - img) * np.clip(lt * .8, 0, .2)[..., None]
 slope = up(np.hypot(*np.gradient(cv2.GaussianBlur(e, (0, 0), 6), CELL)))
@@ -155,49 +165,67 @@ thr = np.quantile(fn, 1 - .56)
 dtop = cv2.distanceTransform((plat < .30).astype(np.uint8), cv2.DIST_L2, 5) * MPP                      # metres out from the edge of the bare top
 margin = dtop < 150 + 40 * fbm(120, 14)                                                # the ridge stands free: open ground round its foot, no wood mass near it                         # the wooded slopes (NPS, Shelby: trees almost to the top on every side)
 KINDS = [("old", "dome", 1.42, 1.25), ("hard", "dome", 1.0, 1.0), ("hard", "dome", 1.08, 1.0), ("young", "dome", .70, .78), ("pine_tall", "pine", 1.14, 1.08), ("pine", "pine", 1.0, 1.0), ("pine_small", "pine", .86, .9), ("mixed", "mix", 1.0, 1.0), ("mixed", "mix", .88, .9)]
-clumps = []; tries = 0
-while tries < 60000:
-    tries += 1; x, y = rng.uniform(-60, W + 60), rng.uniform(-40, H + 80); xi, yi = int(np.clip(x, 0, W - 1)), int(np.clip(y, 0, H - 1))
-    if fn[yi, xi] < thr or dist_w[yi, xi] < 10 * K or KEEP[yi, xi]: continue
-    if margin[yi, xi]: continue
-    Rc = rng.uniform(30, 60) * K * rng.choice([.45, .6, .8, 1, 1.3, 1.9, 2.6], p=[.16, .2, .2, .18, .12, .09, .05])                # no size repeated across the frame: a few big masses, some stands, few small ones
-    if any((x - c[0]) ** 2 + (y - c[1]) ** 2 < (Rc + c[2] + rng.uniform(25, 110) * K) ** 2 for c in clumps): continue
-    kd = KINDS[int(rng.choice(len(KINDS), p=[.17, .22, .22, .13, .03, .04, .03, .10, .06]))]; pi_ = int(rng.choice([0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 4, 5])) if kd[1] != "pine" else int(rng.integers(0, 4))      # oak, hickory, chestnut, poplar; a little pine (about one stand in ten)
-    clumps.append((x, y, Rc, kd, pi_))
+# the desk sheet's way: a few real masses (some lying along the brooks), some stands, a handful of small outliers, and long stretches of plain ground.
+# Every mass has its own uneven outline (a wandering blob with a bay or two and a long axis), never a star or a cross.
+clumps = []; opens = []
+for _ in range(400):                                                                 # four open stretches kept free of wood (away from the ridge, which has its own open margin)
+    x, y = rng.uniform(300, W - 300), rng.uniform(250, H - 250)
+    if dtop[int(y), int(x)] > 330 and all((x - q[0]) ** 2 + (y - q[1]) ** 2 > 1500 ** 2 for q in opens): opens.append((x, y))
+    if len(opens) >= 4: break
+def place(n, r0, r1, gap0, gap1, kinds_p, near_water=0.0, tries=30000):
+    k_ = 0
+    for _ in range(tries):
+        if k_ >= n: break
+        x, y = rng.uniform(-150, W + 150), rng.uniform(-120, H + 160); xi, yi = int(np.clip(x, 0, W - 1)), int(np.clip(y, 0, H - 1))
+        if KEEP[yi, xi] or margin[yi, xi] or dist_w[yi, xi] < 10 * K: continue
+        if rng.random() < near_water and dist_w[yi, xi] > 420: continue
+        if rng.random() > .25 + .75 * np.clip(fn[yi, xi] / 1.4 + .3, 0, 1): continue
+        Rc = rng.uniform(r0, r1)
+        if any((x - q[0]) ** 2 + (y - q[1]) ** 2 < (520 + Rc) ** 2 for q in opens): continue
+        if any((x - c[0]) ** 2 + (y - c[1]) ** 2 < (Rc * 1.3 + c[2] * 1.3 + rng.uniform(gap0, gap1)) ** 2 for c in clumps): continue
+        kd = KINDS[int(rng.choice(len(KINDS), p=kinds_p))]; pi_ = int(rng.choice([0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 4, 5])) if kd[1] != "pine" else int(rng.integers(0, 4))
+        clumps.append((x, y, Rc, kd, pi_, rng.uniform(1.0, 2.1), rng.uniform(0, 3.14), rng.uniform(0, 6.28, 4))); k_ += 1
+place(8, 190, 340, 150, 500, [.30, .30, .30, .0, .0, .0, .0, .10, .0], near_water=.6)           # the real masses: oak, hickory, chestnut, poplar
+place(3, 110, 170, 200, 500, [.0, .0, .0, .0, .34, .33, .33, .0, .0])                            # a little pine: about one stand in ten
+place(13, 100, 190, 170, 520, [.2, .25, .25, .15, .0, .0, .0, .1, .05])                          # stands
+place(14, 34, 72, 150, 600, [.1, .3, .3, .3, .0, .0, .0, .0, .0])                                # small outliers
 trees, hatch = [], []; SC = []
 def free(x, y, m): xi, yi = min(max(int(x), 0), W - 1), min(max(int(y), 0), H - 1); return not KEEP[yi, xi] and dist_w[yi, xi] > m
-for cx_, cy_, Rc, kd, pi_ in clumps:
-    t = kd[1]; sz = kd[2]; step = (17 if t == 'pine' else 12.5) * K * kd[3]; ang = rng.uniform(0, 6.28); rk = rng.integers(3, 6); lob = rng.uniform(0.3, 0.5)
-    for yy_ in np.arange(cy_ - Rc, cy_ + Rc, step * (0.65 if t == 'pine' else 0.7)):
-        for xx_ in np.arange(cx_ - Rc * 1.2, cx_ + Rc * 1.2, step):
+for cx_, cy_, Rc, kd, pi_, asp, rot, ph in clumps:
+    t = kd[1]; sz = kd[2]; step = (17 if t == 'pine' else 12.5) * K * kd[3]; cr, sr = math.cos(rot), math.sin(rot); ext = Rc * asp * 1.5; gapf = rng.uniform(0, 6.28)
+    for yy_ in np.arange(cy_ - ext, cy_ + ext, step * (0.65 if t == 'pine' else 0.7)):
+        for xx_ in np.arange(cx_ - ext, cx_ + ext, step):
             x, y = xx_ + rng.uniform(-0.45, 0.45) * step, yy_ + rng.uniform(-0.45, 0.45) * step
             if rng.random() < (0.2 if t == 'pine' else 0.06): continue
-            dx, dy = (x - cx_) / (Rc * 1.2), (y - cy_) / Rc; th = np.arctan2(dy, dx); rr = dx * dx + dy * dy; edge = (1 + lob * np.sin(rk * th + ang) + 0.15 * np.sin(7 * th)) ** 2
-            if rr > edge or not free(x, y, (19 if t == 'pine' else 14) * K): continue
-            tt = t if t != "mix" else ("pine" if rng.random() < .15 else "dome"); s_ = sz * (rng.uniform(.6, .8) if tt == "dome" and rr > edge * .72 and rng.random() < .5 else 1.0)       # smaller trees at the edge of a stand
+            dx, dy = ((x - cx_) * cr + (y - cy_) * sr) / (Rc * asp), (-(x - cx_) * sr + (y - cy_) * cr) / Rc; th = np.arctan2(dy, dx); rr = dx * dx + dy * dy
+            edge = (1 + .28 * np.sin(th + ph[0]) + .20 * np.sin(2 * th + ph[1]) + .13 * np.sin(3 * th + ph[2]) + .09 * np.sin(5 * th + ph[3]) + .08 * np.sin(8 * th + ph[0] * 2) + .06 * np.sin(13 * th + ph[1] * 3)) ** 2
+            if t == 'pine' and np.sin(dx * 3.1 + gapf) * np.cos(dy * 2.3 + gapf * 1.7) > .55: continue                       # a pine stand is a few uneven bunches with gaps, not a carpet
+            if rr > edge * .62 and rng.random() < .55 * (rr / edge - .62) / .38 + .1 * (np.sin(x / 61.0 + ph[2]) * np.sin(y / 47.0 + ph[3]) > .3): continue      # the wood thins and frays toward its edge; small breaks inside
+            if rr > edge or not free(x, y, (19 if t == 'pine' else 14) * K) or margin[min(max(int(y), 0), H - 1), min(max(int(x), 0), W - 1)]: continue
+            tt = t if t != "mix" else ("pine" if rr > edge * .55 and rng.random() < .3 else "dome"); s_ = sz * (rng.uniform(.6, .8) if tt == "dome" and rr > edge * .72 and rng.random() < .5 else 1.0)       # pines of a mixed wood stand at its edge; smaller trees at the edge of a stand
             trees.append((y, x, tt, s_, pi_))
     for k in range(rng.integers(8, 14)): hatch.append((cx_ + rng.uniform(-1.0, 0.7) * Rc, cy_ + rng.uniform(0.3, 1.1) * Rc, rng.uniform(10, 30) * K))
-    for _ in range(int(rng.integers(2, 7))):                                         # thin scattered trees round the edge of a wood
-        a = rng.uniform(0, 6.28); rr = Rc * rng.uniform(1.15, 1.9); x, y = cx_ + math.cos(a) * rr * 1.2, cy_ + math.sin(a) * rr
-        if -20 < x < W + 20 and 0 < y < H + 40 and free(x, y, 14 * K): trees.append((y, x, "pine" if (kd[1] == "pine" or rng.random() < .08) else "dome", kd[2] * rng.uniform(.6, 1.0), pi_))
+    for _ in range(int(rng.integers(1, 5))):                                         # thin scattered trees round the edge of a wood
+        a = rng.uniform(0, 6.28); rr = Rc * asp * rng.uniform(1.2, 1.7); x, y = cx_ + math.cos(a) * rr, cy_ + math.sin(a) * rr
+        if -20 < x < W + 20 and 0 < y < H + 40 and free(x, y, 14 * K) and not margin[min(max(int(y), 0), H - 1), min(max(int(x), 0), W - 1)]: trees.append((y, x, "pine" if (kd[1] == "pine" or rng.random() < .08) else "dome", kd[2] * rng.uniform(.6, 1.0), pi_))
 # THE RIDGE (owner, 24 Dec: "You shouldn't put a lot of trees at the ridge. It doesn't look right."): no belt, no fused wood. A thin open scatter on the slopes:
 # single trees and a few small groups, lighter than the big woods, thinning toward the top, the painted ground showing between ("open timber with little undergrowth")
 n_grp = 0
-for _ in range(9000):
-    x, y = rng.uniform(0, W), rng.uniform(0, H); xi, yi = int(x), int(y)
-    if plat[yi, xi] > .30 or dtop[yi, xi] > 100 or not free(x, y, 14 * K): continue
-    if rng.random() > .17 * (.22 + .78 * min(1.0, dtop[yi, xi] / 70.0)): continue
-    if any((x - q[0]) ** 2 + (y - q[1]) ** 2 < (120 + 60 * (q[2])) ** 2 for q in SC): continue
-    SC.append((x, y, rng.random())); n_ = int(rng.choice([1, 1, 1, 2, 2, 3, 4])); pi_ = int(rng.integers(0, 6)); tk = "pine" if rng.random() < .10 else "dome"; n_grp += 1
+for _ in range(20000):
+    x, y = rng.uniform(0, W), rng.uniform(0, H); xi, yi = int(x), int(y); dm_ = dtop[yi, xi]
+    if plat[yi, xi] > .20 or dm_ > 105 or dm_ < 9 or not free(x, y, 14 * K): continue
+    if rng.random() > .5 * (.15 + .85 * min(1.0, (dm_ - 9) / 45.0)): continue        # thinning to singles and then nothing just below the lip
+    if any((x - q[0]) ** 2 + (y - q[1]) ** 2 < (95 + 75 * q[2]) ** 2 for q in SC): continue
+    SC.append((x, y, rng.random())); n_ = int(rng.choice([1, 1, 1, 1, 2, 2, 3])) if dm_ > 28 else 1; warm = rng.random() < .4; pi_ = int(rng.choice([4, 2] if warm else [0, 1, 3, 5])); tk = "pine" if rng.random() < .08 else "dome"; n_grp += 1
+    big = rng.random() < .07
     for k in range(n_):
-        xx_, yy_ = x + (rng.normal(0, 26) if k else 0), y + (rng.normal(0, 15) if k else 0)
-        if 0 < xx_ < W and 0 < yy_ < H and plat[int(yy_), int(xx_)] < .25 and free(xx_, yy_, 14 * K): trees.append((yy_, xx_, tk, rng.uniform(.85, 1.2), pi_ + 6))
-
+        xx_, yy_ = x + (rng.normal(0, 17) if k else 0), y + (rng.normal(0, 9) if k else 0)
+        if 0 < xx_ < W and 0 < yy_ < H and plat[int(yy_), int(xx_)] < .2 and free(xx_, yy_, 14 * K): trees.append((yy_, xx_, tk, float(rng.choice([.82, 1.2, 1.6])) * rng.uniform(.92, 1.08) if not big else 1.9, pi_ + 6))
 for x0, y, L in hatch:
     if free(x0, y, 6) and free(x0 + L, y, 6): d.line([(x0, y), (x0 + L, y)], fill=(70, 64, 35, 120), width=max(2, round(2.2 * K)))
 for y, x, t, sz, pi_ in sorted(trees, key=lambda p: p[0]):
     s = K * sz * rng.uniform(0.88, 1.12) * (1.14 if t == 'pine' else 1.0)
-    if pi_ < 6: streak(x, y, s)
+    streak(x, y, s)
     (pine if t == 'pine' else dome)(x, y, s, PALS[pi_])
 # brush on the slopes: small dark marks in twos and threes (the owner's reference has them on its hill sides)
 for _ in range(1500):
@@ -249,20 +277,22 @@ for frac, side_ in ((.06, 1), (.20, -1), (.34, 1), (.47, -1), (.60, 1)):
 
 # ================================================================ 8. the camp (make_camp.py objects): tents in loose groups on the broad north-east end, the wagons along the north-eastern rim (Draper)
 sys.path.insert(0, f"{R}/research/style_tests/banners_units_camps/camps"); import make_camp as MC
-PPU = 3.9; FQ = 2.7 / PPU; ne_end = np.array(P(G["points"]["ridge_ne_end"]))
+PPU = 3.0; FQ = 2.7 / PPU; ne_end = np.array(P(G["points"]["ridge_ne_end"]))
 def layout_ferguson(rng_, L, W_, n_fires):
     objs, fires = [], []; pl = MC._Placer(rng_, L, W_)
-    o = MC._obj("wall", 0, 0, rng_.normal(0, .1), a=5.2, b=4.0, h=2.6, tone=rng_.uniform(.56, .62)); objs.append(o); pl.add(0, 0, 6)       # the headquarters marquee near the camp point
+    o = MC._obj("tent", 0, 0, math.pi / 2 + rng_.normal(0, .1), a=6.4, b=5.0, h=2.6, door=1, col=np.array([198, 186, 152], float), tone=1.0); objs.append(o); pl.add(0, 0, 6)       # the headquarters marquee near the camp point
     for gi, (u0, v0, n_) in enumerate([(-92, 14, 6), (-44, -22, 7), (26, 26, 7), (70, -18, 8), (120, 10, 6), (-134, -12, 4)]):
         for k in range(n_):
             a = float(rng_.choice([3.0, 3.6, 3.6, 4.2, 4.2, 4.8]))
-            o = MC._obj("tent", 0, 0, math.pi / 2 + rng_.normal(0, .3) + (1.57 if rng_.random() < .15 else 0), a=a, b=a * rng_.uniform(.74, .86), h=2.2, door=rng_.choice([-1, 1]), col=MC.TENTS_V2[rng_.integers(len(MC.TENTS_V2))] * 1.75, tone=rng_.uniform(.9, 1.04))
+            o = MC._obj("tent", 0, 0, math.pi / 2 + rng_.normal(0, .3) + (1.57 if rng_.random() < .15 else 0), a=a, b=a * rng_.uniform(.74, .86), h=2.2, door=rng_.choice([-1, 1]), col=np.array([[186, 172, 140], [176, 164, 136], [194, 180, 148]][rng_.integers(3)], float), tone=rng_.uniform(.92, 1.04))
             pl.put(objs, o, a * 1.15, (u0 + (k % 4) * 15 - 22) * FQ, (v0 + (k // 4) * 15 - 8) * FQ, 3, 3)
         if gi < 4: COLD.append(((u0 + 4) * FQ, (v0 - 13 * np.sign(v0)) * FQ))
     cxa, _ = (ne_end - AX * 210 - camp) @ AX / PPU, 0                                # seventeen wagons in a loose curved line round the north-east rim
-    for k in range(17):
-        a = [-1.45, -.75, .45][([0] * 5 + [1] * 7 + [2] * 5)[k]] + 1.6 * [.0, .13, .27, .40, .52, .0, .11, .24, .36, .50, .62, .74, .0, .14, .26, .40, .55][k] + rng_.normal(0, .03); rad = (268 + 34 * math.cos(a * 1.3)) * rng_.uniform(.90, 1.04) / PPU; col = MC.WAGON_CANVAS_V2[rng_.integers(len(MC.WAGON_CANVAS_V2))] * 1.5
-        objs.append(MC._obj("wagon", cxa + math.cos(a) * rad, -math.sin(a) * rad * .62, a + math.pi / 2 + rng_.normal(0, .3), a=4.4, b=2.1, h=2.4, sc=1.4, tongue=1, tongue_swing=rng_.normal(0, .3), col=col, tone=rng_.uniform(.9, 1.02)))
+    k = 0
+    for a0, n_, tilt in ((-1.35, 5, .5), (-.42, 7, -.35), (.78, 5, .3)):            # three uneven groups, each parked its own way (Draper: "some slight appearance of protection", not a ring)
+        for q in range(n_):
+            a = a0 + q * .158 + rng_.normal(0, .02); rad = (262 + 34 * math.cos(a * 1.3) + (q % 2) * rng_.uniform(-26, 4)) / 3.9; col = MC.WAGON_CANVAS_V2[rng_.integers(len(MC.WAGON_CANVAS_V2))] * 1.5
+            objs.append(MC._obj("wagon", cxa * (PPU / 3.9) * 0 + (ne_end - AX * 210 - camp) @ AX / 3.9 / (PPU / 3.9) * 0 + ((ne_end - AX * 210 - camp) @ AX + math.cos(a) * rad * 3.9) / PPU, -math.sin(a) * rad * 3.9 * .62 / PPU, a + math.pi / 2 + tilt + rng_.normal(0, .12), a=4.6, b=2.2, h=2.4, sc=1.4, tongue=1, tongue_swing=rng_.normal(0, .3), col=col, tone=rng_.uniform(.9, 1.02))); k += 1
     return objs, [], fires, (0, 0)
 COLD = []; MC.LAYOUTS_V2["ferguson"] = layout_ferguson; MC.DEFAULT_SIZE_V2["ferguson"] = 330.0 * FQ; MC.DEFAULT_FIRES_V2["ferguson"] = 0
 cim, (ccx, ccy), _g = MC.render_camp(1780, kind="ferguson", orientation=math.degrees(ridge_ang), flag=False, ppu=PPU, obj_scale=1.0, soft=.05)
