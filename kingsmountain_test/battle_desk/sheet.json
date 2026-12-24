@@ -1,0 +1,42 @@
+{
+ "map": "build/ridge_bake_b5.jpg",
+ "map_note": "STAND-IN (my bake b5; the final map is being painted by the orchestrator and will be swapped in)",
+ "scores": [
+  [
+   "r1",
+   "4.5",
+   "6",
+   "my own painter (discarded: a new style)"
+  ],
+  [
+   "r2",
+   "6",
+   "6.5",
+   "my own painter (discarded)"
+  ],
+  [
+   "b1",
+   "5 / 4 *",
+   "5 / 5 *",
+   "first bake from our kit (* the orchestrator's critics)"
+  ],
+  [
+   "b3",
+   "5.5",
+   "5.5",
+   "forest everywhere (the owner rejected the wooded ridge)"
+  ],
+  [
+   "b4",
+   "6.5",
+   "7",
+   "bare top, thin scatter, desk-sheet woods"
+  ],
+  [
+   "b5",
+   "7",
+   "7.5",
+   "uneven woods, soft shade, more slope trees (stand-in shown here)"
+  ]
+ ]
+}

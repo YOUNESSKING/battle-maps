@@ -23,9 +23,9 @@ def box_png(side, kind="inf", grey=False, k=1.0, shadow=True, style=None):
     shadow on the side away from the light (the map is lit from the north-west). style "counter": the same box with 3 px of thickness on its south
     and east sides, a faint linen grain and the cross very slightly pressed in."""
     global _LINEN
-    style = style or STYLE; k = k * BOXK; q = 2; w, h = int(71 * k * q), int(45 * k * q); pad = 16 * q; im = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0)); th = int(3 * k * q) if style == "counter" else 0
+    style = style or STYLE; k = k * BOXK; q = 2; w, h = int(71 * k * q), int(45 * k * q); pad = 16 * q; im = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0)); th = int(7 * k * q) if style == "counter" else 0      # thick enough to be seen at phone size
     if shadow:
-        o = (4 * q, 6 * q) if style == "counter" else (3 * q, 5 * q)
+        o = (6 * q, 9 * q) if style == "counter" else (3 * q, 5 * q)
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle([pad + o[0], pad + o[1], pad + w + o[0] + th, pad + h + o[1] + th], fill=(20, 16, 6, 150)); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur((3.2 if style == "counter" else 4) * q)))
     d = ImageDraw.Draw(im); col = RED if side == "red" else BLUE
     if grey: g = int(.3 * col[0] + .59 * col[1] + .11 * col[2]); col = tuple(int(.25 * c + .75 * (g * .9 + 40)) for c in col)
