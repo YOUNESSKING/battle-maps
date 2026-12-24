@@ -233,7 +233,7 @@ def manifest(spec_path):
                    {"name": "our sheet view to the kit desk shot", "from": T(sp["move"]["start_f"]), "to": T(sp["move"]["end_f"]), "type": "move", "block": "opening_v9.move"},
                    {"name": "desk to battle", "from": T(sp["dive2"]["start_f"]), "to": sp["dive2"]["lands_t"], "type": "dive", "block": "opening_v9.dive2"}] + [{"name": "battle back to the desk", "from": sp["rise"]["from_t"], "to": T(sp["rise"]["end_f"]), "type": "rise", "block": "opening_v9.rise"}] + sp.get("later_joins", []),
          "opening_cues": sp["opening_cues"], "word_times": sp["word_times"],
-         "labels": sp.get("labels", []), "cards": sp.get("cards", []), "cuts": sp.get("cuts", []),
+         "labels": sp.get("labels", []), "cards": sp.get("cards", []), "cuts": sp.get("cuts", []), "flags": sp.get("flags", {}),
          "sfx": {"stem": S["stem"], "voice_stem": S.get("voice_stem", ""), "cues": [{k: c[k] for k in ("kind", "t", "file", "source", "db", "tail") if k in c} | ({"to": c["to"]} if "to" in c else {}) for c in S["cues"]]},
          "desk_shot": sp["desk_shot"]}
     out = P(sp["manifest"]); json.dump(m, open(out, "w"), indent=1); print("manifest:", sp["manifest"])

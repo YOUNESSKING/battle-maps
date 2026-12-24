@@ -34,6 +34,9 @@ What it checks, and which V8 flaw each would have caught:
     the voice stem (round 2: two mixes crossfaded with the voice in both, 1 ms apart, hollowed the voice at 19.1-19.5 s).
  F2 NO ONE-FRAME LIGHT STEP anywhere in the film outside the manifest's "cuts" (round 2: two battle scenes with different vignettes met on
     a cut at 60.40 s; a cloud layer moving at half frame rate).
+ J  FLAGS OF THE DATE: the md5 of every flag file the film draws is on the manifest's allowed list for its date and sides (round 2: the
+    kit slot us_flag_13star.png held a 37-star flag under a 1780 banner).
+ K  THE BED NEVER DROPS OUT: no 0.3 s under -45 dBFS between 1 s and 2 s before the end (round 2: no music under the battle).
  I  ONE COLOUR MATRIX: the film is tagged bt709 (round 2: pieces written bt601 next to bt709 renders showed as a colour step at 7.2 s).
 """
 import sys, os, json, re, subprocess
@@ -240,6 +243,34 @@ def check_doubled_voice(m, base, film):
     if bad: fail("A12", "VOICE HOLLOWED OUT (two copies of the voice a few samples apart?): " + "; ".join("%.1f s (%.1f dB)" % (i * 0.1, bad[i]) for i in sorted(bad)[:8]))
     else: note("voice: not doubled or hollowed out anywhere (against the voice stem, 180-900 Hz and 400-700 Hz)", "A")
 
+def check_flags(m, base):
+    """J: every flag file the film draws (manifest "flags": {"drawn": [paths], "allowed_md5": {md5: what it is}}) must be a picture on the
+    allowed list for the film's date and sides. A kit flag file is a SLOT NAME, not its content (us_flag_13star.png held a 37-star flag)."""
+    F = m.get("flags")
+    if not F or not F.get("drawn"): fail("J0", "NO FLAG LIST: the manifest does not say which flag files the film draws and which pictures are allowed for its date (\"flags\")"); return
+    import hashlib; bad = []
+    for f in F["drawn"]:
+        q = os.path.join(base, f)
+        if not os.path.exists(q): bad.append("%s is missing" % f); continue
+        h = hashlib.md5(open(q, "rb").read()).hexdigest()
+        if h not in F.get("allowed_md5", {}): bad.append("%s (md5 %s) is not an allowed picture" % (f, h))
+    if bad: fail("J1", "WRONG FLAG FOR THE DATE (%s): " % F.get("date", "?") + "; ".join(bad[:6]) + ("; and %d more" % (len(bad) - 6) if len(bad) > 6 else ""))
+    else: note("flags: %d drawn flag files, each an allowed picture for %s (%s)" % (len(F["drawn"]), F.get("date", "?"), ", ".join(sorted(set(F["allowed_md5"].values())))), "J")
+
+def check_bed(film):
+    """K: the bed never drops out. No stretch of 0.3 s or more under -45 dBFS (20 ms level) between 1 s and 2 s before the end
+    (round 2: no music under the battle, five gaps down to -59 dBFS)."""
+    a = audio(film); w = SR // 50; k = len(a) // w; e = 20 * np.log10(np.sqrt((a[: k * w].reshape(k, w) ** 2).mean(1)) + 1e-9); gaps = []; i = 50
+    while i < k - 100:
+        if e[i] < -45:
+            j = i
+            while j < k - 100 and e[j] < -45: j += 1
+            if j - i >= 15: gaps.append("%.2f-%.2f s (down to %.0f dBFS)" % (i / 50, j / 50, e[i:j].min()))
+            i = j
+        else: i += 1
+    if gaps: fail("K1", "THE BED DROPS OUT (near silence under -45 dBFS): " + "; ".join(gaps[:8]))
+    else: note("bed: no gap of 0.3 s or more under -45 dBFS anywhere in the film", "K")
+
 def check_loudness(film):
     r = subprocess.run(["ffmpeg", "-nostats", "-i", film, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
     I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
@@ -267,8 +298,8 @@ def main():
             if not os.path.exists(film): fail("M1", "the film %s does not exist (use --plan to check the manifest and the stem before assembly)" % m["film"]); film = None
         if film is not None and not os.path.exists(film): fail("M1", "no such film: " + film); film = None
         check_sound(m, base, film); check_joins(m, film); check_words(m, film); check_names(m, base)
-        check_voice(m, base)
-        if film: check_clean_joins(m, film); check_first_visible(m, film); check_labels(m, film); check_steps(m, film); check_colour(film); check_doubled_voice(m, base, film); check_loudness(film)
+        check_voice(m, base); check_flags(m, base)
+        if film: check_clean_joins(m, film); check_first_visible(m, film); check_labels(m, film); check_steps(m, film); check_colour(film); check_doubled_voice(m, base, film); check_bed(film); check_loudness(film)
     bad = {f.split()[0][0] for f in FAILS}
     for n in NOTES:
         if NOTE_OF[n] not in bad: print("  ok    " + n)
