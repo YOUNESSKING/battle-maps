@@ -5,7 +5,10 @@ the first film that we did, the guy in the red background").
   B2 the Grand Maneuver look, new: navy map, colour portrait, the word, seal -> arrow -> the white flag of truce
 Word (true, in the film): HE CORNERED LEE. Portrait: the real 1865 Brady photograph (cut, toned, mirrored), and the colour
 repaint of the same photograph already used on the film's B.
-usage: python3 make_thumbs_new_cu.py OUTDIR"""
+Round 2 (two critics, 2026-12-24): R = one clear shape (the column stopped by a cavalry wall), bigger boxes and plates, two plain
+labels; A2 = the invented cupola painted out, the wall lying on the ground, one long clean sweep, tags APPOMATTOX COURT HOUSE and
+LEE'S WAY OUT; B2 = the word clear of the hair, a bold twist line, a painted white flag, nothing in the duration-badge corner.
+usage: python3 make_thumbs_new_cu.py OUTDIR [R A2 B2]"""
 import math, sys, os
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageOps, ImageChops
@@ -24,7 +27,11 @@ def put(im, layer, sh=True, **k):
 def sepia_cut(face_h, flip=True):
     """the 1865 photograph, cut (rembg) and toned; the head (hair top to beard) is rows 63..395 of the 920x1020 crop, centred on x 340"""
     c = Image.open(f"{HERE}/custer_1865_cut.png").convert("RGBA"); a = c.split()[3]; g = ImageOps.autocontrast(c.convert("L"), cutoff=1); g = g.point([int(255 * (i / 255) ** 1.22) for i in range(256)]); g = ImageEnhance.Contrast(g).enhance(1.16)
-    rgb = ImageOps.colorize(g, (24, 15, 9), (247, 233, 205), mid=(150, 118, 84)); a = a.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
+    A = np.array(a); dist = cv2.distanceTransform((A > 128).astype(np.uint8), cv2.DIST_L2, 3); yy, xx = np.mgrid[0:A.shape[0], 0:A.shape[1]]
+    hair = ((xx < 360) & (yy < 450)) | (yy < 118)                                                  # the back and top of the hair (the face's own outline is left alone)
+    gain = np.where(hair, 0.42 + 0.58 * np.clip(dist / 16.0, 0, 1), 1.0); g = Image.fromarray(np.clip(np.array(g).astype(np.float32) * gain, 0, 255).astype(np.uint8))   # the studio backdrop shone through the hair's edge
+    a3 = np.array(a.filter(ImageFilter.MinFilter(7))); a = Image.fromarray(np.where(hair, a3, np.array(a.filter(ImageFilter.MinFilter(3)))).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.9))
+    rgb = ImageOps.colorize(g, (24, 15, 9), (247, 233, 205), mid=(150, 118, 84))
     rgb = rgb.convert("RGBA"); rgb.putalpha(a)
     if flip: rgb = rgb.transpose(Image.FLIP_LEFT_RIGHT)
     s = face_h / 332.0; return rgb.resize((int(rgb.width * s), int(rgb.height * s)), Image.LANCZOS), s
@@ -59,6 +66,10 @@ def tag(im, c, text, size=30, ang=-2, arrow=None):
     d.polygon(top + bot, fill=(232, 216, 178, 255)); d.line(top + bot + [top[0]], fill=(96, 70, 40, 255), width=2); d.text((10 + w / 2, 10 + h / 2), text, font=f, fill=(34, 22, 12, 255), anchor="mm")
     lay = lay.rotate(ang, resample=Image.BICUBIC, expand=True); full = Image.new("RGBA", im.size, (0, 0, 0, 0)); full.alpha_composite(lay, (int(c[0] - lay.width / 2), int(c[1] - lay.height / 2)))
     return put(im, full, off=(4, 6), r=5, a=0.7)
+def label(im, xy, text, size=32, anchor="mm", fill=CREAM):
+    """a map label in the In The Margins look: cream capitals with a dark edge"""
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).text(xy, text, font=F(OS_, size), fill=fill + (255,), anchor=anchor, stroke_width=4, stroke_fill=(20, 14, 8, 255))
+    return put(im, lay, off=(3, 4), r=4, a=0.6)
 def bez(p0, p1, p2, n=80): return [((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0], (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]) for t in np.linspace(0, 1, n)]
 def sweep(im, pts, w0, w1, fill=(244, 236, 214), edge=(40, 26, 16), grunge=True):
     """one thick sweep arrow along a polyline (width w0 -> w1), with a head"""
@@ -71,7 +82,7 @@ def sweep(im, pts, w0, w1, fill=(244, 236, 214), edge=(40, 26, 16), grunge=True)
     poly = L + head + Rr[::-1]; lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); d.polygon(poly, fill=fill + (255,)); d.line(poly + [poly[0]], fill=edge + (255,), width=3)
     if grunge:
         rng = np.random.default_rng(3); n = cv2.GaussianBlur(rng.random((H // 3, W // 3)).astype(np.float32), (0, 0), 2.2); n = cv2.resize((n - n.min()) / (n.max() - n.min()), (W, H))
-        a = np.array(lay.split()[3]).astype(np.float32) * np.clip(0.55 + 1.4 * (n - 0.30), 0.35, 1.0); lay.putalpha(Image.fromarray(a.astype(np.uint8)))
+        a = np.array(lay.split()[3]).astype(np.float32) * (np.clip(0.90 + 0.5 * (n - 0.30), 0.86, 1.0) if grunge == "light" else np.clip(0.55 + 1.4 * (n - 0.30), 0.35, 1.0)); lay.putalpha(Image.fromarray(a.astype(np.uint8)))
     return put(im, lay, off=(5, 8), r=7, a=0.65)
 def vignette(im, cx, cy, rx, ry, k=0.6):
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); v = 1 - k * np.clip(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2, 0, 1)
@@ -81,36 +92,41 @@ def thumb_R():
     """the head on the red disc, our map, the road blocked"""
     Z = 256 * 2 ** 14; OX, OY = 1177508, 1626372
     def ll(lat, lon): x = (lon + 180) / 360 * Z - OX; s = math.sin(math.radians(lat)); y = (0.5 - math.log((1 + s) / (1 - s)) / (4 * math.pi)) * Z - OY; return x, y
-    sc = 0.66; st = ll(37.3571, -78.8253); X0, Y0 = st[0] - 214 / sc, st[1] - 378 / sc           # the station lands at thumb (214, 378)
+    sc = 0.66; st = ll(37.3571, -78.8253); X0, Y0 = st[0] - 244 / sc, st[1] - 402 / sc           # the station would land at thumb (244, 402)
     g2t = lambda lat, lon: ((ll(lat, lon)[0] - X0) * sc, (ll(lat, lon)[1] - Y0) * sc)
-    m = Image.open(f"{R}/assets/appo.jpg").convert("RGB"); box = (int(X0), int(Y0), int(X0 + W / sc), int(Y0 + H / sc)); assert box[0] >= 0 and box[1] >= 0 and box[2] <= m.width and box[3] <= m.height, box
+    m = Image.open(f"{R}/assets/appo.jpg").convert("RGB"); box = (int(X0), int(Y0), int(X0 + W / sc), int(Y0 + H / sc)); assert box[0] >= 0 and box[1] >= 0 and box[3] <= m.height and box[2] - m.width < 90, box
+    if box[2] > m.width: m = Image.fromarray(np.pad(np.array(m), ((0, 0), (0, box[2] - m.width), (0, 0)), mode="edge"))                # a strip past the map's east edge, hidden behind the portrait
     rel = np.array(m.crop(box).resize((W, H), Image.LANCZOS).convert("L")).astype(np.float32) / 255; rel = (rel - rel.mean()) / (rel.std() + 1e-6)
     rng = np.random.default_rng(23); n = cv2.GaussianBlur(rng.random((H, W)).astype(np.float32), (0, 0), 1.2); n = (n - n.mean()) / n.std()
     lum = np.clip(0.34 + 0.10 * rel + 0.012 * n, 0, 1); base = np.stack([lum * 0.78, lum * 0.90, lum * 0.47], -1)                   # our green ground with painted relief
     wood = cv2.GaussianBlur(rng.random((H // 8, W // 8)).astype(np.float32), (0, 0), 2.0); wood = cv2.resize(wood, (W, H)); wood = np.clip((wood - 0.56) * 9, 0, 1)[..., None]
     base = base * (1 - 0.34 * wood)                                                                                                  # darker woods
     im = Image.fromarray(np.clip(base * 255, 0, 255).astype(np.uint8)).convert("RGBA"); im = vignette(im, 430, 300, 820, 560, 0.62)
-    CH = g2t(37.3776, -78.7961); STN = g2t(37.3571, -78.8253)
+    CH = g2t(37.3776, -78.7961)
     road = [g2t(37.3893, -78.7560), g2t(37.3842, -78.7760), CH, g2t(37.3742, -78.8085), g2t(37.3705, -78.8230), g2t(37.3690, -78.8420), g2t(37.3680, -78.8640)]   # the stage road, east to west
-    rail = [g2t(37.3440, -78.7800), g2t(37.3520, -78.8050), STN, g2t(37.3620, -78.8460), g2t(37.3660, -78.8700)]                       # the South Side Railroad
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     rp = bez(road[0], road[1], road[2], 30) + bez(road[2], road[3], road[4], 30) + bez(road[4], road[5], road[6], 30)
-    d.line(rp, fill=(60, 52, 30, 255), width=11, joint="curve"); d.line(rp, fill=(196, 180, 132, 255), width=6, joint="curve")
-    lp = bez(rail[0], rail[1], rail[2], 30) + bez(rail[2], rail[3], rail[4], 30); d.line(lp, fill=(26, 20, 14, 255), width=4, joint="curve")
-    for i in range(0, len(lp) - 1, 2):
-        a_, b_ = lp[i], lp[i + 1]; ang = math.atan2(b_[1] - a_[1], b_[0] - a_[0]) + math.pi / 2; d.line([(a_[0] - math.cos(ang) * 6, a_[1] - math.sin(ang) * 6), (a_[0] + math.cos(ang) * 6, a_[1] + math.sin(ang) * 6)], fill=(26, 20, 14, 255), width=2)
-    im.alpha_composite(lay)
-    # Lee's column: the red route along the road from the east, stopped at the blue line west of the court house
+    d.line(rp, fill=(60, 52, 30, 255), width=13, joint="curve"); d.line(rp, fill=(204, 188, 140, 255), width=7, joint="curve"); im.alpha_composite(lay)
+    # Lee's column: the red route along the road from the east, stopped by the Union cavalry across it west of the court house (9 April 1865)
     stop = g2t(37.3748, -78.8062); k = min(range(len(rp)), key=lambda i: math.hypot(rp[i][0] - stop[0], rp[i][1] - stop[1])); route = rp[:k + 1]
-    gl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(gl).line(route, fill=(255, 70, 40, 150), width=20, joint="curve"); im.alpha_composite(blur(gl, 8))
-    rl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(rl).line(route, fill=(214, 34, 30, 255), width=8, joint="curve"); put(im, rl, off=(2, 4), r=3, a=0.6)
-    ang_r = lambda i: -math.degrees(math.atan2(rp[i + 1][1] - rp[i][1], rp[i + 1][0] - rp[i][0]))
-    for i in (4, 12, 20, 28, 36): im = block(im, (rp[i][0], rp[i][1]), RED, 46, 29, ang_r(i))                 # Lee's army on the road
-    bx, by = rp[k]; a0 = math.radians(-ang_r(k)) + math.pi / 2
-    for o in (-84, -28, 28, 84): im = block(im, (bx - 34 + math.cos(a0) * o, by + math.sin(a0) * o), NAVY, 46, 29, 0, "cav")   # the cavalry across it
-    for o in ((-30, 34), (26, 40)): im = block(im, (STN[0] + o[0], STN[1] + o[1]), NAVY, 44, 28, 8, "cav")      # and at the station
+    gl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(gl).line(route, fill=(255, 70, 40, 160), width=26, joint="curve"); im.alpha_composite(blur(gl, 9))
+    rl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(rl).line(route, fill=(214, 34, 30, 255), width=12, joint="curve"); put(im, rl, off=(2, 4), r=3, a=0.6)
+    def back(dist):                                                                                  # the point `dist` px before the stop, and the road's angle there
+        acc = 0
+        for i in range(k, 0, -1):
+            seg = math.hypot(rp[i][0] - rp[i - 1][0], rp[i][1] - rp[i - 1][1])
+            if acc + seg >= dist: return rp[i - 1], -math.degrees(math.atan2(rp[i][1] - rp[i - 1][1], rp[i][0] - rp[i - 1][0]))
+            acc += seg
+        return rp[0], 0
+    for dist in (84, 204, 324): (x, y), a_ = back(dist); im = block(im, (x, y), RED, 69, 44, a_)                 # Lee's army on the road
+    bx, by = rp[k]; th = math.atan2(rp[k + 1][1] - rp[k - 1][1], rp[k + 1][0] - rp[k - 1][0]); ux, uy = math.cos(th), math.sin(th); wx, wy = bx + ux * 52, by + uy * 52
+    for o in (-62, 0, 62): im = block(im, (wx - uy * o, wy + ux * o), NAVY, 69, 44, 0, "cav")                   # the cavalry wall across it
     d = ImageDraw.Draw(im); d.ellipse([bx - 13, by - 13, bx + 13, by + 13], fill=(255, 236, 200, 255), outline=(120, 16, 14, 255), width=4)
-    im = tag(im, (bx - 196, by - 132), "LEE'S LAST ROAD WEST", 27, -3); im = tag(im, (STN[0] + 150, STN[1] - 34), "APPOMATTOX STATION", 25, 2)
+    lx = wx - 62; ry = min(rp, key=lambda p_: abs(p_[0] - (lx - 110)))[1]                                         # the road west of the wall
+    im = label(im, (lx, ry - 46), "LEE'S WAY OUT", 34, "rm"); tw_ = ImageDraw.Draw(im).textlength("LEE'S WAY OUT", font=F(OS_, 34)); ax, ay = lx - tw_ - 16, ry - 46
+    arr = Image.new("RGBA", (W, H), (0, 0, 0, 0)); da = ImageDraw.Draw(arr); pts_a = [(ax, ay - 7), (ax - 22, ay - 7), (ax - 22, ay - 16), (ax - 46, ay), (ax - 22, ay + 16), (ax - 22, ay + 7), (ax, ay + 7)]
+    da.polygon(pts_a, fill=CREAM + (255,)); da.line(pts_a + [pts_a[0]], fill=(20, 14, 8, 255), width=3); put(im, arr, off=(3, 4), r=4, a=0.6)
+    im = label(im, (wx + 26, wy + 62 + 68), "APPOMATTOX · 1865", 34)
     # the disc and the head
     cx, cy, rad = 1012, 404, 322; disc = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(disc)
     dd.ellipse([cx - rad - 9, cy - rad - 9, cx + rad + 9, cy + rad + 9], fill=(214, 172, 92, 255)); dd.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], fill=(150, 20, 24, 255))
@@ -122,13 +138,15 @@ def thumb_R():
     pl.putalpha(ImageChops.multiply(pl.split()[3], keep)); put(im, pl, off=(-10, 8), r=12, a=0.55)
     ring = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(ring); dr.arc([cx - rad - 5, cy - rad - 5, cx + rad + 5, cy + rad + 5], 20, 160, fill=(214, 172, 92, 255), width=9); im.alpha_composite(ring)   # the ring passes over the shoulders at the bottom
     # captions
-    b1 = strip(im, (34, 462), "LAST IN HIS CLASS", 74); b2 = strip(im, (34, b1[3] + 8), "HE CORNERED LEE", 74, red_from=3)
+    b1 = strip(im, (34, 432), "LAST IN HIS CLASS", 88); b2 = strip(im, (34, b1[3] + 8), "HE CORNERED LEE", 88, red_from=3); assert b1[2] < 668, b1
     f = F(OS_, 27); d = ImageDraw.Draw(im); t = "BEFORE THE LITTLE BIGHORN  ·  1863–1865"; tw = d.textlength(t, font=f); d.rectangle([34, b2[3] + 8, 34 + tw + 28, b2[3] + 8 + 42], fill=(18, 14, 12, 235)); d.text((48, b2[3] + 8 + 21), t, font=f, fill=CREAM + (255,), anchor="lm")
     return im.convert("RGB")
 # =====================================================================================================================
+CUP = (928, 92, 966, 160)        # the cupola the painter invented, in the painting's own pixels
 def thumb_A2():
     """Back Door, new: the stage road to the court house, the station, the cavalry swung across the road"""
     bg = Image.open(f"{HERE}/bg_aerial_new.jpg").convert("RGB"); x0, y0, cw = 0, 40, 1880; ch = cw * H / W; k = W / cw
+    a_ = np.array(bg); mk = np.zeros(a_.shape[:2], np.uint8); mk[CUP[1]:CUP[3], CUP[0]:CUP[2]] = 255; bg = Image.fromarray(cv2.inpaint(a_, mk, 6, cv2.INPAINT_TELEA))   # the real court house was a plain hip-roofed brick building: no cupola
     im = bg.crop((x0, y0, x0 + cw, int(y0 + ch))).resize((W, H), Image.LANCZOS); im = ImageEnhance.Contrast(im).enhance(1.06); im = ImageEnhance.Color(im).enhance(1.05).convert("RGBA")
     T = lambda x, y: ((x - x0) * k, (y - y0) * k)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); dark = np.clip((xx - 700) / 420, 0, 1) ** 1.3 * 0.86; a = np.array(im.convert("RGB")).astype(np.float32) * (1 - dark)[..., None] + np.array([14, 9, 6], np.float32) * dark[..., None]
@@ -139,18 +157,21 @@ def thumb_A2():
     def at(t): i = min(len(sm) - 2, int(t * (len(sm) - 1))); return sm[i], -math.degrees(math.atan2(sm[i + 1][1] - sm[i][1], sm[i + 1][0] - sm[i][0]))
     for j, t in enumerate((0.02, 0.15, 0.28, 0.42, 0.58)):                                                                           # Lee's column, growing toward us
         (x, y), ang = at(t); s_ = 0.62 + 0.40 * t / 0.58; im = block(im, (x, y), RED, 50 * s_, 31 * s_, ang)
-    (bx, by), ang = at(0.80); a0 = math.radians(-ang) + math.pi / 2
-    arrow = bez((742, 512), (600, 566), (bx + 92, by + 34), 70); im = sweep(im, arrow, 50, 24)                                  # the cavalry's swing, from the station side
-    for o in (-124, -62, 0, 62, 124): im = block(im, (bx + math.cos(a0) * o, by + math.sin(a0) * o + 2), NAVY, 58, 36, 0, "cav")
-    im = tag(im, (318, 150), "LEE'S LAST ROAD WEST", 30, -3); im = tag(im, (668, 356), "APPOMATTOX STATION", 26, 2)
+    (bx, by), ang = at(0.76); th = math.radians(-ang); dx, dy = math.cos(th), math.sin(th); fs = 0.45                                # the road's direction on screen; the ground is seen at a slant
+    wxv, wyv = -dy / fs, dx * fs; n_ = math.hypot(wxv, wyv); wxv, wyv = (wxv / n_, wyv / n_) if wyv > 0 else (-wxv / n_, -wyv / n_)   # a line across the road, lying on the ground, toward us
+    wa = -math.degrees(math.atan2(wyv, wxv)); ws = [54 * (0.84 + 0.13 * i) for i in range(4)]; L = sum(ws) + 3 * 13; E = (bx + wxv * (L / 2 + 34), by + wyv * (L / 2 + 34))
+    arrow = bez((792, 452), (E[0] + 150, min(540, E[1] + 96)), E, 80); im = sweep(im, arrow, 44, 28, grunge="light")   # the cavalry's ride round to the road
+    pos = -L / 2
+    for i, w_ in enumerate(ws): c_ = pos + w_ / 2; im = block(im, (bx + wxv * c_, by + wyv * c_), NAVY, w_, w_ * 0.63, wa, "cav"); pos += w_ + 13   # the wall across the road, bigger toward us
+    im = tag(im, (386, 110), "APPOMATTOX COURT HOUSE", 26, -3); im = tag(im, (170, 470), "LEE'S WAY OUT", 30, 2)
     p, s = sepia_cut(420); fx, fy = face_xy(s); px, py = int(1058 - fx), int(16 - fy); pl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); pl.alpha_composite(p, (px, py))
     al = np.array(pl.split()[3]).astype(np.float32) * np.clip((H - 4 - yy) / 90, 0, 1); pl.putalpha(Image.fromarray(al.astype(np.uint8))); put(im, pl, off=(-12, 8), r=14, a=0.7)
     # the red brush band and the word
-    rng = np.random.default_rng(11); band = Image.new("RGBA", (W, H), (0, 0, 0, 0)); db = ImageDraw.Draw(band); x1 = 742; y_t, y_b = 566, 700
-    top = [(i * x1 / 40, y_t + rng.uniform(-7, 7)) for i in range(41)]; right = [(x1 + rng.uniform(-14, 16), y_t + j * (y_b - y_t) / 12) for j in range(13)]; bot = [(i * x1 / 40, y_b + rng.uniform(-6, 6)) for i in range(40, -1, -1)]
+    rng = np.random.default_rng(11); band = Image.new("RGBA", (W, H), (0, 0, 0, 0)); db = ImageDraw.Draw(band); x1 = 742; y_t, y_b = 552, 690
+    top = [(i * x1 / 40, y_t + rng.uniform(-4, 4)) for i in range(41)]; right = [(x1 + rng.uniform(-14, 16), y_t + j * (y_b - y_t) / 12) for j in range(13)]; bot = [(i * x1 / 40, y_b + rng.uniform(-6, 6)) for i in range(40, -1, -1)]
     db.polygon([(0, y_t)] + top + right + bot + [(0, y_b)], fill=(186, 26, 30, 255))
-    n = cv2.GaussianBlur(rng.random((H // 2, W // 2)).astype(np.float32), (0, 0), 1.6); n = cv2.resize((n - n.min()) / (n.max() - n.min()), (W, H)); al = np.array(band.split()[3]).astype(np.float32) * np.clip(0.80 + 0.9 * (n - 0.35), 0.72, 1.0); band.putalpha(Image.fromarray(al.astype(np.uint8)))
-    put(im, band, off=(4, 8), r=8, a=0.7); f = F(AN, 116); d = ImageDraw.Draw(im); d.text((36 + 4, 574 + 5), "HE CORNERED LEE.", font=f, fill=(60, 6, 8, 255)); d.text((36, 574), "HE CORNERED LEE.", font=f, fill=CREAM + (255,))
+    n = cv2.GaussianBlur(rng.random((H // 2, W // 2)).astype(np.float32), (0, 0), 1.6); n = cv2.resize((n - n.min()) / (n.max() - n.min()), (W, H)); al = np.array(band.split()[3]).astype(np.float32) * np.clip(0.92 + 0.5 * (n - 0.35), 0.88, 1.0); band.putalpha(Image.fromarray(al.astype(np.uint8)))
+    put(im, band, off=(4, 8), r=8, a=0.7); f = F(AN, 116); d = ImageDraw.Draw(im); d.text((36 + 4, 560 + 5), "HE CORNERED LEE.", font=f, fill=(60, 6, 8, 255)); d.text((36, 560), "HE CORNERED LEE.", font=f, fill=CREAM + (255,))
     return im.convert("RGB")
 # =====================================================================================================================
 def thumb_B2():
@@ -165,42 +186,36 @@ def thumb_B2():
         d.line(pts, fill=(96, 140, 210, 70), width=2, joint="curve")
     im.alpha_composite(lay); im = vignette(im, 760, 330, 900, 620, 0.55)
     # the word
-    f = F(AN, 168); d = ImageDraw.Draw(im)
-    for j, (t, y) in enumerate((("HE CORNERED", 4), ("LEE.", 168))):
+    f = F(AN, 164); d = ImageDraw.Draw(im)
+    for j, (t, y) in enumerate((("HE CORNERED", 4), ("LEE.", 160))):
         tw = d.textlength(t, font=f); x = W - 34 - tw if j == 0 else W - 34 - d.textlength("HE CORNERED", font=f) + (d.textlength("HE CORNERED", font=f) - tw) / 2
         d.text((x + 5, y + 7), t, font=f, fill=(4, 10, 26, 255)); d.text((x, y), t, font=f, fill=CREAM + (255,))
-    f2 = F(CIN, 44); t = "THEN CAME THE WHITE FLAG"; x = 578; sp = (W - 40 - x - sum(d.textlength(c, font=f2) for c in t)) / (len(t) - 1)
-    for c in t: d.text((x, 366), c, font=f2, fill=(226, 214, 186, 255)); x += d.textlength(c, font=f2) + sp
+    f2 = F(OS_, 44); t = "THEN CAME THE WHITE FLAG"; x = W - 34 - d.textlength("HE CORNERED", font=f) + 8; sp = (W - 38 - x - sum(d.textlength(c, font=f2) for c in t)) / (len(t) - 1)
+    for c in t: d.text((x + 2, 352 + 3), c, font=f2, fill=(4, 10, 26, 255)); d.text((x, 352), c, font=f2, fill=(240, 212, 140, 255)); x += d.textlength(c, font=f2) + sp
     # the seal (red wax, crossed sabres)
-    sx, sy, sr = 716, 566, 70; seal = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(seal)
+    sx, sy, sr = 690, 548, 76; seal = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(seal)
     ds.polygon([(sx + math.cos(t_) * (sr + 9 * math.sin(t_ * 9) + 3), sy + math.sin(t_) * (sr + 9 * math.sin(t_ * 9) + 3)) for t_ in np.linspace(0, 6.283, 180)], fill=(150, 18, 22, 255))
     ds.ellipse([sx - sr + 10, sy - sr + 10, sx + sr - 10, sy + sr - 10], fill=(186, 28, 30, 255), outline=(110, 10, 14, 255), width=4)
     hl_ = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(hl_).ellipse([sx - sr + 22, sy - sr + 18, sx + 4, sy - 12], fill=(246, 130, 110, 90)); seal.alpha_composite(blur(hl_, 6))
     for sg in (-1, 1):                                                                                                               # two curved sabres
-        pts = [(sx + sg * (-44 + 88 * t_), sy + 34 - 68 * t_ - 14 * math.sin(t_ * math.pi)) for t_ in np.linspace(0, 1, 24)]
+        pts = [(sx + sg * (-48 + 96 * t_), sy + 37 - 74 * t_ - 15 * math.sin(t_ * math.pi)) for t_ in np.linspace(0, 1, 24)]
         ds.line(pts, fill=(34, 26, 22, 255), width=11, joint="curve"); ds.line(pts, fill=(226, 228, 232, 255), width=6, joint="curve")
         hx, hy = pts[0]; ds.line([(hx - 12, hy - 4), (hx + 12, hy + 6)], fill=(214, 172, 92, 255), width=6); ds.ellipse([hx - 8 - sg * 6, hy + 2, hx + 8 - sg * 6, hy + 18], outline=(214, 172, 92, 255), width=4)
     put(im, seal, off=(4, 8), r=9, a=0.7)
-    # the white flag of truce
-    fx_, fy_ = 1076, 548; fl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); df = ImageDraw.Draw(fl); glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([fx_ - 150, fy_ - 110, fx_ + 190, fy_ + 150], fill=(150, 196, 255, 110)); im.alpha_composite(blur(glow, 46))
-    df.line([(fx_ - 62, fy_ - 96), (fx_ - 36, fy_ + 112)], fill=(60, 40, 24, 255), width=11); df.line([(fx_ - 62, fy_ - 96), (fx_ - 36, fy_ + 112)], fill=(128, 92, 56, 255), width=5)
-    Wf, Hf, x0f, y0f, cols = 214, 126, fx_ - 52, fy_ - 90, 107
-    def edge(u):
-        ph = 2 * math.pi * 1.25 * u + 0.4; yo = 15 * (0.35 + 0.65 * u) * math.sin(ph) + 24 * u
-        return x0f + u * Wf, y0f + yo, y0f + Hf * (1 - 0.05 * u) + yo + 7 * u * math.sin(ph + 0.6)
-    for i in range(cols):                                                                                                            # the cloth, lit by its own folds
-        xa, ta, ba = edge(i / cols); xb, tb, bb = edge((i + 1) / cols); sh = 0.89 + 0.11 * math.cos(2 * math.pi * 1.25 * (i + 0.5) / cols + 1.3)
-        df.polygon([(xa, ta), (xb + 1, tb), (xb + 1, bb), (xa, ba)], fill=tuple(int(v * sh) for v in (254, 251, 243)) + (255,))
-    ol = [edge(i / 40)[:2] for i in range(41)] + [(edge(i / 40)[0], edge(i / 40)[2]) for i in range(40, -1, -1)]; df.line(ol + [ol[0]], fill=(96, 104, 124, 255), width=3, joint="curve")
-    put(im, fl, off=(5, 8), r=8, a=0.6)
+    # the white flag of truce (a painted cloth on a staff)
+    fxl, fyt, fh = 948, 404, 270; glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([fxl - 30, fyt - 20, fxl + fh + 50, fyt + fh - 10], fill=(150, 196, 255, 120)); im.alpha_composite(blur(glow, 46))
+    fl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); fl.alpha_composite(Image.open(f"{HERE}/white_flag_painted.png").convert("RGBA").resize((fh, fh), Image.LANCZOS), (fxl, fyt)); put(im, fl, off=(5, 8), r=8, a=0.6)
     # the arrow between them
-    ar = bez((sx + 92, sy - 4), (850, 470), (fx_ - 100, fy_ + 6), 70); g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).line(ar[:-6], fill=(120, 190, 255, 200), width=30, joint="curve"); im.alpha_composite(blur(g, 12))
+    ar = bez((sx + sr + 18, sy - 6), ((sx + fxl) / 2 + 40, sy - 112), (fxl + 4, fyt + 122), 70); g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).line(ar[:-6], fill=(120, 190, 255, 200), width=30, joint="curve"); im.alpha_composite(blur(g, 12))
     im = sweep(im, ar, 26, 22, fill=(150, 206, 255), edge=(20, 50, 110), grunge=False)
     f3 = F(OS_, 30); d = ImageDraw.Draw(im)
-    for (x, y, t) in ((sx, sy + sr + 36, "APPOMATTOX STATION"), (fx_ + 44, sy + sr + 36, "9 APRIL 1865")): d.text((x + 2, y + 3), t, font=f3, fill=(4, 10, 26, 255), anchor="mm"); d.text((x, y), t, font=f3, fill=CREAM + (255,), anchor="mm")
+    for (x, y, t) in ((sx, sy + sr + 34, "APPOMATTOX STATION"), (fxl + 160, fyt + 222, "9 APRIL 1865")): d.text((x + 2, y + 3), t, font=f3, fill=(4, 10, 26, 255), anchor="mm"); d.text((x, y), t, font=f3, fill=CREAM + (255,), anchor="mm")
     # the colour portrait (the repaint of the 1865 photograph already used on the film's B), tighter and larger
-    src = Image.open(f"{R}/youtube/thumb/custer_oil_cut.png").convert("RGBA"); s = 0.76; p = src.resize((int(src.width * s), int(src.height * s)), Image.LANCZOS)   # head centre x~850, hair top y~8 in the source
-    px, py = int(198 - 850 * s), int(50 - 8 * s); pl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); pl.alpha_composite(p, (px, py)); al = np.array(pl.split()[3]).astype(np.float32) * np.clip((H - 2 - yy) / 60, 0, 1); pl.putalpha(Image.fromarray(al.astype(np.uint8)))
+    src = Image.open(f"{R}/youtube/thumb/custer_oil_cut.png").convert("RGBA"); A_ = np.array(src); hsv = cv2.cvtColor(A_[..., :3], cv2.COLOR_RGB2HSV).astype(np.float32); sy_, sx_ = np.mgrid[0:A_.shape[0], 0:A_.shape[1]]
+    hm = ((hsv[..., 0] > 8) & (hsv[..., 0] < 18) & (hsv[..., 1] > 140) & (hsv[..., 2] > 50) & (hsv[..., 2] < 195) & (((sx_ < 860) & (sy_ < 740)) | (sy_ < 180))).astype(np.float32); hm = cv2.GaussianBlur(hm, (0, 0), 5)[..., None]   # the hair (he was golden to reddish blond)
+    gold = hsv.copy(); gold[..., 0] += 2.0; gold[..., 1] *= 0.90; gold[..., 2] = np.clip(gold[..., 2] * 1.17, 0, 255); A_[..., :3] = np.clip(A_[..., :3] * (1 - hm) + cv2.cvtColor(gold.astype(np.uint8), cv2.COLOR_HSV2RGB) * hm, 0, 255).astype(np.uint8); src = Image.fromarray(A_)
+    s = 0.76; p = src.resize((int(src.width * s), int(src.height * s)), Image.LANCZOS)   # head centre x~850, hair top y~8 in the source
+    px, py = int(184 - 850 * s), int(50 - 8 * s); pl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); pl.alpha_composite(p, (px, py)); al = np.array(pl.split()[3]).astype(np.float32) * np.clip((H - 2 - yy) / 60, 0, 1); pl.putalpha(Image.fromarray(al.astype(np.uint8)))
     put(im, pl, off=(12, 8), r=14, a=0.7)
     return im.convert("RGB")
 if __name__ == "__main__":
