@@ -144,3 +144,7 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
     that moment and the report says so. The opening's two long renders (orbit title, desk shot) were started on 24 Dec before the
     V9 lock reached main, from the test branch's near-final recipe, at the orchestrator's request; the opening itself is built only
     once the lock files are on main.
+26. **Three moving 3D desk shots confirmed (owner 2026-12-24, relayed by the orchestrator: "Ok go with three").** The opening pin
+    shot, the return from the battle and the film's last shot. This replaces the "deliver with the still-plate version" clause of
+    item 25: the finished film contains all three; if a render fails or would push delivery out by more than about a day, the facts
+    go to the orchestrator instead of a delivery without it.
