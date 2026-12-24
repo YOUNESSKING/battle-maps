@@ -1,14 +1,6 @@
-NOT PART OF THE DESCRIPTION. Replace the [PASTE ...] line in description.txt with ONE of the two blocks below, under the word MUSIC.
+NOT PART OF THE DESCRIPTION. Notes on the credits in description.txt (nothing left to paste).
 
-=== IF MASTER A (the V5-style sound, Epidemic Sound music) ===
-Music from Epidemic Sound: "Down to Seconds" by Trevor Kowalski; "There Is Still Time" by John Utah; "Mystic Denial" by Anna Dager and Hanna Ekström; "Incertitude" by Hanna Ekström and Anna Dager; "Seasick" by Blue Saga; "Eaux" by Franz Gordon; "Whispering Horizon" by Victor Lundberg; "Boxes of Memories" by Franz Gordon, Hanna Ekström and Anna Dager.
-
-Before publishing master A: check that an active Epidemic Sound subscription covers this channel (sound/SOURCES.md: licence not confirmed).
-
-=== IF MASTER B (the locked music and our locked sound kit) ===
-Music by Kevin MacLeod: "Long Note One", "Wounded", "Long Note Two", "Anguish". Licensed under Creative Commons: By Attribution 4.0 License.
-
-=== CHECK AGAINST THE FINAL RENDER ===
-- Picture credits: list made from the desk scene scripts as of 2026-12-23. Add or remove lines if the final film shows different pictures.
-- If the 3D Orbit title (kit_shots/out/orbit.mp4) is in the final film, add to PICTURES AND DOCUMENTS: "Earth imagery: NASA Blue Marble."
-- Master B sound effects: the mix script can use two freesound.org recordings (Aegersum, CC BY 3.0; juskiddink, CC BY 4.0) for cannon hits. Kings Mountain has no cannon, so they should not be heard; check the mix log for "cand1_hit" or "cand2_hit" and, if present, add: Sound effects: "Cannon artillery, distant gunshots" by Aegersum (CC BY 3.0) and "Distant explosion" by juskiddink (CC BY 4.0), via freesound.org.
+Published sound: master A (voice A, mix A). Music tracks and recorded effects are from Epidemic Sound (sound/SOURCES.md).
+The owner's statement of 2026-12-23 covers the Epidemic Sound licence; the plan and channel clearance were not checked in the build.
+The battle ambience (CC0) and the zoom sound (Mixkit licence) need no credit. The mix logs show no CC BY recording.
+The 3D desk and the title from space use the licensed First Light kit; its Earth data are credited as NASA / Natural Earth.

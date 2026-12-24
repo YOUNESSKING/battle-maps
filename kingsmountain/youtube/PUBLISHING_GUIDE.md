@@ -1,13 +1,31 @@
 # Kings Mountain: publishing guide
 Battle 30, In The Margins format. Made by make_publish_guide_km.py from the text files in this folder.
 
-## Still to fill in
-| Still to fill in | Value |
+## Owner note: before upload
+Before upload, the owner listens to these words in the master. Nobody in the build can hear: they were checked only by transcription.
+
+- 7:07 "shot"
+- 7:46 "Tarleton's"
+- 8:29 "shots rang out"
+- 11:20 "court"
+- 15:21 "militia service"
+- The names Bethabara and Uzal, wherever they are spoken
+
+Publishing queue: the American Revolution is our proven era, so put this film early in the queue, never right after a flop (research/DATA_RULES.md). Publish the strongest videos 2-4 days apart.
+
+## The final film
+| Final film | Value |
 |---|---|
-| Final critic scores of the film | [CRITIC A: ____ ]  [CRITIC B: ____ ] |
-| Final running time | [FINAL: ____ ]  (currently 22:47 narration + 16 s tail = 23:03) |
-| Sound master published | [A: Epidemic Sound  /  B: locked music: ____ ] |
-| Final video file | [PATH OR LINK: ____ ] |
+| Video file | kingsmountain/build/KingsMountain_master_A_1080p.mp4 |
+| Running time | 23:03 (1383.467 s), 1080p |
+| Sound | voice A, mix A; -14.1 LUFS, -2.6 dBTP |
+| Checks | V9 LOCK OK on the plan and on the master; STAKES TEST PASS; both critics say publish |
+
+| Critic round | A: LOOK / REALISM | B: STORY+SYNC / SOUND+READABILITY / FORMAT |
+|---|---|---|
+| 1 | 7.6 / 7.9 | 8.5 / 8.0 / 8.5 |
+| 2 | 8.3 / 8.5 | 8.7 / 8.5 / 8.6 |
+| 3 (final) | 8.6 / 8.7, publish YES | 8.9 / 8.7 / 8.9, STAKES PASS, publish YES |
 
 ## 1. Titles
 |  | Title | Chars | vidIQ |
@@ -40,7 +58,7 @@ Critic 2's one blocker on A (the bright map competing with the units) was fixed 
 - If only titles can change later, keep A for last: it repeats the thumbnail less well (thumbnail critic 1).
 - Judge on CTR and impressions on days 1-3, SEPARATELY from retention; keep the winner and log it in research/CHANNEL_LOG.md.
 
-## 4. Description (copy and paste; add the music credit; no links)
+## 4. Description (copy and paste; no links)
 ```
 About 900 riflemen won the Battle of Kings Mountain in one hour. One week later, nine of their prisoners were hanged by torchlight.
 So what happened next, to both armies?
@@ -48,15 +66,15 @@ So what happened next, to both armies?
 On 7 October 1780, Patriot militia surrounded about a thousand Loyalists on a wooded ridge on the Carolina border. Every man on the field but one, Major Patrick Ferguson, was an American, on both sides. This is the history after the victory, told on painted maps with pages from diaries, letters and books: the firing after the white flags, the march with more than 600 prisoners, the field court at Biggerstaff's, the 32 miles of rain, the Moravian town of Bethabara, and why only about 130 men were still prisoners two months later. Then Cornwallis turns back from Charlotte, John Sevier and Isaac Shelby go on to become the first governors of Tennessee and Kentucky, the war goes on against the Cherokee, and, 150 years later, a stone is raised to the British officer who died on the ridge.
 
 CHAPTERS
-0:00 Cold Open: What Happened Next
-2:13 1. Fire and Sword
-5:45 2. One Hour
-7:37 3. Quarter
-10:06 4. Red Chimneys
-13:00 5. Thirty-two Miles of Rain
-15:55 6. Cornwallis Turns Back
-18:08 7. The Men Who Went Home
-20:43 8. A Stone for the Enemy
+0:00 Kings Mountain, 1780
+2:11 Fire and Sword
+5:45 One Hour
+7:37 Quarter
+10:05 Red Chimneys
+12:59 Thirty-two Miles of Rain
+15:54 Cornwallis Turns Back
+18:07 The Men Who Went Home
+20:42 A Stone for the Enemy
 
 At Biggerstaff's, the colonels stopped it after nine. Would you have stopped it sooner? Tell us in the comments, and tell us which story the history books left out we should cover next.
 
@@ -77,22 +95,16 @@ A NOTE ON THE RECORD
 The accounts disagree on numbers, on the shooting after the surrender and on who stopped the hangings. Ferguson's "fire and sword" threat is known from Shelby's later telling. The film says so where it matters.
 
 PICTURES AND DOCUMENTS
-Library of Congress (letters of Nathanael Greene and Thomas Jefferson, Journals of Congress); Internet Archive scans of Draper 1881 (1929 reprint, including the engraved portraits of Sevier and Shelby), Collins 1859, Tarleton 1787, the Cornwallis Correspondence 1859, the Moravian Records, Clewell's History of Wachovia 1902 and the printed Hoover address; The Metropolitan Museum of Art (portraits of Greene, Clinton and Jefferson); National Park Service photographs; The New York Times picture page of 12 October 1930; a miniature of Patrick Ferguson (private collection). Terrain and rivers: AWS/Mapzen Terrain Tiles and USGS data; some map positions from OpenStreetMap contributors. Maps and animation made with our own software.
+Library of Congress (letters of Nathanael Greene and Thomas Jefferson, Journals of Congress); Internet Archive scans of Draper 1881 (1929 reprint, including the engraved portraits of Sevier and Shelby), Collins 1859, Tarleton 1787, the Cornwallis Correspondence 1859, the Moravian Records, Clewell's History of Wachovia 1902 and the printed Hoover address; The Metropolitan Museum of Art (portraits of Greene, Clinton and Jefferson); National Park Service photographs; The New York Times picture page of 12 October 1930; a miniature of Patrick Ferguson (private collection). Earth from space: NASA Blue Marble and SRTM data, Natural Earth. Terrain and rivers: AWS/Mapzen Terrain Tiles and USGS data; some map positions from OpenStreetMap contributors. Maps and animation made with our own software.
 
-MUSIC
-[PASTE THE MUSIC CREDIT FOR THE PUBLISHED SOUND MASTER HERE, FROM description_notes.txt]
+MUSIC AND SOUND EFFECTS
+Music from Epidemic Sound: "Down to Seconds" by Trevor Kowalski; "There Is Still Time" by John Utah; "Mystic Denial" by Anna Dager and Hanna Ekström; "Incertitude" by Hanna Ekström and Anna Dager; "Seasick" by Blue Saga; "Eaux" by Franz Gordon; "Whispering Horizon" by Victor Lundberg; "Boxes of Memories" by Franz Gordon, Hanna Ekström and Anna Dager. Sound effects from Epidemic Sound.
 
 AI DISCLOSURE
 The narration is AI-generated (synthetic voice). The maps are animated graphics. No AI-generated images of real people.
 
 #KingsMountain #AmericanRevolution #MilitaryHistory
 ```
-
-### Music credit, master A (Epidemic Sound)
-Music from Epidemic Sound: "Down to Seconds" by Trevor Kowalski; "There Is Still Time" by John Utah; "Mystic Denial" by Anna Dager and Hanna Ekström; "Incertitude" by Hanna Ekström and Anna Dager; "Seasick" by Blue Saga; "Eaux" by Franz Gordon; "Whispering Horizon" by Victor Lundberg; "Boxes of Memories" by Franz Gordon, Hanna Ekström and Anna Dager.
-
-### Music credit, master B (locked music)
-Music by Kevin MacLeod: "Long Note One", "Wounded", "Long Note Two", "Anguish". Licensed under Creative Commons: By Attribution 4.0 License.
 
 ## 5. Tags
 ```
@@ -101,15 +113,15 @@ kings mountain, battle of kings mountain, american revolution, revolutionary war
 
 ## 6. Chapters
 ```
-0:00 Cold Open: What Happened Next
-2:13 1. Fire and Sword
-5:45 2. One Hour
-7:37 3. Quarter
-10:06 4. Red Chimneys
-13:00 5. Thirty-two Miles of Rain
-15:55 6. Cornwallis Turns Back
-18:08 7. The Men Who Went Home
-20:43 8. A Stone for the Enemy
+0:00 Kings Mountain, 1780
+2:11 Fire and Sword
+5:45 One Hour
+7:37 Quarter
+10:05 Red Chimneys
+12:59 Thirty-two Miles of Rain
+15:54 Cornwallis Turns Back
+18:07 The Men Who Went Home
+20:42 A Stone for the Enemy
 ```
 
 ## 7. Upload settings
@@ -119,7 +131,7 @@ KINGS MOUNTAIN (Battle 30, In The Margins format): upload settings
 Title:            They Won Kings Mountain in One Hour — So Why Did They Hang 9 Prisoners a Week Later?  (recommended; owner picks)
 Alternative titles: see titles.txt
 Thumbnail:        thumb_A_MAIN.jpg (main); thumb_B.jpg (Test & Compare)
-Description:      description.txt (add the music credit from description_notes.txt first)
+Description:      description.txt (complete, paste as it is)
 Tags:             tags.txt
 Category:         Education (27)
 Video language:   English
@@ -128,10 +140,11 @@ Captions:         English; check the auto-captions for names
 Audience:         Not made for kids
 Altered or synthetic content: YES, tick the box. AI narration (synthetic voice); maps are animated graphics; no AI-generated images of real people; thumbnails use a period portrait from a 1917 printed plate, nothing AI-made.
 Playlist:         American Revolution (create it if the channel has none); also the In The Margins / "what happened after" playlist if there is one
-End screen:       last 16 seconds (from 22:47, running time 23:03): our Daniel Morgan / Cowpens film (named in the last line) + Subscribe. Also add an end screen on the channel's busiest video that points to this one.
+End screen:       last 16 seconds (from 22:47): our Daniel Morgan / Cowpens film (the picture names it under NEXT, on the left; put the elements on the right) + Subscribe. Also add an end screen on the channel's busiest video that points to this one.
 Cards:            one card at about 17:20 (the Cowpens is named, chapter 6) to the Daniel Morgan film
-Film length:      [FINAL RUNNING TIME: currently 22:47 narration + 16 s tail = 23:03]
-Sound master:     [PUBLISHED MASTER: A (Epidemic Sound) or B (locked music)]
+Film length:      23:03 (1383.467 s)
+Sound master:     A (voice A, mix A; -14.1 LUFS, -2.6 dBTP)
+Video file:       kingsmountain/build/KingsMountain_master_A_1080p.mp4 (1080p)
 Publish:          early in the queue (American Revolution is our proven era), never right after a flop (research/DATA_RULES.md)
 
 PINNED COMMENT
@@ -139,7 +152,7 @@ At Biggerstaff's, the colonels stopped it after nine. Would you have stopped it 
 ```
 
 ## 8. Publishing note
-The American Revolution is our proven era: this film can go out early in the queue, never right after a flop (research/DATA_RULES.md). Publish the strongest videos 2-4 days apart.
+Publishing queue: the American Revolution is our proven era, so put this film early in the queue, never right after a flop (research/DATA_RULES.md). Publish the strongest videos 2-4 days apart.
 
 ## 9. Measuring days 1-3 (standard Studio prompt)
 ```
@@ -153,25 +166,25 @@ Targets: about 18 s of watch time per Browse impression (CTR x average view dura
 
 ## 10. What is in this film
 - Cold open: the battle in brief, the 600-to-130 question, the hangings, and the promise of the stone (0:00).
-- Fire and Sword: Ferguson, his threat as Shelby told it, the muster at Sycamore Shoals and the march (2:13).
+- Fire and Sword: Ferguson, his threat as Shelby told it, the muster at Sycamore Shoals and the march (2:11).
 - One Hour and Quarter: the ring round the ridge, the bayonet charges, Ferguson's death, the shooting after the white flags (5:45, 7:37).
-- Red Chimneys: the march, Campbell's order against slaughtering prisoners, the court at Biggerstaff's, nine hanged (10:06).
-- Thirty-two Miles of Rain: the escapes, Bethabara, the enlistments, Greene's about 130 (13:00).
-- Cornwallis Turns Back, The Men Who Went Home, A Stone for the Enemy: Charlotte to Yorktown; Campbell, Sevier, Shelby, the Cherokee campaign; the 1930 stone (15:55, 18:08, 20:43).
+- Red Chimneys: the march, Campbell's order against slaughtering prisoners, the court at Biggerstaff's, nine hanged (10:05).
+- Thirty-two Miles of Rain: the escapes, Bethabara, the enlistments, Greene's about 130 (12:59).
+- Cornwallis Turns Back, The Men Who Went Home, A Stone for the Enemy: Charlotte to Yorktown; Campbell, Sevier, Shelby, the Cherokee campaign; the 1930 stone (15:54, 18:07, 20:42).
 
 ## 11. Upload steps
-- Fill in the placeholders above.
-- Upload the master; paste title B, the description (with its music credit) and the tags; upload thumbnail A.
+- Listen to the words listed under the owner note.
+- Upload the master; paste title B, the description and the tags; upload youtube/thumb_A_MAIN.jpg.
 - Tick 'altered or synthetic content'.
 - Set up Test & Compare.
 - Add the end screen and the card; pin the comment; schedule.
 - After 24-72 h, run the measuring prompt.
 
 ## 12. What to check after upload
-- Chapters show on the progress bar, and each mark opens on its title card.
+- Chapters show on the progress bar, and each mark from chapter 1 on lands on its title card (within about 2 s).
 - Play 0:00-0:40 on a phone: sound, sync, no black frames; unit boxes and names readable.
-- The music credit in the description matches the master that was uploaded; no [PASTE ...] or [ ... ] placeholder left anywhere.
-- No Content ID claim on the music (Studio > Copyright). With master A, check the Epidemic Sound subscription and channel clearance first.
+- The full description is there, with chapters and the music credit.
+- No Content ID claim on the music (Studio > Copyright). The music is Epidemic Sound: the channel must be cleared on that account.
 - Altered or synthetic content is ticked; category Education; not made for kids.
 - Auto-captions: Ferguson, Shelby, Sevier, Campbell, Cleveland, Biggerstaff's, Bethabara, Allaire, Uzal Johnson, DePeyster, Sycamore Shoals, Watauga, Gilbert Town, Winnsboro, Waxhaws, Buford, Cornwallis, Tarleton.
 - End screen and card open the right film; the comment is pinned.
@@ -192,6 +205,5 @@ Targets: about 18 s of watch time per Browse impression (CTR x average view dura
 | First governors | OK: Sevier (Tennessee, 1796), Shelby (Kentucky, 1792) | part 2, ch. 7 |
 
 ## 14. Open items
-- Picture credits were listed from the scene scripts on 23 December 2026; check them against the final render.
-- Epidemic Sound licence for publishing is not confirmed (sound/SOURCES.md).
-- If the 3D Orbit title is in the final film, add the NASA Blue Marble credit (description_notes.txt).
+- The owner's listening check above (before upload).
+- Kept as they are by decision: red boxes crowding into the camp at about 6:57; THE AMERICAN SOUTH leaving at 5.87 s; the column standing still 13:13-13:26; the Catawba River lettering (OWNER_DECISIONS 33).

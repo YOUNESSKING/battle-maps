@@ -4,15 +4,15 @@ So what happened next, to both armies?
 On 7 October 1780, Patriot militia surrounded about a thousand Loyalists on a wooded ridge on the Carolina border. Every man on the field but one, Major Patrick Ferguson, was an American, on both sides. This is the history after the victory, told on painted maps with pages from diaries, letters and books: the firing after the white flags, the march with more than 600 prisoners, the field court at Biggerstaff's, the 32 miles of rain, the Moravian town of Bethabara, and why only about 130 men were still prisoners two months later. Then Cornwallis turns back from Charlotte, John Sevier and Isaac Shelby go on to become the first governors of Tennessee and Kentucky, the war goes on against the Cherokee, and, 150 years later, a stone is raised to the British officer who died on the ridge.
 
 CHAPTERS
-0:00 Cold Open: What Happened Next
-2:13 1. Fire and Sword
-5:45 2. One Hour
-7:37 3. Quarter
-10:06 4. Red Chimneys
-13:00 5. Thirty-two Miles of Rain
-15:55 6. Cornwallis Turns Back
-18:08 7. The Men Who Went Home
-20:43 8. A Stone for the Enemy
+0:00 Kings Mountain, 1780
+2:11 Fire and Sword
+5:45 One Hour
+7:37 Quarter
+10:05 Red Chimneys
+12:59 Thirty-two Miles of Rain
+15:54 Cornwallis Turns Back
+18:07 The Men Who Went Home
+20:42 A Stone for the Enemy
 
 At Biggerstaff's, the colonels stopped it after nine. Would you have stopped it sooner? Tell us in the comments, and tell us which story the history books left out we should cover next.
 
@@ -33,10 +33,10 @@ A NOTE ON THE RECORD
 The accounts disagree on numbers, on the shooting after the surrender and on who stopped the hangings. Ferguson's "fire and sword" threat is known from Shelby's later telling. The film says so where it matters.
 
 PICTURES AND DOCUMENTS
-Library of Congress (letters of Nathanael Greene and Thomas Jefferson, Journals of Congress); Internet Archive scans of Draper 1881 (1929 reprint, including the engraved portraits of Sevier and Shelby), Collins 1859, Tarleton 1787, the Cornwallis Correspondence 1859, the Moravian Records, Clewell's History of Wachovia 1902 and the printed Hoover address; The Metropolitan Museum of Art (portraits of Greene, Clinton and Jefferson); National Park Service photographs; The New York Times picture page of 12 October 1930; a miniature of Patrick Ferguson (private collection). Terrain and rivers: AWS/Mapzen Terrain Tiles and USGS data; some map positions from OpenStreetMap contributors. Maps and animation made with our own software.
+Library of Congress (letters of Nathanael Greene and Thomas Jefferson, Journals of Congress); Internet Archive scans of Draper 1881 (1929 reprint, including the engraved portraits of Sevier and Shelby), Collins 1859, Tarleton 1787, the Cornwallis Correspondence 1859, the Moravian Records, Clewell's History of Wachovia 1902 and the printed Hoover address; The Metropolitan Museum of Art (portraits of Greene, Clinton and Jefferson); National Park Service photographs; The New York Times picture page of 12 October 1930; a miniature of Patrick Ferguson (private collection). Earth from space: NASA Blue Marble and SRTM data, Natural Earth. Terrain and rivers: AWS/Mapzen Terrain Tiles and USGS data; some map positions from OpenStreetMap contributors. Maps and animation made with our own software.
 
-MUSIC
-[PASTE THE MUSIC CREDIT FOR THE PUBLISHED SOUND MASTER HERE, FROM description_notes.txt]
+MUSIC AND SOUND EFFECTS
+Music from Epidemic Sound: "Down to Seconds" by Trevor Kowalski; "There Is Still Time" by John Utah; "Mystic Denial" by Anna Dager and Hanna Ekström; "Incertitude" by Hanna Ekström and Anna Dager; "Seasick" by Blue Saga; "Eaux" by Franz Gordon; "Whispering Horizon" by Victor Lundberg; "Boxes of Memories" by Franz Gordon, Hanna Ekström and Anna Dager. Sound effects from Epidemic Sound.
 
 AI DISCLOSURE
 The narration is AI-generated (synthetic voice). The maps are animated graphics. No AI-generated images of real people.
