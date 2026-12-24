@@ -153,3 +153,9 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
     and facing are a scheme, not a tactical map). ABOUT 600 YARDS stays on "yards" (one frame after the word): its first two words
     fall under the dive's landing, and the dive is not shortened for it. q3's hold now carries Draper's judgement of the story
     (1881, p. 285, FACT_NOTES) as three slips on their words.
+28. **Critic round 1 (working cut 2: 3D desk plates, voice A, round-0 fixes; opening and the two other moving 3D shots not yet in).**
+    Critic A: LOOK 7.6, REALISM 7.9, YES-with-fixes (`critics/full_r1_criticA.md`). Critic B: STORY+SYNC 8.5, SOUND+READABILITY 8,
+    FORMAT 8.5, STAKES PASS, YES-with-fixes (`critics/full_r1_criticB.md`). All MUSTs are taken: true cloud dives and rises with no
+    white frames; no doubled pictures in dissolves; the desk print graded back to the 2j green with readable rivers; boxes that touch
+    or pile up; Cornwallis's boxes at Guilford Courthouse; Ferguson stopped at the line; pins and names clear of each other and on
+    their words; the date slip on every map shot; three words that voice A changed are converted again and checked.
