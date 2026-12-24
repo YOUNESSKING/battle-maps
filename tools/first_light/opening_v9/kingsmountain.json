@@ -28,7 +28,7 @@
   {"id": "title-the-american-south", "t": 5.24, "frame": 157, "words": "the American South", "word_start": 5.24, "word_end": 6.39},
   {"id": "card-for-the-king", "roi": [60, 820, 1860, 915], "t": 8.04, "frame": 241, "words": "Americans who would fight for the King", "word_start": 8.04, "word_end": 9.93},
   {"id": "pin-kings-mountain", "t": 15.80, "frame": 474, "words": "Kings Mountain", "word_start": 15.80, "word_end": 16.62}],
- "labels": [{"text": "KINGS MOUNTAIN", "t": 16.9, "roi": [690, 500, 1230, 610]}, {"text": "BIGGERSTAFF'S", "t": 98.5, "roi": [300, 470, 740, 545]},
+ "labels": [{"text": "KINGS MOUNTAIN", "t": 16.9, "roi": [600, 470, 1260, 630]}, {"text": "BIGGERSTAFF'S", "t": 98.5, "roi": [300, 470, 740, 545]},
             {"text": "KINGS MOUNTAIN", "t": 113.0, "roi": [940, 610, 1400, 690]}],
  "sfx": {"dir": "assets/es_sfx", "stem": "build/v9_fx_stem.wav", "voice_stem": "build/v9_free.voice.wav", "stem_seconds": 21.5,
   "cues": [

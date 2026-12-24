@@ -65,6 +65,12 @@
   },
   {
    "id": "card-for-the-king",
+   "roi": [
+    60,
+    820,
+    1860,
+    915
+   ],
    "t": 8.04,
    "frame": 241,
    "words": "Americans who would fight for the King",
@@ -81,7 +87,38 @@
   }
  ],
  "word_times": "audio/word_times.json",
- "labels": [],
+ "labels": [
+  {
+   "text": "KINGS MOUNTAIN",
+   "t": 16.9,
+   "roi": [
+    690,
+    500,
+    1230,
+    610
+   ]
+  },
+  {
+   "text": "BIGGERSTAFF'S",
+   "t": 98.5,
+   "roi": [
+    300,
+    470,
+    740,
+    545
+   ]
+  },
+  {
+   "text": "KINGS MOUNTAIN",
+   "t": 113.0,
+   "roi": [
+    940,
+    610,
+    1400,
+    690
+   ]
+  }
+ ],
  "cards": [],
  "sfx": {
   "stem": "build/v9_fx_stem.wav",
