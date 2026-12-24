@@ -10,11 +10,19 @@ ig = [(L["n_voice"] / 30, L["n"] / 30)]; ig = ",".join(f"{max(0, x - a.a):.2f}-{
 print(subprocess.run([sys.executable, f"{R}/tools/doc_kit/qa_gates.py", a.film] + (["--ignore", ig] if ig else []), capture_output=True, text=True).stdout.strip()[-3000:])
 P_ = [p for p in L["R"] if p["kind"] == "stylew" and not p["miss"] and p["f0"] < f1 and p["f1"] > f0]
 if P_ and not a.no_battle:
+    # the ONE exception: while a chapter card (edit.json "cards") is up, the cut's own dark (10, 6, 4) passes through the detector's (26, 20, 16); those frames, and only those, are left out
+    CW = [(ED.fr(ED.tm(c["from"])), ED.fr(ED.tm(c["until"]) + max(c.get("lift", .333), .25)) + 2, c["title"]) for c in L["E"].get("cards", [])]
     sel, sh, n = [], [], 0
     for p in P_:
-        x, y = max(p["f0"], f0), min(p["f1"], f1); sel.append(f"between(n,{x - f0},{y - f0 - 1})"); s = S.shots(p)
-        if s: sh += [[n + ED.fr(t + p["scene_start"]) - x, X, Y, f"{p['id']} musket"] for t, X, Y in s[2] if x <= ED.fr(t + p["scene_start"]) < y]
-        n += y - x
+        segs = [(max(p["f0"], f0), min(p["f1"], f1))]
+        for c0, c1, _ in CW: segs = [w for u, v in segs for w in ((u, min(v, c0)), (max(u, c1), v)) if w[1] > w[0]]
+        s = S.shots(p)
+        for x, y in segs:
+            sel.append(f"between(n,{x - f0},{y - f0 - 1})")
+            if s: sh += [[n + ED.fr(t + p["scene_start"]) - x, X, Y, f"{p['id']} musket, film frame {ED.fr(t + p['scene_start'])}"] for t, X, Y in s[2] if x <= ED.fr(t + p["scene_start"]) < y]
+            n += y - x
+    for c0, c1, t in CW:
+        if c0 < f1 and c1 > f0: print(f"left out of the dark-frame test: film frames {c0}..{c1 - 1} ({c0 / 30:.2f}-{(c1 - 1) / 30:.2f} s), the chapter card {t}")
     b, j = f"{S.K}/build/battle_only.mp4", f"{S.K}/build/battle_shots.json"; json.dump(sorted(sh), open(j, "w"))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.film, "-an", "-vf", f"select='{'+'.join(sel)}',setpts=N/30/TB,scale=1920:1080", "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", b], check=True)
     print(f"battle-only cut: {ED.probe(b)['n']} frames (want {n}), {len(sh)} logged shots"); r = subprocess.run([sys.executable, "research/look_lock_stylew/tools/check_look_lock.py", "--mp4", b, "--film", "--shots", j], capture_output=True, text=True, cwd=R); print("\n".join((r.stdout + r.stderr).strip().splitlines()[-8:]))

@@ -8,7 +8,7 @@ are laid over in film time; the tail pushes in 4 % on the last frame."""
 import argparse, glob, hashlib, json, os, subprocess, sys, time
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import edit_km as ED, furniture_km as FU, overlay_km as OV
+import edit_km as ED, furniture_km as FU, overlay_km as OV, cloudpass_km as CP
 K, FPS = ED.K, 30; VERSION = 6; CHUNK = 900
 a = argparse.ArgumentParser(); a.add_argument("--from", dest="a", type=float, default=0); a.add_argument("--to", dest="b", type=float); a.add_argument("--pilot", action="store_true")
 a.add_argument("--height", type=int, default=1080); a.add_argument("--final", action="store_true"); a.add_argument("--no-clips", action="store_true"); a.add_argument("--out"); a.add_argument("--dry", action="store_true"); a.add_argument("--edit"); a = a.parse_args()
@@ -99,7 +99,7 @@ def slip(ev, f):
         prev = [e for e in ev if e[0] < cur[0]]; return (prev[-1][1], f"out{f - cur[0]}") if prev and prev[-1][1] else None
     return (cur[1], "full") if cur and cur[1] else None
 def furn_state(p, f):
-    if p["kind"] not in ("stylew", "dive", "rise") and not (p["kind"] == "clip" and p.get("furniture")): return []
+    if p["kind"] not in ("stylew", "dive", "rise") and not (p["kind"] == "clip" and p.get("furniture")) and not passing(f): return []      # under a cloud pass the desk's own slip is covered: laid on again above the clouds
     out = []; s = slip(FN["dates"], f)
     if s: out.append(("date", s[0], s[1], 1.0))
     s = slip(FN["times"], f)
@@ -143,6 +143,9 @@ def cards(fm, f):
             sc = H / 1080; q = cv2.warpAffine(c["leak"], np.float32([[sc, 0, (-1920 + 57.6 * m["x"]) * sc], [0, sc, 0]]), (W, H), flags=cv2.INTER_AREA if sc < 1 else cv2.INTER_LINEAR) * m["leak"]; rgb = 255 - (255 - rgb) * (255 - q) / 255
         fm = rgb2yuv(rgb)
     return fm
+PASS = L["E"].get("passes", [])
+for v in PASS: v["cutf"] = ED.fr(ED.tm(v["cut"])); v["w"] = CP.window(v)
+passing = lambda f: next((v for v in PASS if v["w"][0] <= f < v["w"][1]), None)
 # ---------------------------------------------------------------- one film frame
 def furnish(fm, p, f):
     for kind, t, st, al in furn_state(p, f): fm = over(fm, layer(DIR[(kind, t)], st), al, f)
@@ -158,6 +161,8 @@ def raw(p, f, fresh=False):
     if p["miss"]: fm = text_card(p, f)
     elif fresh: s = Src(p["S"]); fm = s.get(ED.srcframe(p, f)); fm = tuple(x.copy() for x in fm); s.close()
     else: fm = src(p).get(ED.srcframe(p, f))
+    v = passing(f)
+    if v: fm = rgb2yuv(CP.over(v, f, yuv2rgb(fm)).astype(np.float32))
     return furnish(fm, p, f)
 def frame(p, f):
     fm = raw(p, f); i = f - p["f0"]
@@ -175,7 +180,7 @@ def key(p, f0, f1):
     ev = [furn_state(p, f) for f in range(f0, f1)]; dep = f0 - p["f0"] < p["dissolve"] or p["kind"] == "tail"; ca = [[c["d"], c["f0"]] for c in L["E"].get("cards", []) if c["f0"] < f1 and c["f0"] + c["n"] > f0]
     if dep: ev += [furn_state(pr, pr["f1"] - 1)] + [furn_state(pr, f) for f in range(p["f0"], p["f0"] + p["dissolve"])]
     ov = [[v['id'], v['f0'], v['sig']] for v in OVL if v['f0'] < f1 and v['f1'] > f0]
-    return hashlib.md5(json.dumps([VERSION, H, ENC, f0, f1, q(p), q(pr) if dep else 0, ev, ca, sorted(DIR.values()) if any(ev) else 0] + ([ov] if ov else []), sort_keys=True, default=str).encode()).hexdigest()[:16]
+    return hashlib.md5(json.dumps([VERSION, H, ENC, f0, f1, q(p), q(pr) if dep else 0, ev, ca, sorted(DIR.values()) if any(ev) else 0] + ([ov] if ov else []) + [[CP.VER, v["dir"], v["cutf"]] for v in PASS if v["w"][0] < f1 and v["w"][1] > f0], sort_keys=True, default=str).encode()).hexdigest()[:16]
 def count(f): return int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f], capture_output=True, text=True).stdout.strip().split(",")[0] or 0)
 def main():
     for v in ED.overlays(L["E"]):

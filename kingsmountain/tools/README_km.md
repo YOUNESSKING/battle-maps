@@ -25,6 +25,9 @@ Times: film seconds, or `"q-1"` (paragraph start), `"h-5.end"`, with ` +s` / ` -
   - `whoosh` = film second of the locked zoom sound (dives and rises only).
 - `clips`: optional 3D clips laid over the pieces, used as soon as the file exists (nothing is re-timed): `at` (seconds, a paragraph id, or `"end"` = last narrated frame), `in`, `dur`, `src`, `dissolve`, `dissolve_out`,
   `furniture` (date slip laid over the clip), `sounds` (keep the taps / cards of the scene under it). 1920x1080, 30 fps, video only. File missing = the piece under it shows.
+- `passes`: cloud passes (`tools/cloudpass_km.py`): `{"id", "dir": "down" | "up", "cut"}`: real cloud of our own dive page, lifted off its ground, laid over the film's pictures around the
+  base's hard cut at `cut` (give the piece that starts there `"dissolve": 0`). `down` = dive (the clouds part over the battle), `up` = rise (they open over the next desk picture or clip).
+  The page's blank white core is never shown; the date slip is laid above the clouds. Window: cut -10..+8 frames (up), 0..+14 (down).
 - `src` entries with `"fallback": true` (drawn desk) are used only when the plate render is missing; edit_km.py lists every one used, and every scene rebuilt after its render (STALE).
 - `cards`: full-frame chapter cards over a battle (`from` = the dark begins, `kicker_at`, `title_at`, `until`, `lift`).
 - `furniture_patch`: per scene, fields that replace those of `build/furniture.json` (collisions seen on the assembled picture).
