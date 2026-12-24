@@ -14,7 +14,7 @@
 set -e
 cd "$(dirname "$0")"
 mkdir -p src clips
-UA="battle-maps-research/1.0 (contact: younessfakiri123@gmail.com)"
+UA="Mozilla/5.0 (compatible; research-fetch/1.0)"
 
 dl() {
   # dl IDENTIFIER REMOTE_FILENAME LOCAL_FILENAME
