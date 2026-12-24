@@ -154,6 +154,13 @@ LASTF = {}
 def last_of(p):                                                                        # the held last frame of a piece, furnished, before any card
     if p["i"] not in LASTF: LASTF.clear(); LASTF[p["i"]] = raw(p, p["f1"] - 1, True)
     return LASTF[p["i"]]
+def patch(fm, f):
+    """edit.json "patches": a small stray thing painted out of a few frames of a render (from its surroundings), until the scene itself is rendered again"""
+    for q in L["E"].get("patches", []):
+        if q["frames"][0] <= f <= q["frames"][1]:
+            x0, y0, x1, y1 = (int(v * H / 1080) // 2 * 2 for v in q["rect"]); m = 24 * H // 1080 * 2; X0, Y0 = max(0, x0 - m), max(0, y0 - m); rgb = np.clip(np.rint(yuv2rgb(fm)), 0, 255).astype(np.uint8); c = rgb[Y0:y1 + m, X0:x1 + m].copy(); k = np.zeros(c.shape[:2], np.uint8); k[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0] = 255
+            o = cv2.inpaint(c, k, 5, cv2.INPAINT_TELEA); w = cv2.GaussianBlur(cv2.dilate(k, np.ones((5, 5), np.uint8)), (0, 0), 2)[..., None] / 255.; rgb[Y0:y1 + m, X0:x1 + m] = np.rint(c * (1 - w) + o * w); g = rgb2yuv(rgb.astype(np.float32)); y, uv = fm[0].copy(), fm[1].copy(); a, b, d, e = Y0, min(H, y1 + m), X0, min(W, x1 + m); y[a:b, d:e] = g[0][a:b, d:e]; uv[a // 2:b // 2, d // 2:e // 2] = g[1][a // 2:b // 2, d // 2:e // 2]; fm = (y, uv)
+    return fm
 def raw(p, f, fresh=False, passes=True):
     if p["kind"] == "tail":
         b = last_of(R[p["i"] - 1]); u = (f - p["f0"] + 1) / (p["f1"] - p["f0"]); z = 1 + p["zoom"] * u; g = lambda im, w, h: cv2.warpAffine(im, np.float32([[z, 0, (1 - z) * (w - 1) / 2], [0, z, (1 - z) * (h - 1) / 2]]), (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
@@ -161,6 +168,7 @@ def raw(p, f, fresh=False, passes=True):
     if p["miss"]: fm = text_card(p, f)
     elif fresh: s = Src(p["S"]); fm = s.get(ED.srcframe(p, f)); fm = tuple(x.copy() for x in fm); s.close()
     else: fm = src(p).get(ED.srcframe(p, f))
+    fm = patch(fm, f)
     v = passing(f) if passes else None
     if v: fm = rgb2yuv(CP.over(v, f, yuv2rgb(fm)).astype(np.float32))
     return furnish(fm, p, f)
@@ -200,7 +208,7 @@ def key(p, f0, f1):
     ev = [furn_state(p, f) for f in range(f0, f1)]; dep = f0 - p["f0"] < p["dissolve"] or p["kind"] == "tail"; ca = [[c["d"], c["f0"]] for c in L["E"].get("cards", []) if c["f0"] < f1 and c["f0"] + c["n"] > f0]
     if dep: ev += [furn_state(pr, pr["f1"] - 1)] + [furn_state(pr, f) for f in range(p["f0"], p["f0"] + p["dissolve"])]
     ov = [[v['id'], v['f0'], v['sig']] for v in OVL if v['f0'] < f1 and v['f1'] > f0]
-    return hashlib.md5(json.dumps([VERSION, H, ENC, f0, f1, q(p), q(pr) if dep else 0, ev, ca, sorted(DIR.values()) if any(ev) else 0] + ([ov] if ov else []) + [[CP.VER, v["dir"], v["cutf"], v.get("slow", 1)] for v in PASS if v["w"][0] < f1 and v["w"][1] > f0] + [["swing3", c, n_, c in STAND] for c, n_ in SW.items() if c - n_ // 2 < f1 and c + n_ // 2 > f0], sort_keys=True, default=str).encode()).hexdigest()[:16]
+    return hashlib.md5(json.dumps([VERSION, H, ENC, f0, f1, q(p), q(pr) if dep else 0, ev, ca, sorted(DIR.values()) if any(ev) else 0] + ([ov] if ov else []) + [[CP.VER, v["dir"], v["cutf"], v.get("slow", 1)] for v in PASS if v["w"][0] < f1 and v["w"][1] > f0] + [["patch", q["frames"], q["rect"]] for q in L["E"].get("patches", []) if q["frames"][0] < f1 and q["frames"][1] >= f0] + [["swing3", c, n_, c in STAND] for c, n_ in SW.items() if c - n_ // 2 < f1 and c + n_ // 2 > f0], sort_keys=True, default=str).encode()).hexdigest()[:16]
 def count(f): return int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f], capture_output=True, text=True).stdout.strip().split(",")[0] or 0)
 def main():
     for v in ED.overlays(L["E"]):
