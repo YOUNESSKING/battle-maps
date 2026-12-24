@@ -1,7 +1,7 @@
 /* q4 = chapter 3, second half: q-4..q-6 on kmwide. Starts close on the ridge (the assembly dissolves the cloud rise into it), ends on the CHAPTER FOUR card. */
 const P=(k,s,n)=>D.P("DESK: "+k,s,n), W=P, KM="kings_mountain", COL="James P. Collins, Autobiography of a Revolutionary Soldier (1859)";
 D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:1787,y:1040,s:2.3,tilt:10,rot:0}, breathe:false});
-for(const k of ["cowpens","cherokee_ford","alexanders_ford","gilbert_town","charlotte"]) D.place(k).nm.v0=0; for(const k of ["cherokee_ford","alexanders_ford"]) D.place(k).op.v0=0;   // no printed name is spoken in this scene
+for(const k of ["gilbert_town","charlotte"]) D.place(k).nm.v0=0;   // no printed name is spoken in this scene
 /* shared local helpers (as d0). lift: the box is drawn ABOVE the night, torch and rain layers, on the spot of its map box, so red stays red and navy stays navy */
 const SCR=document.querySelector("#scr"), lift=(u)=>{ const e=document.createElement("div"); e.className=u.b.className; e.style.cssText="margin:0;left:0;top:0;transform-origin:0 0"; SCR.insertBefore(e,SCR.firstChild); u.b.style.visibility="hidden";
   D.always(t=>{ const o=u.b.style.opacity; e.style.opacity=o; if(+o<=0) return; const b=u.b.getBoundingClientRect(); e.style.transform=`translate(${b.left.toFixed(2)}px,${b.top.toFixed(2)}px) scale(${(b.width/54).toFixed(4)},${(b.height/36).toFixed(4)})`; e.style.filter=`brightness(${(1-.12*D.nightT.at(t)).toFixed(3)})`; }); return u; };
@@ -19,7 +19,7 @@ D.pin(KM,"brass",{t:tHill,k:1.6,until:P("q-6","the army")-.35,id:"pin-ridge"});
   D.always(()=>{ e.style.opacity=f.c.style.opacity; if(+e.style.opacity<=0) return; const b=f.c.getBoundingClientRect(); e.style.transform=`translate(${b.left.toFixed(1)}px,${b.top.toFixed(1)}px)`; }); })();
 D.cam(3.9,3.0,{x:1900,y:960,s:.5,tilt:18,rot:-1},"sine.inOut"); D.drift(6.9,6.2,{push:.06});
 D.slip(tUz,tJa-.35,"DR UZAL JOHNSON",{sub:"Loyalist surgeon",right:110,top:150,size:58});
-const nb=[D.unit("red",[1870,1105],{t:tWk,id:"loyalist-wounded"}),D.unit("blue",[1710,1105],{t:tBo,id:"patriot-wounded"})].map(lift);
+const nb=[D.unit("red",[1812,1105],{t:tWk,id:"loyalist-wounded"}),D.unit("blue",[1672,1105],{t:tBo,id:"patriot-wounded"})].map(lift);
 D.slip(tJa,tDe-.45,"JAMES COLLINS",{sub:"Rifleman, sixteen years old",right:110,top:150,size:58});
 D.cam(tDe-1.5,1.7,{x:1790,y:1170,s:.6,tilt:14,rot:-.6},"sine.inOut"); D.drift(tDe+.3,5.6,{push:.05});
 CAP(D.doc(tDe-.15,t5-.3,{img:"doc_collins_p52.jpg",crop:[380,3240],scrollTo:[{t:P("q-4","the wounded were")-.15,x:190,dur:0.4}],pageW:2319,pageH:3880,xh:38,pitch:98,lines:4,textR:2215,cap:COL,
@@ -28,7 +28,7 @@ CAP(D.doc(tDe-.15,t5-.3,{img:"doc_collins_p52.jpg",crop:[380,3240],scrollTo:[{t:
 /* ---- q-5 Sunday morning ---- */
 const tSu=W("q-5","Sunday"), tWi=P("q-5","the wives"), tGr=P("q-5","in great"), tHu=P("q-5","Their husbands"), tHe=P("q-5","dead in"), tNe=P("q-5","These were"), tLo=W("q-5","logs"), tBk=W("q-5","bark"), tSt=W("q-5","stones"), tWo=P("q-5","the wolves"), tTh=P("q-5","that it"), tFo=P("q-5","for anyone"), tFe=P("q-5","Ferguson was"), tBu=W("q-5","buried"), tRaw=P("q-5","raw beef"), t6=P("q-6","By ten");
 D.night(t5-.3,false,2.4); D.date(tSu,"SUNDAY 8 OCTOBER 1780");
-D.cam(t5-.2,2.6,{x:1770,y:1160,s:.5,tilt:18,rot:-1},"sine.inOut"); D.drift(t5+2.5,9.6,{push:.06});
+D.cam(t5-.2,2.6,{x:1950,y:1150,s:.56,tilt:18,rot:-1},"sine.inOut"); D.drift(t5+2.5,9.6,{push:.06});
 CAP(D.doc(tWi-.2,tNe-.2,{img:"doc_collins_p53.jpg",crop:[270,2595],scrollTo:[{t:tGr-.1,x:40,dur:0.35},{t:tHu-.45,x:270,dur:0.4},{t:tHe-.15,x:40,dur:0.4}],pageW:2382,pageH:3960,xh:38,pitch:101,lines:4,textR:2110,cap:COL,
   marks:[{rect:[491,2672,1586,82],t:tWi,dur:2.4,id:"mark-wives-and-children"},{rect:[87,2775,560,80],t:tGr,dur:.8,id:"mark-great-numbers"},{rect:[715,2773,1365,84],t:tHu,dur:1.6,id:"mark-husbands"},{rect:[88,2874,1705,86],t:tHe,dur:2.5,id:"mark-wounded-or-dying"}]}));
 D.line(W("q-5","neighbours"),tLo-.3,"NEIGHBOURS",{top:800,size:72,spacing:16});
@@ -38,19 +38,20 @@ D.cam(tWo-1.5,1.6,{x:1790,y:1180,s:.66,tilt:14,rot:-.5},"sine.inOut");
 CAP(D.doc(tWo-.15,tFe-.25,{img:"doc_collins_p54.jpg",crop:[390,345],scrollTo:[{t:tFo-.2,x:200,dur:0.4}],pageW:2319,pageH:3880,xh:38,pitch:98,lines:4,textR:2215,cap:COL,
   marks:[{rect:[759,416,962,82],t:tWo,dur:1.4,id:"mark-wolves"},{rect:[1745,412,470,84],t:tTh,dur:.9,id:"mark-dangerous"},{rect:[250,520,1145,90],t:tFo,dur:1.8,id:"mark-out-at-night"}]}));
 D.hide(nb,tFe-.6,.5);
-D.cam(tFe-.5,2.2,{x:1830,y:1040,s:1.5,tilt:10,rot:0},"sine.inOut"); D.drift(tFe+1.7,2.8,{push:.05});
+D.cam(tFe-.5,2.2,{x:1745,y:1040,s:1.5,tilt:10,rot:0},"sine.inOut"); D.drift(tFe+1.7,2.8,{push:.05});
 D.pin([1808,1052],"red",{t:tBu,k:1.3,until:t6-.2,id:"pin-grave"});                     // about where the cairn is: set off from the ridge pin so that both read
-D.tag([1808,1052],"FERGUSON’S GRAVE",{t:tBu+1/30,dx:48,dy:-20,size:58,rot:-1,until:t6-.2,id:"fergusons-grave"});
+D.tag([1808,1052],"FERGUSON’S GRAVE",{t:tBu+1/30,dx:-700,dy:24,size:58,rot:-1,until:t6-.2,id:"fergusons-grave"});
 D.slip(tRaw,t6-.3,"A RAW BEEF HIDE",{right:110,bottom:150,size:54});
 
 /* ---- q-6 the army moves ---- */
 const tAr=P("q-6","the army"), tMv=W("q-6","moving"), tTa=P("q-6","Tarleton's"), tTk=P("q-6","And they"), tSx=P("q-6","six hundred"), tNo=P("q-6","Nobody had"), wEnd=P("q-6","next")+.45;
-const RT=[[1787,1040],[1640,985],[1480,930],[1330,850],[1210,745],[1090,660],[1030,622],[1075,572],[1112,540]];
+/* the printed road from the ridge toward Gilbert Town (the points of d0), off it below the town, then across country to Biggerstaff's: no road is printed there */
+const RT=[[1787,1040],[1868,985],[1884,905],[1750,842],[1620,806],[1400,804],[1230,787],[1100,778],[1010,762],[985,700],[1040,610],[1112,545]];
 D.time(W("q-6","ten"),"TEN O’CLOCK"); D.cam(t6-.3,2.2,{x:1640,y:900,s:.56,tilt:17,rot:-.8},"sine.inOut");
 D.thread(RT,tMv-.1,8,{ease:"none"});
 /* the column: the boxes stand on the ridge and leave it one by one; each keeps its screen distance behind the one ahead (same helper and numbers in q4 and r1) */
-const RP=D.path(RT), LEAD=D.track(0), FORM=[[1675,1008],[1787,1008],[1675,1074],[1787,1074],[1899,1008],[1899,1074]].map(D.px), c01=v=>Math.max(0,Math.min(1,v));
-const onRoad=(u,i)=>{ u.pos=t=>{ const s=LEAD.at(t)-i*106/D.camAt(t).s, k=c01(s/220), w=k*k*(3-2*k), q=RP.at(Math.max(0,s)), f=FORM[i]; return [f[0]+(q[0]-f[0])*w,f[1]+(q[1]-f[1])*w]; }; return u; };
+const RP=D.path(RT), LEAD=D.track(0), FORM=[[1834,1008],[1722,1008],[1834,1074],[1722,1074],[1610,1008],[1610,1074]].map(D.px), c01=v=>Math.max(0,Math.min(1,v));
+const onRoad=(u,i)=>{ u.pos=t=>{ const s=LEAD.at(t)-i*116/D.camAt(t).s, k=c01(s/220), w=k*k*(3-2*k), q=RP.at(Math.max(0,s)), f=FORM[i]; return [f[0]+(q[0]-f[0])*w,f[1]+(q[1]-f[1])*w]; }; return u; };
 const col=["b","r","r","r","r","b"].map((s,i)=>onRoad(lift(D.unit(s,KM,{t:tAr+.07*i,id:i?null:"column-forms"})),i));
 LEAD.to(tMv-.1,wEnd-tMv,.31*RP.L,"sine.inOut").to(wEnd,D.DUR-wEnd,.33*RP.L,"none");
 D.slip(tTa,tTk-.2,"TARLETON?",{sub:"A rumour in the camp",right:110,top:150,size:58,ox:true}); D.time(tTk-.1,null);

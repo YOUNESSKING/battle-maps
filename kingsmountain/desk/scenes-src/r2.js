@@ -2,7 +2,7 @@
 const P=(k,s,n)=>D.P("DESK: "+k,s,n), W=P, BIG="biggerstaffs", S=1.1, at=(x,y)=>[1140+x/(2*S),509+y/(2*S)];
 const C0={x:1140+300/(2*S),y:509+215/(2*S),s:1.16,tilt:6,rot:0};
 D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:C0, breathe:false});
-for(const k of ["cowpens","cherokee_ford","alexanders_ford","gilbert_town","charlotte"]) D.place(k).nm.v0=0; for(const k of ["cherokee_ford","alexanders_ford"]) D.place(k).op.v0=0;
+for(const k of ["gilbert_town","charlotte"]) D.place(k).nm.v0=0;
 /* shared local helpers (as d0). lift: the box is drawn ABOVE the night, torch and rain layers, on the spot of its map box, so red stays red and navy stays navy */
 const SCR=document.querySelector("#scr"), lift=(u)=>{ const e=document.createElement("div"); e.className=u.b.className; e.style.cssText="margin:0;left:0;top:0;transform-origin:0 0"; SCR.insertBefore(e,SCR.firstChild); u.b.style.visibility="hidden";
   D.always(t=>{ const o=u.b.style.opacity; e.style.opacity=o; if(+o<=0) return; const b=u.b.getBoundingClientRect(); e.style.transform=`translate(${b.left.toFixed(2)}px,${b.top.toFixed(2)}px) scale(${(b.width/54).toFixed(4)},${(b.height/36).toFixed(4)})`; e.style.filter=`brightness(${(1-.12*D.nightT.at(t)).toFixed(3)})`; }); return u; };
@@ -10,7 +10,8 @@ const CAP=(d)=>{ const c=d.el.querySelector(".cap"); c.style.fontSize="50px"; c.
 const SHORT="Draper, King’s Mountain and Its Heroes (1881)";
 
 D.night(-9,true,1); D.date(0,"SATURDAY 14 OCTOBER 1780");
-const RT=[[1787,1040],[1640,985],[1480,930],[1330,850],[1210,745],[1090,660],[1030,622],[1075,572],[1112,540]]; const th=D.thread(RT,-20,1); th.op.v0=.3;
+/* the printed road from the ridge toward Gilbert Town (the points of d0), off it below the town, then across country to Biggerstaff's: no road is printed there */
+const RT=[[1787,1040],[1868,985],[1884,905],[1750,842],[1620,806],[1400,804],[1230,787],[1100,778],[1010,762],[985,700],[1040,610],[1112,545]]; const th=D.thread(RT,-20,1); th.op.v0=.3;
 const pin=D.pin(BIG,"red",{k:1.3});
 const F0=[["b",-225,100],["r",-110,100],["r",0,100],["r",110,100],["b",225,100],["b",-170,178],["b",-57,178],["b",57,178],["b",170,178]], fu=F0.map(([s,x,y])=>lift(D.unit(s,at(x,y))));
 

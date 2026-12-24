@@ -1,7 +1,7 @@
 /* r1 = chapter 4, first half: r-1..r-4 on kmwide. The column's head follows the march day by day (8-10 Oct toward the Broad, 11 Oct below Gilbert Town, 13 Oct Biggerstaff's). */
 const P=(k,s,n)=>D.P("DESK: "+k,s,n), W=P, BIG="biggerstaffs";
 D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:1330,y:770,s:.5,tilt:18,rot:-1}, breathe:false});
-for(const k of ["cowpens","cherokee_ford","alexanders_ford","gilbert_town","charlotte"]) D.place(k).nm.v0=0; for(const k of ["cherokee_ford","alexanders_ford"]) D.place(k).op.v0=0;
+for(const k of ["gilbert_town","charlotte"]) D.place(k).nm.v0=0;
 const GT=D.place("gilbert_town");                                                        // printed only in r-2, for the order "below Gilbert Town"
 /* shared local helpers (as d0). lift: the box is drawn ABOVE the night, torch and rain layers, on the spot of its map box, so red stays red and navy stays navy */
 const SCR=document.querySelector("#scr"), lift=(u)=>{ const e=document.createElement("div"); e.className=u.b.className; e.style.cssText="margin:0;left:0;top:0;transform-origin:0 0"; SCR.insertBefore(e,SCR.firstChild); u.b.style.visibility="hidden";
@@ -11,11 +11,12 @@ const SHORT="Draper, King’s Mountain and Its Heroes (1881)";
 
 D.darkT.v0=.86; D.darkT.to(0,.8,0,"sine.inOut");                                        // out of the chapter card
 D.date(0,"OCTOBER 1780");
-const RT=[[1787,1040],[1640,985],[1480,930],[1330,850],[1210,745],[1090,660],[1030,622],[1075,572],[1112,540]];
+/* the printed road from the ridge toward Gilbert Town (the points of d0), off it below the town, then across country to Biggerstaff's: no road is printed there */
+const RT=[[1787,1040],[1868,985],[1884,905],[1750,842],[1620,806],[1400,804],[1230,787],[1100,778],[1010,762],[985,700],[1040,610],[1112,545]];
 const th=D.thread(RT,-20,1);
 /* the column: the boxes stand on the ridge and leave it one by one; each keeps its screen distance behind the one ahead (same helper and numbers in q4 and r1) */
-const RP=D.path(RT), LEAD=D.track(0), FORM=[[1675,1008],[1787,1008],[1675,1074],[1787,1074],[1899,1008],[1899,1074]].map(D.px), c01=v=>Math.max(0,Math.min(1,v));
-const onRoad=(u,i)=>{ u.pos=t=>{ const s=LEAD.at(t)-i*106/D.camAt(t).s, k=c01(s/220), w=k*k*(3-2*k), q=RP.at(Math.max(0,s)), f=FORM[i]; return [f[0]+(q[0]-f[0])*w,f[1]+(q[1]-f[1])*w]; }; return u; };
+const RP=D.path(RT), LEAD=D.track(0), FORM=[[1834,1008],[1722,1008],[1834,1074],[1722,1074],[1610,1008],[1610,1074]].map(D.px), c01=v=>Math.max(0,Math.min(1,v));
+const onRoad=(u,i)=>{ u.pos=t=>{ const s=LEAD.at(t)-i*116/D.camAt(t).s, k=c01(s/220), w=k*k*(3-2*k), q=RP.at(Math.max(0,s)), f=FORM[i]; return [f[0]+(q[0]-f[0])*w,f[1]+(q[1]-f[1])*w]; }; return u; };
 const cu=["b","r","r","r","r","b"].map((s,i)=>onRoad(lift(D.unit(s,"kings_mountain")),i)); LEAD.v0=.33*RP.L;
 /* local helper: a unit goes over from one position function to another */
 const E=gsap.parseEase("sine.inOut"), blend=(u,to,t0,d)=>{ const a=u.pos, b=D.px(to); u.pos=t=>{ const k=E(Math.max(0,Math.min(1,(t-t0)/d))), p=a(t); return [p[0]+(b[0]-p[0])*k,p[1]+(b[1]-p[1])*k]; }; };
@@ -27,7 +28,7 @@ const br=lift(D.unit("red",[2430,1010],{t:tBr,id:"british-at-charlotte"})); D.ta
 LEAD.to(0,9.5,.48*RP.L,"none").to(tAc-.2,t2-tAc,.68*RP.L,"sine.inOut");
 D.cam(tPr-.2,2.6,{x:1520,y:900,s:.72,tilt:14,rot:-.5},"sine.inOut"); D.drift(tPr+2.4,1.9,{push:.03});
 D.slip(tTwo,tAc-.2,"TWO MUSKETS FOR THE STRONGEST",{right:110,top:150,size:48});
-D.cam(tFl-.9,1.6,{x:1430,y:1035,s:.72,tilt:14,rot:-.5},"sine.inOut");
+D.cam(tFl-.9,1.6,{x:1650,y:935,s:.72,tilt:14,rot:-.5},"sine.inOut");
 CAP(D.doc(tFl-.15,tAc-.15,{img:"doc_draper_p318.jpg",lines:3,crop:[760,2350],scrollTo:[{t:tLk-.15,x:251,dur:0.4}],xh:33,pitch:92,textR:2360,cap:SHORT,marks:[{rect:[1276,2411,1032,68],t:tFl,dur:1.3,id:"mark-flints"},{rect:[301,2504,203,67],t:tLk,dur:.4,id:"mark-locks"}]}));
 D.cam(tAc-.2,2.6,{x:1330,y:850,s:.68,tilt:15,rot:-.5},"sine.inOut"); D.drift(tAc+2.4,4.4,{push:.05,dx:-60});
 D.slip(tNb,tThen-.2,"NO FOOD FOR TWO DAYS",{sub:"By a Loyalist officer’s account",right:110,top:150,size:54});
@@ -45,10 +46,10 @@ D.cam(tCa-1.2,2.4,{x:1150,y:700,s:.8,tilt:13,rot:-.4},"sine.inOut"); D.drift(tCa
 GT.nm.to(tCa-.2,.4,1).to(tTh-.4,.3,0); D.banner([1290,690],{side:"blue",name:"Campbell",portrait:null,pennant:null,t:tCa,until:tTh+.2,k:1.25});
 D.date(tEl,"11 OCTOBER 1780");
 /* camp below Gilbert Town: the column closes up into a block (clear of the reading) and strings out again when it marches on */
-[[1030,668],[1099,668],[1168,668],null,[1099,708],[1168,708]].forEach((g,i)=>{ if(!g) return; const u=cu[i], a=u.pos, q=D.px(g); u.pos=t=>{ const k=E(c01((t-tCa-.1)/1.9))*(1-E(c01((t-t3+.5)/2))), p=a(t); return [p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k]; }; });
+[[1005,672],[1074,672],[1143,672],null,[1074,712],[1143,712]].forEach((g,i)=>{ if(!g) return; const u=cu[i], a=u.pos, q=D.px(g); u.pos=t=>{ const k=E(c01((t-tCa-.1)/1.9))*(1-E(c01((t-t3+.5)/2))), p=a(t); return [p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k]; }; });
 CAP(D.doc(tAs-.25,tTh-.15,{img:"doc_draper_p531.jpg",crop:[935,2066],scrollTo:[{t:tSl-.3,x:255,dur:0.45}],lines:3,textR:2360,cap:"General Order, camp below Gilbert Town, 11 October 1780 · Draper (1881)",marks:[{rect:[1313,2141,977,70],t:tRe,dur:1.9,id:"mark-restrain"},{rect:[305,2216,1190,74],t:tSl,dur:2.3,id:"mark-slaughtering"}]}));
 D.cam(tTh-.2,2.8,{x:1130,y:650,s:1.15,tilt:9,rot:0},"sine.inOut");
-D.ring([1112,688],tSe,{w:560,h:270,until:t3-.4,id:"ring-the-prisoners"});
+D.ring([1086,692],tSe,{w:560,h:270,until:t3-.4,id:"ring-the-prisoners"});
 
 /* ---- r-3 Biggerstaff's ---- */
 const t14=W("r-3","fourteenth"), tHa=W("r-3","halted"), tB=W("r-3","Biggerstaff's"), tRd=P("r-3","Red Chimneys"), tRp3=P("r-3","A report"), tE=P("r-3","eleven Patriots"), tOf=P("r-3","Officers from"), tAn=P("r-3","an answer"), tSm=P("r-3","Someone had"), tMg=P("r-3","two magistrates"), tJu=W("r-3","jury"), tEx=P("r-3","execute him"), tSv=P("r-3","Several of"), tMs=P("r-3","were magistrates"), tSo=P("r-3","So on"), tSa=W("r-3","Saturday"), tAy=P("r-3","the army"), tCt=W("r-3","court"), t4=P("r-4","The charges");

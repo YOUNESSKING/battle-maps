@@ -22,7 +22,7 @@ BLUES.forEach((id) => { const R = BS[id][2] < 0, L = R ? LR : LL, s0 = 168 - 42 
   const s1 = s0 + 190, t1 = T0 + 190 / VW; GOTO(id, L, s0, s1, T0, t1); GOTO(id, L, s1, s1 + 14, t1, 8.9);   // the left column waits its turn behind Shelby ...
   GOTO(id, L, s1 + 14, sE, 8.92, { wil: 10.9, lac: 11.3, cle: 11.8, chr: 14.2 }[id], [end]); });   // ... then walks round to the far side
 BANNERS3([W_.camp, W_.shelby, W_.sevier]);
-TAG("cle", "CLEVELAND", -122, -62, W_.cle, 17.0); TAG("wil", "WILLIAMS", -104, -62, W_.wil, 17.0); TAG("win", "WINSTON", 62, 66, W_.winston, 17.0);
+TAG("cle", "CLEVELAND", -122, -62, W_.cle, 17.0); TAG("wil", "WILLIAMS", -82, -62, W_.wil, 17.0); TAG("win", "WINSTON", 62, 66, W_.winston, 17.0);
 // "the ring closed": every box steps in, the line runs once round the ridge and meets on "closed"
 BLUES.forEach((id) => MV(id, ST(id, RING), W_.ring - 0.35, W_.closed + 0.05)); RINGLINE(ORDER.map((id) => ST(id, RING)), W_.ring - 0.75, W_.closed - W_.ring + 0.8, 19.7);
 ORDER.forEach((id, i) => PULSE(id, W_.surr - 0.55 + 0.06 * i));

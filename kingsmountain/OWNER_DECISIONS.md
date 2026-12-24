@@ -117,3 +117,12 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
     (c) The Cowpens has no printed road (no sourced trace); the riflemen's route is the film's own overlay. Roads follow the Mouzon 1775
     traces (about 10 km accuracy): nothing is bent to a marker; on kmwide the Gilbert Town road stops just short of the town where its
     trace ends. The east sheet prints five names, no roads and no borders. Every desk scene gets one adaptation pass (`DESK_2J_PASS.md`).
+22. **The real 3D desk under EVERY desk scene (owner 2026-12-24, relayed, on a still of our new sheet on the kit's desk: "i really like
+    the desk shot it look stining does have mutbla of those"; STYLE_LOCK 2i item 3):** plate mode. Rendered stills of the kit's desk with
+    our sheets as the print (`tools/first_light/kingsmountain/render_plate.sh`), several different views (the whole sheet from above,
+    half-way in, close and low over the map, the low corner view with pencils and notes), our moving pieces glued onto the print through
+    its corners, the camera's travel done inside the stills with matched switches between plates. The desk kit gets the mode so that the
+    16 scenes work without being rewritten; the drawn desk stays as the fallback. One moving 3D camera shot is planned (the opening's,
+    from the V9 block); the return from the battle and the film's last shot are laid out so that each could be swapped for a moving 3D
+    shot later without re-timing. Kit files, kit renders and clips stay outside the repo; still sheets are committed. A proof sheet of
+    the desk views goes to the orchestrator before the one big re-render, which still waits for the V9 lock files.

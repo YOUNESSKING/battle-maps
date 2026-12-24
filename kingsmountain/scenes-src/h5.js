@@ -58,6 +58,8 @@ const TAG = (id, text, dx, dy, t, until, size = 38) => { const d = document.crea
   d.style.cssText = `position:absolute;left:calc(50% + ${dx}px);top:calc(50% + ${dy}px);transform:translate(-50%,-50%);padding:11px 18px 7px;${PAPER};font:700 ${size}px/1.12 Cinzel,serif;letter-spacing:.06em;white-space:nowrap;text-align:center`;
   d.innerHTML = text; B.units[id].el.firstElementChild.appendChild(d); B.units[id].el.style.zIndex = 45; return LAND(d, t, until); };
 // a carved name on the ground, full on its word
+// the last smoke is out 13 frames before the scene ends (the join dissolves over 10 frames): the smoke canvases fade with the scene, the locked smoke itself is unchanged
+const SMOKE_OUT = () => { const o = { k: 1 }; tl.to(o, { k: 0, duration: 0.7, ease: "none", onUpdate: () => SCN.querySelectorAll(":scope > canvas").forEach((c) => { c.style.opacity = o.k; }) }, END - 1.15); };
 const CARVE = (text, p, t, until, o) => { const el = PLACE_LABEL(text, p, t, { ...o, hold: 99 }); tl.getTweensOf(el).forEach((tw) => tw.kill()); return LAND(el, t, until); };
 // a banner, full on the spoken name (the kit's 0.35 s fade replaced by 3 frames)
 const BNR = (key, name, nation, at, t, o = {}) => { const w = BANNER(key, name, nation, at, t, o); if (t > 0) { tl.getTweensOf(w).filter((tw) => Math.abs(tw.startTime() - t) < 0.01).forEach((tw) => tw.kill()); gsap.set(w, { y: 0 }); LAND(w, t); } return FLAGPOLE(w); };
@@ -74,7 +76,7 @@ const MV = (id, p, t0, t1, ease = "sine.inOut") => B.move(id, t0, t1 - t0, ...p,
 // disarmed: the box loses its colour (a warm grey over the red, inside the box so that it follows the 2h size); d 0 = already so
 const DISARM = (id, t, d = 0.45) => { const g = document.createElement("div"); g.style.cssText = "position:absolute;inset:0;background:#8d8279;opacity:0;z-index:2"; BLK(id).appendChild(g); if (t > 0) tl.to(g, { opacity: 0.7, duration: d }, t); else g.style.opacity = 0.7; return g; };
 // a white flag on a short pole straight above its OWN box, the cloth flying west (as s4: no flag may touch another box); o.left = planted at the box's left edge
-const WFLAG = (id, t, o = {}) => { const k = o.k || 1.1, d = document.createElement("div"); d.style.cssText = `position:absolute;left:calc(50% + ${o.left ? -48 : 5}px);top:calc(50% + ${o.left ? 4 : -24}px);width:0;height:0;z-index:60`;
+const WFLAG = (id, t, o = {}) => { const k = o.k || 1.1, d = document.createElement("div"); d.style.cssText = `position:absolute;left:calc(50% + ${o.left ? -37 : 5}px);top:calc(50% + -24px);width:0;height:0;z-index:60`;
   d.innerHTML = `<svg width="${52 * k}" height="${52 * k}" viewBox="0 0 52 52" style="position:absolute;left:${-46 * k}px;top:${-50 * k}px;overflow:visible;transform-origin:88% 100%"><path d="M46 50 L46 2" stroke="#2b2116" stroke-width="3.6" stroke-linecap="round"/><path d="M45 3 Q33 0 24 4 T3 5 L3 29 Q14 25 24 29 T45 28 Z" fill="#f8f4e8" stroke="#3a2e20" stroke-width="1.8"/></svg>`;
   B.units[id].el.firstElementChild.appendChild(d); B.units[id].el.style.zIndex = 46; const sv = d.firstElementChild;
   if (t > 0) { gsap.set(sv, { autoAlpha: 0 }); tl.fromTo(sv, { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "back.out(1.6)", immediateRender: false }, t - 0.1); }
@@ -91,7 +93,7 @@ const R4 = { r0: [0.78, 0], r2: [0.78, -20], r3: [0.78, 20], r5: [0.885, 10], r6
 const BS = { cam: [0.04, -0.45, -0.85], sev: [0.36, 0, -1], mcd: [0.67, 0, -1], win: [0.98, 0.3, -0.95], she: [0.04, -0.45, 0.85], wil: [0.32, 0, 1], lac: [0.6, 0, 1], cle: [0.88, 0, 1], chr: [1.07, 1, 0] };
 const BLUES = Object.keys(BS), ST = (id, d) => { const [u, ku, kd] = BS[id]; return RP(u + ku * d / LEN_AB, kd * d); };
 const RING = 66;
-const B3 = { cam: [0.24, -32], she: [0.24, 32], sev: [0.47, -40], wil: [0.44, 40], mcd: [0.7, -44], lac: [0.66, 44], win: [0.95, -44], cle: [0.9, 44], chr: [1.27, 0] };   // the tighter ring, end of h-3
+const B3 = { cam: [0.24, -32], she: [0.26, 36], sev: [0.47, -40], wil: [0.44, 40], mcd: [0.7, -44], lac: [0.66, 44], win: [0.95, -44], cle: [0.9, 44], chr: [1.27, 0] };   // the tighter ring, end of h-3
 // the ring round the camp (h-4 on): angle from the ridge axis (towards the NW), k = size
 const CC = 0.94, ANG = { cam: 208, sev: 240, mcd: 274, win: 316, chr: 10, cle: 108, lac: 134, wil: 158, she: 183 };
 const EL = (id, k = 1) => { const a = ANG[id] * Math.PI / 180; return RP(CC + 84 * k * Math.cos(a) / LEN_AB, 62 * k * Math.sin(a)); };
@@ -99,7 +101,7 @@ const PUT = (ids, side, P, o = {}) => ids.forEach((id) => UNIT(id, side, P(id), 
 const RINGLINE = (pts, t, dur, until) => LINE_LAYERS([...pts, pts[0]], [{ col: "#f6eeda", w: 12, op: 0.6 }, { col: "#2c57b7", w: 7, op: 0.95 }], t, { dur, until });
 const ORDER = ["cam", "sev", "mcd", "win", "chr", "cle", "lac", "wil", "she"];   // once round the ridge
 const ARMIES = [{ name: "Patriot militia", sub: "about 900 riflemen", color: "#2c57b7" }, { name: "Loyalist militia", sub: "about 1,000 on the ridge", color: "#bc2528" }];
-const BSIDE = { cam: [-225, 188], she: [-175, 0], sev: [165, 300] };   // banner stakes off the action (screen px)
+const BSIDE = { cam: [-246, 200], she: [-200, 0], sev: [165, 300] };   // banner stakes off the action (screen px)
 const BANNERS3 = (t) => ({ cam: BNR("campbell", "Campbell", "us", "cam", t[0], { photo: "assets/media/campbell_noface.png", side: BSIDE.cam }),
   she: BNR("shelby", "Shelby", "us", "she", t[1], { side: BSIDE.she }), sev: BNR("sevier", "Sevier", "us", "sev", t[2], { side: BSIDE.sev }) });
 // H5 (h-5). The count, as a paper card in the desk kit's slip look (pilot critics: one furniture family); the red boxes lose their colour (disarmed), the blue close round them.
@@ -111,9 +113,9 @@ const C0 = [1543, 770], KEYS = [[0, 1544, 736, 4.0], [1.3, 1664, 756, 3.5, "sine
 CAM_KEYS = KEYS; BW.dateNow("7 OCTOBER 1780");
 const RL = Object.keys(R4).filter((i) => i !== "fg");
 PUT(RL, "british", (i) => RP(...R4[i])); PUT(BLUES, "allies", (i) => EL(i, 1.1));
-const DB = BNR("depeyster", "De Peyster", "gb", "pv", 0, { side: "up" }); tl.to(DB, { autoAlpha: 0, duration: 0.4 }, 0.1); WFLAG("pv", 0, { left: 1, k: 1.25 });
+const DB = BNR("depeyster", "De Peyster", "gb", "pv", 0, { side: "up" }); tl.to(DB, { autoAlpha: 0, duration: 0.1 }, 0.01); WFLAG("pv", 0, { left: 1, k: 1.25 });
 CARD("THE COUNT", "KINGS MOUNTAIN &middot; 7 OCTOBER 1780", 0.12, [[`${ICON("#bc2528", 1)}LOYALISTS`, 72, W_.loy, 46], ["ABOUT 160 KILLED", 66, W_.dead], ["ABOUT 160 BADLY WOUNDED", 66, W_.wounded], ["MORE THAN 600 PRISONERS", 66, W_.more],
-  [`${ICON("#2c57b7", 1)}PATRIOTS`, 78, W_.other, 46], ["28 KILLED", 66, W_.d28], ["62 WOUNDED", 66, W_.w62]], "right:56px;top:70px", 17.6);
+  [`${ICON("#2c57b7", 1)}PATRIOTS`, 72, W_.other, 46], ["28 KILLED", 66, W_.d28], ["62 WOUNDED", 66, W_.w62]], "right:56px;top:70px", 17.6);
 // the arms are laid down: box after box loses its colour, the ring closes to a guard
 RL.forEach((id, i) => { DISARM(id, W_.more + 0.12 * i); });
 BLUES.forEach((id, i) => { MV(id, EL(id, 1.16), 1.2 + 0.05 * i, 2.6); MV(id, EL(id, 1), W_.more + 0.05 * i, W_.pris + 0.7); });

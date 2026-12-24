@@ -3,7 +3,7 @@ const P=(k,s,n)=>D.P(k,s,n), W=P, KM="kings_mountain", BIG="biggerstaffs";
 D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:1440,y:780,s:.243,tilt:27,rot:-2.5}, breathe:false});
 const ABOUT='<span style="display:block;font-size:58px;letter-spacing:10px;line-height:1.1">ABOUT</span>';
 /* NAMES (owner + critic A): only Gilbert Town and Charlotte are ever printed, on a fixed list per shot; a name a slip would cross stays off for the whole shot */
-for(const k of ["cowpens","cherokee_ford","alexanders_ford"]) D.place(k).nm.v0=0; for(const k of ["cherokee_ford","alexanders_ford"]) D.place(k).op.v0=0;
+for(const k of ["cowpens","cherokee_ford","alexanders_ford"]) D.place(k).nm.v0=0; 
 const GT=D.place("gilbert_town"), CH=D.place("charlotte"); GT.nm.v0=0; CH.nm.v0=0; const show=(p,t0,t1)=>p.nm.to(t0,.4,1).to(t1,.35,0);
 const CAP=(d)=>{ const c=d.el.querySelector(".cap"); c.style.fontSize="50px"; c.style.lineHeight="1.1"; return d; };   // the source line, readable on a phone
 
@@ -17,8 +17,8 @@ const out0=W("k-1","winning");
 D.big(P("k-1","In seventeen eighty"),out0-.2,"1780",{id:"year-1780",out:.4});
 D.big(P("k-1","in the Carolinas"),out0-.2,"THE CAROLINAS",{sub:true,top:690,out:.4});
 D.date(W("k-1","back"),"1780");
-D.line(W("k-1","American"),P("k-1","and the plan")+.1,"THE AMERICAN SOUTH",{top:800});
-D.line(W("k-1","Americans"),tOct-.3,"AMERICANS WHO WOULD FIGHT FOR THE KING",{ox:true,top:820,size:50});
+D.line(W("k-1","American"),P("k-1","and the plan")+.1,"THE AMERICAN SOUTH",{top:800,left:1200});
+D.line(W("k-1","Americans"),tOct-.3,"AMERICANS WHO WOULD FIGHT FOR THE KING",{ox:true,top:820,size:36,spacing:6,left:1250});
 const scat=[[1590,1195],[1525,690],[2175,1120],[2000,575],[1290,1175]].map((p,i)=>D.unit("red",p,{t:W("k-1","Americans")+.16*i+2/30,id:i?null:"loyalists-drop"}));
 D.date(tOct,"7 OCTOBER 1780");
 D.cam(tOct+.3,4.4,{x:1720,y:960,s:.62,tilt:17,rot:-.6},"sine.inOut");
@@ -50,18 +50,19 @@ CAP(D.doc(CLEAR,tMar-.2,{img:"doc_draper_p510.jpg",lines:4,crop:[310,1088],scrol
 const tTw=P("k-5","Two months later"), t6=P("k-6","One week after");
 D.num(tSix,t6-.35,{n:"600+",caption:"PRISONERS",from:0,to:600,ring:P("k-5","Hold on"),rot:-1.2,top:110,id:"600-prisoners"});
 /* the column goes past Gilbert Town and OFF the sheet's upper edge before the slip turns to December: by then they were far to the north-east */
-const B1={bez:[[1787,1040],[1527,980],[1251,781],[1140,509]]}, B2={bez:[[1140,509],[1300,300],[1640,230],[1900,-20]]}, B2X={bez:[[1900,-20],[1950,-68],[2000,-116],[2050,-164]]};
+/* 2j: the column keeps to the printed road from the ridge toward Gilbert Town, then turns off to Biggerstaff's (no road printed there) */
+const B1=[[1787,1040],[1868,985],[1884,905],[1750,842],[1620,806],[1400,804],[1230,787],[1165,690],[1140,535]], B2={bez:[[1140,535],[1200,330],[1640,230],[1900,-20]]}, B2X={bez:[[1900,-20],[1950,-68],[2000,-116],[2050,-164]]};
 const th1=D.thread(B1,tMar-.1,2.3), th2=D.thread(B2,tMar+1.9,1.9,{ease:"none"});
 D.cam(tMar-.6,2.2,{x:1690,y:640,s:.36,tilt:20,rot:-1},"sine.inOut"); D.drift(tMar+1.6,2.4,{push:.03});
 D.cam(tTw-.3,3.2,{x:1660,y:720,s:.33,tilt:23,rot:-1.5}); D.drift(tTw+2.9,3.4,{push:.03});
-show(CH,tMar+.6,tTw-.3); CH.op.to(tTw-.2,.4,0).to(t6+1.5,0,1);   // the ABOUT 130 slip would sit on Charlotte
+show(CH,tMar+.6,tTw-.3);
 const GAPC=100, NC=6, col=D.column(["b","r","r","r","r","b"],[B1,B2,B2X],{t:tMar-.1,stagger:.18,gap:GAPC}), edge=(col.P.ends[1])/col.P.L*.985;
 D.land("column-leaves",tMar,"the prisoner column starts off the ridge");
 const tail=(NC-1)*GAPC/.36, Smax=col.P.L*edge+tail, SC=D.track(0).to(tMar,tTw-.25-tMar,Smax,"sine.inOut"), S6=u=>SC.at(u);
 col.units.forEach((u,i)=>{ const s=t=>S6(t)-i*GAPC/D.camAt(t).s; u.pos=t=>col.P.at(s(t)); let q=tMar; while(q<tTw&&s(q)<col.P.L*edge) q+=1/30; u.op.to(q-.12,.25,0,"power1.in"); });
 D.date(tTw,"DECEMBER 1780");
 D.num(W("k-5","hundred",2),t6-.35,{n:ABOUT+"130",caption:"STILL PRISONERS",colour:"ox",size:180,right:150,top:492,rot:1.3,id:"130-left"});
-D.line(P("k-5","So where"),t6-.35,"WHERE DID THE REST GO?",{top:926,size:66,spacing:12,slam:true});
+D.line(P("k-5","So where"),t6-.35,"WHERE DID THE REST GO?",{top:926,left:1150,size:58,spacing:10,slam:true});
 
 /* ---- Biggerstaff's at night ---- */
 D.date(t6,"14 OCTOBER 1780");
@@ -86,7 +87,7 @@ D.cam(t7-.45,2.0,{x:1790,y:830,s:.40,tilt:20,rot:-1}); D.drift(t7+1.6,4.2,{push:
 const tKm=W("k-7","Kings"), tWh=P("k-7","what happened next"), tBo=P("k-7","to both armies"), tPr=P("k-7","where those prisoners"), tMen=P("k-7","what became"), tHu=P("k-7","a hundred and fifty"), tPres=P("k-7","an American president"), tRi=P("k-7","this ridge"), tSt=W("k-7","stone"), tHo=P("k-7","Hold on"), tE=P("k-7","The story begins");
 show(CH,t7+1.0,tPr-.3);
 D.pin(KM,"brass",{t:tKm,k:1.6,until:tPr-.2,id:"pin-kings-mountain"});
-D.tag(KM,"KINGS MOUNTAIN",{t:tKm+2/30,dx:40,dy:-100,size:64,until:tPr-.2,rot:-1.5,id:"kings-mountain-b"});
+D.tag(KM,"KINGS MOUNTAIN",{t:tKm+2/30,dx:-880,dy:-30,size:60,until:tPr-.2,rot:-1.5,id:"kings-mountain-b"});
 D.line(tWh,tPr-.25,"WHAT HAPPENED NEXT",{top:250,size:64,spacing:12});
 D.line(tBo,tPr-.25,"TO BOTH ARMIES",{top:365,size:50,spacing:14});
 D.cam(tPr-.5,2.2,{x:1560,y:700,s:.36,tilt:22,rot:-1.4});
@@ -96,7 +97,7 @@ D.slip(P("k-7","prisoners"),tMen-.25,"THE PRISONERS",{size:60,right:130,bottom:1
 D.cam(tMen-.3,2.6,{x:1240,y:770,s:.37,tilt:21,rot:-1.6});
 const w1=D.unit("blue",[1500,900],{t:tMen+2/30,id:"winners-1"}), w2=D.unit("blue",[1620,960],{t:tMen+.2});
 D.move(w1,[[1040,690],[640,430],[330,300]],tMen+.5,5); D.move(w2,[[1180,800],[800,560],[480,400]],tMen+.5,5); D.hide([w1,w2],tHu+1.2,.8);
-D.slip(P("k-7","the men who beat"),tHu-.3,"THE MEN WHO BEAT THEM",{size:60,right:130,bottom:150});
+D.slip(P("k-7","the men who beat"),tHu-.3,"THE MEN WHO BEAT THEM",{size:50,right:130,bottom:150});
 D.big(tHu,tRi-.5,"1930",{id:"year-1930",out:.4,top:230}); D.date(P("k-7","fifty years later"),"1930");
 D.big(tPres,tRi-.5,"AN AMERICAN PRESIDENT",{sub:true,top:660,size:80,spacing:16,out:.4});
 D.to(KM,tHu-.2,3.6,.62,{dx:-260,dy:60,ease:"sine.inOut"}); D.drift(tHu+3.5,3.4,{push:.10});

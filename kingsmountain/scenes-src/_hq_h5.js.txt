@@ -7,9 +7,9 @@ const C0 = [1543, 770], KEYS = [[0, 1544, 736, 4.0], [1.3, 1664, 756, 3.5, "sine
 CAM_KEYS = KEYS; BW.dateNow("7 OCTOBER 1780");
 const RL = Object.keys(R4).filter((i) => i !== "fg");
 PUT(RL, "british", (i) => RP(...R4[i])); PUT(BLUES, "allies", (i) => EL(i, 1.1));
-const DB = BNR("depeyster", "De Peyster", "gb", "pv", 0, { side: "up" }); tl.to(DB, { autoAlpha: 0, duration: 0.4 }, 0.1); WFLAG("pv", 0, { left: 1, k: 1.25 });
+const DB = BNR("depeyster", "De Peyster", "gb", "pv", 0, { side: "up" }); tl.to(DB, { autoAlpha: 0, duration: 0.1 }, 0.01); WFLAG("pv", 0, { left: 1, k: 1.25 });
 CARD("THE COUNT", "KINGS MOUNTAIN &middot; 7 OCTOBER 1780", 0.12, [[`${ICON("#bc2528", 1)}LOYALISTS`, 72, W_.loy, 46], ["ABOUT 160 KILLED", 66, W_.dead], ["ABOUT 160 BADLY WOUNDED", 66, W_.wounded], ["MORE THAN 600 PRISONERS", 66, W_.more],
-  [`${ICON("#2c57b7", 1)}PATRIOTS`, 78, W_.other, 46], ["28 KILLED", 66, W_.d28], ["62 WOUNDED", 66, W_.w62]], "right:56px;top:70px", 17.6);
+  [`${ICON("#2c57b7", 1)}PATRIOTS`, 72, W_.other, 46], ["28 KILLED", 66, W_.d28], ["62 WOUNDED", 66, W_.w62]], "right:56px;top:70px", 17.6);
 // the arms are laid down: box after box loses its colour, the ring closes to a guard
 RL.forEach((id, i) => { DISARM(id, W_.more + 0.12 * i); });
 BLUES.forEach((id, i) => { MV(id, EL(id, 1.16), 1.2 + 0.05 * i, 2.6); MV(id, EL(id, 1), W_.more + 0.05 * i, W_.pris + 0.7); });

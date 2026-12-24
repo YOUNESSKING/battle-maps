@@ -135,10 +135,11 @@ def main(m, C, md, out):
         x, y = [round(2 * v) for v in C["_xy"][p["key"]]]; mk = p.get("sym") == "dot"; e = dict(key=p["key"], x=x, y=y, sym="pl_dot.png" if mk else "pl_none.png", w=70 if mk else 4, ar=1, side="at", ldx=0, ldy=0)
         if p.get("hidden"): e["hidden"] = 1          # the name exists but starts off (desk.js placeSprite): it comes only with D.place(key, {name: t})
         if p.get("name"):
-            size = p.get("size", 150); lb, w, pad = name(p["name"], size); lb.save(f"{out}/lb_{p['key']}.png"); x0, y0, x1, y1 = half.get(p["key"], [0, 0, 0, 0]); s = p.get("side", "r"); mid = pad + size * .70; g = gap + (30 if mk else 0)
+            size = p.get("size", 150); lb, w, pad = name(p["name"], size); bb = lb.getchannel("A").point(lambda v: 255 if v > 5 else 0).getbbox(); lb = lb.crop(bb); lb.save(f"{out}/lb_{p['key']}.png"); x0, y0, x1, y1 = half.get(p["key"], [0, 0, 0, 0]); s = p.get("side", "r"); mid = pad + size * .70; g = gap + (30 if mk else 0)
+            # the image is trimmed to ink + halo and the anchor moves with the cut (bb), so the name stays where it was
             # `lab` = where the name hangs, plate px from the place (fixed on the map: the edge of the painted town); the name itself keeps the view's size
             lab, ax, ay = dict(r=([x1, 0], pad - g, mid), l=([x0, 0], pad + w + g, mid), t=([(x0 + x1) / 2, y0], pad + w / 2, pad + size * 1.12), b=([(x0 + x1) / 2, y1], pad + w / 2, pad + size * .16), c=([0, 0], pad + w / 2, mid))[s]
-            e.update(label=f"lb_{p['key']}.png", lw=lb.width, lh=lb.height, ax=round(ax, 1), ay=round(ay, 1), ldx=p.get("ldx", 0), ldy=p.get("ldy", 0), lab=[round(v) for v in lab])
+            e.update(label=f"lb_{p['key']}.png", lw=lb.width, lh=lb.height, ax=round(ax - bb[0], 1), ay=round(ay - bb[1], 1), ldx=p.get("ldx", 0), ldy=p.get("ldy", 0), lab=[round(v) for v in lab])
         P.append(e)
     for f in C.get("keep", []): shutil.copy(f"{K}/sheets_old/{m}/{f}", f"{out}/{f}")          # a drawn symbol a scene asks for by file name
     json.dump({"map": m, "places": P, "xy": md}, open(f"{out}/places.json", "w"), indent=1); print("2j sheet", out, "|", [p["name"] for p in C["places"] if p.get("name")])

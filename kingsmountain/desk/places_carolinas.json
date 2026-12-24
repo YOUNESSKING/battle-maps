@@ -97,11 +97,11 @@
   {
    "key": "river_broad",
    "xy": [
-    1290,
-    1000
+    1183,
+    940
    ],
    "name": "Broad River",
-   "side": "c",
+   "side": "r",
    "size": 120,
    "was": "river",
    "src": "kit/data/river_lines.json broad_c"

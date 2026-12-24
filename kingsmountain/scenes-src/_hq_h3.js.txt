@@ -43,5 +43,5 @@ Object.entries(R3).forEach(([id, p], i) => MV(id, RP(...p), W_.time - 0.0 + 0.02
 Object.entries(B3).forEach(([id, p], i) => MV(id, RP(...p), W_.time + 0.2 + 0.02 * i, W_.tight));
 RINGLINE(ORDER.map((id) => RP(...B3[id])), 21.9, 1.2, 23.4);
 BW.gl({ mpu: 2, volley: BW.smoke("musket.day", { K: 1 / 2.75, wind: [38, -18], gone: END - 0.45 }) });
-camera(_camH(KEYS));
+SMOKE_OUT(); camera(_camH(KEYS));
 }
