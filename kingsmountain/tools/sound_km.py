@@ -30,7 +30,7 @@ def master(pre, out, tp=-1.5):
     """static gain to -14 LUFS + the 4x oversampled true-peak limiter (as geronimo/tools/tp_limit_ge.sh); two passes for the level"""
     I, _ = lufs(pre); g = -14.0 - I
     for _ in range(3):
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", pre, "-af", f"volume={g:.3f}dB,aresample=192000,alimiter=limit={db(tp - 1.0):.4f}:attack=1:release=80:level=false,aresample={SR}", "-c:a", "pcm_s16le", "-ar", str(SR), out], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", pre, "-af", f"volume={g:.3f}dB,aresample=192000,alimiter=limit={db(float(os.environ.get("TP_LIMIT", tp - 1.0))):.4f}:attack=1:release=80:level=false,aresample={SR}", "-c:a", "pcm_s16le", "-ar", str(SR), out], check=True)
         i, p = lufs(out)
         if abs(i + 14) <= .1: break
         g += -14 - i
