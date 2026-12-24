@@ -18,8 +18,12 @@ const curl=(p,X,Y)=>{ const u=clamp(X/SW,0,1)*(p.C-1), v=clamp(Y/SH,0,1)*(p.R-1)
 /* the crop of plate p for a camera state: the map point at the frame centre at the wanted scale, kept inside the picture */
 const crop=(p,c,win)=>{ if(p.cls==="corner"){ const u=win?clamp((c.t-win[0])/Math.max(1,win[1]-win[0]),0,1):0, z=1920/p.w*(1.02+.07*u); return {z,x:p.w/2-.012*p.w*u,y:p.h/2+.012*p.h*u,err:0,mag:z*(p.q||1)}; }
   const X=clamp(c.x,0,SW), Y=clamp(c.y,0,SH), q=ap(p.H,c.x,c.y), J=jac(p.H,X,Y), g=Math.hypot(J[0],J[2]), z0=c.s/g*(p.cls==="whole"?lerp(.9,1,clamp((c.s-.30)/.14,0,1)):1),   /* the home view shows a little more of the desk */ z=Math.max(z0,1920/p.w), hx=960/z, hy=540/z, x=clamp(q[0],hx,p.w-hx), y=clamp(q[1],hy,p.h-hy);
-  return {z,x,y,err:Math.hypot(q[0]-x,q[1]-y)*z,grow:z/z0,mag:z*(p.q||1)}; };
-const viewOf=(p,c,win)=>{ const k=crop(p,c,win); return mul([k.z,0,960-k.x*k.z,0,k.z,540-k.y*k.z,0,0,1],p.H); };
+  return {z,x,y,qx:q[0],qy:q[1],z0,err:Math.hypot(q[0]-x,q[1]-y)*z,grow:z/z0,mag:z*(p.q||1)}; };
+/* the same, with the push back into the picture eased over +-0.35 s, so that a move that runs into the picture's edge slows down instead of stopping dead */
+const TAPS=[...Array(15)].map((_,i)=>{ const a=(i-7)/20; return [a,Math.pow(Math.cos(a/.4*Math.PI/2),2)]; }), WSUM=TAPS.reduce((a,b)=>a+b[1],0);
+const crops=(p,c,win)=>{ const k=crop(p,c,win); if(p.cls==="corner") return k; let ox=0,oy=0,lz=0; for(const [a,w] of TAPS){ const q=crop(p,st(clamp(c.t+a,0,D.DUR)),win), g=w/WSUM; ox+=(q.x-q.qx)*q.z*g; oy+=(q.y-q.qy)*q.z*g; lz+=Math.log(q.z/q.z0)*g; } const z=k.z0*Math.exp(lz); return {z,x:k.qx+ox/z,y:k.qy+oy/z}; };
+const st=(t)=>{ const c={t}; for(const k of ["x","y","s"]) c[k]=CT[k].at(t); return c; };
+const viewOf=(p,c,win)=>{ const k=crops(p,c,win); return mul([k.z,0,960-k.x*k.z,0,k.z,540-k.y*k.z,0,0,1],p.H); };
 /* printed furniture of the sheet: the key plate (sheet px). It is fully in frame or not there: a plate printed without it is used when the frame would cut it */
 const KEY=DATA.KEY, box4=(V,b)=>{ const q=[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].map(p=>ap(V,p[0],p[1])); return [Math.min(...q.map(p=>p[0])),Math.min(...q.map(p=>p[1])),Math.max(...q.map(p=>p[0])),Math.max(...q.map(p=>p[1]))]; };
 const cut=(r)=>{ const inn=r[2]>2&&r[0]<1918&&r[3]>2&&r[1]<1078, all=r[0]>=6&&r[1]>=6&&r[2]<=1914&&r[3]<=1074; return inn&&!all; };
@@ -29,7 +33,7 @@ const RANGE={desk:[0,9],whole:[0,.46],half:[.46,.80],low:[.80,1.72],top:[1.72,9]
 const cost=(p,c,want)=>{ let v=0; const o=off(c)>90; if(p.cls==="desk"){ if(!o) return 90+(want&&want!==p.cls?60:0); } if(p.twinOf) return 500; /* the same view printed without the key: laid over by itself when the frame would cut the key */ if(want&&want!==p.cls&&want!==p.name) v+=60; if(p.cls==="corner") return v+(want===p.cls||want===p.name?0:o&&!L.some(q=>q.cls==="desk")?0:80); if(o&&p.cls!=="desk") v+=8;
   const r=RANGE[p.cls]; v+=3.2*(c.s<r[0]?Math.log2(r[0]/c.s):c.s>r[1]?Math.log2(c.s/r[1]):0); const k=crop(p,c); v+=Math.min(40,Math.pow(k.err/55,2))+Math.pow(Math.log2(k.grow)/.18,2)+(k.mag>MAXZ?6+20*Math.log2(k.mag/MAXZ):0); return v; };
 /* the schedule: the cheapest sequence of plates over the scene (a switch costs, much more while the camera rests) */
-const st=(t)=>{ const c={t}; for(const k of ["x","y","s"]) c[k]=CT[k].at(t); return c; }; const DT=.2, N=Math.max(2,Math.ceil(D.DUR/DT)+1), S=[], spd=[];
+const DT=.2, N=Math.max(2,Math.ceil(D.DUR/DT)+1), S=[], spd=[];
 for(let i=0;i<N;i++) S.push(st(Math.min(i*DT,D.DUR)));
 for(let i=0;i<N;i++){ const a=S[Math.max(0,i-1)], b=S[Math.min(N-1,i+1)]; spd.push((Math.hypot(b.x-a.x,b.y-a.y)*(a.s+b.s)/2+900*Math.abs(Math.log(b.s/a.s)))/(2*DT)); }
 for(const v of DATA.VIEWS||[]) VIEWS.push({t:v.t,name:v.name,until:v.until==null?1e9:v.until});
@@ -67,7 +71,7 @@ const state=(c)=>{ let w=null; for(const q of SWT) if(c.t>=q.a&&c.t<q.b) w=q; if
 const CUTS=[]; if(KEY&&L.some(p=>p.twin)) for(let i=0,n=Math.round(D.DUR*30);i<=n;i++){ const t=i/30; if(!cut(box4(state(st(t))[1],KEY))) continue; const l=CUTS[CUTS.length-1]; if(l&&t-l[1]<1.6) l[1]=t; else CUTS.push([t,t]); }
 if(CUTS.length&&CUTS[0][0]<1) CUTS[0][0]=0; const hideKey=(t)=>{ let k=0; for(const [a,b] of CUTS) k=Math.max(k,t<a?clamp(1-(a-1/30-t)/XF,0,1):t>b?clamp(1-(t-b-1/30)/XF,0,1):1); return k; };
 const frame=(t)=>{ const c={t,x:cam.x,y:cam.y,s:cam.s}; const [w,V0,r]=state(c); let show; V=V0;
-  if(!w){ mix=(X,Y)=>curl(r.p,X,Y); mix.id=r.p.name; show=[[r.p,1]]; }
+  if(!w){ mix=(X,Y)=>curl(r.p,X,Y); mix.id=r.p.name; show=[[r.p,1]]; if(base&&r.p!==base&&gap(r.p,V)>0) show.unshift([base,1]); }
   else { const f=clamp((t-w.m)/XF+.5,0,1);
     mix=(x,y)=>{ const p=curl(w.A.p,x,y), q=curl(w.B.p,x,y); return [lerp(p[0],q[0],f),lerp(p[1],q[1],f)]; }; mix.id=w.A.p.name+w.B.p.name+f.toFixed(3); show=f<=0?[[w.A.p,1]]:[[w.A.p,1],[w.B.p,f]]; if(base&&!show.some(q=>q[0]===base)) show.unshift([base,1]); }
   { const kh=hideKey(t); show=show.flatMap(q=>q[0].twin?(kh>=1?[[q[0].twin,q[1]]]:kh>0?[q,[q[0].twin,q[1]*kh]]:[q]):[q]); const seen=new Set(); show=show.filter(q=>seen.has(q[0])?false:seen.add(q[0])); }

@@ -1,6 +1,6 @@
 """Which stills of the 3D desk does the film need? Reads every built scene's camera track (desk/scenes_p/*/), tests imagined plates against each
 moment and picks the fewest plates that keep every frame sharp and inside a picture.
-usage: python3 desk/plates_plan.py [SCENE ...] [--write]     (default scenes: all desk scenes; --write puts the plates into desk/plates.json)
+usage: python3 desk/plates_plan.py [SCENE ...] [--write] | --scenes      (default scenes: all desk scenes; --write puts the plates into desk/plates.json)
 Classes by camera scale s: whole < .46, half .46-.80, low .80-1.72 (close and low), top > 1.72 (nearly straight down, before a dive), desk = the
 camera is off the sheet (the printed pages beside it); corner = the low view across the desk, only by D.view or desk/plate_views.json. Prints per sheet the plates, per scene the share of its time each class takes and what stays uncovered."""
 import glob, json, math, os, subprocess, sys
@@ -20,6 +20,16 @@ def fits(M, W, H, S):
     g = np.hypot((M[0, 0] - M[2, 0] * u) / w, (M[1, 0] - M[2, 0] * v) / w); z = s / g; m = 50 / z; hx, hy = 960 / z - m, 540 / z - m
     return (z <= 1.6) & (z >= 1920 / W * .97) & (u >= hx) & (u <= W - hx) & (v >= hy) & (v <= H - hy)
 JS = """const r=require('child_process').execSync('npm root -g').toString().trim();const {chromium}=require(r+'/playwright');(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']}),o={};for(const d of process.argv.slice(1)){const p=await b.newPage();await p.goto('file://'+d+'/index.html');o[d.split('/').pop()]=await p.evaluate(()=>{const R=[];for(let t=0;t<D.DUR;t+=.2){const c=D.camAt(t);R.push([c.x,c.y,c.s]);}return R;});await p.close();}console.log(JSON.stringify(o));await b.close();})();"""
+def scenes():
+    """--scenes: which plates each built scene really uses (from desk/scenes_p/*/land.json) -> desk/plates_plan.json; a scene then only waits for its own plates"""
+    out = {}
+    for s in ORDER:
+        f = f"{K}/scenes_p/{s}/land.json"
+        if not os.path.exists(f): continue
+        L = json.load(open(f)); sh = json.load(open(f"{K}/scenes_p/{s}/scene.json"))["sheet"]
+        if not L.get("plates"): print("no plates in", s, "(drawn desk): build it with plates first"); continue
+        out[s] = {"sheet": sh, "plates": sorted({f"{sh}/{r['plate']}" for r in L["plates"]} | {f"{sh}/whole", f"{sh}/whole_nokey"})}; print(f"{s:4s}", ", ".join(x.split("/")[1] for x in out[s]["plates"]))
+    json.dump({"_": "Written by plates_plan.py --scenes. build_desk.py --plates waits only for these plates.", "scenes": out}, open(f"{K}/plates_plan.json", "w"), indent=1)
 def main():
     dirs = [f"{K}/scenes_p/{s}" for s in SC if os.path.exists(f"{K}/scenes_p/{s}/index.html")]; T = json.loads(subprocess.run(["node", "-e", JS, *dirs], capture_output=True, text=True, check=True).stdout); by = {}
     for s, v in T.items(): by.setdefault(json.load(open(f"{K}/scenes_p/{s}/scene.json"))["sheet"], []).append((s, np.array(v)))
@@ -43,4 +53,4 @@ def main():
             for s in sorted(set(own[I[todo]])): left[(s, c)] = (own[I[todo]] == s).sum() / 5
     print(len(plan), "plates:", ", ".join(plan)); print("uncovered by its own class (a neighbour carries it):", {f"{s} {c}": round(v, 1) for (s, c), v in left.items()} or "nothing")
     if "--write" in A: J = json.load(open(f"{K}/plates.json")); first = lambda n: min([ORDER.index(x) for x in use.get(n, []) if x in ORDER] or [min(ORDER.index(x) for x, _ in by[n.split("/")[0]] if x in ORDER)]); J["plates"] = dict(sorted(plan.items(), key=lambda kv: (first(kv[0]), "corner" in kv[0], kv[0]))); json.dump(J, open(f"{K}/plates.json", "w"), indent=1); print("written to desk/plates.json")
-main()
+scenes() if "--scenes" in A else main()

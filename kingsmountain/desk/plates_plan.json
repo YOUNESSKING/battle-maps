@@ -1,0 +1,151 @@
+{
+ "_": "Written by plates_plan.py --scenes. build_desk.py --plates waits only for these plates.",
+ "scenes": {
+  "d0": {
+   "sheet": "kmwide",
+   "plates": [
+    "kmwide/half_a",
+    "kmwide/low_b",
+    "kmwide/low_c",
+    "kmwide/top_a",
+    "kmwide/whole",
+    "kmwide/whole_nokey"
+   ]
+  },
+  "f1": {
+   "sheet": "carolinas",
+   "plates": [
+    "carolinas/desk",
+    "carolinas/half_a",
+    "carolinas/half_c",
+    "carolinas/low_d",
+    "carolinas/whole",
+    "carolinas/whole_nokey"
+   ]
+  },
+  "f2": {
+   "sheet": "carolinas",
+   "plates": [
+    "carolinas/low_a",
+    "carolinas/low_b",
+    "carolinas/low_d",
+    "carolinas/top_a",
+    "carolinas/whole",
+    "carolinas/whole_nokey"
+   ]
+  },
+  "q4": {
+   "sheet": "kmwide",
+   "plates": [
+    "kmwide/half_a",
+    "kmwide/low_c",
+    "kmwide/top_a",
+    "kmwide/whole",
+    "kmwide/whole_nokey"
+   ]
+  },
+  "r1": {
+   "sheet": "kmwide",
+   "plates": [
+    "kmwide/half_a",
+    "kmwide/low_b",
+    "kmwide/whole",
+    "kmwide/whole_nokey"
+   ]
+  },
+  "r2": {
+   "sheet": "kmwide",
+   "plates": [
+    "kmwide/half_a",
+    "kmwide/low_b",
+    "kmwide/whole",
+    "kmwide/whole_nokey"
+   ]
+  },
+  "r3": {
+   "sheet": "carolinas",
+   "plates": [
+    "carolinas/half_a",
+    "carolinas/half_b",
+    "carolinas/low_b",
+    "carolinas/whole",
+    "carolinas/whole_nokey"
+   ]
+  },
+  "p1": {
+   "sheet": "carolinas",
+   "plates": [
+    "carolinas/low_a",
+    "carolinas/whole",
+    "carolinas/whole_nokey"
+   ]
+  },
+  "p2": {
+   "sheet": "carolinas",
+   "plates": [
+    "carolinas/half_a",
+    "carolinas/low_a",
+    "carolinas/low_c",
+    "carolinas/whole",
+    "carolinas/whole_nokey"
+   ]
+  },
+  "c1": {
+   "sheet": "carolinas",
+   "plates": [
+    "carolinas/desk",
+    "carolinas/half_c",
+    "carolinas/low_c",
+    "carolinas/whole",
+    "carolinas/whole_nokey"
+   ]
+  },
+  "c2": {
+   "sheet": "east",
+   "plates": [
+    "east/low_b",
+    "east/whole",
+    "east/whole_nokey"
+   ]
+  },
+  "m1": {
+   "sheet": "east",
+   "plates": [
+    "east/half_a",
+    "east/low_a",
+    "east/whole",
+    "east/whole_nokey"
+   ]
+  },
+  "m2": {
+   "sheet": "carolinas",
+   "plates": [
+    "carolinas/half_a",
+    "carolinas/half_b",
+    "carolinas/low_b",
+    "carolinas/top_a",
+    "carolinas/whole",
+    "carolinas/whole_nokey"
+   ]
+  },
+  "s8a": {
+   "sheet": "kmwide",
+   "plates": [
+    "kmwide/low_c",
+    "kmwide/top_a",
+    "kmwide/whole",
+    "kmwide/whole_nokey"
+   ]
+  },
+  "s8b": {
+   "sheet": "carolinas",
+   "plates": [
+    "carolinas/corner",
+    "carolinas/half_a",
+    "carolinas/low_b",
+    "carolinas/whole",
+    "carolinas/whole_nokey"
+   ]
+  }
+ }
+}

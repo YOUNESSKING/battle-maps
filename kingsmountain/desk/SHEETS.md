@@ -1,54 +1,43 @@
-# The three desk sheets: cameras and place keys
+# The three desk sheets (look 2j): place keys, printed names, desk views
 
-Proof: `../build/sheets/sheets_proof.jpg`. Coordinates = map px, ready for `D.cam(t,dur,{...})`. Sources and what each printed place was in 1780: `was` / `src` in `places_<map>.json`.
+Proof: `../build/sheets/sheets_2j_proof.jpg` (old beside new), `../build/sheets/desk_views_proof.jpg` (on the 3D desk). Coordinates = map px. Sources: `src` / `was` in `places_<map>.json`.
+HOME on all sheets: `{x:1440,y:850,s:.285,tilt:25,rot:-2}`; first frame of the film's desk: `{x:1440,y:780,s:.243}`.
 
-HOME, the same on all three sheets (kit default): `{x:1440,y:850,s:.285,tilt:25,rot:-2}`
-FIRST FRAME (whole sheet, papers, candle and dividers all in view): `{x:1440,y:780,s:.243,tilt:27,rot:-2.5}`, then ease to HOME.
+**How names work.** Towns, roads, borders and the key plate are painted into `sheet.jpg` at one size. The NAMES are laid over it and keep their screen size. `D.place(key,{name:t})` lands a name on its word; `D.place(key,{hide:t})` takes it away; a name listed as "hidden" is off until the scene lands it. In the scenes the names that are not wanted are switched off on the first lines (`D.place(k).nm.v0=0`). A place without a name is a key only (camera, pins, tags, paths). A white dot (Sycamore Shoals) is the place itself and stays when its name leaves. A name fades when a paper, box or banner comes within about 20 px or when the frame edge would cut it.
 
-Rule 1c (nothing before it is spoken): every printed name is there from frame 0. Where the name should land on its word use `D.place("sycamore_shoals",{name:t})`, or `{t}` for symbol + name. This also works for the range, river and sea names.
-On a phone the town names read at HOME; the smaller names (gap, rivers, lakes, scale bars) need a closer view.
+**The key plate** (title, line kinds, scale) is part of `sheet.jpg`; `sheet_nokey.jpg` is the same sheet without it. On the 3D desk it shows only in whole-sheet views while it is fully in frame. On the drawn desk keep papers off it at HOME.
 
-## kmwide (the dive plate; same file as `assets/kmwide_m.jpg`)
+**Desk views on the 3D desk** are picked by camera scale: `whole` s < .46, `half` .46-.80, `low` .80-1.72, `top` above 1.72, `desk` when the camera is off the sheet, `corner` only on request. Override: `D.view(t,"low",until)` in the scene, or `plate_views.json`. Details: README, "Plate mode".
 
-| view | camera | shows |
-|---|---|---|
-| gilbert_town | `{x:1080,y:680,s:.55,tilt:19,rot:-1}` | Gilbert Town, Biggerstaff's, Alexander's Ford |
-| ridge_charlotte | `{x:1900,y:980,s:.5,tilt:20,rot:-1}` | Cowpens, Cherokee Ford, the ridge, Charlotte |
+## kmwide
 
-- Printed name (`D.place` works on all of them): `gilbert_town`, `charlotte`, `cowpens`, `cherokee_ford`, `alexanders_ford`
-- Symbol, no name: `biggerstaffs`
-- Key only, nothing on the sheet (camera, pins, tags, paths): `kings_mountain`, `kings_pinnacle`, `ridge_sw_end`, `ridge_high_point`, `ridge_centre`, `ridge_ne_end`, `ferguson_camp`, `ferguson_cairn`, `ferguson_fell`, `chronicle_marker`, `long_branch_head`, `block_house`
-- For the ridge and Biggerstaff's use `D.to("kings_mountain",t,dur,.9)` / `D.to("biggerstaffs",t,dur,.9)` (kit defaults, as in the demo; not stilled again here).
-- The 10-mile scale bar (the approved test's size) does not read on a phone.
+- Names that exist: `gilbert_town`, `charlotte`
+- Hidden until landed: none
+- On the sheet or known, but no name: `cowpens`, `biggerstaffs`, `cherokee_ford`, `alexanders_ford`
+- Keys only (from `kit/PLACES.md`): `kings_mountain`, `kings_pinnacle`, `ridge_sw_end`, `ridge_high_point`, `ridge_centre`, `ridge_ne_end`, `ferguson_camp`, `ferguson_cairn`, `ferguson_fell`, `chronicle_marker`, `long_branch_head`, `block_house`
+- Painted towns: `gilbert_town`, `charlotte`, `cowpens`, `biggerstaffs`
+- Key plate: "THE CAROLINA BORDER, 1780", bottom-left, map px 60,1258 to 1024,1584
+- Plates: `whole`, `whole_nokey`, `half_a`, `low_b`, `low_c`, `top_a`
+- Scenes: d0, q4, r1, r2, s8a
 
-## carolinas (4.00 px per km)
+## carolinas
 
-| view | camera | shows |
-|---|---|---|
-| west | `{x:900,y:520,s:.5,tilt:20,rot:-1}` | the Watauga, the gap, Quaker Meadows, Gilbert Town (f-3 to f-6) |
-| centre | `{x:1170,y:830,s:.56,tilt:19,rot:-1}` | Gilbert Town, the Cowpens, the ridge, Charlotte (f-7, f-8, r-7, p-1) |
-| north | `{x:1830,y:560,s:.5,tilt:20,rot:-1}` | Bethabara, Salem, Salisbury, Hillsborough, Charlotte (p-3 to p-6) |
-| south | `{x:1230,y:1110,s:.5,tilt:20,rot:-1}` | Ninety Six, Winnsboro, Camden, Charlotte (f-1, f-2, c-1 to c-3) |
+- Names that exist: `sycamore_shoals`, `gilbert_town`, `charlotte`, `bethabara`, `hillsborough`, `camden`, `winnsboro`, `ninety_six`, `cowpens`, `river_catawba`, `river_broad`, `blue_ridge`
+- Hidden until landed: `river_watauga`
+- On the sheet or known, but no name: `biggerstaffs`, `quaker_meadows`, `salem`, `salisbury`, `jonesborough`, `yellow_mountain_gap`, `waxhaws_name`, `river_yadkin`
+- Keys only (from `kit/PLACES.md`): `kings_mountain`, `cherokee_ford`, `alexanders_ford`, `waxhaws`, `waxhaws_settlement`, `block_house`, `guilford_courthouse`, `knoxville`
+- Painted towns: `hillsborough`, `charlotte`, `bethabara`, `gilbert_town`, `camden`, `winnsboro`, `ninety_six`, `cowpens`, `quaker_meadows`, `biggerstaffs`
+- Key plate: "THE CAROLINAS, 1780", bottom-left, map px 60,1258 to 783,1583
+- Plates: `whole`, `whole_nokey`, `half_a`, `desk`, `low_d`, `half_c`, `low_b`, `low_a`, `top_a`, `half_b`, `low_c`, `corner`
+- Scenes: f1, f2, r3, p1, p2, c1, m2, s8b
 
-- Printed name (`D.place` works on all of them): `jonesborough`, `sycamore_shoals`, `yellow_mountain_gap`, `quaker_meadows`, `gilbert_town`, `cowpens`, `charlotte`, `salisbury`, `bethabara`, `salem`, `hillsborough`, `winnsboro`, `camden`, `ninety_six`, `waxhaws_name`, `blue_ridge`, `river_catawba`, `river_yadkin`, `river_broad`
-- Symbol, no name: `biggerstaffs`
-- Key only, nothing on the sheet (camera, pins, tags, paths): `kings_mountain`, `cherokee_ford`, `alexanders_ford`, `waxhaws`, `waxhaws_settlement`, `block_house`, `guilford_courthouse`, `knoxville`
-- Biggerstaff's (small homestead) and Kings Mountain (bare ground) have no printed name: `D.tag` on the word. The free ground for a Kings Mountain tag is below the ridge, between The Cowpens and Winnsboro.
-- The Waxhaws' name stands just east of the settlement because the Catawba runs through it: use `waxhaws` (Buford's field) or `waxhaws_settlement` for pins, `waxhaws_name` only to show or hide the name.
-- Bethabara and Salem are 9 km apart: their drawings are pushed apart a little, the keys stay on the true spots.
+## east
 
-## east (1.04 px per km)
-
-| view | camera | shows |
-|---|---|---|
-| chesapeake | `{x:1880,y:920,s:.55,tilt:20,rot:-1}` | Guilford Courthouse, Yorktown, the bay, New York (c-4, c-5) |
-| frontier | `{x:1120,y:960,s:.5,tilt:20,rot:-1}` | Tennessee, Kentucky, the Ohio, Jonesborough (m-2 to m-4) |
-| south | `{x:1420,y:1180,s:.6,tilt:18,rot:-1}` | Kings Mountain, Charlotte, Guilford, Charleston (c-4, m-1) |
-| lakes | `{x:1240,y:620,s:.42,tilt:22,rot:-1.5}` | from Jonesborough up to Lake Erie and the Thames (m-4) |
-
-- Printed name (`D.place` works on all of them): `charlotte`, `guilford_courthouse`, `yorktown`, `jonesborough`, `charleston`, `philadelphia`, `new_york`, `chesapeake_name`, `atlantic_name`, `lake_erie_name`, `lake_michigan_name`, `mississippi_name`, `river_ohio`, `kings_mountain`
-- Symbol, no name: none
-- Key only, nothing on the sheet (camera, pins, tags, paths): `cowpens`, `gilbert_town`, `sycamore_shoals`, `yellow_mountain_gap`, `quaker_meadows`, `bethabara`, `hillsborough`, `winnsboro`, `camden`, `ninety_six`, `waxhaws`, `knoxville`, `nashville`, `danville`, `frankfort`, `thames`
-- Not printed because they were not there, or barely founded, in 1780: Knoxville, Nashville, Danville, Frankfort. The Cowpens and the Thames are also left to `D.tag` on their word.
-- Hillsborough is a key only (it would crowd Guilford Courthouse).
-- Kings Mountain and Charlotte are 98 plate px apart: Charlotte's drawing is pushed east, the key is on the true spot.
+- Names that exist: `charlotte`, `yorktown`, `philadelphia`, `new_york`, `charleston`
+- Hidden until landed: `guilford_courthouse`
+- On the sheet or known, but no name: `jonesborough`, `kings_mountain`, `chesapeake_name`, `atlantic_name`, `lake_erie_name`, `lake_michigan_name`, `mississippi_name`, `river_ohio`
+- Keys only (from `kit/PLACES.md`): `cowpens`, `gilbert_town`, `sycamore_shoals`, `yellow_mountain_gap`, `quaker_meadows`, `bethabara`, `hillsborough`, `winnsboro`, `camden`, `ninety_six`, `waxhaws`, `knoxville`, `nashville`, `danville`, `frankfort`, `thames`
+- Painted towns: `yorktown`, `philadelphia`, `new_york`, `charleston`, `guilford_courthouse`, `jonesborough`, `charlotte`
+- Key plate: "EASTERN NORTH AMERICA", bottom-right, map px 1930,1360 to 2820,1550
+- Plates: `low_a`, `half_a`, `low_b`, `whole`, `whole_nokey`
+- Scenes: c2, m1

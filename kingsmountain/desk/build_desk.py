@@ -80,6 +80,9 @@ window.__timelines["main"] = D.finish();
 """)
 print(f"built {out}  film {t0:.3f}-{t0 + dur:.3f} s  duration {dur:.3f} s  {n} frames  {len(names)} images")
 r = subprocess.run(["node", f"{K}/kit/probe.cjs", out] + (["--furniture"] if PLATES else []), capture_output=True, text=True); print(r.stdout.strip()); 
+if PLATES and os.path.exists(f"{out}/land.json"):
+    use = sorted({f"{a.sheet}/{x['plate']}" for x in json.load(open(f"{out}/land.json"))["plates"]} | {f"{a.sheet}/whole", f"{a.sheet}/whole_nokey"} & set(PLATES)); draft = [k for k in use if not os.path.exists(f"{PD}/{k}.key") or json.load(open(f"{PD}/{k}.corners.json"))["render"]["samples"] < 16 or json.load(open(f"{PD}/{k}.corners.json"))["width"] < int(PLATES[k]["res"].split("x")[0])]
+    j = json.load(open(f"{out}/scene.json")); j.update(plates=use, plates_draft=draft); json.dump(j, open(f"{out}/scene.json", "w")); print("PLATES:", "all final" if not draft else "NOT FINAL: " + ", ".join(draft))
 if r.returncode: sys.exit("the page does not run:\n" + r.stderr[-1500:])
 if not a.no_lint:
     r = subprocess.run(["hyperframes", "lint", out], capture_output=True, text=True, env={**os.environ, "HYPERFRAMES_NO_TELEMETRY": "1"}); print((r.stdout + r.stderr).strip()[-2500:])

@@ -68,6 +68,23 @@ Write `desk/places_<map>.json` (copy `places_kmwide.json`): `plate` (5760 x 3240
 ## Render speed
 hyperframes 0.10.65, 2 workers, `--quality looks`: 10 s (300 frames, demo 78-88 s) in 72 s = 4.2 frames/s, so about 7 minutes per minute of film. It uses screenshot capture (software GL).
 
+## Plate mode: the scenes on the real 3D desk (STYLE_LOCK 2i)
+The stills of the 3D desk (Blender, our sheet as the print) are the background; everything a scene draws on the map is glued onto the print, papers and slips stay as they are. **Scene scripts do not change.** Code: `kit/plates.js`; without plates the drawn desk is built.
+```bash
+bash tools/desk_plates_build_km.sh [SCENE ...]                 # -> desk/scenes_p/SCENE (all 15 by default); same as build_desk.py ... --plates
+python3 desk/proof.py SCENE t1 t2 --plates ; python3 desk/land_check.py SCENE --plates [--no-sheet]
+node desk/kit/seek_check.cjs desk/scenes_p/* ; node desk/kit/motion_check.cjs desk/scenes_p/*
+PLATES=1 bash tools/desk_rq_km.sh d0 f1 f2                     # builds, then renders to desk/renders_p/SCENE.mp4; a scene whose plates are not final is skipped and named
+```
+- **Views** (picked by itself from the camera): `whole` s < .46, `half` .46-.80, `low` .80-1.72 (close and low), `top` above (nearly straight down, before a dive), `desk` = the camera is off the sheet (the printed pages beside it), `corner` = low across the desk, only when asked for. Between two views the map stays locked while the perspective turns; the pictures dissolve in 8 frames inside the camera move.
+- **Override**: `D.view(t,"corner")` / `D.view(t,"low",until)` / `D.view(t,null)` in the scene (the drawn desk ignores it), or without touching the scene in `plate_views.json`. The corner view leans hard: use it where no name must be read (now: only the end screen of s8b).
+- **Plates**: `plates.json` (list, in render order), `plate_tools/render_plates.py` (Blender batch, resumable, one at a time: `setsid nohup python3 desk/plate_tools/render_plates.py >> .../plates/batch.log 2>&1 &`; `--list`, `--corners`, `--regrade`), files in `/home/user/kits/first-light/work_kingsmountain/plates/` (`PLATES_DIR`), **never in git**. Set-up of the work folder: `tools/first_light/kingsmountain/README.md` + copy `plate_tools/render_plate_aim.sh` into it.
+- **After a camera or sheet change**: `plates_plan.py --write` (which plates the film needs), render, build, `plates_plan.py --scenes` (which plates each scene waits for). A re-baked sheet needs `make_sheet.py MAP` then `make_sheet.py MAP --no-key`, and all its plates again.
+- **Before the plates exist**: `PLATES_DIR=<stub> python3 desk/plate_tools/render_plates.py --corners` + `plate_tools/stub_plates.py` give stand-ins with the exact geometry for every check.
+- **Printed pages on the desk**: `desk_pages.json` (our scans, laid in the render at the places of the scenes' `pages`). Papers a scene lays itself (f1's marker, c1's four pages) are glued on the desk and show only on the `desk` view.
+- **Nothing printed is cut**: the build checks every frame (names, map tags, the key plate) and prints the times. The key plate is on the whole sheet only while it is fully in frame; before the frame would cut it the picture without it dissolves in. Names and tags stand square to the viewer and fade at the edge.
+- Warnings: "enlarged over 1.6x" = render a closer plate; "a picture edge comes N px into the frame" = during a fast move the whole-sheet plate fills a strip.
+
 ## Known limits
 - Take stills with `proof.py`: a plain Playwright `page.screenshot` hangs on these pages in this container.
 - No arrows (`D.arrow`): use a thread or a column. No date slip, key or banner is moved out of the way for you: check the proof for overlaps (a document at phone size covers the lower half).

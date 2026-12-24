@@ -24,16 +24,28 @@
    "print": "nokey",
    "args": "--aim 0.34,0.50 --cover 0.54 --tilt 37 --azimuth -7 --lens 60"
   },
-  "kmwide/low_a": {
+  "kmwide/low_c": {
    "cls": "low",
    "res": "3840x2160",
    "print": "nokey",
-   "args": "--aim 0.58,0.54 --cover 0.54 --tilt 37 --azimuth 7 --lens 60"
+   "args": "--aim 0.62,0.66 --cover 0.54 --tilt 37 --azimuth -7 --lens 60"
+  },
+  "kmwide/top_a": {
+   "cls": "top",
+   "res": "2880x1620",
+   "print": "nokey",
+   "args": "--aim 0.62,0.58 --cover 0.3 --tilt 10 --azimuth 0 --lens 60"
   },
   "carolinas/whole": {
    "cls": "whole",
    "res": "3840x2160",
    "args": "--view whole --lens 90 --frame-margin .13"
+  },
+  "carolinas/whole_nokey": {
+   "cls": "whole",
+   "res": "3840x2160",
+   "args": "--view whole --lens 90 --frame-margin .13",
+   "print": "nokey"
   },
   "carolinas/half_a": {
    "cls": "half",
@@ -53,6 +65,12 @@
    "print": "nokey",
    "args": "--aim 0.26,0.22 --cover 0.54 --tilt 37 --azimuth -7 --lens 60"
   },
+  "carolinas/half_c": {
+   "cls": "half",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.26,0.70 --cover 0.86 --tilt 30 --azimuth 6 --lens 60"
+  },
   "carolinas/low_b": {
    "cls": "low",
    "res": "3840x2160",
@@ -71,30 +89,6 @@
    "print": "nokey",
    "args": "--aim 0.38,0.50 --cover 0.3 --tilt 10 --azimuth 0 --lens 60"
   },
-  "carolinas/whole_nokey": {
-   "cls": "whole",
-   "res": "3840x2160",
-   "args": "--view whole --lens 90 --frame-margin .13",
-   "print": "nokey"
-  },
-  "carolinas/half_c": {
-   "cls": "half",
-   "res": "3840x2160",
-   "print": "nokey",
-   "args": "--aim 0.26,0.70 --cover 0.86 --tilt 30 --azimuth 6 --lens 60"
-  },
-  "kmwide/top_a": {
-   "cls": "top",
-   "res": "2880x1620",
-   "print": "nokey",
-   "args": "--aim 0.62,0.58 --cover 0.3 --tilt 10 --azimuth 0 --lens 60"
-  },
-  "kmwide/low_c": {
-   "cls": "low",
-   "res": "3840x2160",
-   "print": "nokey",
-   "args": "--aim 0.62,0.66 --cover 0.54 --tilt 37 --azimuth -7 --lens 60"
-  },
   "carolinas/half_b": {
    "cls": "half",
    "res": "3840x2160",
@@ -106,6 +100,12 @@
    "res": "3840x2160",
    "print": "nokey",
    "args": "--aim 0.54,0.66 --cover 0.54 --tilt 37 --azimuth 7 --lens 60"
+  },
+  "carolinas/corner": {
+   "cls": "corner",
+   "res": "3840x2160",
+   "args": "--view whole --tilt 48 --azimuth 14 --lens 70 --props on",
+   "print": "nokey"
   },
   "east/low_a": {
    "cls": "low",
@@ -125,22 +125,16 @@
    "print": "nokey",
    "args": "--aim 0.50,0.74 --cover 0.54 --tilt 37 --azimuth -7 --lens 60"
   },
-  "carolinas/corner": {
-   "cls": "corner",
+  "east/whole": {
+   "cls": "whole",
    "res": "3840x2160",
-   "args": "--view whole --tilt 48 --azimuth 14 --lens 70 --props on",
-   "print": "nokey"
+   "args": "--view whole --lens 90 --frame-margin .13"
   },
   "east/whole_nokey": {
    "cls": "whole",
    "res": "3840x2160",
    "args": "--view whole --lens 90 --frame-margin .13",
    "print": "nokey"
-  },
-  "east/whole": {
-   "cls": "whole",
-   "res": "3840x2160",
-   "args": "--view whole --lens 90 --frame-margin .13"
   }
  }
 }

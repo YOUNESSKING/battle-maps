@@ -28,7 +28,7 @@ def grade(name, p):
     Image.fromarray((np.clip(x, 0, 1) * 255 + .5).astype("uint8")).save(o + ".jpg", quality=94, subsampling=0); print(f"graded {name}: gain {G.min():.2f}..{G.max():.2f}", flush=True)
 def main():
     A = sys.argv[1:]; res = A[A.index("--res") + 1] if "--res" in A else None; samples = int(A[A.index("--samples") + 1]) if "--samples" in A else 16; R = json.load(open(f"{K}/plates.json"))["plates"]; names = [a for a in A if "/" in a] or list(R)
-    lock = open("/tmp/blender_corners.lock" if "--corners" in A else "/tmp/blender_plates.lock", "w"); fcntl.flock(lock, fcntl.LOCK_EX)
+    lock = open("/tmp/blender_corners.lock" if "--corners" in A else "/tmp/blender_plates.lock", "w"); "--list" in A or fcntl.flock(lock, fcntl.LOCK_EX)
     for n in names:
         p = dict(R[n]); p["res"] = res or p["res"]; o = f"{PD}/{n}"; k = key(n, p, samples); os.makedirs(os.path.dirname(o), exist_ok=True); done = os.path.exists(o + ".jpg") and os.path.exists(o + ".key") and open(o + ".key").read() == k
         if "--list" in A: print(n, "ready" if done else "MISSING"); continue
