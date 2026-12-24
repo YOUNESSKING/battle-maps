@@ -1,24 +1,6 @@
 {
  "land": [
   {
-   "id": "year-1780",
-   "t": 1.02,
-   "frame": 31,
-   "what": "the raised year 1780 has landed"
-  },
-  {
-   "id": "the-carolinas",
-   "t": 2.28,
-   "frame": 68,
-   "what": "THE CAROLINAS has landed under the year"
-  },
-  {
-   "id": "the-american-south",
-   "t": 5.39,
-   "frame": 162,
-   "what": "line THE AMERICAN SOUTH"
-  },
-  {
    "id": "for-the-king",
    "t": 8.04,
    "frame": 241,
@@ -146,8 +128,8 @@
   },
   {
    "id": "pin-kings-mountain",
-   "t": 109.663,
-   "frame": 3290,
+   "t": 109.73,
+   "frame": 3292,
    "what": "the brass pin touches the map at Kings Mountain"
   },
   {
@@ -183,9 +165,6 @@
  ],
  "shots": [],
  "paper": [
-  1.02,
-  2.28,
-  5.39,
   8.04,
   78.12,
   78.47,

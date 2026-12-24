@@ -49,6 +49,7 @@ ap.add_argument('--move', default='', help='atlas: "name prefix:dx:dy[:drot]" ; 
 ap.add_argument('--hide', default='', help='comma list of object-name prefixes to remove')
 ap.add_argument('--name-color', default='', help='atlas: R,G,B (0-1) of the raised place name; default = the kit\'s dark enamel (use a pale colour on a dark print, e.g. 0.93,0.87,0.70)')
 ap.add_argument('--dump-uv', default='', help='atlas: write {frame: [[u, v, x, y], ...]} (sheet UV -> picture px at 1920x1080) for output frames 0 and last; used to join our own shots to this one')
+ap.add_argument('--dump-frames', default='', help='with --dump-uv: more output frames to dump, e.g. 9')
 ap.add_argument('--save-blend', default='', help='also save the directed scene here')
 q = ap.parse_args(sys.argv[sys.argv.index('--') + 1:])
 
@@ -328,7 +329,7 @@ if q.save_blend: bpy.ops.wm.save_as_mainfile(filepath=q.save_blend, compress=Tru
 if q.dump_uv:
     from bpy_extras.object_utils import world_to_camera_view
     o = named('New England')[0]; res = {}
-    for n in (0, N - 1):
+    for n in sorted({0, N - 1} | {int(x) for x in q.dump_frames.split(',') if x}):
         st = src(n); sc.frame_set(int(math.floor(st)), subframe=st - math.floor(st)); bpy.context.view_layer.update()
         oe = o.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = oe.to_mesh(); uv = me.uv_layers.active.data; pts = []
         for poly in me.polygons:
