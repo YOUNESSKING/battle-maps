@@ -6,7 +6,7 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 K = os.path.dirname(os.path.abspath(__file__)); T = os.path.dirname(K); R = os.path.dirname(T)
 sys.path.insert(0, f"{R}/kingsmountain/desk/plate_tools"); import plate_colour as pc
-W, H = 5760, 3240; WIN = (1010.0, 505.0, 871.0, 490.0); S = W / WIN[2]
+W, H = 5760, 3240; WIN = (960.0, 470.0, 960.0, 540.0); S = W / WIN[2]
 RED, BLUE, EDGE, INK = (212, 71, 47), (30, 63, 148), (246, 238, 218), (30, 24, 16)          # 2h: #d4472f, #1e3f94, #f6eeda
 BW, BH = 142, 90                                                                         # box in print px = 71 x 45 px on a 1920 frame at the battle view
 FD = f"{R}/research/style_tests/roads_towns/towns/fonts"; GAR = f"{FD}/eb-garamond-latin-600-normal.ttf"; CIN = f"{FD}/cinzel-latin-600-normal.ttf"
