@@ -43,7 +43,7 @@ A (MAIN): THEY WON IN ONE HOUR / THEN HANGED 9 PRISONERS (HANGED in red) / WHAT 
 
 ![B](thumb_B.jpg)
 
-B (Test & Compare): the same words on navy; a 7 OCT seal, a gold arrow and nine red tally marks dated 14 OCT.
+B (Test & Compare): the same words on navy; a 7 OCT seal, a gold arrow and nine red tally marks dated 14 OCT. Thumbnail check: nothing in the duration-badge corner (bottom right).
 
 | Thumbnail (overall score) | Critic 1 | Critic 2 |
 |---|---|---|
