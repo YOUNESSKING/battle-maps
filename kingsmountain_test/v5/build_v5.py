@@ -33,7 +33,12 @@ if os.environ.get("V8"):   # the 3D desk plate (rendered outside the repo) + the
     import numpy as np; from PIL import Image
     PW = os.environ.get("PLATE_PREFIX", "/home/user/kits/first-light/work_kingsmountain/plates/km_whole")
     if os.path.exists(PW + ".png"):
-        Image.MAX_IMAGE_PIXELS = None; im = Image.open(PW + ".png").convert("RGB"); im.save(os.path.join(R, "assets", "plate_km.jpg"), quality=93)
+        Image.MAX_IMAGE_PIXELS = None; im = Image.open(PW + ".png").convert("RGB")
+        # V9: even out the lamp light a little (the plate's far side was dark): a gentle flat-field from a very wide blur of the picture
+        import cv2; pa = np.asarray(im, np.float32); lo = cv2.cvtColor(cv2.resize(pa, (960, 540), interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2GRAY)
+        bl = cv2.GaussianBlur(lo, (0, 0), 70); gn = cv2.resize(np.clip((np.median(bl) / bl) ** 0.55, 0.85, 1.6), (im.width, im.height), interpolation=cv2.INTER_CUBIC)
+        im = Image.fromarray(np.clip(pa * gn[..., None], 0, 255).astype(np.uint8)); del pa
+        im.save(os.path.join(R, "assets", "plate_km.jpg"), quality=93)
         CO = json.load(open(PW + ".corners.json")); dst = CO["print_corners_flat"]; src = [(0, 0), (5760, 0), (5760, 3240), (0, 3240)]
         Am, bm = [], []
         for (x, y), (u, v) in zip(src, dst): Am += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]; bm += [u, v]

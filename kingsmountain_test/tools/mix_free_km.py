@@ -48,4 +48,6 @@ def lufs(f):
 I, P = lufs(tmp); g = -14.0 - I
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", f"volume={g:.2f}dB,alimiter=limit={db(-2.0):.4f}:attack=2:release=60:level=disabled", "-ar", str(SR), out], check=True)
 I2, P2 = lufs(out); os.remove(tmp)
+sf.write(os.path.splitext(out)[0] + ".voice.wav", vo * db(g), SR)
+sf.write(os.path.splitext(out)[0] + ".music.wav", mu * db(g), SR)   # the bed alone at its level in this mix (V9: it carries on under the battle)   # the voice alone at its level in this mix (for tools/check_v9_lock.py: effects against the voice)
 print(f"pre {I:.1f} LUFS -> gain {g:+.1f} dB -> {I2:.1f} LUFS, true peak {P2:.1f} dBTP | voice {20*np.log10(rms(vo[voiced])):.1f} music {20*np.log10(rms(mu)):.1f} fx-peak {20*np.log10(np.abs(fx).max()+1e-9):.1f} dB (pre-gain) | {len(L['shots'])} shots, {len(set(L['paper']))} paper, taps")

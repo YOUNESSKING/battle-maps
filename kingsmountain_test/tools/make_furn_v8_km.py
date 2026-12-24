@@ -25,6 +25,11 @@ for i, (col, nm) in enumerate(((U["blue"], "PATRIOT MILITIA"), (U["red"], "LOYAL
     y = 22 + i * 48; d.rectangle((24, y, 78, y + 38), fill=col, outline=U["edge"], width=3); d.line((27, y + 3, 75, y + 35), fill=U["edge"], width=3); d.line((27, y + 35, 75, y + 3), fill=U["edge"], width=3)
     d.rectangle((23, y - 1, 79, y + 39), outline=(30, 26, 18), width=1); d.text((98, y + 20), nm, font=P(34), fill=INK, anchor="lm")
 place(im, c, 62, 900, -0.8); im.save("build/v8furn/key2.png")
+# V9: the key shows a side only once the narrator has named it: key1 = the Patriot line alone (same card, the second line empty)
+im = full(); c, d = card(420, 132); y = 22; col = U["blue"]
+d.rectangle((24, y, 78, y + 38), fill=col, outline=U["edge"], width=3); d.line((27, y + 3, 75, y + 35), fill=U["edge"], width=3); d.line((27, y + 35, 75, y + 3), fill=U["edge"], width=3)
+d.rectangle((23, y - 1, 79, y + 39), outline=(30, 26, 18), width=1); d.text((98, y + 20), "PATRIOT MILITIA", font=P(34), fill=INK, anchor="lm")
+place(im, c, 62, 900, -0.8); im.save("build/v8furn/key1.png")
 for k in ("d1780", "dDEC", "d14"):   # the same card for the composition is drawn in CSS (v5/build_v5.py, V8=1); these three are for reference stills only
     im = full(); place(im, date_card({"d1780": "", "dDEC": "DECEMBER", "d14": "14 OCTOBER"}[k]), 60, 52, 1.5); im.save(f"build/v8furn/{k}.png")
 print("furniture written: build/v8furn")
