@@ -10,6 +10,38 @@ you think might look even better."
 **So:** the battle fills the frame (no desk, lamp or props), painted in the hand we ALREADY have, on the true ground, with the boxes
 of the desk scenes. This is a test: STYLE_LOCK 2g stays the locked battle look until the owner approves a change.
 
+## THE SPEC, as decided so far (one place; where an earlier message differs, this wins)
+Owner's decisions are marked OWNER; the rest are the orchestrator's readings of critics and sources.
+1. **No desk in the battle** (OWNER: "we dived in, so the battle shouldn't be on a desk"). The painted map fills the frame: no desk
+   edge, lamp, props, wooden blocks or desk watch.
+2. **The paint is ours** (OWNER: "reinventing the wheel"): assembled from the tools below, judged against panels 1 to 4 of the board.
+3. **The ridge is the clearest place in the frame** (OWNER: "You shouldn't put a lot of trees at the ridge. It doesn't look right").
+   Top bare. Slopes: only a thin open scatter of single trees and a few small groups, lighter than the big woods, ground showing
+   between, thinning toward the top. No belt, no fused wood on the slopes. A clear margin of open ground round its foot. (The sources
+   say the slopes were timbered, "open timber with little undergrowth"; the thin scatter is the owner's reading for the look and keeps
+   the narration's "from tree to tree" true to the eye.)
+4. **The country around: the desk sheet's way.** Wood masses and stands with open painted ground between them; calm; not a sea of
+   forest and not an even sprinkle. Variety (OWNER: "multiple different types of everything") lives in tones, crown sizes, old and
+   young growth, a few pine stands (about one in ten: oak, hickory, chestnut and poplar country), rocks, glades. No autumn colour.
+5. **The ridge as a landform:** the top about 60 yards wide at the south-west end and 120 at the north-east (club-shaped), about 60
+   feet high; gentle shade on BOTH flanks so both read as slopes, nothing near black (at most about 25 per cent darker, olive-brown), a
+   lighter north-west face; no airbrushed bands elsewhere; rocks in four or five outcrops along the edge of the top, boulders on the
+   slopes.
+6. **Water and road:** a thin brook rising at the foot of the ridge (not a river); the old road narrow, wandering, through the gap at
+   the north-east end, marked approximate; no track drawn up to the top (how the wagons climbed is unknown).
+7. **The camp:** sharp kit tents and wagons with a thin ink edge on the broad north-east end, large enough to be found in the wide
+   view; at 3 in the afternoon a little smoke, no glowing fires. One hand and one light (north-west) for trees, tents, wagons, stones.
+8. **Sizes and colour:** glyphs capped at the desk print's size at the closest framing (pines about 45 px, crowns about 35 px, ink
+   2 px); ground about #686a3a with the desk's mottling; the top lighter than the grass (about #8a8455), not greyer.
+9. **Boxes** (OWNER: "use the ones that are in the desk... or something that you think might look even better"): option 1 the desk
+   scenes' boxes lying on the map; option 2 the same box as a thin counter whose thickness can be seen at phone size. Colours 2h.
+10. **Framing:** shown both straight down and with a slight tilt (no desk in frame either way); the owner chooses.
+11. **Smoke** (OWNER: "smoke no... I've spent a lot of money perfecting this version"): the approved smoke, unchanged.
+12. **Mechanics to show on the sheet:** ink drawn live for each charge and where it stopped; Ferguson's whistle as a ripple if
+    sourced; white pennants at the surrender; the losses as an inked ledger slip; the time slip; the light circle on the action.
+13. **Order of work:** the map first (the painter's two critics to 8.5, then the orchestrator's two to 9), then the sheet for the
+    owner, then, only with his yes, an animated test. Nothing is rendered or spent before that.
+
 ## Look at all of these before painting: `REFERENCE_BOARD.jpg`
 | Panel | File | What to take from it |
 |---|---|---|
