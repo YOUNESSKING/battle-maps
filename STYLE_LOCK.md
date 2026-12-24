@@ -455,6 +455,40 @@ The look of the map that lies on the desk (the home view of 2i). The battle maps
 
 **Status (2026-12-23):** the code is a look test for one sheet (`make_map.py` works on the Carolinas base). Kings Mountain #30 ports it to its desk sheets and is the first film to show it. The V9 reference film was built before this rule and still shows the earlier sheet; for the home map, this section is the rule.
 
+## 2k. THE MAP LOCK: THE KINGS MOUNTAIN FILM'S MAPS ARE THE DEFAULT (LOCKED, owner 2026-12-24: "Can you lock that style in main and make it the default")
+
+**What is locked.** The maps of the Kings Mountain film #30 as delivered: the battle map (`kmridge`, the 2g look: our green, wood clumps on
+the slopes, the bare ridge, painted relief) and the desk sheets (`kmwide`, `carolinas`, `east`, the 2j look). Look at them before making any
+map: `kingsmountain/build/maps_proof.jpg` (every baked map), `kingsmountain/build/sheets/h3_proof.jpg` (the battle),
+`kingsmountain/build/sheets/sheets_2j_proof.jpg` and `desk_a_boxes_proof.jpg` (the desk).
+
+**Why.** On 24 Dec the owner asked for the battle to look as good as the desk map. Three attempts to repaint the battle map (a new
+ink-and-wash painter, a re-assembly from kit pieces, the orchestrator's own repaint on the survey relief) were all worse than the film's own
+map. The owner: "Stop. I mean, the old one that's actually in the film are better." "You made those and you couldn't make it again." The
+film's maps were never painted: they came out of one recipe run on real data. The failure was not running it.
+
+**The recipe (the only way a map is made).** In the film's folder, as in `kingsmountain/` (`MAP_BRIEF.md`, `tools/bake_km.sh`):
+1. `tools/bake_km.sh <map>`: `bake.py` (shaded relief from open elevation tiles; the closest map from the USGS 3DEP survey,
+   `fetch_3dep_km.py`), `bake_hd.py`, `make_land.py`.
+2. Rivers from the USGS national river data: `kit/fetch_rivers.py` (or `kit/fetch_rivers_gpkg.py`), `kit/river_lines.py`.
+3. The locked look: `tools/make_w_all.sh <map>` (the Style W ground, wood clumps and pines), then painted relief `tools/relief_km.py <map>`.
+4. `tools/map_slots.py`, `tools/places_md_km.py` (places are live labels from sourced coordinates in `research/GEO.json`; no name is baked),
+   `tools/maps_proof.py` -> `build/maps_proof.jpg`. LOOK at every map.
+5. Desk sheets only: `python3 desk/make_sheet.py <map>` (the 2j pass: the few important names, painted towns, the joined rut-road
+   network, fords, border dashes, the key plate), then the 3D desk plates (`tools/desk_rq_km.sh`, `desk/README.md`).
+For a new film: clone the Kings Mountain pipeline, repoint the paths, replace the places and windows, and run the same steps.
+
+**Never.** Paint a map by hand. Write a new map painter or a new tree, relief or ground style. Restyle one map to "match" another. Put
+the battle on the desk (the film dives INTO the battle; the battle map fills the frame). Change the smoke (the owner paid to perfect it).
+
+**If the owner asks for a map to look better:** keep the film's own baked map and change the smallest thing possible, one thing at a
+time, shown as ONE before-and-after picture from a real frame of the film. The first thing to try for "more like the desk" is the desk
+scenes' boxes on the unchanged battle map, then the 2j pass run on the unchanged bake. No new painting.
+
+**Enforcement.** Every new film brief names 2k in its first lines beside 2i and 2j. The map agent's report lists each map with the
+command that made it. A check script (`tools/check_map_lock.py`, to be written and tested by the Kings Mountain film session, which has
+the bakes) will fail a film whose maps did not come from the chain. `research/style_tests/battle_map_refs/` is closed: a record only.
+
 ## 3. Sound effects (locked files and levels)
 Rule: every visual beat has a sound, and **the boom is always on the impact** (launches are quiet). **Aircraft sounds only when an aircraft is on screen** (owner 2026-10-06): never a plane/jet/heli sound over parachutes or an empty sky; give `K.aircraft` the sound (its default) or show the planes. Levels are dB in `sfx_mix_lib.py`:
 
@@ -513,6 +547,7 @@ Rule: **the boom is always on the impact.** **Bombing always SHAKES the screen**
 - Description: copy the layout of `goosegreen/build/youtube_description.txt` (chapters, sources, map/music/SFX/image credits), but with **NO links at all** (owner rule 2026-10: new channels get flagged as spam; write "licensed under Creative Commons Attribution 4.0" instead of the URL). Full rules: `research/PACKAGING_GUIDE.md`.
 
 ## 7. Tried and REJECTED (don't offer these again)
+- **A repainted or newly styled battle map (2026-12-24):** "the battle in the desk map's paint" tried three ways (a new ink-and-wash painter with side-view trees; a re-assembly from kit pieces; the orchestrator's repaint on the survey relief), and the battle staged on the 3D desk. The owner: "the old one that's actually in the film are better". The film's baked maps are locked (2k). Do not offer a repaint again.
 - Voice: Chatterbox text-to-speech cloning (`tts/clone_voice.py`, pacing off); Seed-VC conversion (B: ~4 h per video on CPU, not preferred by ear).
 - Opening on a photo.
 - Synthesized artillery booms (replaced by real recordings).
