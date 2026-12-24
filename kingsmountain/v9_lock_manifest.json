@@ -60,15 +60,15 @@
   },
   {
    "name": "whole sheet after the close view (m1 to m2)",
-   "from": 1203.8,
-   "to": 1204.27,
+   "from": 1204.3,
+   "to": 1204.76,
    "type": "move",
    "block": "assemble_km.swing"
   },
   {
    "name": "the Carolinas after the stone (s8a to s8b)",
-   "from": 1323.9,
-   "to": 1324.37,
+   "from": 1325.7,
+   "to": 1326.36,
    "type": "move",
    "block": "assemble_km.swing"
   },

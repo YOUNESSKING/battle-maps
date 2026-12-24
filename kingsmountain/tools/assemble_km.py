@@ -99,7 +99,7 @@ def slip(ev, f):
         prev = [e for e in ev if e[0] < cur[0]]; return (prev[-1][1], f"out{f - cur[0]}") if prev and prev[-1][1] else None
     return (cur[1], "full") if cur and cur[1] else None
 def furn_state(p, f):
-    if p["kind"] not in ("stylew", "dive", "rise") and not (p["kind"] == "clip" and p.get("furniture")) and not passing(f): return []      # under a cloud pass the desk's own slip is covered: laid on again above the clouds
+    if p["kind"] not in ("stylew", "dive", "rise") and not (p["kind"] == "clip" and p.get("furniture")) and not passing(f) and not swinging(f): return []      # under a cloud pass the desk's own slip is covered: laid on again above the clouds
     out = []; s = slip(FN["dates"], f)
     if s: out.append(("date", s[0], s[1], 1.0))
     s = slip(FN["times"], f)
@@ -164,7 +164,8 @@ def raw(p, f, fresh=False, passes=True):
     v = passing(f) if passes else None
     if v: fm = rgb2yuv(CP.over(v, f, yuv2rgb(fm)).astype(np.float32))
     return furnish(fm, p, f)
-SW = {q["f0"]: q["swing"] for q in R if q.get("swing")}
+SW = {q["f0"]: q["swing"] for q in R if q.get("swing")}; STAND = {q["f0"] for q in R if q.get("swing_slip")}                # "swing_slip": the date slip is up on both sides of the join
+def swinging(f): return any(c - n // 2 <= f < c + n // 2 and c in STAND for c, n in SW.items())
 def swing(fm, f):
     """ONE fast camera swing at a join that changes the view (LOCK.md 4 "move"): the old picture leaves sideways with real motion blur, the new one comes to rest;
     they change over at the cut, on the two fastest frames. Half of the frames before the cut, half after it; nothing is re-timed."""
@@ -172,6 +173,9 @@ def swing(fm, f):
         if not c - n // 2 <= f < c + n // 2: continue
         i = f - (c - n // 2); u = lambda k: (k + 1) / (n + 1); d = lambda x: (-.9 * W * (2 * x) ** 2 if f < c else .9 * W * (2 * (1 - x)) ** 2); x, h = u(i), .5 / (n + 1)
         dx, bl = int(round(d(x))) // 2 * 2, int(abs(d(x + h) - d(x - h)))
+        if c in STAND:                                              # the desk scene's own date slip is in its picture: painted out with the map under it; it is laid on again standing still, above the swing
+            L_ = layer(DIR[("date", FN["dates"][0][1])], "full"); sc = H / 1080; y0_, y1_, x1_ = (int(v * sc) // 2 * 2 for v in (max(0, L_[1] - 12), L_[1] + L_[2].shape[0] + 12, 640)); fm = (fm[0].copy(), fm[1].copy())
+            for im, s in ((fm[0], 1), (fm[1], 2)): y0, y1 = y0_ // s, y1_ // s; im[y0:y1, :x1_ // s] = im[y1:y1 + (y1 - y0), :x1_ // s][::-1]
         def g(im, s):
             im = np.roll(im, dx // s, axis=1); k = max(1, bl // s) | 1
             if k < 3: return im
@@ -179,7 +183,9 @@ def swing(fm, f):
         return g(fm[0], 1), g(fm[1], 2)
     return fm
 def frame(p, f):
-    fm = swing(raw(p, f), f); i = f - p["f0"]
+    fm = swing(raw(p, f), f)
+    if swinging(f): fm = furnish(fm, p, f)
+    i = f - p["f0"]
     if i < p["dissolve"]:
         q = R[p["i"] - 1]; g = last_of(q) if p["dissolve_from"] == "held" else raw(q, f, passes=not (passing(f) and passing(f)["dir"] == "down")); fm = mix(g, fm, (i + 1) / (p["dissolve"] + 1))
     return cards(ovl(fm, f), f)
@@ -194,7 +200,7 @@ def key(p, f0, f1):
     ev = [furn_state(p, f) for f in range(f0, f1)]; dep = f0 - p["f0"] < p["dissolve"] or p["kind"] == "tail"; ca = [[c["d"], c["f0"]] for c in L["E"].get("cards", []) if c["f0"] < f1 and c["f0"] + c["n"] > f0]
     if dep: ev += [furn_state(pr, pr["f1"] - 1)] + [furn_state(pr, f) for f in range(p["f0"], p["f0"] + p["dissolve"])]
     ov = [[v['id'], v['f0'], v['sig']] for v in OVL if v['f0'] < f1 and v['f1'] > f0]
-    return hashlib.md5(json.dumps([VERSION, H, ENC, f0, f1, q(p), q(pr) if dep else 0, ev, ca, sorted(DIR.values()) if any(ev) else 0] + ([ov] if ov else []) + [[CP.VER, v["dir"], v["cutf"], v.get("slow", 1)] for v in PASS if v["w"][0] < f1 and v["w"][1] > f0] + [["swing", c, n_] for c, n_ in SW.items() if c - n_ // 2 < f1 and c + n_ // 2 > f0], sort_keys=True, default=str).encode()).hexdigest()[:16]
+    return hashlib.md5(json.dumps([VERSION, H, ENC, f0, f1, q(p), q(pr) if dep else 0, ev, ca, sorted(DIR.values()) if any(ev) else 0] + ([ov] if ov else []) + [[CP.VER, v["dir"], v["cutf"], v.get("slow", 1)] for v in PASS if v["w"][0] < f1 and v["w"][1] > f0] + [["swing3", c, n_, c in STAND] for c, n_ in SW.items() if c - n_ // 2 < f1 and c + n_ // 2 > f0], sort_keys=True, default=str).encode()).hexdigest()[:16]
 def count(f): return int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f], capture_output=True, text=True).stdout.strip().split(",")[0] or 0)
 def main():
     for v in ED.overlays(L["E"]):

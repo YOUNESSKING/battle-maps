@@ -30,7 +30,8 @@ Times: film seconds, or `"q-1"` (paragraph start), `"h-5.end"`, with ` +s` / ` -
   The page's blank white core is never shown; the date slip is laid above the clouds. Window: cut -10..+8 frames (up), 0..+14 (down).
 - `python3 tools/v9_rise_km.py` (once `out/shotA_rise.mp4` exists) makes the clip `rise_q4`: q4's own page over the kit's moving shot, its map view driven by the shot's camera, so pin, name, night and slip are q4's own.
   The pull-back: copy `out/shotB_pullback.mp4` to `kit_shots/out/pullback.mp4`. `tools/v9_stemduck_km.py` keeps the opening's effects under the voice (gate A11).
-- `swing` (even number of frames, on the piece that starts at the join; with `"dissolve": 0`): one fast sideways camera swing with motion blur over the cut, for a change of view between two desk maps.
+- `swing` (even number of frames, on the piece that starts at the join; with `"dissolve": 0`): one fast sideways camera swing with motion blur over the cut, for a change of view between two desk maps. `"swing_slip": true` when the date slip is up on both sides: it then stands still above the swing. The wind in `fx` has its loudest point on the cut and begins with the swing.
+- `tools/v9_orbit_km.py`: the kit orbit clip tagged bt709 and without the kit's dot screen (run by assemble_v9_km.sh).
 - `switches` + `with` / `without` / `if`: parts of the edit that depend on a file: once `build/v9/opening.mp4` exists (`bash tools/assemble_v9_km.sh`, spec `build/v9_spec.json`) the V9 opening replaces
   the old one by itself, with its overlay, cloud pass, effects stem and pin tap. Gate: `python3 ../tools/check_v9_lock.py v9_lock_manifest.json --plan`, then on the film `python3 tools/v9_gate_km.py FILM.mp4`
   (the same gate without its 9.5 GB of memory; NEVER run the plain gate on the long film while a kit render is running: the kernel kills the render).

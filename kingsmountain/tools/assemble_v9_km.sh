@@ -10,6 +10,7 @@
 set -e; cd /home/user/battle-maps/kingsmountain; KW=${KIT_WORK:-/home/user/kits/first-light/work_kingsmountain}; B=../tools/first_light/opening_v9/opening_v9.py; SP=build/v9_spec.json; O=build/v9
 if [ -n "$STANDIN" ]; then O=build/v9_standin; mkdir -p $O; python3 tools/v9_standin_km.py; SP=$O/spec.json; fi
 mkdir -p $O; get(){ python3 -c "import json,sys;s=json.load(open('$SP'));v=s['clips']['$1'].replace('\$KIT','$KW');print(v)"; }
+if [ -z "$STANDIN" ]; then KO=$KW/out/shot1_orbit.mp4; [ -f $KO ] && { [ $O/orbit.mp4 -nt $KO ] || python3 tools/v9_orbit_km.py $KO $O/orbit.mp4; }; fi     # bt709 tag, dot screen out
 OR=$(get orbit); DS=$(get desk_shot); HV=$(get comp); miss=0
 for f in "$OR" "$DS" "$HV" "$(get desk_uv)" "$(get plate)"; do [ -f "$f" ] || { echo "WAITING for $f"; miss=1; }; done; [ $miss = 0 ] || exit 2
 python3 tools/v9_cloudsrc_km.py; python3 $B manifest $SP; python3 $B sfx $SP; python3 tools/v9_stemduck_km.py $SP; nice -n 10 python3 $B pictures $SP; rm -f $O/rise_unused.mp4

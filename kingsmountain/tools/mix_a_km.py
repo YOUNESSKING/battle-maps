@@ -36,7 +36,7 @@ else:
         x = cached[b["track"]]; off = len(x) / SR - (hi - lo) if b["in"] == "align_end" else b["in"]; m = int(round((hi - lo) * SR)); o = int(round(off * SR)); y = np.zeros((m, 2), np.float32); q = x[max(0, o):max(0, o) + m - max(0, -o)]; y[max(0, -o):max(0, -o) + len(q)] = q
         t = np.arange(m) / SR; w = np.ones(m, np.float32); fi = XF if j else b.get("fade_in", 1.5); w *= np.sin(np.clip(t / fi, 0, 1) * np.pi / 2)
         if j + 1 < len(B): w *= np.cos(np.clip((t - (m / SR - XF)) / XF, 0, 1) * np.pi / 2)
-        else: w *= np.clip((m / SR - t) / 2, 0, 1)          # the bed holds to 2 s before the end (gate K1), then fades
+        else: w *= np.sin(np.clip((m / SR - t) / 3.5, 0, 1) * np.pi / 2)          # the bed plays to the last frame (gate K1: no hole up to 2 s before the end)
         p = int(round((lo - T0) * SR)); y *= w[:, None]; u0, u1 = max(0, p), min(n, p + m); mu[u0:u1] += y[u0 - p:u1 - p]; used.append(f"{b['track']} {max(lo, T0):.0f}-{min(hi, Tn):.0f} s"); short = o + m - len(x)
         if short > 3 * SR: print(f"WARNING bed {b['track']} ends {short / SR:.1f} s before its section does")
 mu *= (db(2.0 * gap) * (1 - (1 - db(-4)) * env))[:, None]                                              # 4 dB down under the voice, 2 dB up in the chapter gaps

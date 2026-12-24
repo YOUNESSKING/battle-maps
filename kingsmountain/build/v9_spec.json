@@ -28,7 +28,7 @@
   ]
  },
  "clips": {
-  "orbit": "$KIT/out/shot1_orbit.mp4",
+  "orbit": "build/v9/orbit.mp4",
   "desk_shot": "$KIT/out/shot2_atlas_2j.mp4",
   "desk_uv": "$KIT/v9/v9_atlas_uv.json",
   "comp": "desk/renders_p/v9_home_0-11.mp4",
@@ -255,15 +255,15 @@
   },
   {
    "name": "whole sheet after the close view (m1 to m2)",
-   "from": 1203.8,
-   "to": 1204.27,
+   "from": 1204.3,
+   "to": 1204.76,
    "type": "move",
    "block": "assemble_km.swing"
   },
   {
    "name": "the Carolinas after the stone (s8a to s8b)",
-   "from": 1323.9,
-   "to": 1324.37,
+   "from": 1325.7,
+   "to": 1326.36,
    "type": "move",
    "block": "assemble_km.swing"
   },

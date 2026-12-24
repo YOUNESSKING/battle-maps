@@ -29,11 +29,11 @@
   {"id": "p1", "kind": "desk", "paras": ["p-1", "p-4"], "src": ["desk/renders_p/p1.mp4", {"path": "desk/renders/p1.mp4", "fallback": true}]},
   {"id": "p2", "kind": "desk", "paras": ["p-5", "p-7"], "src": ["desk/renders_p/p2.mp4", {"path": "desk/renders/p2.mp4", "fallback": true}]},
   {"id": "c1", "kind": "desk", "paras": ["c-1", "c-3"], "src": ["desk/renders_p/c1.mp4", {"path": "desk/renders/c1.mp4", "fallback": true}]},
-  {"id": "c2", "kind": "desk", "paras": ["c-4", "c-5"], "src": ["desk/renders_p/c2.mp4", {"path": "desk/renders/c2.mp4", "fallback": true}], "dissolve": 0, "swing": 14},
+  {"id": "c2", "kind": "desk", "paras": ["c-4", "c-5"], "src": ["desk/renders_p/c2.mp4", {"path": "desk/renders/c2.mp4", "fallback": true}], "dissolve": 0, "swing": 14, "swing_slip": true},
   {"id": "m1", "kind": "desk", "paras": ["m-1", "m-4"], "src": ["desk/renders_p/m1.mp4", {"path": "desk/renders/m1.mp4", "fallback": true}]},
-  {"id": "m2", "kind": "desk", "paras": ["m-5", "m-5"], "src": ["desk/renders_p/m2.mp4", {"path": "desk/renders/m2.mp4", "fallback": true}], "dissolve": 0, "swing": 14},
+  {"id": "m2", "kind": "desk", "paras": ["m-5", "m-5"], "from": "m-5 +0.5", "src": ["desk/renders_p/m2.mp4", {"path": "desk/renders/m2.mp4", "fallback": true}], "dissolve": 0, "swing": 14},
   {"id": "s8a", "kind": "desk", "paras": ["s-1", "s-3"], "src": ["desk/renders_p/s8a.mp4", {"path": "desk/renders/s8a.mp4", "fallback": true}]},
-  {"id": "s8b", "kind": "desk", "paras": ["s-4", "s-5"], "src": ["desk/renders_p/s8b.mp4", {"path": "desk/renders/s8b.mp4", "fallback": true}], "dissolve": 0, "swing": 14}
+  {"id": "s8b", "kind": "desk", "paras": ["s-4", "s-5"], "from": "s-4 +1.9", "src": ["desk/renders_p/s8b.mp4", {"path": "desk/renders/s8b.mp4", "fallback": true}], "dissolve": 0, "swing": 20}
  ],
  "switches": {"v9_opening": "build/v9/opening.mp4"},
  "passes": [
@@ -56,9 +56,9 @@
   {"kicker": "CHAPTER THREE", "title": "QUARTER", "from": "h-5.end +0.05", "kicker_at": "h-5.end +1.0", "title_at": "h-5.end +1.6", "until": "q-1", "lift": 0.333}
  ],
  "fx": [
-  {"t": "c-4", "sound": "Organic, Wind, Strong Medium", "db": -23, "from": 1.6, "to": 2.9, "sync": "loudest", "what": "the camera swings to the next map"},
-  {"t": "m-5", "sound": "Organic, Wind, Strong Medium", "db": -23, "from": 1.6, "to": 2.9, "sync": "loudest", "what": "the camera swings to the next map"},
-  {"t": "s-4", "sound": "Organic, Wind, Strong Medium", "db": -23, "from": 1.6, "to": 2.9, "sync": "loudest", "what": "the camera swings to the next map"},
+  {"t": "c-4", "sound": "Organic, Wind, Strong Medium", "db": -23, "from": 2.05, "to": 2.95, "sync": "loudest", "what": "the camera swings to the next map"},
+  {"t": "m-5 +0.5", "sound": "Organic, Wind, Strong Medium", "db": -23, "from": 2.05, "to": 2.95, "sync": "loudest", "what": "the camera swings to the next map"},
+  {"t": "s-4 +1.9", "sound": "Organic, Wind, Strong Medium", "db": -23, "from": 1.95, "to": 3.0, "sync": "loudest", "what": "the camera swings to the next map"},
   {"t": 8.04, "with": "v9_opening", "sound": "Place Down On Wooden Surface", "db": -17, "what": "the card AMERICANS WHO... lands"},
   {"t": 15.8, "with": "v9_opening", "sound": "Tap On Paper", "db": -11, "what": "the kit pin touches the sheet"},
   {"t": 1.02, "without": "v9_opening", "sound": "Books, Small Pile, Heavy", "db": -10, "lowpass": 900, "what": "1780 lands: soft low hit"},
@@ -78,6 +78,7 @@
   {"track": "Eaux", "from": "p-1 -2.0", "to": "c-1 -2.0", "in": 0},
   {"track": "Incertitude", "from": "c-1 -2.0", "to": "m-1 -2.0", "in": 112.0},
   {"track": "Whispering Horizon", "from": "m-1 -2.0", "to": "s-1 -2.0", "in": 28.0},
-  {"track": "Boxes of Memories", "from": "s-1 -2.0", "to": "end", "in": "align_end"}
+  {"track": "Boxes of Memories", "from": "s-1 -2.0", "to": "s-4", "in": 90.0, "_": "from its second part; its own ending has long rests, so it is not used under the end card"},
+  {"track": "Boxes of Memories", "from": "s-4", "to": "end", "in": 1.0, "_": "its first 86 s run without a rest: the bed is continuous to the last frame"}
  ]
 }
