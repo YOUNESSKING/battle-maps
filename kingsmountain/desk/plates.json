@@ -1,0 +1,12 @@
+{
+ "_": "Plate registry: every still of the real 3D desk the kit may use. name -> sheet, cls (whole|half|low|top|corner), res, args of plate_tools/km_plate_aim.py (via render_plate_aim.sh). Files: PLATES_DIR/<sheet>/<name>.jpg + .corners.json (outside the repo). Written by plates_plan.py --write; edit by hand if needed.",
+ "plates": {
+  "carolinas/whole": {"cls": "whole", "res": "3840x2160", "args": "--view whole --lens 90 --frame-margin .13"},
+  "carolinas/half_a": {"cls": "half", "res": "3840x2160", "args": "--aim .43,.5 --cover .86 --tilt 30 --azimuth -6 --lens 60"},
+  "carolinas/corner": {"cls": "corner", "res": "3840x2160", "args": "--view whole --tilt 48 --azimuth 14 --lens 70 --props on"},
+  "kmwide/whole": {"cls": "whole", "res": "3840x2160", "args": "--view whole --lens 90 --frame-margin .13"},
+  "kmwide/low_biggerstaffs": {"cls": "low", "res": "3840x2160", "args": "--aim .44,.36 --cover .52 --tilt 37 --azimuth -7 --lens 60"},
+  "east/whole": {"cls": "whole", "res": "3840x2160", "args": "--view whole --lens 90 --frame-margin .13"},
+  "carolinas/low_ridge": {"cls": "low", "res": "3840x2160", "args": "--aim .32,.27 --cover .52 --tilt 37 --azimuth 8 --lens 60"}
+ }
+}

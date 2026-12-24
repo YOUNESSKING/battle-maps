@@ -90,7 +90,7 @@ const rb=D.unit("red",[1398,268],{t:tBa,id:"british-army-1813"}); D.hide(rb,tTh+
 D.tag("thames","THE THAMES",{t:tTh,dx:110,dy:-152,size:58,rot:0,until:tTr-.3}); D.pin("thames","blue",{t:W("m-4","Thames"),k:1.5,until:tTr-.3,id:"pin-thames"});
 D.hide(vol,tTr-.2,.4);
 /* both men, one ridge */
-D.cam(tTr-.4,2.8,{x:1318,y:985,s:.74,tilt:15,rot:-.5},"sine.inOut"); D.drift(tTr+2.4,END-tTr-2.4,{push:.05});
+D.cam(tTr-.5,1.8,{x:1318,y:985,s:.74,tilt:15,rot:-.5},"sine.inOut"); D.drift(tTr+1.3,END-tTr-1.3,{push:.05});
 D.banner([1292,1062],{side:"blue",name:"Sevier",portrait:"sevier_head.png",...NOP,t:tTr,k:1.3,id:"banner-sevier-c"});
 D.thread([[1130,905],[1180,1010],[1290,1125],[1433,1170]],P("m-4","from that"),1.1,{colour:"blue",w:6}); D.thread([[1292,1062],[1360,1125],[1433,1170]],P("m-4","from that"),1.1,{colour:"blue",w:6});
 D.pin(KM,"brass",{t:tRi,k:1.8,id:"pin-kings-mountain"}); D.tag(KM,"KINGS MOUNTAIN",{t:tRi+1/30,dx:30,dy:44,size:48,rot:-1});

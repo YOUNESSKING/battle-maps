@@ -6,7 +6,7 @@
 const F=1/30, IN=4*F, OUT=0.25, BLOCK=2*F;
 const D=window.D={F}; const DATA=window.DESK_DATA;                     // written by build_desk.py: {T0, DUR, WT, PLACES, XY, U}
 const U=DATA.U, UK=1.15*U.scale;
-window.LAND=[]; window.SHOTS=[]; window.PAPER=[]; window.DESK_WARN=[]; window.LAND_EL={};
+window.LAND=[]; window.SHOTS=[]; window.PAPER=[]; window.DESK_WARN=[]; window.LAND_EL={}; let PM=null;   /* PM = plate mode (kit/plates.js), null = the drawn desk */
 const warn=(m)=>{ window.DESK_WARN.push(m); };
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,u)=>a+(b-a)*u;
 const ez=(n)=>typeof n==="function"?n:gsap.parseEase(n||"none");
@@ -43,7 +43,7 @@ const $=(s)=>document.querySelector(s); let ov,world,tilt,scr,card,svg,ring0;
 const NS="http://www.w3.org/2000/svg";
 
 /* ---------- the stage ---------- */
-const cam={x:0,y:0,s:1,tilt:0,rot:0}, CT={}; let HOME, breathe=1; const FX=[], LB={}, XY=Object.assign({},DATA.XY);
+const cam={x:0,y:0,s:1,tilt:0,rot:0}, CT={}; let HOME, breathe=1; const FX=[], THR=[], LB={}, XY=Object.assign({},DATA.XY);
 D.px=(p)=>{ if(typeof p==="string"){ if(!XY[p]) throw new Error("no place "+p+" on this map (desk/places_*.json, kit/PLACES.md)"); return [XY[p][0]*2,XY[p][1]*2]; } return [p[0]*2,p[1]*2]; };
 const posOf=(p)=>p&&p.pos?p.pos:((q)=>()=>q)(D.px(p));                 // a unit (its tag, ring, torch or banner follows it), a place name or map px
 D.init=(o)=>{ const root=$("#root"); o=o||{};
@@ -80,6 +80,7 @@ D.drift=(t,d,o)=>{ o=o||{}; const v={}; const f=(k,dv)=>{ if(dv) v[k]=CT[k].at(t
   if(o.dx) v.x=(CT.x.at(t)+o.dx/s)/2; if(o.dy) v.y=(CT.y.at(t)+o.dy/s)/2; return D.cam(t,d,v,o.ease||"none"); };
 function camAt(t){ for(const k in CT) cam[k]=CT[k].at(t);
   if(breathe){ cam.x+=Math.sin(t*0.42)*5/cam.s; cam.y+=Math.sin(t*0.31+1.1)*4/cam.s; cam.s*=1+0.004*Math.sin(t*0.27+0.4); } }       // never a frozen frame
+const VIEWS=[]; D.view=(t,name,until)=>{ VIEWS.push({t,name,until:until==null?1e9:until}); };      // plate mode only: from t on use this desk view (whole|half|low|top|corner, or a plate name), null = automatic again; the drawn desk ignores it
 D.camAt=(t)=>{ const c={}; for(const k in CT) c[k]=CT[k].at(t); return c; };
 
 /* ---------- map-space anchors that keep their screen size ---------- */
@@ -127,15 +128,16 @@ D.column=(sides,path,o)=>{ o=o||{}; const P=D.path(path), S=new Track(0), gap=o.
   c.drop=(i,t)=>{ c.units[i].op.to(t,0.3,0,"power1.in"); c.units[i].sc.to(t,0.3,0.6,"power1.in"); }; c.hide=(t,d)=>D.hide(c.units,t,d); return c; };
 
 /* pins, thread, tags, rings */
-D.pin=(p,colour,o)=>{ o=o||{}; const f=fx(p,o.k||1.5), e=mk("div","pin "+(colour==="brass"?"":colour||""),f.el,'<div class="sh"></div><div class="nd"></div><div class="hd"></div>'), [sh,nd,hd]=e.children; f.pin=e; f.op=new Track(o.t!=null?0:1); f.lt=null;
+D.pin=(p,colour,o)=>{ o=o||{}; const f=fx(p,o.k||1.5), e=mk("div","pin "+(colour==="brass"?"":colour||""),f.el,'<div class="sh"></div><div class="nd"></div><div class="hd"></div>'), [sh,nd,hd]=e.children; f.pin=e; f.up=1; f.op=new Track(o.t!=null?0:1); f.lt=null;
   UPD.push(t=>{ sty(e,"opacity",f.op.at(t).toFixed(3)); if(f.lt==null) return; const u=EZ.in2(seg(t,f.lt-0.8,0.8)), w=t>f.lt&&t<f.lt+0.2?5*Math.sin((t-f.lt)/0.2*Math.PI*2)*(1-(t-f.lt)/0.2):0;
     for(const q of [nd,hd]) sty(q,"transform",`translate(${lerp(90,0,u).toFixed(2)}px,${lerp(-230,0,u).toFixed(2)}px) rotate(${w.toFixed(2)}deg)`); sty(sh,"transform",`translate(${lerp(150,0,u).toFixed(2)}px,${lerp(40,0,u).toFixed(2)}px) scale(${lerp(3,1,u).toFixed(3)})`); sty(sh,"opacity",u.toFixed(3)); });
   if(o.t!=null) D.pinLand(f,o.t,o); if(o.until!=null) D.hide(f,o.until); return f; };
 D.pinLand=(f,t,o)=>{ f.lt=t-BLOCK; f.op.v0=0; f.op.set(f.lt-0.8,1); D.land((o&&o.id)||"pin",f.lt,(o&&o.what)||"the pin touches the map"); return f; };     // t = the word
 D.thread=(path,t,d,o)=>{ o=o||{}; const P=D.path(path), w=o.w||7, col=({blue:"#3d63cf",red:"#c41f25"})[o.colour||"red"]||o.colour, off=new Track(110), op=new Track(1), els=[];
   for(const [st,sw,dx] of [["rgba(10,8,0,.38)",w+2,3],[col,w,0]]){ const e=document.createElementNS(NS,"path"); for(const [k,v] of [["d",P.d],["fill","none"],["stroke",st],["stroke-width",sw],["stroke-linecap","round"],["pathLength","100"]]) e.setAttribute(k,v); e.style.strokeDasharray="100 120"; if(dx) e.setAttribute("transform",`translate(${dx},${dx+4})`); svg.appendChild(e); els.push(e); }
+  THR.push({P,els});
   off.set(t,102).to(t,d,0,o.ease||"power1.inOut"); if(o.until!=null) op.to(o.until,0.5,0); UPD.push(time=>{ const v=off.at(time).toFixed(3); for(const e of els){ sty(e,"strokeDashoffset",v); sty(e,"opacity",op.at(time).toFixed(3)); } }); return {P,op,path:P}; };
-D.tag=(p,text,o)=>{ o=o||{}; const f=fx(p,o.k||1), c=mk("div","carve",f.el,text); f.op=new Track(o.t!=null?0:1); if(o.size) c.style.fontSize=o.size+"px"; if(o.size) c.style.letterSpacing=(o.size*0.156).toFixed(1)+"px"; if(o.colour) c.style.color=o.colour==="ox"?"#8b1519":o.colour; f.c=c;
+D.tag=(p,text,o)=>{ o=o||{}; const f=fx(p,o.k||1), c=mk("div","carve",f.el,text); f.up=1; f.op=new Track(o.t!=null?0:1); if(o.size) c.style.fontSize=o.size+"px"; if(o.size) c.style.letterSpacing=(o.size*0.156).toFixed(1)+"px"; if(o.colour) c.style.color=o.colour==="ox"?"#8b1519":o.colour; f.c=c;
   const tf=`translate(${o.dx==null?50:o.dx}px,${o.dy==null?-130:o.dy}px) rotate(${o.rot==null?-1.2:o.rot}deg)`; c.style.transform=tf; if(o.t!=null){ f.op.to(o.t-IN,IN,1,"power3.out"); D.land(o.id||slug(text),o.t,"tag "+text,{el:c}); window.PAPER.push(+o.t.toFixed(3)); } if(o.until!=null) D.hide(f,o.until);
   UPD.push(t=>{ sty(c,"opacity",f.op.at(t).toFixed(3)); sty(c,"filter",glow(t,1.7)); }); return f; };
 const RP="M8,52 C6,18 40,4 62,6 C92,9 98,36 94,58 C90,88 54,97 30,93 C8,89 4,66 12,44";
@@ -208,15 +210,16 @@ function darkCard(o,t,leak){ const tk=o.kickerT==null?t:o.kickerT, a=o.darkFrom=
 D.chapter=(t,o)=>darkCard(o,t,true); D.cardDark=(t0,t1,o)=>darkCard(Object.assign({until:t1,darkFrom:t0-.5,darkDur:.5},o),t0,false);
 
 /* commanders: kit/banner.js draws it (one file, so V7's version can be dropped in), the kit places and times it */
-D.banner=(p,o)=>{ if(!window.DeskBanner) throw new Error("kit/banner.js missing"); if(!("portrait" in o)) throw new Error("D.banner: give portrait: 'file' or portrait: null (no authentic likeness = no face)"); const f=fx(p,o.k||1), b=window.DeskBanner.build({side:SIDE[o.side],name:o.name,pennant:o.pennant,src:o.portrait?"assets/"+o.portrait:null,focus:o.focus,U}); f.el.appendChild(b.el); f.op=new Track(o.t!=null?0:1); b.el.classList.add("dbanner");
+D.banner=(p,o)=>{ if(!window.DeskBanner) throw new Error("kit/banner.js missing"); if(!("portrait" in o)) throw new Error("D.banner: give portrait: 'file' or portrait: null (no authentic likeness = no face)"); const f=fx(p,o.k||1), b=window.DeskBanner.build({side:SIDE[o.side],name:o.name,pennant:o.pennant,src:o.portrait?"assets/"+o.portrait:null,focus:o.focus,U}); f.el.appendChild(b.el); f.up=1; f.op=new Track(o.t!=null?0:1); b.el.classList.add("dbanner");
   if(o.t!=null){ f.op.to(o.t-IN,IN,1,"power3.out"); D.land(o.id||"banner-"+slug(o.name),o.t,"banner "+o.name,{el:b.plaque||b.el}); window.PAPER.push(+o.t.toFixed(3)); } if(o.until!=null) D.hide(f,o.until);
   UPD.push(t=>{ const a=f.op.at(t); sty(b.el,"opacity",a.toFixed(3)); if(a<=0) return; const u=o.t==null?1:EZ.out3(seg(t,o.t-IN,IN)); sty(b.el,"transform",`translate(${o.dx||0}px,${o.dy||0}px) scale(${lerp(.86,1,u).toFixed(4)})`); sty(b.el,"filter",glow(t,1.7)); b.frame(t); }); return f; };
 
 /* ---------- one frame ---------- */
-D._frame=(t)=>{ camAt(t); world.style.transform=`translate(${960-cam.x*cam.s}px,${540-cam.y*cam.s}px) scale(${cam.s})`; tilt.style.transform=`rotateX(${cam.tilt}deg) rotateZ(${cam.rot}deg)`;
-  for(const f of FX){ const p=f.pos(t); f.el.style.transform=`translate(${p[0]}px,${p[1]}px) scale(${f.pl?plScale(cam.s):f.k/cam.s})`; }
+D._frame=(t)=>{ camAt(t); if(PM) PM.frame(t); else { world.style.transform=`translate(${960-cam.x*cam.s}px,${540-cam.y*cam.s}px) scale(${cam.s})`; tilt.style.transform=`rotateX(${cam.tilt}deg) rotateZ(${cam.rot}deg)`;
+  for(const f of FX){ const p=f.pos(t); f.el.style.transform=`translate(${p[0]}px,${p[1]}px) scale(${f.pl?plScale(cam.s):f.k/cam.s})`; } }
   for(const u of UPD) u(t); for(const u of LATE) u(t); weather(t); clearNames(t); };
 D.finish=()=>{ window.LAND.sort((a,b)=>a.t-b.t); for(const c of window.LAND) if(c.t<-0.05||c.t>D.DUR+0.05) warn(`landing ${c.id} at ${c.t}s is outside the scene (0-${D.DUR})`);
   const P=[...window.PAPER,...window.SHOTS,...window.LAND.map(c=>c.t)].filter(t=>t>=0&&t<=D.DUR).sort((a,b)=>a-b); let q=0; for(const t of P.concat([D.DUR])){ if(t-q>4.5) warn(`nothing new between ${q.toFixed(1)} and ${t.toFixed(1)} s (rule: something every 2-4 s)`); q=t; }
+  if(DATA.PLATES&&window.DeskPlates) PM=window.DeskPlates({D,DATA,CT,cam,FX,THR,plScale,world,sty,clamp,lerp,ez,warn,VIEWS,camAt});
   tl.to({},{duration:D.DUR},0); tl.eventCallback("onUpdate",()=>D._frame(tl.time())); D._frame(0); return tl; };
 })();

@@ -100,3 +100,10 @@ svg.th{position:absolute;left:0;top:0;overflow:visible}
 .chap .rule{position:absolute;left:810px;top:446px;width:300px;height:3px;background:#c9a35a}
 .chap .t{position:absolute;left:0;top:480px;width:1920px;text-align:center;font:700 150px/1 "Cinzel",serif;letter-spacing:16px}
 .chap .s{position:absolute;left:0;width:1920px;text-align:center;font:italic 500 54px/1.2 "Garamond",serif;color:#d8c9a4}
+/* ---- plate mode: the desk is a still of the 3D set; only the map-space overlay and the papers are ours ---- */
+#plates{position:absolute;inset:0;overflow:hidden;background:#0b0705}
+.pm #persp{perspective:none}
+.pm #tilt{transform:none!important}
+.pm #world>*:not(#ov):not(.crn){display:none!important}
+.pm #lamp,.pm #vig{display:none}
+.pm #grain{opacity:.06}

@@ -5,7 +5,7 @@
 import argparse, io, json, os, subprocess
 from stills import stills
 from PIL import Image, ImageDraw, ImageFont
-K = os.path.dirname(os.path.abspath(__file__)); a = argparse.ArgumentParser(); a.add_argument("scene"); a.add_argument("--mp4"); a.add_argument("--only"); a.add_argument("--no-sheet", action="store_true"); a = a.parse_args(); d0 = f"{K}/scenes/{a.scene}"
+K = os.path.dirname(os.path.abspath(__file__)); a = argparse.ArgumentParser(); a.add_argument("scene"); a.add_argument("--mp4"); a.add_argument("--only"); a.add_argument("--no-sheet", action="store_true"); a.add_argument("--plates", action="store_true"); a = a.parse_args(); d0 = f"{K}/{'scenes_p' if a.plates else 'scenes'}/{a.scene}"
 if subprocess.run(["node", f"{K}/kit/probe.cjs", d0]).returncode: raise SystemExit("probe failed")
 L = json.load(open(f"{d0}/land.json"))["land"]; S = json.load(open(f"{d0}/scene.json")); words = [(w[2], w[1]) for w in S["words"]]; n = S["frames"]
 if a.only: L = [c for c in L if c["id"] in a.only.split(",")]
@@ -29,4 +29,4 @@ if not a.no_sheet:
     F = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15); cw, ch = 980, 300; SH = Image.new("RGB", (3 * cw, (len(L) + 2) // 3 * ch), (18, 18, 18)); d = ImageDraw.Draw(SH)
     for k, c in enumerate(L):
         x, y = k % 3 * cw, k // 3 * ch; f = min(n - 1, c["frame"]); SH.paste(im[max(0, c["frame"] - 4)].resize((480, 270)), (x + 4, y + 26)); SH.paste(im[f].resize((480, 270)), (x + 492, y + 26)); d.text((x + 6, y + 4), f"{c['id'][:30]} | f{f - 4} -> f{f} ({c['t']:.2f}s) | \"{c['say']}\" ({c['off']:+d}f)", font=F, fill=(240, 220, 150))
-    os.makedirs(f"{K}/build", exist_ok=True); SH.save(f"{K}/build/{a.scene}_land.jpg", quality=86); print("sheet", f"{K}/build/{a.scene}_land.jpg")
+    os.makedirs(f"{K}/build", exist_ok=True); SH.save(f"{K}/build/{a.scene}{"_p" if a.plates else ""}_land.jpg", quality=86); print("sheet", f"{K}/build/{a.scene}{"_p" if a.plates else ""}_land.jpg")

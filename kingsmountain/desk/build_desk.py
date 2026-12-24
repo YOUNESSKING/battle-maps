@@ -7,7 +7,7 @@ Output desk/scenes/SCENE/ = index.html, data.js, scene.js, kit/, assets/ (hard l
 scene script is looked for in desk/assets, assets/media/archive, assets/media, assets and linked; a missing file stops the build."""
 import argparse, glob, json, os, re, shutil, subprocess, sys
 K = os.path.dirname(os.path.abspath(__file__)); KM = os.path.dirname(K); R = os.path.dirname(KM)
-a = argparse.ArgumentParser(); [a.add_argument(x) for x in ("scene", "sheet", "first", "last")]; a.add_argument("--pre", type=float, default=0); a.add_argument("--post", type=float, default=0); a.add_argument("--audio", default=f"{KM}/audio"); a.add_argument("--no-lint", action="store_true"); a = a.parse_args()
+a = argparse.ArgumentParser(); [a.add_argument(x) for x in ("scene", "sheet", "first", "last")]; a.add_argument("--pre", type=float, default=0); a.add_argument("--post", type=float, default=0); a.add_argument("--audio", default=f"{KM}/audio"); a.add_argument("--no-lint", action="store_true"); a.add_argument("--plates", nargs="?", const="on", default=os.environ.get("DESK_PLATES") or None, help="on = the 3D desk stills (desk/scenes_p/SCENE); partial = with whatever plates exist (proofs)"); a = a.parse_args()
 def key(p): return p.get("key") or re.match(r"[A-Z ]*:?\s*([\w-]+)", p["tag"])[1]
 T = json.load(open(f"{a.audio}/timing.json")); W = json.load(open(f"{a.audio}/word_times.json")); P = T["paragraphs"]; ks = [w["key"] for w in W["paragraphs"]]
 if len(ks) != len(P): sys.exit(f"timing.json has {len(P)} paragraphs, word_times.json {len(ks)}: re-run word_times.py")
@@ -16,7 +16,15 @@ if bad: sys.exit(f"timing.json and word_times.json disagree on {bad}: re-run wor
 i0, i1 = ks.index(a.first), ks.index(a.last); t0 = P[i0]["start"] - a.pre; t1 = (P[i1 + 1]["start"] if i1 + 1 < len(P) else T["duration"]) + a.post
 if t0 < -1e-6: sys.exit(f"--pre {a.pre} starts before the film")
 n = round((t1 - t0) * 30); dur = n / 30
-out = f"{K}/scenes/{a.scene}"; src = f"{K}/scenes-src/{a.scene}.js"; sh = f"{K}/sheets/{a.sheet}"
+PLATES = None
+if a.plates:      # stills of the real desk (outside the repo); a missing one = the drawn desk for this scene
+    PD = os.environ.get("PLATES_DIR", "/home/user/kits/first-light/work_kingsmountain/plates"); reg = {k: v for k, v in json.load(open(f"{K}/plates.json"))["plates"].items() if k.split("/")[0] == a.sheet}
+    have = {k: v for k, v in reg.items() if os.path.exists(f"{PD}/{k}.jpg") and os.path.exists(f"{PD}/{k}.corners.json")}; pf = f"{K}/plates_plan.json"
+    need = json.load(open(pf))["scenes"].get(a.scene, {}).get("plates") if os.path.exists(pf) else None; miss = [k for k in (need or reg) if k not in have]
+    if miss: print("PLATES MISSING for", a.scene + ":", ", ".join(miss))
+    if not any(v["cls"] == "whole" for v in have.values()) or (miss and a.plates != "partial"): print("-> scenes_p/ gets the drawn desk for this scene instead")
+    else: PLATES = {k: v for k, v in have.items() if not need or k in need or v["cls"] == "whole"}
+out = f"{K}/{'scenes_p' if a.plates else 'scenes'}/{a.scene}"; src = f"{K}/scenes-src/{a.scene}.js"; sh = f"{K}/sheets/{a.sheet}"
 js = open(src).read()
 if re.search(r"Math\.random|Date\.now|new Date|setTimeout|setInterval|requestAnimationFrame", js): sys.exit("scene script uses random / wall-clock calls: not deterministic")
 shutil.rmtree(out, ignore_errors=True); os.makedirs(f"{out}/assets/fonts"); os.makedirs(f"{out}/kit")
@@ -35,11 +43,15 @@ for f in sorted(names):
     s = next((p for p in (f"{d}/{x}" for d in (f"{K}/assets", f"{KM}/assets/media/archive", f"{KM}/assets/media", f"{KM}/assets") for x in (f, ALIAS.get(f, f))) if os.path.exists(p)), None)
     if not s: sys.exit(f"image {f} not found in desk/assets, assets/media/archive, assets/media, assets")
     os.makedirs(os.path.dirname(f"{out}/assets/{f}"), exist_ok=True); link(s, f"{out}/assets/{f}")
+pj = []
+for k, v in (PLATES or {}).items():
+    c = json.load(open(f"{PD}/{k}.corners.json")); fn = "plate_" + k.replace("/", "_") + ".jpg"; link(f"{PD}/{k}.jpg", f"{out}/assets/{fn}")
+    pj.append(dict(name=k.split("/")[1], cls=v["cls"], img=fn, w=c["width"], h=c["height"], q=c["width"] / int(v["res"].split("x")[0]), M=[x for r in c["flat_mapping"]["through_print_corners_flat"]["matrix_print_unit_square_to_pixels"] for x in r], grid=c["print_grid"]["points"]))
 PL = json.load(open(f"{sh}/places.json")); U = json.load(open(f"{KM}/units.json"))
 wt = [[p["key"], w["w"], round(w["start"] - t0, 3)] for p in W["paragraphs"] for w in p["words"]]
 json.dump({"scene": a.scene, "t0": round(t0, 4), "duration": dur, "frames": n, "sheet": a.sheet, "words": wt}, open(f"{out}/scene.json", "w"))
-open(f"{out}/data.js", "w").write("window.DESK_DATA=" + json.dumps(dict(SCENE=a.scene, SHEET="sheet.jpg", T0=round(t0, 4), DUR=dur, WT=wt, PLACES=PL["places"], XY=PL["xy"], U=U)) + ";\n")
-for f in ("desk.js", "banner.js"): shutil.copy(f"{K}/kit/{f}", f"{out}/kit/{f}")
+open(f"{out}/data.js", "w").write("window.DESK_DATA=" + json.dumps(dict(SCENE=a.scene, SHEET="sheet.jpg", T0=round(t0, 4), DUR=dur, WT=wt, PLACES=PL["places"], XY=PL["xy"], U=U, PLATES=pj or None)) + ";\n")
+for f in ("desk.js", "banner.js", "plates.js"): shutil.copy(f"{K}/kit/{f}", f"{out}/kit/{f}")
 shutil.copy(src, f"{out}/scene.js"); css = open(f"{K}/kit/desk.css").read()
 open(f"{out}/hyperframes.json", "w").write("{}\n")
 open(f"{out}/index.html", "w").write(f"""<!doctype html>
@@ -56,7 +68,7 @@ open(f"{out}/index.html", "w").write(f"""<!doctype html>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{dur:.4f}" data-width="1920" data-height="1080"></div>
 <script src="data.js"></script>
 <script src="kit/desk.js"></script>
-<script src="kit/banner.js"></script>
+<script src="kit/banner.js"></script>{chr(10) + '<script src="kit/plates.js"></script>' if pj else ""}
 <script src="scene.js"></script>
 <script>
 window.__timelines = window.__timelines || {{}};

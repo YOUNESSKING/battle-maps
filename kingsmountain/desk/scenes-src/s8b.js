@@ -16,11 +16,11 @@ D.ring(KM,tH,{w:230,h:150,until:tWk-.2,id:"ring-one-hour"}); D.ring(BIG,tWk,{w:2
 const S={right:110,top:800}; D.slip(tH,tWk-.2,"ONE HOUR",{...S,size:84}); D.slip(tWk,tWe-.2,"ONE WEEK",{...S,size:84,ox:true});
 [[520,470],[560,330],[600,610],[760,440]].forEach((p,i)=>D.move(vic[i],[p],tWe-.1+.1*i,2.6,"sine.inOut")); D.land("they-go-home",tWe,"the blue boxes go home over the mountains");
 for(const k of ["sycamore_shoals","gilbert_town"]) nm[k].to(tWe-.2,.4,0);   // the men go home over these two names: they leave, they never blink
-D.slip(tTw,tPr-.3,"TWO NEW STATES",{...S,size:72});
+D.slip(tTw,tPr-.3,"TWO NEW STATES",{...S,size:64});
 /* the prisoners come off their road and settle down, their red gone */
 const grey=(u,t,d)=>{ const v=document.createElement("div"); v.style.cssText="position:absolute;inset:0;background:#8d8674;opacity:0"; u.b.appendChild(v); D.always(q=>{ v.style.opacity=(.62*Math.max(0,Math.min(1,(q-t)/d))).toFixed(3); }); };
 const nb=[]; const road=[[1618,555],[1470,622],[1330,650],[1312,760]], home=[[1640,860],[1580,1020],[1040,1040],[740,930]], red=road.map((p,i)=>D.unit("red",p,{t:tPr+.08*i,k:.8,id:i?null:"the-prisoners"}));
-red.forEach((u,i)=>{ D.move(u,[home[i]],tWa+.08*i,1.7,"sine.inOut"); grey(u,tNe-.3+.08*i,1.2); nb.push(D.unit("blue",[home[i][0]+150,home[i][1]],{t:tNe+.1*i,k:.8,id:i?null:"neighbours-again"})); }); D.hide(vic,tBr-.2,.5); D.land("they-walk-away",tWa,"the red boxes leave the road");
+red.forEach((u,i)=>{ D.move(u,[home[i]],tWa+.08*i,1.7,"sine.inOut"); grey(u,tNe-.3+.08*i,1.2); nb.push(D.unit("blue",[home[i][0]+150,home[i][1]],{t:tNe+.1*i,k:.8,id:i?null:"neighbours-again"})); }); D.hide(vic,tBr-.2,.5); nm.charlotte.to(tWa-.1,.4,0); D.land("they-walk-away",tWa,"the red boxes leave the road");
 D.cam(tBr-.3,3.2,{x:1300,y:850,s:.62,tilt:16,rot:-.7},"sine.inOut"); D.drift(tBr+2.9,t5-tBr-3.2,{push:.05});
 D.ring(KM,tLi,{w:220,h:150,until:t5-.2,id:"ring-the-one-briton"});
 SRC(D.picture(tCa,t5-.25,{img:"pic_nps_ferguson_grave_cairn.jpg",cap:"FERGUSON’S GRAVE TODAY",credit:"National Park Service photograph",w:660,h:560,right:80,top:200,focus:"40% 60%",kenburns:{from:[1.02,0,0],to:[1.10,1,-1]}}));
