@@ -3,13 +3,14 @@
   render_move.py rise|pullback [--frames 0,53,107 (proof stills, no encode)] [--plan]      resumable: finished frames are skipped, run it again after a stop
 rise      kmwide sheet: straight down on Kings Mountain -> the plate view of desk scene q4 at 3.6 s (plate kmwide/whole_nokey); replaces q4 frames 0..107, q4 frame 108 is next
 pullback  carolinas sheet: the last plate view of desk scene s8b (plate carolinas/corner) -> back and up over the desk
-Per shot: moves/<shot>_<key>/f_NNNN.png (raw), g_NNNN.png (graded exactly as the plate: same light correction, taken with the print's own
-coordinates), <shot>_uv.json (where the print is, EVERY frame), out/<name>.mp4 + out/<name>.DONE."""
+Per shot: moves/<shot>_<key>/f_NNNN.png (raw), g_NNNN.png (graded exactly as the plate: same light and colour correction, with the plate's
+own coefficients in the print's coordinates), <shot>_uv.json (where the print is, EVERY frame), out/<name>.mp4 + out/<name>.DONE."""
 import hashlib, json, os, subprocess, sys
 import numpy as np
 from PIL import Image
 W = os.environ.get('FIRST_LIGHT_WORK', '/home/user/kits/first-light/work_kingsmountain'); R = '/home/user/battle-maps'; D = f'{R}/kingsmountain/desk'; HERE = os.path.dirname(os.path.abspath(__file__))
 os.environ.setdefault('BLENDER', '/home/user/kits/blender-4.4.1-linux-x64/blender')
+sys.path.insert(0, f'{D}/plate_tools'); import plate_colour as pc
 SHOTS = {
  'rise': dict(sheet='kmwide', plate='kmwide/whole_nokey', n=108, join=107, out='shotA_rise', view='.715101,-741.698,-209.234', move='--from-uv .6205,.642 --cover-from .22'),
  'pullback': dict(sheet='carolinas', plate='carolinas/corner', n=210, join=0, out='shotB_pullback', view='.545,-61.286,-62.726', move='--back 1.45 --tilt-to 28 --az-to 6'),
@@ -25,10 +26,11 @@ def where(M, w, h, q):
 def fit(pts, s):                      # print unit square (v down) -> picture px
     P = np.array(pts, float); src = np.c_[P[:, 0], 1 - P[:, 1]]; dst = P[:, 2:] * s; near = (np.abs(dst[:, 0] - 960 * s) < 1500 * s) & (np.abs(dst[:, 1] - 540 * s) < 900 * s); near = near if near.sum() > 12 else near | True
     import cv2; return cv2.findHomography(src[near].astype('float64'), dst[near].astype('float64'))[0]
-def grade(raw, out, M, k, mean):
+def grade(raw, out, M, k, mean, G, c):
     im = np.asarray(Image.open(raw).convert('RGB')).astype('float32') / 255; h, w = im.shape[:2]; u, v, ok = where(M, w // 4, h // 4, 4); u = np.where(ok, np.clip(u, 0, 1), .5)
-    g = np.exp(-.65 * (quad(u, np.clip(v, 0, 1)) @ k - mean) + np.clip(-.10 - mean, -.1, .32)).reshape(h // 4, w // 4).astype('float32')
-    x = im * np.asarray(Image.fromarray(g).resize((w, h), Image.BICUBIC))[..., None]; x = np.where(x > .8, .8 + .2 * np.tanh((x - .8) / .2), x); Image.fromarray((np.clip(x, 0, 1) * 255 + .5).astype('uint8')).save(out + '.part.png'); os.replace(out + '.part.png', out)
+    g = np.exp(-(1 - pc.KEEP(pc.WARMTH)) * (quad(u, np.clip(v, 0, 1)) @ k - mean) + np.clip(-.10 - mean, -.1, .32)).reshape(h // 4, w // 4).astype('float32')
+    x = im * np.asarray(Image.fromarray(g).resize((w, h), Image.BICUBIC))[..., None]; x = np.where(x > .8, .8 + .2 * np.tanh((x - .8) / .2), x); base = (np.clip(x, 0, 1) * 255 + .5).astype('uint8')
+    uv, m = pc.uv_mask(G, w, h); Image.fromarray(pc.apply((im * 255 + .5).astype('uint8'), uv, m, c, pc.LEVEL, base=base)).save(out + '.part', 'PNG'); os.replace(out + '.part', out)      # the map in the sheet's colours, with the plate's own coefficients
 def main():
     name = sys.argv[1]; s = SHOTS[name]; frames = sys.argv[sys.argv.index('--frames') + 1] if '--frames' in sys.argv else 'all'; sheet = f"{D}/sheets/{s['sheet']}/sheet_nokey.jpg"
     pa = json.load(open(f'{D}/plates.json'))['plates'][s['plate']]['args'].split(); samples = '8'
@@ -42,14 +44,12 @@ def main():
     if r.returncode: sys.exit('Blender stopped; run the same command again to resume')
     if '--plan' in sys.argv: return
     uv = json.load(open(uvf)); png = f"{W}/plates/{s['plate']}.png"; have = [n for n in range(s['n']) if os.path.exists(f'{d}/f_{n:04d}.png')]
-    if os.path.exists(png) and os.path.exists(png[:-4] + '.key'): k, mean = coef(png, np.array(json.load(open(png[:-4] + '.corners.json'))['flat_mapping']['through_print_corners_flat']['matrix_print_unit_square_to_pixels']), sheet)
-    elif frames != 'all': k, mean = coef_join(f"{d}/f_{s['join']:04d}.png", fit(uv[str(s['join'])], 1), sheet); print('NOTE the plate', s['plate'], 'is not rendered yet: proof graded from the join frame itself')
-    else: sys.exit(f"all frames are rendered; waiting for the plate {s['plate']} (grade): run again when it exists")
-    for n in have: grade(f'{d}/f_{n:04d}.png', f'{d}/g_{n:04d}.png', fit(uv[str(n)], 1), k, mean)
+    if not (os.path.exists(png) and os.path.exists(png[:-4] + '.key')): sys.exit(f"waiting for the plate {s['plate']} (it gives the grade): run again when it exists")
+    pj = json.load(open(png[:-4] + '.corners.json')); k, mean = coef(png, np.array(pj['flat_mapping']['through_print_corners_flat']['matrix_print_unit_square_to_pixels']), sheet)
+    c = pc.fit(np.asarray(Image.open(png).convert('RGB')), np.array(pj['print_grid']['points'], 'float32'), np.asarray(Image.open(sheet).convert('RGB')))
+    for n in have: grade(f'{d}/f_{n:04d}.png', f'{d}/g_{n:04d}.png', fit(uv[str(n)], 1), k, mean, np.array(uv[str(n)], 'float32')[:, 2:].reshape(21, 33, 2), c)
     if frames != 'all': return
     assert len(have) == s['n']; os.makedirs(f'{W}/out', exist_ok=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-y', '-framerate', '30', '-i', f'{d}/g_%04d.png', '-frames:v', str(s['n']), '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart', out + '.w.mp4'], check=True); os.replace(out + '.w.mp4', out + '.mp4')
     open(out + '.DONE', 'w').write(json.dumps({'frames_dir': d, 'n': s['n'], 'uv': uvf})); print('DONE', out + '.mp4')
-def coef_join(png, M, sheet):
-    im = Image.open(png).convert('RGB').resize((3840, 2160)); t = png + '.x2.png'; im.save(t); r = coef(t, np.diag([2, 2, 1]) @ M, sheet); os.remove(t); return r
 if __name__ == '__main__': main()

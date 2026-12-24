@@ -11,7 +11,8 @@ for a in "$@"; do
   s=${a%%:*}; r=""; o=desk/$O/$s.mp4
   if [[ "$a" == *:* ]]; then rg=${a#*:}; r="--start ${rg%-*} --end ${rg#*-}"; o=desk/$O/${s}_${rg}.mp4; fi
   if [ -n "$PLATES" ]; then
-    if [ -f "$o.ok" ] && [ "$o" -nt desk/$S/$s/index.html ] && [ "$o" -nt desk/scenes-src/$s.js ] && [ "$o" -nt desk/kit/plates.js ] && [ "$o" -nt desk/kit/desk.js ]; then echo "skip $o"; continue; fi
+    PD=${PLATES_DIR:-/home/user/kits/first-light/work_kingsmountain/plates}; new=0; for p in $(python3 -c "import json;print(*json.load(open('desk/plates_plan.json'))['scenes'].get('$s',{}).get('plates',[]))"); do [ "$PD/$p.jpg" -nt "$o" ] && new=1; done      # a regraded plate = render the scene again
+    if [ $new = 0 ] && [ -f "$o.ok" ] && [ "$o" -nt desk/$S/$s/index.html ] && [ "$o" -nt desk/scenes-src/$s.js ] && [ "$o" -nt desk/kit/plates.js ] && [ "$o" -nt desk/kit/desk.js ]; then echo "skip $o"; continue; fi
     MODE=on bash tools/desk_plates_build_km.sh $s > logs/desk_p_build_$s.log 2>&1
     grep -q "^PLATES: all final" logs/desk_p_build_$s.log || { echo "WAITING $s: $(grep -m1 -E 'PLATES MISSING|NOT FINAL|FAILED' logs/desk_p_build_$s.log)"; [ -n "$DRAFT" ] || continue; }
   fi
