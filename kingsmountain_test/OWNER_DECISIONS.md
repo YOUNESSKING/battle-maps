@@ -152,3 +152,18 @@ The owner's words, verbatim: "The v9 should be a lock one now and make sure no f
 - Relayed decisions: the whip swing at the desk join stays for now, the one-move version stays buildable (`"style": "blend"`); the kit title words stay as they are, no orbit re-render; the diary slip and Campbell's faceless banner stay; the tally card reads THIRTY OR MORE CONDEMNED so that it agrees with the diary passage beside it.
 - My choices in the final rounds (pre-approved; listed for the owner): unit boxes sized with CSS zoom so they never shrink; the battle's date slip is the desk part's own slip; a 12-frame dissolve between battle scenes 3 and 4 (same framing, different vignette); the music bed carries on under the battle (it used to stop at the first join); the 13-star US flag replaces the many-star file in the kit slot (a truth fix); the soft landing at 19.30 s lowered to -15 dB; tesseract installed in this container for the gate's label check (`apt-get install -y tesseract-ocr`).
 - AWAITING THE OWNER'S WORD (my choices, which I told the critics to treat as settled): three cards on screen together at 91.8-93.6 s (the comparison 600+ / 130 / WHERE DID THE REST GO?); the word PRISONERS standing on its counter card before it is spoken; the one-line key plate keeping the two-line plate's size (24-36 s); red pins for the battle day and a gold pin for the story's return; the night tint on the boxes at Biggerstaff's; the side key away 45-61 s; the date slip flipping through a few empty frames at 86.3 and 93.9 s; hand-placed highlighter marks on the diary cuttings; the time card as a second, heavier card under the date slip; the quote card on screen for 2.0 s; the plain cut between two battle scenes at 20.97 s; the unit boxes sitting UNDER the battle's warm grade (red measures (222, 91, 44) against #d4472f, blue about (38, 72, 150) against #1e3f94).
+
+## 31. The battle-map test was stopped by the owner; the film's own maps are the default (owner, 2026-12-24, relayed by the parent session)
+
+The owner's words, verbatim, in order:
+- "that map is not right ... he used only one bush, one type of trees. No, because there's roads, there's multiple different types of everything. This shouldn't be on a desk. I mean, remember we dived in, so the battle shouldn't be on a desk."
+- "I see that it's struggling to reach the desired look for the map. I mean, it's reinventing the wheel ... I think it's looking at only one reference and getting a lot wrong."
+- "You shouldn't put a lot of trees at the ridge. It doesn't look right."
+- "Stop. I mean, the old one that's actually in the film are better."
+- "Can you lock that style in main and make it the default"
+
+Outcome: no new battle map. The Kings Mountain film's maps, as delivered, are the default for every new film (CLAUDE.md "THE MAP LOCK", STYLE_LOCK 2k, on main by the parent session). Nothing from this test goes into the film, the kit or any rule. The record of what was tried is `battle_desk/README.md`; the branch `claude/test-kings-mountain` is left unmerged.
+
+- My choices during the test (none of them stands as a rule): the road and the spring drawn from Park Service texts plus the surface model; "Long Branch" as the stream's name; a tents-and-wagons camp layout; the bake's colours taken from the desk sheet's print; unit box option 2 (a thin counter).
+- Still open with the owner from item 30, unchanged: the whip at 10.3 s; the unit boxes under the battle grade in V9; my own choices listed there.
+- The voice test (version A with real pauses, `battle_desk/voice_test/`) was built but nobody has listened to it; it is not a decision.
