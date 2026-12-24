@@ -62,3 +62,9 @@
 !/v9_lock_manifest.json
 !/v5/places.json
 !/assets/media/archive/ferguson_miniature_250.jpg
+# the battle map test (owner 24 Dec): our painter, its sources, the critics' rounds (the 5760 px pictures and the voice files stay out)
+!/battle_desk/
+/battle_desk/build/
+/battle_desk/rounds/*_map_5760.jpg
+/battle_desk/voice/*.wav
+/battle_desk/__pycache__/

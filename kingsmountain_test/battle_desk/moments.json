@@ -1,0 +1,673 @@
+{
+ "_": "Unit positions in kmridge map px, from the finished film's own battle scenes (kingsmountain/scenes-src/_hq_common, _hq_h2.._hq_h4), chapter-2 unit set: 12 red (r0-r9 Loyalist militia, pv Provincials, fg Ferguson) and 9 blue columns. Film seconds from kingsmountain/audio/timing.json.",
+ "names": {
+  "cam": "Campbell",
+  "she": "Shelby",
+  "sev": "Sevier",
+  "mcd": "McDowell",
+  "win": "Winston",
+  "chr": "Chronicle",
+  "cle": "Cleveland",
+  "lac": "Lacey",
+  "wil": "Williams",
+  "fg": "Ferguson",
+  "pv": "Provincials"
+ },
+ "moments": [
+  {
+   "id": "ring",
+   "title": "1. About three o'clock: the ring closes",
+   "film_s": 387.7,
+   "words": "At about three in the afternoon, the ring closed. The ridge was surrounded.",
+   "red": {
+    "r0": [
+     1333,
+     870
+    ],
+    "r1": [
+     1367,
+     850
+    ],
+    "r2": [
+     1401,
+     830
+    ],
+    "r3": [
+     1436,
+     810
+    ],
+    "r4": [
+     1462,
+     777
+    ],
+    "pv": [
+     1478,
+     803
+    ],
+    "r5": [
+     1497,
+     757
+    ],
+    "r6": [
+     1512,
+     783
+    ],
+    "fg": [
+     1531,
+     737
+    ],
+    "r7": [
+     1546,
+     763
+    ],
+    "r8": [
+     1565,
+     717
+    ],
+    "r9": [
+     1581,
+     743
+    ]
+   },
+   "blue": {
+    "cam": [
+     1340,
+     931
+    ],
+    "sev": [
+     1444,
+     882
+    ],
+    "mcd": [
+     1515,
+     840
+    ],
+    "win": [
+     1601,
+     786
+    ],
+    "chr": [
+     1630,
+     696
+    ],
+    "cle": [
+     1496,
+     698
+    ],
+    "lac": [
+     1432,
+     736
+    ],
+    "wil": [
+     1368,
+     773
+    ],
+    "she": [
+     1283,
+     834
+    ]
+   },
+   "src": "h2 at 18.0 s (ring 66 px off the axis)"
+  },
+  {
+   "id": "up",
+   "title": "2. Campbell and Shelby go up the south-west end",
+   "film_s": 392.6,
+   "words": "Campbell's and Shelby's men went up first.",
+   "red": {
+    "r0": [
+     1333,
+     870
+    ],
+    "r1": [
+     1367,
+     850
+    ],
+    "r2": [
+     1401,
+     830
+    ],
+    "r3": [
+     1436,
+     810
+    ],
+    "r4": [
+     1462,
+     777
+    ],
+    "pv": [
+     1478,
+     803
+    ],
+    "r5": [
+     1497,
+     757
+    ],
+    "r6": [
+     1512,
+     783
+    ],
+    "fg": [
+     1531,
+     737
+    ],
+    "r7": [
+     1546,
+     763
+    ],
+    "r8": [
+     1565,
+     717
+    ],
+    "r9": [
+     1581,
+     743
+    ]
+   },
+   "blue": {
+    "cam": [
+     1339,
+     912
+    ],
+    "sev": [
+     1444,
+     882
+    ],
+    "mcd": [
+     1515,
+     840
+    ],
+    "win": [
+     1601,
+     786
+    ],
+    "chr": [
+     1630,
+     696
+    ],
+    "cle": [
+     1496,
+     698
+    ],
+    "lac": [
+     1432,
+     736
+    ],
+    "wil": [
+     1368,
+     773
+    ],
+    "she": [
+     1300,
+     844
+    ]
+   },
+   "arrows": [
+    [
+     "cam",
+     [
+      1340,
+      931
+     ],
+     [
+      1339,
+      912
+     ]
+    ],
+    [
+     "she",
+     [
+      1283,
+      834
+     ],
+     [
+      1300,
+      844
+     ]
+    ]
+   ],
+   "src": "h3 0.3-1.6 s"
+  },
+  {
+   "id": "charge",
+   "title": "3. The bayonet charge drives them back down",
+   "film_s": 398.9,
+   "words": "Ferguson answered with a bayonet charge. The riflemen had no bayonets, so they ran, to the bottom of the hill.",
+   "red": {
+    "r0": [
+     1342,
+     928
+    ],
+    "r1": [
+     1387,
+     906
+    ],
+    "r2": [
+     1305,
+     824
+    ],
+    "r3": [
+     1436,
+     810
+    ],
+    "r4": [
+     1462,
+     777
+    ],
+    "pv": [
+     1420,
+     877
+    ],
+    "r5": [
+     1497,
+     757
+    ],
+    "r6": [
+     1512,
+     783
+    ],
+    "fg": [
+     1531,
+     737
+    ],
+    "r7": [
+     1546,
+     763
+    ],
+    "r8": [
+     1565,
+     717
+    ],
+    "r9": [
+     1581,
+     743
+    ]
+   },
+   "blue": {
+    "cam": [
+     1341,
+     969
+    ],
+    "sev": [
+     1444,
+     882
+    ],
+    "mcd": [
+     1515,
+     840
+    ],
+    "win": [
+     1601,
+     786
+    ],
+    "chr": [
+     1630,
+     696
+    ],
+    "cle": [
+     1496,
+     698
+    ],
+    "lac": [
+     1432,
+     736
+    ],
+    "wil": [
+     1368,
+     773
+    ],
+    "she": [
+     1250,
+     814
+    ]
+   },
+   "charge": [
+    [
+     "r0",
+     [
+      1333,
+      870
+     ],
+     [
+      1342,
+      928
+     ]
+    ],
+    [
+     "r1",
+     [
+      1367,
+      850
+     ],
+     [
+      1387,
+      906
+     ]
+    ],
+    [
+     "pv",
+     [
+      1478,
+      803
+     ],
+     [
+      1420,
+      877
+     ]
+    ],
+    [
+     "r2",
+     [
+      1401,
+      830
+     ],
+     [
+      1305,
+      824
+     ]
+    ]
+   ],
+   "src": "h3 charge 1, 3.8-9.2 s"
+  },
+  {
+   "id": "back",
+   "title": "4. They come back up; the other faces close in",
+   "film_s": 413.8,
+   "words": "They turned, and came back up, from tree to tree. Then again, on the other side ... each time the ring came back tighter.",
+   "red": {
+    "r0": [
+     1410,
+     825
+    ],
+    "r2": [
+     1442,
+     806
+    ],
+    "r3": [
+     1467,
+     774
+    ],
+    "pv": [
+     1482,
+     800
+    ],
+    "r5": [
+     1499,
+     756
+    ],
+    "r6": [
+     1514,
+     781
+    ],
+    "fg": [
+     1531,
+     737
+    ],
+    "r7": [
+     1546,
+     763
+    ],
+    "r8": [
+     1565,
+     717
+    ],
+    "r9": [
+     1581,
+     743
+    ]
+   },
+   "blue": {
+    "cam": [
+     1399,
+     868
+    ],
+    "sev": [
+     1456,
+     845
+    ],
+    "mcd": [
+     1511,
+     817
+    ],
+    "win": [
+     1568,
+     784
+    ],
+    "chr": [
+     1619,
+     703
+    ],
+    "cle": [
+     1512,
+     714
+    ],
+    "lac": [
+     1457,
+     747
+    ],
+    "wil": [
+     1409,
+     780
+    ],
+    "she": [
+     1369,
+     807
+    ]
+   },
+   "fallen": {
+    "r4": [
+     1441,
+     735
+    ],
+    "r1": [
+     1387,
+     901
+    ]
+   },
+   "src": "h3 end, 22.6 s (r4 and r1 fell in charges 2 and 3)"
+  },
+  {
+   "id": "ferguson",
+   "title": "5. Ferguson rides for the line and falls",
+   "film_s": 427.6,
+   "words": "Then he rode for the line. He was shot from the saddle.",
+   "red": {
+    "r0": [
+     1507,
+     768
+    ],
+    "r2": [
+     1517,
+     786
+    ],
+    "r3": [
+     1497,
+     751
+    ],
+    "r5": [
+     1526,
+     746
+    ],
+    "r6": [
+     1538,
+     766
+    ],
+    "r7": [
+     1565,
+     758
+    ],
+    "r8": [
+     1574,
+     718
+    ],
+    "r9": [
+     1584,
+     735
+    ],
+    "pv": [
+     1555,
+     740
+    ]
+   },
+   "blue": {
+    "cam": [
+     1494,
+     810
+    ],
+    "sev": [
+     1534,
+     815
+    ],
+    "mcd": [
+     1580,
+     797
+    ],
+    "win": [
+     1617,
+     754
+    ],
+    "chr": [
+     1589,
+     683
+    ],
+    "cle": [
+     1502,
+     700
+    ],
+    "lac": [
+     1470,
+     738
+    ],
+    "wil": [
+     1464,
+     766
+    ],
+    "she": [
+     1472,
+     792
+    ]
+   },
+   "fg": [
+    1547,
+    695
+   ],
+   "fg_from": [
+    1545,
+    723
+   ],
+   "fallen": {
+    "r4": [
+     1441,
+     735
+    ],
+    "r1": [
+     1387,
+     901
+    ]
+   },
+   "src": "h4 10.8-12.7 s"
+  },
+  {
+   "id": "flags",
+   "title": "6. White flags over the crowded camp",
+   "film_s": 434.2,
+   "words": "Captain Abraham de Peyster ... raised a white flag, and asked for quarter.",
+   "red": {
+    "r0": [
+     1507,
+     768
+    ],
+    "r2": [
+     1517,
+     786
+    ],
+    "r3": [
+     1497,
+     751
+    ],
+    "r5": [
+     1526,
+     746
+    ],
+    "r6": [
+     1538,
+     766
+    ],
+    "r7": [
+     1565,
+     758
+    ],
+    "r8": [
+     1574,
+     718
+    ],
+    "r9": [
+     1584,
+     735
+    ],
+    "pv": [
+     1555,
+     740
+    ]
+   },
+   "blue": {
+    "cam": [
+     1489,
+     816
+    ],
+    "sev": [
+     1533,
+     821
+    ],
+    "mcd": [
+     1583,
+     803
+    ],
+    "win": [
+     1625,
+     754
+    ],
+    "chr": [
+     1616,
+     691
+    ],
+    "cle": [
+     1486,
+     705
+    ],
+    "lac": [
+     1463,
+     737
+    ],
+    "wil": [
+     1456,
+     768
+    ],
+    "she": [
+     1465,
+     797
+    ]
+   },
+   "flags": [
+    "r5",
+    "r8",
+    "pv"
+   ],
+   "fallen": {
+    "r4": [
+     1441,
+     735
+    ],
+    "r1": [
+     1387,
+     901
+    ],
+    "fg": [
+     1547,
+     695
+    ]
+   },
+   "src": "h4 end; flags r5 5.5 s, r8 5.7 s, De Peyster 19.2 s"
+  }
+ ]
+}
