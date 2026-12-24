@@ -31,3 +31,15 @@ Titles marked "Designed" in the catalogue were left out (the owner wants recorde
 Also in mix A: voice A (ours); the Jackson flintlock shots (`ajackson/sound/SOURCES.md`) and the battle ambience of the locked film mix; the locked zoom sound
 `zoom_whoosh.wav` (Mixkit, see `assets/media/sfx/SFX_CREDITS.md`) on the dives and rises. The tracks were chosen from their catalogue data (mood, instruments, no
 vocals) and measured levels, not by ear.
+
+## Opening effects (V9 lock, STYLE_LOCK 2i), Epidemic Sound sound effects, downloaded 2026-12-24
+
+| Title | Used for |
+|---|---|
+| Ambience, Scifi, Space, Dark, Airy Tone, Drone | low bed under the title from space |
+| Designed, Boom, Cinematic Hit, Low Boom | 1780 lands |
+| Designed, Boom, Cinematic, Deep, Boom, Impact | THE CAROLINAS and THE AMERICAN SOUTH land |
+| Designed, Riser, Transition, Whoosh, Fast, Short 02 | rise into the dive |
+| Swooshes, Whoosh, Wind Pass By 18 | wind in the first dive; the camera swing |
+| Cloth, Impact, Coat, Childs, Land On Floor 01 | soft landings after each dive |
+| Swooshes, Whoosh, Wind, Crisp, Cinematic 03 | wind in the dive into the battle |

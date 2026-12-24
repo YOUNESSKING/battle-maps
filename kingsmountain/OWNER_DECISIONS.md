@@ -170,3 +170,8 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
     Film length unchanged; word starts moved by at most 60 ms, in one sentence only. Two transcription models now hear all three
     right. No one in the build can listen: a human ear on voice A before publishing is still advised (also "shot from the saddle"
     at 7:07, which one of the two models hears as "shocked").
+31. **No extra warm grade on the battle.** The V9 recipe grades the battle toward the lamp-lit desk; here the desk print is already
+    brought back toward the map's own colours (item 29), and without a grade the unit boxes measure on the 2h values in the film
+    (battle red 214,71,46 / blue 32,63,150; desk red 211,73,51 / blue 34,67,152; targets 212,71,47 and 30,63,148). A grade would
+    move them off and need every battle scene rendered again with compensated colours. The critics judge the desk-to-battle hue
+    step in round 2; if it still reads as a jump, the grade comes back with compensated box colours (#c24037, #0e3190).
