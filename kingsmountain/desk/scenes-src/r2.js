@@ -47,7 +47,8 @@ const OUT=[[1285,515],[1312,450],[1350,365],[1400,272],[1450,180],[1560,-20],[17
 const GO=D.track(0).to(tBk-.1,8.8,2050,"sine.in"), bm={t:null}, STEP=107.3;
 const FB=[FOLLOW(PA),FOLLOW(PB)], belts=(t)=>{ if(bm.t===t) return bm.s; const g=GO.at(t), s={}; let q=null; [[4,PA,4*STEP,0],[3,PA,3*STEP,0],[2,PA,2*STEP,0],[1,PA,STEP,0],[0,PA,0,0],[8,PB,3*STEP,600],[7,PB,2*STEP,600],[6,PB,STEP,600],[5,PB,0,600]].forEach(([i,P,s0,lag])=>{ const w=s0+Math.max(0,g-lag); s[i]=!(g>0)||!q?w:Math.max(s0,Math.min(w,q.P===P?FB[i<5?0:1](q.s,t):behind(P,w,onScr(q.P.at(q.s),t),t,1))); q={P,s:s[i]}; }); bm.t=t; bm.s=s; return s; };
 const OUTAT=P=>{ if(P.out==null){ let s=0; while(P.at(s)[1]>2*195) s+=5; P.out=s; } return P.out; };      // where the road leaves the frame
-fu.forEach((u,i)=>{ const P=i<5?PA:PB; u.pos=t=>P.at(belts(t)[i]); u.op={at:t=>c01((OUTAT(P)-belts(t)[i])/70),to(){}}; });
+const GONE=tHu;      // by "Her own husband" the whole column has left the frame: it stays gone (in the pull-back the spacing, kept on screen, would bring its tail back)
+fu.forEach((u,i)=>{ const P=i<5?PA:PB; u.pos=t=>P.at(belts(t)[i]); u.op={at:t=>t>=GONE?0:c01((OUTAT(P)-belts(t)[i])/70),to(){}}; });
 D.land("column-leaves",tBk-1/30,"the column starts away from the farm");
 D.rain(tBu-.6,END-.2,{a:.8});
 D.to(BIG,tBu-.2,2.4,1.05,{dx:-260,dy:40,tilt:8,rot:0,ease:"sine.inOut"}); D.to(BIG,tNi+1,END-tNi-1,1.18,{dx:-260,dy:40,tilt:7,rot:0,ease:"none"});

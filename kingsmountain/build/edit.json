@@ -37,7 +37,6 @@
  ],
  "switches": {"v9_opening": "build/v9/opening.mp4"},
  "patches": [
-  {"frames": [22676, 22677], "rect": [812, 128, 968, 252], "_": "r2, its last two frames: a blue box of the column that has left comes back into view as the camera pulls back. Take this line out when r2 is rendered again without it"}
  ],
  "passes": [
   {"id": "dive1b", "with": "v9_opening", "dir": "down", "cut": 18.46667, "slow": 1.7},
