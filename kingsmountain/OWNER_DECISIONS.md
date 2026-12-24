@@ -131,3 +131,9 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
     the scenes rest on general history rather than on FACT_NOTES and are accepted: Cornwallis's route from Guilford Courthouse to
     Virginia by way of Wilmington (c2; April-May 1781, standard accounts), and his retreat leaving the Camden road cross-country for
     Winnsboro (c1; no sourced trace: drawn as the film's own line, not as a road).
+24. **Critic round 0 (critic B on the first full working cut, 23:03; old drawn desk, plain voice, mix A):** STORY+SYNC 8,
+    SOUND+READABILITY 8, FORMAT 8.5, STAKES PASS, YES-with-fixes (`critics/full_r0_criticB.md`). All its MUST items go to the scene
+    agents before the plate renders of those scenes. Its one wording point is taken: s-4 said "Most of their prisoners walked away";
+    FACT_NOTES supports "many", not "most", so the line is re-voiced in place as "Many of their prisoners..." (same slot, 25.05 s for
+    25.08 s; word times refreshed for that paragraph only). The voice A conversion had already read the old file, so its chunks over
+    s-4 are converted again when the run ends, together with the check of the r-4 join.
