@@ -16,5 +16,6 @@ for L in -3.0 -3.4 -3.8 -4.2; do
 done
 [ "${R##* }" = 1 ] || { echo "true peak not reached"; exit 1; }
 mv $O.part.mp4 $O; rm -f build/${N}_mix.wav $V; (cd build && md5sum $(basename $O) | tee $(basename $O).md5); date -u +%H:%M:%S
+nice ffmpeg -v error -y -i $O -vf scale=1280:720:flags=lanczos -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a copy -movflags +faststart build/KingsMountain_preview_720p.mp4
 echo "--- gates"; python3 tools/gates_km.py $O || echo "GATES: CHECK"; rm -f build/battle_only.mp4
 python3 tools/v9_gate_km.py $O --manifest v9_lock_manifest.json > build/v9_gate_film_master.txt 2>&1 || true; cat build/v9_gate_film_master.txt; date -u +%H:%M:%S; echo MASTER DONE
