@@ -68,3 +68,36 @@ V9 LOCK CHECK  film: build/KingsMountain_V9_r5.mp4  manifest: kingsmountain_test
   ok    voice: not doubled or hollowed out anywhere (against the voice stem, 180-900 Hz and 400-700 Hz)
   ok    loudness -14.0 LUFS
 V9 LOCK OK
+
+### on V9 draft 4 with its own flag list (the flag check J and the bed check K must fail)
+V9 LOCK CHECK  film: build/KingsMountain_V9_draft4.mp4  manifest: build/v9_draft4_manifest.json
+  ok    joins: dive 5.50 s, move 10.33 s, dive 17.00 s, rise 77.30 s; no near-white frame in the opening or in any join
+  ok    on the word: 5 opening cues, each inside its spoken words
+  ok    desk shot: 2 printed names, none cut by the frame edge on its first or last frame
+  ok    first visible frame: 1 cards checked in the picture, none before its words
+  ok    labels: 3 read back from the film exactly as written
+  ok    loudness -14.1 LUFS
+  FAIL  J1  WRONG FLAG FOR THE DATE (7 October 1780): ../littlebighorn/assets/media/us_flag_13star.png (md5 bb9a71032f9f36479ef198198da93056) is not an allowed picture
+  FAIL  F2  ONE-FRAME LIGHT STEP outside the listed cuts, or a layer at half frame rate in a join: 60.40 s (+10.0 levels in one frame); 18.03 s in 'desk to battle' (the picture changes strongly only every second frame)
+  FAIL  I1  COLOUR MATRIX NOT STATED: the film's video is tagged 'unknown' (must be bt709: convert every bt601 clip and tag the output)
+  FAIL  A12  VOICE HOLLOWED OUT (two copies of the voice a few samples apart?): 19.1 s (-4.0 dB); 19.3 s (-2.9 dB)
+  FAIL  K1  THE BED DROPS OUT (near silence under -45 dBFS): 28.80-29.18 s (down to -50 dBFS); 50.10-50.40 s (down to -56 dBFS); 59.70-60.20 s (down to -56 dBFS); 74.82-75.30 s (down to -59 dBFS)
+V9 LOCK BROKEN (5)
+
+### on the final V9 with checks J and K (must pass)
+V9 LOCK CHECK  film: build/KingsMountain_V9_kit.mp4  manifest: kingsmountain_test/build/../v9_lock_manifest.json
+  ok    sound: 10 cues in the first 20 s (bed x1, hit x3, rise x1, wind x2, landing x2); stem has energy at every cue; all found in the film's audio
+  ok    joins: dive 5.50 s, move 10.33 s, dive 17.00 s, rise 77.30 s; no near-white frame in the opening or in any join
+  ok    on the word: 5 opening cues, each inside its spoken words
+  ok    desk shot: 2 printed names, none cut by the frame edge on its first or last frame
+  ok    effects stay at least 6 dB under the voice on every word of the opening (speech band)
+  ok    flags: 8 drawn flag files, each an allowed picture for 7 October 1780 (US 13-star flag, stars 3-2-3-2-3, Union flag of 1606)
+  ok    no one-frame pop in or just after any join
+  ok    first visible frame: 1 cards checked in the picture, none before its words
+  ok    labels: 3 read back from the film exactly as written
+  ok    no one-frame light step outside the 1 listed cut(s)
+  ok    colour: the film is tagged bt709
+  ok    voice: not doubled or hollowed out anywhere (against the voice stem, 180-900 Hz and 400-700 Hz)
+  ok    bed: no gap of 0.3 s or more under -45 dBFS anywhere in the film
+  ok    loudness -14.0 LUFS
+V9 LOCK OK
