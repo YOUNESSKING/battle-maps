@@ -104,7 +104,7 @@ const PUT = (ids, side, P, o = {}) => ids.forEach((id) => UNIT(id, side, P(id), 
 const RINGLINE = (pts, t, dur, until) => LINE_LAYERS([...pts, pts[0]], [{ col: "#f6eeda", w: 12, op: 0.6 }, { col: "#2c57b7", w: 7, op: 0.95 }], t, { dur, until });
 const ORDER = ["cam", "sev", "mcd", "win", "chr", "cle", "lac", "wil", "she"];   // once round the ridge
 const ARMIES = [{ name: "Patriot militia", sub: "about 900 riflemen", color: "#2c57b7" }, { name: "Loyalist militia", sub: "about 1,000 on the ridge", color: "#bc2528" }];
-const BSIDE = { cam: [-246, 200], she: [-200, 0], sev: [165, 300] };   // banner stakes off the action (screen px)
+const BSIDE = { cam: [-205, 215], she: [-160, 0], sev: [36, 370] };   // each banner is planted right beside its own box (critic A r1, 22), clear of the others (screen px)
 const BANNERS3 = (t) => ({ cam: BNR("campbell", "Campbell", "us", "cam", t[0], { photo: "assets/media/campbell_noface.png", side: BSIDE.cam }),
   she: BNR("shelby", "Shelby", "us", "she", t[1], { side: BSIDE.she }), sev: BNR("sevier", "Sevier", "us", "sev", t[2], { side: BSIDE.sev }) });
 // H5 (h-5). The count, as a paper card in the desk kit's slip look (pilot critics: one furniture family); the red boxes lose their colour (disarmed), the blue close round them.
@@ -112,11 +112,11 @@ const BANNERS3 = (t) => ({ cam: BNR("campbell", "Campbell", "us", "cam", t[0], {
 {
 const W_ = { count: 0.12, loy: 1.3, dead: 3.1, wounded: 4.84, more: 7.92, pris: 8.8, other: 10.58, d28: 11.69, w62: 12.78, one: 14.6, sided: 15.36, hours: 16.16, over: 19.06 };
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
-const C0 = [1543, 770], KEYS = [[0, 1544, 736, 4.0], [1.3, 1664, 756, 3.5, "sine.inOut"], [17.6, 1660, 756, 3.6, "sine.inOut"], [18.25, 1640, 757, 3.6, "sine.inOut"], [19.9, ...C0, 3.9, "sine.inOut"], [END, ...C0, 3.9]];
+const C0 = [1543, 770], KEYS = [[0, 1544, 736, 4.0], [0.36, 1544, 736, 4.0, "none"], [1.5, 1664, 756, 3.5, "sine.inOut"], [17.6, 1660, 756, 3.6, "sine.inOut"], [18.25, 1640, 757, 3.6, "sine.inOut"], [19.9, ...C0, 3.9, "sine.inOut"], [END, ...C0, 3.9]];
 CAM_KEYS = KEYS; BW.dateNow("7 OCTOBER 1780");
 const RL = Object.keys(R4).filter((i) => i !== "fg");
 PUT(RL, "british", (i) => RP(...R4[i])); PUT(BLUES, "allies", (i) => EL(i, 1.1));
-const DB = BNR("depeyster", "De Peyster", "gb", "pv", 0, { side: "up" }); tl.to(DB, { autoAlpha: 0, duration: 0.1 }, 0.01); WFLAG("pv", 0, { left: 1, k: 1.25 });
+/* the camera and the boxes stand still under the 10-frame join (critic A r1, 20) */ WFLAG("pv", 0, { left: 1, k: 1.25 });
 const CT = CARD("THE COUNT", "KINGS MOUNTAIN &middot; 7 OCTOBER 1780", 0.12, [[`${ICON("#bc2528", 1)}LOYALISTS`, 72, W_.loy, 46], [MK("ABOUT 160 KILLED"), 66, W_.dead], ["ABOUT 160 BADLY WOUNDED", 66, W_.wounded], ["MORE THAN 600 PRISONERS", 66, W_.more],
   [`${ICON("#2c57b7", 1)}PATRIOTS`, 72, W_.other, 46], [MK("28 KILLED"), 66, W_.d28], ["62 WOUNDED", 66, W_.w62]], "right:56px;top:70px", 17.6);
 // "one of the most one-sided hours": the marker lies over the two counts of the dead; "not quite over": the camera goes in on the camp

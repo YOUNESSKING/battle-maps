@@ -88,6 +88,6 @@ const PUT = (ids, side, P, o = {}) => ids.forEach((id) => UNIT(id, side, P(id), 
 const RINGLINE = (pts, t, dur, until) => LINE_LAYERS([...pts, pts[0]], [{ col: "#f6eeda", w: 12, op: 0.6 }, { col: "#2c57b7", w: 7, op: 0.95 }], t, { dur, until });
 const ORDER = ["cam", "sev", "mcd", "win", "chr", "cle", "lac", "wil", "she"];   // once round the ridge
 const ARMIES = [{ name: "Patriot militia", sub: "about 900 riflemen", color: "#2c57b7" }, { name: "Loyalist militia", sub: "about 1,000 on the ridge", color: "#bc2528" }];
-const BSIDE = { cam: [-246, 200], she: [-200, 0], sev: [165, 300] };   // banner stakes off the action (screen px)
+const BSIDE = { cam: [-205, 215], she: [-160, 0], sev: [36, 370] };   // each banner is planted right beside its own box (critic A r1, 22), clear of the others (screen px)
 const BANNERS3 = (t) => ({ cam: BNR("campbell", "Campbell", "us", "cam", t[0], { photo: "assets/media/campbell_noface.png", side: BSIDE.cam }),
   she: BNR("shelby", "Shelby", "us", "she", t[1], { side: BSIDE.she }), sev: BNR("sevier", "Sevier", "us", "sev", t[2], { side: BSIDE.sev }) });

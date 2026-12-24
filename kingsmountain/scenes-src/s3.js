@@ -75,7 +75,8 @@ const BS = { cam: [0.08, -1], sev: [0.36, -1], mcd: [0.64, -1], win: [0.92, -1],
 const ST = (id, d) => { const [u, sd] = BS[id]; return sd ? RP(u, sd * d) : RP(1 + (d + 1) / LEN_AB, 0); };
 BLUE.forEach((id) => UNIT(id, "allies", ST(id, TREE), "infantry", { ech: "" }));
 // his mounted box takes the place of the red box at his camp (it steps out under the drop-in); the banner on his surname
-const F0 = RC[5], FPATH = [F0, RP(0.9, 22), RP(1.0, 36)], FEND = FPATH[2];
+const F0 = RC[5], FPATH = [F0, RP(0.87, 22), RP(0.99, 27)], FEND = FPATH[2];   // AT the blue line, between two of its boxes (critic A r1, 6): never beyond it
+const SHUT = { cle: RP(0.8, 46), chr: RP(1.16, 23) }, BP = (id) => SHUT[id] || ST(id, TREE);   // the line closes in front of him while he rides
 tl.to(B.units.r5.el, { autoAlpha: 0, duration: 0.2 }, W_.ferg - 0.2);
 UNIT("fg", "british", F0, "cavalry", { ech: "", t: W_.ferg - 0.22 });
 const FGB = BANNER("ferguson", "Ferguson", "gb", "fg", W_.surname - 0.2, { side: "up" }); FLAGPOLE(FGB);
@@ -88,14 +89,15 @@ const AT = (ids) => ids.map((id) => ST(id, TREE));
 VFRONT(AT(["sev", "mcd", "win"]), RP(0.5, 0), V1, { seed: 51, shake: RED, span: 0.24 });   // (not from the far south-west box: in the dark edge of this close framing its flash does not show)
 VFRONT(AT(["she", "wil", "cle"]), RP(0.4, 0), V1 + 0.06, { seed: 52, shake: RED, span: 0.24 });
 VFRONT(RC.slice(2, 5), RP(0.5, -TREE), V1 + 0.26, { seed: 53, span: 0.2 });
+Object.keys(SHUT).forEach((id) => { B.move(id, W_.tried + 0.3, 1.05, ...SHUT[id], "sine.inOut"); B.move(id, 13.0, 0.9, ...ST(id, TREE), "sine.inOut"); });   // back in their places for the next scene
 march("fg", FPATH, W_.tried + 0.05, W_.out - W_.tried - 0.05, { n: 40, ...Q });
 // six single shots in the breath before "and was shot" (from the three nearest blue boxes, aimed at him)
-{ const M = (id, k) => { const p = ST(id, TREE), l = Math.hypot(FEND[0] - p[0], FEND[1] - p[1]); return [p[0] + (FEND[0] - p[0]) / l * 11 + (k - 1) * 2.5, p[1] + (FEND[1] - p[1]) / l * 9 - (k - 1) * 2]; };
+{ const M = (id, k) => { const p = BP(id), l = Math.hypot(FEND[0] - p[0], FEND[1] - p[1]); return [p[0] + (FEND[0] - p[0]) / l * 11 + (k - 1) * 2.5, p[1] + (FEND[1] - p[1]) / l * 9 - (k - 1) * 2]; };
   [["chr", 0, 10.5], ["cle", 0, 10.54], ["win", 0, 10.58], ["chr", 2, 10.63], ["win", 2, 10.67], ["chr", 1, 10.72]].forEach(([id, k, t]) => BW.musketShot(M(id, k), t, { aim: FEND })); }
 // "and was shot from the saddle": the box leaves (its inner block only: the banner hangs on the same pin), the banner goes down
 tl.to(BLK("fg"), { autoAlpha: 0, duration: 0.45, ease: "power1.in" }, W_.shot);
-tl.to(FGB, { rotation: -84, transformOrigin: "50% 100%", duration: 0.75, ease: "power2.in" }, W_.shot);
-tl.to(FGB, { autoAlpha: 0, duration: 0.5 }, 14.2);
+tl.to(FGB, { rotation: -48, transformOrigin: "50% 100%", duration: 0.7, ease: "power2.in" }, W_.shot);
+tl.to(FGB, { autoAlpha: 0, duration: 0.4 }, 12.9);
 focus(FEND, 40, W_.six, END + 1);
 PCARD("HIT BY AT LEAST SIX BULLETS", W_.six, null);
 BW.gl({ mpu: 2, volley: BW.smoke("musket.day", { K: 1 / 3.6, wind: [38, -18] }) });

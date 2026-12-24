@@ -104,7 +104,7 @@ const PUT = (ids, side, P, o = {}) => ids.forEach((id) => UNIT(id, side, P(id), 
 const RINGLINE = (pts, t, dur, until) => LINE_LAYERS([...pts, pts[0]], [{ col: "#f6eeda", w: 12, op: 0.6 }, { col: "#2c57b7", w: 7, op: 0.95 }], t, { dur, until });
 const ORDER = ["cam", "sev", "mcd", "win", "chr", "cle", "lac", "wil", "she"];   // once round the ridge
 const ARMIES = [{ name: "Patriot militia", sub: "about 900 riflemen", color: "#2c57b7" }, { name: "Loyalist militia", sub: "about 1,000 on the ridge", color: "#bc2528" }];
-const BSIDE = { cam: [-246, 200], she: [-200, 0], sev: [165, 300] };   // banner stakes off the action (screen px)
+const BSIDE = { cam: [-205, 215], she: [-160, 0], sev: [36, 370] };   // each banner is planted right beside its own box (critic A r1, 22), clear of the others (screen px)
 const BANNERS3 = (t) => ({ cam: BNR("campbell", "Campbell", "us", "cam", t[0], { photo: "assets/media/campbell_noface.png", side: BSIDE.cam }),
   she: BNR("shelby", "Shelby", "us", "she", t[1], { side: BSIDE.she }), sev: BNR("sevier", "Sevier", "us", "sev", t[2], { side: BSIDE.sev }) });
 // H3 (h-3). Campbell's and Shelby's men climb; the bayonet charge drives them to the foot; back up from tree to tree; then the same on the NW side; one more charge;
@@ -113,7 +113,7 @@ const BANNERS3 = (t) => ({ cam: BNR("campbell", "Campbell", "us", "cam", t[0], {
 const W_ = { camp: 0.3, up: 1.6, first: 2.0, bay: 4.08, charge: 4.75, noBay: 6.4, ran: 7.84, bottom: 8.6, hill: 9.25, called: 10.7, back: 11.2, turned: 11.86, up2: 13.1, tree1: 13.66, tree2: 14.12, then: 15.18, other: 16.2, side: 16.5, each: 17.45, left: 18.1, slope: 20.12, time: 20.95, tight: 22.9 };
 const V1 = 2.25, V2 = 5.24, V3 = 9.44, V4 = 14.54, V5 = 16.8, V6 = 20.6;   // the voice pauses
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
-const KEYS = [[0, 1362, 808, 2.65], [1.8, 1352, 822, 2.8, "sine.inOut"], [W_.charge, 1350, 826, 2.85, "sine.inOut"], [8.6, 1346, 826, 2.45, "sine.inOut"], [10.8, 1348, 826, 2.45, "sine.inOut"], [12.9, 1358, 824, 2.75, "sine.inOut"], [16.2, 1406, 812, 2.5, "sine.inOut"], [19.4, 1402, 826, 2.48, "sine.inOut"], [20.55, 1406, 810, 2.6, "sine.inOut"], [END, 1440, 780, 3.0, "sine.inOut"]];
+const KEYS = [[0, 1362, 824, 2.65], [1.8, 1352, 832, 2.8, "sine.inOut"], [W_.charge, 1350, 836, 2.85, "sine.inOut"], [8.6, 1346, 838, 2.45, "sine.inOut"], [10.8, 1348, 838, 2.45, "sine.inOut"], [12.9, 1358, 834, 2.75, "sine.inOut"], [16.2, 1406, 822, 2.5, "sine.inOut"], [19.4, 1402, 834, 2.48, "sine.inOut"], [20.55, 1406, 820, 2.6, "sine.inOut"], [END, 1440, 780, 3.0, "sine.inOut"]];
 CAM_KEYS = KEYS;
 BW.dateNow("7 OCTOBER 1780"); BW.time(0.01, { hands: "15:00", header: "7 OCTOBER 1780" });
 BW.legend(0, END + 1, ARMIES); NOW0([...BW.O.root.querySelectorAll(".legend")].pop());

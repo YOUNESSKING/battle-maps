@@ -25,7 +25,7 @@ const _camH = (keys) => { let K = keys.map((k) => k.slice());
 //   (VOLLEY 1) | "The Loyalists charged downhill with the bayonet," 14.70-17.42 ("charged" 15.42, "downhill" 15.88) | "again and again." 17.83-18.80 |
 //   pause (VOLLEY 2) | "Each time, the riflemen gave ground," 19.55 ("gave" 21.06, "ground" 21.34) | "then came back," 21.84 ("back" 22.34) | "from tree
 //   to tree." 22.70-23.80 | silence to 24.56 (VOLLEY 3).
-// Beats: frame 0 = three red boxes on the crest, the count and places of s1 and the dive; they open out along the crest into seven (0.3-1.15 s); 8 blue boxes already ride in from the west ("They were hunted": back at the beginning; blue never leaves the screen at the join); the origin tags on their words; the two columns
+// Beats: frame 0 = the seven red boxes on the crest; 8 blue boxes already ride in from the west ("They were hunted": back at the beginning; blue never leaves the screen at the join); the origin tags on their words; the two columns
 //   ride round the ridge; the ring CLOSES on "surrounded"; the climb lands on "climbed" / "every"; VOLLEY 1. CHARGE 1 (three SW boxes): a clear push 52 map px
 //   (~165 screen px) down the SE slope, moving on "charged", down by "downhill", held, then back up; the riflemen below give ground in front of it and follow it
 //   back. CHARGE 2 (four NE boxes) down the NW slope on "again and again", VOLLEY 2 into it, back up. "gave ground": every blue box steps back; "came back":
@@ -72,9 +72,7 @@ BW.time(W_.three - 0.55, { hands: "15:00", header: "7 OCTOBER 1780" }); SFX("tic
 BW.legend(W_.patriot, END + 1, [{ name: "Patriot militia", sub: "about 900 riflemen", color: "#2c57b7" }, { name: "Loyalist militia", sub: "about 1,000 on the ridge", color: "#bc2528" }]);
 // the Loyalists: 7 red boxes along the crest from frame 0
 const RU = [0.02, 0.18, 0.34, 0.5, 0.66, 0.82, 0.98], RED = RU.map((_, i) => "r" + i), RC = RU.map((u) => RP(u, 0));
-// three boxes first, as in the dive and s1: each opens out into its companies, so the viewer sees 3 become 7
-const R3 = [0, 0, 1, 1, 1, 2, 2].map((k) => RP([0.02, 0.5, 0.98][k], 0));
-RED.forEach((id, i) => { UNIT(id, "british", R3[i], "infantry", { ech: "" }); if (i % 3) B.move(id, 0.3, 0.85, ...RC[i], "power2.inOut"); });
+RED.forEach((id, i) => UNIT(id, "british", RC[i], "infantry", { ech: "" }));   // all seven from the first frame (critic A r1: 3 -> 7 read as a split; the join is a clean cut on "They were hunted")
 // the Patriots: 8 blue boxes. Stations: [fraction along the crest, side (+1 NW / -1 SE / 0 = the NE end, on the axis)]
 const BS = { cam: [0.08, -1], sev: [0.36, -1], mcd: [0.64, -1], win: [0.92, -1], she: [0.08, 1], wil: [0.36, 1], cle: [0.64, 1], chr: [1, 0] };
 const BLUE = Object.keys(BS);

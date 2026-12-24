@@ -87,6 +87,12 @@
 !/build/edit.json
 !/tools/README_km.md
 !/tools/finalize_km2.sh
+!/tools/box_size_km.mjs
+!/tools/dive_open_km.py
+!/tools/dive_homog_km.py
+!/tools/dive_track_km.mjs
+!/tools/snap_km.py
+!/tools/proof_battle_A.sh
 !/sound/
 /sound/*
 !/sound/SOURCES.md

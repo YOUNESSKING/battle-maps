@@ -66,7 +66,10 @@ const BNR = (key, name, nation, at, t, o = {}) => { const w = BANNER(key, name, 
 // a result card that grows row by row; every row is full on its word: rows = [html, height, t, size, css]
 const CARD = (title, sub, tTitle, rows, css, until) => { const el = scr0(`<div style="width:850px;box-sizing:border-box;padding:26px 40px 22px;${PAPER};font-family:Cinzel,serif;font-weight:700;letter-spacing:.05em"><div style="font-size:62px;line-height:1.1;text-align:center">${title}</div>
   <div style="font-size:36px;line-height:1.2;text-align:center;color:${OX};border-bottom:3px solid ${OX};padding-bottom:12px;margin-bottom:10px">${sub}</div>${rows.map(([t, , , fs, c]) => `<div class="rw" style="overflow:hidden;height:0;opacity:0"><div style="font-size:${fs || 42}px;line-height:1.2;padding-top:12px;white-space:nowrap;${c || ""}">${t}</div></div>`).join("")}</div>`, css);
-  LAND(el, tTitle, until); const E_ = [...el.querySelectorAll(".rw")]; rows.forEach(([, hh, t], i) => { tl.to(E_[i], { height: hh, duration: 0.16, ease: "power1.out" }, t - 0.2); tl.to(E_[i], { opacity: 1, duration: 0.09, ease: "none" }, t - 0.07); }); return el; };
+  LAND(el, tTitle, until); const E_ = [...el.querySelectorAll(".rw")]; rows.forEach(([, hh, t], i) => { tl.to(E_[i], { height: hh, opacity: 1, duration: 0.09, ease: "none" }, t - 0.07); }); return el; };   // paper and text open together, in 3 frames, on the word
+// a marker over part of a card row (the desk pages' yellow marker): MK(text) in the row, MARK(el, i, t) draws the i-th one
+const MK = (x) => `<span style="position:relative;display:inline-block">${x}<i class="mk" style="position:absolute;left:-8px;right:-8px;top:6%;bottom:8%;border-radius:8px;background:rgba(255,205,40,.55);mix-blend-mode:multiply;transform-origin:0 50%"></i></span>`;
+const MARK = (el, i, t, d = 0.4) => { const m = el.querySelectorAll(".mk")[i]; gsap.set(m, { scaleX: 0 }); tl.to(m, { scaleX: 1, duration: d, ease: "power1.inOut" }, t); };
 const ICON = (c, x) => `<svg width="66" height="42" viewBox="0 0 66 42" style="vertical-align:-5px;margin-right:18px"><rect x="2" y="2" width="62" height="38" fill="${c}" stroke="#f6eeda" stroke-width="4"/><path d="${x ? "M4 4 L62 38 M62 4 L4 38" : "M4 38 L62 4"}" stroke="#f6eeda" stroke-width="4"/></svg>`;
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 const PULSE = (id, t, k = 1.22) => { const b = BLK(id), s0 = +gsap.getProperty(b, "scale") || 1; tl.fromTo(b, { scale: s0 }, { scale: s0 * k, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };   // from the box's own scale (2h: 1.5)
@@ -101,7 +104,7 @@ const PUT = (ids, side, P, o = {}) => ids.forEach((id) => UNIT(id, side, P(id), 
 const RINGLINE = (pts, t, dur, until) => LINE_LAYERS([...pts, pts[0]], [{ col: "#f6eeda", w: 12, op: 0.6 }, { col: "#2c57b7", w: 7, op: 0.95 }], t, { dur, until });
 const ORDER = ["cam", "sev", "mcd", "win", "chr", "cle", "lac", "wil", "she"];   // once round the ridge
 const ARMIES = [{ name: "Patriot militia", sub: "about 900 riflemen", color: "#2c57b7" }, { name: "Loyalist militia", sub: "about 1,000 on the ridge", color: "#bc2528" }];
-const BSIDE = { cam: [-246, 200], she: [-200, 0], sev: [165, 300] };   // banner stakes off the action (screen px)
+const BSIDE = { cam: [-205, 215], she: [-160, 0], sev: [36, 370] };   // each banner is planted right beside its own box (critic A r1, 22), clear of the others (screen px)
 const BANNERS3 = (t) => ({ cam: BNR("campbell", "Campbell", "us", "cam", t[0], { photo: "assets/media/campbell_noface.png", side: BSIDE.cam }),
   she: BNR("shelby", "Shelby", "us", "she", t[1], { side: BSIDE.she }), sev: BNR("sevier", "Sevier", "us", "sev", t[2], { side: BSIDE.sev }) });
 // H4 (h-4). The Loyalists crowded into the camp; two white flags cut down ("by several accounts"); Ferguson rides for the line and is shot from the saddle; De Peyster
@@ -124,15 +127,17 @@ VFRONT([E_("cam"), E_("sev"), E_("mcd")], R_("r6"), 5.0, { seed: 61, span: 0.24 
 const F1 = WFLAG("r5", W_.white, { until: W_.ferg - 0.1 }), F2 = WFLAG("r8", W_.flags, { until: W_.himself - 0.1 });
 const FGB = BNR("ferguson", "Ferguson", "gb", "fg", 0.45, { side: "up" });
 MV("fg", RP(0.93, 28), W_.by + 0.6, W_.ferg - 0.05); FLAGCUT(F1, W_.ferg - 0.02); MV("fg", RP(1.02, 26), W_.ferg + 0.02, W_.himself + 0.02); FLAGCUT(F2, W_.himself);
-// he rides for the line, through the gap in the north
-const FEND = RP(1.07, 62);
-march("fg", [RP(1.02, 26), RP(1.05, 42), FEND], W_.then + 0.05, W_.line + 0.1 - W_.then, { n: 40, ...Q });
-[["chr", -14, 12.13], ["cle", 8, 12.2], ["chr", 12, 12.27], ["cle", -10, 12.37], ["win", 6, 12.43], ["chr", 0, 12.5]].forEach(([id, k, t]) => SHOT(E_(id), FEND, t, k));
+// he rides for the line and is stopped AT it, between two blue boxes that close in front of him (critic A r1, 6; the same way as s3): never beyond the ring
+const EA = (a, k = 1) => { const r = a * Math.PI / 180; return RP(CC + 84 * k * Math.cos(r) / LEN_AB, 62 * k * Math.sin(r)); };
+const FEND = RP(CC + 29 / LEN_AB, 43), SHUT = { cle: EA(98), chr: EA(31) }, BP = (id) => SHUT[id] || E_(id);
+MV("fg", RP(0.93, 28), 10.0, 10.75); march("fg", [RP(0.93, 28), RP(1.0, 33), FEND], W_.then + 0.05, W_.line + 0.1 - W_.then, { n: 40, ...Q });
+Object.keys(SHUT).forEach((id) => MV(id, SHUT[id], W_.then + 0.1, W_.line + 0.05));
+[["chr", -14, 12.13], ["cle", 8, 12.2], ["chr", 12, 12.27], ["cle", -10, 12.37], ["win", 6, 12.43], ["chr", 0, 12.5]].forEach(([id, k, t]) => SHOT(BP(id), FEND, t, k));
 tl.to(BLK("fg"), { autoAlpha: 0, duration: 0.45, ease: "power1.in" }, W_.shot + 0.05);
-tl.to(FGB, { rotation: -84, transformOrigin: "50% 100%", duration: 0.75, ease: "power2.in" }, W_.shot); tl.to(FGB, { autoAlpha: 0, duration: 0.4 }, 14.1);
+tl.to(FGB, { rotation: -48, transformOrigin: "50% 100%", duration: 0.7, ease: "power2.in" }, W_.shot); tl.to(FGB, { autoAlpha: 0, duration: 0.4 }, 14.1);
 // the second in command
 PULSE("pv", W_.second, 1.3); MV("pv", R_("pv"), W_.second + 0.5, W_.captain); focus(R_("pv"), 24, W_.second, 16.4);
-BNR("depeyster", "De Peyster", "gb", "pv", W_.peyster, { side: "up" });
+const DPB = BNR("depeyster", "De Peyster", "gb", "pv", W_.peyster, { side: "up" }); tl.to(DPB, { autoAlpha: 0, duration: 0.25 }, END - 0.35);   // gone before the join: nothing ghosts under THE COUNT
 SLIP("CAPTAIN ABRAHAM DE PEYSTER", "left:0;right:0;top:952px;display:flex;justify-content:center", W_.peyster, 20.2, 50);
 WFLAG("pv", 19.24, { left: 1, k: 1.25 });
 ["cam", "sev", "mcd", "she", "wil", "lac"].forEach((id, i) => { MV(id, EL(id, 0.95), 6.7 + 0.08 * i, 8.4 + 0.08 * i); });   // the ring presses on

@@ -66,7 +66,10 @@ const BNR = (key, name, nation, at, t, o = {}) => { const w = BANNER(key, name, 
 // a result card that grows row by row; every row is full on its word: rows = [html, height, t, size, css]
 const CARD = (title, sub, tTitle, rows, css, until) => { const el = scr0(`<div style="width:850px;box-sizing:border-box;padding:26px 40px 22px;${PAPER};font-family:Cinzel,serif;font-weight:700;letter-spacing:.05em"><div style="font-size:62px;line-height:1.1;text-align:center">${title}</div>
   <div style="font-size:36px;line-height:1.2;text-align:center;color:${OX};border-bottom:3px solid ${OX};padding-bottom:12px;margin-bottom:10px">${sub}</div>${rows.map(([t, , , fs, c]) => `<div class="rw" style="overflow:hidden;height:0;opacity:0"><div style="font-size:${fs || 42}px;line-height:1.2;padding-top:12px;white-space:nowrap;${c || ""}">${t}</div></div>`).join("")}</div>`, css);
-  LAND(el, tTitle, until); const E_ = [...el.querySelectorAll(".rw")]; rows.forEach(([, hh, t], i) => { tl.to(E_[i], { height: hh, duration: 0.16, ease: "power1.out" }, t - 0.2); tl.to(E_[i], { opacity: 1, duration: 0.09, ease: "none" }, t - 0.07); }); return el; };
+  LAND(el, tTitle, until); const E_ = [...el.querySelectorAll(".rw")]; rows.forEach(([, hh, t], i) => { tl.to(E_[i], { height: hh, opacity: 1, duration: 0.09, ease: "none" }, t - 0.07); }); return el; };   // paper and text open together, in 3 frames, on the word
+// a marker over part of a card row (the desk pages' yellow marker): MK(text) in the row, MARK(el, i, t) draws the i-th one
+const MK = (x) => `<span style="position:relative;display:inline-block">${x}<i class="mk" style="position:absolute;left:-8px;right:-8px;top:6%;bottom:8%;border-radius:8px;background:rgba(255,205,40,.55);mix-blend-mode:multiply;transform-origin:0 50%"></i></span>`;
+const MARK = (el, i, t, d = 0.4) => { const m = el.querySelectorAll(".mk")[i]; gsap.set(m, { scaleX: 0 }); tl.to(m, { scaleX: 1, duration: d, ease: "power1.inOut" }, t); };
 const ICON = (c, x) => `<svg width="66" height="42" viewBox="0 0 66 42" style="vertical-align:-5px;margin-right:18px"><rect x="2" y="2" width="62" height="38" fill="${c}" stroke="#f6eeda" stroke-width="4"/><path d="${x ? "M4 4 L62 38 M62 4 L4 38" : "M4 38 L62 4"}" stroke="#f6eeda" stroke-width="4"/></svg>`;
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 const PULSE = (id, t, k = 1.22) => { const b = BLK(id), s0 = +gsap.getProperty(b, "scale") || 1; tl.fromTo(b, { scale: s0 }, { scale: s0 * k, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };   // from the box's own scale (2h: 1.5)
@@ -101,14 +104,14 @@ const PUT = (ids, side, P, o = {}) => ids.forEach((id) => UNIT(id, side, P(id), 
 const RINGLINE = (pts, t, dur, until) => LINE_LAYERS([...pts, pts[0]], [{ col: "#f6eeda", w: 12, op: 0.6 }, { col: "#2c57b7", w: 7, op: 0.95 }], t, { dur, until });
 const ORDER = ["cam", "sev", "mcd", "win", "chr", "cle", "lac", "wil", "she"];   // once round the ridge
 const ARMIES = [{ name: "Patriot militia", sub: "about 900 riflemen", color: "#2c57b7" }, { name: "Loyalist militia", sub: "about 1,000 on the ridge", color: "#bc2528" }];
-const BSIDE = { cam: [-246, 200], she: [-200, 0], sev: [165, 300] };   // banner stakes off the action (screen px)
+const BSIDE = { cam: [-205, 215], she: [-160, 0], sev: [36, 370] };   // each banner is planted right beside its own box (critic A r1, 22), clear of the others (screen px)
 const BANNERS3 = (t) => ({ cam: BNR("campbell", "Campbell", "us", "cam", t[0], { photo: "assets/media/campbell_noface.png", side: BSIDE.cam }),
   she: BNR("shelby", "Shelby", "us", "she", t[1], { side: BSIDE.she }), sev: BNR("sevier", "Sevier", "us", "sev", t[2], { side: BSIDE.sev }) });
 // H2 (h-2). Two columns walk round the ridge until it is ringed. Order: D 243-244. Horses left west of the ridge (as in s2), men on foot from the first frame.
 {
 const W_ = { tied: 0.7, horses: 1.5, split: 2.21, columns: 2.9, camp: 4.07, shelby: 4.6, end: 6.2, sevier: 7.22, cle: 9.01, wil: 9.6, far: 11.3, winston: 12.3, swung: 12.7, gap: 14.7, at: 15.7, three: 16.06, ring: 17.6, closed: 17.98, surr: 19.86 };
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
-const KEYS = [[0, 1440, 788, 2.75], [1.5, 1356, 808, 2.4, "sine.inOut"], [3.4, 1346, 812, 2.4, "sine.inOut"], [6.6, 1352, 812, 2.65, "sine.inOut"], [8.8, 1360, 806, 2.65, "sine.inOut"], [11.6, 1392, 792, 2.5, "sine.inOut"], [15.0, 1392, 796, 2.5, "sine.inOut"], [END, 1362, 808, 2.65, "sine.inOut"]];
+const KEYS = [[0, 1440, 788, 2.75], [1.5, 1356, 808, 2.4, "sine.inOut"], [3.4, 1346, 812, 2.4, "sine.inOut"], [6.6, 1352, 828, 2.65, "sine.inOut"], [8.8, 1360, 826, 2.65, "sine.inOut"], [11.6, 1392, 814, 2.5, "sine.inOut"], [15.0, 1392, 816, 2.5, "sine.inOut"], [END, 1362, 824, 2.65, "sine.inOut"]];
 CAM_KEYS = KEYS;
 BW.dateNow("7 OCTOBER 1780"); BW.time(W_.three, { hands: "15:00", header: "7 OCTOBER 1780" }); SFX("tick", W_.three);
 BW.legend(0, END + 1, ARMIES); NOW0([...BW.O.root.querySelectorAll(".legend")].pop());
@@ -128,7 +131,7 @@ BLUES.forEach((id) => { const R = BS[id][2] < 0, L = R ? LR : LL, s0 = 168 - 42 
   const s1 = s0 + 190, t1 = T0 + 190 / VW; GOTO(id, L, s0, s1, T0, t1); GOTO(id, L, s1, s1 + 14, t1, 8.9);   // the left column waits its turn behind Shelby ...
   GOTO(id, L, s1 + 14, sE, 8.92, { wil: 10.9, lac: 11.3, cle: 11.8, chr: 14.2 }[id], [end]); });   // ... then walks round to the far side
 BANNERS3([W_.camp, W_.shelby, W_.sevier]);
-TAG("cle", "CLEVELAND", -122, -62, W_.cle, 17.0); TAG("wil", "WILLIAMS", -82, -62, W_.wil, 17.0); TAG("win", "WINSTON", 62, 66, W_.winston, 17.0);
+TAG("cle", "CLEVELAND", -122, -62, W_.cle, 17.0); TAG("wil", "WILLIAMS", -58, -62, W_.wil, 17.0); TAG("win", "WINSTON", 62, 66, W_.winston, 17.0);
 // "the ring closed": every box steps in, the line runs once round the ridge and meets on "closed"
 BLUES.forEach((id) => MV(id, ST(id, RING), W_.ring - 0.35, W_.closed + 0.05)); RINGLINE(ORDER.map((id) => ST(id, RING)), W_.ring - 0.75, W_.closed - W_.ring + 0.8, 19.7);
 ORDER.forEach((id, i) => PULSE(id, W_.surr - 0.55 + 0.06 * i));
