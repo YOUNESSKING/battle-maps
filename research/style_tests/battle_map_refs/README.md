@@ -1,5 +1,10 @@
 # Battle map in the desk-map paint: the reference board and the recipe (2026-12-24)
 
+> **CLOSED, 2026-12-24.** The owner stopped this test after three attempts: "Stop. I mean, the old one that's actually in the film are
+> better." The Kings Mountain film's own baked maps are now the locked default (STYLE_LOCK 2k). Nothing below is a rule; it is kept as a
+> record of what was tried and why it failed (a new map was painted where the film's recipe should have been run). The orchestrator's
+> repaint script and round pictures are on the branch `claude/battle-map-refs`, the test's own rounds on `claude/test-kings-mountain`.
+
 **Why this exists.** After the Kings Mountain film the owner said the battle's map and boxes are the weak part and the map on the
 desk is "phenomenal": "Can you recreate the battle using the map in the [desk]? The same box..." Then, on the first test paintings:
 "that map is not right... he used only one bush, one type of trees... there's roads, there's multiple different types of everything.
