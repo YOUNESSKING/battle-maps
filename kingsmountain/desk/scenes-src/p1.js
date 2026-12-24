@@ -81,7 +81,7 @@ D.place(BB,{name:tBe});
 D.slip(tMo,tDy-.3,"A MORAVIAN VILLAGE",{right:110,bottom:110,size:52});
 SRC(D.picture(P("p-3","German-speaking"),tDy-.3,{img:"bethabara_church.jpg",cap:"BETHABARA CHURCH<br>BUILT 1788",credit:"Photograph, about 1900<br>Clewell, History of Wachovia (1902)",w:620,h:346,right:110,top:210,rot:1,kenburns:{from:[1.02,0,0],to:[1.08,0,0]}}));
 D.doc(tDy,tBy-.1,{img:"doc_moravians_p1631.jpg",pageW:2529,pageH:4124,xh:30,pitch:83,textR:2260,lines:4,cap:"Bethabara diary, 23 October 1780 · Records of the Moravians, vol. 4 (1930)",marks:[{rect:[471,655,1130,70],t:tThis,dur:1.4,id:"mark-the-prisoners-came"}]});
-D.num(t300,tRe-.2,Object.assign({n:ABOUT+"300",caption:"A LATER MORAVIAN COUNT",size:190,id:"about-300"},NUM));
+D.num(t300,tRe-.2,Object.assign({n:ABOUT+"300",caption:"A LATER MORAVIAN COUNT",size:190,id:"about-300"},NUM,{mode:"fade"}));
 D.num(tMo2,tRe-.2,{n:"600+",caption:"MARCHED OFF THE RIDGE",size:120,right:110,top:520,rot:-1,id:"600-marched-off"});
 D.line(tGo,tRe-.2,"AT LEAST HALF WERE GONE",{top:900,size:56,ox:true});
 D.doc(tRec,t4-.25,{img:"doc_moravians_p1631.jpg",pageW:2529,pageH:4124,xh:22,pitch:45,lines:5,crop:[225,3526],scrollTo:[{t:tPl-.7,x:540,dur:.6},{t:P("p-3","fenced-off"),x:660,dur:.6},{t:tNs-.6,x:225,dur:.5}],cap:"A second Moravian record of 1780 · Records of the Moravians, vol. 4 (1930)",
