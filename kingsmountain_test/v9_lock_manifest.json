@@ -124,22 +124,42 @@
   20.97
  ],
  "flags": {
-  "date": "7 October 1780",
-  "_": "every flag file the scenes draw; the kit names are slots, the md5 says what the picture is",
+  "year": 1780,
+  "_": "every flag file the scenes draw, with its side; the kit names are slots; allowed pictures: research/look_lock_v9/allowed_flags.json",
   "drawn": [
-   "scenes_v5/s1/assets/media/us_flag_13star.png",
-   "scenes_v5/s1/assets/media/gb_flag_1606.png",
-   "scenes_v5/s2/assets/media/us_flag_13star.png",
-   "scenes_v5/s2/assets/media/gb_flag_1606.png",
-   "scenes_v5/s3/assets/media/us_flag_13star.png",
-   "scenes_v5/s3/assets/media/gb_flag_1606.png",
-   "scenes_v5/s4/assets/media/us_flag_13star.png",
-   "scenes_v5/s4/assets/media/gb_flag_1606.png"
-  ],
-  "allowed_md5": {
-   "6b7622b381890a45ce989bf40d06b5c1": "US 13-star flag, stars 3-2-3-2-3",
-   "37630a205ae10a8f0bb830192f0b1c76": "Union flag of 1606"
-  }
+   {
+    "file": "scenes_v5/s1/assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/s1/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "scenes_v5/s2/assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/s2/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "scenes_v5/s3/assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/s3/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   },
+   {
+    "file": "scenes_v5/s4/assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/s4/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   }
+  ]
  },
  "sfx": {
   "stem": "build/v9_fx_stem.wav",

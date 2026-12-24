@@ -69,7 +69,7 @@ V9 LOCK CHECK  film: build/KingsMountain_V9_r5.mp4  manifest: kingsmountain_test
   ok    loudness -14.0 LUFS
 V9 LOCK OK
 
-### on V9 draft 4 with its own flag list (the flag check J and the bed check K must fail)
+### on V9 draft 4, whose scenes drew a 37-star flag in the us_flag_13star.png slot (the flag check J and the bed check K must fail)
 V9 LOCK CHECK  film: build/KingsMountain_V9_draft4.mp4  manifest: build/v9_draft4_manifest.json
   ok    joins: dive 5.50 s, move 10.33 s, dive 17.00 s, rise 77.30 s; no near-white frame in the opening or in any join
   ok    on the word: 5 opening cues, each inside its spoken words
@@ -77,7 +77,7 @@ V9 LOCK CHECK  film: build/KingsMountain_V9_draft4.mp4  manifest: build/v9_draft
   ok    first visible frame: 1 cards checked in the picture, none before its words
   ok    labels: 3 read back from the film exactly as written
   ok    loudness -14.1 LUFS
-  FAIL  J1  WRONG FLAG FOR THE DATE (7 October 1780): ../littlebighorn/assets/media/us_flag_13star.png (md5 bb9a71032f9f36479ef198198da93056) is not an allowed picture
+  FAIL  J1  WRONG FLAG PICTURE (film of 1780): ../littlebighorn/assets/media/us_flag_13star.png (md5 bb9a71032f9f36479ef198198da93056) is not a picture on the allowed list; ../littlebighorn/assets/media/us_flag_13star.png (md5 bb9a71032f9f36479ef198198da93056) is not a picture on the allowed list; ../littlebighorn/assets/media/us_flag_13star.png (md5 bb9a71032f9f36479ef198198da93056) is not a picture on the allowed list; ../littlebighorn/assets/media/us_flag_13star.png (md5 bb9a71032f9f36479ef198198da93056) is not a picture on the allowed list
   FAIL  F2  ONE-FRAME LIGHT STEP outside the listed cuts, or a layer at half frame rate in a join: 60.40 s (+10.0 levels in one frame); 18.03 s in 'desk to battle' (the picture changes strongly only every second frame)
   FAIL  I1  COLOUR MATRIX NOT STATED: the film's video is tagged 'unknown' (must be bt709: convert every bt601 clip and tag the output)
   FAIL  A12  VOICE HOLLOWED OUT (two copies of the voice a few samples apart?): 19.1 s (-4.0 dB); 19.3 s (-2.9 dB)
@@ -91,7 +91,7 @@ V9 LOCK CHECK  film: build/KingsMountain_V9_kit.mp4  manifest: kingsmountain_tes
   ok    on the word: 5 opening cues, each inside its spoken words
   ok    desk shot: 2 printed names, none cut by the frame edge on its first or last frame
   ok    effects stay at least 6 dB under the voice on every word of the opening (speech band)
-  ok    flags: 8 drawn flag files, each an allowed picture for 7 October 1780 (US 13-star flag, stars 3-2-3-2-3, Union flag of 1606)
+  ok    flags: 8 drawn flag files, each an allowed picture for its side in 1780
   ok    no one-frame pop in or just after any join
   ok    first visible frame: 1 cards checked in the picture, none before its words
   ok    labels: 3 read back from the film exactly as written

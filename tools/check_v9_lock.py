@@ -34,7 +34,8 @@ What it checks, and which V8 flaw each would have caught:
     the voice stem (round 2: two mixes crossfaded with the voice in both, 1 ms apart, hollowed the voice at 19.1-19.5 s).
  F2 NO ONE-FRAME LIGHT STEP anywhere in the film outside the manifest's "cuts" (round 2: two battle scenes with different vignettes met on
     a cut at 60.40 s; a cloud layer moving at half frame rate).
- J  FLAGS OF THE DATE: the md5 of every flag file the film draws is on the manifest's allowed list for its date and sides (round 2: the
+ J  FLAG PICTURES: the md5 of every flag file the film draws (manifest: file + side, and the film's year) is on the allowed list beside
+    LOCK.md (research/look_lock_v9/allowed_flags.json) for that side and year (round 2: the
     kit slot us_flag_13star.png held a 37-star flag under a 1780 banner).
  K  THE BED NEVER DROPS OUT: no 0.3 s under -45 dBFS between 1 s and 2 s before the end (round 2: no music under the battle).
  I  ONE COLOUR MATRIX: the film is tagged bt709 (round 2: pieces written bt601 next to bt709 renders showed as a colour step at 7.2 s).
@@ -244,18 +245,24 @@ def check_doubled_voice(m, base, film):
     else: note("voice: not doubled or hollowed out anywhere (against the voice stem, 180-900 Hz and 400-700 Hz)", "A")
 
 def check_flags(m, base):
-    """J: every flag file the film draws (manifest "flags": {"drawn": [paths], "allowed_md5": {md5: what it is}}) must be a picture on the
-    allowed list for the film's date and sides. A kit flag file is a SLOT NAME, not its content (us_flag_13star.png held a 37-star flag)."""
+    """J: every flag file the film draws (manifest "flags": {"year": Y, "drawn": [{"file", "side"}]}) must be a picture on the allowed list
+    kept beside LOCK.md (research/look_lock_v9/allowed_flags.json: md5 -> what it is, which side, which years), for that side and year.
+    A kit flag file is a SLOT NAME, not its content (us_flag_13star.png held a 37-star flag). This cannot prove a flag is right; it catches
+    a slot holding another picture."""
     F = m.get("flags")
-    if not F or not F.get("drawn"): fail("J0", "NO FLAG LIST: the manifest does not say which flag files the film draws and which pictures are allowed for its date (\"flags\")"); return
-    import hashlib; bad = []
-    for f in F["drawn"]:
-        q = os.path.join(base, f)
+    if not F or not F.get("drawn"): fail("J0", "NO FLAG LIST: the manifest does not list the flag files the film draws, each with its side, and the film's year (\"flags\")"); return
+    import hashlib; lp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "research", "look_lock_v9", "allowed_flags.json")
+    if not os.path.exists(lp): fail("J0", "the allowed flag list research/look_lock_v9/allowed_flags.json is missing"); return
+    A = json.load(open(lp))["flags"]; yr = F.get("year"); bad = []
+    for d in F["drawn"]:
+        f, side = (d["file"], d.get("side")) if isinstance(d, dict) else (d, None); q = os.path.join(base, f)
         if not os.path.exists(q): bad.append("%s is missing" % f); continue
-        h = hashlib.md5(open(q, "rb").read()).hexdigest()
-        if h not in F.get("allowed_md5", {}): bad.append("%s (md5 %s) is not an allowed picture" % (f, h))
-    if bad: fail("J1", "WRONG FLAG FOR THE DATE (%s): " % F.get("date", "?") + "; ".join(bad[:6]) + ("; and %d more" % (len(bad) - 6) if len(bad) > 6 else ""))
-    else: note("flags: %d drawn flag files, each an allowed picture for %s (%s)" % (len(F["drawn"]), F.get("date", "?"), ", ".join(sorted(set(F["allowed_md5"].values())))), "J")
+        h = hashlib.md5(open(q, "rb").read()).hexdigest(); a = A.get(h)
+        if a is None: bad.append("%s (md5 %s) is not a picture on the allowed list" % (f, h))
+        elif side not in a["sides"]: bad.append("%s is '%s', drawn for side '%s'" % (f, a["what"], side))
+        elif yr is not None and not (a["years"][0] <= yr <= a["years"][1]): bad.append("%s is '%s' (%d-%d), drawn in a film of %s" % (f, a["what"], a["years"][0], a["years"][1], yr))
+    if bad: fail("J1", "WRONG FLAG PICTURE (film of %s): " % yr + "; ".join(bad[:6]) + ("; and %d more" % (len(bad) - 6) if len(bad) > 6 else ""))
+    else: note("flags: %d drawn flag files, each an allowed picture for its side in %s" % (len(F["drawn"]), yr), "J")
 
 def check_bed(film):
     """K: the bed never drops out. No stretch of 0.3 s or more under -45 dBFS (20 ms level) between 1 s and 2 s before the end

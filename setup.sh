@@ -6,6 +6,8 @@ set -u
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 log(){ echo "[setup $(date +%H:%M:%S)] $*"; }
 command -v ffmpeg >/dev/null || { log "ffmpeg"; (apt-get update -qq && apt-get install -y -qq ffmpeg) >/dev/null 2>&1 || sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1; }
+# tesseract: tools/check_v9_lock.py reads the film's labels back (check H). Never fatal: without it the gate says so (H0).
+command -v tesseract >/dev/null || { log "tesseract"; (apt-get update -qq && apt-get install -y -qq tesseract-ocr) >/dev/null 2>&1 || sudo apt-get install -y -qq tesseract-ocr >/dev/null 2>&1 || log "tesseract not installed (apt unreachable): check_v9_lock.py will fail H0 until it is"; }
 command -v hyperframes >/dev/null || { log "hyperframes"; npm install -g hyperframes >/dev/null 2>&1; }
 log "python packages"; pip install -q numpy pillow kokoro-onnx soundfile "rembg[cpu]" reportlab fonttools brotli pypdfium2 >/dev/null 2>&1
 log "chrome for rendering"; hyperframes browser ensure >/dev/null 2>&1

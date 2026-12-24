@@ -1,0 +1,25 @@
+{
+ "_": "Flag pictures a V9-lock film may draw, by md5 of the file. A kit flag file name is a SLOT, not its content: tools/check_v9_lock.py (check J) compares every flag file a film's manifest lists with this list and fails on any other. Being on the list does not prove a flag is right for a film; each entry says which side and years it is for, and the gate checks the side. Add a picture only after opening and looking at it.",
+ "flags": {
+  "6b7622b381890a45ce989bf40d06b5c1": {
+   "what": "US 13-star flag, stars 3-2-3-2-3, 13 stripes (as marion/assets/media/us_flag_13star.png)",
+   "sides": [
+    "us"
+   ],
+   "years": [
+    1777,
+    1795
+   ]
+  },
+  "37630a205ae10a8f0bb830192f0b1c76": {
+   "what": "Union flag of 1606, no red saltire (as marion/assets/media/gb_flag_1606.png)",
+   "sides": [
+    "gb"
+   ],
+   "years": [
+    1606,
+    1800
+   ]
+  }
+ }
+}
