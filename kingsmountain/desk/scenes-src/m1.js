@@ -3,6 +3,22 @@ const P=(k,s,n)=>D.P("DESK: "+k,s,n), W=P, KM="kings_mountain", GC="guilford_cou
 D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:1560,y:1010,s:.86,tilt:13,rot:-.4}, breathe:false});
 const CAP=(d,t0)=>{ const c=d.el.querySelector(".cap"); c.style.lineHeight="1.1"; D.always(t=>{ const v=t<t0+1.3?"34px":"50px"; if(c.__v!==v){ c.__v=v; c.style.fontSize=v; } }); return d; };   // the source line at phone size (small only while the whole page is shown)
 const SRC=(it)=>{ const e=it.el.querySelector(".c")||it.el.querySelector(".a"); e.style.fontSize="36px"; return it; };   // the source line of a picture or a quote, readable on a phone
+/* CLEAR AIR (critic round 1): unit boxes never touch each other, a slip or a card. Distances are measured on the SCREEN, on the drawn desk and on the 3D plates.
+   spot(p,dx,dy) = a place dx, dy screen px from a map point; to(u,t,d,f) = the unit goes from where it is to f; file(units,path,S) = a column by distance whose
+   gaps are just wide enough; beside(file,i,side) = a guard who walks next to box i; show(units,t) = they fade in (no oversized drop inside a group) */
+const AIR=(()=>{ const W=114, H=80, scr=(p,t)=>{ if(D.toScreen) return D.toScreen([p[0]/2,p[1]/2]); const c=D.camAt(t); return [960+(p[0]-c.x)*c.s,540+(p[1]-c.y)*c.s*Math.cos(c.tilt*Math.PI/180)]; };
+  const off=(p,dx,dy,t)=>{ const e=16, a=scr(p,t), b=scr([p[0]+e,p[1]],t), c=scr([p[0],p[1]+e],t), m=(b[0]-a[0])/e, n=(b[1]-a[1])/e, q=(c[0]-a[0])/e, r=(c[1]-a[1])/e, k=m*r-n*q; return [p[0]+(dx*r-dy*q)/k,p[1]+(dy*m-dx*n)/k]; };
+  const spot=(p,dx,dy)=>{ const c=D.px(p); return t=>off(c,dx||0,dy||0,t); };
+  const to=(u,t0,d,f,ease)=>{ const g=u.pos, v=D.track(0).to(t0,d,1,ease||"sine.inOut"); u.pos=t=>{ const a=v.at(t); if(a<=0) return g(t); if(a>=1) return f(t); const p=g(t), q=f(t); return [p[0]+(q[0]-p[0])*a,p[1]+(q[1]-p[1])*a]; }; return u; };
+  const NOT=[-30000,-30000];
+  const file=(us,path,S,o)=>{ o=o||{}; const P=D.path(path), C={t:null}; const lags=(t,skip)=>{ const L=[], at=[], s=D.camAt(t).s, st=8/s, q0=S.at(t); us.forEach((u,i)=>{ if(i===skip){ L.push(null); at.push(null); return; } let l=0; for(let j=i-1;j>=0;j--) if(L[j]!=null){ l=L[j]; break; } const ok=(x)=>{ const a=scr(P.at(q0-x),t); return at.every(b=>!b||Math.abs(a[0]-b[0])>=W||Math.abs(a[1]-b[1])>=H); };
+        if(at.some(Boolean)){ let n=0; while(n++<90&&q0-l>-st&&!ok(l)) l+=st; if(q0-l<=-st) l+=W/s; else { let a=l-st, b=l; for(let k=0;k<7;k++){ const m=(a+b)/2; ok(m)?b=m:a=m; } l=b; } } L.push(l); at.push(q0-l>=0?scr(P.at(q0-l),t):null); }); return L; };
+    const L=(t)=>{ if(C.t===t&&C.q===S.at(t)&&C.m===!!D.toScreen) return C.L; C.t=t; C.q=S.at(t); C.m=!!D.toScreen; C.L=lags(t); if(o.gone){ const [i,t0,d]=o.gone, v=Math.max(0,Math.min(1,(t-t0)/d)), w=v*v*(3-2*v); if(w>0){ const B=lags(t,i); C.L=C.L.map((x,k)=>B[k]==null?x:x+(B[k]-x)*w); } } return C.L; };
+    const F={P,S,us,q:(t,i)=>S.at(t)-L(t)[i], pos:(i)=>t=>{ const q=S.at(t)-L(t)[i]; return q<0?NOT:P.at(q); }}; us.forEach((u,i)=>{ u.pos=F.pos(i); }); return F; };
+  const beside=(F,i,side,k)=>t=>{ const q=F.q(t,i); if(q<0) return NOT; const p=F.P.at(q), a=scr(F.P.at(q-14),t), b=scr(F.P.at(q+14),t), h=Math.hypot(b[0]-a[0],b[1]-a[1])||1, nx=-(b[1]-a[1])/h*side, ny=(b[0]-a[0])/h*side, d=Math.min(W/Math.max(.01,Math.abs(nx)),H/Math.max(.01,Math.abs(ny)))*(k||1); return off(p,nx*d,ny*d,t); };
+  const show=(us,t,id,what,st)=>{ [].concat(us).forEach((u,i)=>{ u.op.v0=0; u.op.to(t-.1+(st==null?.1:st)*i,.2,1); }); if(id) D.land(id,t,what||"unit boxes appear"); return us; };
+  const live=(u)=>({pos:t=>u.pos(t)});
+  return {scr,off,spot,to,file,beside,show,live}; })();
 const nm={}; for(const k of ["charlotte",GC,"yorktown","charleston","philadelphia","new_york"]){ nm[k]=D.place(k).nm; nm[k].v0=0; }   // sparse names: each arrives when the story uses it
 const name=(k,t,t1)=>{ D.place(k,{name:t}); if(t1!=null) nm[k].to(t1,.3,0); };
 /* local: raised lettering that lies on the country (moves with the map), dx/dy = left edge and top from the point */
@@ -40,7 +56,7 @@ const tDe=P("m-2","In December")+.1, tRo=P("m-2","rode"), tChe=P("m-2","the Cher
 D.date(t2,"1780"); D.cam(t2-.4,2.3,{x:1310,y:1040,s:1.0,tilt:12,rot:-.3},"sine.inOut");
 D.banner([1392,1052],{side:"blue",name:"Sevier",portrait:"sevier_head.png",...NOP,t:W("m-2","Sevier"),until:tUp-.5,k:1.3});
 D.date(W("m-2","December"),"DECEMBER 1780");
-const RD=[[1352,1062],[1290,1078],[1236,1094],[1180,1092]], col=D.column(["b","b","b"],RD,{t:tRo-.1,stagger:.18,gap:118}); D.land("sevier-rides",tRo,"blue boxes ride south-west"); col.march(tRo-.1,7.5,1,"sine.inOut"); D.thread(RD,tRo,7.0,{colour:"blue",w:5,until:tUp-.4});
+const RD=[[1352,1062],[1290,1078],[1236,1094],[1180,1092]], SR0=D.track(0), col=[0,1,2].map(()=>D.unit("blue",[1352,1062])), FR=AIR.file(col,RD,SR0); D.land("sevier-rides",tRo,"blue boxes ride south-west"); SR0.to(tRo-.1,7.5,FR.P.L,"sine.inOut"); AIR.show(col,tRo,null,null,0); D.thread(RD,tRo,7.0,{colour:"blue",w:5,until:tUp-.4});
 D.cam(tRo+.1,3.6,{x:1236,y:1094,s:1.12,tilt:11,rot:-.2},"sine.inOut"); D.drift(tRo+3.8,5,{push:.03});
 const town=(p,t)=>{ const f=D.tag(p,'<svg width="46" height="40" viewBox="0 0 46 40"><path d="M4 20 L23 4 L42 20 V37 H4Z" fill="#d9c79c" stroke="#2a1c0d" stroke-width="3"/><path d="M19 37 V25 H27 V37" fill="#2a1c0d"/></svg>',{t,dx:-23,dy:-20,rot:0,id:"town"}); f.c.style.background="none"; f.c.style.boxShadow="none"; f.c.style.padding="0"; return f; };
 const TW=[[1127,1131],[1151,1112],[1176,1127],[1203,1118],[1228,1134],[1190,1150]], tw=TW.map((p,i)=>town(p,tChe+.0+(i?.1*i:0))); window.LAND.splice(-5,5);   // one landing for the six symbols
@@ -75,8 +91,9 @@ raised([1170,1060],"TENNESSEE",{t:tTn,dx:-420,dy:-20,size:104,sp:20,until:t4+.4,
 D.slip(tFg,t4-.2,"FIRST GOVERNOR",{...SL,top:790}); D.slip(tSix,t4-.2,"SIX TERMS",{...SL,top:906,rot:.5});
 
 /* ---- m-4 Isaac Shelby ---- */
-const tMo=P("m-4","moved to"), tKy=W("m-4","Kentucky"), t92=W("m-4","seventeen"), tF4=P("m-4","first governor"), tTw=P("m-4","Twenty years"), tEl=P("m-4","elected him"), t13=W("m-4","eighteen"), t62=W("m-4","sixty-two"), tLe=P("m-4","led its"), tCa=W("m-4","Canada"), tBa=P("m-4","British army"), tTh=P("m-4","the River"), tTr=P("m-4","Two riflemen"), tRi=W("m-4","ridge"), tNs=P("m-4","two new"), END=D.DUR;
-const uS=D.unit("blue",[1385,1000],{hidden:true}); D.banner(uS,{side:"blue",name:"Shelby",portrait:"shelby_head.png",...NOP,t:W("m-4","Shelby"),until:null,k:1.3,id:"banner-shelby-b"});
+const tMo=P("m-4","moved to"), tKy=W("m-4","Kentucky"), t92=W("m-4","seventeen"), tF4=P("m-4","first governor"), tTw=P("m-4","Twenty years"), tEl=P("m-4","elected him"), t13=W("m-4","eighteen"), t62=W("m-4","sixty-two"), tLe=P("m-4","led its"), tCa=W("m-4","Canada"), tBa=P("m-4","British army"), tTh=P("m-4","the River"), tTr=P("m-4","Two riflemen"), tRi=W("m-4","ridge"), tNs=P("m-4","two new"), END=D.DUR, OFF=END-.45;   // everything is out before the last frame: the next scene is cut in
+
+const uS=D.unit("blue",[1385,1000],{hidden:true}); D.banner(uS,{side:"blue",name:"Shelby",portrait:"shelby_head.png",...NOP,t:W("m-4","Shelby"),until:OFF,k:1.3,id:"banner-shelby-b"});
 D.move(uS,[[1290,985],[1180,930],[1130,905]],tMo,1.9,"sine.inOut"); D.thread([[1385,1000],[1290,985],[1180,930],[1130,905]],tMo,1.9,{colour:"blue",w:6,until:tTw});
 D.cam(t4-.3,3.0,{x:1190,y:920,s:.86,tilt:13,rot:-.4},"sine.inOut"); D.drift(t4+2.7,7.6,{push:.05});
 const ky=raised([1130,905],"KENTUCKY",{t:tKy,dx:-330,dy:34,size:100,sp:20,until:t13-.3,id:"kentucky"});
@@ -84,17 +101,17 @@ D.date(t92,"1792"); D.slip(tF4,tTw-.2,"FIRST GOVERNOR",{...SR,top:150});
 D.date(tTw,"1812"); D.slip(tEl,t13-.3,"ELECTED AGAIN",{...SR,top:150});
 D.date(t13,"1813"); D.cam(t13-.3,3.2,{x:1270,y:610,s:.55,tilt:18,rot:-1},"sine.inOut"); D.drift(t13+2.9,5.6,{push:.05});
 D.slip(t62,tTr-.3,"AGED 62",{size:72,left:110,top:830});
-const NR=[[1212,880],[1258,700],[1300,500],[1350,360],[1376,318]], vol=D.column(["b","b","b"],NR,{t:tLe,stagger:.15,gap:96}); D.land("volunteers-go-north",tLe,"blue boxes go north"); vol.march(tLe-.1,tBa-tLe+.6,.94,"sine.inOut"); D.thread(NR,tLe-.1,tBa-tLe+.4,{colour:"blue",w:6,until:tTr-.2,ease:"sine.inOut"});
+const NR=[[1268,880],[1282,700],[1300,500],[1350,360],[1376,318]], SV=D.track(0), vol=[0,1,2].map(()=>D.unit("blue",[1268,880])), FV=AIR.file(vol,NR,SV); AIR.show(vol,tLe,null,null,0); D.land("volunteers-go-north",tLe,"blue boxes go north"); SV.to(tLe-.1,tBa-tLe+.6,.92*FV.P.L,"sine.inOut"); D.thread(NR,tLe-.1,tBa-tLe+.4,{colour:"blue",w:6,until:tTr-.2,ease:"sine.inOut"});
 D.tag("thames","UPPER CANADA",{t:tCa,dx:110,dy:-40,size:44,rot:0,until:tTr-.3});
 const rb=D.unit("red",[1398,268],{t:tBa,id:"british-army-1813"}); D.hide(rb,tTh+.5,.5);
 D.tag("thames","THE THAMES",{t:tTh,dx:110,dy:-152,size:58,rot:0,until:tTr-.3}); D.pin("thames","blue",{t:W("m-4","Thames"),k:1.5,until:tTr-.3,id:"pin-thames"});
 D.hide(vol,tTr-.2,.4);
 /* both men, one ridge */
 D.cam(tTr-.5,1.8,{x:1318,y:985,s:.74,tilt:15,rot:-.5},"sine.inOut"); D.drift(tTr+1.3,END-tTr-1.3,{push:.05});
-D.banner([1292,1062],{side:"blue",name:"Sevier",portrait:"sevier_head.png",...NOP,t:tTr,k:1.3,id:"banner-sevier-c"});
-D.thread([[1130,905],[1180,1010],[1290,1125],[1433,1170]],P("m-4","from that"),1.1,{colour:"blue",w:6}); D.thread([[1292,1062],[1360,1125],[1433,1170]],P("m-4","from that"),1.1,{colour:"blue",w:6});
-D.pin(KM,"brass",{t:tRi,k:1.8,id:"pin-kings-mountain"}); D.tag(KM,"KINGS MOUNTAIN",{t:tRi+1/30,dx:30,dy:44,size:48,rot:-1});
-D.slip(P("m-4","The first",1),null,"THE FIRST GOVERNORS",{left:110,size:56,top:790}); D.slip(tNs,null,"OF TWO NEW STATES",{left:110,size:56,top:906,rot:.5});
+D.banner([1292,1062],{side:"blue",name:"Sevier",portrait:"sevier_head.png",...NOP,t:tTr,until:OFF,k:1.3,id:"banner-sevier-c"});
+D.thread([[1130,905],[1180,1010],[1290,1125],[1433,1170]],P("m-4","from that"),1.1,{colour:"blue",w:6,until:END-.65}); D.thread([[1292,1062],[1360,1125],[1433,1170]],P("m-4","from that"),1.1,{colour:"blue",w:6,until:END-.65});
+D.pin(KM,"brass",{t:tRi,k:1.8,until:OFF,id:"pin-kings-mountain"}); D.tag(KM,"KINGS MOUNTAIN",{t:tRi+1/30,dx:30,dy:44,size:48,rot:-1,until:OFF});
+D.slip(P("m-4","The first",1),OFF,"THE FIRST GOVERNORS",{left:110,size:56,top:790}); D.slip(tNs,OFF,"OF TWO NEW STATES",{left:110,size:56,top:906,rot:.5});
 
 /* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in, or frame 0 shows a name that frame 1 hides */
 window.addEventListener("load",()=>D._frame(D.tl.time())); document.fonts.ready.then(()=>D._frame(D.tl.time()));

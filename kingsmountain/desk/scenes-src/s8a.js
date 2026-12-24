@@ -21,7 +21,7 @@ document.querySelectorAll(".mk em").forEach((e,i)=>{ e.style.fontStyle="normal";
 D.drift(tO1,2.8,{push:.04}); D.drift(tO2,2.6,{push:.04,dx:20}); D.drift(tHis,3,{push:.03});
 D.cam(tOv-.3,2.4,{...at(-430,90,2.0),tilt:7},"sine.inOut"); D.drift(tOv+2.1,6.6,{push:.05});
 SRC(D.picture(tPi,t2-.3,{img:"pic_nps_ferguson_grave_cairn.jpg",cap:"FERGUSON’S GRAVE TODAY",credit:"National Park Service photograph",w:600,h:690,right:120,top:110,focus:"3% 50%",kenburns:{from:[1.12,4,-3],to:[1.24,8,-6]}}));   // cropped to the cairn: the stone beside it is kept back for s-3
-D.slip(tCa,t2-.3,"A CAIRN",{sub:"In the Scottish way",left:110,top:680,size:72}); D.slip(tNo,t2-.3,"NO RECORD OF WHO BEGAN IT",{left:110,top:900,size:46,rot:.4});
+D.date(tPi,"TODAY"); D.slip(tCa,t2-.3,"A CAIRN",{sub:"In the Scottish way",left:110,top:680,size:72}); D.slip(tNo,t2-.3,"NO RECORD OF WHO BEGAN IT",{left:110,top:900,size:46,rot:.4});
 
 /* ---- s-2 7 October 1930 ---- */
 const t30=W("s-2","nineteen"), t150=P("s-2","a hundred"), tPr=P("s-2","President Herbert"), tKm=P("s-2","Kings"), tTe=P("s-2","Tens of"), tRa=W("s-2","radio"), tIt=P("s-2","It was"), tPo=W("s-2","portent"), t3=P("s-3","And that");
@@ -34,22 +34,23 @@ SRC(D.picture(tTe,tRead-.1,{img:"pic_nyt_1930-10-12_crowd_kings_mountain.jpg",ca
 D.slip(tTe,tRead-.1,"TENS OF<br>THOUSANDS",{left:110,top:640,size:84,id:"tens-of-thousands"}); D.slip(tRa,tRead-.1,"HEARD BY RADIO",{left:110,top:880,size:48,rot:.4});
 CAP(D.doc(tRead,t3-.2,{img:"doc_hoover_public_papers_1930.jpg",pageW:2102,pageH:3319,full:true,hold:.75,w:1740,xh:33,pitch:71,lines:5,crop:[347,1886],textR:2000,cap:"President Hoover, Kings Mountain, 7 October 1930 · Public Papers of the Presidents",
   marks:[{rect:[597,2027,1399,66],t:tIt,dur:3.7,id:"mark-little-army"},{rect:[371,2098,176,66],t:tPo,dur:.4,id:"mark-portent"}]}),tRead);
+for(const im of document.querySelectorAll('.doc img[src*="hoover"]')) im.style.filter="sepia(.42) saturate(1.1) brightness(1.03)";   // as warm as the other pages
 D.cam(tIt-.2,4.4,{...at(-60,-250,1.15),tilt:10},"sine.inOut");
 
 /* ---- s-3 the second ceremony ---- */
-const tSt=P("s-3","few steps"), tSe=P("s-3","second ceremony"), tA=W("s-3","stone"), tPa=P("s-3","paid for"), tUn=W("s-3","unveiled"), tDi=P("s-3","a British",2), tTo=P("s-3","To the"), END=D.DUR;
+const tSt=P("s-3","few steps"), tSe=P("s-3","second ceremony"), tA=W("s-3","stone"), tPa=P("s-3","paid for"), tUn=W("s-3","unveiled"), tDi=P("s-3","a British",2), tTo=P("s-3","To the"), END=D.DUR, OFF=END-.45;   // the stone and its words are out before the last frame: the next scene is cut in
 D.cam(t3-.2,3.2,{...at(-420,90,1.7),tilt:8},"sine.inOut"); D.drift(t3+3.0,9.2,{push:.10});
 D.ring(G,tSt,{w:250,h:160,until:tA-.2,id:"ring-steps-from-the-grave"});
 D.slip(tSe,tA-.3,"A SECOND CEREMONY",{right:110,top:300,size:56});
 D.num(tA,tTo-.3,{n:"A STONE",size:120,caption:"",ring:tPa,right:170,top:300,rot:-1,id:"a-stone"});             // the cold open's object, same card, same place
 const S3={right:170,top:590,size:48}; D.slip(tPa,tUn-.2,"PAID FOR BY AN AMERICAN",S3); D.slip(tUn,tDi-.2,"UNVEILED UNDER A BRITISH FLAG",{...S3,rot:.4}); D.slip(tDi,tTo-.3,"ACCEPTED BY A BRITISH DIPLOMAT",S3);
-SRC(D.picture(tTo,null,{img:"pic_nps_ferguson_grave_cairn.jpg",cap:"THE FERGUSON STONE",credit:"National Park Service, today",w:540,h:720,left:70,top:170,rot:-1.2,focus:"94% 50%",kenburns:{from:[1.04,0,0],to:[1.16,0,2]}}));
+SRC(D.picture(tTo,OFF,{img:"pic_nps_ferguson_grave_cairn.jpg",cap:"THE FERGUSON STONE",credit:"National Park Service, today",w:540,h:720,left:70,top:170,rot:-1.2,focus:"94% 50%",kenburns:{from:[1.04,0,0],to:[1.16,0,2]}}));
 /* the inscription, each cut line on its spoken word; "· · ·" = the lines the narrator leaves out */
 const L=[["TO THE MEMORY OF",tTo],["COL. PATRICK FERGUSON",W("s-3","Colonel"),1.22],["· · ·",W("s-3","soldier")-.12,.8],["A SOLDIER OF MILITARY",P("s-3","A soldier")],["DISTINCTION AND OF HONOR",W("s-3","distinction")],["THIS MEMORIAL",P("s-3","This memorial")],["IS FROM THE CITIZENS OF",P("s-3","is from")],["THE UNITED STATES OF AMERICA",P("s-3","the United")],["IN TOKEN OF THEIR APPRECIATION",P("s-3","in token")],["OF THE BONDS OF FRIENDSHIP AND",P("s-3","of the bonds")],["PEACE BETWEEN THEM AND THE",W("s-3","peace")],["CITIZENS OF THE BRITISH EMPIRE",W("s-3","citizens",2)]];
-const q=D.quote(tTo,null,{text:L.map(l=>`<span class="ln" style="display:block;font:700 ${Math.round(45*(l[2]||1))}px/1.31 Cinzel,serif;letter-spacing:2.5px;white-space:nowrap">${l[0]}</span>`).join(""),by:"THE FERGUSON STONE<br>UNVEILED 7 OCTOBER 1930",left:725,top:70,width:1000,rot:.6,id:"inscription"});
+const q=D.quote(tTo,OFF,{text:L.map(l=>`<span class="ln" style="display:block;font:700 ${Math.round(45*(l[2]||1))}px/1.31 Cinzel,serif;letter-spacing:2.5px;white-space:nowrap">${l[0]}</span>`).join(""),by:"THE FERGUSON STONE<br>UNVEILED 7 OCTOBER 1930",left:725,top:70,width:1000,rot:.6,id:"inscription"});
 q.el.style.padding="40px 55px 30px";
 SRC(q);
-const ln=[...q.el.querySelectorAll(".ln")]; D.always(t=>ln.forEach((e,i)=>{ const u=Math.max(0,Math.min(1,(t-L[i][1]+4/30)*7.5)); e.style.opacity=u.toFixed(3); })); L.forEach((l,i)=>{ if(i&&i!==2){ D.land("line-"+(i+1),l[1],"the line "+l[0]); window.PAPER.push(l[1]); } });
+const ln=[...q.el.querySelectorAll(".ln")]; const LH=ln.map((e,i)=>Math.round(45*(L[i][2]||1))*1.31); D.always(t=>ln.forEach((e,i)=>{ const u=Math.max(0,Math.min(1,(t-L[i][1]+4/30)*7.5)), g=Math.max(0,Math.min(1,(t-L[i][1]+9/30)*4)); e.style.opacity=u.toFixed(3); e.style.height=(LH[i]*g*g*(3-2*g)).toFixed(1)+"px"; e.style.overflow="hidden"; }));   /* the card grows with the words */  L.forEach((l,i)=>{ if(i&&i!==2){ D.land("line-"+(i+1),l[1],"the line "+l[0]); window.PAPER.push(l[1]); } });
 D.cam(tTo+.2,END-tTo-.2,{...at(-300,90,2.3),tilt:7},"none");
 
 /* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in, or frame 0 shows a name that frame 1 hides */
