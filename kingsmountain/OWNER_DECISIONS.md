@@ -148,3 +148,8 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
     shot, the return from the battle and the film's last shot. This replaces the "deliver with the still-plate version" clause of
     item 25: the finished film contains all three; if a render fails or would push delivery out by more than about a day, the facts
     go to the orchestrator instead of a delivery without it.
+27. **Round-0 fixes, accepted points.** q1 now shows the Waxhaws on our Carolinas sheet while the slip reads 29 MAY 1780; the red and
+    blue box there mark only "Tarleton's regiment" and Buford's men at the Waxhaws (the event is sourced; the boxes' exact places
+    and facing are a scheme, not a tactical map). ABOUT 600 YARDS stays on "yards" (one frame after the word): its first two words
+    fall under the dive's landing, and the dive is not shortened for it. q3's hold now carries Draper's judgement of the story
+    (1881, p. 285, FACT_NOTES) as three slips on their words.
