@@ -9,7 +9,9 @@ PUT(RL, "british", (i) => RP(...R4[i])); PUT(BLUES, "allies", (i) => EL(i, 1)); 
 SLIP(`<span style="color:${OX}">THE COUNTERSIGN</span>`, "left:0;right:0;top:752px;display:flex;justify-content:center", 0, 0.2, 42);
 SLIP("BUFORD", "left:0;right:0;top:838px;display:flex;justify-content:center", 0, 0.2, 116);
 WFLAG("r3", 0.5); WFLAG("r5", 0.75); WFLAG("r7", 1.0);   // "white flags" 0.46-1.14
-const S = (b, r, t, k = 0) => SHOT(EL(b, 1), RP(...R4[r]), t, k);
+const FAR = { lac: 1.08, cle: 1.1 }, KB = (b) => FAR[b] ?? 1;
+Object.keys(FAR).forEach((id) => MV(id, EL(id, FAR[id]), 0.15, 0.75));   // clear air round the flags
+const S = (b, r, t, k = 0) => SHOT(EL(b, KB(b)), RP(...R4[r]), t, k);
 // spread shots, in the breaths of the voice; blue only
 [["wil", "r3", 1.6, 0], ["mcd", "r7", 1.7, 6]].forEach((a) => S(...a));
 [["cam", "r2", 2.77, 0], ["cle", "r5", 2.84, 8], ["win", "r9", 2.94, 0], ["she", "r0", 3.0, -8], ["lac", "r3", 3.1, 6], ["sev", "r2", 3.17, 10], ["chr", "r8", 3.27, 0]].forEach((a) => S(...a));
@@ -21,7 +23,7 @@ GONE("r9", 11.85, RP(...R4.r9), 7, 4);
 [["cle", "r5", 12.7, -8], ["sev", "r6", 12.8, 6]].forEach((a) => S(...a));
 // men still coming up press in; one box after the other
 ["cam", "wil", "she"].forEach((id, i) => { MV(id, EL(id, 0.95), 8.0 + 0.4 * i, 9.2 + 0.4 * i); }); ["sev", "mcd", "win"].forEach((id, i) => MV(id, EL(id, 0.95), 9.0 + 0.4 * i, 10.2 + 0.4 * i));
-["wil", "she"].forEach((id, i) => PULSE(id, W_.willing + 0.4 * i, 1.2)); BLUES.forEach((id, i) => MV(id, EL(id, 1), 14.9 + 0.05 * i, 16.2 + 0.05 * i));
+["wil", "she"].forEach((id, i) => PULSE(id, W_.willing + 0.4 * i, 1.2)); BLUES.filter((id) => !FAR[id]).forEach((id, i) => MV(id, EL(id, 1), 14.9 + 0.05 * i, 16.2 + 0.05 * i));
 RL.filter((i) => i !== "r2" && i !== "r9").forEach((id, i) => { const [u, d] = R4[id]; MV(id, RP(CC + (u - CC) * 0.96, d), 3.8 + 0.1 * i, 5.0 + 0.1 * i); });
 BW.gl({ mpu: 2, volley: BW.smoke("musket.day", { K: 1 / 3.3, wind: [38, -18], gone: END - 0.45 }) });
 SMOKE_OUT(); camera(_camH(KEYS));

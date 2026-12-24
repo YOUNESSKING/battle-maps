@@ -66,7 +66,10 @@ const BNR = (key, name, nation, at, t, o = {}) => { const w = BANNER(key, name, 
 // a result card that grows row by row; every row is full on its word: rows = [html, height, t, size, css]
 const CARD = (title, sub, tTitle, rows, css, until) => { const el = scr0(`<div style="width:850px;box-sizing:border-box;padding:26px 40px 22px;${PAPER};font-family:Cinzel,serif;font-weight:700;letter-spacing:.05em"><div style="font-size:62px;line-height:1.1;text-align:center">${title}</div>
   <div style="font-size:36px;line-height:1.2;text-align:center;color:${OX};border-bottom:3px solid ${OX};padding-bottom:12px;margin-bottom:10px">${sub}</div>${rows.map(([t, , , fs, c]) => `<div class="rw" style="overflow:hidden;height:0;opacity:0"><div style="font-size:${fs || 42}px;line-height:1.2;padding-top:12px;white-space:nowrap;${c || ""}">${t}</div></div>`).join("")}</div>`, css);
-  LAND(el, tTitle, until); const E_ = [...el.querySelectorAll(".rw")]; rows.forEach(([, hh, t], i) => { tl.to(E_[i], { height: hh, duration: 0.16, ease: "power1.out" }, t - 0.2); tl.to(E_[i], { opacity: 1, duration: 0.09, ease: "none" }, t - 0.07); }); return el; };
+  LAND(el, tTitle, until); const E_ = [...el.querySelectorAll(".rw")]; rows.forEach(([, hh, t], i) => { tl.to(E_[i], { height: hh, opacity: 1, duration: 0.09, ease: "none" }, t - 0.07); }); return el; };   // paper and text open together, in 3 frames, on the word
+// a marker over part of a card row (the desk pages' yellow marker): MK(text) in the row, MARK(el, i, t) draws the i-th one
+const MK = (x) => `<span style="position:relative;display:inline-block">${x}<i class="mk" style="position:absolute;left:-8px;right:-8px;top:6%;bottom:8%;border-radius:8px;background:rgba(255,205,40,.55);mix-blend-mode:multiply;transform-origin:0 50%"></i></span>`;
+const MARK = (el, i, t, d = 0.4) => { const m = el.querySelectorAll(".mk")[i]; gsap.set(m, { scaleX: 0 }); tl.to(m, { scaleX: 1, duration: d, ease: "power1.inOut" }, t); };
 const ICON = (c, x) => `<svg width="66" height="42" viewBox="0 0 66 42" style="vertical-align:-5px;margin-right:18px"><rect x="2" y="2" width="62" height="38" fill="${c}" stroke="#f6eeda" stroke-width="4"/><path d="${x ? "M4 4 L62 38 M62 4 L4 38" : "M4 38 L62 4"}" stroke="#f6eeda" stroke-width="4"/></svg>`;
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 const PULSE = (id, t, k = 1.22) => { const b = BLK(id), s0 = +gsap.getProperty(b, "scale") || 1; tl.fromTo(b, { scale: s0 }, { scale: s0 * k, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };   // from the box's own scale (2h: 1.5)
@@ -104,19 +107,37 @@ const ARMIES = [{ name: "Patriot militia", sub: "about 900 riflemen", color: "#2
 const BSIDE = { cam: [-246, 200], she: [-200, 0], sev: [165, 300] };   // banner stakes off the action (screen px)
 const BANNERS3 = (t) => ({ cam: BNR("campbell", "Campbell", "us", "cam", t[0], { photo: "assets/media/campbell_noface.png", side: BSIDE.cam }),
   she: BNR("shelby", "Shelby", "us", "she", t[1], { side: BSIDE.she }), sev: BNR("sevier", "Sevier", "us", "sev", t[2], { side: BSIDE.sev }) });
-// Q1 (q-1). The prisoners stand in the camp, blue all round, nobody fires; the Waxhaws card; the countersign. Facts: D 45; D 591-592 (the ballad note). "Believed" is kept on the card.
+// Q1 (q-1). "go back to the spring": our Carolinas sheet is laid over the ridge (the picture is at the Waxhaws before the date slip says 29 MAY 1780, critic B round 0) and is
+// taken off again before "the seventh of October". Point of the pin: the Buford battleground, research/GEO.json ca/waxhaws. The two boxes are a scheme, not a plan of the fight.
+// The prisoners stand in the camp, blue all round, nobody fires; the Waxhaws card; the countersign. Facts: D 45; D 591-592 (the ballad note). "Believed" is kept on the card.
 {
-const W_ = { may: 3.38, wax: 4.6, tarl: 5.92, virg: 8.26, buf: 10.0, k113: 11.06, h150: 12.87, believed: 16.86, w_ask: 18.34, asking: 18.8, seventh: 20.74, counter: 22.12, one: 24.4, word: 25.64 };
+const W_ = { spring: 2.32, may: 3.38, wax: 4.6, tarl: 5.92, regiment: 7.72, virg: 8.26, killed: 11.38, off: 19.9, buf: 10.0, k113: 11.06, h150: 12.87, believed: 16.86, w_ask: 18.34, asking: 18.8, seventh: 20.74, counter: 22.12, one: 24.4, word: 25.64 };
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
-const C0 = [1543, 770], KEYS = [[0, ...C0, 3.5], [2.6, ...C0, 3.6, "sine.inOut"], [4.5, 1666, 756, 3.5, "sine.inOut"], [19.6, 1660, 756, 3.65, "sine.inOut"], [21.8, ...C0, 3.65, "sine.inOut"], [END, ...C0, 3.5, "sine.inOut"]];
+const C0 = [1543, 770], KEYS = [[0, ...C0, 3.9], [20, ...C0, 3.6, "sine.inOut"], [END, ...C0, 3.5, "sine.inOut"]];
 CAM_KEYS = KEYS; BW.dateNow("7 OCTOBER 1780"); BW.date("29 MAY 1780", W_.may); BW.date("7 OCTOBER 1780", W_.seventh);
 const RL = Object.keys(R4).filter((i) => i !== "fg");
 PUT(RL, "british", (i) => RP(...R4[i])); PUT(BLUES, "allies", (i) => EL(i, 1)); RL.forEach((id) => DISARM(id, 0)); WFLAG("pv", 0, { left: 1, k: 1.25 });
 BLUES.forEach((id, i) => { MV(id, EL(id, 1.05), 0.5 + 0.12 * i, 1.8 + 0.12 * i); MV(id, EL(id, 1), 6.5 + 0.1 * i, 8.4 + 0.1 * i); });   // the guard shifts its feet
+// ---- the sheet: assets/media/waxhaws_sheet.jpg = 2600 x 1500 px of the desk's Carolinas sheet (tools/build_hq_km.sh), the battleground at (1200, 760) ----
+const WX = [1200, 760], AIM = [590, 660], SHEET = document.createElement("div");
+SHEET.style.cssText = "position:absolute;left:-46px;top:-46px;width:1920px;height:1080px;box-sizing:content-box;border:46px solid #e9dfc6;box-shadow:0 -30px 90px rgba(0,0,0,.75);overflow:hidden;background:#4c5a2c";
+SHEET.innerHTML = `<div class="wm" style="position:absolute;left:${AIM[0] - WX[0]}px;top:${AIM[1] - WX[1]}px;width:2600px;height:1500px;transform-origin:${WX[0]}px ${WX[1]}px"><img src="assets/media/waxhaws_sheet.jpg" style="position:absolute;left:0;top:0;width:2600px;height:1500px">
+  <div class="ytpl" style="position:absolute;left:1120px;top:300px;font-size:44px;letter-spacing:.12em">Charlotte</div>
+  <div class="bb" style="position:absolute;left:1150px;top:838px;transform:translate(-50%,-50%)"></div><div class="rb" style="position:absolute;left:1060px;top:960px;transform:translate(-50%,-50%)"></div>
+  <div class="pn" style="position:absolute;left:${WX[0]}px;top:${WX[1]}px;width:0;height:0"><i style="position:absolute;left:-12px;top:-6px;width:24px;height:12px;border-radius:50%;background:rgba(15,8,2,.55);filter:blur(2px)"></i><i style="position:absolute;left:-2px;top:-76px;width:4px;height:76px;background:linear-gradient(90deg,#e9dcc0,#8a7a5c)"></i><i style="position:absolute;left:-17px;top:-102px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d8a437 38%,#8a5a12 78%,#5a380a);box-shadow:0 2px 3px rgba(0,0,0,.5)"></i></div></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 78% at 45% 50%,rgba(0,0,0,0) 50%,rgba(8,6,2,.42) 100%)"></div>`;
+SCN.insertBefore(SHEET, document.getElementById("credit")); const $ = (c) => SHEET.querySelector(c), WM = $(".wm");
+const UB = (c, x) => `<div style="position:relative;width:84px;height:54px;background:${c};border:5px solid #f6eeda;box-sizing:border-box;box-shadow:0 0 0 1px rgba(20,16,8,.7),0 6px 10px rgba(0,0,0,.55)"><svg width="74" height="44" viewBox="0 0 74 44" style="position:absolute;left:0;top:0"><path d="${x ? "M0 0 L74 44 M74 0 L0 44" : "M0 44 L74 0"}" stroke="#f6eeda" stroke-width="5"/></svg><b style="position:absolute;inset:0;background:#8d8279;opacity:0"></b></div>`;
+$(".bb").innerHTML = UB("#2c57b7", 1); $(".rb").innerHTML = UB("#bc2528", 0);
+gsap.set(SHEET, { y: 1230, rotation: 1.2 }); tl.to(SHEET, { y: 0, rotation: 0, duration: 0.8, ease: "power3.out" }, W_.spring); tl.to(SHEET, { y: 1230, rotation: -1, duration: 0.7, ease: "power2.in" }, W_.off);   // laid down on "the spring", taken away before "the seventh"
+tl.fromTo(WM, { scale: 1 }, { scale: 1.1, duration: W_.off + 0.7 - W_.spring, ease: "none", immediateRender: false }, W_.spring);
+gsap.set($(".pn"), { autoAlpha: 0, y: -46 }); tl.to($(".pn"), { autoAlpha: 1, duration: 0.05 }, W_.wax - 0.13); tl.to($(".pn"), { y: 0, duration: 0.13, ease: "power2.in" }, W_.wax - 0.13);
+// Tarleton's cavalry on its name, the Virginians on "a regiment"; the red box is on them by "Virginians"; the blue box loses its colour on "killed"
+LAND($(".rb"), W_.tarl); LAND($(".bb"), W_.regiment); tl.to($(".rb"), { x: 44, y: -62, duration: 0.6, ease: "power2.in" }, W_.virg - 0.45); tl.to($(".bb"), { x: 26, y: -10, duration: 0.3, ease: "power2.out" }, W_.virg + 0.1);
+tl.to($(".bb b"), { opacity: 0.72, duration: 0.5 }, W_.killed); tl.to($(".bb"), { opacity: 0.55, duration: 0.8 }, W_.h150 + 0.5); tl.to($(".rb"), { x: -10, y: -30, duration: 1.2, ease: "sine.inOut" }, 14.4);
 CARD("THE WAXHAWS", "29 MAY 1780", W_.wax, [[`${ICON("#bc2528", 0)}TARLETON'S CAVALRY`, 72, W_.tarl], [`${ICON("#2c57b7", 1)}VIRGINIANS<span class="ub"> UNDER BUFORD</span>`, 72, W_.virg, 40], [`<span style="color:${OX}">113 KILLED</span>`, 72, W_.k113, 46],
-  [`<span style="color:${OX}">150 TOO BADLY WOUNDED<br>TO BE MOVED</span>`, 118, W_.h150, 42], ["The Patriots believed they were killed", 66, W_.believed, 43, "font-family:'KM Garamond',serif;font-style:italic;font-weight:500;letter-spacing:0;"], ["while asking for quarter.", 56, W_.w_ask, 43, "font-family:'KM Garamond',serif;font-style:italic;font-weight:500;letter-spacing:0;padding-top:0;"]], "right:56px;top:150px", 20.1);
+  [`<span style="color:${OX}">150 TOO BADLY WOUNDED<br>TO BE MOVED</span>`, 118, W_.h150, 42], ["The Patriots believed they were killed", 66, W_.believed, 43, "font-family:'KM Garamond',serif;font-style:italic;font-weight:500;letter-spacing:0;"], ["while asking for quarter.", 56, W_.w_ask, 43, "font-family:'KM Garamond',serif;font-style:italic;font-weight:500;letter-spacing:0;padding-top:0;"]], "right:56px;top:150px", 19.75);
 LAND(SCN.querySelector(".ub"), W_.buf);
-RL.forEach((id, i) => PULSE(id, W_.asking + 0.03 * i, 1.12));
 // the countersign goes from box to box round the ring
 ORDER.forEach((id, i) => PULSE(id, W_.counter + 0.27 * i, 1.35));
 SLIP(`<span style="color:${OX}">THE COUNTERSIGN</span>`, "left:0;right:0;top:752px;display:flex;justify-content:center", W_.counter, null, 42);

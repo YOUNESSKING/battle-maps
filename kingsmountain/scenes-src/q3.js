@@ -66,7 +66,10 @@ const BNR = (key, name, nation, at, t, o = {}) => { const w = BANNER(key, name, 
 // a result card that grows row by row; every row is full on its word: rows = [html, height, t, size, css]
 const CARD = (title, sub, tTitle, rows, css, until) => { const el = scr0(`<div style="width:850px;box-sizing:border-box;padding:26px 40px 22px;${PAPER};font-family:Cinzel,serif;font-weight:700;letter-spacing:.05em"><div style="font-size:62px;line-height:1.1;text-align:center">${title}</div>
   <div style="font-size:36px;line-height:1.2;text-align:center;color:${OX};border-bottom:3px solid ${OX};padding-bottom:12px;margin-bottom:10px">${sub}</div>${rows.map(([t, , , fs, c]) => `<div class="rw" style="overflow:hidden;height:0;opacity:0"><div style="font-size:${fs || 42}px;line-height:1.2;padding-top:12px;white-space:nowrap;${c || ""}">${t}</div></div>`).join("")}</div>`, css);
-  LAND(el, tTitle, until); const E_ = [...el.querySelectorAll(".rw")]; rows.forEach(([, hh, t], i) => { tl.to(E_[i], { height: hh, duration: 0.16, ease: "power1.out" }, t - 0.2); tl.to(E_[i], { opacity: 1, duration: 0.09, ease: "none" }, t - 0.07); }); return el; };
+  LAND(el, tTitle, until); const E_ = [...el.querySelectorAll(".rw")]; rows.forEach(([, hh, t], i) => { tl.to(E_[i], { height: hh, opacity: 1, duration: 0.09, ease: "none" }, t - 0.07); }); return el; };   // paper and text open together, in 3 frames, on the word
+// a marker over part of a card row (the desk pages' yellow marker): MK(text) in the row, MARK(el, i, t) draws the i-th one
+const MK = (x) => `<span style="position:relative;display:inline-block">${x}<i class="mk" style="position:absolute;left:-8px;right:-8px;top:6%;bottom:8%;border-radius:8px;background:rgba(255,205,40,.55);mix-blend-mode:multiply;transform-origin:0 50%"></i></span>`;
+const MARK = (el, i, t, d = 0.4) => { const m = el.querySelectorAll(".mk")[i]; gsap.set(m, { scaleX: 0 }); tl.to(m, { scaleX: 1, duration: d, ease: "power1.inOut" }, t); };
 const ICON = (c, x) => `<svg width="66" height="42" viewBox="0 0 66 42" style="vertical-align:-5px;margin-right:18px"><rect x="2" y="2" width="62" height="38" fill="${c}" stroke="#f6eeda" stroke-width="4"/><path d="${x ? "M4 4 L62 38 M62 4 L4 38" : "M4 38 L62 4"}" stroke="#f6eeda" stroke-width="4"/></svg>`;
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 const PULSE = (id, t, k = 1.22) => { const b = BLK(id), s0 = +gsap.getProperty(b, "scale") || 1; tl.fromTo(b, { scale: s0 }, { scale: s0 * k, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };   // from the box's own scale (2h: 1.5)
@@ -107,32 +110,36 @@ const BANNERS3 = (t) => ({ cam: BNR("campbell", "Campbell", "us", "cam", t[0], {
 // Q3 (q-3). Two flashes near the camp, NO shooter drawn (their source is not known, D 284); Colonel Williams falls. The volley into the prisoners is shown ONLY as the one account
 // tells it (Lt Joseph Hughes, 1833, D 285 note), under its slip: short, two boxes fall, it stops. From "One of his officers" (11.23 s) the lower third stays free (the real page).
 {
-const W_ = { pris: 2.32, herded: 3.6, together: 4.3, shots: 4.6, rang: 4.96, col: 6.22, will: 6.9, went: 9.05, down: 9.2, officers: 11.6, swore: 12.14, years: 12.96, campbell: 14.42, volley: 15.6, we: 17.45, could: 22.05, restrained: 23.0, one: 26.44, order: 28.0 };
+const W_ = { pris: 2.32, herded: 3.6, together: 4.3, shots: 4.6, rang: 4.96, col: 6.22, will: 6.9, went: 9.05, down: 9.2, officers: 11.6, swore: 12.14, years: 12.96, campbell: 14.42, volley: 15.6, we: 17.45, could: 22.05, restrained: 23.0, one: 26.44, order: 28.0, hist: 28.98, high: 30.84, true_: 32.56 };
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
 const C1 = [1543, 794], KEYS = [[0, ...C1, 3.55], [3.4, 1530, 770, 3.6, "sine.inOut"], [9.6, 1530, 772, 3.65, "sine.inOut"], [11.2, ...C1, 3.5, "sine.inOut"], [25.0, ...C1, 3.55, "sine.inOut"], [END, 1543, 812, 3.1, "sine.inOut"]];
 CAM_KEYS = KEYS; BW.dateNow("7 OCTOBER 1780"); BW.legend(0.4, W_.officers - 0.6, ARMIES);
 const RL = ["r0", "r3", "r5", "r6", "r7", "r8", "pv"], RQ = (id) => { const [u, d] = R4[id]; return RP(CC + (u - CC) * 0.96, d); };
-PUT(RL, "british", RQ); PUT(BLUES, "allies", (i) => EL(i, 1)); RL.forEach((id) => DISARM(id, 0)); WFLAG("pv", 0, { left: 1, k: 1.25 });
+PUT(RL, "british", RQ); const FAR = { lac: 1.08, cle: 1.1 }; PUT(BLUES, "allies", (i) => EL(i, FAR[i] ?? 1)); RL.forEach((id) => DISARM(id, 0)); WFLAG("pv", 0, { left: 1, k: 1.25 });
 { const t0 = { r3: 0, r5: 0, r7: 0 }; Object.keys(t0).forEach((id) => { const f = WFLAG(id, 0); tl.to(f, { autoAlpha: 0, duration: 0.5 }, 1.6); }); }
 // herded together
 const RH = { r0: [0.8, 0], r3: [0.82, 21], r5: [0.92, 21], r6: [0.86, -20], r7: [0.965, -20], pv: [1.02, 21], r8: [1.045, -3] };
-RL.forEach((id, i) => MV(id, RP(...RH[id]), W_.pris + 0.05 * i, W_.together)); BLUES.forEach((id, i) => MV(id, EL(id, 0.96), W_.pris + 0.2 + 0.04 * i, W_.together + 0.1));
+RL.forEach((id, i) => MV(id, RP(...RH[id]), W_.pris + 0.05 * i, W_.together)); BLUES.forEach((id, i) => MV(id, EL(id, FAR[id] ?? 0.96), W_.pris + 0.2 + 0.04 * i, W_.together + 0.1));
 // two flashes out of the trees: nobody drawn there
 const WP = EL("wil", 0.96); [[[1398, 706], 4.97], [[1404, 812], 5.3]].forEach(([p, t]) => { _VT.push(t); BW.musketShot(p, t, { aim: WP }); });
 const WT = TAG("wil", "COLONEL<br>JAMES WILLIAMS", -292, 0, W_.will, null, 42); PULSE("wil", W_.col, 1.3); focus(WP, 22, W_.col, 8.8);
 GONE("wil", W_.down, WP, -5, 7); tl.to(WT, { rotation: -14, y: 46, duration: 0.5, ease: "power2.in" }, W_.down);
 ["lac", "she"].forEach((id, i) => { MV(id, EL(id, 1.06), W_.down + 0.3 + 0.1 * i, 10.4); });
 // the one account
-SLIP("ONE ACCOUNT &middot; SWORN IN 1833", "right:56px;top:36px", W_.years, 32.9, 46);
-const CB = BNR("campbell", "Campbell", "us", "cam", W_.campbell, { photo: "assets/media/campbell_noface.png", side: [-190, 128], until: 21.0 });
+const OA = SLIP('<span style="position:relative;display:inline-block">ONE ACCOUNT<i style="position:absolute;left:0;right:0;bottom:1px;height:6px;background:#8b1519;transform-origin:0 50%"></i></span> &middot; SWORN IN 1833', "right:56px;top:36px", W_.years, 33.4, 46);
+{ const u = OA.querySelector("i"); gsap.set(u, { scaleX: 0 }); tl.to(u, { scaleX: 1, duration: 0.5, ease: "power1.inOut" }, W_.one); }   // "the one account we have": the line under it
+// the historian who printed it (Draper 1881, p. 285: "somewhat erroneous and exaggerated", "a basis of truth"), on his words, once the page has gone (28.5 s)
+SLIP("THE HISTORIAN &middot; L. C. DRAPER, 1881", "left:0;right:0;top:770px;display:flex;justify-content:center", W_.hist, 33.4, 42);
+SLIP("THE NUMBER: TOO HIGH", "left:0;right:0;top:862px;display:flex;justify-content:center", W_.high, 33.4, 46); SLIP(`<span style="color:${OX}">THE STORY: TRUE</span>`, "left:0;right:0;top:958px;display:flex;justify-content:center", W_.true_, 33.4, 46);
+const CB = BNR("campbell", "Campbell", "us", "cam", W_.campbell, { photo: "assets/media/campbell_noface.png", side: [-236, 128], until: 21.0 });
 ["cam", "she", "lac"].forEach((id, i) => MV(id, EL(id, 0.93), W_.volley - 0.5 + 0.1 * i, W_.volley + 0.5));
 const V = 17.1; VFRONT([EL("she", 0.93), EL("lac", 0.93)], RP(...RH.r0), V, { seed: 71, span: 0.22 }); VONE(EL("cam", 0.93), RP(...RH.r0), V + 0.06, 72);
 GONE("r0", V + 0.35, RP(...RH.r0), 6, 3); GONE("r3", V + 0.62, RP(...RH.r3), 5, -4);
 // it stops; the blue boxes start forward and are held back
 ["cam", "she", "lac"].forEach((id, i) => { MV(id, EL(id, 1), 18.6 + 0.1 * i, 19.8); MV(id, EL(id, 0.9), W_.could + 0.05 * i, W_.restrained); MV(id, EL(id, 1.06), W_.restrained + 0.35, 25.0); });
-["cle", "win", "mcd", "sev", "chr"].forEach((id, i) => MV(id, EL(id, 1.06), 19.4 + 0.2 * i, 21.2 + 0.2 * i));
+["cle", "win", "mcd", "sev", "chr"].forEach((id, i) => MV(id, EL(id, id === "cle" ? 1.16 : 1.06), 19.4 + 0.2 * i, 21.2 + 0.2 * i));
 ["r5", "r6", "r7", "r8", "pv"].forEach((id, i) => { const [u, d] = RH[id]; MV(id, RP(u + 0.015, d * 0.95), 17.6 + 0.05 * i, 18.5); PULSE(id, W_.one + 0.06 * i, 1.12); });
-ORDER.filter((i) => i !== "wil").forEach((id, i) => MV(id, EL(id, 1.12), 28.9 + 0.15 * i, 31.5 + 0.15 * i));
+ORDER.filter((i) => i !== "wil").forEach((id, i) => MV(id, EL(id, id === "cle" ? 1.18 : 1.12), 28.9 + 0.15 * i, 31.5 + 0.15 * i));
 BW.gl({ mpu: 2, volley: BW.smoke("musket.day", { K: 1 / 3.4, wind: [38, -18], gone: END - 0.45 }) });
 camera(_camH(KEYS));
 }

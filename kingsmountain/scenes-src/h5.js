@@ -66,7 +66,10 @@ const BNR = (key, name, nation, at, t, o = {}) => { const w = BANNER(key, name, 
 // a result card that grows row by row; every row is full on its word: rows = [html, height, t, size, css]
 const CARD = (title, sub, tTitle, rows, css, until) => { const el = scr0(`<div style="width:850px;box-sizing:border-box;padding:26px 40px 22px;${PAPER};font-family:Cinzel,serif;font-weight:700;letter-spacing:.05em"><div style="font-size:62px;line-height:1.1;text-align:center">${title}</div>
   <div style="font-size:36px;line-height:1.2;text-align:center;color:${OX};border-bottom:3px solid ${OX};padding-bottom:12px;margin-bottom:10px">${sub}</div>${rows.map(([t, , , fs, c]) => `<div class="rw" style="overflow:hidden;height:0;opacity:0"><div style="font-size:${fs || 42}px;line-height:1.2;padding-top:12px;white-space:nowrap;${c || ""}">${t}</div></div>`).join("")}</div>`, css);
-  LAND(el, tTitle, until); const E_ = [...el.querySelectorAll(".rw")]; rows.forEach(([, hh, t], i) => { tl.to(E_[i], { height: hh, duration: 0.16, ease: "power1.out" }, t - 0.2); tl.to(E_[i], { opacity: 1, duration: 0.09, ease: "none" }, t - 0.07); }); return el; };
+  LAND(el, tTitle, until); const E_ = [...el.querySelectorAll(".rw")]; rows.forEach(([, hh, t], i) => { tl.to(E_[i], { height: hh, opacity: 1, duration: 0.09, ease: "none" }, t - 0.07); }); return el; };   // paper and text open together, in 3 frames, on the word
+// a marker over part of a card row (the desk pages' yellow marker): MK(text) in the row, MARK(el, i, t) draws the i-th one
+const MK = (x) => `<span style="position:relative;display:inline-block">${x}<i class="mk" style="position:absolute;left:-8px;right:-8px;top:6%;bottom:8%;border-radius:8px;background:rgba(255,205,40,.55);mix-blend-mode:multiply;transform-origin:0 50%"></i></span>`;
+const MARK = (el, i, t, d = 0.4) => { const m = el.querySelectorAll(".mk")[i]; gsap.set(m, { scaleX: 0 }); tl.to(m, { scaleX: 1, duration: d, ease: "power1.inOut" }, t); };
 const ICON = (c, x) => `<svg width="66" height="42" viewBox="0 0 66 42" style="vertical-align:-5px;margin-right:18px"><rect x="2" y="2" width="62" height="38" fill="${c}" stroke="#f6eeda" stroke-width="4"/><path d="${x ? "M4 4 L62 38 M62 4 L4 38" : "M4 38 L62 4"}" stroke="#f6eeda" stroke-width="4"/></svg>`;
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 const PULSE = (id, t, k = 1.22) => { const b = BLK(id), s0 = +gsap.getProperty(b, "scale") || 1; tl.fromTo(b, { scale: s0 }, { scale: s0 * k, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };   // from the box's own scale (2h: 1.5)
@@ -107,15 +110,17 @@ const BANNERS3 = (t) => ({ cam: BNR("campbell", "Campbell", "us", "cam", t[0], {
 // H5 (h-5). The count, as a paper card in the desk kit's slip look (pilot critics: one furniture family); the red boxes lose their colour (disarmed), the blue close round them.
 // Figures: kingsmountain/OWNER_DECISIONS.md 3. The last 3.5 s stay calm for the chapter card.
 {
-const W_ = { count: 0.12, loy: 1.3, dead: 3.1, wounded: 4.84, more: 7.92, pris: 8.8, other: 10.58, d28: 11.69, w62: 12.78, one: 14.6, sided: 15.36, over: 19.06 };
+const W_ = { count: 0.12, loy: 1.3, dead: 3.1, wounded: 4.84, more: 7.92, pris: 8.8, other: 10.58, d28: 11.69, w62: 12.78, one: 14.6, sided: 15.36, hours: 16.16, over: 19.06 };
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.15 });
-const C0 = [1543, 770], KEYS = [[0, 1544, 736, 4.0], [1.3, 1664, 756, 3.5, "sine.inOut"], [17.4, 1660, 756, 3.6, "sine.inOut"], [19.6, ...C0, 3.5, "sine.inOut"], [END, ...C0, 3.5]];
+const C0 = [1543, 770], KEYS = [[0, 1544, 736, 4.0], [1.3, 1664, 756, 3.5, "sine.inOut"], [17.6, 1660, 756, 3.6, "sine.inOut"], [18.25, 1640, 757, 3.6, "sine.inOut"], [19.9, ...C0, 3.9, "sine.inOut"], [END, ...C0, 3.9]];
 CAM_KEYS = KEYS; BW.dateNow("7 OCTOBER 1780");
 const RL = Object.keys(R4).filter((i) => i !== "fg");
 PUT(RL, "british", (i) => RP(...R4[i])); PUT(BLUES, "allies", (i) => EL(i, 1.1));
 const DB = BNR("depeyster", "De Peyster", "gb", "pv", 0, { side: "up" }); tl.to(DB, { autoAlpha: 0, duration: 0.1 }, 0.01); WFLAG("pv", 0, { left: 1, k: 1.25 });
-CARD("THE COUNT", "KINGS MOUNTAIN &middot; 7 OCTOBER 1780", 0.12, [[`${ICON("#bc2528", 1)}LOYALISTS`, 72, W_.loy, 46], ["ABOUT 160 KILLED", 66, W_.dead], ["ABOUT 160 BADLY WOUNDED", 66, W_.wounded], ["MORE THAN 600 PRISONERS", 66, W_.more],
-  [`${ICON("#2c57b7", 1)}PATRIOTS`, 72, W_.other, 46], ["28 KILLED", 66, W_.d28], ["62 WOUNDED", 66, W_.w62]], "right:56px;top:70px", 17.6);
+const CT = CARD("THE COUNT", "KINGS MOUNTAIN &middot; 7 OCTOBER 1780", 0.12, [[`${ICON("#bc2528", 1)}LOYALISTS`, 72, W_.loy, 46], [MK("ABOUT 160 KILLED"), 66, W_.dead], ["ABOUT 160 BADLY WOUNDED", 66, W_.wounded], ["MORE THAN 600 PRISONERS", 66, W_.more],
+  [`${ICON("#2c57b7", 1)}PATRIOTS`, 72, W_.other, 46], [MK("28 KILLED"), 66, W_.d28], ["62 WOUNDED", 66, W_.w62]], "right:56px;top:70px", 17.6);
+// "one of the most one-sided hours": the marker lies over the two counts of the dead; "not quite over": the camera goes in on the camp
+MARK(CT, 0, W_.sided); MARK(CT, 1, W_.hours, 0.3);
 // the arms are laid down: box after box loses its colour, the ring closes to a guard
 RL.forEach((id, i) => { DISARM(id, W_.more + 0.12 * i); });
 BLUES.forEach((id, i) => { MV(id, EL(id, 1.16), 1.2 + 0.05 * i, 2.6); MV(id, EL(id, 1), W_.more + 0.05 * i, W_.pris + 0.7); });

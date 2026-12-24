@@ -66,7 +66,10 @@ const BNR = (key, name, nation, at, t, o = {}) => { const w = BANNER(key, name, 
 // a result card that grows row by row; every row is full on its word: rows = [html, height, t, size, css]
 const CARD = (title, sub, tTitle, rows, css, until) => { const el = scr0(`<div style="width:850px;box-sizing:border-box;padding:26px 40px 22px;${PAPER};font-family:Cinzel,serif;font-weight:700;letter-spacing:.05em"><div style="font-size:62px;line-height:1.1;text-align:center">${title}</div>
   <div style="font-size:36px;line-height:1.2;text-align:center;color:${OX};border-bottom:3px solid ${OX};padding-bottom:12px;margin-bottom:10px">${sub}</div>${rows.map(([t, , , fs, c]) => `<div class="rw" style="overflow:hidden;height:0;opacity:0"><div style="font-size:${fs || 42}px;line-height:1.2;padding-top:12px;white-space:nowrap;${c || ""}">${t}</div></div>`).join("")}</div>`, css);
-  LAND(el, tTitle, until); const E_ = [...el.querySelectorAll(".rw")]; rows.forEach(([, hh, t], i) => { tl.to(E_[i], { height: hh, duration: 0.16, ease: "power1.out" }, t - 0.2); tl.to(E_[i], { opacity: 1, duration: 0.09, ease: "none" }, t - 0.07); }); return el; };
+  LAND(el, tTitle, until); const E_ = [...el.querySelectorAll(".rw")]; rows.forEach(([, hh, t], i) => { tl.to(E_[i], { height: hh, opacity: 1, duration: 0.09, ease: "none" }, t - 0.07); }); return el; };   // paper and text open together, in 3 frames, on the word
+// a marker over part of a card row (the desk pages' yellow marker): MK(text) in the row, MARK(el, i, t) draws the i-th one
+const MK = (x) => `<span style="position:relative;display:inline-block">${x}<i class="mk" style="position:absolute;left:-8px;right:-8px;top:6%;bottom:8%;border-radius:8px;background:rgba(255,205,40,.55);mix-blend-mode:multiply;transform-origin:0 50%"></i></span>`;
+const MARK = (el, i, t, d = 0.4) => { const m = el.querySelectorAll(".mk")[i]; gsap.set(m, { scaleX: 0 }); tl.to(m, { scaleX: 1, duration: d, ease: "power1.inOut" }, t); };
 const ICON = (c, x) => `<svg width="66" height="42" viewBox="0 0 66 42" style="vertical-align:-5px;margin-right:18px"><rect x="2" y="2" width="62" height="38" fill="${c}" stroke="#f6eeda" stroke-width="4"/><path d="${x ? "M4 4 L62 38 M62 4 L4 38" : "M4 38 L62 4"}" stroke="#f6eeda" stroke-width="4"/></svg>`;
 const BLK = (id) => B.units[id].el.querySelector(".blk");
 const PULSE = (id, t, k = 1.22) => { const b = BLK(id), s0 = +gsap.getProperty(b, "scale") || 1; tl.fromTo(b, { scale: s0 }, { scale: s0 * k, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };   // from the box's own scale (2h: 1.5)
@@ -115,7 +118,9 @@ PUT(RL, "british", (i) => RP(...R4[i])); PUT(BLUES, "allies", (i) => EL(i, 1)); 
 SLIP(`<span style="color:${OX}">THE COUNTERSIGN</span>`, "left:0;right:0;top:752px;display:flex;justify-content:center", 0, 0.2, 42);
 SLIP("BUFORD", "left:0;right:0;top:838px;display:flex;justify-content:center", 0, 0.2, 116);
 WFLAG("r3", 0.5); WFLAG("r5", 0.75); WFLAG("r7", 1.0);   // "white flags" 0.46-1.14
-const S = (b, r, t, k = 0) => SHOT(EL(b, 1), RP(...R4[r]), t, k);
+const FAR = { lac: 1.08, cle: 1.1 }, KB = (b) => FAR[b] ?? 1;
+Object.keys(FAR).forEach((id) => MV(id, EL(id, FAR[id]), 0.15, 0.75));   // clear air round the flags
+const S = (b, r, t, k = 0) => SHOT(EL(b, KB(b)), RP(...R4[r]), t, k);
 // spread shots, in the breaths of the voice; blue only
 [["wil", "r3", 1.6, 0], ["mcd", "r7", 1.7, 6]].forEach((a) => S(...a));
 [["cam", "r2", 2.77, 0], ["cle", "r5", 2.84, 8], ["win", "r9", 2.94, 0], ["she", "r0", 3.0, -8], ["lac", "r3", 3.1, 6], ["sev", "r2", 3.17, 10], ["chr", "r8", 3.27, 0]].forEach((a) => S(...a));
@@ -127,7 +132,7 @@ GONE("r9", 11.85, RP(...R4.r9), 7, 4);
 [["cle", "r5", 12.7, -8], ["sev", "r6", 12.8, 6]].forEach((a) => S(...a));
 // men still coming up press in; one box after the other
 ["cam", "wil", "she"].forEach((id, i) => { MV(id, EL(id, 0.95), 8.0 + 0.4 * i, 9.2 + 0.4 * i); }); ["sev", "mcd", "win"].forEach((id, i) => MV(id, EL(id, 0.95), 9.0 + 0.4 * i, 10.2 + 0.4 * i));
-["wil", "she"].forEach((id, i) => PULSE(id, W_.willing + 0.4 * i, 1.2)); BLUES.forEach((id, i) => MV(id, EL(id, 1), 14.9 + 0.05 * i, 16.2 + 0.05 * i));
+["wil", "she"].forEach((id, i) => PULSE(id, W_.willing + 0.4 * i, 1.2)); BLUES.filter((id) => !FAR[id]).forEach((id, i) => MV(id, EL(id, 1), 14.9 + 0.05 * i, 16.2 + 0.05 * i));
 RL.filter((i) => i !== "r2" && i !== "r9").forEach((id, i) => { const [u, d] = R4[id]; MV(id, RP(CC + (u - CC) * 0.96, d), 3.8 + 0.1 * i, 5.0 + 0.1 * i); });
 BW.gl({ mpu: 2, volley: BW.smoke("musket.day", { K: 1 / 3.3, wind: [38, -18], gone: END - 0.45 }) });
 SMOKE_OUT(); camera(_camH(KEYS));
