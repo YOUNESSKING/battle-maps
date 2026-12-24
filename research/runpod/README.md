@@ -54,3 +54,33 @@ the RunPod key stays in `$RUNPOD_API_KEY` here and is never sent to the pod; the
 `deploy.py` (mutation), `rp.sh` (GraphQL helper, reads `$RUNPOD_API_KEY`), `ctl.sh` (client), `ctl_server.py` (token-protected
 PUT/POST/GET server on the pod), `pod_boot.sh` (pod setup), `gpu_probe.sh`, `pod_render.sh`, `chrome_gpu_wrap.sh`,
 `patch_hf_chunks_gpu.sh`, `killall.sh` (stop renders on the pod).
+
+# Blender (Cycles) kit shots on a pod (2026-12-24): works, about 20x faster, $0.18 for 408 frames
+
+Three moving 3D desk shots of a film, 1920x1080, 8 samples, OptiX, denoiser on the CPU as here. RTX 4000 Ada, 16 vCPU, 62 GB, secure cloud, $0.28/h.
+
+| | Here (4 busy cores) | Pod GPU (OptiX) | Pod CPU |
+| --- | --- | --- | --- |
+| rise (no haze) | ~95 s/frame | **5-7 s** | 12.5 s |
+| opening desk shot (haze, dust) | 60-120 s | ~15 s beside two other renders | not tested |
+| all three at once, average | | **~5 s per finished frame** | |
+
+- **Look:** GPU against our own CPU frames (11 compared): mean difference 0.003-0.02 of 255, same fine detail, nothing visible, so a shot begun here may be finished there. Test 3 frames again for a new set.
+- **Pick the machine by vCPU count, not by GPU; run one or two renders at once.** With three at once the GPU sat idle most of the time: scene sync, denoising and compositing are CPU work.
+- 37 minutes of pod time in all: ready in ~1 minute, upload 29 MB in 3 s, 408 PNGs back in about 2 minutes with 8 parallel downloads.
+- Finding a machine is the hard part: 3 of the 4 last attempts said "no instances available" for offers that were listed (stock "Low"). Failed attempts cost nothing.
+- Not measured: the orbit title and the still plates.
+
+## Recipe
+
+1. `python3 deploy_blender.py /path/outside/the/repo/pod` : one pod at or under $0.30/h, most vCPU first, **pods listed and strays terminated after every attempt, and a 70-minute timer that terminates the pod whatever happens**.
+   Then `export CTL_TOKEN_FILE=.../pod/token.txt` and use `ctl.sh $(cat .../pod/pod.id) ...`; wait for `SETUP DONE` in `/work/logs/setup.log` (Blender is in `/work/blender/blender`).
+2. Package, built outside the repo: `python3 blender_device.py km_move.py km_shot.py km_plate_aim.py PKG` (our drivers with the switch `DEV=CPU|OPTIX|CUDA`; the originals stay as they are, the frame folders hash them), the built scene folder
+   (`Scene.blend` + `job.json`; images and fonts are packed inside) and the fitted print (`plate_work/print_*.jpg` + `.json`). **Kit files go to the pod only, never into this repo.** Upload with `ctl.sh POD put`, unpack with `ctl.sh POD run`.
+3. Run with the arguments the local tools use (`render_move.py` / `render_hero.sh` show them), e.g.
+   `DEV=OPTIX PLATE_DRIVER=/work/pkg/km_plate_aim.py /work/blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1 -t 8 -P km_move.py -- ... --frames-dir /work/rise --frames all`.
+   First 3 frames that already exist here: compare them (mean and largest difference, and by eye) before rendering the rest.
+4. Fetch the PNGs with `ctl.sh POD get` (several at once), check that every one opens, then `python3 deploy_blender.py WORKDIR --stop` (terminates, shows that no pod is left and the balance, deletes the token).
+5. Put only the missing frames into the local frame folder; the local command then finds them complete and only grades and encodes. A local render that is already running has made its list of frames: it must be started again to see them.
+
+Files: `deploy_blender.py`, `pod_boot_blender.sh`, `blender_device.py`, plus `rp.sh`, `ctl.sh`, `ctl_server.py` from above.
