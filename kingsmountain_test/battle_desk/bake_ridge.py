@@ -57,14 +57,22 @@ modf = cv2.GaussianBlur((cv2.dilate(MOD, np.ones((25, 25), np.uint8)) > 0).astyp
 CELL = 1.95 / 2
 def hs(sg, ex):
     z = cv2.GaussianBlur(e, (0, 0), sg); gy, gx = np.gradient(z * ex, CELL); nn = np.sqrt(gx * gx + gy * gy + 1); return (0.52 * gx + 0.52 * gy + 0.68) / nn - 0.68
-sh = 0.62 * hs(3, 2.0) + 0.75 * hs(9, 2.8) + 0.22 * hs(26, 3.4)
+sh = 0.62 * hs(3, 2.0) + 0.70 * hs(9, 2.6) + 0.10 * hs(26, 3.0)
 up = lambda a: cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC)
 crest = np.array(chaikin([P(p) for p in G["crest"]], 3), np.float32); n_c = len(crest); cm = np.zeros((H, W), np.uint8)
 for i in range(n_c - 1): cv2.line(cm, tuple(crest[i].astype(int)), tuple(crest[i + 1].astype(int)), 255, int((60 + 60 * i / (n_c - 2)) * YD * .92))      # the top: 60 yards wide at the SW end, 120 at the NE (NPS)
 plat = np.clip(soft(cm / 255.0, 20) * 1.25, 0, 1) * np.clip(.82 + .22 * fbm(50, 5), .5, 1.1)
 _m = np.full((H, W), 255, np.uint8); cv2.polylines(_m, [crest.astype(np.int32)], False, 0, 3); dcr = cv2.distanceTransform(_m, cv2.DIST_L2, 5) * MPP
-lg = up(np.clip(sh * 1.1, -.62, .30)); lg = lg * (.42 + .58 * np.exp(-(dcr / 260.0) ** 2))                    # the battle ridge keeps the strongest light and shade on the sheet
+lg = up(np.clip(sh * 1.1, -.62, .30)); lg = lg * (.26 + .74 * np.exp(-(dcr / 200.0) ** 2))                    # the battle ridge keeps the strongest light and shade on the sheet
 lg = lg * (1 - np.clip(plat * 1.15, 0, 1)) + .04 * np.clip(plat * 1.15, 0, 1)                                      # the top was a fairly level plateau (NPS): lit flat across its sourced width, the shade starts at its rim
+# the ridge as a landform: a crisp, slightly broken crest edge; a light lip on the lit north-west rim, the shade falling away from the south-east rim;
+# the shoulders crumpled like make_hill.py's rocky faces (fine fbm relief, hillshaded with the same light)
+edge_n = fbm(40, 51) * 16 + fbm(12, 52) * 6; cmc = soft(cm / 255.0, 5); gyc, gxc = np.gradient(soft(cm / 255.0, 3.5)); dirl = -(gxc * -.707 + gyc * -.707)      # > 0 on the rim facing the light
+rim_l = np.clip(dirl * 9, 0, 1) * np.clip(.7 + .4 * fbm(30, 53), .2, 1.2); rim_d = np.clip(-dirl * 9, 0, 1)
+fall = np.clip(soft(np.roll(np.roll(rim_d, 26, 0), 26, 1), 22) * 2.2 + soft(np.roll(np.roll(rim_d, 8, 0), 8, 1), 6) * 1.2, 0, 1) * (1 - cmc)                    # the shade falls away down the south-east face
+shoulder = np.exp(-((dcr - 48) / 34.0) ** 2) * (1 - np.clip(plat * 1.3, 0, 1))
+bump = fbm(5, 54) * 1.0 + fbm(11, 55) * 2.2 + fbm(24, 56) * 3.0; by_, bx_ = np.gradient(bump); crump = np.clip((0.52 * bx_ + 0.52 * by_) * 1.5, -.5, .5) * shoulder
+lg = lg - .30 * fall + .16 * rim_l - .9 * np.clip(-crump, 0, 1) * .5 + .5 * np.clip(crump, 0, 1) * .5
 over(img, (150, 140, 104), np.clip(plat, 0, 1) * .58)                                                         # the high bare ground turns from green to a warm stone wash
 dk = np.clip(-lg, 0, 1); lt = np.clip(lg, 0, 1)
 img *= np.exp(-dk[..., None] * np.array([1.02, 1.1, 1.18], np.float32) * 1.0); img += (np.array([186, 180, 134], np.float32) - img) * np.clip(lt * 1.1, 0, .34)[..., None]
@@ -129,20 +137,23 @@ def pine(x, y, s, pal):                                # make_w.py `pine`: plain
 K = 2.6                                                                              # the home print's own glyph scale (a dome about 50 px across on the sheet)
 wd = np.asarray(Image.open(f"{T}/kit/data/masks_kmridge/woods_w.png").convert("L"))[ey0:ey0 + eh, ex0:ex0 + ew]; wd = soft(cv2.resize(wd, (W, H), interpolation=cv2.INTER_CUBIC) / 255.0, 30)
 slopeband = np.exp(-((dcr - 95) / 70.0) ** 2)                                        # both slopes were wooded almost to the top (NPS; Shelby)
-fn = 1.3 * wd + .9 * slopeband + .45 * fbm(260, 11) + .30 * fbm(90, 12)
+fn = 1.3 * wd + .75 * fbm(260, 11) + .40 * fbm(90, 12)
 dist_w = cv2.distanceTransform((water == 0).astype(np.uint8), cv2.DIST_L2, 5); fn += .5 * np.clip(1 - dist_w / (90 * K), 0, 1)       # woods hug the brooks
 KEEP = (plat > .32) | (lane > 0)                                                     # the bare top; the lane where the road passes
-thr = np.quantile(fn, 1 - .56)
-KINDS = [("old", "dome", 1.42, 1.25), ("hard", "dome", 1.0, 1.0), ("hard", "dome", 1.08, 1.0), ("young", "dome", .70, .78), ("pine_tall", "pine", 1.30, 1.15), ("pine", "pine", 1.0, 1.0), ("pine_small", "pine", .74, .8), ("mixed", "mix", 1.0, 1.0), ("mixed", "mix", .88, .9)]
+thr = np.quantile(fn, 1 - .46)
+dtop = cv2.distanceTransform((plat < .30).astype(np.uint8), cv2.DIST_L2, 5) * MPP                      # metres out from the edge of the bare top
+band = (plat < .30) & (dtop < 92 + 34 * fbm(120, 14)) & ~(lane > 0)                         # the wooded slopes (NPS, Shelby: trees almost to the top on every side)
+KINDS = [("old", "dome", 1.42, 1.25), ("hard", "dome", 1.0, 1.0), ("hard", "dome", 1.08, 1.0), ("young", "dome", .70, .78), ("pine_tall", "pine", 1.14, 1.08), ("pine", "pine", 1.0, 1.0), ("pine_small", "pine", .86, .9), ("mixed", "mix", 1.0, 1.0), ("mixed", "mix", .88, .9)]
 clumps = []; tries = 0
 while tries < 60000:
     tries += 1; x, y = rng.uniform(-60, W + 60), rng.uniform(-40, H + 80); xi, yi = int(np.clip(x, 0, W - 1)), int(np.clip(y, 0, H - 1))
     if fn[yi, xi] < thr or dist_w[yi, xi] < 10 * K or KEEP[yi, xi]: continue
-    Rc = rng.uniform(30, 60) * K * rng.choice([.6, .8, 1, 1, 1.25])
-    if any((x - c[0]) ** 2 + (y - c[1]) ** 2 < (Rc + c[2] + rng.uniform(15, 50) * K) ** 2 for c in clumps): continue
+    if band[yi, xi]: continue
+    Rc = rng.uniform(30, 60) * K * rng.choice([.45, .6, .8, 1, 1.3, 1.9, 2.6], p=[.16, .2, .2, .18, .12, .09, .05])                # no size repeated across the frame: a few big masses, some stands, few small ones
+    if any((x - c[0]) ** 2 + (y - c[1]) ** 2 < (Rc + c[2] + rng.uniform(25, 110) * K) ** 2 for c in clumps): continue
     kd = KINDS[int(rng.integers(0, len(KINDS)))]; pi_ = int(rng.choice([0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 4, 5])) if kd[1] != "pine" else int(rng.integers(0, 4))
     clumps.append((x, y, Rc, kd, pi_))
-trees, hatch = [], []
+trees, hatch = [], []; fbm_gap = np.clip(fbm(60, 25) - 1.0, 0, 1)
 def free(x, y, m): xi, yi = min(max(int(x), 0), W - 1), min(max(int(y), 0), H - 1); return not KEEP[yi, xi] and dist_w[yi, xi] > m
 for cx_, cy_, Rc, kd, pi_ in clumps:
     t = kd[1]; sz = kd[2]; step = (17 if t == 'pine' else 12.5) * K * kd[3]; ang = rng.uniform(0, 6.28); rk = rng.integers(3, 6); lob = rng.uniform(0.3, 0.5)
@@ -152,12 +163,22 @@ for cx_, cy_, Rc, kd, pi_ in clumps:
             if rng.random() < (0.2 if t == 'pine' else 0.06): continue
             dx, dy = (x - cx_) / (Rc * 1.2), (y - cy_) / Rc; th = np.arctan2(dy, dx); rr = dx * dx + dy * dy; edge = (1 + lob * np.sin(rk * th + ang) + 0.15 * np.sin(7 * th)) ** 2
             if rr > edge or not free(x, y, (19 if t == 'pine' else 14) * K): continue
-            tt = t if t != "mix" else ("pine" if rng.random() < .4 else "dome"); s_ = sz * (rng.uniform(.6, .8) if rr > edge * .72 and rng.random() < .5 else 1.0)       # smaller trees at the edge of a stand
+            tt = t if t != "mix" else ("pine" if rng.random() < .4 else "dome"); s_ = sz * (rng.uniform(.6, .8) if tt == "dome" and rr > edge * .72 and rng.random() < .5 else 1.0)       # smaller trees at the edge of a stand
             trees.append((y, x, tt, s_, pi_))
     for k in range(rng.integers(8, 14)): hatch.append((cx_ + rng.uniform(-1.0, 0.7) * Rc, cy_ + rng.uniform(0.3, 1.1) * Rc, rng.uniform(10, 30) * K))
     for _ in range(int(rng.integers(2, 7))):                                         # thin scattered trees round the edge of a wood
         a = rng.uniform(0, 6.28); rr = Rc * rng.uniform(1.15, 1.9); x, y = cx_ + math.cos(a) * rr * 1.2, cy_ + math.sin(a) * rr
         if -20 < x < W + 20 and 0 < y < H + 40 and free(x, y, 14 * K): trees.append((y, x, "pine" if (kd[1] == "pine" or rng.random() < .3) else "dome", kd[2] * rng.uniform(.6, 1.0), pi_))
+# the slopes: one fused wood on a jittered grid (make_w.py's dense-wood grid), hardwood masses with pine stands on the dry spurs; tone and size drift slowly, so no patch repeats
+f_p = fbm(170, 21) + .7 * fbm(70, 22) + 1.1 * np.clip(up(np.gradient(cv2.GaussianBlur(e, (0, 0), 14), CELL)[0]) * 5, -1, 1); f_tone = fbm(200, 23); f_size = fbm(150, 24)
+_st = 12.5 * K * 1.02
+for yy_ in np.arange(0, H + 40, _st * 0.72):
+    for xx_ in np.arange(0, W, _st):
+        x, y = xx_ + rng.uniform(-0.45, 0.45) * _st, yy_ + rng.uniform(-0.45, 0.45) * _st; xi, yi = min(max(int(x), 0), W - 1), min(max(int(y), 0), H - 1)
+        if not band[yi, xi] or dist_w[yi, xi] < 14 * K: continue
+        isp = f_p[yi, xi] > .85; gapn = fbm_gap[yi, xi]
+        if rng.random() < (.30 if isp else .10) + .55 * gapn: continue                                  # small breaks in the canopy; pines stand a little apart
+        trees.append((y, x, "pine" if (isp and rng.random() < .9) or rng.random() < .04 else "dome", (1.0 + .22 * float(np.clip(f_size[yi, xi], -1.2, 1.6))) * (1.0 if not isp else rng.uniform(.9, 1.1)), int(np.clip((f_tone[yi, xi] + 1.5) * 2, 0, 5))))
 for x0, y, L in hatch:
     if free(x0, y, 6) and free(x0 + L, y, 6): d.line([(x0, y), (x0 + L, y)], fill=(70, 64, 35, 120), width=max(2, round(2.2 * K)))
 for y, x, t, sz, pi_ in sorted(trees, key=lambda p: p[0]):
@@ -197,6 +218,7 @@ def stone(x, y, r, col):
     rgb, a, sh_ = MT.stone_sprite(r, np.float32(col) / 255, r6.uniform(1.0, 1.7)); s = a.shape[0]; x0, y0 = int(round(x - s / 2)), int(round(y - s / 2))
     if x0 < 0 or y0 < 0 or x0 + s > W or y0 + s > H: return
     reg = img[y0:y0 + s, x0:x0 + s]; reg *= (1 - sh_ * .42)[..., None]; reg[:] = reg * (1 - a * .92)[..., None] + rgb * 255 * (a * .92)[..., None]; n_st += 1
+    ed_ = np.clip(cv2.dilate(a, np.ones((3, 3), np.float32)) - cv2.erode(a, np.ones((3, 3), np.float32)), 0, 1) * (a > .05); reg[:] = reg * (1 - ed_ * .55)[..., None] + np.float32([34, 34, 16]) * (ed_ * .55)[..., None]      # the same quiet ink edge as the trees
 steep = np.clip((slope - .16) / .16, 0, 1) * np.exp(-(dcr / 230.0) ** 2) * (1 - np.clip(plat * 2, 0, 1))
 for _ in range(1400):
     x, y = r6.uniform(30, W - 30), r6.uniform(30, H - 30)
@@ -205,9 +227,9 @@ for _ in range(1400):
 camp = np.array(P(G["points"]["ferguson_camp"])); AX = np.array([0.8631, -0.5050]); NN = np.array([-0.5050, -0.8631]); ridge_ang = math.atan2(AX[1], AX[0])
 for _ in range(400):
     i = int(r6.integers(0, n_c)); p = crest[i] + AX * r6.normal(0, 60) + NN * r6.normal(0, (60 + 60 * i / n_c) * YD * .28)
-    if 0 < p[0] < W and 0 < p[1] < H and plat[int(p[1]), int(p[0])] > .5 and np.hypot(*(p - (camp + AX * 120))) > 520 and r6.random() < .18:
+    if 0 < p[0] < W and 0 < p[1] < H and plat[int(p[1]), int(p[0])] > .5 and np.hypot(*(p - (camp + AX * 120))) > 430 and r6.random() < .34:
         L_ = r6.uniform(20, 90); a_ = ridge_ang + r6.normal(0, .25)
-        for k in range(int(r6.integers(3, 9))): u = r6.uniform(-.5, .5); stone(p[0] + math.cos(a_) * u * L_ + r6.normal(0, 4), p[1] + math.sin(a_) * u * L_ + r6.normal(0, 4), float(np.clip(r6.lognormal(1.5, .4), 2.5, 10)), (150, 144, 118))
+        for k in range(int(r6.integers(3, 9))): u = r6.uniform(-.5, .5); stone(p[0] + math.cos(a_) * u * L_ + r6.normal(0, 4), p[1] + math.sin(a_) * u * L_ + r6.normal(0, 4), float(np.clip(r6.lognormal(1.5, .4), 2.5, 10)), (132, 128, 104))
 
 # ================================================================ 8. the camp (make_camp.py objects): tents in loose groups on the broad north-east end, the wagons along the north-eastern rim (Draper)
 sys.path.insert(0, f"{R}/research/style_tests/banners_units_camps/camps"); import make_camp as MC
@@ -220,17 +242,26 @@ def layout_ferguson(rng_, L, W_, n_fires):
             a = float(rng_.choice([3.0, 3.6, 3.6, 4.2, 4.2, 4.8]))
             o = MC._obj("tent", 0, 0, math.pi / 2 + rng_.normal(0, .3) + (1.57 if rng_.random() < .15 else 0), a=a, b=a * rng_.uniform(.74, .86), h=2.2, door=rng_.choice([-1, 1]), col=MC.TENTS_V2[rng_.integers(len(MC.TENTS_V2))] * 1.75, tone=rng_.uniform(.9, 1.04))
             pl.put(objs, o, a * 1.15, (u0 + (k % 4) * 15 - 22) * FQ, (v0 + (k // 4) * 15 - 8) * FQ, 3, 3)
-        if gi < n_fires + 1: fires.append(((u0 + 4) * FQ, (v0 - 13 * np.sign(v0)) * FQ, rng_.uniform(.9, 1.1)))
+        if gi < 4: COLD.append(((u0 + 4) * FQ, (v0 - 13 * np.sign(v0)) * FQ))
     cxa, _ = (ne_end - AX * 210 - camp) @ AX / PPU, 0                                # seventeen wagons in a loose curved line round the north-east rim
     for k in range(17):
         a = -1.25 + 2.5 * k / 16 + rng_.normal(0, .035); rad = (300 + 40 * math.cos(a * 1.3)) * rng_.uniform(.95, 1.05) / PPU; col = MC.WAGON_CANVAS_V2[rng_.integers(len(MC.WAGON_CANVAS_V2))] * 1.5
         objs.append(MC._obj("wagon", cxa + math.cos(a) * rad, -math.sin(a) * rad * .62, a + math.pi / 2 + rng_.normal(0, .2), a=4.4, b=2.1, h=2.4, sc=1.4, tongue=1, tongue_swing=rng_.normal(0, .3), col=col, tone=rng_.uniform(.9, 1.02)))
     return objs, [], fires, (0, 0)
-MC.LAYOUTS_V2["ferguson"] = layout_ferguson; MC.DEFAULT_SIZE_V2["ferguson"] = 330.0 * FQ; MC.DEFAULT_FIRES_V2["ferguson"] = 3
-cim, (ccx, ccy), _g = MC.render_camp(1780, kind="ferguson", orientation=math.degrees(ridge_ang), flag=False, ppu=PPU, obj_scale=1.0, soft=.15)
+COLD = []; MC.LAYOUTS_V2["ferguson"] = layout_ferguson; MC.DEFAULT_SIZE_V2["ferguson"] = 330.0 * FQ; MC.DEFAULT_FIRES_V2["ferguson"] = 0
+cim, (ccx, ccy), _g = MC.render_camp(1780, kind="ferguson", orientation=math.degrees(ridge_ang), flag=False, ppu=PPU, obj_scale=1.0, soft=.05)
 ca = np.asarray(cim).astype(np.float32); x0, y0 = int(camp[0] - ccx), int(camp[1] - ccy); xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + cim.width), min(H, y0 + cim.height)
-sub = ca[ya - y0:yb - y0, xa - x0:xb - x0]; _obj = soft(cv2.dilate(((sub[..., :3].max(2) > 112) | (sub[..., 0] - sub[..., 2] > 70)).astype(np.uint8), E(2)), 1.2); al = sub[..., 3:] / 255 * np.clip(_obj + .16 * plat[ya:yb, xa:xb], 0, 1)[..., None]      # the objects whole; the trodden patch light, and only on the top      # the trodden patch stays on the top
-img[ya:yb, xa:xb] = img[ya:yb, xa:xb] * (1 - al) + sub[..., :3] * al
+sub = ca[ya - y0:yb - y0, xa - x0:xb - x0]; om = (((sub[..., :3].max(2) > 112) | (sub[..., 0] - sub[..., 2] > 70)) & (sub[..., 3] > 60)).astype(np.uint8); om = cv2.morphologyEx(om, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+reg = img[ya:yb, xa:xb]; pl_ = plat[ya:yb, xa:xb]
+reg[:] = reg * (1 - (sub[..., 3:] / 255 * .14 * pl_[..., None])) + sub[..., :3] * (sub[..., 3:] / 255 * .14 * pl_[..., None])                                    # the trodden patch, light, only on the top
+cast = soft(np.roll(np.roll(om, 5, 0), 5, 1), 2.2) * (1 - om); reg *= (1 - .50 * cast)[..., None]                                                               # cast shadows to the south-east, as under the trees
+oa = soft(om, .6)[..., None]; reg[:] = reg * (1 - oa) + sub[..., :3] * oa
+ring = (cv2.dilate(om, np.ones((3, 3), np.uint8)) - cv2.erode(om, np.ones((3, 3), np.uint8))).astype(np.float32); ring = soft(ring, .7)[..., None] * .75; reg[:] = reg * (1 - ring) + np.float32([34, 34, 16]) * ring      # the trees' ink edge on tents and wagons
+ct_, st_ = math.cos(ridge_ang), math.sin(ridge_ang); rc = np.random.default_rng(9)
+for u, v in COLD:                                                                    # cold cook fires: grey ash and a few stones (it is three in the afternoon)
+    fx, fy = camp[0] + (u * ct_ - v * st_) * PPU, camp[1] + (u * st_ + v * ct_) * PPU
+    cv2.ellipse(img, (int(fx), int(fy)), (9, 7), 0, 0, 360, (112, 108, 96), -1, cv2.LINE_AA); cv2.ellipse(img, (int(fx), int(fy)), (4, 3), 0, 0, 360, (70, 64, 54), -1, cv2.LINE_AA)
+    for a_ in rc.uniform(0, 6.28, 6): cv2.ellipse(img, (int(fx + math.cos(a_) * 11), int(fy + math.sin(a_) * 9)), (3, 2), float(rc.uniform(0, 180)), 0, 360, (150, 146, 126), -1, cv2.LINE_AA); cv2.ellipse(img, (int(fx + math.cos(a_) * 11), int(fy + math.sin(a_) * 9)), (3, 2), 0, 0, 360, (34, 34, 16), 1, cv2.LINE_AA)
 
 os.makedirs(f"{K_}/build", exist_ok=True); out = f"{K_}/build/ridge_bake{'_' + TAG if TAG else ''}.jpg"; Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).save(out, quality=93)
 from collections import Counter
