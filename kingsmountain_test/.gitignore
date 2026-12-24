@@ -65,6 +65,6 @@
 # the battle map test (owner 24 Dec): our painter, its sources, the critics' rounds (the 5760 px pictures and the voice files stay out)
 !/battle_desk/
 /battle_desk/build/
-/battle_desk/rounds/*_map_5760.jpg
+/battle_desk/rounds/*_5760.jpg
 /battle_desk/voice_test/*.wav
 /battle_desk/__pycache__/
