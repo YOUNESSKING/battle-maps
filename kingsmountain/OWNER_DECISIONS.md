@@ -159,3 +159,8 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
     white frames; no doubled pictures in dissolves; the desk print graded back to the 2j green with readable rivers; boxes that touch
     or pile up; Cornwallis's boxes at Guilford Courthouse; Ferguson stopped at the line; pins and names clear of each other and on
     their words; the date slip on every map shot; three words that voice A changed are converted again and checked.
+29. **Desk map colour: HALF (warmth 0.5), the orchestrator's choice, shown to the owner.** Critic A found the print mustard and the
+    rivers faded on the 3D desk (cause: the kit's orange lamp and film look, not our print). The fix is in the grade step, no new 3D
+    renders: the lamp's light, fall-off and shadows stay, half of its warmth stays, rivers and sea read blue, the ground a warm green.
+    One number (`WARMTH` in `desk/plate_tools/plate_colour.py`) drives the plates and the three moving desk shots; proof
+    `build/sheets/plates_colour_proof3.jpg`. All desk scenes are rendered once more with it.
