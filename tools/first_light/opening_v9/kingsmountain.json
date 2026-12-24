@@ -18,7 +18,7 @@
            "cloud_in_f": 182, "swap_f": 190, "fall_frames": 24, "own_frames_from_f": 196, "clean_f": 212},
  "move": {"start_f": 310, "end_f": 325, "desk_frame": 9, "swing": 0.9, "ref": [[1500, 600], [4600, 600], [4600, 2700], [1500, 2700]],
           "print_canvas": [6000, 4500], "print_offset": [514, 55]},
- "dive2": {"start_f": 510, "end_f": 554, "desk_last_frame": 194, "pin": [0.505, 0.39], "push": 3.0, "push_frames": 39,
+ "dive2": {"start_f": 510, "end_f": 554, "desk_last_frame": 194, "pin": [0.505, 0.39], "push": 3.4, "push_frames": 44,
            "cloud_in_f": 525, "jump_f": 547, "lands_t": 19.3},
  "rise": {"_": "comp_after is the composition part that starts at film frame comp_first_f", "from_t": 77.3, "start_f": 2327, "end_f": 2345, "comp_first_f": 2310, "cloud_frames": 11},
  "out": {"dive1": "build/v9_dive1.mp4", "move": "build/v9_move2.mp4", "dive2": "build/v9_dive2a.mp4", "rise": "build/v9_rise.mp4"},
@@ -43,7 +43,7 @@
    {"kind": "landing", "t": 6.95, "db": -15, "source": "Epidemic Sound", "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav", "on": "soft landing on our map"},
    {"kind": "whoosh", "t": 10.57, "db": -19, "tail": 0.5, "tail_fade": 0.4, "source": "Epidemic Sound", "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav", "on": "the camera swings to the desk shot"},
    {"kind": "wind", "t": 18.30, "db": -13, "source": "Epidemic Sound", "file": "ES_Swooshes, Whoosh, Wind, Crisp, Cinematic 03 - Epidemic Sound.wav", "on": "wind through the cloud, dive 2"},
-   {"kind": "landing", "t": 19.30, "db": -15, "source": "Epidemic Sound", "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav", "on": "soft landing on the battle map"}]},
+   {"kind": "landing", "t": 19.30, "db": -13, "source": "Epidemic Sound", "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav", "on": "soft landing on the battle map"}]},
  "desk_shot": {"from": 10.5, "to": 17.0, "uv_dump": "build/v9_atlas_uv.json", "print_canvas": [6000, 4500], "print_offset": [514, 55],
   "printed_names": [{"name": "Gilbert Town", "box": [1223, 710, 2656, 878]}, {"name": "Cherokee Ford", "box": [2523, 2538, 3595, 2660]}]}
 }

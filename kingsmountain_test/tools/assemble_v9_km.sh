@@ -19,12 +19,13 @@
 set -e; cd /home/user/battle-maps/kingsmountain_test
 KW=${KW:-/home/user/kits/first-light/work_kingsmountain/out}; A=renders_v5/v5_0-10.5.mp4; C=renders_v5/v5_77-121.5.mp4; V=build/KingsMountain_V1_ours.mp4; R=renders_v5
 N="fps=30,format=yuv420p,settb=AVTB,setsar=1"
-ffmpeg -v error -y -i $V -i $R/s1.mp4 -i $R/s2.mp4 -i $R/s3.mp4 -i $R/s4.mp4 -filter_complex "
-[0:v]trim=start_frame=325:end_frame=354,setpts=PTS-STARTPTS,delogo=x=30:y=36:w=372:h=150,tpad=stop_mode=clone:stop=8,$N[d];
+python3 tools/make_entry_v9_km.py
+ffmpeg -v error -y -i build/v9_v1dive.mp4 -i $R/s1.mp4 -i $R/s2.mp4 -i $R/s3.mp4 -i $R/s4.mp4 -filter_complex "
+[0:v]setpts=PTS-STARTPTS,delogo=x=30:y=36:w=372:h=150,tpad=stop_mode=clone:stop=8,$N[d];
 [1:v]trim=start_frame=549:end_frame=599,setpts=PTS-STARTPTS,$N[s1];
 [2:v]trim=end_frame=737,setpts=PTS-STARTPTS,$N[s2];
 [4:v]trim=end_frame=517,setpts=PTS-STARTPTS,$N[s4];
-[d][s1]xfade=transition=fade:duration=0.26667:offset=0.96667[ds];[3:v]trim=end_frame=445,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop=12,$N[s3];[ds][s2][s3]concat=n=3:v=1:a=0[p];[p][s4]xfade=transition=fade:duration=0.4:offset=42.03333[b]" -map "[b]" -c:v libx264 -preset medium -crf 13 -pix_fmt yuv420p -r 30 -an build/v9_battle.mp4
+[d][s1]xfade=transition=fade:duration=0.26667:offset=0.96667[ds];[3:v]trim=end_frame=445,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop=5,$N[s3];[ds][s2][s3]concat=n=3:v=1:a=0[p];[p][s4]xfade=transition=fade:duration=0.16667:offset=42.03333[b]" -map "[b]" -c:v libx264 -preset medium -crf 13 -pix_fmt yuv420p -r 30 -an build/v9_battle.mp4
 echo "battle frames (want 1778, film frames 550-2327): $(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 build/v9_battle.mp4)"
 L="-loop 1 -framerate 30 -t 121.5"; G=build/v8furn
 # ONE colour matrix (bt709): the kit clips are bt601 data (converted below), our renders and the block's pieces are bt709; the overlays too
@@ -32,13 +33,13 @@ O="scale=out_color_matrix=bt709,format=yuva420p"
 # ONE light: our 2D parts are graded toward the lamp-lit 3D desk (warmer, a little lifted); checked on stills side by side
 GR="colorbalance=rs=0.05:gs=0.02:bs=-0.06:rm=0.06:gm=0.02:bm=-0.07:rh=0.03:bh=-0.05,eq=brightness=0.035:contrast=0.97:saturation=1.06"
 ffmpeg -v error -y -i $KW/shot1_orbit.mp4 -i $A -i $KW/shot2_atlas.mp4 -i build/v9_battle.mp4 -i $C -i $V $L -i $G/d7oct_c.png $L -i $G/time3.png $L -i $G/key2.png $L -i $G/key2.png -i build/v9_dive1.mp4 -i build/v9_move2.mp4 -i build/v9_dive2a.mp4 -i build/v9_rise.mp4 $L -i $G/key1.png -filter_complex "
-[0:v]trim=end_frame=165,setpts=PTS-STARTPTS,scale=in_color_matrix=bt601:out_color_matrix=bt709,$N[o];[10:v]setpts=PTS-STARTPTS,$N[d1];[11:v]setpts=PTS-STARTPTS,$N[m2];
+[0:v]trim=end_frame=165,setpts=PTS-STARTPTS,scale=in_color_matrix=bt601:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int+full_chroma_inp,$N[o];[10:v]setpts=PTS-STARTPTS,$N[d1];[11:v]setpts=PTS-STARTPTS,$N[m2];
 [1:v]trim=start_frame=216:end_frame=310,setpts=PTS-STARTPTS,$N[a];
-[2:v]trim=start_frame=10:end_frame=195,setpts=PTS-STARTPTS,scale=in_color_matrix=bt601:out_color_matrix=bt709,$N[t0];
+[2:v]trim=start_frame=10:end_frame=195,setpts=PTS-STARTPTS,scale=in_color_matrix=bt601:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int+full_chroma_inp,$N[t0];
 [12:v]setpts=PTS-STARTPTS,$N[z];
 [o][d1][a][m2][t0][z]concat=n=6:v=1:a=0[x1];
 [3:v]trim=0:59.16667,setpts=PTS-STARTPTS,$GR,$N[v];
-[5:v]trim=start_frame=325:end_frame=352,setpts=PTS-STARTPTS,reverse,setpts=PTS/2.45,scale=2400:1350:flags=lanczos,crop=1920:1080:480:270,$GR,$N[r];
+[5:v]trim=start_frame=325:end_frame=352,setpts=PTS-STARTPTS,reverse,setpts=PTS/2.45,scale=3072:1728:flags=lanczos,crop=1920:1080:0:648,$GR,$N[r];
 [13:v]setpts=PTS-STARTPTS,$N[rz];
 [4:v]trim=start_frame=35,setpts=PTS-STARTPTS,$N[c];
 [x1][v]xfade=transition=fade:duration=0.13333:offset=18.33333[x2];

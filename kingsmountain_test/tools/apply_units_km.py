@@ -33,6 +33,9 @@ for s in sys.argv[1:]:
     h = h.replace(OLD_B, U["blue"]).replace(OLD_R, U["red"]).replace("</head>", CSS + "</head>", 1)
     # V7 (owner: "keep the portrait on a pole too of the commanders"): the kit's BANNER (2f) in place of the name tags.
     # Ferguson = his authentic miniature (assets/media/ferguson_head.png; SOURCES.md); Campbell = name + side colour, NO face (no likeness exists).
+    # round 3: the kit's box overlays (captured grey, flash, marks) take their size from the box's offsetWidth, which ignores CSS zoom: they sat
+    # at the old size, up and left of the box. They get the same zoom.
+    ov = "pointer-events:none;opacity:0;${css}`"; assert ov in h, s; h = h.replace(ov, "pointer-events:none;opacity:0;zoom:%s;${css}`" % U["scale"])
     for old, new in V9.get(s, []): assert old in h, (s, old[:50]); h = h.replace(old, new)
     for old, new in V7.get(s, []):
         assert old in h, (s, old[:50]); h = h.replace(old, new.replace("BSC", str(U.get("banner_scale", 1.7))))

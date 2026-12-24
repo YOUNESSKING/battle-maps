@@ -35,17 +35,30 @@ def load_spec(path):
 def pictures(spec_path):
     import cv2
     sp, P = load_spec(spec_path); W, H = sp.get("size", [1920, 1080]); C = sp["clips"]
+    # Frames are read and written EXACTLY (round 3): OpenCV's reader rounds down by about one level and ffmpeg's default RGB->YUV rounds
+    # again, so a piece came out about 3 % darker than the render it continues (a one-frame lift at the join). ffmpeg reads with accurate
+    # rounding; the bt709 conversion is done here and the encoder gets yuv420p.
     def frames(path, a, b):
-        c = cv2.VideoCapture(path); out = []
-        for i in range(b):
-            ok, f = c.read(); assert ok, (path, i)
-            if i >= a: out.append(cv2.resize(f, (W, H)) if f.shape[1] != W else f)
-        return out
-    def writer(path):
-        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-        return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(sp["fps"]), "-i", "-",
-                                 "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "12", "-pix_fmt", "yuv420p",
-                                 "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", path], stdin=subprocess.PIPE)
+        r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", "trim=start_frame=%d:end_frame=%d,setpts=PTS-STARTPTS,scale=flags=accurate_rnd+full_chroma_int+full_chroma_inp,format=bgr24" % (a, b),
+                            "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True, check=True).stdout
+        pr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip().split(",")
+        w, h = int(pr[0]), int(pr[1]); n = len(r) // (w * h * 3); assert n == b - a, (path, a, b, n)
+        out = [np.frombuffer(r, np.uint8, w * h * 3, k * w * h * 3).reshape(h, w, 3) for k in range(n)]
+        return [cv2.resize(f, (W, H)) if w != W else f.copy() for f in out]
+    class writer:
+        def __init__(self, path):
+            os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+            self.p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", f"{W}x{H}", "-r", str(sp["fps"]), "-i", "-",
+                                       "-c:v", "libx264", "-preset", "medium", "-crf", "12", "-pix_fmt", "yuv420p",
+                                       "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", path], stdin=subprocess.PIPE)
+            self.stdin = self
+        def write(self, raw):
+            f = np.frombuffer(raw, np.uint8).reshape(H, W, 3).astype(np.float32); b, g, r = f[..., 0], f[..., 1], f[..., 2]
+            y = 0.2126 * r + 0.7152 * g + 0.0722 * b
+            def sub(c): c = 128 + 224 * c / 255; return np.clip(np.rint(c.reshape(H // 2, 2, W // 2, 2).mean((1, 3))), 0, 255).astype(np.uint8).tobytes()
+            self.p.stdin.write(np.clip(np.rint(16 + 219 * y / 255), 0, 255).astype(np.uint8).tobytes() + sub((b - y) / 1.8556) + sub((r - y) / 1.5748))
+        def close(self): self.p.stdin.close()
+        def wait(self): self.p.wait()
     def zoom(img, z, ax, ay):
         M = np.float32([[z, 0, ax * W * (1 - z)], [0, z, ay * H * (1 - z)]])
         return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR if z > 1 else cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
@@ -161,7 +174,9 @@ def pictures(spec_path):
     for n in range(B0, B1):
         u = (n - B0) / D2["push_frames"]; under = zoom(last, 1 + D2.get("push", 3.0) * u * u, *D2["pin"]).astype(np.float32)
         col, a = cloud(n_in * min(1.0, (n - ci) / (jf - ci))); a = a * sm((n - ci) / 5)
-        a = np.maximum(a, sm((n - jf + 4) / (B1 - 2 - jf + 4)))                # the last frames are closed cloud: nothing of the desk is left to ghost over the battle
+        a = np.maximum(a, sm((n - jf + 6) / 7))                                # closed cloud from jump_f on: nothing of the desk is left to ghost over the battle
+        if n > jf:                                                             # the closed cloud keeps coming at the camera (no stall before the battle film's cloud)
+            zc = 1 + 0.5 * ((n - jf) / (B1 - 1 - jf)) ** 1.3; col, a = zoom(col, zc, 0.5, 0.5).astype(np.float32), zoom(a, zc, 0.5, 0.5).reshape(H, W, 1)
         out.stdin.write(np.clip(under * (1 - a) + col * a, 0, 255).astype(np.uint8).tobytes())
     out.stdin.close(); out.wait(); print(sp["out"]["dive2"], B1 - B0, "frames, film frames %d-%d" % (B0, B1 - 1))
 

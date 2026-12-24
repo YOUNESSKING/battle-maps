@@ -30,7 +30,7 @@ What it checks, and which V8 flaw each would have caught:
     match its source string (the draft's raised lettering read BIGGER8TAFF'8).
  A11 (with A) EFFECTS UNDER THE VOICE: in the speech band (300-4000 Hz) the effects stem is at least 6 dB under the voice on every spoken
     word of the opening (needs sfx.voice_stem: the voice alone at its level in the mix).
- A12 VOICE NOT DOUBLED: in every 0.1 s where the voice is loud, the film's 400-700 Hz level stays within 2.8 dB of its usual level against
+ A12 VOICE NOT DOUBLED: in every 0.1 s where the voice is loud, the film's level stays within about 3 dB of its usual level (180-900 Hz and 400-700 Hz) against
     the voice stem (round 2: two mixes crossfaded with the voice in both, 1 ms apart, hollowed the voice at 19.1-19.5 s).
  F2 NO ONE-FRAME LIGHT STEP anywhere in the film outside the manifest's "cuts" (round 2: two battle scenes with different vignettes met on
     a cut at 60.40 s; a cloud layer moving at half frame rate).
@@ -223,17 +223,22 @@ def check_colour(film):
 
 def check_doubled_voice(m, base, film):
     """A12: the voice must not be doubled (two mixes crossfaded with the voice in both, a few samples apart, hollow it out). In every 0.1 s
-    window where the voice is loud, the film's level in 400-700 Hz must not fall more than 2.8 dB under its usual level against the voice."""
+    window where the voice is loud, the film's level must not fall under its usual level against the voice stem by more than 3.2 dB in
+    180-900 Hz (copies about 2 ms apart, round 3) or 2.8 dB in 400-700 Hz (copies about 1 ms apart, round 2)."""
     S = m.get("sfx") or {}; vp = S.get("voice_stem")
     if not vp or not os.path.exists(os.path.join(base, vp)): return
-    def band(p): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vn", "-af", "highpass=f=400,lowpass=f=700", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"], capture_output=True, check=True).stdout, np.float32)
-    v, f = band(os.path.join(base, vp)), band(film); n = min(len(v), len(f)); w = int(0.1 * SR); k = n // w
-    ev = np.sqrt((v[: k * w].reshape(k, w) ** 2).mean(1) + 1e-12); ef = np.sqrt((f[: k * w].reshape(k, w) ** 2).mean(1) + 1e-12)
-    loud = ev > 0.5 * np.percentile(ev, 90)
-    if loud.sum() < 20: return
-    r = 20 * np.log10(ef / ev); med = float(np.median(r[loud])); bad = ["%.1f s (%.1f dB)" % (i * 0.1, r[i] - med) for i in range(k) if loud[i] and r[i] - med < -2.8]
-    if bad: fail("A12", "VOICE HOLLOWED OUT (two copies of the voice a few samples apart?): " + "; ".join(bad[:8]))
-    else: note("voice: not doubled or hollowed out anywhere (400-700 Hz against the voice stem)", "A")
+    def band(p, lo, hi): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vn", "-af", "highpass=f=%d,lowpass=f=%d" % (lo, hi), "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"], capture_output=True, check=True).stdout, np.float32)
+    bad = {}
+    for lo, hi, lim in ((180, 900, -3.2), (400, 700, -2.8)):
+        v, f = band(os.path.join(base, vp), lo, hi), band(film, lo, hi); n = min(len(v), len(f)); w = int(0.1 * SR); k = n // w
+        ev = np.sqrt((v[: k * w].reshape(k, w) ** 2).mean(1) + 1e-12); ef = np.sqrt((f[: k * w].reshape(k, w) ** 2).mean(1) + 1e-12)
+        loud = ev > 0.5 * np.percentile(ev, 90)
+        if loud.sum() < 20: return
+        r = 20 * np.log10(ef / ev); med = float(np.median(r[loud]))
+        for i in range(k):
+            if loud[i] and r[i] - med < lim: bad[i] = min(bad.get(i, 0), float(r[i] - med))
+    if bad: fail("A12", "VOICE HOLLOWED OUT (two copies of the voice a few samples apart?): " + "; ".join("%.1f s (%.1f dB)" % (i * 0.1, bad[i]) for i in sorted(bad)[:8]))
+    else: note("voice: not doubled or hollowed out anywhere (against the voice stem, 180-900 Hz and 400-700 Hz)", "A")
 
 def check_loudness(film):
     r = subprocess.run(["ffmpeg", "-nostats", "-i", film, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr

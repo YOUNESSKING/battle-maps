@@ -123,6 +123,15 @@ Not measured, and why: a ghost or double exposure inside a join. The best linear
 - **Open and look at every flag file** (CLAUDE.md): the kit's `us_flag_13star.png` slot held a many-star flag in this folder; a 1780 film flies the 13-star flag. The gate cannot see this; a critic must.
 - A card lands on ITS key word (AMERICANS - ON BOTH SIDES on "American", not on the phrase before it) and stays until the phrase is finished.
 
+### Round 3 of the critics, rules from now on
+
+- **Read and write frames exactly.** OpenCV's video reader rounds down by about a level and ffmpeg's default RGB to YUV conversion rounds again: a piece made that way is about 3 % darker than the render it continues, a one-frame lift at the join. The block reads through ffmpeg with accurate rounding and converts to bt709 itself.
+- **The dive into the battle never stops**: the push runs to the last frame and the closed cloud keeps coming at the camera; nothing is held while it dissolves.
+- **Anything of the battle film's wide map that shows a hard edge inside a cloud passage is covered by cloud** (`kingsmountain_test/tools/make_entry_v9_km.py` for this film) or kept out of frame (the rise uses the part of the frame without it).
+- **Box overlays take the box's zoom.** The kit's overlay helper sizes them from `offsetWidth`, which ignores CSS zoom: the grey "captured" panel sat up and left of its box. `apply_units_km.py` gives every overlay the same zoom.
+- **When two mixes are joined, slide one onto the voice as it sits in the other MIX**, not onto a stem (the free mix's voice sat 95 samples behind its own stem). Gate A12 looks in two bands.
+- A dissolve between two battle scenes on the same framing is 5 frames at most (longer shows twin boxes).
+
 ## 10. Known limits of the reference (say so in a new film's notes if they remain)
 
 See the end of `kingsmountain_test/NOTES.md` (V9 section) for the list that was true when V9 was delivered.
