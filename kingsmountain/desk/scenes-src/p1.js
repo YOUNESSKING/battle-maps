@@ -35,29 +35,31 @@ const RT=[[1094,850],[1098,728],[1098,692],[1106,658],[1124,625],[1146,602]], RB
 const th=D.thread(RT.slice(1),-9,1,{w:5}), thF=D.thread(RB.slice(0,2),t32-1.6,1.6,{w:5}), thB=D.thread(RB.slice(1),tFo,t3+3.0-tFo,{w:6,ease:"sine.inOut"});
 const RR=RT.concat(RB.slice(1)), RP=D.path(RR), LT=D.path(RT).L, FORD=LT+54, L=RP.L, R3=D.path([[1100,714],[1100,690],[1106,658],[1124,625],[1146,602]]), H3=.85*R3.L, S=D.track((()=>{ const h=R3.at(H3); let b=0,m=1e9; for(let q=0;q<=LT;q+=2){ const p=RP.at(q), d=Math.hypot(p[0]-h[0],p[1]-h[1]); if(d<m){ m=d; b=q; } } return b; })()), tEs=W("p-1","escape");
 const march=(t,d,to,e)=>S.to(t,d,to,e||"power1.inOut");
-const col=["b","r","r","r","r","b"].map(c=>D.unit(c,[1098,728])), F=AIR.file(col,RR,S,{gone:[3,tWi+1.0,1.6]}), slot=col.map(u=>u.pos);
-const FORM=[[1100,748],[1058,748],[1142,748],[1100,783],[1058,783],[1142,783]].map(D.px);
-col.forEach((u,i)=>{ u.pos=t=>{ const q=H3-i*150/1.35, k=Math.max(0,Math.min(1,q/90)), w=k*k*(3-2*k), p=R3.at(Math.max(0,q)); return [FORM[i][0]+(p[0]-FORM[i][0])*w,FORM[i][1]+(p[1]-FORM[i][1])*w]; }; if(i>1) AIR.to(u,.1,1.3,AIR.spot([1100,781],[0,0,112,-6,-124,140][i],[0,0,-84,0,0,6][i])); AIR.to(u,tMv-.35+[0,0,0,.4,.95,3.1][i],1.5,slot[i]); });
+const col=["b","r","r","r","r","b"].map(c=>D.unit(c,[1098,728])), F=AIR.file(col,RR,S,{gone:[4,tWi+1.0,1.6]}), slot=col.map(u=>u.pos);
+const FORM=[[1100,748],[1058,748],[1142,748],[1058,783],[1100,783],[1142,783]].map(D.px);
+/* the march is a close group (two by two, guards front, rear and left), rigid on the screen: all of it is at the river when the counter stops; it files out at the ford */
+const SB=D.track(LT-225).to(tMv,t32-tMv,LT-118,"none"), BO=[[0,-123],[-58,-41],[58,-41],[-58,41],[58,41],[0,123]], bl=(dx,dy)=>t=>AIR.off(RP.at(SB.at(t)),dx,dy,t), blk=BO.map(o=>bl(...o));
+col.forEach((u,i)=>{ u.pos=t=>{ const q=H3-i*150/1.35, k=Math.max(0,Math.min(1,q/90)), w=k*k*(3-2*k), p=R3.at(Math.max(0,q)); return [FORM[i][0]+(p[0]-FORM[i][0])*w,FORM[i][1]+(p[1]-FORM[i][1])*w]; }; if(i>1) AIR.to(u,.1,1.3,AIR.spot([1100,781],[0,0,112,-124,-10,146][i],[0,0,-84,0,-4,12][i])); AIR.to(u,tMv-.35+[0,0,.42,.9,.56,1.05][i],1.5,blk[i]); });
 /* two more guards fall in on its left; the last box of the file goes home from the river */
-const gd=[1,4].map((i,k)=>{ const u=D.unit("blue",[1098,728],{hidden:true}); u.pos=AIR.beside(F,i,-1,[1.44,1.5][k]); u.walk=u.pos; AIR.show(u,P("p-1",["Marched all","through the"][k]),"guard-falls-in-"+(k+1),"a guard falls in beside the column"); return u; });
+const gd=[1,4].map((i,k)=>{ const u=D.unit("blue",[1098,728],{hidden:true}); u.walk=AIR.beside(F,i,-1,[1.44,1.5][k]); u.pos=bl(-174,[-41,41][k]); AIR.show(u,P("p-1",["Marched all","through the"][k]),"guard-falls-in-"+(k+1),"a guard falls in beside the column"); return u; });
 col[5].walk=slot[5]; const go=(u,t,d,pts)=>{ const c=u.walk(t), p=D.path([[c[0]/2,c[1]/2]].concat(pts)), tr=D.track(0).to(t,d,p.L,"sine.inOut"); AIR.to(u,t,1.1,x=>p.at(tr.at(x)),"sine.in"); };
 march(tMv,t32-tMv+.2,FORD-14,"none"); D.land("column-leaves",tMv,"the column moves off, by distance");
 D.rain(-3,tPu+1.2); D.date(0,"OCTOBER 1780"); D.date(t15,"SUNDAY 15 OCTOBER 1780");
-D.cam(.1,2.1,{x:1143,y:822,s:1.35},"sine.inOut"); D.cam(tMv+.2,2.2,{x:1143,y:797,s:1.35},"sine.inOut"); D.drift(tMv+2.4,9,{push:.03});
+D.cam(.1,2.1,{x:1143,y:822,s:1.35},"sine.inOut"); D.cam(tMv+.1,t32-tMv+.3,{x:1140,y:700,s:1.75,tilt:9,rot:0},"sine.inOut"); D.drift(t32+.5,9,{push:.03});
 D.doc(P("p-1","Lieutenant"),tHu+1.0,{img:"doc_draper_p511.jpg",lines:4,crop:[925,1078],textR:2430,cap:"Lt Allaire’s diary · Draper, King’s Mountain and Its Heroes (1881)",
   scrollTo:[{t:P("p-1","in the morning"),x:1055,dur:.8},{t:P("p-1","all day")-.24,x:379,dur:.34},{t:P("p-1","rain")+.25,x:1100,dur:.65},{t:tWas-.12,x:379,dur:.35},{t:P("p-1","All the men")-.1,x:1055,dur:.6},{t:P("p-1","fasting")-.15,x:379,dur:.35},{t:tAb-1.1,x:640,y:1384,dur:.7},{t:tPr,x:1055,dur:1.2},{t:tMar-.15,x:379,dur:.35}],
   marks:[{rect:[975,1084,1135,62],t:tMv,dur:1.8,id:"mark-moved-at-five"},{rect:[2175,1084,248,62],t:P("p-1","Marched all"),dur:.4,id:"mark-marched"},{rect:[430,1160,655,62],t:P("p-1","all day"),dur:1.0,id:"mark-all-day-through-the-rain"},{rect:[2104,1234,322,62],t:tOur,dur:.45,id:"mark-our-march"},{rect:[429,1310,600,62],t:tWas+.06,dur:.7,id:"mark-thirty-two-miles"},{rect:[1077,1310,1350,62],t:P("p-1","All the men"),dur:2.3,id:"mark-worn-out"},{rect:[429,1386,84,60],t:P("p-1","fasting")+.06,dur:.2,id:"mark-worn-out-2"},{rect:[719,1536,1707,64],t:tAb,dur:2.4,id:"mark-one-hundred-escaped"},{rect:[430,1612,194,58],t:tMar+.06,dur:.25,id:"mark-march"}]});
-D.num(t32,tPr-.5,Object.assign({n:"32",caption:"MILES",from:0,to:32,lead:3,size:190,id:"32-miles"},NUM));
+{ const n=D.num(t32,tPr-.5,Object.assign({n:"32",caption:"MILES",from:0,to:32,lead:t32-tMv-.4,size:190,id:"32-miles"},NUM)), e=n.el.querySelector(".n"), a=SB.at(tMv), z=SB.at(t32); D.always(t=>{ const x=String(t>=t32?32:Math.max(0,Math.round(32*(SB.at(t)-a)/(z-a)))); if(e.textContent!==x) e.textContent=x; }); }   // the miles are the distance the group has walked
 D.num(tPr,tHu-.1,Object.assign({n:"600+",caption:"PRISONERS",size:190,mode:"fade",id:"600-prisoners"},NUM));
 /* a red box slips out of the column */
-AIR.to(col[4],tEs,1.8,t=>AIR.off(slot[4](tEs),175,20,t),"sine.in"); col[4].op.to(tEs+1.0,.7,0);
-const b4=D.unit("blue",[1098,728],{hidden:true}); b4.pos=slot[4]; AIR.show(b4,P("p-2","count"),"a-guard-closes-the-gap","a guard steps into the gap"); col[4]=b4; D.land("a-prisoner-slips-away",tEs,"a red box leaves the column");
+AIR.to(col[4],tEs,1.8,t=>AIR.off(blk[4](tEs),150,4,t),"sine.in"); col[4].op.to(tEs+1.0,.7,0);
+const b4=D.unit("blue",[1098,728],{hidden:true}); b4.pos=blk[4]; AIR.show(b4,P("p-2","count"),"a-guard-closes-the-gap","a guard steps into the gap"); col[4]=b4; D.land("a-prisoner-slips-away",tEs,"a red box leaves the column");
 
 /* ---- p-2 the river ---- */
 D.num(tHu,P("p-2","by morning")-.25,Object.assign({n:ABOUT+"500",caption:"PRISONERS",size:190,id:"about-500"},NUM));
 D.cam(tNi-.5,1.8,{x:1170,y:590,s:1.2,tilt:11,rot:0}); D.drift(tNi+1.4,5.6,{push:.05});
 D.nightT.to(tNi,.9,.3).to(P("p-2","by morning")-.2,1.4,0);
-march(tFo-.3,3.2,FORD+610/1.2); D.land("the-ford",tFo,"the column crosses the river");
+march(tFo-.3,3.2,FORD+610/1.2); col.forEach((u,i)=>AIR.to(u,tFo-.35+[0,.55,.25,1.5,1.1,1.85][i],1.4,slot[[0,2,1,4,3,5][i]]));   /* the right-hand box of each pair goes first */ gd.forEach((u,k)=>{ AIR.to(u,tFo+[-.5,.1][k],.8,bl(...[[-180,-140],[-225,30]][k])); AIR.to(u,tFo+[.3,.9][k],1.6,u.walk); }); D.land("the-ford",tFo,"the column crosses the river");
 D.place("river_catawba",{name:tCa}).lb.style.cssText+=";margin:524px 0 0 190px"; N("river_catawba").to(tSh-.6,.4,0);
 /* the river rises: a local widening of the painted river */
 (function(){ const p=D.path([[881,653],[900,649],[921,643],[940,635],[953,622],[968,609],[985,600],[998,592],[1016,587],[1035,588],[1054,596],[1065,587],[1084,591],[1097,578],[1118,571],[1139,572],[1161,573],[1183,571],[1202,581],[1221,576],[1235,564],[1256,560],[1276,554],[1297,552],[1307,572],[1322,588],[1332,605],[1352,609],[1364,628],[1376,646],[1367,663],[1366,685],[1370,705],[1366,726],[1364,748],[1363,756],[1370,765],[1355,776],[1346,796],[1345,818],[1348,839],[1338,854],[1337,871],[1328,890],[1336,910],[1351,920],[1365,934],[1382,944],[1398,954],[1393,974],[1394,994],[1391,1011],[1394,1032],[1399,1053],[1391,1072],[1390,1093],[1394,1113],[1394,1135],[1389,1155],[1390,1157]]), sv=document.querySelector("#ov svg.th"), w=D.track(0).to(tRi,2.2,1,"sine.out").to(tHa,3,0), mk=(c,o)=>{ const e=document.createElementNS("http://www.w3.org/2000/svg","path"); for(const [k,v] of [["d",p.d],["fill","none"],["stroke",c],["stroke-linecap","round"],["opacity",o]]) e.setAttribute(k,v); sv.insertBefore(e,sv.firstChild); return e; }; const b=mk("#6a99a6",.8), a=mk("#24474f",.8); D.always(t=>{ const q=w.at(t); a.style.strokeWidth=(q*17).toFixed(2); b.style.strokeWidth=(q*11).toFixed(2); a.style.display=b.style.display=q>0?"":"none"; }); })();

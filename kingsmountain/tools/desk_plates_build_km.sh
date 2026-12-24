@@ -13,9 +13,9 @@ p1 carolinas p-1 p-4
 p2 carolinas p-5 p-7
 c1 carolinas c-1 c-3
 c2 east c-4 c-5
-m1 east m-1 m-4
+m1 east m-1 m-4 --post 0.55
 m2 carolinas m-5 m-5
-s8a kmwide s-1 s-3
+s8a kmwide s-1 s-3 --post 1.95
 s8b carolinas s-4 s-5"
 while read -r s sh a b x; do
   [ $# -gt 0 ] && [[ " $* " != *" $s "* ]] && continue

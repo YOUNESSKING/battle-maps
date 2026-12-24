@@ -19,8 +19,8 @@ const AIR=(()=>{ const W=114, H=80, scr=(p,t)=>{ if(D.toScreen) return D.toScree
   const show=(us,t,id,what,st)=>{ [].concat(us).forEach((u,i)=>{ u.op.v0=0; u.op.to(t-.1+(st==null?.1:st)*i,.2,1); }); if(id) D.land(id,t,what||"unit boxes appear"); return us; };
   const live=(u)=>({pos:t=>u.pos(t)});
   return {scr,off,spot,to,file,beside,show,live}; })();
-D.date(0,"1783");
 const tDp=P("m-5","Captain de"), tAl=P("m-5","Lieutenant Allaire"), tEn=P("m-5","ended their"), tNb=P("m-5","New Brunswick"), tTh=P("m-5","thousands of"), tAd=P("m-5","Allaire died"), t38=W("m-5","eighteen"), tDi=P("m-5","His diary"), tBu=P("m-5","But most"), tFa=W("m-5","farmers"), t83=W("m-5","seventeen"), tNC=P("m-5","North Carolina"), tAct=P("m-5","the Act"), tMa=P("m-5","Many of"), tHo=P("m-5","went home"), tBe=P("m-5","beside the"), tOne=P("m-5","one man"), tNe=P("m-5","never left"), tRi=W("m-5","ridge",2), wEnd=tRi+.55, END=D.DUR;
+D.date(tDp,"1783");   // after the swing (cut at m-5 +0.5)
 
 /* ---- into exile, off the north-east edge ---- */
 D.cam(.1,2.6,{x:2010,y:520,s:.45,tilt:19,rot:-1},"sine.inOut"); D.drift(2.7,12,{push:.06});
@@ -43,10 +43,10 @@ const rd=HOME.map((p,i)=>{ const u=D.unit("red",[1211,945],{hidden:true}), o=O6[
 D.pin(KM,"brass",{t:P("m-5","that ridge"),k:1.7,until:t83,id:"pin-that-ridge"});
 rd.forEach((u,i)=>{ AIR.to(u,tFa-.2+[0,.2,.12,0,.45,0][i],1.9,AIR.spot(HOME[i],0,0)); }); D.land("farmers-again",tFa,"the red boxes spread over the upcountry");
 D.slip(P("m-5","the same"),t83-.3,"THE SAME BACKCOUNTRY",{right:110,top:150,size:52});
-D.date(t83,"1783");
+D.date(tBu,"1780"); D.date(t83,"1783");
 D.line(tAct,tOne-.5,"THE ACT OF PARDON AND OBLIVION",{top:165,size:56,spacing:7,ox:true}); D.line(tAct+.02,tOne-.5,"NORTH CAROLINA, 1783",{top:277,size:36,spacing:7,id:"north-carolina-1783"});
 D.slip(tNC,tAct-.25,"NORTH CAROLINA",{right:110,top:150,size:56});
-rd.forEach((u,i)=>grey(u,tHo-.1+.08*i,1.4)); D.land("the-red-fades",tHo,"the red boxes lose their colour");
+const tOb=W("m-5","Oblivion"); rd.forEach((u,i)=>grey(u,(i<3?tOb:tHo)-.1+.08*(i%3),1.2)); D.land("the-red-fades",tOb,"three red boxes lose their colour"); D.land("the-rest-fade",tHo,"the other three lose theirs");
 AIR.show(HOME.map(p=>{ const u=D.unit("blue",p,{hidden:true}); u.pos=AIR.spot(p,116,0); return u; }),tBe,"the-neighbours","a blue box beside every one",.12);
 
 /* ---- one man ---- */

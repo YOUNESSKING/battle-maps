@@ -24,11 +24,11 @@ const name=(k,t,t1)=>{ D.place(k,{name:t}); if(t1!=null) nm[k].to(t1,.3,0); };
 /* local: raised lettering that lies on the country (moves with the map), dx/dy = left edge and top from the point */
 const RS="0 1px 0 #d6c8a6,0 2px 0 #b9aa83,0 3px 0 #9b8b63,0 4px 0 #6c5d3d,0 5px 0 #3f3421,0 10px 14px rgba(0,0,0,.9),0 0 34px rgba(20,10,0,.95),0 0 70px rgba(20,10,0,.85)";
 const raised=(p,text,o)=>{ const f=D.tag(p,text,Object.assign({rot:0},o)); Object.assign(f.c.style,{background:"none",boxShadow:"none",padding:"0",color:"#efe4c9",textShadow:RS,textAlign:"center",lineHeight:"1.12",letterSpacing:(o.sp==null?12:o.sp)+"px"}); return f; };
-D.darkT.v0=.86; D.darkT.to(0,.6,0,"sine.inOut"); D.date(0,"1781");
+D.darkT.v0=.86; D.darkT.to(0,.36,0,"sine.inOut"); D.date(0,"1781");
 
 /* ---- m-1 William Campbell ---- */
 const tG=W("m-1","Guilford"), tDie=P("m-1","died of"), tAug=W("m-1","August"), tYo=W("m-1","Yorktown"), t35=W("m-1","thirty-five"), tCo=W("m-1","Congress"), tBy=P("m-1","by name"), tOt=P("m-1","other colonels'"), tCr=W("m-1","crossed"), tFo=P("m-1","Forty years"), tIs=W("m-1","Isaac"), tCl=P("m-1","claimed in"), tAn=W("m-1","answered"), tSw=W("m-1","sworn"), tWh=P("m-1","which is"), tCh=P("m-1","The charge"), tNe=P("m-1","never proved"), t2=P("m-2","John");
-const uC=D.unit("blue",[1448,1066],{hidden:true}); D.banner(uC,{side:"blue",name:"Campbell",portrait:null,...NOP,t:P("m-1","William"),until:tCo-.5,k:1.3});
+const uC=D.unit("blue",[1448,1066],{hidden:true}); D.banner(uC,{side:"blue",name:"Campbell",portrait:null,...NOP,t:W("m-1","Campbell"),until:tCo-.5,k:1.3});
 D.slip(P("m-1","fought"),tDie+.2,"NO LIKENESS OF HIM IS KNOWN",{right:110,top:150,size:46});
 D.drift(0,4.2,{push:.04}); name(GC,tG,tYo-.2); D.pin(GC,"blue",{t:tG,k:1.6,until:tYo-.2,id:"pin-guilford"});
 D.cam(tDie-.3,2.2,{x:1700,y:862,s:.86,tilt:13,rot:-.4},"sine.inOut"); D.move(uC,[[1580,950],[1722,850]],tDie-.2,1.9,"sine.inOut"); D.drift(tDie+1.9,5.4,{push:.05});
@@ -79,7 +79,7 @@ D.hide(tw,t3+.5,.5);
 /* ---- m-3 Franklin, Tennessee ---- */
 const t84=t3+W("m-3","seventeen")-t3, tCf=P("m-3","called Franklin"), tMs=P("m-3","made Sevier"), tRe=W("m-3","rebellion"), t88=W("m-3","seventeen",2), tAr=P("m-3","arrested for"), tNt=P("m-3","never tried"), tEi=P("m-3","Eight years"), tEn=W("m-3","entered"), tTn=W("m-3","Tennessee"), tFg=P("m-3","first governor"), tSix=P("m-3","six terms"), tJs=P("m-3","John Sevier"), t4=P("m-4","Isaac");
 D.date(t84,"1784"); D.cam(t3-.2,2.6,{x:1330,y:1030,s:1.02,tilt:12,rot:-.3},"sine.inOut"); D.drift(t3+2.4,11.5,{push:.05});
-[[1300,1010],[1368,1010],[1300,1062]].forEach((p,i)=>{ const u=D.unit("blue",p,{t:W("m-3","settlers")+.15*i,id:i?null:"the-settlers",type:"plain",k:.8}); D.hide(u,tCf-.4,.3); });
+[[1298,1002],[1374,1002],[1298,1072]].forEach((p,i)=>{ const u=D.unit("blue",p,{t:W("m-3","settlers")+.15*i,id:i?null:"the-settlers",type:"plain",k:.8}); D.hide(u,tCf-.4,.3); });
 const fkl=raised([1330,1010],"THE STATE OF<br><span style='font-size:1.55em'>FRANKLIN</span>",{t:tCf,dx:-620,dy:-160,size:60,until:tTn-.5,id:"state-of-franklin"});
 D.banner([1432,1062],{side:"blue",name:"Sevier",portrait:"sevier_head.png",...NOP,t:W("m-3","Sevier"),until:t4-.3,k:1.3,id:"banner-sevier-b"});
 const SR={right:110,size:56}, SL={left:110,size:56};   // SL: bottom left, off the painted Charlotte
@@ -91,7 +91,7 @@ raised([1170,1060],"TENNESSEE",{t:tTn,dx:-420,dy:-20,size:104,sp:20,until:t4+.4,
 D.slip(tFg,t4-.2,"FIRST GOVERNOR",{...SL,top:790}); D.slip(tSix,t4-.2,"SIX TERMS",{...SL,top:906,rot:.5});
 
 /* ---- m-4 Isaac Shelby ---- */
-const tMo=P("m-4","moved to"), tKy=W("m-4","Kentucky"), t92=W("m-4","seventeen"), tF4=P("m-4","first governor"), tTw=P("m-4","Twenty years"), tEl=P("m-4","elected him"), t13=W("m-4","eighteen"), t62=W("m-4","sixty-two"), tLe=P("m-4","led its"), tCa=W("m-4","Canada"), tBa=P("m-4","British army"), tTh=P("m-4","the River"), tTr=P("m-4","Two riflemen"), tRi=W("m-4","ridge"), tNs=P("m-4","two new"), END=D.DUR, OFF=END-.45;   // everything is out before the last frame: the next scene is cut in
+const tMo=P("m-4","moved to"), tKy=W("m-4","Kentucky"), t92=W("m-4","seventeen"), tF4=P("m-4","first governor"), tTw=P("m-4","Twenty years"), tEl=P("m-4","elected him"), t13=W("m-4","eighteen"), t62=W("m-4","sixty-two"), tLe=P("m-4","led its"), tCa=W("m-4","Canada"), tBa=P("m-4","British army"), tTh=P("m-4","the River"), tTr=P("m-4","Two riflemen"), tRi=W("m-4","ridge"), tNs=P("m-4","two new"), END=D.DUR, OFF=P("m-5","And the")-.2;   // the build runs 0.55 s on (--post): the cards leave after "states", are gone before the assembly swing (cut at m-5 +0.5, 7 frames each side)
 
 const uS=D.unit("blue",[1385,1000],{hidden:true}); D.banner(uS,{side:"blue",name:"Shelby",portrait:"shelby_head.png",...NOP,t:W("m-4","Shelby"),until:OFF,k:1.3,id:"banner-shelby-b"});
 D.move(uS,[[1290,985],[1180,930],[1130,905]],tMo,1.9,"sine.inOut"); D.thread([[1385,1000],[1290,985],[1180,930],[1130,905]],tMo,1.9,{colour:"blue",w:6,until:tTw});
@@ -109,7 +109,8 @@ D.hide(vol,tTr-.2,.4);
 /* both men, one ridge */
 D.cam(tTr-.5,1.8,{x:1318,y:985,s:.74,tilt:15,rot:-.5},"sine.inOut"); D.drift(tTr+1.3,END-tTr-1.3,{push:.05});
 D.banner([1292,1062],{side:"blue",name:"Sevier",portrait:"sevier_head.png",...NOP,t:tTr,until:OFF,k:1.3,id:"banner-sevier-c"});
-D.thread([[1130,905],[1180,1010],[1290,1125],[1433,1170]],P("m-4","from that"),1.1,{colour:"blue",w:6,until:END-.65}); D.thread([[1292,1062],[1360,1125],[1433,1170]],P("m-4","from that"),1.1,{colour:"blue",w:6,until:END-.65});
+D.thread([[1130,905],[1180,1010],[1290,1125],[1433,1170]],P("m-4","from that"),1.1,{colour:"blue",w:6,until:OFF-.1}); D.thread([[1292,1062],[1360,1125],[1433,1170]],P("m-4","from that"),1.1,{colour:"blue",w:6,until:OFF-.1});
+D.date(OFF,null);   // no slip rides along on the swing
 D.pin(KM,"brass",{t:tRi,k:1.8,until:OFF,id:"pin-kings-mountain"}); D.tag(KM,"KINGS MOUNTAIN",{t:tRi+1/30,dx:30,dy:44,size:48,rot:-1,until:OFF});
 D.slip(P("m-4","The first",1),OFF,"THE FIRST GOVERNORS",{left:110,size:56,top:790}); D.slip(tNs,OFF,"OF TWO NEW STATES",{left:110,size:56,top:906,rot:.5});
 

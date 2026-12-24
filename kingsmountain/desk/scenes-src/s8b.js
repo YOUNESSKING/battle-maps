@@ -21,13 +21,12 @@ const AIR=(()=>{ const W=114, H=80, scr=(p,t)=>{ if(D.toScreen) return D.toScree
 const nm={}; for(const k of ["cowpens","winnsboro","camden","ninety_six","blue_ridge","river_catawba","river_broad","river_watauga","hillsborough","gilbert_town","charlotte","sycamore_shoals","bethabara"]){ nm[k]=D.place(k).nm; nm[k].v0=0; }
 for(const k of ["charlotte","gilbert_town","sycamore_shoals","bethabara","hillsborough"]) nm[k].v0=1;   // the five printed names of the approved home sheet; pins only where no name is printed
 const pins=[[KM,"brass"],[BIG,"red"]].map(([p,c])=>D.pin(p,c,{k:1.5}));
-D.date(0,"1930");
 
 /* ---- s-4 what happened after ---- */
 const tSt=W("s-4","stone"), tHp=P("s-4","what happened"), tKm=P("s-4","Kings"), tVi=P("s-4","The victors"), tH=P("s-4","one hour"), tWk=P("s-4","one week"), tSn=W("s-4","stain"), tWe=P("s-4","went home"), tLe=P("s-4","their leaders"), tTw=P("s-4","two new"), tPr=W("s-4","prisoners"), tWa=P("s-4","walked away"), tNe=W("s-4","neighbours"), tBr=P("s-4","one Briton"), tLi=W("s-4","lies"), tCa=P("s-4","a cairn"), tVs=P("s-4","Visitors leave"), tTo=W("s-4","today"), t5=P("s-5","One question");
 D.cam(0,17,{x:1440,y:800,s:.262,tilt:26,rot:-2.2},"sine.inOut");
 D.date(tKm,"1780"); D.tag(KM,"KINGS MOUNTAIN",{t:tKm+1/30,dx:-290,dy:26,size:44,rot:-1,until:tVi-.3});
-const vic=[[1130,800],[1300,800],[1130,905],[1300,905]].map((p,i)=>D.unit("blue",p,{t:tVi+.08*i,k:.8,id:i?null:"the-victors"}));
+const vic=[[1130,790],[1300,790],[1130,915],[1300,915]].map((p,i)=>D.unit("blue",p,{t:tVi+.08*i,k:.8,id:i?null:"the-victors"}));
 D.ring(KM,tH,{w:230,h:150,until:tWk-.2,id:"ring-one-hour"}); D.ring(BIG,tWk,{w:200,h:140,until:tWe-.1,id:"ring-one-week"});
 const S={right:110,top:800}; D.slip(tH,tWk-.2,"ONE HOUR",{...S,size:84}); D.slip(tWk,tWe-.2,"ONE WEEK",{...S,size:84,ox:true});
 [[-60,-42],[60,-42],[-60,42],[60,42]].forEach((o,i)=>AIR.to(vic[i],tWe-.1+.05*i,2.6,AIR.spot([600,460],o[0],o[1]))); D.land("they-go-home",tWe,"the blue boxes go home over the mountains");

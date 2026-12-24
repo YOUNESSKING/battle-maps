@@ -15,7 +15,7 @@ D.date(t15,"1815");
 D.slip(tFi,tO1-.3,"THE FIRST MARKER",{sub:"Paid for by a doctor who had served in the war",right:110,top:770,size:56});
 D.cam(tDo,3.6,{...at(-420,60,1.6),tilt:8},"sine.inOut");
 const face=(t0,t1,text,size,o)=>SRC(D.quote(t0,t1,{text:`<span class="mk" style="font:700 ${size}px/1.3 Cinzel,serif;letter-spacing:4px">${text}</span>`,by:"THE MARKER OF 1815<br>KINGS MOUNTAIN",left:640,width:1010,...o}));
-face(tO1,tO2-.15,"SACRED TO THE MEMORY OF<br><em>MAJOR WILLIAM CHRONICLE<br>CAPTAIN JOHN MATTOCKS<br>WILLIAM RABB<br>AND JOHN BOYD,</em><br>WHO WERE KILLED AT THIS PLACE<br>ON THE 7th OF OCTOBER 1780<br>FIGHTING IN DEFENSE OF AMERICA.",46,{top:160,id:"marker-face-one"});
+face(tO1,tO2-.4,"SACRED TO THE MEMORY OF<br><em>MAJOR WILLIAM CHRONICLE<br>CAPTAIN JOHN MATTOCKS<br>WILLIAM RABB<br>AND JOHN BOYD,</em><br>WHO WERE KILLED AT THIS PLACE<br>ON THE 7th OF OCTOBER 1780<br>FIGHTING IN DEFENSE OF AMERICA.",46,{top:160,id:"marker-face-one"});
 face(tO2,tOv-.25,"<em>COLONEL FERGUSON,</em><br><em>AN OFFICER OF<br>HIS BRITANNIC MAJESTY</em><br>WAS DEFEATED AND KILLED<br>AT THIS PLACE<br>ON THE 7th OF OCTOBER 1780.",50,{top:210,rot:.5,id:"marker-face-two"});
 document.querySelectorAll(".mk em").forEach((e,i)=>{ e.style.fontStyle="normal"; const t=[t4,W("s-1","Colonel"),P("s-1","an officer")][i]; D.always(q=>{ e.style.color=q<t?"#1c140e":"#8b1519"; }); D.land(["red-the-four","red-the-enemy","red-his-rank"][i],t,"the names turn red"); });
 D.drift(tO1,2.8,{push:.04}); D.drift(tO2,2.6,{push:.04,dx:20}); D.drift(tHis,3,{push:.03});
@@ -27,8 +27,8 @@ D.date(tPi,"TODAY"); D.slip(tCa,t2-.3,"A CAIRN",{sub:"In the Scottish way",left:
 const t30=W("s-2","nineteen"), t150=P("s-2","a hundred"), tPr=P("s-2","President Herbert"), tKm=P("s-2","Kings"), tTe=P("s-2","Tens of"), tRa=W("s-2","radio"), tIt=P("s-2","It was"), tPo=W("s-2","portent"), t3=P("s-3","And that");
 D.date(t30,"7 OCTOBER 1930"); D.cam(t2-.3,3.4,{...at(-300,40,1.0),tilt:11},"sine.inOut"); D.drift(t2+3.1,8,{push:.06});
 D.slip(t150,tPr-.2,"150 YEARS TO THE DAY",{right:110,top:640,size:60});
-D.slip(tPr,tTe-.25,"PRESIDENT HOOVER",{left:110,top:700,size:58});
-SRC(D.picture(tKm,tTe-.25,{img:"pic_nps_us_monument_1909_autumn.jpg",cap:"THE MONUMENT OF 1909",credit:"National Park Service photograph",w:560,h:720,right:150,top:90,focus:"50% 40%"}));
+D.slip(tPr,tTe-.7,"PRESIDENT HOOVER",{left:110,top:700,size:58});
+SRC(D.picture(tKm,tTe-.7,{img:"pic_nps_us_monument_1909_autumn.jpg",cap:"THE MONUMENT OF 1909",credit:"National Park Service photograph",w:560,h:720,right:150,top:90,focus:"50% 40%"}));
 const tRead=tIt-1.45;
 SRC(D.picture(tTe,tRead-.1,{img:"pic_nyt_1930-10-12_crowd_kings_mountain.jpg",cap:"THE NEW YORK TIMES, 12 OCTOBER 1930",credit:"The crowd at Kings Mountain",w:900,h:566,right:110,top:120,rot:1,tone:false,kenburns:{from:[1.0,0,0],to:[1.05,0,0]}}));
 D.slip(tTe,tRead-.1,"TENS OF<br>THOUSANDS",{left:110,top:640,size:84,id:"tens-of-thousands"}); D.slip(tRa,tRead-.1,"HEARD BY RADIO",{left:110,top:880,size:48,rot:.4});
@@ -38,7 +38,7 @@ for(const im of document.querySelectorAll('.doc img[src*="hoover"]')) im.style.f
 D.cam(tIt-.2,4.4,{...at(-60,-250,1.15),tilt:10},"sine.inOut");
 
 /* ---- s-3 the second ceremony ---- */
-const tSt=P("s-3","few steps"), tSe=P("s-3","second ceremony"), tA=W("s-3","stone"), tPa=P("s-3","paid for"), tUn=W("s-3","unveiled"), tDi=P("s-3","a British",2), tTo=P("s-3","To the"), END=D.DUR, OFF=END-.45;   // the stone and its words are out before the last frame: the next scene is cut in
+const tSt=P("s-3","few steps"), tSe=P("s-3","second ceremony"), tA=W("s-3","stone"), tPa=P("s-3","paid for"), tUn=W("s-3","unveiled"), tDi=P("s-3","a British",2), tTo=P("s-3","To the"), END=D.DUR, OFF=W("s-4","stone")+.5;   // the build runs 1.95 s into s-4 (--post): the stone stands through "So that is the stone", then fades, then the assembly swing (cut at s-4 +1.9)
 D.cam(t3-.2,3.2,{...at(-420,90,1.7),tilt:8},"sine.inOut"); D.drift(t3+3.0,9.2,{push:.10});
 D.ring(G,tSt,{w:250,h:160,until:tA-.2,id:"ring-steps-from-the-grave"});
 D.slip(tSe,tA-.3,"A SECOND CEREMONY",{right:110,top:300,size:56});
@@ -51,6 +51,7 @@ const q=D.quote(tTo,OFF,{text:L.map(l=>`<span class="ln" style="display:block;fo
 q.el.style.padding="40px 55px 30px";
 SRC(q);
 const ln=[...q.el.querySelectorAll(".ln")]; const LH=ln.map((e,i)=>Math.round(45*(L[i][2]||1))*1.31); D.always(t=>ln.forEach((e,i)=>{ const u=Math.max(0,Math.min(1,(t-L[i][1]+4/30)*7.5)), g=Math.max(0,Math.min(1,(t-L[i][1]+9/30)*4)); e.style.opacity=u.toFixed(3); e.style.height=(LH[i]*g*g*(3-2*g)).toFixed(1)+"px"; e.style.overflow="hidden"; }));   /* the card grows with the words */  L.forEach((l,i)=>{ if(i&&i!==2){ D.land("line-"+(i+1),l[1],"the line "+l[0]); window.PAPER.push(l[1]); } });
+D.date(OFF,null);   // no slip rides along on the swing
 D.cam(tTo+.2,END-tTo-.2,{...at(-300,90,2.3),tilt:7},"none");
 
 /* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in, or frame 0 shows a name that frame 1 hides */
