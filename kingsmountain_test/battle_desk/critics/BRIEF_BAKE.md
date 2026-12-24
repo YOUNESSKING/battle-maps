@@ -8,6 +8,8 @@ smoke. The picture is baked by `kingsmountain_test/battle_desk/bake_ridge.py` fr
 trees. No, because there's roads, there's multiple different types of everything." Then: "it's reinventing the wheel ... looking at only
 one reference and getting a lot wrong." He wants the battle map in the hand the channel ALREADY has.
 
+**THE SPEC (read it first; where anything here differs, the spec wins):** `research/style_tests/battle_map_refs/README.md`, the 13 points under "THE SPEC". Points marked OWNER are the owner's decisions: do not push back against them (few trees at the ridge, no desk, the smoke unchanged).
+
 **Look first at the reference board:** `research/style_tests/battle_map_refs/REFERENCE_BOARD.jpg` and its `README.md` (panels 1 to 4 are
 the target hand; panel 6 is what not to do). Open the full files too: `research/style_tests/roads_towns/owner_ref_yarmouk.png`,
 `research/style_tests/map_six_places/out_closer_view_1920.jpg`, `research/style_tests/map_six_places/print_base.jpg` (crop it at full size),
