@@ -12,7 +12,7 @@ if [ -n "$STANDIN" ]; then O=build/v9_standin; mkdir -p $O; python3 tools/v9_sta
 mkdir -p $O; get(){ python3 -c "import json,sys;s=json.load(open('$SP'));v=s['clips']['$1'].replace('\$KIT','$KW');print(v)"; }
 OR=$(get orbit); DS=$(get desk_shot); HV=$(get comp); miss=0
 for f in "$OR" "$DS" "$HV" "$(get desk_uv)" "$(get plate)"; do [ -f "$f" ] || { echo "WAITING for $f"; miss=1; }; done; [ $miss = 0 ] || exit 2
-python3 tools/v9_cloudsrc_km.py; python3 $B manifest $SP; python3 $B sfx $SP; nice -n 10 python3 $B pictures $SP; rm -f $O/rise_unused.mp4
+python3 tools/v9_cloudsrc_km.py; python3 $B manifest $SP; python3 $B sfx $SP; python3 tools/v9_stemduck_km.py $SP; nice -n 10 python3 $B pictures $SP; rm -f $O/rise_unused.mp4
 n(){ ffprobe -v error -select_streams v -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "$1" | tr -d ,; }
 [ "$(n "$OR")" -ge 165 ] && [ "$(n "$DS")" = 195 ] && [ "$(n "$HV")" -ge 310 ] || { echo "a clip is too short"; exit 1; }
 # ONE colour matrix: a kit clip without a bt709 tag holds bt601 data
