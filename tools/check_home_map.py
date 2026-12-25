@@ -15,6 +15,7 @@ def load(p):
     except Exception as e: bad.append(f"[files] {film}/{p} cannot be read ({type(e).__name__})"); return None
 J = load("maps.json"); C = load(f"desk/places_{S}.json"); G = load("research/GEO.json")
 ACC = (C or {}).get("accept", {})
+if C and "TODO" in json.dumps({k: v for k, v in C.items() if not k.startswith("_")}): bad.append(f"[files] TODO left in desk/places_{S}.json")
 def fail(rule, msg):
     if rule in ACC: note.append(f"accepted [{rule}] {msg}  <- {ACC[rule]}")
     else: bad.append(f"[{rule}] {msg}")
@@ -101,4 +102,4 @@ if J and C and G:
         if not os.path.exists(f"{F}/desk/sheets/{S}/{f}"): fail("files", f"desk/sheets/{S}/{f} is not made: python3 tools/film_maps/make_maps.py {film} {S}")
 [print(" ", n) for n in note]
 if bad: print(f"HOME MAP BROKEN ({film}, sheet {S}): {len(bad)} findings"); [print("  -", b) for b in bad]; sys.exit(1)
-print(f"HOME MAP OK ({film}, sheet {S})" + (f", {len(note)} accepted" if note else "") + ". Now LOOK: research/style_tests/home_map_rules/show_home.py, beside the reference picture.")
+print(f"HOME MAP OK ({film}, sheet {S})" + (f", {len(note)} accepted" if note else "") + ". Now LOOK: tools/film_maps/show_home.py, beside the reference picture.")

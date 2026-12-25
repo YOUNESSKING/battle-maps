@@ -18,6 +18,9 @@ _Z7 = dict(s=0.8, ferry_scale=1.5, roads_k=1.4, label_k=1.1, meander_k=0.3, reli
 _NONE = dict(creeks=0, swamp=None, towns={}, roads=[], rails=[], ferries=[], relief=[], mounds=[])
 MAPS = {
     # nhd = the GNIS river names to fetch; rivers = (name, half width in map px, keep box), big rivers first; keep = (lat, lon, metres) kept free of woods
+    # THE HOME MAP (STYLE_LOCK 2j recipe): name EVERY river of the region, big rivers first (the Carolinas: the list _CA of kingsmountain/kit/data/places.py); fewer than 20 = a bare sheet.
+    # keep = 6500 m round every painted place, wider under a stockade, and under a town picture that stands beside its river
+    "home": dict(**_Z9, **_NONE, nhd=[], rivers=[], keep=[], w_args=W2(0.54, 5)),
     "field": dict(**_Z16, **_NONE, nhd=[], rivers=[], keep=[(la, lo, 42) for la, lo in CREST], w_args=W2(0.72, 5)),
     # the cloud dive's pair (maps.json "wide" and "close"; make_maps.py works out the close window, checks it is exactly 8x inside the wide one and writes the dive film file)
     "wide": dict(**_Z11, **_NONE, nhd=[], rivers=[], keep=[], w_args=W2(0.46, 5)),

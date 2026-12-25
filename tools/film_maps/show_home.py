@@ -1,13 +1,13 @@
 """One still of a film's home sheet, the way the approved picture (research/style_tests/map_six_places/out_whole_sheet_2700.jpg) showed it:
 a window of the baked 2j sheet with the names, the red ring on the battle and the dot markers laid over it at the approved sizes.
 Nothing is painted here: the sheet comes from the locked chain (tools/film_maps/make_maps.py -> desk/sheets/<sheet>/sheet.jpg).
-usage: python3 show_home.py FILM SHEET OUT.jpg [--win X0 Y0 W H] [--out W H] [--font 103] [--ring 41] [--hero KEY]
+usage (repo root): python3 tools/film_maps/show_home.py FILM SHEET OUT.jpg [--win X0 Y0 W H] [--out W H] [--font 103] [--ring 41] [--hero KEY]
   --win   the window in map px (default: the home window, 1800 x 1145 in the middle of the 2880 x 1620 map)
   --font  size of a rank 1.0 name on the output (103 = the approved whole view at 2700 wide; 60 = the closer view at 1920 wide)
   --ring  radius of the battle ring on the output (41 whole view, 29 closer view); the dot is 0.46 of it"""
 import argparse, json, os, sys
 from PIL import Image, ImageDraw, ImageFilter
-R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 a = argparse.ArgumentParser(); a.add_argument("film"); a.add_argument("sheet"); a.add_argument("out")
 a.add_argument("--win", nargs=4, type=float, default=[540, 237.5, 1800, 1145]); a.add_argument("--out", dest="size", nargs=2, type=int, default=[2700, 1717])
 a.add_argument("--font", type=float, default=103); a.add_argument("--ring", type=float, default=41); a.add_argument("--hero", default=None); a.add_argument("--nokey", action="store_true"); a = a.parse_args()
