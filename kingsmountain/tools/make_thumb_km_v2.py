@@ -79,8 +79,8 @@ def make_C(BG="/mnt/project-files/thumbnails/src/bg_aerial_km_AI_r2.jpg"):
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
     RG = 24                                                                                                               # the ridge top runs up to the right on screen
     for (x, y), s_ in [((338, 292), 1.16), ((462, 234), 1.0), ((578, 184), .86)]: im = cu.block(im, (x, y), cu.RED, 58 * s_, 36 * s_, RG)        # Ferguson's Loyalists on the bare top
-    for (x, y), s_ in [((176, 236), 1.0), ((318, 166), .88), ((470, 118), .76), ((412, 424), 1.16), ((610, 338), 1.0), ((722, 232), .84)]: im = cu.block(im, (x, y), cu.NAVY, 58 * s_, 36 * s_, RG)   # the riflemen all round its foot
-    im = cu.sweep(im, cu.bez((640, 600), (560, 430), (486, 300), 80), 50, 30, grunge=True)                           # up the slope
+    for (x, y), s_ in [((176, 236), 1.0), ((318, 166), .88), ((612, 150), .76), ((412, 424), 1.16), ((610, 338), 1.0), ((722, 232), .84)]: im = cu.block(im, (x, y), cu.NAVY, 58 * s_, 36 * s_, RG)   # the riflemen all round its foot
+    im = cu.sweep(im, cu.bez((640, 600), (560, 430), (486, 300), 80), 50, 30, grunge="light")                           # up the slope
     im = cu.tag(im, (650, 96), "FERGUSON'S CAMP", 30, -3); im = cu.tag(im, (236, 92), "KINGS MOUNTAIN \u00b7 7 OCT 1780", 34, 2)
     p_, q = shelby_colour(); f = 372 / (q["chin"] - q["top"]); P = Image.fromarray((np.clip(p_, 0, 1) * 255).astype(np.uint8), "RGBA"); P = P.resize((int(P.width * f), int(P.height * f)), Image.LANCZOS)
     pl = Image.new("RGBA", (w, h)); pl.alpha_composite(P, (int(1040 - q["cx"] * f), int(34 - q["top"] * f))); al = np.asarray(pl.split()[3]).astype(np.float32) * np.clip((h - 4 - Y) / 90, 0, 1); pl.putalpha(Image.fromarray(al.astype(np.uint8)))
