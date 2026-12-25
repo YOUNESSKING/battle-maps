@@ -1,0 +1,190 @@
+{
+ "_": "home sheet, look 2j (STYLE_LOCK 2j; desk/sheet2j.py). TEST of the home map rules, 25 Dec 2026: the Carolinas in January 1781, the Cowpens as the one red ring. Printed names (7): The Cowpens, Charlotte, Winnsboro, Camden, Ninety Six, Cheraw, Gilbert Town. Painted, no name, off the home window: Hillsborough, Bethabara (their roads must end at something).",
+ "look": "2j",
+ "plate": [
+  "zz_homemap_test/assets/home_m.jpg"
+ ],
+ "fs": 1.0,
+ "town_k": 1.0,
+ "places": [
+  {
+   "key": "cowpens",
+   "name": "The Cowpens",
+   "side": "b",
+   "size": 240,
+   "was": "January 1781: a well-known cattle pasture and muster ground on the Green River Road, open woods; no village.",
+   "src": "NPS Cowpens National Battlefield (research/GEO.json kmw/cowpens)",
+   "ldx": -210
+  },
+  {
+   "key": "charlotte",
+   "name": "Charlotte",
+   "side": "r",
+   "size": 185,
+   "was": "a small town, seat of Mecklenburg County; Greene took command of the Southern army here on 3 Dec 1780.",
+   "src": "research/GEO.json kmw/charlotte"
+  },
+  {
+   "key": "winnsboro",
+   "name": "Winnsboro",
+   "side": "l",
+   "size": 185,
+   "was": "Winnsborough, about twenty houses; Cornwallis's winter quarters Oct 1780 - Jan 1781.",
+   "src": "research/GEO.json ca/winnsboro"
+  },
+  {
+   "key": "camden",
+   "name": "Camden",
+   "side": "r",
+   "size": 185,
+   "was": "fortified British post and village.",
+   "src": "research/GEO.json ca/camden"
+  },
+  {
+   "key": "ninety_six",
+   "name": "Ninety Six",
+   "side": "b",
+   "size": 165,
+   "was": "village, court house and jail inside a stockade, Cruger's garrison; the Star Fort was being built that winter.",
+   "src": "research/GEO.json ca/ninety_six"
+  },
+  {
+   "key": "cheraw",
+   "sym": "dot",
+   "name": "Cheraw",
+   "side": "l",
+   "size": 165,
+   "was": "Cheraw Hill; Greene's camp of repose across the Pee Dee on Hicks Creek, 20 Dec 1780 - 28 Jan 1781. The dot is drawn 10 map px (2.5 km) east of the marker's spot so it stands on the east bank, clear of the river.",
+   "src": "research/GEO.json ca/cheraw",
+   "xy": [
+    2010.1,
+    712.6
+   ]
+  },
+  {
+   "key": "gilbert_town",
+   "name": "Gilbert Town",
+   "side": "l",
+   "size": 165,
+   "was": "January 1781: a hamlet, seat of Rutherford County; Morgan's column passed it on the retreat after the battle.",
+   "src": "research/GEO.json kmw/gilbert_town"
+  },
+  {
+   "key": "hillsborough"
+  },
+  {
+   "key": "bethabara"
+  }
+ ],
+ "towns": {
+  "charlotte": {
+   "art": "charlotte"
+  },
+  "camden": {
+   "art": "camden_1781",
+   "k": 0.9,
+   "dx": 73,
+   "dy": 78,
+   "why": "the picture stands about 13 km south-east of the town's spot, so the town in its palisade is beside the Wateree and not over it; the open north-west corner is on the true spot, where the Charlotte road and the ferry road arrive. Film overlays for Camden aim at the picture, not at the spot."
+  },
+  "winnsboro": {
+   "art": "winnsboro",
+   "k": 0.85
+  },
+  "ninety_six": {
+   "art": "ninety_six_1781"
+  },
+  "gilbert_town": {
+   "art": "gilbert_town",
+   "k": 1.6
+  },
+  "hillsborough": {
+   "art": "hillsborough"
+  },
+  "bethabara": {
+   "art": "bethabara"
+  }
+ },
+ "roads_file": "research/ROADS_home.json",
+ "roads": [
+  {
+   "id": "salisbury_charlotte"
+  },
+  {
+   "id": "wagon_road_salem_salisbury",
+   "cut_at": "wagon_road_bethabara"
+  },
+  {
+   "id": "wagon_road_bethabara"
+  },
+  {
+   "id": "trading_path_hillsborough"
+  },
+  {
+   "id": "king_mountain_gilbert_town"
+  },
+  {
+   "id": "salisbury_catawba_king_mountain"
+  },
+  {
+   "id": "wagon_road_charlotte_waxhaws_camden"
+  },
+  {
+   "id": "king_mountain_road",
+   "drop": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "king_mountain_winnsboro"
+  },
+  {
+   "id": "winnsboro_congaree_road"
+  },
+  {
+   "id": "crossroads_camden"
+  },
+  {
+   "id": "ninety_six_congarees"
+  }
+ ],
+ "big_rivers": [
+  "Catawba River",
+  "Yadkin River",
+  "South Fork Catawba River",
+  "Wateree River",
+  "Broad River",
+  "Haw River",
+  "Congaree 1780",
+  "Saluda River",
+  "Tyger River",
+  "Enoree River",
+  "Pacolet River"
+ ],
+ "border": {
+  "line": "ca/nc_sc_line"
+ },
+ "key": {
+  "title": "THE CAROLINAS, 1781",
+  "xy": [
+   572,
+   1173
+  ],
+  "k": 0.95,
+  "rows": [
+   [
+    "road",
+    "Road"
+   ],
+   [
+    "line",
+    "North / South Carolina line"
+   ]
+  ],
+  "miles": 25,
+  "px_per_km": 3.973
+ },
+ "_not_drawn": "Mouzon's 'Path from the Cherokees' and the Charlotte path to the Fishing Creek crossroads (the first makes a sharp bend in open country that reads as an error without the Keowee branch, which is not traced); the Green River Road through the Cowpens (no sourced trace in hand: a Cowpens film traces it first)."
+}
