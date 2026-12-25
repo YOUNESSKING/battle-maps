@@ -10,6 +10,7 @@
 # usage:  bash tools/first_light/get_kit.sh
 # env:    KIT_DIR (default /home/user/kits/first-light), BLENDER_ROOT (default /opt/blender), NO_LINK=1 (do not link blender into PATH),
 #         FIRST_LIGHT_KIT_URL = a second place to fetch the same zip from (the owner's own backup copy), tried if the first fails.
+#         A Google Drive share link works as it is. The link itself lives only in the owner's cloud environment, never in this repository.
 set -u
 KIT_DIR=${KIT_DIR:-/home/user/kits/first-light}; BLENDER_ROOT=${BLENDER_ROOT:-/opt/blender}
 KIT_URL="https://first-light.founderos.link/downloads/first-light.zip"
@@ -20,14 +21,19 @@ BL_SHA="163cb95bd7312c83ccc87e5a070bc4eaa5a4a40a821f818295199d55cafd6264"       
 UA="Mozilla/5.0 (compatible; research-fetch/1.0)"; rc=0
 say() { echo "[first-light $(date +%H:%M:%S)] $*"; }
 fetch() { curl -fsSL -A "$UA" --retry 4 --retry-delay 5 -o "$2" "$1"; }
+# a Google Drive share link (.../file/d/ID/view or ...?id=ID) is a web page, not the file: ask Drive for the file itself (confirm=t passes its "too large to scan" page)
+direct() { local i; case "$1" in
+  *drive.google.com/file/d/*) i=${1#*/file/d/}; i=${i%%/*}; i=${i%%\?*}; echo "https://drive.usercontent.google.com/download?id=$i&export=download&confirm=t";;
+  *drive.google.com/*id=*) i=${1#*id=}; i=${i%%&*}; echo "https://drive.usercontent.google.com/download?id=$i&export=download&confirm=t";;
+  *) echo "$1";; esac; }
 sha() { sha256sum "$1" 2>/dev/null | cut -d' ' -f1; }
 
 # ---- 1. the kit: kit/ is the zip unpacked and left untouched; a film works in its own copy (work_<film>/), never in kit/
 if [ -f "$KIT_DIR/kit/First Light/film.py" ]; then say "kit present: $KIT_DIR/kit"; else
   mkdir -p "$KIT_DIR/downloads"; z="$KIT_DIR/downloads/first-light.zip"
   if [ "$(sha "$z")" != "$KIT_SHA" ]; then
-    for u in "$KIT_URL" ${FIRST_LIGHT_KIT_URL:-}; do
-      say "downloading the kit (455 MB)"; if fetch "$u" "$z.part"; then mv -f "$z.part" "$z"; [ "$(sha "$z")" = "$KIT_SHA" ] && break; fi
+    n=0; for u in "$KIT_URL" ${FIRST_LIGHT_KIT_URL:-}; do n=$((n + 1))
+      say "downloading the kit (455 MB) from $([ $n = 1 ] && echo "the kit's own link" || echo "the owner's backup copy")"; if fetch "$(direct "$u")" "$z.part"; then mv -f "$z.part" "$z"; [ "$(sha "$z")" = "$KIT_SHA" ] && break; fi
     done
   fi
   if [ "$(sha "$z")" = "$KIT_SHA" ]; then
