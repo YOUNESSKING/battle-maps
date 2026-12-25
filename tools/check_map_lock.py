@@ -79,6 +79,11 @@ for s in SH:
 if not os.path.exists(f"{F}/build/maps_proof.jpg"): bad.append("build/maps_proof.jpg is missing: no proof sheet, nobody can have looked at the maps")
 for p in glob.glob(f"{F}/assets/*_m.jpg"):
     if os.path.basename(p)[:-6] not in M: bad.append(f"assets/{os.path.basename(p)} is a map that maps.json does not name: where does it come from?")
+def blank(f):  # a map with no river or creek bakes black (kit/water.py); a black or flat picture is no map (the film's maps: mean 74-89, spread 17-23)
+    import numpy as np; from PIL import Image; Image.MAX_IMAGE_PIXELS = None
+    im = Image.open(f); im.draft("L", (600, 600)); g = np.asarray(im.convert("L").resize((400, 400))).astype(float); return g.mean() < 25 or g.std() < 5
+for f in [f"assets/{m}_m.jpg" for m in M] + [f"desk/sheets/{s}/sheet.jpg" for s in SH]:
+    if os.path.exists(f"{F}/{f}") and blank(f"{F}/{f}"): bad.append(f"{f} is black or blank: not a map (a map with no river or creek bakes black: name a creek in maps.json and bake again)")
 if a.record:
     if not bad: deep()
     if bad: print("no record written"); end("")
