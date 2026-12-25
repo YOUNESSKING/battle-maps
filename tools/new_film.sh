@@ -66,6 +66,7 @@ s["_"] = f"SKELETON of the V9 opening (STYLE_LOCK 2i, tools/first_light/opening_
 s["film"] = f"build/{PX}_master_A_1080p.mp4"; s["title"]["words"] = []; s["flags"] = {"year": None, "drawn": []}; s.pop("_cuts", None); s["desk_shot"]["printed_names"] = []
 for k in ("opening_cues", "labels", "cuts", "later_joins", "cards"): s[k] = []
 for c in s["sfx"]["cues"]: c["on"] = "TODO"
+s["rise"] = None; s["_rise"] = "the first rise back onto the desk: either fill \"rise\" (the opening block's own rise: from_t, start_f, end_f, comp_first_f, cloud_frames) or name it in \"later_joins\" when it is a cloud pass of tools/cloudpass_km.py"
 # ONE config drives the whole opening (tools/first_light/opening_v9/opening_kit.py): the 3D shots' words and place ("kit") and the spoken phrases everything is timed from ("opening_plan")
 s["kit"]["_"] = "the title words, the globe's place, the desk shot's raised name, date card, print sheet and pin place: opening_kit.py work / render read them; no tool holds a film's word"
 s["kit"]["orbit"].update(year="TODO", place="TODO", third="TODO", lon_lat=["TODO", "TODO"]); s["kit"]["atlas"].update(year="TODO", place="TODO", date_card="TODO", sheet="TODO", pin_place="TODO", print_names=[])
