@@ -1,0 +1,34 @@
+{
+ "_": "TEST (home map rules, 25 Dec 2026): one home sheet, the Carolinas in January 1781, made by the locked chain with the Kings Mountain zoom 9 recipe.",
+ "maps": {
+  "home": {
+   "kind": "desk",
+   "lat": 34.6,
+   "lon": -81.0,
+   "zoom": 9,
+   "border": true,
+   "smooth": 2.2,
+   "hu4": [
+    "0304",
+    "0306",
+    "0601",
+    "0303",
+    "0302",
+    "0301",
+    "0307",
+    "0313",
+    "0315",
+    "0602",
+    "0513",
+    "0505",
+    "0208",
+    "0305"
+   ],
+   "relief_as": "carolinas"
+  }
+ },
+ "sheets": [
+  "home"
+ ],
+ "slots": {}
+}

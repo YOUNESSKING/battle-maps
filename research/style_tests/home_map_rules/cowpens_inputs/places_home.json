@@ -1,0 +1,182 @@
+{
+ "_": "home sheet, look 2j (STYLE_LOCK 2j; desk/sheet2j.py). TEST of the home map rules, 25 Dec 2026: the Carolinas in January 1781, the Cowpens as the one red ring. Printed names: The Cowpens, Charlotte, Winnsboro, Camden, Ninety Six, Cheraw. Painted, no name: Gilbert Town, Hillsborough, Bethabara (their roads must end at something).",
+ "look": "2j",
+ "plate": [
+  "zz_homemap_test/assets/home_m.jpg"
+ ],
+ "fs": 1.0,
+ "town_k": 1.0,
+ "places": [
+  {
+   "key": "cowpens",
+   "name": "The Cowpens",
+   "side": "b",
+   "size": 240,
+   "was": "January 1781: a well-known cattle pasture and muster ground on the Green River Road, open woods; no village.",
+   "src": "NPS Cowpens National Battlefield (research/GEO.json kmw/cowpens)"
+  },
+  {
+   "key": "charlotte",
+   "name": "Charlotte",
+   "side": "r",
+   "size": 185,
+   "was": "a small town, seat of Mecklenburg County; Greene took command of the Southern army here on 3 Dec 1780.",
+   "src": "research/GEO.json kmw/charlotte"
+  },
+  {
+   "key": "winnsboro",
+   "name": "Winnsboro",
+   "side": "l",
+   "size": 185,
+   "was": "Winnsborough, about twenty houses; Cornwallis's winter quarters Oct 1780 - Jan 1781.",
+   "src": "research/GEO.json ca/winnsboro"
+  },
+  {
+   "key": "camden",
+   "name": "Camden",
+   "side": "r",
+   "size": 185,
+   "was": "fortified British post and village.",
+   "src": "research/GEO.json ca/camden"
+  },
+  {
+   "key": "ninety_six",
+   "name": "Ninety Six",
+   "side": "b",
+   "size": 165,
+   "was": "village, court house and jail inside a stockade, Cruger's garrison; the Star Fort was being built that winter.",
+   "src": "research/GEO.json ca/ninety_six"
+  },
+  {
+   "key": "cheraw",
+   "sym": "dot",
+   "name": "Cheraw",
+   "side": "r",
+   "size": 165,
+   "was": "Cheraw Hill; Greene's camp of repose across the Pee Dee on Hicks Creek, 20 Dec 1780 - 28 Jan 1781.",
+   "src": "research/GEO.json ca/cheraw"
+  },
+  {
+   "key": "gilbert_town"
+  },
+  {
+   "key": "hillsborough"
+  },
+  {
+   "key": "bethabara"
+  }
+ ],
+ "towns": {
+  "charlotte": {
+   "art": "charlotte"
+  },
+  "camden": {
+   "art": "camden",
+   "k": 0.9
+  },
+  "winnsboro": {
+   "art": "winnsboro",
+   "k": 0.85
+  },
+  "ninety_six": {
+   "art": "ninety_six"
+  },
+  "gilbert_town": {
+   "art": "gilbert_town",
+   "k": 1.6
+  },
+  "hillsborough": {
+   "art": "hillsborough"
+  },
+  "bethabara": {
+   "art": "bethabara"
+  }
+ },
+ "roads_file": "research/ROADS_home.json",
+ "roads": [
+  {
+   "id": "salisbury_charlotte"
+  },
+  {
+   "id": "wagon_road_salem_salisbury",
+   "cut_at": "wagon_road_bethabara"
+  },
+  {
+   "id": "wagon_road_bethabara"
+  },
+  {
+   "id": "trading_path_hillsborough"
+  },
+  {
+   "id": "king_mountain_gilbert_town"
+  },
+  {
+   "id": "salisbury_catawba_king_mountain"
+  },
+  {
+   "id": "wagon_road_charlotte_waxhaws_camden"
+  },
+  {
+   "id": "king_mountain_road",
+   "drop": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "king_mountain_winnsboro"
+  },
+  {
+   "id": "winnsboro_congaree_road"
+  },
+  {
+   "id": "crossroads_camden"
+  },
+  {
+   "id": "ninety_six_congarees"
+  },
+  {
+   "id": "charlotte_catawba_path"
+  },
+  {
+   "id": "path_from_the_cherokees"
+  }
+ ],
+ "big_rivers": [
+  "Catawba River",
+  "Yadkin River",
+  "South Fork Catawba River",
+  "Wateree River",
+  "Broad River",
+  "Haw River",
+  "Congaree 1780",
+  "Saluda River",
+  "Tyger River",
+  "Enoree River",
+  "Pacolet River"
+ ],
+ "border": {
+  "line": "ca/nc_sc_line"
+ },
+ "key": {
+  "title": "THE CAROLINAS, 1781",
+  "xy": [
+   572,
+   1142
+  ],
+  "k": 1.12,
+  "rows": [
+   [
+    "road",
+    "Road"
+   ],
+   [
+    "line",
+    "North / South Carolina line"
+   ]
+  ],
+  "miles": 25,
+  "px_per_km": 3.973
+ }
+}
