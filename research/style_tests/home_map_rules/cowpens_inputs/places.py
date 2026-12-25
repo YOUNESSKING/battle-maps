@@ -42,7 +42,8 @@ MAPS = {
     "home": dict(**_Z9, **_NONE, nhd=[r[0] for r in _CA if not r[0].endswith("1780")],
         county={"Santee 1780": [("Sumter", "Calhoun"), ("Clarendon", "Calhoun"), ("Clarendon", "Orangeburg"), ("Clarendon", "Berkeley"), ("Williamsburg", "Berkeley"), ("Georgetown", "Berkeley")],
                 "Congaree 1780": [("Calhoun", "Richland"), ("Lexington", "Richland")]},
-        rivers=_CA, keep=[(*LL(k), 6500) for k in ("kmw/cowpens", "kmw/charlotte", "kmw/gilbert_town", "ca/winnsboro", "ca/camden", "ca/ninety_six", "ca/cheraw", "ca/hillsborough", "ca/bethabara")], w_args=W2(0.54, 5)),
+        rivers=_CA, keep=[(*LL(k), 6500) for k in ("kmw/cowpens", "kmw/charlotte", "kmw/gilbert_town", "ca/winnsboro", "ca/camden", "ca/ninety_six", "ca/cheraw", "ca/hillsborough", "ca/bethabara")]
+             + [(*LL("ca/ninety_six"), 9500), (LL("ca/camden")[0] - 0.088, LL("ca/camden")[1] + 0.100, 12500)], w_args=W2(0.54, 5)),   # the two stockades are wider than the 6.5 km circle; the picture of Camden stands 13 km south-east of its spot (desk/places_home.json, towns.camden)
 }
 PLACES = {k.split("/")[-1]: tuple(v["ll"]) for k, v in _G["points"].items()}
 _rl = _os.path.join(_D, "river_lines.json")

@@ -70,6 +70,14 @@ if J and C and G:
         near = lambda p, skip=None: min([seg(p, a, b) for k, l in lines.items() if k != skip for a, b in zip(l, l[1:])] or [1e9]) * km_px
         for k in towns:
             if xy(k)[0] is not None and near(xy(k)) > 12 and not towns[k].get("no_road"): fail("R6", f"town {k} is {near(xy(k)):.0f} km from the nearest printed road: put it on the network or write \"no_road\": \"why\" in its town entry")
+        for k, l in lines.items():                                # R2: a road may leave the home window; it may not run along its edge
+            run = 0.0
+            for a_, b_ in zip(l, l[1:]):
+                n = max(1, int(math.dist(a_, b_) // 4))
+                for i in range(n):
+                    x, y = a_[0] + (b_[0] - a_[0]) * i / n, a_[1] + (b_[1] - a_[1]) * i / n; m_ = min(x - WIN[0], WIN[0] + WIN[2] - x, y - WIN[1], WIN[1] + WIN[3] - y)
+                    if 0 <= m_ < 30: run += math.dist(a_, b_) / n
+            if run > 90: fail("R2", f"road {k} runs {run:.0f} map px along an edge of the home window: move the map's centre a little")
         for k, l in lines.items():
             for e in (l[0], l[-1]):
                 edge = not (40 < e[0] < 2840 and 40 < e[1] < 1580); town = any(xy(t)[0] is not None and dkm(e, xy(t)) < 12 for t in towns)

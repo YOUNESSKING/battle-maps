@@ -3,8 +3,8 @@
  "maps": {
   "home": {
    "kind": "desk",
-   "lat": 34.6,
-   "lon": -81.0,
+   "lat": 34.5,
+   "lon": -81.4,
    "zoom": 9,
    "border": true,
    "smooth": 2.2,

@@ -26,6 +26,7 @@ def half(p, r):                                                    # where a nam
     lx, ly = [v / 2 * s for v in p.get("lab", [0, 0])]; return {k: (lx, ly) for k in "rltb"}
 for c in C["places"]:
     p = P[c["key"]]; x, y = xy(p); r = 0
+    if not (0 <= x <= OW and 0 <= y <= OH): continue              # a place outside this view has no marker and no name here
     if c["key"] == hero:
         r = Rk + ow; ds.ellipse((x - r + Rk * .10, y - r + Rk * .16, x + r + Rk * .10, y + r + Rk * .16), fill=(14, 12, 6, 150)); d.ellipse((x - r, y - r, x + r, y + r), fill=INK); d.ellipse((x - Rk, y - Rk, x + Rk, y + Rk), fill=RED)
         d.ellipse((x - Rk * .62, y - Rk * .62, x + Rk * .62, y + Rk * .62), fill=CRM); d.ellipse((x - Rk * .26, y - Rk * .26, x + Rk * .26, y + Rk * .26), fill=RED)
@@ -38,5 +39,5 @@ for c in C["places"]:
     elif side == "l": tx, ty = x + hx - gap - tw, y - size * .70
     elif side == "t": tx, ty = x + hx - tw / 2, y + hy - gap * .4 - size * 1.12
     else: tx, ty = x + hx - tw / 2, y + hy + gap * .2 - size * .16
-    top.alpha_composite(lb, (max(0, int(tx + ldx - pad)), max(0, int(ty + ldy - pad))))
+    top.alpha_composite(lb, (int(tx + ldx - pad), int(ty + ldy - pad)))
 im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(Rk * .10))); im.alpha_composite(top); im.convert("RGB").save(a.out, quality=92); print(a.out, im.size)
