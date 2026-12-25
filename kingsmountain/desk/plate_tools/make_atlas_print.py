@@ -12,10 +12,10 @@ Write OUT and UV outside the repository (kit work folder)."""
 import sys, os, json
 import numpy as np
 from PIL import Image, ImageDraw
-D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sheets', 'carolinas')
+D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sheets', os.environ.get('ATLAS_SHEET', 'carolinas'))      # the film's opening config: kit.atlas.sheet
 CW, CH, PX, PY = 4740, 3555, 0.51, 0.45
 PRINT = []       # none: checked on the proof stills, every name is cut by the frame edge, the date card, the paper stack or the raised name
-J = json.load(open(os.path.join(D, 'places.json'))); KX, KY = [2 * v for v in J['xy']['kings_mountain']]
+J = json.load(open(os.path.join(D, 'places.json'))); KX, KY = [2 * v for v in J['xy'][os.environ.get('ATLAS_PLACE', 'kings_mountain')]]      # kit.atlas.pin_place: the place under the kit's fixed pin
 OX, OY = int(round(KX - PX * CW)), int(round(KY - PY * CH))
 names = {p['key']: p for p in J['places'] if p.get('label')}
 def box(p):                                            # printed name, sheet px (as desk.js lays it)
@@ -52,4 +52,4 @@ paper = Image.blend(paper, Image.merge('RGBA', [noise] * 3 + [Image.new('L', (CW
 part = sheet.crop((OX, OY, OX + CW, min(3240, OY + CH))); paper.paste(part, (0, 0)); d = ImageDraw.Draw(paper); ink = (58, 46, 30, 255)
 d.line((0, part.height, CW, part.height), fill=ink, width=6); d.line((0, part.height + 20, CW, part.height + 20), fill=ink, width=2)
 paper.convert('RGB').resize((5400, 4050), Image.LANCZOS).save(sys.argv[1], quality=93)
-print('atlas print', sys.argv[1], 'names', keys, 'canvas', (CW, CH), 'offset', (OX, OY), 'Kings Mountain at', round((KX - OX) / CW, 4), round((KY - OY) / CH, 4))
+print('atlas print', sys.argv[1], 'names', keys, 'canvas', (CW, CH), 'offset', (OX, OY), 'the pin place at', round((KX - OX) / CW, 4), round((KY - OY) / CH, 4))

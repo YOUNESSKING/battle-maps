@@ -66,7 +66,14 @@ s["_"] = f"SKELETON of the V9 opening (STYLE_LOCK 2i, tools/first_light/opening_
 s["film"] = f"build/{PX}_master_A_1080p.mp4"; s["title"]["words"] = []; s["flags"] = {"year": None, "drawn": []}; s.pop("_cuts", None); s["desk_shot"]["printed_names"] = []
 for k in ("opening_cues", "labels", "cuts", "later_joins", "cards"): s[k] = []
 for c in s["sfx"]["cues"]: c["on"] = "TODO"
+# ONE config drives the whole opening (tools/first_light/opening_v9/opening_kit.py): the 3D shots' words and place ("kit") and the spoken phrases everything is timed from ("opening_plan")
+s["kit"]["_"] = "the title words, the globe's place, the desk shot's raised name, date card, print sheet and pin place: opening_kit.py work / render read them; no tool holds a film's word"
+s["kit"]["orbit"].update(year="TODO", place="TODO", third="TODO", lon_lat=["TODO", "TODO"]); s["kit"]["atlas"].update(year="TODO", place="TODO", date_card="TODO", sheet="TODO", pin_place="TODO", print_names=[])
+s["opening_plan"] = {"_": "opening_kit.py plan fills every time and frame number of the opening from the word times: give only the words as they are spoken", "title": [{"text": "TODO", "words": "TODO"}, {"text": "TODO", "words": "TODO"}, {"text": "TODO", "words": "TODO"}], "pin": {"id": "pin-TODO", "words": "TODO"}}
 J("build/v9_spec.json", s)
+open("tools/assemble_v9_km.sh", "w").write(f"#!/bin/bash\n# The opening's assembly: every frame number comes from build/v9_spec.json (tools/first_light/opening_v9/opening_kit.py).\ncd /home/user/battle-maps/{F} && exec python3 ../tools/first_light/opening_v9/opening_kit.py assemble build/v9_spec.json \"$@\"\n")
+for sh_ in ("orbit", "atlas"): open(f"first_light/v9/{sh_}.sh", "w").write(f"#!/bin/bash\n# the opening's {sh_} shot with the settings of build/v9_spec.json (block \"kit\"); extra options are passed on (--frames 30,68 = proof stills, --proof 640x360 = a small proof)\nexec python3 /home/user/battle-maps/tools/first_light/opening_v9/opening_kit.py render /home/user/battle-maps/{F}/build/v9_spec.json {sh_} \"$@\"\n")
+open("first_light/v9/rebuild_atlas.sh", "w").write(f"#!/bin/bash\n# the kit work folder from build/v9_spec.json: kit copy, drivers, globe, words, cards, atlas print, scenes\nexec python3 /home/user/battle-maps/tools/first_light/opening_v9/opening_kit.py work /home/user/battle-maps/{F}/build/v9_spec.json \"$@\"\n")
 J("pipeline.json", {"_": "Read by tools/pipeline_check.py. Findings a person has LOOKED at and accepted, each with its reason; everything else fails the check.", "land_accept": {}, "qa_accept": []})
 open("desk/scenes.txt", "w").write("# one desk scene per line, in film order: NAME SHEET FIRST_PARAGRAPH LAST_PARAGRAPH [--pre seconds] [--post seconds]\n# e.g.  d0 wide k-1 k-7 --pre 1.0\n")
 J("desk/plates.json", {"_": "Written by plates_plan.py --write; edit by hand if needed.", "plates": {}}); J("desk/plates_plan.json", {"_": "Written by plates_plan.py --scenes.", "scenes": {}}); J("desk/plate_views.json", {})
@@ -76,7 +83,11 @@ J(f"dive/films/{F}_clean.json", d)
 T = "../templates/film"
 for a, b in {**{x: x for x in ("BRIEF.md", "OWNER_DECISIONS.md", "script.md", "BRIEF_MAPS.md", "BRIEF_DESK.md", "BRIEF_BATTLE.md", "BRIEF_ASSEMBLY.md")}, "FILM_README.md": "README.md", "BRIEF_CRITICS.md": "critics/BRIEF_CRITICS.md", "titles.txt": "youtube/titles.txt", "description.txt": "youtube/description.txt"}.items():
     open(b, "w").write(open(f"{T}/{a}").read().replace("@FILM@", F).replace("@PREFIX@", PX).replace("@TITLE@", TITLE))
-open("youtube/tags.txt", "w").write("TODO\n"); open("sound/SOURCES.md", "w").write("# Sound sources\n\nEvery track and effect: title, artist, id, licence, where it is used. The files stay in `sound/es/`, never in git.\n"); open("assets/media/archive/SOURCES.md", "w").write("# Archive sources\n\nEvery picture and document: what it is, date, where from, rights.\n")
+open("youtube/tags.txt", "w").write("TODO\n"); open("sound/SOURCES.md", "w").write("# Sound sources\n\nEvery track and effect: title, artist, id, licence, where it is used. The files stay in `sound/es/`, never in git. The list of files and how to get each one: `sound/recordings.json` (check: `python3 tools/check_recordings.py FILM`).\n");
+# the recordings list: the template, with the opening's own recordings (the skeleton spec's cue files, the same in every film until a film changes them) in the place of its TODO cue entries
+rl = json.loads(open(f"{T}/recordings.json").read().replace("@FILM@", F)); kmr = {e.get("file"): e for e in json.load(open("../kingsmountain/sound/recordings.json"))["recordings"]}; cue_files = ["sound/es/" + c["file"] for c in s["sfx"]["cues"]]
+rl["recordings"] = [dict(kmr[f], used_by="build/v9_spec.json sfx cue (the opening)") for f in dict.fromkeys(cue_files) if f in kmr] + [e for e in rl["recordings"] if "TODO" not in e.get("file", "")]; J("sound/recordings.json", rl)
+open("assets/media/archive/SOURCES.md", "w").write("# Archive sources\n\nEvery picture and document: what it is, date, where from, rights.\n")
 open(".gitignore", "w").write("""# code, text and still sheets are committed; maps, media, renders and built scenes are not (public repo)
 __pycache__/
 /assets/*.jpg

@@ -96,6 +96,7 @@
 !/sound/
 /sound/*
 !/sound/SOURCES.md
+!/sound/recordings.json
 !/youtube/
 !/critics/
 

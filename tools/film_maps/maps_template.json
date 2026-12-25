@@ -1,5 +1,5 @@
 {
- "_": "The windows of this film's maps (tools/film_maps/README.md). kind: battle | desk. zoom 7 = 0.98 km per map px, 9 = 250 m, 11 = 62 m, 14 = 7.8 m, 16 = 2 m. relief_as = the Kings Mountain map whose painter settings fit this scale.",
+ "_": "The windows of this film's maps (tools/film_maps/README.md). kind: battle | desk | dive. zoom 7 = 0.98 km per map px, 9 = 250 m, 11 = 62 m, 14 = 7.8 m, 16 = 2 m. relief_as = the Kings Mountain map whose painter settings fit this scale. The cloud dive's pair = two more maps (each also needs its entry in kit/data/places.py): \"wide\": {\"kind\": \"desk\", \"lat\": .., \"lon\": .., \"zoom\": 11, \"hu4\": [..], \"relief_as\": \"kmwide\"} and \"close\": {\"kind\": \"dive\", \"dive\": {\"wide\": \"wide\", \"onto\": \"field\"}, \"hu4\": [..], \"relief_as\": \"km14\", \"crest\": false}: close has no lat / lon / zoom, make_maps.py computes them (centre of \"onto\", zoom of \"wide\" + 3 = exactly 8x) and writes them here.",
  "maps": {
   "field": {"kind": "battle", "lat": 0, "lon": 0, "zoom": 16, "survey_dem": true, "hu4": [], "relief_as": "kmridge", "crest": false}
  },
