@@ -1,0 +1,45 @@
+// ---- shared by s1..s5 of Antietam (scenes-src/_common.js.txt; scenes-src/build.sh joins it with _<scene>.js.txt) ----
+window.__NOLENS = true;   // owner 25 Dec 2026: the trees of the close shots are the trees of the overview. The engine's own switch: lens() (called only by camera(), at the end of the scene) never shows #relief2
+{ const M = "assets/media/"; BN.flagFor = (side) => M + (side === "us" ? "us34_flag.png" : "csa1_13_flag.png"); FL.us = M + "us34_flag.png"; FL.gb = FL.cs = M + "csa1_13_flag.png"; }   // US 34 stars; Confederate = the First National only
+const L0 = document.createElement("style"); L0.textContent = `@font-face{font-family:"Cinzel";font-weight:700;src:url("assets/fonts/cinzel-latin-700-normal.woff2") format("woff2")}`; document.head.appendChild(L0);
+const F30 = (t) => Math.round(t * 30) / 30 + 0.001, BSC = 1.7;   // BSC = units.json banner_scale
+// ---- where every unit is at any time (start + moves), so that a volley can only come from a box that is there
+const TRK = {}, HELD = [];
+const BLK = (id) => B.units[id].el.querySelector(".blk");
+const PUT = (id, side, p, o = {}) => { UNIT(id, side, p, o.type || "infantry", { ech: "" }); TRK[id] = { p, side, m: [], gone: 1e9, k: [[0, 1]], b: +gsap.getProperty(BLK(id), "scaleX") || 1 }; return id; };
+const POS = (id, t) => { let q = TRK[id].p; for (const [t0, t1, a, b] of TRK[id].m) { if (t >= t1) q = b; else { if (t > t0) { const k = (t - t0) / (t1 - t0); q = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; } break; } } return q; };
+const GO = (id, t0, t1, p, ease = "sine.inOut") => { const a = POS(id, t0); TRK[id].m.push([t0, t1, a, p]); B.move(id, t0, t1 - t0, p[0], p[1], ease); };
+const GOS = (map, t0, t1, ease, st = 0.05) => Object.entries(map).forEach(([id, p], i) => GO(id, t0 + st * i, t1 + st * i, p, ease));
+const VIA = (id, pts, t0, t1) => { const L = [POS(id, t0), ...pts], d = L.slice(1).map((p, i) => Math.hypot(p[0] - L[i][0], p[1] - L[i][1])), S = d.reduce((a, b) => a + b, 0); let t = t0; d.forEach((x, i) => { const u = t + (t1 - t0) * x / S; GO(id, t, u, pts[i], "none"); t = u; }); };
+// strength k (1 = full): the box keeps its own size setting (units.json, read as b)
+const KAT = (id, t) => TRK[id].k.filter(([a]) => a <= t).pop()[1];
+const SIZE0 = (id, k, op = 1) => { TRK[id].k = [[0, k]]; gsap.set(BLK(id), { scaleX: TRK[id].b * k, scaleY: TRK[id].b * (0.5 + 0.5 * k), opacity: op }); };
+const THIN = (id, t, k = 0.7, op = 0.85) => { TRK[id].k.push([t, k]); TRK[id].k.sort((a, b) => a[0] - b[0]); tl.to(BLK(id), { scaleX: TRK[id].b * k, scaleY: TRK[id].b * (0.5 + 0.5 * k), opacity: op, duration: 0.5, ease: "power1.out" }, t); };   // fewer men: a smaller, paler box
+const LEAVE = (id, t, dx = 0, dy = 0, d = 0.7) => { const p = POS(id, t); TRK[id].gone = t; GO(id, t, t + d, [p[0] + dx, p[1] + dy], "power1.out"); tl.to(B.units[id].el, { autoAlpha: 0, duration: d * 0.8, ease: "power1.in" }, t + 0.1); };
+const PULSE = (id, t, k = 1.22) => { const q = KAT(id, t), x = TRK[id].b * q, y = TRK[id].b * (0.5 + 0.5 * q); tl.fromTo(BLK(id), { scaleX: x, scaleY: y }, { scaleX: x * k, scaleY: y * k, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t); };
+// ---- fire: one short ripple per box, from the edge that faces the target; the first shot alone on its frame; the camera stands still on that frame
+const FIRE = (ids, foe, t, o = {}) => { const s = CAM_AT(t)[2], tgt = foe.map((f) => (typeof f === "string" ? POS(f, t) : f));
+  ids.forEach((id, i) => { if (t > TRK[id].gone) throw new Error("FIRE from a unit that has left: " + id); const p = POS(id, t), q = tgt.reduce((b, f) => (Math.hypot(f[0] - p[0], f[1] - p[1]) < Math.hypot(b[0] - p[0], b[1] - p[1]) ? f : b));
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, d = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], e = [p[0] + d[0] * 46 / s, p[1] + d[1] * 34 / s], w = 30 / s, f0 = F30(t + (o.step ?? 0.1) * i), pts = [[e[0] - d[1] * w, e[1] + d[0] * w], e, [e[0] + d[1] * w, e[1] - d[0] * w]], aim = () => q;
+    HELD.push(f0); BW.musketShot(e, f0, { aim: q }); BW.musketVolley(pts, f0 + 2 / 30, 0.24, o.n ?? 5, { seed: Math.round(t * 100) + i * 7, aim, ...(typeof foe[0] === "string" && i === 0 ? { shake: foe.slice(0, 3) } : {}) }); }); };
+const SHOOTCAM = (keys) => { let K = keys.map((k) => k.slice()); const at_ = (t) => { if (t <= K[0][0]) return K[0].slice(1, 4); for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const a = K[i - 1], b = K[i], u = gsap.parseEase(b[4] || "sine.inOut")((t - a[0]) / Math.max(b[0] - a[0], 0.01)); return [1, 2, 3].map((j) => a[j] + (b[j] - a[j]) * u); } return K[K.length - 1].slice(1, 4); };
+  const G = []; [...new Set(HELD)].sort((a, b) => a - b).forEach((t) => { const L = G[G.length - 1]; if (L && t - L[1] < 0.35) L[1] = t; else G.push([t, t]); });   // one hold per group of volleys
+  G.forEach(([a, b]) => { const h0 = a - 0.13, h1 = b + 0.05, p = at_(h0); K = K.filter((k) => k[0] < h0 - 0.02 || k[0] > h1 + 0.02); const i = K.findIndex((k) => k[0] > h1), ins = [[h0, ...p, "sine.inOut"], [h1, ...p, "none"]]; if (i < 0) K.push(...ins); else K.splice(i, 0, ...ins); });
+  camera(K); };
+// ---- words on the picture: cream paper, Cinzel capitals (as the date slip), full on the spoken word, gone when told
+const PAPER = "background:linear-gradient(175deg,#f3e9d2,#e2d3b2);box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 0 26px rgba(120,90,40,.25);color:#1c140e", OX = "#8b1519";
+const LAND = (el, t, until) => { gsap.set(el, { autoAlpha: 0 }); tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.09, ease: "none", immediateRender: false }, Math.max(0, t - 0.07)); if (until != null) tl.to(el, { autoAlpha: 0, duration: 0.25 }, until); return el; };
+const ONSCR = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); return el; };
+// PAPERS(css, until, rows): rows = [html, t, size, colour]; the paper opens with its first row, every other row lands on its own word
+const PAPERS = (css, until, rows) => { const el = ONSCR(`<div style="padding:16px 36px 14px;${PAPER};text-align:center;font-family:Cinzel,serif;font-weight:700;letter-spacing:.06em;white-space:nowrap">${rows.map(([h, , z, c]) => `<div class="rw" style="overflow:hidden;font-size:${z || 48}px;line-height:1.24;${c ? "color:" + c : ""}">${h}</div>`).join("")}</div>`, css);
+  LAND(el, rows[0][1], until); [...el.querySelectorAll(".rw")].forEach((r, i) => { if (i) { gsap.set(r, { height: 0, opacity: 0 }); tl.to(r, { height: Math.round((rows[i][2] || 48) * 1.24), opacity: 1, duration: 0.09, ease: "none" }, rows[i][1] - 0.07); } }); return el; };
+const TAG = (id, html, dx, dy, t, until, size = 38) => { const d = document.createElement("div"); d.style.cssText = `position:absolute;left:calc(50% + ${dx}px);top:calc(50% + ${dy}px);transform:translate(-50%,-50%);padding:11px 18px 8px;${PAPER};font:700 ${size}px/1.14 Cinzel,serif;letter-spacing:.05em;white-space:nowrap;text-align:center`;
+  d.innerHTML = html; B.units[id].el.firstElementChild.appendChild(d); B.units[id].el.style.zIndex = 45; return LAND(d, t, until); };
+const NAME = (text, p, t, until, o = {}) => { const el = PLACE_LABEL(text, p, t, { size: 40, dy: -24, ...o, hold: 99 }); tl.getTweensOf(el).forEach((w) => w.kill()); return LAND(el, t, until); };
+const BANR = (key, name, side, at, t, off, until) => { const w = BANNER(key, name, side === "allies" ? "us" : "gb", at, t, { side: off, until }); tl.getTweensOf(w).filter((x) => Math.abs(x.startTime() - t) < 0.01).forEach((x) => x.kill()); gsap.set(w, { y: 0 }); LAND(w, t, until); gsap.set(w.firstElementChild, { scale: BSC, transformOrigin: "50% 100%" }); return w; };
+const BAR = (col) => `<div style="height:16px;margin:8px 2px 6px;background:rgba(28,20,14,.2)"><i class="bar" style="display:block;height:100%;background:${col};transform-origin:0 50%"></i></div>`;   // the strength of a unit; BARTO shortens it on the word
+const BARTO = (el, f, t, d = 0.9) => tl.to(el.querySelector(".bar"), { scaleX: f, duration: d, ease: "power1.inOut" }, t);
+const BLUE_C = "#1e3f94", RED_C = "#d4472f";   // units.json
+const SMOKE = (mpu, s) => BW.gl({ mpu, volley: BW.smoke("musket.day", { K: 1 / s, wind: [38, -18], gone: END - 0.45 }) });
+["pins", "overlay"].forEach((id) => gsap.set(document.getElementById(id), { filter: "brightness(1) saturate(1)" }));   // so that the kit's NIGHT_DIM fades from full light, not from black
+const DAY = "17 SEPTEMBER 1862";

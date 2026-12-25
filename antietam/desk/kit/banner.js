@@ -149,7 +149,7 @@ const BN = (() => {
   return { build, reveal, sway, fit, flagFor, MYST, inject, CW, CH };
 })();
 window.DeskBanner={ build(o){
-  const flag={us:"assets/us_flag_13star.png",gb:"assets/gb_flag_1606.png"}[o.pennant||(o.side==="b"?"us":"gb")];
+  const flag={us:"assets/us34_flag.png",gb:"assets/csa1_13_flag.png",cs:"assets/csa1_13_flag.png"}[o.pennant||(o.side==="b"?"us":"cs")];   // Antietam 1862: 34-star US, Confederate First National (both opened and counted)
   const w=BN.build(o.src||"data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==",flag,o.name,"up",o.side==="b"), card=w.firstElementChild, [pen,ph]=card.querySelectorAll("img");
   if(o.src){ ph.style.filter="grayscale(1) sepia(.7) contrast(1.15) brightness(1.08)"; if(o.focus) ph.style.objectPosition=o.focus; }      // yt_block.js BANNER's portrait setting, as V7
   else { ph.remove(); card.querySelector(".bn-ph").style.background=o.side==="b"?"linear-gradient(180deg,#0f3cb4,#0b3098)":"linear-gradient(180deg,#c8402f,#a82a20)"; }

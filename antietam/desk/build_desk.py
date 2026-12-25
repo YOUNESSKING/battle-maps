@@ -34,7 +34,7 @@ def link(s, d):
     except OSError: shutil.copy(s, d)
 for f in ("cinzel-latin-600-normal.woff2", "cinzel-latin-700-normal.woff2", "eb-garamond-latin-600-normal.ttf", "eb-garamond-latin-500-italic.woff2"): link(f"{KM}/kit/fonts/{f}", f"{out}/assets/fonts/{f}")
 link(f"{KM}/vendor/gsap.min.js", f"{out}/assets/gsap.min.js"); link(f"{KM}/assets/grain.png", f"{out}/assets/grain.png")
-for f in ("gb_flag_1606.png", "us_flag_13star.png"): link(f"{R}/marion/assets/media/{f}", f"{out}/assets/{f}")   # banner pennants (looked at: 1606 Union flag, 13 stars); never the copy of a cloned film
+for f in ("us34_flag.png", "csa1_13_flag.png"): link(f"{R}/antietam/assets/media/{f}", f"{out}/assets/{f}")   # banner pennants (looked at: 34-star US flag, Confederate First National); never the copy of a cloned film
 for f in glob.glob(f"{sh}/*"): link(f, f"{out}/assets/{os.path.basename(f)}")
 ALIAS = {}      # short picture name used in the scenes -> file name in assets/media/archive
 names = set(re.findall(r"""["'`]([\w\-./]+\.(?:jpe?g|png|webp))["'`]""", re.sub(r"/\*.*?\*/|(?m:^\s*//.*$)", "", js, flags=re.S))) | set(ALIAS)
@@ -44,7 +44,7 @@ for f in sorted(names):
     if not s: sys.exit(f"image {f} not found in desk/assets, assets/media/archive, assets/media, assets")
     os.makedirs(os.path.dirname(f"{out}/assets/{f}"), exist_ok=True); link(s, f"{out}/assets/{f}")
 pj = []; vf = f"{K}/plate_views.json"; VW = json.load(open(vf)).get(a.scene, []) if os.path.exists(vf) else []
-KEYBOX = {"carolinas": [120, 2516, 1566, 3166], "kmwide": [120, 2516, 2048, 3167], "east": [3860, 2720, 5639, 3099]}.get(a.sheet)          # sheet px of the printed key plate (sheet.jpg against sheet_nokey.jpg)
+KEYBOX = {"carolinas": [120, 2516, 1566, 3166], "kmwide": [120, 2516, 2048, 3167], "east": [3860, 2720, 5639, 3099], "home": [1144, 2346, 1938, 2732], "valley": [4320, 2470, 5226, 2779]}.get(a.sheet)          # sheet px of the printed key plate (sheet.jpg against sheet_nokey.jpg)
 for k, v in (PLATES or {}).items():
     c = json.load(open(f"{PD}/{k}.corners.json")); fn = "plate_" + k.replace("/", "_") + ".jpg"; link(f"{PD}/{k}.jpg", f"{out}/assets/{fn}")
     pj.append(dict(key=v.get('print') != 'nokey', name=k.split("/")[1], cls=v["cls"], img=fn, w=c["width"], h=c["height"], q=c["width"] / int(v["res"].split("x")[0]), M=[x for r in c["flat_mapping"]["through_print_corners_flat"]["matrix_print_unit_square_to_pixels"] for x in r], grid=c["print_grid"]["points"]))

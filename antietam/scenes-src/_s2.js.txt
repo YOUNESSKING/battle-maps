@@ -1,0 +1,59 @@
+// S2 (h-2, h-3, h-4), map north (1.84 m / map px). Voice times = word_times.json minus 140.27.
+// FACT_NOTES B: Hooker (about 8,000) comes south along the pike at daybreak; Jackson's men in the corn; Hood's men counter-attack from behind the church about 7; Mansfield's corps arrives about 7:30;
+// about 9 Sedgwick's division crosses the pike into the West Woods, McLaws and Walker strike it from the south: about 2,200 down in about 20 minutes. 1st Texas (Hood) 186 of 226; 12th Massachusetts (Ricketts) 224 of 334.
+LIVING({ clouds: 0.08, light: "morning", lightK: 0.5 });
+const KEYS = [[0, 1450, 850, 1.2], [5.6, 1440, 955, 1.24, "sine.inOut"], [7.7, 1440, 940, 1.26, "sine.inOut"], [9.4, 1440, 850, 1.45, "sine.inOut"], [14.0, 1440, 860, 1.5, "sine.inOut"], [18.4, 1450, 860, 1.5, "sine.inOut"], [20.6, 1640, 850, 1.5, "sine.inOut"], [38.4, 1600, 845, 1.62, "sine.inOut"],
+  [41.0, 1470, 850, 2.1, "sine.inOut"], [47.4, 1470, 848, 2.15, "sine.inOut"], [49.0, 1540, 838, 2.15, "sine.inOut"], [54.0, 1530, 850, 1.9, "sine.inOut"], [57.2, 1520, 870, 1.8, "sine.inOut"], [59.9, 1370, 1080, 1.42, "sine.inOut"], [68.6, 1340, 1110, 1.5, "sine.inOut"], [72.2, 1330, 1130, 2.0, "sine.inOut"], [END, 1325, 1130, 2.25, "sine.inOut"]]; CAM_KEYS = KEYS;
+BW.dateNow(DAY);
+const BL = { b1: [1185, 610], b2: [1275, 625], b3: [1365, 615], b4: [1455, 625], b5: [1545, 615], m1: [1560, 330], m2: [1650, 340], m3: [1740, 330], s1: [2420, 930], s2: [2510, 930], s3: [2600, 930], cp: [2510, 985] };
+const RD = { r1: [1200, 905], r2: [1350, 905], r3: [1440, 915], r4: [1530, 905], r5: [1620, 930], h1: [1240, 1225], h2: [1230, 1300], w1: [1080, 1500], w2: [1170, 1520], w3: [1260, 1510] };
+Object.entries(BL).forEach(([k, p]) => PUT(k, "allies", p)); Object.entries(RD).forEach(([k, p]) => PUT(k, "british", p)); gsap.set(BLK("cp"), { scale: TRK.cp.b * 0.72 });
+LIGHT("day", 9.5, 9, 0.4);
+// down the pike
+GOS({ b1: [1235, 750], b2: [1330, 748], b3: [1415, 745], b4: [1500, 750], b5: [1585, 762] }, 0.02, 6.7, "none", 0.03);
+BANR("hooker", "Hooker", "allies", "b1", 1.54, [-215, 215], 9.9); NAME("HAGERSTOWN PIKE", [1408, 1120], 3.84, 7.6, { size: 28, rot: 73, dx: 0, dy: -18 });
+{ const c = pinS(GG.pin(`<svg width="84" height="66" viewBox="0 0 64 50" style="overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))"><path d="M5 22 L32 5 L59 22 Z" fill="#8d8272" stroke="#2b2116" stroke-width="2"/><rect x="9" y="22" width="46" height="25" fill="#f7f2e6" stroke="#2b2116" stroke-width="2"/><path d="M17 29h6v8h-6z M41 29h6v8h-6z M28 31h8v16h-8z" fill="#4a4033"/></svg>`, 1425, 1290, {})); LAND(c, 5.74, 8.6); }   // the small white church, no steeple
+focus([1425, 1300], 60, 5.74, 7.8);
+FIRE(["r2", "r3", "r4"], ["b2", "b3", "b4"], 7.05); FIRE(["b2", "b4"], ["r2", "r4"], 7.42);
+NAME("THE CORNFIELD", [1440, 838], 9.4, 13.0, { size: 46 });
+FIRE(["b1", "b3", "b5"], ["r1", "r3", "r5"], 10.0);
+BANR("jackson", "Jackson", "british", "r1", 11.16, [-230, 120], 18.4);
+FIRE(["r1", "r3", "r5"], ["b1", "b3", "b5"], 12.2); FIRE(["b2", "b4"], ["r2", "r4"], 12.55);
+// four hours, back and forth
+PAPERS("right:96px;top:130px", 18.5, [["ABOUT 4 HOURS", 13.72, 54]]);
+GOS({ b1: [1262, 845], b2: [1355, 850], b3: [1440, 850], b4: [1525, 850], b5: [1605, 862] }, 13.0, 14.35); GOS({ r1: [1215, 1000], r3: [1430, 1010], r4: [1515, 1005], r5: [1600, 1020] }, 13.05, 14.3); LEAVE("r2", 13.05, 5, 40, 1.0);
+FIRE(["b2", "b3", "b4"], ["r3", "r4"], 14.5);
+GOS({ h1: [1360, 868], h2: [1275, 872], r3: [1445, 872], r4: [1530, 872], r5: [1612, 890] }, 14.95, 16.35); GOS({ b1: [1235, 735], b2: [1330, 730], b4: [1500, 730], b5: [1585, 745] }, 15.15, 16.45); LEAVE("b3", 15.25, 0, -45, 1.0);
+GOS({ b1: [1250, 800], b2: [1350, 805], b4: [1505, 805], b5: [1590, 805] }, 16.7, 17.6); GOS({ h1: [1375, 948], h2: [1285, 955], r3: [1460, 950], r4: [1545, 950], r5: [1620, 960] }, 16.7, 17.6);
+FIRE(["b1", "b2", "b4", "b5"], ["h2", "h1", "r4", "r5"], 17.85); FIRE(["h1", "r3", "r5"], ["b2", "b4", "b5"], 18.25);
+// Mansfield's men come up through the smoke; the lines thin
+GOS({ m1: [1440, 745], m2: [1425, 670], m3: [1700, 740] }, 18.8, 26.5, "sine.inOut", 0.2); ["b4", "h1", "r3"].forEach((id, i) => THIN(id, 19.2 + 0.4 * i, 0.74));
+FIRE(["h1", "r3", "r4"], ["b2", "b4"], 22.05); FIRE(["b2", "b5"], ["h1", "r5"], 22.45); LEAVE("r5", 23.1, 6, 40, 1.1); THIN("b5", 23.4, 0.74); THIN("b2", 24.6, 0.86);
+FIRE(["m1", "b4", "m3"], ["r3", "r4"], 27.95); FIRE(["h2", "r3", "r4"], ["b2", "m1", "b4"], 28.3); LEAVE("b1", 27.0, -10, -40, 1.1); LEAVE("r4", 29.4, 0, 40, 1.1);
+TAG("b2", "WISCONSIN", -186, 0, 28.84, 38.9, 36); PULSE("b2", 28.84);
+FIRE(["b2", "m1"], ["h1", "r3"], 31.0); FIRE(["h2", "h1", "r3"], ["b2", "m1"], 31.4);
+FIRE(["h2", "h1"], ["b2"], 34.95); FIRE(["m1", "b5"], ["r3"], 35.35); THIN("b2", 36.4, 0.74, 0.8); THIN("b2", 37.1, 0.6, 0.7); THIN("b2", 38.16, 0.46, 0.6); THIN("m1", 37.5, 0.8); LEAVE("b4", 36.8, 0, -40, 1.1);
+FIRE(["h1", "r3"], ["m1", "b2"], 38.6);
+// the First Texas
+GO("h1", 38.9, 39.7, [1400, 985]); THIN("h1", 39.0, 1, 1); GO("h1", 40.2, 41.5, [1408, 868]); GO("m1", 39.0, 41.0, [1440, 745]); GO("h2", 39.4, 41.2, [1285, 950]); GO("r3", 39.4, 41.2, [1550, 940]); GO("b2", 39.2, 41, [1345, 750]);
+const TX = TAG("h1", `1ST TEXAS${BAR(RED_C)}<div class="x"></div>`, 0, 112, 39.64, 48.3, 40);
+{ const x = TX.querySelector(".x"); x.innerHTML = `<div class="a">226 MEN</div><div class="b" style="color:${OX};font-size:36px;padding:0 10px">186 FELL &middot; 82 %</div>`; const a = x.querySelector(".a"), b = x.querySelector(".b"); LAND(a, 41.85); gsap.set(b, { height: 0, opacity: 0, overflow: "hidden" }); tl.to(b, { height: 46, opacity: 1, duration: 0.09 }, 44.63); }
+FIRE(["h1"], ["m1"], 43.45, { n: 7 }); FIRE(["m1", "b2"], ["h1"], 43.8, { n: 6 }); BARTO(TX, 0.177, 44.7, 1.6); THIN("h1", 44.8, 0.72, 0.85); THIN("h1", 45.6, 0.46, 0.7);
+FIRE(["m1"], ["h1"], 47.0);
+// the Twelfth Massachusetts, at the east side of the corn
+const MA = TAG("b5", `12TH MASSACHUSETTS${BAR(BLUE_C)}<div class="b" style="color:${OX}">LOST 2 OF EVERY 3</div>`, 110, -116, 48.06, 53.6, 40); { const b = MA.querySelector(".b"); gsap.set(b, { height: 0, opacity: 0, overflow: "hidden" }); tl.to(b, { height: 46, opacity: 1, duration: 0.09 }, 49.84); }
+THIN("b5", 46.8, 1, 1); GO("r3", 45.8, 47.6, [1545, 922]); FIRE(["r3"], ["b5"], 47.4, { n: 6 }); BARTO(MA, 0.33, 49.9, 1.2); THIN("b5", 50.1, 0.7, 0.8); THIN("b5", 51.0, 0.5, 0.7);
+FIRE(["b5", "m3"], ["r3"], 51.5); FIRE(["r3"], ["b5"], 51.85);
+PAPERS("right:96px;top:640px", 58.0, [["ABOUT 8,000", 54.44, 74], ["FALLEN", 55.73, 54, OX]]);
+LEAVE("h1", 52.6, 0, 60, 1.2); GO("h2", 53, 55.5, [1240, 1060]); GO("r3", 53, 56, [1500, 1075]); LEAVE("b5", 53.8, 0, -50, 1.2); GO("r1", 50, 56, [1130, 1090]); GO("m1", 53, 56, [1450, 860]); GO("m3", 53, 56, [1610, 900]);
+// the West Woods
+GOS({ s1: [1690, 990], s2: [1770, 985], s3: [1850, 980], cp: [1770, 1035] }, 52.6, 58.4, "none", 0); LEAVE("r3", 58.2, 10, 60, 1.0); LEAVE("h2", 58.6, -20, 60, 1.0); LEAVE("r1", 58.8, -40, 40, 1.0);
+GOS({ s1: [1175, 1115], s2: [1265, 1115], s3: [1355, 1110], cp: [1262, 1165] }, 58.4, 62.2, "sine.out", 0); GOS({ w1: [1165, 1235], w2: [1255, 1250], w3: [1345, 1245] }, 60.0, 62.95, "power1.in", 0.05);
+NAME("WEST WOODS", [1190, 1010], 61.29, 66.0, { size: 46 });
+FIRE(["w1", "w2", "w3"], ["s1", "s2", "s3"], 63.6); FIRE(["w1", "w3"], ["s1", "s3"], 64.05); FIRE(["s2"], ["w2"], 64.0);
+PAPERS("right:96px;top:300px", 69.0, [["ABOUT 20 MINUTES", 64.53, 52], ["ABOUT 2,200 DOWN", 66.08, 52, OX]]);
+["s1", "s2", "s3"].forEach((id, i) => { THIN(id, 65.2 + 0.3 * i, 0.74, 0.8); THIN(id, 66.5 + 0.25 * i, 0.55, 0.7); });
+FIRE(["w1", "w2", "w3"], ["s1", "s2", "s3"], 68.0); LEAVE("s1", 68.6, 0, -90, 1.6); LEAVE("s3", 68.8, 20, -90, 1.6); LEAVE("s2", 69.0, 0, -100, 1.6);
+// the young captain
+tl.to(BLK("cp"), { scale: TRK.cp.b * 1.1, duration: 0.2, yoyo: true, repeat: 1 }, 70.01); tl.to(BLK("cp"), { scale: TRK.cp.b * 1.0, duration: 0.2, yoyo: true, repeat: 1 }, 74.33); focus([1262, 1165], 40, 74.2, END); focus([1262, 1165], 40, 70.01, 73.5); GOS({ w1: [1140, 1262], w2: [1255, 1292], w3: [1375, 1272] }, 69.4, 72.2);
+SMOKE(1.84, 1.6); SHOOTCAM(KEYS);

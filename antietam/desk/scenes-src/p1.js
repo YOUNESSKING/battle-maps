@@ -1,0 +1,34 @@
+/* p1 = chapter 5 opens, p-1, on the valley sheet. Gardner's plates WITHOUT bodies: the church, the bridge, the lone grave. For the sunken road we hold no such plate: the road is ringed on the map instead.
+   On "the dead" no picture is shown here (the two wide plates are kept for the next scene). "Dunker" is not spoken, so it stands only in the picture's own caption. */
+/* shared local helpers (the same block in the eight scenes v9_home .. p1) */
+const P=(k,s,n)=>D.P(k,s,n), W=P, F1=1/30;
+/* NAMES (owner 25 Dec): nothing is printed from frame 0; a name comes on its spoken word and leaves again */
+const bare=(...ks)=>{ for(const k of ks){ const p=D.place(k); p.op.v0=0; p.nm.v0=0; } }, name=(k,t,h)=>D.place(k,{t,hide:h});
+const VALLEY=["sharpsburg","keedysville","boonsboro","shepherdstown","smoketown","botelers_ford","pry_house","roulette_farm","mumma_farm","poffenberger_farm","miller_farm","piper_farm","dunker_church","burnside_bridge"], HOME7=["sharpsburg","harpers_ferry","frederick","hagerstown","washington","baltimore","harrisburg"];
+const CAP=(d)=>{ const c=d.el.querySelector(".cap"); c.style.fontSize="46px"; c.style.lineHeight="1.1"; return d; };   // the source line, readable on a phone
+const S=(i,o)=>Object.assign({right:110,top:150+i*112,size:52,rot:i%2?.4:-.5},o||{});                                  // the slip column on the right
+/* banners carry NO pennant: the kit's two pennant files are the 1606 and the 13-star flags, wrong for 1862 */
+const bn=(p,side,nm,img,t,until,o)=>D.banner(p,Object.assign({side,name:nm,portrait:img,pennant:(/McClellan|Lee|Jackson|Hooker|Burnside|Hill|Lincoln/.test(nm)?undefined:null),t,until,k:1.15},o||{}));
+/* a small plain mark (wagon, grave): cream unless a colour is given; never a unit box */
+const mark=(p,t,o)=>{ o=o||{}; const u=D.unit("blue",p,{hidden:true,k:o.k||.34,type:"plain",noglow:true}); u.b.style.background=o.colour||"#f3e9d2"; u.b.style.borderColor=o.edge||"#2a1c0d"; u.op.to(t-4*F1,4*F1,1); if(o.until!=null) D.hide(u,o.until); return u; };
+const fromDark=()=>{ D.darkT.v0=.86; D.darkT.to(0,.8,0,"sine.inOut"); };
+const KEY=(t0,t1)=>D.key(t0,t1,[["blue","UNION"],["red","CONFEDERATE"]]);
+const chapter=(t,kicker,title)=>D.chapter(t+.55,{kicker,kickerT:t,title,darkFrom:t-.7});       // after the last spoken word: the title is not narrated
+D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:1440,y:760,s:.5,tilt:19,rot:-1}, breathe:false}); bare(...VALLEY); fromDark();
+const k="p-1", G="Alexander Gardner · Library of Congress", tGa=P(k,"Alexander"), tGi=P(k,"James"), tSe=P(k,"set up"), tBr=P(k,"Mathew"), tNY=P(k,"New York"), tPh=P(k,"They photographed"), tCh=P(k,"church"), tBg=P(k,"bridge"), tSu=P(k,"sunken"), tAnd=P(k,"And before"), tDe=P(k,"dead"), tOn=P(k,"One plate"), tGr=P(k,"grave"), tBo=P(k,"board"), tNa=P(k,"The name"), tJo=P(k,"John"), t28=P(k,"Twenty-eighth");
+D.date(0,"19 SEPTEMBER 1862");
+D.cam(0,4.4,{x:1420,y:740,s:.72,tilt:15,rot:-.6},"sine.inOut"); D.drift(4.4,8,{push:.07});
+D.slip(tGa,tBr-.3,"ALEXANDER GARDNER",S(0,{size:56})); D.slip(tGi,tBr-.3,"JAMES GIBSON",S(1,{top:270,size:56}));
+const wg=mark([1467,857],0,{k:.62,until:tPh-.1}); D.move(wg,[[1330,900],[1238,880],[1236,770]],.3,tSe-.2,"sine.inOut"); D.land("the-camera-is-set-up",tSe,"the wagon mark stands on the field"); D.ring([1236,770],P(k,"camera"),{w:120,h:90,until:tPh-.1,id:"ring-camera"});
+D.slip(tBr,tPh-.3,"MATHEW BRADY",S(0,{size:60})); D.slip(tNY,tPh-.3,"NEW YORK PHOTOGRAPHER",S(1,{top:275,size:46}));
+D.cam(tPh-.2,3.0,{x:1298,y:830,s:.95,tilt:11,rot:0},"sine.inOut"); D.drift(tPh+2.8,4,{push:.04});
+D.picture(tCh,tAnd-.2,{img:"loc_2018671471_antietam-maryland-dunker-church-on-battlefie.jpg",cap:"DUNKER CHURCH, SEPTEMBER 1862",credit:G,w:560,h:420,left:70,top:190,rot:-1.4,kenburns:{from:[2.1,-6,5],to:[2.2,-6,5]}});
+D.picture(tBg,tAnd-.2,{img:"loc_2018666238_antietam-md-burnside-s-bridge.jpg",cap:"BURNSIDE BRIDGE, SEPTEMBER 1862",credit:G,w:560,h:420,right:70,top:190,rot:1.2,kenburns:{from:[1.22,0,-2],to:[1.30,0,-3]}});
+D.ring([1305,775],tSu,{w:210,h:170,until:tAnd-.1,id:"ring-sunken-road"}); D.tag([1305,775],"THE SUNKEN ROAD",{t:tSu,dx:-235,dy:120,size:36,rot:-.6,until:tAnd-.2});
+D.cam(tAnd-.2,4.8,{x:1290,y:720,s:.8,tilt:13,rot:-.3},"sine.inOut"); D.lampT.to(tAnd,1.6,.55,"sine.inOut"); D.lampT.to(tOn-.2,1.0,1,"sine.inOut");
+D.slip(P(k,"burial details"),tOn-.3,"BEFORE THE BURIAL DETAILS",S(0,{size:46})); D.slip(tDe,tOn-.3,"THE DEAD",{right:110,top:275,size:72});
+D.picture(tOn,D.DUR-.1,{img:"loc_2018671468_antietam-maryland-a-lone-grave.jpg",cap:"A LONE GRAVE, SEPTEMBER 1862",credit:G,w:810,h:620,left:90,top:170,rot:-1,kenburns:{from:[1.2,0,3],to:[1.9,0,-9]}});
+D.slip(tGr,tNa-.2,"A SINGLE FRESH GRAVE",S(0,{size:50})); D.slip(tBo,tNa-.2,"A BOARD AT ITS HEAD",S(1,{size:50}));
+D.slip(tNa,D.DUR-.1,"THE NAME ON THE BOARD",S(0,{size:44})); D.slip(tJo,D.DUR-.1,"PVT. JOHN MARSHALL",S(1,{size:56,ox:true})); D.slip(t28,D.DUR-.1,"28TH PENNSYLVANIA",S(2,{top:385,size:52,sub:"aged 50"}));
+/* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in */
+window.addEventListener("load",()=>D._frame(D.tl.time())); document.fonts.ready.then(()=>D._frame(D.tl.time()));
