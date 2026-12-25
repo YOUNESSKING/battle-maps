@@ -4,7 +4,7 @@
 Then add a crop box per name to make_heads_patton.py BOXES (look at the _src first), run it, and cutout_heads_patton.py only if the background is white.
 Licences were checked on the Commons API on 2026-10-31 (see ../assets/media/CREDITS.md)."""
 import hashlib, os, time, urllib.parse, urllib.request
-UA = "battle-maps-research/1.0 (contact: younessfakiri123@gmail.com)"
+UA = "Mozilla/5.0 (compatible; research-fetch/1.0)"
 M = "/home/user/battle-maps/patton/assets/media/"
 FILES = {
     "eddy": "Manton S. Eddy.jpg",

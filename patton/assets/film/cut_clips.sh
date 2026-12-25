@@ -4,7 +4,7 @@
 # Clips: 1920x1080 (4:3 sources cropped to fill 16:9, no black bars), 30 fps, libx264 crf20, no audio. See MANIFEST.md.
 set -e
 cd "$(dirname "$0")"; mkdir -p src clips
-UA="battle-maps-research/1.0 (contact: younessfakiri123@gmail.com)"
+UA="Mozilla/5.0 (compatible; research-fetch/1.0)"
 dl() { id="$1"; [ -s "src/$id.mp4" ] && return
   for i in 1 2 3; do curl -sS -L -A "$UA" -o "src/$id.mp4" "https://archive.org/download/$id/$id.mp4" && [ -s "src/$id.mp4" ] && break; sleep 5; done; }
 for id in ADC-1672b 111-adc-2041 111-adc-3114 ARC-39153 111-adc-9718; do dl $id; done
