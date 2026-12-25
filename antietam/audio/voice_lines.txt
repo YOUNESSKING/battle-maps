@@ -1,0 +1,342 @@
+# THE DIRECTION SHEET: exaggeration|cfg|stop after (s)|text. Rules: tts/DOCUMENTARY_VOICE.md
+# Made by `narrate_doc.py plan`; the director's pass edits the numbers, never the words.
+@P COLD OPEN || DESK: k-1 | home | THE OPENING BLOCK (V9): the title from space, 1862 on "eighteen sixty-two", MARYLAND on "in Maryland", THE UNITED STATES on "the United States"; the dive through our cloud to the home map; one camera swing; the kit's desk shot, the pin lands and the raised name ANTIETAM comes on "Antietam"; date card 17 SEPTEMBER
+0.40|0.30|0.80|In September of eighteen sixty-two, in Maryland, the United States was in danger of being broken in two.
+0.40|0.30|0.80|In London, Britain's leaders were weighing a peace built on separation.
+0.40|0.30|0.80|In Washington, a president had put a proclamation of freedom aside, waiting for a victory.
+0.50|0.30|1.70|Both would turn on a single day, beside a creek near the town of Sharpsburg: Antietam.
+@P COLD OPEN || MAP: k-2 | field | dive 2 into the battlefield, blue boxes east of the creek and red boxes on the ridge on screen in the first second; date slip 17 SEPTEMBER 1862 on "the seventeenth of September"; side key UNION / CONFEDERATE; musket smoke along the line; counter runs to 23,000 on "twenty-three thousand men"
+0.40|0.30|0.80|On the seventeenth of September, two American armies fought here from dawn until dark.
+0.40|0.30|0.80|By nightfall, about twenty-three thousand men had fallen.
+0.40|0.30|0.80|It is still the bloodiest single day of battle in American history.
+@P COLD OPEN || MAP: k-3 | field | dusk light, the boxes still; ledger card FALLEN = KILLED + WOUNDED + MISSING OR CAPTURED on "killed, wounded, missing or captured"; on "counted as killed" the row KILLED 3,650; on "Three of every four" the row WOUNDED 3 IN 4 pulses
+0.40|0.30|0.80|Most people hear that number and think of twenty-three thousand graves.
+0.50|0.28|1.20|That is not what it means.
+0.50|0.28|1.20|Fallen means killed, wounded, missing or captured.
+0.40|0.30|0.80|About three thousand six hundred and fifty were counted as killed.
+0.50|0.30|1.70|Three of every four were listed as wounded, not killed.
+@P COLD OPEN || DESK: k-4 | valley | camera travels over the sheet from the creek to the town; slip 17,000 WOUNDED on "seventeen thousand"; slip SHARPSBURG, ABOUT 1,300 PEOPLE on "thirteen hundred"
+0.40|0.30|0.80|So this is not only the story of a battle.
+0.40|0.30|0.80|It is the story of what happened to them.
+0.40|0.30|0.80|More than seventeen thousand wounded men, around a farm town of about thirteen hundred people.
+0.50|0.28|1.20|The dead, and who buried them.
+0.40|0.30|0.80|And the missing, many of whom were never accounted for.
+@P COLD OPEN || DESK: k-5 | valley | a folded printed sheet lies on the desk corner, face down; date slip 1864 on "Two years later"; counter 5,844 GRAVES on the number; the sheet slides under the other papers on "lost sight of it"; chapter card CHAPTER 1 / TWELVE HOURS at the end
+0.40|0.30|0.80|Two years later, a surveyor published a map of this field.
+0.40|0.30|0.80|It marked the soldiers' graves, row after row: five thousand eight hundred and forty-four of them.
+0.40|0.30|0.80|Then historians lost sight of it, for more than a hundred and fifty years.
+0.50|0.28|1.70|Hold on to that sheet of paper.
+@P CHAPTER 1 — TWELVE HOURS || DESK: h-1 | home | date slip SEPTEMBER 1862; red column crosses the Potomac on "across the Potomac"; red banner LEE and blue banner McCLELLAN (Library of Congress portraits) on their names; pin HARPERS FERRY and slip 12,000+ SURRENDER, 15 SEPTEMBER on the words; the red boxes gather at the red ring on "Sharpsburg"
+0.40|0.30|0.80|In early September, Robert E Lee took the Confederate army across the Potomac, into Maryland.
+0.40|0.30|0.80|George McClellan's Union army came after him, with a far larger army.
+0.40|0.30|0.80|Lee split his army to capture the garrison at Harpers Ferry.
+0.40|0.30|0.80|More than twelve thousand Union soldiers surrendered there on the fifteenth.
+0.40|0.30|0.80|Then he gathered his men on the ridge at Sharpsburg.
+0.40|0.30|0.80|Antietam Creek lay in front of him, and the Potomac at his back.
+@P CHAPTER 1 — TWELVE HOURS || MAP: h-2 | north | time slip DAWN; blue boxes (banner HOOKER) come south along the Hagerstown Pike; carved labels THE CORNFIELD and DUNKER CHURCH on their words; red boxes (banner JACKSON) in the corn; volleys both ways, the lines swap ground twice; READ Hooker's report "cut as closely as could have been done with a knife" marked on "as closely as with a knife"; then READ Major Rufus Dawes, 6th Wisconsin, "knocked out of the ranks by dozens"
+0.40|0.30|0.80|At first light, Joseph Hooker's Union corps came down the Hagerstown Pike, toward a small white church.
+0.40|0.30|0.80|Between them lay a farmer's cornfield, and Stonewall Jackson's men.
+0.40|0.30|0.80|For some four hours, the two sides swept back and forth through the corn.
+0.40|0.30|0.80|Hooker wrote that the stalks were cut as closely as with a knife.
+0.40|0.30|0.80|The slain, he said, lay in rows, precisely as they had stood in their ranks.
+0.50|0.28|1.20|A Wisconsin major put it another way.
+0.50|0.28|1.20|Men, I cannot say fell, he wrote.
+0.40|0.30|0.80|They were knocked out of the ranks by dozens.
+@P CHAPTER 1 — TWELVE HOURS || MAP: h-3 | north | close on the corn: a red box tagged 1ST TEXAS, slips 226 MEN then 186 FELL, 82 % on the words; a blue box tagged 12TH MASSACHUSETTS, slip 2 OF EVERY 3; time slip 9:30 AM; result slip ABOUT 8,000 FALLEN
+0.40|0.30|0.80|The First Texas went into that corn with two hundred and twenty-six men.
+0.40|0.30|0.80|One hundred and eighty-six were killed or wounded.
+0.40|0.30|0.80|The Twelfth Massachusetts lost two men of every three.
+0.40|0.30|0.80|By half past nine, about eight thousand men had fallen around the cornfield.
+@P CHAPTER 1 — TWELVE HOURS || MAP: h-4 | north | carved label WEST WOODS; a blue division marches west across the pike into the woods; red boxes strike its left flank from the south, volleys; slips 20 MINUTES and 2,200 FALLEN; one small blue box pulses on "a young captain"
+0.40|0.30|0.80|Then a fresh Union division marched into the West Woods, and was struck in the flank.
+0.40|0.30|0.80|In about twenty minutes, some twenty-two hundred men were down.
+0.40|0.30|0.80|One of them was a young captain from Massachusetts, shot through the neck.
+0.50|0.28|1.70|Remember him.
+@P CHAPTER 1 — TWELVE HOURS || MAP: h-5 | lane | time slip 9:30 AM to 1 PM; carved label THE SUNKEN ROAD; red boxes in the lane, blue boxes come over the rise in waves, volleys; on "finally broke" the red boxes fall back south; result slip MORE THAN 5,000 FALLEN, BOTH SIDES; the label changes to BLOODY LANE on its word
+0.40|0.30|0.80|The fighting moved south, to a farm lane worn down below the fields around it.
+0.40|0.30|0.80|At first, about twenty-two hundred Confederates used it as a trench.
+0.40|0.30|0.80|For more than three hours, Union brigades came over the rise in front of it.
+0.40|0.30|0.80|When the line finally broke, more than five thousand men, from both sides, had fallen there.
+0.50|0.30|1.70|From that day, the sunken road had a new name: Bloody Lane.
+@P CHAPTER 1 — TWELVE HOURS || MAP: h-6 | bridge | carved label THE LOWER BRIDGE; a few red boxes on the west bluff, blue boxes (banner BURNSIDE) held on the east bank; slip ABOUT 3 HOURS; time slip 1 PM, two blue boxes 51ST NEW YORK and 51ST PENNSYLVANIA cross; then the blue line climbs west toward the town; a small wagon mark comes up behind the blue left on "hot coffee", name slip SGT. WILLIAM McKINLEY, 23RD OHIO
+0.40|0.30|0.80|In the afternoon, the battle reached a stone bridge at the south end of the field.
+0.40|0.30|0.80|A few hundred Georgians, on the bluff above it, held that bridge for about three hours.
+0.40|0.30|0.80|Around one o'clock, two regiments, from New York and Pennsylvania, charged across.
+0.40|0.30|0.80|Ambrose Burnside's corps climbed toward Sharpsburg, and Lee's line began to bend.
+0.40|0.30|0.80|Behind them, a nineteen-year-old commissary sergeant from Ohio drove hot coffee and food up to his regiment, under fire.
+0.50|0.28|1.20|His name was William McKinley.
+0.40|0.30|0.80|He would be President of the United States.
+@P CHAPTER 1 — TWELVE HOURS || MAP: h-7 | field | red boxes (banner A. P. HILL) arrive from the south-west, slip 17 MILES FROM HARPERS FERRY; they hit the blue left flank, blue falls back to the creek; time slip DUSK, the smoke thins; slip 12 HOURS
+0.40|0.30|0.35|Then, late in the afternoon, Ambrose Powell Hill's division arrived,
+0.40|0.30|0.80|after a march of some seventeen miles from Harpers Ferry.
+0.40|0.30|0.80|It struck the Union flank, and drove Burnside's men back toward the creek.
+0.50|0.28|1.20|At dusk, the firing died away.
+0.40|0.30|0.80|After twelve hours, neither army had broken the other.
+0.40|0.30|0.80|Six generals, three from each side, were dead or dying.
+@P CHAPTER 1 — TWELVE HOURS || MAP: h-8 | field | night falls; result card ANTIETAM, 17 SEPTEMBER 1862 with rows on their words: 22,717 FALLEN (American Battlefield Trust), KILLED 3,654, MISSING 1,771, WOUNDED 17,292; then READ Surgeon William Child, 22 September 1862, "a thousand times worse than the day of the battle"; chapter card CHAPTER 2 / THE LONGEST NIGHT
+0.40|0.30|0.80|A count often used is twenty-two thousand, seven hundred and seventeen.
+0.50|0.28|1.20|Three thousand six hundred and fifty-four killed.
+0.50|0.28|1.20|One thousand seven hundred and seventy-one missing.
+0.40|0.30|0.80|And seventeen thousand two hundred and ninety-two wounded.
+0.40|0.30|0.80|Five days later, an army surgeon wrote home.
+0.50|0.30|1.70|The days after the battle, he said, are a thousand times worse than the day of the battle.
+@P CHAPTER 2 — THE LONGEST NIGHT || DESK: n-1 | valley | (on the desk sheet, no battle look: small boxes and slips only) night mode, lantern points appear around a farm tagged POFFENBERGER FARM; banner CLARA BARTON (photograph) on her name; a wagon mark arrives from the north on "a wagon of supplies"
+0.40|0.30|0.80|That night, thousands of wounded men were still out on the field.
+0.40|0.30|0.80|Clara Barton had reached a farm behind the Union right by about midday, with a wagon of supplies.
+0.40|0.30|0.80|She found the surgeons dressing wounds with corn leaves.
+0.40|0.30|0.80|When darkness came, she brought out the lanterns she had packed, and the surgeons worked on.
+@P CHAPTER 2 — THE LONGEST NIGHT || DESK: n-2 | valley | READ Clara Barton's account as printed in W. E. Barton, The Life of Clara Barton (1922) vol. 1 p. 201, marked on "I have never mended that hole in my sleeve"; slip HER OWN ACCOUNT, WRITTEN LATER
+0.40|0.30|0.80|Earlier, she had knelt to give a wounded man a drink.
+0.40|0.30|0.80|As she later wrote, a bullet passed between them, tore a hole in her sleeve, and killed him.
+0.40|0.30|0.80|I have never mended that hole in my sleeve, she wrote.
+@P CHAPTER 2 — THE LONGEST NIGHT || DESK: n-3 | valley | (on the desk sheet, no battle look: small boxes and slips only) date slip 18 SEPTEMBER 1862, grey morning; both lines still, no fire; small white marks between the lines on "unofficial truces"; blue reserve boxes east of the creek pulse on "fresh troops"
+0.40|0.30|0.80|The next morning, the eighteenth, both armies were still there.
+0.50|0.28|1.20|Neither attacked.
+0.40|0.30|0.80|In places, soldiers arranged unofficial truces to reach the wounded.
+0.40|0.30|0.80|Many who lay between the lines could not be reached at all.
+0.40|0.30|0.80|McClellan had fresh troops, many of whom had barely fired a shot.
+0.50|0.28|1.70|He did not send them in.
+@P CHAPTER 2 — THE LONGEST NIGHT || DESK: n-4 | valley | (on the desk sheet, no battle look: small boxes and slips only) night; the red column leaves Sharpsburg south-west and crosses the Potomac, carved label BOTELER'S FORD on the name; date slip 20 SEPTEMBER, a blue box crosses and is pushed back at SHEPHERDSTOWN; slip 2,000+ CONFEDERATE WOUNDED LEFT BEHIND; chapter card CHAPTER 3 / SEVENTEEN THOUSAND
+0.40|0.30|0.80|That night, Lee's army waded the Potomac at Boteler's Ford, back into Virginia.
+0.40|0.30|0.80|A Union force followed, and on the twentieth was driven back at Shepherdstown.
+0.50|0.28|1.20|The invasion was over.
+0.40|0.30|0.80|Lee left more than two thousand of his wounded behind.
+0.40|0.30|0.80|And the Union army's medical director now had well over ten thousand wounded men on his hands.
+@P CHAPTER 3 — SEVENTEEN THOUSAND || DESK: w-1 | valley | banner JONATHAN LETTERMAN (photograph) on his name; date slip 2 AUGUST 1862 on "Six weeks earlier"; small ambulance marks run from the north field to the farms; READ Letterman 1866 "brought from our right before two o'clock the day following the battle"
+0.50|0.28|1.20|His name was Jonathan Letterman.
+0.40|0.30|0.80|Six weeks earlier, he had ordered something new: an ambulance corps, with trained crews and its own officers.
+0.40|0.30|0.80|At Antietam, it was only partly in place.
+0.40|0.30|0.35|Even so, by his account,
+0.40|0.30|0.80|the wounded on the Union right were off the field by two o'clock the next day.
+@P CHAPTER 3 — SEVENTEEN THOUSAND || DESK: w-2 | valley | hospital marks light one by one: PRY FARM, ROULETTE FARM, KEEDYSVILLE on their names; READ Letterman "between six and seven miles in length"; pin SMOKETOWN with slip 600 BEDS, IN TENTS
+0.40|0.30|0.80|Hospitals had to be made out of whatever stood nearby.
+0.40|0.30|0.80|The line of battle, Letterman wrote, was six to seven miles long, so the hospitals were very numerous.
+0.40|0.30|0.80|Barns, farmhouses, churches and schoolhouses filled, from the Pry farm to the village of Keedysville.
+0.40|0.30|0.80|At Smoketown, he raised a hospital of tents, with about six hundred beds.
+@P CHAPTER 3 — SEVENTEEN THOUSAND || DESK: w-3 | valley | camera travels south-west across the river to SHEPHERDSTOWN; red hospital marks fill the town; READ Mary Bedinger Mitchell, Battles and Leaders vol. 2, "There were six churches, and they were all full" then "The whole town was a hospital"; slip REMEMBERED YEARS LATER
+0.40|0.30|0.80|Across the river, the Confederate wounded poured into Shepherdstown.
+0.40|0.30|0.80|Mary Bedinger Mitchell was a girl there, and remembered it years later.
+0.40|0.30|0.80|The first wagons had come two days before the battle.
+0.40|0.30|0.80|She saw a girl, in despair for a strip of cloth, rip the hem off her white petticoat.
+0.40|0.30|0.80|After Antietam, she wrote, there were six churches, and they were all full.
+0.50|0.28|1.20|The whole town was a hospital.
+@P CHAPTER 3 — SEVENTEEN THOUSAND || DESK: w-4 | home | a blue thread runs east from the red ring over South Mountain to FREDERICK, then on by rail to BALTIMORE and WASHINGTON on their names; slips FREDERICK, ABOUT 8,000 PEOPLE then MORE THAN 8,000 PATIENTS
+0.40|0.30|0.80|The Union wounded who could travel went east by ambulance, over South Mountain, to Frederick.
+0.40|0.30|0.80|From there, the railroad took many on to Baltimore and Washington.
+0.40|0.30|0.80|Frederick was a town of about eight thousand people.
+0.40|0.30|0.80|Over the next four months, its hospitals treated more than eight thousand patients.
+@P CHAPTER 3 — SEVENTEEN THOUSAND || DESK: w-5 | home | banner DR. OLIVER WENDELL HOLMES (photograph); READ "My Hunt After the Captain", Atlantic Monthly, December 1862: the telegram "shot through the neck thought not mortal"; a thread from the north-east edge to Keedysville, slip A DAY TOO LATE; the thread runs on to HARRISBURG; READ "How are you, Boy?" "How are you, Dad?"
+0.40|0.30|1.20|And the young captain, shot through the neck?
+0.40|0.30|0.80|His father was the Boston writer, Doctor Oliver Wendell Holmes.
+0.40|0.30|0.80|A telegram woke him in the dead of night.
+0.40|0.30|0.80|Wounded, shot through the neck, thought not mortal.
+0.50|0.28|1.20|He set out to find his son.
+0.40|0.30|0.80|At Keedysville, he missed him by a day: the captain had left in a milk cart.
+0.40|0.30|0.80|Days later, at Harrisburg, he walked through an arriving train, and there he was.
+0.75|0.30|1.60|How are you, Boy?
+0.75|0.30|1.60|How are you, Dad?
+@P CHAPTER 3 — SEVENTEEN THOUSAND || DESK: w-6 | home | the desk: the open pages in the corner, slow push; then slips 3 OF 4 SURVIVED AN AMPUTATION (THE WHOLE WAR) and 1 IN 7 OF THE WOUNDED DIED (THE WHOLE WAR, PARK SERVICE) on the words; chapter card CHAPTER 4 / THE BURIAL DETAILS
+0.40|0.30|0.80|That is how this channel works: the telegram, the report, the page itself.
+0.40|0.30|0.80|If that is your kind of history, subscribe.
+0.50|0.28|1.20|What waited in those barns was surgery.
+0.40|0.30|0.80|Across the whole war, about three of every four men who lost a limb survived.
+0.40|0.30|0.80|And of all the wounded, the Park Service says, about one in seven died of his wounds.
+0.40|0.30|0.80|And while the surgeons worked, someone had to see to the dead.
+@P CHAPTER 4 — THE BURIAL DETAILS || DESK: b-1 | valley | (on the desk sheet, no battle look: small boxes and slips only) date slip 19 SEPTEMBER 1862, no fire, grey light; small blue boxes move slowly along the lane; a blue box tagged 130TH PENNSYLVANIA; READ Pennsylvania at Antietam (1906) p. 164, marked on "undertaker-chief"; slip ONE OF ITS MEN, 1904
+0.40|0.30|0.80|The Union army held the field, so the Union army buried the dead.
+0.50|0.28|1.20|Its own men first, then the Confederates.
+0.50|0.28|1.20|The work went on for days.
+0.40|0.30|0.80|One Pennsylvania regiment, the Hundred and Thirtieth, was given the Sunken Road.
+0.40|0.30|0.80|One of its men later said the regiment was honored with the appointment of undertaker-chief.
+@P CHAPTER 4 — THE BURIAL DETAILS || DESK: b-2 | valley | READ L. Stetson, 27 September 1862, "I found the burial rude and imperfect, like all soldiers' graves upon the field"; then slip CPL. OSCAR CORNMAN, 1ST MINNESOTA with READ Stillwater Messenger, 30 September 1862, "apart from all the others, in a beautiful grove"; slips A BOARD WITH A NAME and LONG TRENCHES, NO NAMES
+0.40|0.30|0.35|Where a friend was there to do it,
+0.40|0.30|0.80|a man got his own grave, and a board with his name.
+0.40|0.30|0.80|A father came to find the grave of his son, an officer.
+0.40|0.30|0.80|I found the burial rude and imperfect, he wrote, like all soldiers' graves upon the field.
+0.40|0.30|0.80|A Minnesota company buried one of its corporals apart from all the others.
+0.40|0.30|0.80|A newspaper back home said it was in a beautiful grove.
+0.50|0.28|1.20|His name was Oscar Cornman.
+0.40|0.30|0.80|Most of the Confederate dead went into long trenches, without names.
+@P CHAPTER 4 — THE BURIAL DETAILS || DESK: b-3 | valley | READ Dr. A. A. Biggs, letter printed 16 October 1862, "Our neighborhood is one vast graveyard"; pin ROULETTE FARM with slip MORE THAN 700 BURIED (PARK SERVICE); slip HUNDREDS OF HORSES, BURNED
+0.40|0.30|0.80|A Sharpsburg doctor, Augustin Biggs, wrote a letter that a newspaper printed.
+0.40|0.30|0.80|Our neighborhood, he said, is one vast graveyard.
+0.40|0.30|0.80|On one farm alone, the Roulette farm, the Park Service says more than seven hundred soldiers were buried.
+0.40|0.30|0.80|And the horses, hundreds of them, were gathered and burned.
+@P CHAPTER 4 — THE BURIAL DETAILS || DESK: b-4 | valley | (on the desk sheet, no battle look: small boxes and slips only) two slips side by side on the Confederate line: USUAL COUNT 1,546 DEAD and McCLELLAN'S REPORT ABOUT 2,700 BURIED; they do not match, both stay; chapter card CHAPTER 5 / THE DEAD OF ANTIETAM
+0.50|0.28|1.20|And here, the numbers begin to slip.
+0.40|0.30|0.80|The usual count of Confederate dead is one thousand five hundred and forty-six.
+0.40|0.30|0.80|But McClellan reported that his men counted and buried about twenty-seven hundred.
+0.50|0.28|1.20|Those numbers are far apart.
+0.50|0.28|1.70|Keep that in mind.
+0.40|0.30|0.80|And while the burial details were still at work, a wagon arrived, carrying a camera.
+@P CHAPTER 5 — THE DEAD OF ANTIETAM || DESK: p-1 | valley | date slip 19 SEPTEMBER 1862; archive in the projector frame: Gardner's Dunker Church, Burnside Bridge, the Sunken Road (no bodies in these three: OPEN EVERY FILE FIRST, the best-known church and lane plates show bodies, choose other plates); name slips ALEXANDER GARDNER, JAMES GIBSON; on "the dead" ONE small Gardner plate, wide view, no faces; then Gardner's plate of Private John Marshall's grave and headboard, slip PVT. JOHN MARSHALL, 28TH PENNSYLVANIA, AGED 50
+0.40|0.30|0.35|Two days after the battle, Alexander Gardner and his assistant,
+0.40|0.30|0.80|James Gibson, set up their camera on the field.
+0.40|0.30|0.80|They worked for Mathew Brady, the well-known New York photographer.
+0.40|0.30|0.80|They photographed the church, the bridge, and the sunken road.
+0.40|0.30|0.80|And, before the burial details reached them, the dead.
+0.40|0.30|0.80|One plate shows a single fresh grave, with a board at its head.
+0.40|0.30|0.80|The name on the board can still be read: John Marshall, Twenty-eighth Pennsylvania.
+@P CHAPTER 5 — THE DEAD OF ANTIETAM || DESK: p-2 | home | thread from the red ring to the north-east edge, arrow slip NEW YORK; date slip OCTOBER 1862; card THE DEAD OF ANTIETAM, BRADY'S GALLERY, BROADWAY; one more small plate, wide view
+0.40|0.30|0.80|In October, Brady hung the pictures in his gallery on Broadway, under his own name.
+0.50|0.30|1.70|A small placard at the door read: The Dead of Antietam.
+0.40|0.30|0.80|For the first time, Americans could see photographs of their own dead, lying on a battlefield.
+@P CHAPTER 5 — THE DEAD OF ANTIETAM || DESK: p-3 | home | READ The New York Times, 20 October 1862, page 5: "dismiss its recollection with the coffee" then "If he has not brought bodies and laid them in our door-yards and along the streets, he has done something very like it"
+0.40|0.30|0.80|The New York Times went to see them.
+0.40|0.30|0.35|We see the list in the morning paper at breakfast,
+0.40|0.30|0.80|it said, but dismiss its recollection with the coffee.
+0.40|0.30|0.80|Then came the line that is still quoted.
+0.40|0.30|0.80|If he has not brought bodies, and laid them in our door-yards, and along the streets.
+0.50|0.28|1.20|He has done something very like it.
+@P CHAPTER 5 — THE DEAD OF ANTIETAM || DESK: p-4 | home | READ O. W. Holmes, "Doings of the Sunbeam", Atlantic Monthly, July 1863, marked on "we buried them in the recesses of our cabinet"; chapter card CHAPTER 6 / A TOWN OF THIRTEEN HUNDRED
+0.40|0.30|0.80|Doctor Holmes, the captain's father, had walked that field himself.
+0.50|0.28|1.20|He looked through the same pictures.
+0.40|0.30|0.35|Then, he wrote, he buried them in a cabinet,
+0.40|0.30|0.80|as he would have buried the dead they too vividly represented.
+0.50|0.28|1.20|The pictures went to New York.
+0.40|0.30|0.80|The graves, and the army, stayed in Sharpsburg.
+@P CHAPTER 6 — A TOWN OF THIRTEEN HUNDRED || DESK: t-1 | valley | camera settles on the painted town; slip ABOUT 1,300 PEOPLE; blue camp boxes sit all round the town; slip THE ARMY STAYS ABOUT SIX WEEKS
+0.40|0.30|0.80|Sharpsburg was a farm town of about thirteen hundred people.
+0.40|0.30|0.80|During the battle, some families hid in a neighbor's cellar.
+0.40|0.30|0.80|When they came out, many found their houses and barns were hospitals, and their fields were graveyards.
+0.50|0.28|1.20|And the Union army did not leave.
+0.40|0.30|0.80|It camped around the town for about six weeks.
+@P CHAPTER 6 — A TOWN OF THIRTEEN HUNDRED || DESK: t-2 | valley | pin POFFENBERGER FARM; READ Joseph Poffenberger "I lived on army crackers that I found on the battlefield for five days"; then slip ALEX DAVIS, FARMHAND, REMEMBERED LATER
+0.40|0.30|0.80|Joseph Poffenberger came home to an empty house.
+0.50|0.28|1.20|I had nothing left, he said.
+0.40|0.30|0.80|I lived on army crackers, that I found on the battlefield, for five days.
+0.40|0.30|0.80|A farmhand named Alex Davis remembered the smell.
+0.40|0.30|0.80|They had to shut the house up tight at night, he said, to keep it out.
+@P CHAPTER 6 — A TOWN OF THIRTEEN HUNDRED || DESK: t-3 | valley | pin MUMMA FARM, a small burn mark; slips BURNED ON A CONFEDERATE ORDER, 17 SEPTEMBER then CLAIM REFUSED; counter 150+ CLAIMS
+0.40|0.30|0.80|The Mumma family's house was burned on the morning of the battle, on a Confederate general's order.
+0.50|0.28|1.20|They asked the government to pay.
+0.50|0.28|1.20|The government refused.
+0.40|0.30|0.80|It paid only for what the Union army had taken, not for what battle, or the enemy, destroyed.
+0.40|0.30|0.80|More than a hundred and fifty people filed claims.
+0.50|0.28|1.20|Some waited decades.
+0.50|0.28|1.20|Some were never paid at all.
+@P CHAPTER 6 — A TOWN OF THIRTEEN HUNDRED || DESK: t-4 | valley | slip THE DOCTOR'S LEDGER: 7 PATIENTS A DAY, THEN 16; pin ROULETTE FARM; slip CARRIE MAY ROULETTE, DIED 21 OCTOBER 1862
+0.50|0.28|1.20|Sickness followed the armies.
+0.40|0.30|0.80|A town doctor's ledger shows his patients more than doubling by late October.
+0.40|0.30|0.80|On the Roulette farm, the youngest child, Carrie May, not yet two, died of typhoid that month.
+0.40|0.30|0.80|How many of the townspeople that sickness killed, no record we have found can say.
+@P CHAPTER 6 — A TOWN OF THIRTEEN HUNDRED || DESK: t-5 | valley | date slip 1906; a letter slip travels to the town; READ Samuel Mumma Jr. "As to your burning our house, we know that in doing so, you were carrying out orders"; chapter card CHAPTER 7 / FIVE DAYS LATER
+0.40|0.30|0.80|Forty-four years later, a letter reached the Sharpsburg post office.
+0.40|0.30|0.80|It came from one of the Confederate soldiers who had burned the Mumma house.
+0.40|0.30|0.80|The postmaster was Samuel Mumma, a son of that family.
+0.50|0.28|1.20|He wrote back.
+0.40|0.30|0.80|As to your burning our house, we know that in doing so, you were carrying out orders.
+0.40|0.30|0.80|The town went on paying for that day for decades.
+0.50|0.28|1.70|So what had the day bought?
+@P CHAPTER 7 — FIVE DAYS LATER || DESK: e-1 | home | camera travels to WASHINGTON; banner ABRAHAM LINCOLN (photograph); date slip SUMMER 1862; READ Carpenter, Six Months at the White House: "the last measure of an exhausted government, a cry for help"; slip AS LINCOLN LATER RECALLED
+0.50|0.28|1.20|This war was about slavery.
+0.40|0.30|0.80|That summer, Lincoln had read his cabinet a proclamation, freeing the slaves of the rebel states.
+0.50|0.28|1.20|His Secretary of State warned him.
+0.40|0.30|0.35|After so many defeats,
+0.40|0.30|0.80|it would look like the last measure of an exhausted government: a cry for help.
+0.50|0.28|1.20|Wait for a victory.
+0.40|0.30|0.80|Lincoln later recalled that he put the draft aside.
+@P CHAPTER 7 — FIVE DAYS LATER || DESK: e-2 | home | date slip 22 SEPTEMBER 1862; READ the preliminary Emancipation Proclamation, marked on "shall be then, thenceforward, and forever free"; slip FROM 1 JANUARY 1863
+0.40|0.30|0.80|Antietam was not the crushing victory he wanted.
+0.50|0.28|1.20|Lee's army had escaped.
+0.40|0.30|0.80|But the invasion had been turned back, and that was enough.
+0.40|0.30|0.80|On the twenty-second of September, five days after the battle, Lincoln issued his warning.
+0.40|0.30|0.80|It set a date: the first of January.
+0.40|0.30|0.80|All persons held as slaves, in any state still in rebellion, would be then, thenceforward, and forever free.
+@P CHAPTER 7 — FIVE DAYS LATER || DESK: e-3 | home | no hatching on the map (the final text's exemptions do not fit this sheet); slip IN THE REBEL STATES at the lower edge; slip MARYLAND: NOT COVERED over the red ring; counter MORE THAN 3,000,000 PEOPLE
+0.50|0.28|1.70|It freed no one that day.
+0.40|0.30|0.80|It did not reach Maryland, a slave state that had stayed loyal.
+0.50|0.28|1.20|Around Sharpsburg itself, people remained enslaved.
+0.40|0.30|0.80|But it changed what the war was for.
+0.40|0.30|0.80|From the new year, more than three million people would be declared free by the United States.
+@P CHAPTER 7 — FIVE DAYS LATER || DESK: e-4 | home | arrow slip LONDON at the east edge; READ Russell to Palmerston, 17 September 1862, "the time is come for offering mediation"; then READ Palmerston, 2 October 1862, "Its advance has been lately checked"; slip NO OFFER WAS MADE
+0.50|0.28|1.60|And London?
+0.40|0.30|0.35|On the very day of the battle,
+0.40|0.30|0.80|the Foreign Secretary had written that the time is come for offering mediation.
+0.40|0.30|0.80|Then the news from Maryland arrived, and the Prime Minister pulled back.
+0.40|0.30|0.80|Southern success had seemed to be approaching, he wrote.
+0.50|0.28|1.20|Its advance has been lately checked.
+0.50|0.28|1.20|The cabinet argued on into November.
+0.50|0.28|1.70|It never made the offer.
+@P CHAPTER 7 — FIVE DAYS LATER || DESK: e-5 | valley | date slip 3 OCTOBER 1862; archive in the projector frame: Gardner's photograph of Lincoln facing McClellan before the tent, caption 3 OCTOBER 1862, SIXTEEN DAYS AFTER THE BATTLE; a small ring on Letterman in the photograph; then date slip 5 NOVEMBER 1862
+0.40|0.30|0.80|On the third of October, Lincoln stood on this field himself.
+0.40|0.30|0.80|Gardner photographed him there, facing McClellan, in front of a tent.
+0.40|0.30|0.80|Among the officers in that picture is Jonathan Letterman.
+0.50|0.28|1.20|Lincoln wanted Lee pursued.
+0.50|0.28|1.20|McClellan stayed where he was.
+0.40|0.30|0.80|A friend later remembered Lincoln looking down at the camps one morning.
+0.75|0.30|0.80|This, the President said, is General McClellan's body-guard.
+0.40|0.30|0.80|The order removing him is dated the fifth of November.
+@P CHAPTER 7 — FIVE DAYS LATER || DESK: e-6 | home | pin FREDERICK, slips OCTOBER 1862: 403 BACK TO DUTY, 253 DIED; pin SMOKETOWN slip CLOSED SPRING 1863; then three portrait banners in turn: O. W. HOLMES JR., JOHN B. GORDON, CLARA BARTON with slips SUPREME COURT TO 1932, SENATOR AND GOVERNOR, AMERICAN RED CROSS 1881; chapter card CHAPTER 8 / THE ONES LEFT IN THE FIELDS
+0.50|0.28|1.60|And the wounded?
+0.40|0.30|0.80|In October alone, Frederick's hospitals sent four hundred men back to duty, and buried two hundred and fifty-three.
+0.40|0.30|0.80|The last field hospital, at Smoketown, did not close until the spring of eighteen sixty-three.
+0.40|0.30|0.80|Some of those men had long lives ahead.
+0.40|0.30|0.80|The captain shot through the neck, Oliver Wendell Holmes Junior, sat on the Supreme Court until nineteen thirty-two.
+0.40|0.30|0.80|John Gordon, hit five times in the Sunken Road, became a senator, and a governor.
+0.40|0.30|0.80|Clara Barton went on to found the American Red Cross.
+0.50|0.28|1.20|They were the lucky ones.
+0.40|0.30|0.80|The dead were still lying in the farmers' fields.
+@P CHAPTER 8 — THE ONES LEFT IN THE FIELDS || DESK: c-1 | valley | date slip 1865; small grave marks scattered over the fields of the sheet; a plot is ringed at the east edge of the town, slip ANTIETAM NATIONAL CEMETERY; slip THE FIRST PLAN: BOTH ARMIES
+0.40|0.30|0.80|For years, the dead stayed where the burial details had put them.
+0.40|0.30|0.80|Families and states came, and took some of them home.
+0.40|0.30|0.80|In eighteen sixty-five, Maryland bought ground at the edge of Sharpsburg for a cemetery.
+0.40|0.30|0.80|The first plan was to bury both armies there.
+@P CHAPTER 8 — THE ONES LEFT IN THE FIELDS || DESK: c-2 | valley | date slip 17 SEPTEMBER 1867; the blue grave marks gather into the plot; counters 4,776 UNION DEAD then 1,836 UNKNOWN; slip FROM ANTIETAM AND OTHER MARYLAND BATTLES
+0.50|0.28|1.20|It did not happen.
+0.40|0.30|0.35|The Park Service gives two reasons: bitterness over the war,
+0.40|0.30|0.80|and a ruined South that could not raise its share.
+0.50|0.28|1.20|Only Union dead were buried there.
+0.40|0.30|0.80|The cemetery was dedicated on the fifth anniversary of the battle, with President Andrew Johnson present.
+0.40|0.30|0.80|It holds four thousand seven hundred and seventy-six Union soldiers, from Antietam, and Maryland's other battlefields.
+0.40|0.30|0.80|One thousand eight hundred and thirty-six of them have no name.
+@P CHAPTER 8 — THE ONES LEFT IN THE FIELDS || DESK: c-3 | home | date slip 1869 then 1872; the red grave marks leave the ring and travel north to HAGERSTOWN; slips MORE THAN 2,000 and ONLY A FEW HUNDRED NAMED
+0.50|0.28|1.20|The Confederate dead stayed in the furrows.
+0.40|0.30|0.80|In eighteen sixty-nine, the governor of Maryland had their graves found and listed.
+0.40|0.30|0.80|From eighteen seventy-two, they were moved to a new cemetery in Hagerstown, with others from South Mountain.
+0.50|0.28|1.20|More than two thousand men lie there.
+0.50|0.28|1.20|Only a few hundred have names.
+@P CHAPTER 8 — THE ONES LEFT IN THE FIELDS || DESK: c-4 | valley | (on the desk sheet, no battle look: small boxes and slips only) daylight, no units; date slip OCTOBER 2008; a small ring in the Cornfield; slips NEW YORK STATE BUTTONS, A YOUNG VOLUNTEER; date slip 17 SEPTEMBER 2009, slip SARATOGA NATIONAL CEMETERY; chapter card THE MAP
+0.40|0.30|0.80|And the field was not finished giving them up.
+0.40|0.30|0.80|In October of two thousand and eight, a visitor was walking the Cornfield.
+0.40|0.30|0.80|Beside an animal's burrow, he noticed bone, and a button.
+0.50|0.28|1.20|The buttons were New York State issue.
+0.40|0.30|0.80|The bones were those of a New York volunteer, a young man, buried where he fell.
+0.40|0.30|0.80|On the anniversary of the battle, in two thousand and nine, New York buried him at Saratoga.
+0.50|0.28|1.70|Nobody knows his name.
+0.40|0.30|0.80|Which brings us back to a sheet of paper.
+@P THE MAP || DESK: m-1 | valley | the folded sheet from k-5 comes out from under the papers; date slip 1864; name slip SIMON G. ELLIOTT, SURVEYOR; slip BUILT ON OTHER MEN'S RECORDS; arrow slip NEW YORK PUBLIC LIBRARY
+0.40|0.30|0.80|In eighteen sixty-four, a surveyor and railroad promoter named Simon Elliott published a map of the Antietam battlefield.
+0.40|0.30|0.80|He had not been there when the graves were dug.
+0.40|0.30|0.80|He almost certainly built it on other men's records.
+0.50|0.28|1.20|It was published, and then forgotten.
+0.40|0.30|0.80|One copy ended up in the New York Public Library.
+@P THE MAP || DESK: m-2 | valley | date slip SPRING 2020; name slips TIMOTHY SMITH, ANDREW DALTON; archive in the projector frame: the Elliott map itself (New York Public Library), slow push into the rows of grave marks; slip 50 GRAVES WITH A NAME; two small rings on the map, name slips JOHN MARSHALL and OSCAR CORNMAN on their names
+0.40|0.30|0.80|In the spring of twenty twenty, two Gettysburg researchers, Timothy Smith and Andrew Dalton, were studying Elliott.
+0.40|0.30|0.80|Smith searched the library's website for his Gettysburg map.
+0.40|0.30|0.80|He opened a file, and, in his words, was utterly taken aback.
+0.40|0.30|0.80|The Antietam map showed the graves: trench after trench, and fifty single graves with a name beside them.
+0.40|0.30|0.80|One grave on it stands where Gardner photographed John Marshall's board.
+0.40|0.30|0.80|Another lies apart from all the others, where a Minnesota company buried Oscar Cornman.
+@P THE MAP || DESK: m-3 | valley | the Elliott map stays in the frame; counters on the words: 5,844 GRAVES, then 2,634 UNION, then 3,210 CONFEDERATE; beside the last one the slip from b-4, USUAL COUNT 1,546, comes back
+0.40|0.30|0.80|A park historian counted every mark by hand.
+0.40|0.30|0.80|It took him the better part of two days.
+0.50|0.28|1.20|Five thousand eight hundred and forty-four graves.
+0.50|0.28|1.20|Two thousand six hundred and thirty-four Union.
+0.40|0.30|0.80|Three thousand two hundred and ten Confederate: more than twice the usual count of Confederate dead.
+@P THE MAP || DESK: m-4 | valley | (on the desk sheet, no battle look: small boxes and slips only) dusk, no fire; card THE USUAL COUNT 3,654 KILLED beside THE MAP 5,844 GRAVES; slip NO ONE CAN SAY FOR CERTAIN WHY on its words
+0.50|0.30|1.70|The usual count says three thousand six hundred and fifty-four men were killed at Antietam.
+0.40|0.30|0.80|The map marks nearly twenty-two hundred more graves than that.
+0.50|0.28|1.70|No one can say for certain why.
+0.50|0.28|1.20|Some of the missing were surely dead.
+0.50|0.28|1.20|Some of the wounded died within days.
+0.40|0.30|0.80|And the first counts, the Confederate one above all, were never complete.
+@P THE MAP || DESK: m-5 | valley | night on the desk sheet: small candle points come up across the painted field, row after row; slip 23,110 CANDLES, A DECEMBER TRADITION SINCE 1989; slow pull back to the whole desk
+0.40|0.30|1.20|So what happened to the twenty-three thousand who fell?
+0.50|0.28|1.70|Most of them lived.
+0.40|0.30|0.80|They went home, or back to the war.
+0.40|0.30|0.80|Thousands more lie in the cemeteries nearby, many of them without a name.
+0.40|0.30|0.80|And almost every December, volunteers set out twenty-three thousand one hundred and ten candles on that field.
+0.40|0.30|0.80|One for every man counted as fallen there.
+0.50|0.28|1.20|The battle took twelve hours.
+0.50|0.30|1.70|For the people of that valley, it lasted the rest of their lives.

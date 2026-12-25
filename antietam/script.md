@@ -3,7 +3,7 @@
 Format: a chapter starts with a `##` heading; every spoken paragraph starts with its tag, `[DESK: k-1 | sheet | what is shown]` or `[MAP: h-1 | map | what is shown]`. The key (`k-1`) is what every tool uses. No `]` inside a tag. Text without a tag is not spoken.
 
 IN THE MARGINS format (film #31): documentary narrator, cold open with the number and its twist, ONE open loop (the 1864 burial map, planted in k-5, paid off in the last chapter), 8 named chapters and the payoff, a teaser at each chapter end, primary-source quotes and exact numbers, one subscribe ask (w-6). Voice: the documentary voice (`tts/narrate_doc.py`); no sentence over about 20 words.
-LOOK: V9 lock (STYLE_LOCK 2i). `[DESK: ...]` = our painted sheet on the 3D desk (`home` = the zoom 9 home map: Sharpsburg as the red ring, Hagerstown, Frederick, Harpers Ferry, Washington, Baltimore, Harrisburg; `valley` = the zoom 11 sheet: Sharpsburg, Keedysville, Smoketown, Boonsboro, Shepherdstown, Boteler's Ford). `[MAP: ...]` = a Style W battle scene, 2g look, 2h unit boxes (`field` = the whole battlefield; `north`, `lane`, `bridge` = its close maps; `wide` = the dive's wide map).
+LOOK: V9 lock (STYLE_LOCK 2i). `[DESK: ...]` = our painted sheet on the 3D desk (`home` = the zoom 9 home map: Sharpsburg as the red ring, Hagerstown, Frederick, Harpers Ferry, Washington, Baltimore, Harrisburg; `valley` = the zoom 11 sheet: Sharpsburg, Keedysville, Smoketown, Boonsboro, Shepherdstown, Boteler's Ford). `[MAP: ...]` = a Style W battle scene, 2g look, 2h unit boxes (`field` = the whole battlefield; `north`, `lane`, `bridge` = its close maps). The battle look is used only for the fighting (k-2, k-3, h-2 to h-8): two dives and two rises, as in film #30; everything after the battle is on the desk.
 Sides: UNION blue (Army of the Potomac), CONFEDERATE red (Army of Northern Virginia). Flags: US 34 stars, Confederate First National only.
 Facts: `research/FACT_NOTES_part1.md` (cold open to chapter 4), `research/FACT_NOTES_part2.md` (chapters 5 to 8 and the map). READ = a reading from the real page, the marked words highlighted as they are spoken.
 Framing rules (BRIEF.md): "fallen" is defined in the first 30 seconds; photographs of the dead only in chapter 5, at most four, small, no faces or wounds; Lincoln's photographs dated on screen; no mystery language.
@@ -55,16 +55,16 @@ A count often used is twenty-two thousand, seven hundred and seventeen. Three th
 
 ## CHAPTER 2 — THE LONGEST NIGHT
 
-[MAP: n-1 | north | night mode, lantern points appear around a farm tagged POFFENBERGER FARM; banner CLARA BARTON (photograph) on her name; a wagon mark arrives from the north on "a wagon of supplies"]
+[DESK: n-1 | valley | (on the desk sheet, no battle look: small boxes and slips only) night mode, lantern points appear around a farm tagged POFFENBERGER FARM; banner CLARA BARTON (photograph) on her name; a wagon mark arrives from the north on "a wagon of supplies"]
 That night, thousands of wounded men were still out on the field. Clara Barton had reached a farm behind the Union right by about midday, with a wagon of supplies. She found the surgeons dressing wounds with corn leaves. When darkness came, she brought out the lanterns she had packed, and the surgeons worked on.
 
 [DESK: n-2 | valley | READ Clara Barton's account as printed in W. E. Barton, The Life of Clara Barton (1922) vol. 1 p. 201, marked on "I have never mended that hole in my sleeve"; slip HER OWN ACCOUNT, WRITTEN LATER]
 Earlier, she had knelt to give a wounded man a drink. As she later wrote, a bullet passed between them, tore a hole in her sleeve, and killed him. I have never mended that hole in my sleeve, she wrote.
 
-[MAP: n-3 | field | date slip 18 SEPTEMBER 1862, grey morning; both lines still, no fire; small white marks between the lines on "unofficial truces"; blue reserve boxes east of the creek pulse on "fresh troops"]
+[DESK: n-3 | valley | (on the desk sheet, no battle look: small boxes and slips only) date slip 18 SEPTEMBER 1862, grey morning; both lines still, no fire; small white marks between the lines on "unofficial truces"; blue reserve boxes east of the creek pulse on "fresh troops"]
 The next morning, the eighteenth, both armies were still there. Neither attacked. In places, soldiers arranged unofficial truces to reach the wounded. Many who lay between the lines could not be reached at all. McClellan had fresh troops, many of whom had barely fired a shot. He did not send them in.
 
-[MAP: n-4 | wide | night; the red column leaves Sharpsburg south-west and crosses the Potomac, carved label BOTELER'S FORD on the name; date slip 20 SEPTEMBER, a blue box crosses and is pushed back at SHEPHERDSTOWN; slip 2,000+ CONFEDERATE WOUNDED LEFT BEHIND; chapter card CHAPTER 3 / SEVENTEEN THOUSAND]
+[DESK: n-4 | valley | (on the desk sheet, no battle look: small boxes and slips only) night; the red column leaves Sharpsburg south-west and crosses the Potomac, carved label BOTELER'S FORD on the name; date slip 20 SEPTEMBER, a blue box crosses and is pushed back at SHEPHERDSTOWN; slip 2,000+ CONFEDERATE WOUNDED LEFT BEHIND; chapter card CHAPTER 3 / SEVENTEEN THOUSAND]
 That night, Lee's army waded the Potomac at Boteler's Ford, back into Virginia. A Union force followed, and on the twentieth was driven back at Shepherdstown. The invasion was over. Lee left more than two thousand of his wounded behind. And the Union army's medical director now had well over ten thousand wounded men on his hands.
 
 ## CHAPTER 3 — SEVENTEEN THOUSAND
@@ -89,7 +89,7 @@ That is how this channel works: the telegram, the report, the page itself. If th
 
 ## CHAPTER 4 — THE BURIAL DETAILS
 
-[MAP: b-1 | lane | date slip 19 SEPTEMBER 1862, no fire, grey light; small blue boxes move slowly along the lane; a blue box tagged 130TH PENNSYLVANIA; READ Pennsylvania at Antietam (1906) p. 164, marked on "undertaker-chief"; slip ONE OF ITS MEN, 1904]
+[DESK: b-1 | valley | (on the desk sheet, no battle look: small boxes and slips only) date slip 19 SEPTEMBER 1862, no fire, grey light; small blue boxes move slowly along the lane; a blue box tagged 130TH PENNSYLVANIA; READ Pennsylvania at Antietam (1906) p. 164, marked on "undertaker-chief"; slip ONE OF ITS MEN, 1904]
 The Union army held the field, so the Union army buried the dead. Its own men first, then the Confederates. The work went on for days. One Pennsylvania regiment, the Hundred and Thirtieth, was given the Sunken Road. One of its men later said the regiment was honored with the appointment of undertaker-chief.
 
 [DESK: b-2 | valley | READ L. Stetson, 27 September 1862, "I found the burial rude and imperfect, like all soldiers' graves upon the field"; then slip CPL. OSCAR CORNMAN, 1ST MINNESOTA with READ Stillwater Messenger, 30 September 1862, "apart from all the others, in a beautiful grove"; slips A BOARD WITH A NAME and LONG TRENCHES, NO NAMES]
@@ -98,7 +98,7 @@ Where a friend was there to do it, a man got his own grave, and a board with his
 [DESK: b-3 | valley | READ Dr. A. A. Biggs, letter printed 16 October 1862, "Our neighborhood is one vast graveyard"; pin ROULETTE FARM with slip MORE THAN 700 BURIED (PARK SERVICE); slip HUNDREDS OF HORSES, BURNED]
 A Sharpsburg doctor, Augustin Biggs, wrote a letter that a newspaper printed. Our neighborhood, he said, is one vast graveyard. On one farm alone, the Roulette farm, the Park Service says more than seven hundred soldiers were buried. And the horses, hundreds of them, were gathered and burned.
 
-[MAP: b-4 | field | two slips side by side on the Confederate line: USUAL COUNT 1,546 DEAD and McCLELLAN'S REPORT ABOUT 2,700 BURIED; they do not match, both stay; chapter card CHAPTER 5 / THE DEAD OF ANTIETAM]
+[DESK: b-4 | valley | (on the desk sheet, no battle look: small boxes and slips only) two slips side by side on the Confederate line: USUAL COUNT 1,546 DEAD and McCLELLAN'S REPORT ABOUT 2,700 BURIED; they do not match, both stay; chapter card CHAPTER 5 / THE DEAD OF ANTIETAM]
 And here, the numbers begin to slip. The usual count of Confederate dead is one thousand five hundred and forty-six. But McClellan reported that his men counted and buried about twenty-seven hundred. Those numbers are far apart. Keep that in mind. And while the burial details were still at work, a wagon arrived, carrying a camera.
 
 ## CHAPTER 5 — THE DEAD OF ANTIETAM
@@ -163,7 +163,7 @@ It did not happen. The Park Service gives two reasons: bitterness over the war, 
 [DESK: c-3 | home | date slip 1869 then 1872; the red grave marks leave the ring and travel north to HAGERSTOWN; slips MORE THAN 2,000 and ONLY A FEW HUNDRED NAMED]
 The Confederate dead stayed in the furrows. In eighteen sixty-nine, the governor of Maryland had their graves found and listed. From eighteen seventy-two, they were moved to a new cemetery in Hagerstown, with others from South Mountain. More than two thousand men lie there. Only a few hundred have names.
 
-[MAP: c-4 | north | daylight, no units; date slip OCTOBER 2008; a small ring in the Cornfield; slips NEW YORK STATE BUTTONS, A YOUNG VOLUNTEER; date slip 17 SEPTEMBER 2009, slip SARATOGA NATIONAL CEMETERY; chapter card THE MAP]
+[DESK: c-4 | valley | (on the desk sheet, no battle look: small boxes and slips only) daylight, no units; date slip OCTOBER 2008; a small ring in the Cornfield; slips NEW YORK STATE BUTTONS, A YOUNG VOLUNTEER; date slip 17 SEPTEMBER 2009, slip SARATOGA NATIONAL CEMETERY; chapter card THE MAP]
 And the field was not finished giving them up. In October of two thousand and eight, a visitor was walking the Cornfield. Beside an animal's burrow, he noticed bone, and a button. The buttons were New York State issue. The bones were those of a New York volunteer, a young man, buried where he fell. On the anniversary of the battle, in two thousand and nine, New York buried him at Saratoga. Nobody knows his name. Which brings us back to a sheet of paper.
 
 ## THE MAP
@@ -177,7 +177,7 @@ In the spring of twenty twenty, two Gettysburg researchers, Timothy Smith and An
 [DESK: m-3 | valley | the Elliott map stays in the frame; counters on the words: 5,844 GRAVES, then 2,634 UNION, then 3,210 CONFEDERATE; beside the last one the slip from b-4, USUAL COUNT 1,546, comes back]
 A park historian counted every mark by hand. It took him the better part of two days. Five thousand eight hundred and forty-four graves. Two thousand six hundred and thirty-four Union. Three thousand two hundred and ten Confederate: more than twice the usual count of Confederate dead.
 
-[MAP: m-4 | field | dusk, no fire; card THE USUAL COUNT 3,654 KILLED beside THE MAP 5,844 GRAVES; slip NO ONE CAN SAY FOR CERTAIN WHY on its words]
+[DESK: m-4 | valley | (on the desk sheet, no battle look: small boxes and slips only) dusk, no fire; card THE USUAL COUNT 3,654 KILLED beside THE MAP 5,844 GRAVES; slip NO ONE CAN SAY FOR CERTAIN WHY on its words]
 The usual count says three thousand six hundred and fifty-four men were killed at Antietam. The map marks nearly twenty-two hundred more graves than that. No one can say for certain why. Some of the missing were surely dead. Some of the wounded died within days. And the first counts, the Confederate one above all, were never complete.
 
 [DESK: m-5 | valley | night on the desk sheet: small candle points come up across the painted field, row after row; slip 23,110 CANDLES, A DECEMBER TRADITION SINCE 1989; slow pull back to the whole desk]

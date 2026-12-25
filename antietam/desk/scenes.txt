@@ -1,2 +1,18 @@
 # one desk scene per line, in film order: NAME SHEET FIRST_PARAGRAPH LAST_PARAGRAPH [--pre seconds] [--post seconds]
-# e.g.  d0 wide k-1 k-7 --pre 1.0
+v9_home home k-1 k-1 --pre 1.0
+d1 valley k-4 k-5
+d2 home h-1 h-1
+n1 valley n-1 n-4
+w1 valley w-1 w-3
+w2 home w-4 w-6
+b1 valley b-1 b-4
+p1 valley p-1 p-1
+p2 home p-2 p-4
+t1 valley t-1 t-5
+e1 home e-1 e-4
+e2 valley e-5 e-5
+e3 home e-6 e-6
+c1 valley c-1 c-2
+c2 home c-3 c-3
+c3 valley c-4 c-4
+m1 valley m-1 m-5
