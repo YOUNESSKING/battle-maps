@@ -455,6 +455,58 @@ The look of the map that lies on the desk (the home view of 2i). The battle maps
 
 **Status (2026-12-23):** the code is a look test for one sheet (`make_map.py` works on the Carolinas base). Kings Mountain #30 ports it to its desk sheets and is the first film to show it. The V9 reference film was built before this rule and still shows the earlier sheet; for the home map, this section is the rule.
 
+## 2k. THE MAP LOCK: THE KINGS MOUNTAIN FILM'S MAPS ARE THE DEFAULT (LOCKED, owner 2026-12-24: "Can you lock that style in main and make it the default")
+
+**What is locked.** The maps of the Kings Mountain film #30 as delivered: the battle map (`kmridge`, the 2g look: our green, wood clumps on
+the slopes, the bare ridge, painted relief) and the desk sheets (`kmwide`, `carolinas`, `east`, the 2j look). Look at them before making any
+map: `kingsmountain/build/maps_proof.jpg` (every baked map), `kingsmountain/build/sheets/h3_proof.jpg` (the battle),
+`kingsmountain/build/sheets/sheets_2j_proof.jpg` and `desk_a_boxes_proof.jpg` (the desk).
+
+**Why.** On 24 Dec the owner asked for the battle to look as good as the desk map. Three attempts to repaint the battle map (a new
+ink-and-wash painter, a re-assembly from kit pieces, the orchestrator's own repaint on the survey relief) were all worse than the film's own
+map. The owner: "Stop. I mean, the old one that's actually in the film are better." "You made those and you couldn't make it again." The
+film's maps were never painted: they came out of one recipe run on real data. The failure was not running it.
+
+**The recipe (the only way a map is made).** Checked 2026-12-24 by running it on an empty checkout. **For a new film start at `tools/film_maps/README.md`** (clone, windows, places, run,
+check); one command runs all steps below in this order and writes the bake record: `python3 tools/film_maps/make_maps.py FILM [MAP ...]`. For Kings Mountain itself first
+`bash kingsmountain/tools/clone_pipeline.sh` (git holds only our own files; the painter comes from `littlebighorn/`) and `pip install scikit-image` (not in `setup.sh`).
+By hand, in the film's folder, per map (`<m>`; windows: `maps.json`):
+1. `python3 tools/bake.py <m> LAT LON ZOOM 2.0` -> `assets/<m>.jpg`, `<m>.json` (the projection); `LIFT=1 python3 tools/bake_hd.py <m>` -> `<m>_hd_lift.jpg`, `assets/src/<m>_hd_elev.npy`;
+   `python3 tools/make_land.py <m>` -> `<m>_land.png`. Relief from the open elevation tiles on AWS (they end at zoom 15). The battle map only: `python3 tools/fetch_3dep_km.py <m>` puts the
+   USGS 3DEP survey into the `.npy`. (`tools/bake_km.sh` = these steps for this film; it does nothing when `logs/<m>.done` exists.)
+2. Rivers -> `kit/data/rivers_<m>.json`: `python3 kit/fetch_rivers_gpkg.py CACHE get HU4 ...`, then `... CACHE map <m>` (USGS bulk files). `kit/fetch_rivers.py` asks the NHD map service, which failed
+   every query on 23 Dec: use the bulk files. Zoom 7: then `kit/fetch_rivers_ne.py <m>` (Natural Earth, also writes `ne_lakes.json`). Zoom 9 / 7: then `kit/smooth_rivers.py <m> 2.2` / `1.4`,
+   once. Last `kit/river_lines.py` -> `river_lines.json` (the river names). **The river file is part of the map: commit it.**
+3. `bash tools/make_w_all.sh <m>`: `kit/make_w.py` -> `assets/<m>_w.jpg`, `_w_close.jpg` (ground, wood clumps, pines); `kit/make_m.py` -> `<m>_m.jpg`, `_m_close.jpg`, `_m_{water,land,swamp}.png`,
+   `kit/data/masks_<m>/`. A failure is only a FAIL line: read `logs/w_<m>.log`.
+4. Maps with a border: `python3 tools/draw_border_km.py <m>`, before step 5.
+5. `rm -f build/relief_src/<m>_m*.jpg`, then `python3 tools/relief_km.py <m>`: painted relief into `<m>_m.jpg` and `_m_close.jpg`. It starts from its own copy of the flat map in `build/relief_src/`;
+   without the `rm` a second run paints the OLD map. Its settings are per scale (`RELIEF_AS`).
+6. After all maps: `tools/map_slots.py`, `tools/places_md_km.py` -> `kit/PLACES.md` (places are live labels from `research/GEO.json`; no name is baked), `tools/maps_proof.py` -> `build/maps_proof.jpg`. LOOK at every map.
+7. Dive art, by hand: `marion/assets/kmwide_m.jpg`, `kmwide_m_close.jpg`, `km14_m.jpg`, `km14_m2.jpg` (= km14's close look). In this film `assets/kmwide_m*` and `km14_m*` are COPIES of those committed
+   files, which the test film baked from the river service of its day; that river file is lost, so these two pictures cannot be baked again, only copied.
+8. Desk sheets: `python3 desk/make_sheet.py <m>` (the 2j pass, reads `desk/places_<m>.json`) -> `desk/sheets/<m>/`; it empties that folder first, so `... <m> --no-key` (the sheet without its key plate) comes after it. By hand before it:
+   the road traces from a period map (`research/ROADS_carolinas_B.json`) and the painted towns (`desk/towns_2j/make_towns_2j.py`). Plates: `kmwide` from `marion/assets/`, `carolinas` and `east` from `assets/`.
+9. The 3D desk plates (`desk/README.md`, "Plate mode"): `desk/plate_tools/render_plates.py` with Blender and the licensed kit, both outside git; `tools/desk_rq_km.sh` then renders the scenes on them.
+
+**Does it repeat? (2026-12-24)** Yes, exactly, from the same inputs: every random number has a fixed seed. Run on an empty checkout with the film's recorded river files, the three baked maps (`kmridge`, `carolinas`, `east`), all masks and the three desk sheets came out **byte
+for byte identical** to the film's (`kmridge` against the map in the film: mean difference 0, max 0, 0 % of pixels; the elevation, survey and river downloads were also unchanged). The one input that does not repeat is the river
+FILE: made again with today's `fetch_rivers_gpkg.py` (changed after `kmridge` was baked) it has other vertices (the same streams, 0.015 % of the water mask differs), and because the woods are placed around the water every clump
+moves: mean difference 10 of 255, max 111, 23 % of pixels differ by more than 20. Same look, other trees. So `kit/data/rivers_*.json`, `ne_lakes.json`, `maps.json` and `maps_record.json` are in git with the film.
+**A new film** gets the same look with its own woods: after its first run the river file is fixed and every later run repeats exactly.
+
+**Never.** Paint a map by hand. Write a new map painter or a new tree, relief or ground style. Restyle one map to "match" another. Put
+the battle on the desk (the film dives INTO the battle; the battle map fills the frame). Change the smoke (the owner paid to perfect it).
+
+**If the owner asks for a map to look better:** keep the film's own baked map and change the smallest thing possible, one thing at a
+time, shown as ONE before-and-after picture from a real frame of the film. The first thing to try for "more like the desk" is the desk
+scenes' boxes on the unchanged battle map, then the 2j pass run on the unchanged bake. No new painting.
+
+**Enforcement.** Every new film brief names 2k in its first lines beside 2i and 2j. The map agent's report lists each map with the
+command that made it. **`python3 tools/check_map_lock.py FILM` must print `MAP LOCK OK`** before the scenes are built and before assembly (`--deep` once, before delivery). It fails when the painter code is
+not the locked one, when a file of the chain is missing or is not the recorded one (`FILM/maps_record.json`, written by the chain, never by hand), when a map picture has no record, when a scene shows
+another version of a map, or when the proof sheet is missing. It cannot see a flat map that was painted over and then recorded: LOOK at the proof. `research/style_tests/battle_map_refs/` is closed: a record only.
+
 ## 3. Sound effects (locked files and levels)
 Rule: every visual beat has a sound, and **the boom is always on the impact** (launches are quiet). **Aircraft sounds only when an aircraft is on screen** (owner 2026-10-06): never a plane/jet/heli sound over parachutes or an empty sky; give `K.aircraft` the sound (its default) or show the planes. Levels are dB in `sfx_mix_lib.py`:
 
@@ -513,6 +565,7 @@ Rule: **the boom is always on the impact.** **Bombing always SHAKES the screen**
 - Description: copy the layout of `goosegreen/build/youtube_description.txt` (chapters, sources, map/music/SFX/image credits), but with **NO links at all** (owner rule 2026-10: new channels get flagged as spam; write "licensed under Creative Commons Attribution 4.0" instead of the URL). Full rules: `research/PACKAGING_GUIDE.md`.
 
 ## 7. Tried and REJECTED (don't offer these again)
+- **A repainted or newly styled battle map (2026-12-24):** "the battle in the desk map's paint" tried three ways (a new ink-and-wash painter with side-view trees; a re-assembly from kit pieces; the orchestrator's repaint on the survey relief), and the battle staged on the 3D desk. The owner: "the old one that's actually in the film are better". The film's baked maps are locked (2k). Do not offer a repaint again.
 - Voice: Chatterbox text-to-speech cloning (`tts/clone_voice.py`, pacing off); Seed-VC conversion (B: ~4 h per video on CPU, not preferred by ear).
 - Opening on a photo.
 - Synthesized artillery booms (replaced by real recordings).
