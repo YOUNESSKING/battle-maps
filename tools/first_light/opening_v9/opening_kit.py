@@ -176,6 +176,11 @@ if dry:
     print(f"orbit    {OR}  frames 0..{n['orbit_until'] - 1}\ndive 1   {P(S['out']['dive1'])}  film {n['dive1'][0]}..{n['dive1'][1] - 1}\nhome     {HV}  its frames {n['home'][0]}..{n['home'][1] - 1}\nmove     {P(S['out']['move'])}  film {n['move'][0]}..{n['move'][1] - 1}\n"
           f"desk     {DS}  its frames {n['desk_clip'][0]}..{n['desk_clip'][1] - 1} = film {n['desk_film'][0]}..{n['desk_film'][1] - 1}\ndive 2   {P(S['out']['dive2'])}  film {n['dive2'][0]}..{n['dive2'][1] - 1}\ntotal    {n['total']} frames\n"
           f"filter   trim=end_frame={n['orbit_until']} | trim=start_frame={n['home'][0]}:end_frame={n['home'][1]} | trim=start_frame={n['desk_clip'][0]}:end_frame={n['desk_clip'][1]}"); sys.exit()
+def vsize(f): return subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0", f], capture_output=True, text=True).stdout.strip().strip(",")
+if os.path.exists(kit_orbit) and vsize(kit_orbit) != "1920,1080":                     # a PROOF render at a small size: enlarged here so that every later step sees 1920x1080 (a film renders the title at full size)
+    big = f"{W}/out/shot1_orbit_1080.mp4"; print(f"PROOF SIZE: the title clip is {vsize(kit_orbit)}, enlarged to 1920x1080 for the assembly")
+    if not (os.path.exists(big) and os.path.getmtime(big) > os.path.getmtime(kit_orbit)): run(["ffmpeg", "-v", "error", "-y", "-i", kit_orbit, "-vf", "scale=1920:1080:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-crf", "12", "-r", "30", big])
+    kit_orbit = big
 if os.path.exists(kit_orbit) and OR != kit_orbit and not (os.path.exists(OR) and os.path.getmtime(OR) > os.path.getmtime(kit_orbit)):
     run(["python3", f"{T}/v9_orbit_km.py", kit_orbit, OR, str(n["orbit_frames"])])    # bt709 tag, the kit's dot screen out
 miss = [f for f in (OR, DS, HV, P(S["clips"]["desk_uv"]), P(S["clips"]["plate"])) if not os.path.exists(f)]
