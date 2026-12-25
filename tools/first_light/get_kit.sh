@@ -54,5 +54,7 @@ if [ -x "$BL_DIR/blender" ]; then
     [ "${NO_LINK:-0}" = 1 ] || ln -sf "$BL_DIR/blender" /usr/local/bin/blender 2>/dev/null || true
   else say "BLENDER DOES NOT START: $BL_DIR/blender --version failed."; rc=2; fi
 fi
-[ $rc = 0 ] && say "FIRST LIGHT KIT READY" || say "FIRST LIGHT KIT NOT READY (see the lines above)"
+# a plain status file beside the kit, whoever ran this (the machine build, setup.sh or a person): READY exists only when both are in place
+if [ $rc = 0 ]; then say "FIRST LIGHT KIT READY"; { date -u +"%Y-%m-%d %H:%M UTC"; echo "kit sha256 $KIT_SHA"; echo "blender $BL_VER"; } > "$KIT_DIR/READY" 2>/dev/null || true
+else say "FIRST LIGHT KIT NOT READY (see the lines above)"; rm -f "$KIT_DIR/READY" 2>/dev/null; fi
 exit $rc
