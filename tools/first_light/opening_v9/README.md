@@ -12,7 +12,22 @@ python3 tools/check_v9_lock.py <manifest> --plan                         # befor
 python3 tools/check_v9_lock.py <film.mp4>                                # on the finished film: must print V9 LOCK OK
 ```
 
-What a new film changes in its copy of the spec:
+## One config per film (owner 24 Dec: "the globe, the dive, everything ... I want it to be a pipeline")
+
+The film's spec (`FILM/build/v9_spec.json`, written as a skeleton by `tools/new_film.sh`) drives the whole opening; no tool holds a film's word, date or frame number.
+```
+python3 tools/first_light/opening_v9/opening_kit.py plan     SPEC   # every time and frame number from the word times (spec "opening_plan": the phrases as spoken)
+python3 tools/first_light/opening_v9/opening_kit.py work     SPEC   # the kit work folder: globe over the film's place, title words, date card, atlas print, scenes built
+python3 tools/first_light/opening_v9/opening_kit.py render   SPEC orbit|atlas [--proof 640x360] [--frames a,b]
+python3 tools/first_light/opening_v9/opening_kit.py uv       SPEC   # the desk shot's sheet mesh (gate D, the join)
+python3 tools/first_light/opening_v9/opening_kit.py finish   SPEC   # the desk shot graded to its sheet and encoded
+python3 tools/first_light/opening_v9/opening_kit.py assemble SPEC   # the opening clip, then the plan gate
+```
+`"kit"` in the spec: the title words (`orbit.year`, `place`, `third`), where the globe looks (`lon_lat`), the desk shot's raised name, date card, print sheet and pin
+place (`atlas.*`). `opening_kit.py numbers SPEC` prints every frame number of the assembly; for Kings Mountain they are the numbers its hand-written script had
+(165, 216:310, 10:195, 558), and `opening_kit.py args SPEC` prints its two render commands as they were run.
+
+What a new film changes in its copy of the spec (the planner fills the times; the rest is the film's own):
 - `root`, `kit_work` (or env `KIT_WORK`), `film`, `word_times`.
 - `title.words`: its own title words and the times they are spoken (also given to `render_hero.sh orbit`).
 - `clips`: its orbit and desk-shot renders, the desk shot's `--dump-uv` file, its composition's first part, its plate still and corners file, its map sheet.
