@@ -37,6 +37,10 @@ def g_sound():
     need(f"{F}/tools/check_sound_lock.py", "no tools/check_sound_lock.py in the film"); c, s = run("sound", PY, "tools/check_sound_lock.py")
     if c or "SOUND LOCK OK" not in s: raise Bad(" ".join(x.strip() for x in s.splitlines() if x.strip().startswith("- "))[:300] or last(s))
     return "SOUND LOCK OK"
+def g_rec():
+    need(f"{R}/tools/check_recordings.py", "tools/check_recordings.py is not in this checkout"); c, s = run("rec", PY, "tools/check_recordings.py", NAME, cwd=R)
+    if c or "RECORDINGS OK" not in s: raise Bad(last(s) + f"; the step for each file: {rel(LOG)}/rec.log")
+    return last(s)
 def timeline():
     need(f"{F}/build/edit.json", "no build/edit.json"); need(f"{F}/audio/timing.json", "no audio/timing.json"); sys.path.insert(0, f"{F}/tools"); import edit_km as E
     try: L = E.load()
@@ -144,7 +148,7 @@ def g_pack():
         q = [Image.open(t).convert("RGB").resize((1280, 720)).crop((1027, 584, 1280, 720)) for t in th]; s = Image.new("RGB", (263 * len(q), 136)); [s.paste(x, (263 * i, 0)) for i, x in enumerate(q)]; s.save(f"{LOG}/badge_corner.png")
     if bad: raise Bad("; ".join(bad)[:500])
     return f"{len(ti)} titles of {', '.join(str(len(t)) for t in ti)} characters; description {len(D)} characters, {len(ch)} chapters, no link; {len(th)} thumbnails 1280x720. By eye: the badge corner (x > 1127, y > 634), {rel(LOG)}/badge_corner.png"
-G = [("public", "public repository", g_public), ("maps", "map lock (2k)", g_maps), ("sound", "sound lock", g_sound), ("edit", "edit and renders", g_edit), ("look", "look lock (2g)", g_look), ("land", "land on the word", g_land), ("plan", "V9 lock, plan (2i)", g_plan), ("film", "film: frames, sound, QA, battle", g_film), ("v9", "V9 lock, film (2i)", g_v9), ("pack", "packaging", g_pack)]
+G = [("public", "public repository", g_public), ("maps", "map lock (2k)", g_maps), ("sound", "sound lock", g_sound), ("rec", "sound recordings", g_rec), ("edit", "edit and renders", g_edit), ("look", "look lock (2g)", g_look), ("land", "land on the word", g_land), ("plan", "V9 lock, plan (2i)", g_plan), ("film", "film: frames, sound, QA, battle", g_film), ("v9", "V9 lock, film (2i)", g_v9), ("pack", "packaging", g_pack)]
 if [x for x in ONLY if x not in [g[0] for g in G]]: sys.exit("gates: " + ", ".join(g[0] for g in G))
 print(f"PIPELINE CHECK  {NAME}   film: {rel(film) if film else 'none'}", flush=True)
 for k, n, f in G:

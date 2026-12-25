@@ -1,0 +1,14 @@
+V9 LOCK CHECK  film: build/ZzOpeningProof_cut1_A_720p.mp4  manifest: /home/user/battle-maps/zz_opening_proof/build/../v9_lock_manifest.json
+  ok    sound: 8 cues in the first 20 s (bed x1, hit x3, rise x1, wind x1, landing x1); stem has energy at every cue; all found in the film's audio
+  ok    joins: dive 4.97 s, move 13.60 s, dive 20.27 s; no near-white frame in the opening or in any join
+  ok    on the word: 4 opening cues, each inside its spoken words
+  ok    desk shot: 0 printed names, none cut by the frame edge on its first or last frame
+  ok    effects stay at least 6 dB under the voice on every word of the opening (speech band)
+  ok    flags: 2 drawn flag files, each an allowed picture for its side in 1781
+  ok    no one-frame pop in or just after any join
+  ok    no one-frame light step outside the 0 listed cut(s)
+  ok    colour: the film is tagged bt709
+  ok    voice: not doubled or hollowed out anywhere (against the voice stem, 180-900 Hz and 400-700 Hz)
+  ok    bed: no gap of 0.3 s or more under -45 dBFS anywhere in the film
+  ok    loudness -14.1 LUFS
+V9 LOCK OK

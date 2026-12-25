@@ -21,6 +21,7 @@ python3 tools/check_map_lock.py FILM --deep  # 8. must print MAP LOCK OK
 - `relief_as`: the Kings Mountain map of the same scale: `kmridge` z16, `km14` z14, `kmwide` z11, `carolinas` z9, `east` z7.
 - `crest`: true = the battle height is painted along `CREST` (places.py); false = only the real ground. Applies to `kmridge` / `km14`.
 - `art`: a committed picture that IS the map (the dive art); then only its masks are made.
+- `dive`: `{"wide": map, "onto": map}` = this map is the cloud dive's close map (below, "The cloud dive's pair"); its `lat`, `lon`, `zoom` are written by the chain.
 - `sheets`: the maps that also become desk sheets. `slots`: the six file names the scene builder knows -> your maps (see `kingsmountain/tools/map_slots.py`).
 
 **4. `kit/data/places.py`**: per map the river names to fetch and their widths, woods share, circles kept free of woods, `CREST`, `BORDERS`. The template holds the locked numbers per scale: keep them.
@@ -33,8 +34,8 @@ River names for lettering: `SRC` in `kit/river_lines.py`.
 `desk/make_sheet.py SHEET` and `... SHEET --no-key` (the same sheet without the key, for plates that would cut it) run inside step 6.
 Then the 3D desk plates: `desk/README.md`, "Plate mode" (Blender + the licensed kit, outside git).
 
-**Dive art**: the dive page reads `marion/assets/<wide>_m.jpg`, `<wide>_m_close.jpg`, `<close>_m.jpg`, `<close>_m2.jpg` (= the close map's `_m_close.jpg`). After step 6 copy the finished maps there by hand (new names only, never overwrite) and commit them.
-The dive needs the close map to be exactly 8x inside the wide one (three zoom steps).
+**The cloud dive's pair** (a wide map and a close map exactly 8x inside it): the chain makes it. In `maps.json` the close map is `"close": {"kind": "dive", "dive": {"wide": "wide", "onto": "field"}, "hu4": [...], "relief_as": "km14", "crest": false}`: no `lat`, `lon`, `zoom`. `make_maps.py` computes them (the centre of `onto`, the zoom of `wide` + 3 = exactly 8x) and writes them into `maps.json`; it stops before baking if that window would leave the wide map. When every map is made it checks the pair and prints `DIVE PAIR OK` (or `DIVE PAIR BROKEN: ...`: not 8x, outside the wide map, a picture missing or black), copies `assets/<wide>_m.jpg`, `<wide>_m_close.jpg`, `<close>_m.jpg` and `<close>_m_close.jpg` to `marion/assets/FILM_<wide>_m.jpg`, `FILM_<wide>_m_close.jpg`, `FILM_<close>_m.jpg`, `FILM_<close>_m2.jpg` (where the dive page's `make_assets.py` reads them; the film's name is in the file name, so no other film's art is touched) and writes `maps.wide`, `maps.wideSize`, `maps.close`, `maps.closeBox` and `target` into `FILM/dive/films/FILM_clean.json`. The rule: `closeBox` = the close map's window in wide-map px = `[close origin / 8 - wide origin, 360, 202.5]` (origins = `origin_world_px` of `assets/<map>.json`), `target` = its centre. `gradeMatch` and `landKey` of that file stay measured by hand (`research/look_lock_stylew/LOCK.md`). Only the pair again: `make_maps.py FILM --finish-only`. Both maps need water inside, like every map.
+Kings Mountain's own pair (`kmwide`, `km14`) was NOT made this way: both are pictures the test film baked into `marion/assets` (their river file is lost), copied in as `art`.
 
 ## What is fetched, and from where
 | What | From | Note |
@@ -61,5 +62,5 @@ Other versions of numpy / scipy / OpenCV / Pillow may change pixels; the version
 
 ## Tried on a new place (2026-12-24)
 An empty folder for the Cowpens ran through these steps to `MAP LOCK OK`: a zoom 16 battle map without a crest line, a zoom 11 map with its desk sheet, one road from `roads_file` (about 5 minutes a map on 4 cores).
-Not covered by the script: finding the sources and the river names, tracing roads, choosing towns, the dive art copy, the 3D desk plates.
+Not covered by the script: finding the sources and the river names, tracing roads, choosing towns, the 3D desk plates (the dive pair is covered since 2026-12-25).
 Second pass (2026-12-25, from PIPELINE.md alone): a zoom 16 field with no creek named came out black with `MAP LOCK OK`; with creeks named, the field (4 to 6 min) and a zoom 11 map with its sheet (one place, no road, no town; 5 min) passed `--deep`.

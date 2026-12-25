@@ -26,11 +26,7 @@ A dummy film (`zz_pipeline_proof`, the Cowpens, 17 January 1781, three sentences
 8. Smaller: `build_scene.py` prints nothing about the look lock when it passes; MAP is the name in `maps.json`; `box_overlap.cjs` usage; the desk-shot preparation (cards, print, `--dump-uv`) written out; the least desk sheet config; mix A's stand-in music.
 
 ## Still not possible from the text alone
-- **The opening** (title from space, kit desk shot, the two dives, the plan gate to `V9 LOCK OK`): needs the two moving kit renders. Not run. `assemble_v9_km.sh` holds Kings Mountain's frame numbers.
-- **The clean cloud dive** (stage 8, first command): needs a wide map and a close map exactly 8x inside it, copied by hand into `marion/assets`. Not run.
-- **The recordings in `sound/es/`**: named in the spec, fetched by no script. For the effects stem the eight files were copied from Kings Mountain's local folder.
-- **Two gate crashes instead of failures**, left as they are (the V9 gate is the lock's own tool): `check_v9_lock.py --plan` on an unfilled skeleton (IndexError), and on a film shorter than a join in its manifest (ValueError).
-- `first_light/projects/km_atlas/spec.py` keeps Kings Mountain's `CAROLINA` / `BORDER` lines after `new_film.sh`; `tools/km_atlas_art.py` keeps `7 OCTOBER`. The film's README lists both files as set by hand.
+**The opening, the clean cloud dive, the recordings and the two gate crashes were put right on 2026-12-25 and tried on a second dummy: `OPENING_PROOF.md`** (the opening to `V9 LOCK OK` on the plan and on the assembled dummy film, from the document's stages 5 and 8 as rewritten). What that proof still left as handwork is listed there.
 - Roads, towns, sources, facts, the ear, the critics, packaging: handwork, as the document says.
 
 ## Run or only read

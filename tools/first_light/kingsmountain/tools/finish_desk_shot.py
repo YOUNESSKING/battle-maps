@@ -5,7 +5,7 @@ the cards, pin, thread, lettering and brass are outside the mask.   finish_desk_
 In opening_v9 use out/shot2_atlas_2j.mp4 instead of out/shot2_atlas.mp4."""
 import cv2, glob, hashlib, json, os, subprocess, sys
 import numpy as np
-W = os.environ.get('FIRST_LIGHT_WORK', '/home/user/kits/first-light/work_kingsmountain'); B = os.environ.get('BLENDER', '/home/user/kits/blender-4.4.1-linux-x64/blender'); HERE = os.path.dirname(os.path.abspath(__file__))
+W = os.environ.get('FIRST_LIGHT_WORK', '/home/user/kits/first-light/work_kingsmountain'); B = (os.environ.get('BLENDER') or next((p for p in ('/opt/blender/blender-4.4.1-linux-x64/blender', '/home/user/kits/blender-4.4.1-linux-x64/blender') if os.path.exists(p)), '/opt/blender/blender-4.4.1-linux-x64/blender')); HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, '/home/user/battle-maps/kingsmountain/desk/plate_tools'); import plate_colour as pc
 F = os.environ.get('DESK_FRAMES', f'{W}/frames/atlas_1920x1080_s8_30fps_6e1a612270'); M = f'{W}/v9/masks'; G = f'{W}/v9/atlas_2j'; blend = f'{W}/v9/atlas_directed.blend'; out = f'{W}/out/shot2_atlas_2j'; FIT = (0, 9, 100, 159, 194)
 rd = lambda f: cv2.imread(f)[..., ::-1]; f = lambda n: f'{F}/f_{n:04d}.png'
