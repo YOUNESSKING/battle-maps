@@ -66,8 +66,8 @@ def make_B():
     top = Image.new("L", (W, H)); d = ImageDraw.Draw(top); d.ellipse([(ax - R * 1.24) * K, (ay - R * 1.24) * K, (ax + R * 1.24) * K, (ay + R * 1.24) * K], fill=255); d.rectangle([(ax - wd / 2) * K, (ay + R * .74) * K, lx1 * K, ly1 * K], fill=255)
     sh = blank(); sh.paste(blank((0, 0, 0, 200)), (5 * K, 9 * K), top); im = over(im, blur(sh, 8)); o_ = old.copy(); o_.putalpha(top.filter(ImageFilter.GaussianBlur(1.5))); im = over(im, o_)   # the delivered seal and its label go back on top
     im.convert("RGB").save("youtube/thumb_v2_B_2560x1440.jpg", quality=94, subsampling=0); im.convert("RGB").resize((1280, 720), Image.LANCZOS).save("youtube/thumb_v2_B.jpg", quality=93, subsampling=0); print("saved v2 B", f)
-def make_C(BG="/mnt/project-files/thumbnails/src/bg_aerial_km_AI.jpg"):
-    """C, the Back Door look (PACKAGING_GUIDE 0c, variant A recipe): a painted bird's-eye view of the ridge (AI image, vidIQ, no people), OUR unit
+def make_C(BG="/mnt/project-files/thumbnails/src/bg_aerial_km_AI_r2.jpg"):
+    """C, the Back Door look (PACKAGING_GUIDE 0c, variant A recipe): a painted bird's-eye view of the ridge (AI image, vidIQ, no people; round 2: a low wooded hill, the first painting had cliffs the real hill does not have), OUR unit
     blocks, one sweep arrow, two torn tags, the portrait on dark at the right, the red band. Helpers: custer/tools/make_thumbs_new_cu.py."""
     import importlib.util, math
     av = sys.argv; sys.argv = ["x", "/tmp"]; sp = importlib.util.spec_from_file_location("cu", "../custer/tools/make_thumbs_new_cu.py"); cu = importlib.util.module_from_spec(sp); sp.loader.exec_module(cu); sys.argv = av
@@ -77,11 +77,11 @@ def make_C(BG="/mnt/project-files/thumbnails/src/bg_aerial_km_AI.jpg"):
     a = l[..., None] + (a - l[..., None]) * .80; a = np.clip((a - 12) * 1.16, 0, 255)                                   # slightly desaturated, a little more light
     dark = np.clip((X - 760) / 380, 0, 1) ** 1.25 * .90; a = a * (1 - dark)[..., None] + np.array([14, 9, 6], np.float32) * dark[..., None]; a *= (1 - np.clip((Y - 520) / 240, 0, 1) * .35)[..., None]
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
-    RG = 27                                                                                                               # the ridge top runs up to the right on screen
-    for (x, y), s_ in [((356, 302), 1.16), ((478, 240), 1.0), ((590, 180), .86)]: im = cu.block(im, (x, y), cu.RED, 58 * s_, 36 * s_, RG)        # Ferguson's Loyalists on the bare top
-    for (x, y), s_ in [((196, 286), 1.0), ((318, 196), .88), ((452, 128), .76), ((404, 436), 1.16), ((672, 296), .94), ((742, 206), .82)]: im = cu.block(im, (x, y), cu.NAVY, 58 * s_, 36 * s_, RG)   # the riflemen all round its foot
-    im = cu.sweep(im, cu.bez((716, 600), (660, 380), (474, 296), 80), 50, 30, grunge=True)                           # up the slope
-    im = cu.tag(im, (636, 84), "FERGUSON'S CAMP", 30, -3); im = cu.tag(im, (236, 92), "KINGS MOUNTAIN \u00b7 7 OCT 1780", 34, 2)
+    RG = 24                                                                                                               # the ridge top runs up to the right on screen
+    for (x, y), s_ in [((338, 292), 1.16), ((462, 234), 1.0), ((578, 184), .86)]: im = cu.block(im, (x, y), cu.RED, 58 * s_, 36 * s_, RG)        # Ferguson's Loyalists on the bare top
+    for (x, y), s_ in [((176, 236), 1.0), ((318, 166), .88), ((470, 118), .76), ((412, 424), 1.16), ((610, 338), 1.0), ((722, 232), .84)]: im = cu.block(im, (x, y), cu.NAVY, 58 * s_, 36 * s_, RG)   # the riflemen all round its foot
+    im = cu.sweep(im, cu.bez((640, 600), (560, 430), (486, 300), 80), 50, 30, grunge=True)                           # up the slope
+    im = cu.tag(im, (650, 96), "FERGUSON'S CAMP", 30, -3); im = cu.tag(im, (236, 92), "KINGS MOUNTAIN \u00b7 7 OCT 1780", 34, 2)
     p_, q = shelby_colour(); f = 372 / (q["chin"] - q["top"]); P = Image.fromarray((np.clip(p_, 0, 1) * 255).astype(np.uint8), "RGBA"); P = P.resize((int(P.width * f), int(P.height * f)), Image.LANCZOS)
     pl = Image.new("RGBA", (w, h)); pl.alpha_composite(P, (int(1040 - q["cx"] * f), int(34 - q["top"] * f))); al = np.asarray(pl.split()[3]).astype(np.float32) * np.clip((h - 4 - Y) / 90, 0, 1); pl.putalpha(Image.fromarray(al.astype(np.uint8)))
     e = ImageChops.subtract(pl.split()[3], pl.split()[3].filter(ImageFilter.GaussianBlur(5))); rim = Image.new("RGBA", (w, h), (255, 196, 130, 0)); rim.putalpha(e.point(lambda v: int(min(255, v * .7)))); cu.put(im, pl, off=(-12, 8), r=14, a=.7)
