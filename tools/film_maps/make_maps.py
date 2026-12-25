@@ -34,6 +34,8 @@ def bake(m, c):
     shutil.copy(f"assets/{m}_hd_lift.jpg", f"assets/{m}_hd_lift_plain.jpg"); run(m, "tools/make_land.py", m)
     if c.get("survey_dem"): run(m, "tools/fetch_3dep_km.py", m)
     rivers(m, c); run(m, "kit/make_w.py", m, f"assets/{m}_w.jpg", f"close=assets/{m}_w_close.jpg"); run(m, "kit/make_m.py", m)
+    from PIL import Image; Image.MAX_IMAGE_PIXELS = None
+    if Image.open(f"assets/{m}_m.jpg").convert("L").resize((64, 36)).getextrema()[1] < 8: sys.exit(f"STOPPED: assets/{m}_m.jpg is black. The painter needs at least one river or creek inside the map: name one in places.py (nhd + rivers) and its subregion in maps.json hu4, delete kit/data/rivers_{m}.json, run again")
     if c.get("border"): run(m, "tools/draw_border_km.py", m)
     if c.get("art"):                                                 # a committed picture IS the map: the chain made only its masks and projection
         for suf, src in c["art"].items(): t = f"assets/{m}_m{suf}.jpg"; os.path.lexists(t) and os.remove(t); shutil.copy(f"{R}/{src}", t); print("  copied", src)

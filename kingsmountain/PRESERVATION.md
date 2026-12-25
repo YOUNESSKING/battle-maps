@@ -53,7 +53,7 @@ Work folder `/home/user/kits/first-light/work_kingsmountain` (W). Set it up as i
 then put `03_kit_shots` over it. `export BLENDER=/home/user/kits/blender-4.4.1-linux-x64/blender`.
 
 ```
-bash v9/rebuild_atlas.sh PROOF.jpg # desk print + scene (desk/plate_tools/make_atlas_print.py)
+bash v9/rebuild_atlas.sh ""        # desk print without names + its scene (desk/plate_tools/make_atlas_print.py)
 bash v9/orbit.sh                   # = render_hero.sh orbit --dur 7.0 --land 1.02 --land-place 2.28 --land-third 5.24 --res 1920x1080
 bash v9/atlas.sh                   # = render_hero.sh atlas --res 1920x1080 --name-color 0.93,0.87,0.70 --hide "Typeset,Wax underline,Draughtsman pencil" --loupe 2.3,-1.3
 bash v9/chain.sh                   # all four shots one after the other, resumable

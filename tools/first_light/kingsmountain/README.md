@@ -46,6 +46,8 @@ the events on the output clock, so the landings fall on the frames above:
 
 ## Rebuild from nothing (about 2 minutes, no render)
 
+On the build machine (checked 2026-12-25) the unzipped kit is `$K/kit` itself, with no `First Light` folder inside: read `"$K/kit/First Light"` below as `$K/kit`. A new film's work folder and its plate scene: `PIPELINE.md` stage 5.
+
 ```
 K=/home/user/kits/first-light; W=$K/work_kingsmountain
 cp -a "$K/kit/First Light" "$W/First Light"                                   # only if the copy is missing

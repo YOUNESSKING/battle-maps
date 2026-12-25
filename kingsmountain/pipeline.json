@@ -1,0 +1,13 @@
+{
+ "_": "Read by tools/pipeline_check.py. Findings a person has LOOKED at and accepted, each with its reason; everything else fails the check.",
+ "land_accept": {
+  "d0": {"65-minutes": "the count stops at 78.00 s, inside its own word sixty-five (77.63-78.21 s)"},
+  "v9_home": {
+   "loyalists-2": "five boxes set down one after the other, 5 frames apart, from the word rested on",
+   "loyalists-3": "the same row of five boxes",
+   "americans-who-would-fight-for-the-king": "opening card: its fade starts on Americans (8.04 s) and ends 4 frames later (STYLE_LOCK 2i; V9 gate C and G pass)"
+  },
+  "ovl_v9": {"about-1000": "opening card: its fade starts on about (12.25 s) and ends 3 frames later (STYLE_LOCK 2i; V9 gate C and G pass)"}
+ },
+ "qa_accept": [{"at": 131.6, "kind": "black", "why": "the CHAPTER ONE card, 1 s on dark"}]
+}
