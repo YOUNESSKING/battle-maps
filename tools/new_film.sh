@@ -42,7 +42,7 @@ def sub(p, *ab):
     open(p, "w").write(s)
 J = lambda p, o: open(p, "w").write(json.dumps(o, indent=1, ensure_ascii=False) + "\n")
 sub("tools/tts_names.py", (r"PHON = \{.*?\}\n", "PHON = {}      # name: exact Kokoro phonemes; how to find them: tts/PRONUNCIATION.md\n"), (r"Kings Mountain #30[^.\n]*\.", TITLE + "."))
-sub("tools/furniture_km.py", (r'ROWS = \[\[.*?\]\]\n', 'ROWS = [["blue", "SET key_rows"], ["red", "IN edit.json"]]\n'))
+sub("tools/furniture_km.py", (r'ROWS = \[\[.*?\]\]\n', 'ROWS = [["blue", "SET key_rows"], ["red", "IN edit.json"]]\n'), (r'f"\{K\}/desk/assets/fonts"\)', 'f"{K}/desk/assets/fonts", f"{K}/kit/fonts")'))      # the slips' fonts without a built demo scene
 sub("tools/apply_units_km.py", (r'    # Ferguson = his authentic[^\n]*\n', ""), (r'    for im in \("ferguson_head[^\n]*\n', ""), (r'    # the pennant under a British banner.*?gb_flag_1606\.png"\)\n', ""))
 sub("tools/desk_plates_build_km.sh", (r'T="d0 .*?"\n', "T=$(grep -vE '^ *(#|$)' desk/scenes.txt)      # name sheet FIRST LAST [--pre S] [--post S]\n"), (r"default: all 15;[^)]*", "default: all of desk/scenes.txt"))
 sub("desk/plates_plan.py", (r'"d0 f1 [^"]*"\.split\(\)', '[l.split()[0] for l in open(f"{K}/scenes.txt") if l.strip() and l.strip()[0] != "#"]'))
@@ -51,8 +51,11 @@ sub("tools/master_km.sh", (r'P=\(\); for r in "0 487\.36667" "487\.36667 958\.26
     (r' {6}W="0 487[^\n]*', ""))
 sub("tools/voice_splice_km.py", (r'WHAT WAS FIXED WITH IT.*?"""', 'Worked example (three words): kingsmountain/tools/voice_splice_km.py."""'))
 sub("tools/assemble_full.py", (r"SCENES = \{.*?\n\}\n", "SCENES = {}      # scene name -> (first tag, last tag); only for mix B's music bed and the old assembly\n"), (r'CHAPTERS = \[\("k-1".*?\)\]', "CHAPTERS = []"))
-sub("desk/build_desk.py", (r"<title>Kings Mountain desk", "<title>" + PX + " desk"))
-for p in glob.glob("first_light/projects/*/spec.py"): sub(p, (r'"year": "[^"]*"', '"year": "TODO"'), (r'"place": "[^"]*"', '"place": "TODO"'))
+sub("desk/build_desk.py", (r"<title>Kings Mountain desk", "<title>" + PX + " desk"), (r"ALIAS = \{.*?\}\n", "ALIAS = {}      # short picture name used in the scenes -> file name in assets/media/archive\n"),
+    (r"i0, i1 = ks\.index\(a\.first\), ks\.index\(a\.last\)", 'kx = lambda k: ks.index(k if k in ks else "DESK: " + k); i0, i1 = kx(a.first), kx(a.last)'))      # word_times.py names a [DESK: k-1 ...] paragraph "DESK: k-1": the bare key works everywhere
+sub("desk/kit/desk.js", (r"const pages=o\.pages\|\|\[\[.*?\]\];", "const pages=o.pages||[];"), (r"const p=PARA\[para\]; if\(!p\)", 'const p=PARA[para]||PARA["DESK: "+para]; if(!p)'))      # no papers of another film on the desk
+sub("tools/desk_plates_build_km.sh", (r'  \[ "\$s" = d0 \] \|\| \{ a="DESK: \$a"; b="DESK: \$b"; \}\n', ""))
+for p in glob.glob("first_light/projects/*/spec.py"): sub(p, (r'"year": "[^"]*"', '"year": "TODO"'), *([] if "km_plate" in p else [(r'"place": "[^"]*"', '"place": "TODO"')]))      # the plate's "PLATE" is never seen, and the kit refuses to build it with another word
 sub("first_light/projects/km_orbit/spec.py", (r'"credit": "[^"]*", "line1": "[^"]*", "line2": "[^"]*"', '"credit": "TODO", "line1": "TODO", "line2": "TODO"'))
 # skeletons
 K = json.load(open("../kingsmountain/build/edit.json"))

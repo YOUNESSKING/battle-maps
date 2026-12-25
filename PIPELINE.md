@@ -5,6 +5,7 @@ Commands come from the scripts and logs. Times are ours; they ran beside other w
 **2k maps, 2j home map, 2i whole film, 2h unit boxes, 2g battle** (all in `STYLE_LOCK.md`).
 
 `FILM` = the film's folder. Commands run in `FILM/` unless "root" is said. `_km` in a tool's name means this pipeline, not one film. `KIT=/home/user/kits/first-light`, `W=$KIT/work_FILM`.
+**Tried from this file alone on 2026-12-25** (a three-sentence Cowpens dummy, every stage on a small sample, about 45 minutes): what ran, what was wrong here and what still cannot be done from the text is in `research/pipeline_proof/NOTES.md`. The order that works is not quite the order of the numbers: **4 maps, 2 script, 3 voice, 7 battle; then 6 build the desk scenes, 5 plates, 6 render; 9 a first cut; 8 the opening last** (its gate needs the first cut's voice stem).
 
 | # | Stage | Ours | Lock | Gate |
 |---|---|---|---|---|
@@ -42,13 +43,14 @@ Archive: `python3 tools/doc_kit/loc_fetch.py` (root; slow on purpose). Wikimedia
 Time: 16:23 to 16:39 for the two fact files; fact check by 17:03. Owner: the topic.
 
 ## 2. Script
-In: the facts. Out: `script.md` (3,616 words, 22 min 47 s). Tags: `[DESK: key | sheet | ...]`, `[MAP: key | map | ...]`.
+In: the facts. Out: `script.md` (3,616 words, 22 min 47 s). Tags: `[DESK: key | sheet | ...]`, `[MAP: key | map | ...]`, each under a `## chapter` heading (text before the first heading is not spoken).
+In `word_times.json` a `[MAP: h-1 ...]` paragraph is `h-1` and a `[DESK: k-1 ...]` paragraph is `DESK: k-1`. `desk/scenes.txt`, `D.P("k-1", ...)` in a desk scene and `build/edit.json` take the bare `k-1`; `word_times.py phrase` wants `"DESK: k-1"`.
 Rules: stakes in the first sentence, one open loop paid off in the last minute, no hero name before its turn, every line sourced. Fix the facts BEFORE the voice.
 Time: v1 at 16:42, v1.1 after the fact check at 17:25.
 
 ## 3. Voice and word times
 ```
-cd ../tts && python3 ../FILM/tools/narrate.py                              # Kokoro am_michael -> audio/voice.wav, audio/timing.json (names: tools/tts_names.py)
+(cd ../tts && python3 ../FILM/tools/narrate.py)                            # in brackets: the next lines run in FILM/. Kokoro am_michael -> audio/voice.wav, audio/timing.json (names: tools/tts_names.py)
 cp audio/voice.wav audio/voice_kokoro.wav
 /home/user/cb-venv/bin/python ../tts/convert_voice.py audio/voice_kokoro.wav ../tts/voices/test_A_chatterbox.mp3 audio/voice_A.wav       # voice A; resumes from voice_A.wav.parts
 ~/.venvs/doc_kit/bin/python ../tools/doc_kit/word_times.py make audio/voice.wav --timing audio/timing.json -o audio/word_times.json     # every cue comes from here
@@ -58,8 +60,8 @@ cp audio/voice.wav audio/voice_kokoro.wav
 - **One changed line:** re-voice that paragraph into its own time slot (`tools/revoice_fixed.py`), convert it alone, splice it. Nothing else moves.
 - **A word voice A changed** (we had three: "rode" heard as "rolled"): converting again gives the same mistake. Re-speak the sentence in Kokoro with one phoneme changed, convert that clip alone with `tools/voice_patch_km.py OUTDIR CLIP.wav`, set its level (clips came out 0.8 to 1.7 dB quieter), then `tools/voice_splice_km.py a|k CLIP.wav CLIP_T0 T0 T1` for voice A and Kokoro, run `convert_voice.py` again to join, and `word_times.py make ... --only KEY`.
 - After ANY change of the voice: rebuild and re-render the scenes of the changed paragraphs.
-Time: Kokoro not measured; voice A 69 chunks from 17:27 to 04:33 beside renders, about 2.5 min a chunk when free, 9 when not. Word times not measured.
-Gate: two transcriptions agree; then **a person listens**. No agent can hear. Name the doubtful words with their times.
+Time: on 25 s of voice, machine busy: Kokoro 11 s, word times 18 s, voice A 4 min (one chunk). On the film: voice A 69 chunks from 17:27 to 04:33 beside renders, about 2.5 min a chunk when free, 9 when not. Word times not measured.
+Gate: `python3 ../tools/doc_kit/word_times.py report audio/word_times.json` (how many words were heard, guessed, placed between); two transcriptions agree; then **a person listens**. No agent can hear. Name the doubtful words with their times.
 
 ## 4. Maps and sheets
 **Not described here on purpose: `tools/film_maps/README.md` (STYLE_LOCK 2k) is the recipe.** Nobody paints a map.
@@ -67,31 +69,39 @@ Gate: two transcriptions agree; then **a person listens**. No agent can hear. Na
 python3 tools/film_maps/make_maps.py FILM           # root
 python3 tools/check_map_lock.py FILM                # root: MAP LOCK OK, before the scenes and before assembly; --deep once before delivery
 ```
-Out: battle map, wide and close map, desk sheets, proof sheet. LOOK at the proof. Time: 16:26 to 17:09 for five maps, with two repeats.
+Out: battle map, wide and close map, desk sheets, proof sheet. LOOK at the proof: the lock check passes a black map.
+**Every map needs a river or creek inside it** (name it in `places.py`, its subregion in `hu4`): the locked painter turns a map without water black. `make_maps.py` stops on that since 2026-12-25. Time: 16:26 to 17:09 for five maps, with two repeats.
 
 ## 5. The 3D shots and the desk plates (licensed kit, outside git)
 In: the desk sheets, the title words with their times. Out, in `$W`: `plates/`, `out/shot1_orbit.mp4`, `out/shot2_atlas_2j.mp4`, `out/shotA_rise.mp4`, `out/shotB_pullback.mp4`.
-1. Kit, Blender 4.4.1, scenes: `tools/first_light/README.md` and `tools/first_light/kingsmountain/README.md` ("Rebuild from nothing"). Copy `FILM/first_light/` into `$W`. `export BLENDER=/home/user/kits/blender-4.4.1-linux-x64/blender`.
-2. Desk plates, plate mode (`desk/README.md`): 23 stills, 3840x2160, 4 to 15 min each, 01:18 to 04:56.
+1. Kit, Blender 4.4.1: `tools/first_light/README.md`; the title and desk-shot scenes: `tools/first_light/kingsmountain/README.md` ("Rebuild from nothing"). The work folder, from `FILM/` (tried 2026-12-25; on this machine the unzipped kit IS `$KIT/kit`, there is no `First Light` folder inside it):
 ```
-python3 desk/plates_plan.py --write; python3 desk/plate_tools/render_plates.py; python3 desk/plates_plan.py --scenes
+export BLENDER=/home/user/kits/blender-4.4.1-linux-x64/blender; KIT=/home/user/kits/first-light; W=$KIT/work_FILM
+mkdir -p $W && cp -a $KIT/kit "$W/First Light" && cp -a first_light/. $W/ && cp desk/plate_tools/render_plate_aim.sh $W/ && cp -a first_light/projects/. "$W/First Light/projects/"
+P="$W/First Light/projects/km_plate/photos"; mkdir -p "$P"; python3 -c "import sys; from PIL import Image; P = sys.argv[1]; Image.new('RGB', (5400, 4050), (219, 204, 161)).save(P + '/map.jpg'); [Image.new('RGBA', (1200, 800), (0, 0, 0, 0)).save(f'{P}/{n}.png') for n in ('date', 'subject')]" "$P"      # the plate's blank print and cards
+KIT="$W/First Light" python3 -I $KIT/tools/fl.py editable km_plate          # 6 s; leave "place": "PLATE" in its spec.py, the kit refuses other words there
+```
+   Another work folder: `FIRST_LIGHT_WORK`, `PLATES_DIR` and `KIT_WORK` (all three) name it to our tools; the `cd` lines in `$W/v9/*.sh` and `../tools/fl.py` in `v9/rebuild_atlas.sh` must then be changed by hand.
+2. Desk plates, plate mode (`desk/README.md`): 23 stills, 3840x2160, 4 to 15 min each, 01:18 to 04:56 (the dummy: 296 s and 189 s). **The desk scenes must be BUILT first** (stage 6, first command): the plan reads their cameras.
+```
+python3 desk/plates_plan.py --write; python3 desk/plate_tools/render_plates.py; python3 desk/plates_plan.py --scenes      # then build the scenes again
 ```
 3. The moving shots, one resumable queue in `$W`: title, desk shot, rise, pull-back; then grade and encode.
 ```
 setsid nohup bash v9/chain.sh >> v9/chain.log 2>&1 < /dev/null &
 bash FILM/first_light/finish_shots.sh               # root
 ```
-Set the title times in `v9/orbit.sh` and the settings in `v9/atlas.sh` first. Local: 111 s a frame for the title, 71 s for the desk shot.
+First: the title times in `v9/orbit.sh`, the settings in `v9/atlas.sh`, year and place in `projects/km_orbit|km_atlas/spec.py`, the date in `tools/km_atlas_art.py`, sheet and place in `desk/plate_tools/make_atlas_print.py`; then in `$W`: `mkdir -p "First Light/projects/km_atlas/photos"; python3 -I tools/km_atlas_art.py cards "First Light/projects/km_atlas/photos" "First Light/Blender/assets/fonts"; bash v9/rebuild_atlas.sh ""; bash v9/atlas.sh --check --dump-uv v9/v9_atlas_uv.json` (seconds; the gate's name check reads that file). Local: 111 s a frame for the title, 71 s for the desk shot.
 4. **RunPod is the standard for the moving shots** (`tools/first_light/README.md`, last section): `python3 research/runpod/deploy_blender.py WORKDIR` ... `--stop`. Ours: 408 frames, 37 min, $0.18, 5 to 7 s a frame. Compare 3 frames first. The title and the plates were never tried on a pod.
 Owner: spending, every time. Never print the key; end with an empty pod list. Kit files, renders and clips never go into git.
 
 ## 6. Desk scenes, readings, cards
 In: `desk/scenes-src/<scene>.js`, plates, word times, `desk/scenes.txt`. Out: `desk/renders_p/<scene>.mp4`. Brief: `BRIEF_DESK.md`; manual: `desk/README.md`.
 ```
-bash tools/desk_plates_build_km.sh SCENE            # build on the 3D desk
+bash tools/desk_plates_build_km.sh SCENE            # build on the 3D desk (the drawn desk until its plates exist); SCENE = a line of desk/scenes.txt
 python3 desk/proof.py SCENE 4.2 9 --plates          # stills: LOOK
 python3 desk/land_check.py SCENE --plates           # every text on its word
-node desk/box_overlap.cjs ...                       # no two boxes touch (usage in its header)
+node desk/box_overlap.cjs desk/scenes_p/SCENE       # no two boxes touch
 PLATES=1 bash tools/desk_rq_km.sh SCENE ...         # render, hyperframes 0.10.65
 ```
 - A reading over a battle is an overlay scene: `python3 desk/build_desk.py ovl_x SHEET P1 P2`; the assembly photographs it (`tools/overlay_km.py`).
@@ -101,12 +111,13 @@ Time: 3 to 9 min a scene when the machine is free, 86 min for all 15. We rendere
 ## 7. Battle scenes
 In: `scenes-src/<scene>.js`. Out: `renders_v5/<scene>.mp4`. Brief: `BRIEF_BATTLE.md`. **2g look, smoke untouched, 2h boxes.**
 ```
-python3 kit/build_scene.py SCENE MAP P1 P2 --borrow      # LOOK LOCK OK + lint, or it stops
+python3 kit/build_scene.py SCENE MAP P1 P2 --borrow      # MAP = its name in maps.json. It stops on a broken look lock or lint and says nothing about them when they pass (the gate itself: table below)
 python3 tools/apply_units_km.py SCENE                    # -> scenes_v5/SCENE (boxes, banners, the old plaque hidden)
 python3 tools/snap_km.py scenes_v5/SCENE OUT.jpg 2,6,10  # stills: LOOK
 export PATH=/root/hf0104/node_modules/.bin:$PATH         # hyperframes 0.10.4 for the battle only
 flock /tmp/render.lock env PRODUCER_PAGE_UNRESPONSIVE_TIMEOUT_MS=240000 bash ../tools/doc_kit/render_queue.sh renders_v5 scenes_v5/SCENE ...
 ```
+Scene source: the calls are in `research/look_lock_stylew/LOCK.md` section 3 (`BW.gl` with one `BW.smoke` preset, `UNIT`, `BW.musketVolley`); take the still half a second after a volley starts, the smoke is not there before.
 Time: 200 to 1,120 s a scene, 112 min for all 12. Gate on the render: dark frames and flash sync, inside `gates_km.py`.
 
 ## 8. The opening, the dives and the rises
@@ -118,6 +129,7 @@ bash tools/assemble_v9_km.sh                        # v9_orbit_km.py (bt709, dot
 python3 ../tools/check_v9_lock.py v9_lock_manifest.json --plan          # V9 LOCK OK
 ```
 What to change in the spec: `tools/first_light/opening_v9/README.md`. Measure the cloud's white inside; it is never shown.
+**The plan gate passes only after the first cut.** It wants: the title words, cues and flag list in `build/v9_spec.json` (an unfilled skeleton makes the gate crash, not fail); the effects stem (`sound/es/` must hold the recordings named in the spec: the owner's Epidemic Sound account, see `sound/SOURCES.md`; no script fetches them); `$W/v9/v9_atlas_uv.json` (stage 5); and `build/v9/voice_stem.wav`, which only `mix_a_km.py` writes, and only once `build/v9/opening.mp4` exists. So: `assemble_v9_km.sh` (its gate fails A11), a first cut (stage 9), `python3 tools/v9_stemduck_km.py`, the gate again. The frame numbers in `assemble_v9_km.sh` (165, 195, 310, 558) are Kings Mountain's: change them with the spec.
 **Every later dive and rise:** `"passes"` in `build/edit.json` (`tools/cloudpass_km.py`). The 3D rise and the last pull-back with our own pins and slips on them:
 ```
 python3 tools/v9_rise_km.py rise; python3 tools/v9_rise_km.py pullback
@@ -132,6 +144,8 @@ setsid nohup flock /tmp/render.lock bash tools/master_km.sh > logs/master.log 2>
 ```
 - `mix_a_km.py`: voice A once, beds ridden and ducked, each shot on its flash, -14 LUFS; the limiter steps down until the ENCODED file is at -2 dBTP or lower.
 - Pilot first (`PILOT=1`), about 100 s, through both critics.
+- A part, without the gates: `python3 tools/assemble_km.py --from 9 --to 19 --height 480; python3 tools/mix_a_km.py --from 9 --to 19` -> `build/KM_video_9-19_480p.mp4`, `build/KM_mix_A.wav` (19 s for 10 s of film).
+- Without `beds` in the edit or files in `sound/es/`, mix A lays the locked music under the voice as a stand-in and says so: fine for a cut, never for the master.
 Time: picture 68 min for the first cut with an empty cache (two threads), 109 s when little changed; master 16:19 to 16:48: picture 14 min, sound and encode 3, gates and preview 12.
 
 ## The gates

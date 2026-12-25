@@ -15,7 +15,7 @@ python3 tools/check_map_lock.py FILM --deep  # 8. must print MAP LOCK OK
 
 **3. `maps.json`** (example: `kingsmountain/maps.json`). Per map: `kind`, `lat`, `lon`, `zoom`, and
 - `survey_dem`: true for the closest battle map (USGS 3DEP; needed above zoom 14, the open tiles end at zoom 15). USA only.
-- `hu4`: the USGS subregions (4 digits) the map touches; find them on the USGS "hydrologic unit" map. Empty = no named river.
+- `hu4`: the USGS subregions (4 digits) the map touches; find them on the USGS "hydrologic unit" map. Empty = no river fetched, and then the map comes out BLACK: the locked painter needs at least one river or creek inside every map (`nhd` + `rivers` in places.py). On a zoom 16 field name several creeks: only some are in the data under that name (the chain prints which were not found).
 - `smooth`: 2.2 at zoom 9, 1.4 at zoom 7, nothing closer. `natural_earth`: true at zoom 7 or wider, or outside the USA.
 - `border`: true draws the lines of `BORDERS` (places.py).
 - `relief_as`: the Kings Mountain map of the same scale: `kmridge` z16, `km14` z14, `kmwide` z11, `carolinas` z9, `east` z7.
@@ -26,7 +26,7 @@ python3 tools/check_map_lock.py FILM --deep  # 8. must print MAP LOCK OK
 **4. `kit/data/places.py`**: per map the river names to fetch and their widths, woods share, circles kept free of woods, `CREST`, `BORDERS`. The template holds the locked numbers per scale: keep them.
 River names for lettering: `SRC` in `kit/river_lines.py`.
 
-**5. Desk sheets**: `desk/places_<sheet>.json` (copy `kingsmountain/desk/places_carolinas.json`; rules: STYLE_LOCK 2j). Handwork that no script does:
+**5. Desk sheets**: `desk/places_<sheet>.json` (copy `kingsmountain/desk/places_carolinas.json`; rules: STYLE_LOCK 2j). The least that bakes: `look` "2j", `plate` ["FILM/assets/<map>_m.jpg"], `fs`, `town_k`, `places` [{"key": a GEO.json point, "name", "side", "size"}], `towns` {}, `roads` [], `big_rivers` [], `ridge` {"at": point, "k", "a"}, `key` {"title", "xy", "k", "rows", "miles", "px_per_km"}. Handwork that no script does:
 - roads: trace them from a sourced period map and write `research/ROADS_<name>.json` = `{"id": {"source": "...", "acc_m": 5000, "ll": [[lat, lon], ...]}}`; name it in `"roads_file"`. No source, no road.
 - towns: one line per town in `desk/towns_2j/make_towns_2j.py` (house count of the date), run it; each town a different picture.
 - `ridge.at` = the GEO.json point the small painted ridge starts from; the key plate's empty corner, title and scale.
@@ -54,6 +54,7 @@ Other versions of numpy / scipy / OpenCV / Pillow may change pixels; the version
 
 ## When the check fails
 - *missing files*: maps are not in git. Run `make_maps.py FILM`.
+- *a black map* (`make_maps.py` stops on it since 2026-12-25; the lock check does NOT see it): no water inside the map. Name a creek, delete `kit/data/rivers_<map>.json`, run the map again.
 - *not the file the chain wrote* / *changed after the maps were made*: run `make_maps.py FILM MAP` again. Never repair a map by hand.
 - *not the locked painter*: take the file back from `kingsmountain/` or `littlebighorn/`. A new painter needs the owner.
 - *the scene shows another version*: build that scene again.
@@ -61,3 +62,4 @@ Other versions of numpy / scipy / OpenCV / Pillow may change pixels; the version
 ## Tried on a new place (2026-12-24)
 An empty folder for the Cowpens ran through these steps to `MAP LOCK OK`: a zoom 16 battle map without a crest line, a zoom 11 map with its desk sheet, one road from `roads_file` (about 5 minutes a map on 4 cores).
 Not covered by the script: finding the sources and the river names, tracing roads, choosing towns, the dive art copy, the 3D desk plates.
+Second pass (2026-12-25, from PIPELINE.md alone): a zoom 16 field with no creek named came out black with `MAP LOCK OK`; with creeks named, the field (4 to 6 min) and a zoom 11 map with its sheet (one place, no road, no town; 5 min) passed `--deep`.
