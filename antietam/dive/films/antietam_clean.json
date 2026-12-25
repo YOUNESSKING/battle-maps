@@ -1,0 +1,69 @@
+{
+ "name": "Antietam: what happened to the 23,000 who fell: the CLEAN dive, no pins, no plaque, no labels. maps, closeBox and target are written by tools/film_maps/make_maps.py (DIVE PAIR OK); TODO: gradeMatch, landKey from the finished maps",
+ "maps": {
+  "wide": "TODO",
+  "wideSize": [
+   2880,
+   1620
+  ],
+  "close": "TODO",
+  "closeBox": [
+   0,
+   0,
+   360,
+   202.5
+  ]
+ },
+ "K": 1.6,
+ "target": [
+  0,
+  0
+ ],
+ "sw": 7.5,
+ "landDur": 1.4,
+ "dur": 9.7,
+ "landKey": {
+  "at": [
+   1518.0,
+   706.0
+  ],
+  "dist": 45.98,
+  "tilt": 7,
+  "yaw": 0,
+  "fov": 32
+ },
+ "gradeMatch": {
+  "M3": [
+   74.3,
+   78.9,
+   54.7
+  ],
+  "S3": [
+   17.2,
+   15.5,
+   12.0
+  ],
+  "M2": [
+   73.8,
+   78.3,
+   47.2
+  ],
+  "S2": [
+   19.2,
+   17.0,
+   13.7
+  ]
+ },
+ "plaque": {
+  "t": 98,
+  "month": ""
+ },
+ "roads": {},
+ "pins": [],
+ "flagsOffBeforeSwap": 0.2,
+ "trace": {
+  "roads": [],
+  "t0": 98,
+  "t1": 99
+ }
+}

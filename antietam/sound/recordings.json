@@ -1,0 +1,201 @@
+{
+ "_": "Every sound recording the tools of antietam open that is NOT in git under this film. The files themselves never go into git (licensed audio; the repository is public). Check: python3 tools/check_recordings.py antietam (repo root); format: its -h. Licence notes and where each sound is heard: sound/SOURCES.md. Fill it as the sound is chosen: one entry per recording, with the title and the Epidemic Sound id AT THE MOMENT OF DOWNLOAD (an id that is not written down has to be searched again by title). The six TODO entries are the cue kinds of the opening (build/v9_spec.json, sfx.cues: every cue file must be here). The skeleton spec still carries Kings Mountain's cue file names: if this film keeps those recordings, copy their entries from kingsmountain/sound/recordings.json; if not, change the spec and this list together. Add one entry per music track (\"source\": \"epidemic-sound-music\", \"match\": \"sound/es/ES_<track>*.wav\", \"count\", \"stems\") and per mix A effect (build/edit.json beds and fx). The kit entries below are complete: tools/new_film.sh copied those files.",
+ "recordings": [
+  {
+   "file": "sound/es/ES_Ambience, Scifi, Space, Dark, Airy Tone, Drone - Epidemic Sound.wav",
+   "name": "Ambience, Scifi, Space, Dark, Airy Tone, Drone",
+   "source": "epidemic-sound-sfx",
+   "id": "5cca9426-deef-410c-9432-28ee90d1521a",
+   "used_by": "build/v9_spec.json sfx cue (the opening)",
+   "sha256": "39178e28bd264fd23202685f62e77e14b320affa913056b21611a54a696e525e",
+   "seconds": 37.639
+  },
+  {
+   "file": "sound/es/ES_Designed, Boom, Cinematic Hit, Low Boom - Epidemic Sound.wav",
+   "name": "Designed, Boom, Cinematic Hit, Low Boom",
+   "source": "epidemic-sound-sfx",
+   "id": "240e5b47-f13f-49e8-a66a-75720e0a2428",
+   "used_by": "build/v9_spec.json sfx cue (the opening)",
+   "sha256": "e810f2b77bace870a36aa0f4202bcd6865a5dbe137916f288728f13cb2dbde84",
+   "seconds": 3.499
+  },
+  {
+   "file": "sound/es/ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
+   "name": "Designed, Boom, Cinematic, Deep, Boom, Impact",
+   "source": "epidemic-sound-sfx",
+   "id": "2f0a40ab-f23a-4927-a911-1d70459d52e7",
+   "used_by": "build/v9_spec.json sfx cue (the opening)",
+   "sha256": "f284f3adb26d52e11e557067144459b044a3110ca170fba6100f979e77f0afc1",
+   "seconds": 2.8
+  },
+  {
+   "file": "sound/es/ES_Designed, Riser, Transition, Whoosh, Fast, Short 02 - Epidemic Sound.wav",
+   "name": "Designed, Riser, Transition, Whoosh, Fast, Short 02",
+   "source": "epidemic-sound-sfx",
+   "id": "fc7fc7a3-57a4-47fa-9172-028fd3ec73d9",
+   "used_by": "build/v9_spec.json sfx cue (the opening)",
+   "sha256": "ebfb7265a270ac855494a6e0fd56cfa299f3e0d33f8eab44823d87bdee5f5625",
+   "seconds": 3.594
+  },
+  {
+   "file": "sound/es/ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
+   "name": "Swooshes, Whoosh, Wind Pass By 18",
+   "source": "epidemic-sound-sfx",
+   "id": "f1076c11-e165-4cd6-8daf-28671149529a",
+   "used_by": "build/v9_spec.json sfx cue (the opening)",
+   "sha256": "36ba11de4acd5f20bd3801b3fbd7088f8baf6ff47e27d89d4e6a0e2b49540f86",
+   "seconds": 4.251
+  },
+  {
+   "file": "sound/es/ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
+   "name": "Cloth, Impact, Coat, Childs, Land On Floor 01",
+   "source": "epidemic-sound-sfx",
+   "id": "9b684bf1-707b-41ab-a1de-c9f856a380f5",
+   "used_by": "build/v9_spec.json sfx cue (the opening)",
+   "sha256": "87088217892ce20da997974aaef667a65c114a3555792a40f07828158d35936f",
+   "seconds": 0.6
+  },
+  {
+   "file": "sound/es/ES_Swooshes, Whoosh, Wind, Crisp, Cinematic 03 - Epidemic Sound.wav",
+   "name": "Swooshes, Whoosh, Wind, Crisp, Cinematic 03",
+   "source": "epidemic-sound-sfx",
+   "id": "7e4201d0-2b7a-44c6-8d51-ccd9dba0a7f8",
+   "used_by": "build/v9_spec.json sfx cue (the opening)",
+   "sha256": "82b3a292f624a511cd2b69a4508280b43f8faa5ce2a86c0105f4558ee04d8f82",
+   "seconds": 5.32
+  },
+  {
+   "file": "sound/es/ES_Rocks, Impact, Heavy, Drop On Ground, Grit - Epidemic Sound.wav",
+   "name": "Rocks, Impact, Heavy, Drop On Ground, Grit",
+   "source": "epidemic-sound-sfx",
+   "id": "315b1ed5-cdb5-4043-b4ac-88fb0812f919",
+   "used_by": "build/v9_spec.json sfx cue (the opening)"
+  },
+  {
+   "file": "assets/media/sfx/candidates/cand1_hit.wav",
+   "name": "candidates/cand1_hit.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/candidates/cand1_hit.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "5195b00fe184ff7b77ee8197bc3a254eece9add9716e7608360b4f0cc411ef64"
+  },
+  {
+   "file": "assets/media/sfx/candidates/cand2_hit.wav",
+   "name": "candidates/cand2_hit.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/candidates/cand2_hit.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "616c6fd405065fa13fd9dfd799ef57e91fd52454c7dd1f7eec2c7fc081be90ed"
+  },
+  {
+   "file": "assets/media/sfx/candidates/cand3_hit.wav",
+   "name": "candidates/cand3_hit.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/candidates/cand3_hit.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "647d9f3ca603c6ff4bfb893cc4c3bd8e4e7c1199e9cbc172f70e9c63b0d6ee68"
+  },
+  {
+   "file": "assets/media/sfx/candidates/cand4_hit.wav",
+   "name": "candidates/cand4_hit.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/candidates/cand4_hit.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "86218c20feaff9c6316113a80c5fbe04f4f17cd024fd97f4801b897276691f09"
+  },
+  {
+   "file": "assets/media/sfx/gun_fire.wav",
+   "name": "gun_fire.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/gun_fire.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "503e3b2c1fc79dfd111f30d3c5663af9abd5ee3982a9abbc7a4a1e272aa24dd0"
+  },
+  {
+   "file": "assets/media/sfx/mortar_thump.wav",
+   "name": "mortar_thump.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/mortar_thump.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "2ca6f41da2feb6b422ee041e2bb4a4aa6f66ce160c4cb0fe27dffe41286be99e"
+  },
+  {
+   "file": "assets/media/sfx/jet_flyby.wav",
+   "name": "jet_flyby.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/jet_flyby.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "3c2f694a9d772660e4afa156e53d08aa8de6c2ecc6792189646cf5469df0e324"
+  },
+  {
+   "file": "assets/media/sfx/prop_flyby.wav",
+   "name": "prop_flyby.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/prop_flyby.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "71e1e60d51cdf6a461ac627c277c898c2c0be9c4b2e50bbadd18709fc8f6a72c"
+  },
+  {
+   "file": "assets/media/sfx/heli_flyby.wav",
+   "name": "heli_flyby.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/heli_flyby.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "e7030e00c357f194170b6dc55a4c2ab2a264fcedb669ddbdc57d07cadb9b97c9"
+  },
+  {
+   "file": "assets/media/sfx/zoom_whoosh.wav",
+   "name": "zoom_whoosh.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/zoom_whoosh.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "c279008a22b34da85fce71c6287a0ead8dae05540ba973fe8138f646562dac1c"
+  },
+  {
+   "file": "assets/media/music_src_anguish.mp3",
+   "name": "music_src_anguish.mp3",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/music_src_anguish.mp3",
+   "used_by": "the locked music bed: tools/make_music_bed.py -> assets/media/music.wav (mix B, and the stand-in of mix A)",
+   "sha256": "b1750903a90c2cfe88445196e78181a9093c0a3bc08f8bed39993d969fe0d268"
+  },
+  {
+   "file": "assets/media/music_src_long-note-one.mp3",
+   "name": "music_src_long-note-one.mp3",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/music_src_long-note-one.mp3",
+   "used_by": "the locked music bed: tools/make_music_bed.py -> assets/media/music.wav (mix B, and the stand-in of mix A)",
+   "sha256": "665aef3a5eaba25a0108f632e85895516868813a764a58bc203702829ac4c6c1"
+  },
+  {
+   "file": "assets/media/music_src_long-note-two.mp3",
+   "name": "music_src_long-note-two.mp3",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/music_src_long-note-two.mp3",
+   "used_by": "the locked music bed: tools/make_music_bed.py -> assets/media/music.wav (mix B, and the stand-in of mix A)",
+   "sha256": "53fd96b8fdcae5d2a9bb35a342cfb67344994952f76ff60ff94f56644262f93b"
+  },
+  {
+   "file": "assets/media/music_src_wounded.mp3",
+   "name": "music_src_wounded.mp3",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/music_src_wounded.mp3",
+   "used_by": "the locked music bed: tools/make_music_bed.py -> assets/media/music.wav (mix B, and the stand-in of mix A)",
+   "sha256": "958100142a82f526a4d4e9985538ace6235f292e67d52d6770b30c24377b677e"
+  }
+ ]
+}

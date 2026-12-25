@@ -1,0 +1,2 @@
+# one desk scene per line, in film order: NAME SHEET FIRST_PARAGRAPH LAST_PARAGRAPH [--pre seconds] [--post seconds]
+# e.g.  d0 wide k-1 k-7 --pre 1.0

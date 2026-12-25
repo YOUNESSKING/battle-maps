@@ -1,0 +1,297 @@
+{
+ "_": "SKELETON of the V9 opening (STYLE_LOCK 2i, tools/first_light/opening_v9/README.md). The geometry and the shape of the times are Kings Mountain's; every time, word, label, join and flag is this film's own: fill the empty lists, move the times. Root = antietam/.",
+ "root": "..",
+ "kit_work": "/home/user/kits/first-light/work_antietam",
+ "kit": {
+  "_": "the title words, the globe's place, the desk shot's raised name, date card, print sheet and pin place: opening_kit.py work / render read them; no tool holds a film's word",
+  "work": "/home/user/kits/first-light/work_antietam",
+  "orbit": {
+   "year": "TODO",
+   "place": "TODO",
+   "third": "TODO",
+   "lon_lat": [
+    "TODO",
+    "TODO"
+   ],
+   "res": "1920x1080",
+   "samples": 8
+  },
+  "atlas": {
+   "year": "TODO",
+   "place": "TODO",
+   "date_card": "TODO",
+   "sheet": "TODO",
+   "pin_place": "TODO",
+   "print_names": [],
+   "dur": 6.5,
+   "land": 5.3,
+   "res": "1920x1080",
+   "samples": 8,
+   "name_color": "0.93,0.87,0.70",
+   "hide": "Typeset,Wax underline,Draughtsman pencil",
+   "loupe": "2.3,-1.3"
+  }
+ },
+ "film": "build/Antietam_master_A_1080p.mp4",
+ "manifest": "v9_lock_manifest.json",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "word_times": "audio/word_times.json",
+ "title": {
+  "shot": "kit Orbit title, render_hero.sh orbit --dur 7.0 --land 1.02 --land-place 2.28 --land-third 5.24 --res 1920x1080",
+  "words": []
+ },
+ "clips": {
+  "orbit": "build/v9/orbit.mp4",
+  "desk_shot": "$KIT/out/shot2_atlas_2j.mp4",
+  "desk_uv": "$KIT/v9/v9_atlas_uv.json",
+  "comp": "desk/renders_p/v9_home_0-11.mp4",
+  "comp_after": "desk/renders_p/v9_home_0-11.mp4",
+  "plate": "$KIT/plates/TODO_SHEET/whole.jpg",
+  "plate_corners": "$KIT/plates/TODO_SHEET/whole.corners.json",
+  "sheet": "desk/sheets/TODO_SHEET/sheet.jpg"
+ },
+ "cloud": {
+  "_": "our own cloud dive with deeper billows (tools/v9_cloudsrc_km.py; frame 0 = page frame 206). White inside = page frames 219-237, never used (218 left out too: flat once enlarged). In = 206-217, out = 239-258. Crop: no gap at the edges of the closed cloud, and the hard-edged ground chip right of x 1650 stays outside.",
+  "clip": "build/v9/cloud_src.mp4",
+  "first": 0,
+  "in_frames": 11,
+  "out_from": 33,
+  "out_frames": 19,
+  "crop": [
+   160,
+   0,
+   1600,
+   810
+  ],
+  "key_lo": 26,
+  "key_span": 92
+ },
+ "dive1": {
+  "start_f": 165,
+  "end_f": 216,
+  "orbit_frames": 210,
+  "ring": [
+   0.507,
+   0.795
+  ],
+  "top_zoom": 12.0,
+  "drop_from_f": 171,
+  "drop_frames": 20,
+  "cloud_in_f": 182,
+  "swap_f": 190,
+  "fall_frames": 24,
+  "own_frames_from_f": 196,
+  "clean_f": 212
+ },
+ "move": {
+  "start_f": 310,
+  "end_f": 325,
+  "desk_frame": 9,
+  "swing": 0.9,
+  "ref": [
+   [
+    1500,
+    600
+   ],
+   [
+    4600,
+    600
+   ],
+   [
+    4600,
+    2700
+   ],
+   [
+    1500,
+    2700
+   ]
+  ],
+  "print_canvas": [
+   4740,
+   3555
+  ],
+  "print_offset": [
+   5,
+   116
+  ]
+ },
+ "dive2": {
+  "start_f": 510,
+  "end_f": 558,
+  "desk_last_frame": 194,
+  "pin": [
+   0.505,
+   0.39
+  ],
+  "push": 3.4,
+  "push_frames": 44,
+  "cloud_in_f": 525,
+  "jump_f": 547,
+  "lands_t": 19.3,
+  "_": "4 frames longer than the cut to s1 (554): the assembly dissolves them into the cloud pass 'dive1b', where the clouds part over the battle scene itself (no bare ridge)"
+ },
+ "rise": null,
+ "out": {
+  "dive1": "build/v9/dive1.mp4",
+  "move": "build/v9/move.mp4",
+  "dive2": "build/v9/dive2.mp4",
+  "rise": "build/v9/rise_unused.mp4"
+ },
+ "opening_cues": [],
+ "cuts": [],
+ "labels": [],
+ "cards": [],
+ "later_joins": [],
+ "sfx": {
+  "dir": "sound/es",
+  "stem": "build/v9/fx_stem.wav",
+  "voice_stem": "build/v9/voice_stem.wav",
+  "stem_seconds": 21.5,
+  "cues": [
+   {
+    "kind": "bed",
+    "t": 0.0,
+    "to": 7.2,
+    "skip": 4.0,
+    "db": -27,
+    "source": "Epidemic Sound",
+    "file": "ES_Ambience, Scifi, Space, Dark, Airy Tone, Drone - Epidemic Sound.wav",
+    "on": "TODO"
+   },
+   {
+    "kind": "hit",
+    "t": 1.02,
+    "db": -12,
+    "tail": 1.6,
+    "tail_fade": 1.0,
+    "source": "Epidemic Sound",
+    "file": "ES_Designed, Boom, Cinematic Hit, Low Boom - Epidemic Sound.wav",
+    "on": "TODO"
+   },
+   {
+    "kind": "hit",
+    "t": 2.28,
+    "db": -17,
+    "tail": 0.9,
+    "tail_fade": 0.7,
+    "source": "Epidemic Sound",
+    "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
+    "on": "TODO"
+   },
+   {
+    "kind": "hit",
+    "t": 5.24,
+    "db": -17,
+    "tail": 0.9,
+    "tail_fade": 0.7,
+    "source": "Epidemic Sound",
+    "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
+    "on": "TODO"
+   },
+   {
+    "kind": "rise",
+    "t": 6.42,
+    "db": -16,
+    "source": "Epidemic Sound",
+    "file": "ES_Designed, Riser, Transition, Whoosh, Fast, Short 02 - Epidemic Sound.wav",
+    "on": "TODO"
+   },
+   {
+    "kind": "wind",
+    "t": 6.45,
+    "db": -13,
+    "source": "Epidemic Sound",
+    "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
+    "on": "TODO"
+   },
+   {
+    "kind": "landing",
+    "t": 6.95,
+    "db": -15,
+    "source": "Epidemic Sound",
+    "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
+    "on": "TODO"
+   },
+   {
+    "kind": "whoosh",
+    "t": 10.57,
+    "db": -19,
+    "tail": 0.5,
+    "tail_fade": 0.4,
+    "source": "Epidemic Sound",
+    "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
+    "on": "TODO"
+   },
+   {
+    "kind": "wind",
+    "t": 18.3,
+    "db": -13,
+    "source": "Epidemic Sound",
+    "file": "ES_Swooshes, Whoosh, Wind, Crisp, Cinematic 03 - Epidemic Sound.wav",
+    "on": "TODO"
+   },
+   {
+    "kind": "landing",
+    "t": 19.3,
+    "db": -13,
+    "source": "Epidemic Sound",
+    "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
+    "on": "TODO"
+   },
+   {
+    "kind": "landing",
+    "t": 19.3,
+    "db": -12,
+    "tail": 0.35,
+    "tail_fade": 0.25,
+    "source": "Epidemic Sound",
+    "file": "ES_Rocks, Impact, Heavy, Drop On Ground, Grit - Epidemic Sound.wav",
+    "on": "TODO"
+   }
+  ]
+ },
+ "flags": {
+  "year": null,
+  "drawn": []
+ },
+ "desk_shot": {
+  "from": 10.8,
+  "to": 17.0,
+  "uv_dump": "/home/user/kits/first-light/work_antietam/v9/v9_atlas_uv.json",
+  "print_canvas": [
+   4740,
+   3555
+  ],
+  "print_offset": [
+   5,
+   116
+  ],
+  "printed_names": []
+ },
+ "_rise": "the first rise back onto the desk: either fill \"rise\" (the opening block's own rise: from_t, start_f, end_f, comp_first_f, cloud_frames) or name it in \"later_joins\" when it is a cloud pass of tools/cloudpass_km.py",
+ "opening_plan": {
+  "_": "opening_kit.py plan fills every time and frame number of the opening from the word times: give only the words as they are spoken",
+  "title": [
+   {
+    "text": "TODO",
+    "words": "TODO"
+   },
+   {
+    "text": "TODO",
+    "words": "TODO"
+   },
+   {
+    "text": "TODO",
+    "words": "TODO"
+   }
+  ],
+  "pin": {
+   "id": "pin-TODO",
+   "words": "TODO"
+  }
+ }
+}

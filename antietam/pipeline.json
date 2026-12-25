@@ -1,0 +1,5 @@
+{
+ "_": "Read by tools/pipeline_check.py. Findings a person has LOOKED at and accepted, each with its reason; everything else fails the check.",
+ "land_accept": {},
+ "qa_accept": []
+}

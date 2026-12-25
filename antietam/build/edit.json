@@ -1,0 +1,28 @@
+{
+ "_": "THE EDIT of the film (format: tools/README_km.md). Times are film seconds, or a paragraph id with an offset ('q-1', 'h-5.end +0.1'). A piece runs from its 'from' to the next piece's 'from'.",
+ "tail": 16,
+ "tail_zoom": 0.04,
+ "end_fade": 1.5,
+ "key_rows": [
+  [
+   "blue",
+   "TODO"
+  ],
+  [
+   "red",
+   "TODO"
+  ]
+ ],
+ "pieces": [],
+ "switches": {
+  "v9_opening": "build/v9/opening.mp4"
+ },
+ "patches": [],
+ "passes": [],
+ "clips": [],
+ "furniture_patch": {},
+ "overlays": [],
+ "cards": [],
+ "fx": [],
+ "beds": []
+}

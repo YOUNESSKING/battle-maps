@@ -1,0 +1,8 @@
+{
+ "_": "V5 unit boxes: ONE setting for size and side colours (overview blocks, battle boxes, keys, prisoner column). Pending the owner's pick (2026-12-23).",
+ "scale": 1.5,
+ "red": "#d4472f",
+ "blue": "#1e3f94",
+ "edge": "#f6eeda",
+ "banner_scale": 1.7
+}
