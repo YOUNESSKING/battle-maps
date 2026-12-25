@@ -39,6 +39,7 @@ One line of the sheet is one phrase: `exaggeration|cfg|stop after (s)|text`.
 
 ## What goes wrong, and what the tool does about it
 - **A wrong word** ("ridge" came out as "rage", "gave" unclear): every phrase is transcribed and compared with the script;
+- **A name the checker spells its own way** (found on Antietam #31: "Keedysville" written "Keetiesville", "Mumma" written "mama"): list it in `FILM/audio/voice_names.json` as `{"checker spelling": "script spelling"}`, proper names only, and listen to each one by ear. Common same-sound pairs (peace/piece, corps/core, Doctor/Dr.) are in the tool. The check needs `soundfile` and `numpy` in the doc_kit venv. A part left as `.try.wav` by a broken check is voiced again: rename it to `.wav` and the tool checks it first.
   a phrase that differs is voiced again, up to 5 takes, and the closest take is kept. 6 of 33 phrases needed it on the test.
 - **A sentence cut off** (over about 20 words) or **invented words after a very short phrase** ("fire and sword."):
   caught the same way.

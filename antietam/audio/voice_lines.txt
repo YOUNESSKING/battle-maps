@@ -252,7 +252,7 @@
 @P CHAPTER 7 — FIVE DAYS LATER || DESK: e-4 | home | arrow slip LONDON at the east edge; READ Russell to Palmerston, 17 September 1862, "the time is come for offering mediation"; then READ Palmerston, 2 October 1862, "Its advance has been lately checked"; slip NO OFFER WAS MADE
 0.50|0.28|1.60|And London?
 0.40|0.30|0.35|On the very day of the battle,
-0.40|0.30|0.80|the Foreign Secretary had written that the time is come for offering mediation.
+0.40|0.30|0.80|the Foreign Secretary had written that the time had come for offering mediation.
 0.40|0.30|0.80|Then the news from Maryland arrived, and the Prime Minister pulled back.
 0.40|0.30|0.80|Southern success had seemed to be approaching, he wrote.
 0.50|0.28|1.20|Its advance has been lately checked.

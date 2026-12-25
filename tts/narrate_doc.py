@@ -98,12 +98,15 @@ def phrases(paras):
 # ---------------------------------------------------------------- check (doc_kit venv: faster-whisper)
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = dict(zip("twenty thirty forty fifty sixty seventy eighty ninety".split(), range(20, 100, 10)))
+SAME = {"piece": "peace", "core": "corps", "dr": "doctor", "jr": "junior", "towards": "toward", "matthew": "mathew"}   # one sound, two spellings: the transcriber may write either
+NAMES = {}      # per film, FILM/audio/voice_names.json: {"as the transcriber spells it": "as the script spells it"}, proper names only
 ORD = {"first": "one", "second": "two", "third": "three", "fifth": "five", "eighth": "eight", "ninth": "nine", "twelfth": "twelve"}
 
 
 def norm(s):
     """Words for comparing: lower case, digits and number words both turned into plain numbers."""
     s = re.sub(r"(?<=\d),(?=\d)", "", s.lower()).replace("-", " ").replace("'", "")
+    s = re.sub(r"\b(thousand|hundred),(?= (?:and )?(?:%s)\b)" % "|".join(ONES + list(TENS)), r"\1", s)   # "twenty-two thousand, seven hundred" is one number
     if re.search(r"[,.;:!?]", s.strip(" ,.;:!?")):          # numbers never join across punctuation
         return [w for c in re.split(r"[,.;:!?]+", s) for w in norm(c)]
     s = re.sub(r"[^a-z0-9 ]", "", s)
@@ -127,7 +130,7 @@ def norm(s):
         run.clear()
 
     ws = s.split()
-    isnum = lambda x: x in ONES or x in TENS or x in ("hundred", "thousand")
+    isnum = lambda x: x in ONES or x in TENS or x in ("hundred", "thousand") or x in ORD or (x.endswith("ieth") and x[:-4] + "y" in TENS) or (x.endswith("th") and x[:-2] in ONES)
     for i, w in enumerate(ws):
         nxt = ws[i + 1] if i + 1 < len(ws) else ""
         w = re.sub(r"^(\d+)(st|nd|rd|th)$", r"\1", w)
@@ -156,7 +159,7 @@ def norm(s):
         elif w == "and" and run and isnum(nxt):
             continue
         else:
-            flush(); out.append(w)
+            flush(); out.append(NAMES.get(w, SAME.get(w, w)))
     flush()
     return out
 
@@ -167,6 +170,8 @@ def check(film, keys):
     m = WhisperModel("small.en", device="cpu", compute_type="int8",
                      download_root=os.path.expanduser("~/.cache/doc_kit/whisper"))
     by = {ph["key"]: ph for ph in phrases(read_sheet(film))}
+    if os.path.exists(f"{film}/audio/voice_names.json"):
+        NAMES.update({k.lower(): v.lower() for k, v in json.load(open(f"{film}/audio/voice_names.json")).items()})
     res = {}
     for item in keys:                                   # a part name: KEY or KEY.try
         k = item.split(".")[0]
