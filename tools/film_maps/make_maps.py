@@ -40,7 +40,7 @@ def dive(m, d):
     f = f"dive/films/{film}_clean.json"; tgt = [box[0] + box[2] / 2, box[1] + box[3] / 2]
     if os.path.exists(f):
         q = json.load(open(f)); q["maps"].update(wide=f"{film}_{w}", wideSize=A["size"], close=f"{film}_{m}", closeBox=box); q["target"] = tgt; json.dump(q, open(f, "w"), indent=1)
-    print(f"DIVE PAIR OK: {m} is exactly 8x inside {w}: closeBox {box}, target {tgt} ({w} map px)" + (f", written into {f}" if os.path.exists(f) else f"; no {f} to write them into") + f"; pictures: marion/assets/{film}_{w}_m.jpg, _m_close.jpg, {film}_{m}_m.jpg, _m2.jpg")
+    print(f"DIVE PAIR OK: {m} is exactly 8x inside {w}: closeBox {box}, target {tgt} ({w} map px)" + (f", written into {f}" if os.path.exists(f) else f"; no {f} to write them into") + f"; pictures: marion/assets/{film}_{w}_m.jpg, _m_close.jpg, {film}_{m}_m.jpg, _m2.jpg", flush=True)
 def run(m, *c, env=None):
     log = open(f"logs/map_{m}.log", "a"); s = " ".join([f"{k}={v}" for k, v in (env or {}).items()] + ["python3", *c]); print("  " + s, flush=True); log.write(f"\n$ {s}\n"); log.flush()
     if subprocess.run([sys.executable, *c], stdout=log, stderr=log, env={**os.environ, **(env or {})}).returncode: sys.exit(f"STOPPED at: {s}\nsee {F}/logs/map_{m}.log")

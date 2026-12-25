@@ -49,7 +49,7 @@ for k in keys:
 paper = Image.new('RGBA', (CW, CH), (233, 223, 198, 255))
 noise = Image.effect_noise((CW // 4, CH // 4), 14).resize((CW, CH)).convert('L')
 paper = Image.blend(paper, Image.merge('RGBA', [noise] * 3 + [Image.new('L', (CW, CH), 255)]), 0.05)
-part = sheet.crop((OX, OY, OX + CW, min(3240, OY + CH))); paper.paste(part, (0, 0)); d = ImageDraw.Draw(paper); ink = (58, 46, 30, 255)
-d.line((0, part.height, CW, part.height), fill=ink, width=6); d.line((0, part.height + 20, CW, part.height + 20), fill=ink, width=2)
+X0, Y0 = max(0, OX), max(0, OY); part = sheet.crop((X0, Y0, min(5760, OX + CW), min(3240, OY + CH))); paper.paste(part, (X0 - OX, Y0 - OY)); d = ImageDraw.Draw(paper); ink = (58, 46, 30, 255); PB = Y0 - OY + part.height      # where the window leaves the sheet the print is bare paper, never black
+d.line((0, PB, CW, PB), fill=ink, width=6); d.line((0, PB + 20, CW, PB + 20), fill=ink, width=2)
 paper.convert('RGB').resize((5400, 4050), Image.LANCZOS).save(sys.argv[1], quality=93)
 print('atlas print', sys.argv[1], 'names', keys, 'canvas', (CW, CH), 'offset', (OX, OY), 'the pin place at', round((KX - OX) / CW, 4), round((KY - OY) / CH, 4))

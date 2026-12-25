@@ -125,6 +125,7 @@ if cmd == "work":
     print(o.stdout + o.stderr); m = re.search(r"canvas \((\d+), (\d+)\) offset \((-?\d+), (-?\d+)\)", o.stdout)
     if o.returncode or not m: die("the atlas print was not made (see above): the sheet must be built first (FILM/desk/sheets/<sheet>/sheet_nokey.jpg, places.json with the pin place in \"xy\")")
     cvs, off = [int(m[1]), int(m[2])], [int(m[3]), int(m[4])]
+    if off[0] < 0 or off[1] < 0 or off[0] + cvs[0] > 5760: print(f"WARNING: the place under the pin lies too near an edge of the sheet (print window offset {off}, {cvs[0]} px wide, on a 5760 px sheet): that side of the print is bare paper and can show in the desk shot. On a real film bake the sheet so that the place lies at least {int(.51 * cvs[0])} px from its left edge, {int(.49 * cvs[0])} px from its right edge and {int(.45 * cvs[1])} px from its top.")
     if S["move"].get("print_canvas") != cvs or S["move"].get("print_offset") != off or S["desk_shot"].get("print_offset") != off:
         for b in ("move", "desk_shot"): S[b]["print_canvas"] = cvs; S[b]["print_offset"] = off
         save(); print("spec: print_canvas", cvs, "print_offset", off)
