@@ -12,7 +12,7 @@ Commands come from the scripts and logs. Times are ours; they ran beside other w
 | 0 | Start the folder | seconds | | `new_film.sh` checks its own copy |
 | 1 | Brief and research | 16 min + fact check | | fact-check agent |
 | 2 | Script | about 1 h with fixes | 1a, 1c, 1d | stakes test, fact check |
-| 3 | Voice and word times | 11 h elapsed, in the background | voice A | `word_times.py report`, a human ear |
+| 3 | Voice and word times | about 2 h for 22 min (documentary voice; the old voice A took 11 h) | the documentary voice (`tts/narrate_doc.py`) | `word_times.py report`, a human ear |
 | 4 | Maps and sheets | 45 min for five maps | 2k, 2j | `check_map_lock.py` |
 | 5 | 3D shots and desk plates | 3 h 40 min plates, 7 h title, 37 min on a pod | 2i, 2j | frame count, `check_v9_lock.py` D |
 | 6 | Desk scenes, readings, cards | 86 min for one full render | 2i, 2j, 2h | `desk/land_check.py`, `box_overlap.cjs` |
@@ -49,19 +49,20 @@ Rules: stakes in the first sentence, one open loop paid off in the last minute, 
 Time: v1 at 16:42, v1.1 after the fact check at 17:25.
 
 ## 3. Voice and word times
+The documentary voice (owner 2026-12-25; `tts/DOCUMENTARY_VOICE.md`, reference `reference/narration/documentary_voice_reference.mp3`). Run from the repository root:
 ```
-(cd ../tts && python3 ../FILM/tools/narrate.py)                            # in brackets: the next lines run in FILM/. Kokoro am_michael -> audio/voice.wav, audio/timing.json (names: tools/tts_names.py)
-cp audio/voice.wav audio/voice_kokoro.wav
-/home/user/cb-venv/bin/python ../tts/convert_voice.py audio/voice_kokoro.wav ../tts/voices/test_A_chatterbox.mp3 audio/voice_A.wav       # voice A; resumes from voice_A.wav.parts
-~/.venvs/doc_kit/bin/python ../tools/doc_kit/word_times.py make audio/voice.wav --timing audio/timing.json -o audio/word_times.json     # every cue comes from here
+python3 tts/narrate_doc.py plan FILM                                       # script.md -> FILM/audio/voice_lines.txt, one line per phrase
+# the director's pass on the sheet: calm narrator, heavy lines, acted quotes, stops (the seven rules in tts/DOCUMENTARY_VOICE.md)
+/home/user/cb-venv/bin/python tts/narrate_doc.py voice FILM                # -> audio/voice.wav (= voice_A.wav), timing.json, voice_report.txt; must end in DOC VOICE OK; resumes
+~/.venvs/doc_kit/bin/python tools/doc_kit/word_times.py make FILM/audio/voice.wav --timing FILM/audio/timing.json -o FILM/audio/word_times.json     # every cue comes from here
 ```
 - Check the stress of every name first (`tts/PRONUNCIATION.md`).
-- Everything can be built on the Kokoro voice: voice A has the same timing.
-- **One changed line:** re-voice that paragraph into its own time slot (`tools/revoice_fixed.py`), convert it alone, splice it. Nothing else moves.
-- **A word voice A changed** (we had three: "rode" heard as "rolled"): converting again gives the same mistake. Re-speak the sentence in Kokoro with one phoneme changed, convert that clip alone with `tools/voice_patch_km.py OUTDIR CLIP.wav`, set its level (clips came out 0.8 to 1.7 dB quieter), then `tools/voice_splice_km.py a|k CLIP.wav CLIP_T0 T0 T1` for voice A and Kokoro, run `convert_voice.py` again to join, and `word_times.py make ... --only KEY`.
+- The tool transcribes every phrase and voices a wrong one again (up to 5 takes). What is left is in `audio/voice_report.txt`.
+- **One changed line:** fix `script.md`, change that line in the sheet, run `voice` again: only that line is voiced, but every later time moves, so make the word times again and rebuild the scenes after it. No fixed-slot re-voice exists for this voice yet.
 - After ANY change of the voice: rebuild and re-render the scenes of the changed paragraphs.
-Time: on 25 s of voice, machine busy: Kokoro 11 s, word times 18 s, voice A 4 min (one chunk). On the film: voice A 69 chunks from 17:27 to 04:33 beside renders, about 2.5 min a chunk when free, 9 when not. Word times not measured.
-Gate: `python3 ../tools/doc_kit/word_times.py report audio/word_times.json` (how many words were heard, guessed, placed between); two transcriptions agree; then **a person listens**. No agent can hear. Name the doubtful words with their times.
+- **Fallback (the voice of films #6 to #30, only if the owner asks):** Kokoro then voice A, `(cd tts && python3 ../FILM/tools/narrate.py)`, `cp audio/voice.wav audio/voice_kokoro.wav`, `/home/user/cb-venv/bin/python tts/convert_voice.py audio/voice_kokoro.wav tts/voices/test_A_chatterbox.mp3 audio/voice_A.wav`; its word fixes: `tools/voice_patch_km.py`, `tools/voice_splice_km.py` (worked example in `kingsmountain/tools/`). The Kings Mountain film was made this way.
+Time: about 5 s of work per second of voice on the 4-core machine (2 min 36 s of voice in about 13 min; a 22 minute film about 2 hours). Proven on the 2:42 reference passage only, not yet on a whole film.
+Gate: `DOC VOICE OK`; `python3 tools/doc_kit/word_times.py report FILM/audio/word_times.json` (how many words were heard, guessed, placed between); then **a person listens**. No agent can hear. Name the doubtful words with their times (the report lists them).
 
 ## 4. Maps and sheets
 **Not described here on purpose: `tools/film_maps/README.md` (STYLE_LOCK 2k) is the recipe.** Nobody paints a map.
