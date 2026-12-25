@@ -19,6 +19,9 @@ _NONE = dict(creeks=0, swamp=None, towns={}, roads=[], rails=[], ferries=[], rel
 MAPS = {
     # nhd = the GNIS river names to fetch; rivers = (name, half width in map px, keep box), big rivers first; keep = (lat, lon, metres) kept free of woods
     "field": dict(**_Z16, **_NONE, nhd=[], rivers=[], keep=[(la, lo, 42) for la, lo in CREST], w_args=W2(0.72, 5)),
+    # the cloud dive's pair (maps.json "wide" and "close"; make_maps.py works out the close window, checks it is exactly 8x inside the wide one and writes the dive film file)
+    "wide": dict(**_Z11, **_NONE, nhd=[], rivers=[], keep=[], w_args=W2(0.46, 5)),
+    "close": dict(**_Z14, **_NONE, nhd=[], rivers=[], keep=[], w_args=W2(0.74, 6)),
 }
 PLACES = {k.split("/")[-1]: tuple(v["ll"]) for k, v in _G["points"].items()}
 _rl = _os.path.join(_D, "river_lines.json")
