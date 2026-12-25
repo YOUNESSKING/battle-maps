@@ -1,0 +1,314 @@
+{
+ "national_road": {
+  "source": "Bruff / Disturnell 1863, New map of the seat of war in Virginia and Maryland, Library of Congress 99448884 (\"Pike Road\") and Colton 1864, Virginia, Maryland and Delaware, Library of Congress lva0000041; the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    39.2909,
+    -76.6108
+   ],
+   [
+    39.2673,
+    -76.7983
+   ],
+   [
+    39.3201,
+    -77.0205
+   ],
+   [
+    39.337,
+    -77.0736
+   ],
+   [
+    39.37,
+    -77.156
+   ],
+   [
+    39.3828,
+    -77.2726
+   ],
+   [
+    39.4158,
+    -77.4128
+   ],
+   [
+    39.4438,
+    -77.5454
+   ],
+   [
+    39.484,
+    -77.62
+   ],
+   [
+    39.50693,
+    -77.65222
+   ],
+   [
+    39.6092,
+    -77.7067
+   ],
+   [
+    39.643,
+    -77.7191
+   ]
+  ]
+ },
+ "hagerstown_sharpsburg": {
+  "source": "Macomb / Strother, Upper Potomac from McCoy's Ferry to Conrad's Ferry, Engineer Department 1863, Library of Congress 99447367 (turnpike); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    39.643,
+    -77.7191
+   ],
+   [
+    39.5537,
+    -77.7372
+   ],
+   [
+    39.4582,
+    -77.74866
+   ]
+  ]
+ },
+ "sharpsburg_harpers_ferry": {
+  "source": "Macomb / Strother, Upper Potomac from McCoy's Ferry to Conrad's Ferry, Engineer Department 1863, Library of Congress 99447367 (common road by the Antietam Iron Works); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    39.4582,
+    -77.74866
+   ],
+   [
+    39.4162,
+    -77.7422
+   ],
+   [
+    39.326,
+    -77.7109
+   ],
+   [
+    39.3234,
+    -77.732
+   ]
+  ]
+ },
+ "frederick_harpers_ferry": {
+  "source": "Macomb / Strother, Upper Potomac from McCoy's Ferry to Conrad's Ferry, Engineer Department 1863, Library of Congress 99447367 and Colton 1864, Virginia, Maryland and Delaware, Library of Congress lva0000041; the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    39.4158,
+    -77.4128
+   ],
+   [
+    39.3621,
+    -77.5321
+   ],
+   [
+    39.3465,
+    -77.6108
+   ],
+   [
+    39.3272,
+    -77.665
+   ],
+   [
+    39.326,
+    -77.7109
+   ],
+   [
+    39.3234,
+    -77.732
+   ]
+  ]
+ },
+ "frederick_washington": {
+  "source": "Bruff / Disturnell 1863, New map of the seat of war in Virginia and Maryland, Library of Congress 99448884 and Colton 1864, Virginia, Maryland and Delaware, Library of Congress lva0000041; the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    39.4158,
+    -77.4128
+   ],
+   [
+    39.3262,
+    -77.3515
+   ],
+   [
+    39.2834,
+    -77.3153
+   ],
+   [
+    39.2302,
+    -77.2508
+   ],
+   [
+    39.1776,
+    -77.2375
+   ],
+   [
+    39.0818,
+    -77.1517
+   ],
+   [
+    38.9489,
+    -77.0803
+   ],
+   [
+    38.8951,
+    -77.0364
+   ]
+  ]
+ },
+ "washington_baltimore": {
+  "source": "Bruff / Disturnell 1863, New map of the seat of war in Virginia and Maryland, Library of Congress 99448884 and Colton 1864, Virginia, Maryland and Delaware, Library of Congress lva0000041; the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    38.8951,
+    -77.0364
+   ],
+   [
+    38.9393,
+    -76.9338
+   ],
+   [
+    39.0299,
+    -76.915
+   ],
+   [
+    39.0984,
+    -76.8485
+   ],
+   [
+    39.1718,
+    -76.7846
+   ],
+   [
+    39.2164,
+    -76.7094
+   ],
+   [
+    39.2909,
+    -76.6108
+   ]
+  ]
+ },
+ "hagerstown_harrisburg": {
+  "source": "Colton 1864, Virginia, Maryland and Delaware, Library of Congress lva0000041; the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    39.643,
+    -77.7191
+   ],
+   [
+    39.7904,
+    -77.7278
+   ],
+   [
+    39.9375,
+    -77.6613
+   ],
+   [
+    40.0507,
+    -77.5205
+   ],
+   [
+    40.2015,
+    -77.1891
+   ],
+   [
+    40.2459,
+    -77.0328
+   ],
+   [
+    40.2412,
+    -76.8943
+   ],
+   [
+    40.2663,
+    -76.8861
+   ]
+  ]
+ },
+ "baltimore_york": {
+  "source": "Colton 1864, Virginia, Maryland and Delaware, Library of Congress lva0000041; the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    39.2909,
+    -76.6108
+   ],
+   [
+    39.364,
+    -76.61
+   ],
+   [
+    39.4019,
+    -76.6024
+   ],
+   [
+    39.4819,
+    -76.6442
+   ],
+   [
+    39.589,
+    -76.6633
+   ],
+   [
+    39.6409,
+    -76.6591
+   ],
+   [
+    39.7688,
+    -76.6797
+   ],
+   [
+    39.8557,
+    -76.7075
+   ],
+   [
+    39.9625,
+    -76.7277
+   ]
+  ]
+ },
+ "york_harrisburg": {
+  "source": "Colton 1864, Virginia, Maryland and Delaware, Library of Congress lva0000041; the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    39.9625,
+    -76.7277
+   ],
+   [
+    40.1351,
+    -76.8597
+   ],
+   [
+    40.2412,
+    -76.8943
+   ],
+   [
+    40.2663,
+    -76.8861
+   ]
+  ]
+ },
+ "sharpsburg_boonsboro": {
+  "source": "Macomb / Strother, Upper Potomac from McCoy's Ferry to Conrad's Ferry, Engineer Department 1863, Library of Congress 99447367; the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    39.4582,
+    -77.74866
+   ],
+   [
+    39.50693,
+    -77.65222
+   ]
+  ]
+ }
+}

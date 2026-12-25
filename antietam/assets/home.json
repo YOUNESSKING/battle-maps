@@ -1,0 +1,19 @@
+{
+ "name": "home",
+ "center": [
+  39.55,
+  -77.35
+ ],
+ "zoom": 9,
+ "origin_world_px": [
+  35933,
+  49024
+ ],
+ "size": [
+  2880,
+  1620
+ ],
+ "meters_per_px": 235.75,
+ "sea_below": 0.5,
+ "credit": "Terrain: Mapzen / AWS Terrain Tiles (open data)"
+}

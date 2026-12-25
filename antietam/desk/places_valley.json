@@ -1,0 +1,191 @@
+{
+ "_": "Second desk sheet: the Antietam valley, 2j look, zoom 14 (no locked recipe exists between zoom 11 and 14). Farms and the ford are hidden names: they come on their spoken word.",
+ "look": "2j",
+ "plate": [
+  "antietam/assets/valley_m.jpg"
+ ],
+ "fs": 1.0,
+ "town_k": 1.0,
+ "places": [
+  {
+   "key": "sharpsburg",
+   "name": "Sharpsburg",
+   "side": "b",
+   "size": 185,
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "keedysville",
+   "name": "Keedysville",
+   "side": "r",
+   "size": 165,
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "boonsboro",
+   "name": "Boonsboro",
+   "side": "b",
+   "size": 165,
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "shepherdstown",
+   "name": "Shepherdstown",
+   "side": "b",
+   "size": 165,
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "smoketown",
+   "name": "Smoketown",
+   "side": "t",
+   "size": 150,
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "botelers_ford",
+   "name": "Boteler's Ford",
+   "side": "b",
+   "size": 130,
+   "src": "research/GEO.json",
+   "sym": "dot",
+   "hidden": true
+  },
+  {
+   "key": "pry_house",
+   "name": "Pry house",
+   "side": "r",
+   "size": 130,
+   "src": "research/GEO.json",
+   "sym": "dot",
+   "hidden": true
+  },
+  {
+   "key": "roulette_farm",
+   "name": "Roulette farm",
+   "side": "r",
+   "size": 130,
+   "src": "research/GEO.json",
+   "sym": "dot",
+   "hidden": true
+  },
+  {
+   "key": "mumma_farm",
+   "name": "Mumma farm",
+   "side": "r",
+   "size": 130,
+   "src": "research/GEO.json",
+   "sym": "dot",
+   "hidden": true
+  },
+  {
+   "key": "poffenberger_farm",
+   "name": "Poffenberger farm",
+   "side": "l",
+   "size": 130,
+   "src": "research/GEO.json",
+   "sym": "dot",
+   "hidden": true
+  },
+  {
+   "key": "miller_farm",
+   "name": "Miller farm",
+   "side": "l",
+   "size": 130,
+   "src": "research/GEO.json",
+   "sym": "dot",
+   "hidden": true
+  },
+  {
+   "key": "piper_farm",
+   "name": "Piper farm",
+   "side": "r",
+   "size": 130,
+   "src": "research/GEO.json",
+   "sym": "dot",
+   "hidden": true
+  },
+  {
+   "key": "dunker_church",
+   "name": "Dunker Church",
+   "side": "l",
+   "size": 130,
+   "src": "research/GEO.json",
+   "sym": "dot",
+   "hidden": true
+  },
+  {
+   "key": "burnside_bridge",
+   "name": "Burnside Bridge",
+   "side": "r",
+   "size": 130,
+   "src": "research/GEO.json",
+   "sym": "dot",
+   "hidden": true
+  }
+ ],
+ "towns": {
+  "sharpsburg": {
+   "art": "sharpsburg"
+  },
+  "keedysville": {
+   "art": "keedysville"
+  },
+  "boonsboro": {
+   "art": "boonsboro"
+  },
+  "shepherdstown": {
+   "art": "shepherdstown"
+  },
+  "smoketown": {
+   "art": "smoketown"
+  }
+ },
+ "roads_file": "research/ROADS_valley.json",
+ "roads": [
+  {
+   "id": "hagerstown_pike"
+  },
+  {
+   "id": "boonsboro_pike"
+  },
+  {
+   "id": "smoketown_road"
+  },
+  {
+   "id": "sunken_road"
+  },
+  {
+   "id": "lower_bridge_road"
+  },
+  {
+   "id": "harpers_ferry_road"
+  },
+  {
+   "id": "shepherdstown_pike"
+  },
+  {
+   "id": "upper_bridge_road"
+  },
+  {
+   "id": "national_road"
+  }
+ ],
+ "big_rivers": [
+  "Potomac River"
+ ],
+ "key": {
+  "title": "THE ANTIETAM VALLEY",
+  "xy": [2160, 1235],
+  "k": 0.95,
+  "rows": [
+   [
+    "road",
+    "Road"
+   ]
+  ],
+  "miles": 0.5,
+  "px_per_km": 135.6
+ },
+ "_not_drawn": "farm lanes (Mumma, Roulette, Rohrbach) stay off the desk sheet; the road to Boteler's Ford is not drawn on Macomb 1863 or the 1904 atlas: no source, no road"
+}

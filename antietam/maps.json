@@ -1,11 +1,15 @@
 {
- "_": "The windows of this film's maps (tools/film_maps/README.md). kind: battle | desk | dive. zoom 7 = 0.98 km per map px, 9 = 250 m, 11 = 62 m, 14 = 7.8 m, 16 = 2 m. relief_as = the Kings Mountain map whose painter settings fit this scale. THE HOME MAP (STYLE_LOCK 2j recipe, research/style_tests/home_map_rules/RULES.md) is \"home\": always zoom 9, its centre chosen so the story's five to seven places fill the middle 1800 x 1145 map px; it is the sheet on the desk, never the dive's zoom 11 map. The cloud dive's pair = two more maps (each also needs its entry in kit/data/places.py): \"wide\": {\"kind\": \"desk\", \"lat\": .., \"lon\": .., \"zoom\": 11, \"hu4\": [..], \"relief_as\": \"kmwide\"} and \"close\": {\"kind\": \"dive\", \"dive\": {\"wide\": \"wide\", \"onto\": \"field\"}, \"hu4\": [..], \"relief_as\": \"km14\", \"crest\": false}: close has no lat / lon / zoom, make_maps.py computes them (centre of \"onto\", zoom of \"wide\" + 3 = exactly 8x) and writes them here.",
+ "_": "Antietam. home = zoom 9 home sheet; wide + close = the cloud dive's pair; field = zoom 14 whole battlefield; north, lane, bridge = zoom 16; valley = second desk sheet, zoom 14 (the only locked scale at which the farms separate). See tools/film_maps/README.md.",
  "maps": {
-  "home": {"kind": "desk", "lat": 0, "lon": 0, "zoom": 9, "border": true, "smooth": 2.2, "hu4": [], "relief_as": "carolinas"},
-  "field": {"kind": "battle", "lat": 0, "lon": 0, "zoom": 16, "survey_dem": true, "hu4": [], "relief_as": "kmridge", "crest": false},
-  "wide": {"kind": "desk", "lat": 0, "lon": 0, "zoom": 11, "hu4": [], "relief_as": "kmwide"},
-  "close": {"kind": "dive", "dive": {"wide": "wide", "onto": "field"}, "hu4": [], "relief_as": "km14", "crest": false}
+  "home": {"kind": "desk", "lat": 39.55, "lon": -77.35, "zoom": 9, "border": true, "smooth": 2.2, "hu4": ["0204", "0205", "0206", "0207", "0208", "0501", "0502", "0503"], "relief_as": "carolinas"},
+  "field": {"kind": "battle", "lat": 39.46, "lon": -77.735, "zoom": 14, "hu4": ["0207"], "relief_as": "km14", "crest": false},
+  "wide": {"kind": "desk", "lat": 39.47, "lon": -77.72, "zoom": 11, "hu4": ["0207", "0206", "0205"], "relief_as": "kmwide"},
+  "close": {"kind": "dive", "dive": {"wide": "wide", "onto": "field"}, "hu4": ["0207"], "relief_as": "km14", "crest": false, "lat": 39.46, "lon": -77.735, "zoom": 14},
+  "north": {"kind": "battle", "lat": 39.4835, "lon": -77.7465, "zoom": 16, "survey_dem": true, "hu4": ["0207"], "relief_as": "kmridge", "crest": false},
+  "lane": {"kind": "battle", "lat": 39.4735, "lon": -77.7395, "zoom": 16, "survey_dem": true, "hu4": ["0207"], "relief_as": "kmridge", "crest": false},
+  "bridge": {"kind": "battle", "lat": 39.4505, "lon": -77.7385, "zoom": 16, "survey_dem": true, "hu4": ["0207"], "relief_as": "kmridge", "crest": false},
+  "valley": {"kind": "desk", "lat": 39.4685, "lon": -77.728, "zoom": 14, "hu4": ["0207"], "relief_as": "km14", "crest": false}
  },
- "sheets": ["home"],
- "slots": {}
+ "sheets": ["home", "valley"],
+ "slots": {"lowcountry": "wide", "santee": "close", "blackriver": "field", "blackmingo": "north", "congaree": "lane", "edisto": "bridge"}
 }

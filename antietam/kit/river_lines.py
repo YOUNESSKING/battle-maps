@@ -3,6 +3,11 @@ polyline (longest chain), resampled to ~60 points -> kit/data/river_lines.json (
 usage (from kingsmountain/): python3 kit/river_lines.py   (after kit/fetch_rivers.py for the maps below)"""
 import json, math
 SRC = {   # key: (map, "GNIS name", lat0, lat1, lon0, lon1[, largest gap to chain, degrees])
+    "potomac_h": ("home", "Potomac River", 37.9, 39.8, -78.8, -76.2, 0.1), "susquehanna_h": ("home", "Susquehanna River", 39.4, 41.3, -77.2, -75.9, 0.1), "shenandoah_h": ("home", "Shenandoah River", 38.8, 39.4, -78.3, -77.7, 0.05),
+    "antietam_h": ("home", "Antietam Creek", 39.3, 39.9, -77.9, -77.4, 0.05), "monocacy_h": ("home", "Monocacy River", 39.1, 39.8, -77.6, -77.1, 0.05), "patapsco_h": ("home", "Patapsco River", 39.1, 39.5, -77.0, -76.4, 0.05),
+    "potomac_w": ("wide", "Potomac River", 39.0, 39.8, -78.8, -76.7, 0.05), "antietam_w": ("wide", "Antietam Creek", 39.3, 39.9, -77.9, -77.4, 0.05), "monocacy_w": ("wide", "Monocacy River", 39.1, 39.8, -77.6, -77.1, 0.05), "shenandoah_w": ("wide", "Shenandoah River", 39.0, 39.4, -78.1, -77.7, 0.05),
+    "potomac_f": ("field", "Potomac River", 39.40, 39.52, -77.87, -77.60), "antietam_f": ("field", "Antietam Creek", 39.40, 39.52, -77.80, -77.60),
+    "antietam_n": ("north", "Antietam Creek", 39.465, 39.50, -77.78, -77.71), "antietam_l": ("lane", "Antietam Creek", 39.455, 39.49, -77.78, -77.70), "antietam_b": ("bridge", "Antietam Creek", 39.43, 39.47, -77.78, -77.70),
 }
 HAND = {}
 D = lambda a, b: math.hypot(a[0] - b[0], (a[1] - b[1]) * 0.83)

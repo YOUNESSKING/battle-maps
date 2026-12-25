@@ -1,0 +1,19 @@
+{
+ "name": "valley",
+ "center": [
+  39.4685,
+  -77.728
+ ],
+ "zoom": 14,
+ "origin_world_px": [
+  1190115,
+  1595118
+ ],
+ "size": [
+  2880,
+  1620
+ ],
+ "meters_per_px": 7.38,
+ "sea_below": 0.5,
+ "credit": "Terrain: Mapzen / AWS Terrain Tiles (open data)"
+}

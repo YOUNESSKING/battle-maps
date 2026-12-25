@@ -27,4 +27,15 @@ def palisade2(a_deg, w, h, gates, seed, ox=0, oy=0):   # a log stockade, half si
 if __name__ == "__main__":
     # town("NAME", seed, houses, radius, [line(angle_in, angle_out), ...])                       # what it was on the date; the source
     # town("NAME", seed, houses, radius, [...], palisade2(turn, half_w, half_h, [(side, t0, t1)], seed))   # a fortified post: open only where a road passes
-    pass
+    # September 1862 (house counts are the painter's picture of the size, not a census; plan from the period maps named in research/GEO.json)
+    town("sharpsburg", 1763, 22, 33, [line(20, 200)])                                # one long main street on the pike
+    town("harpers_ferry", 1859, 20, 31, [line(-35, 150)])                            # the arsenal town on its point between two rivers
+    town("frederick", 1745, 44, 42, [line(0, 180), line(90, 270)])                   # county town, square grid on the National Road
+    town("hagerstown", 1762, 36, 39, [line(-20, 160), line(75, 255)])                # county town round its square
+    town("washington", 1790, 88, 57, [line(-45, 135), line(0, 180), line(90, 270)], lobes=False)   # the capital
+    town("baltimore", 1729, 95, 60, [line(0, 180), line(80, 260)], lobes=False)      # the largest city of the region
+    town("harrisburg", 1785, 40, 41, [line(-50, 130), line(40, 220)])                # state capital on the river
+    town("york", 1741, 30, 37, [line(5, 185), line(95, 275)])
+    town("chambersburg", 1764, 26, 35, [line(-10, 170), line(85, 265)])
+    town("carlisle", 1751, 25, 34, [line(0, 180), line(88, 268)])
+    town("keedysville", 1768, 9, 21, [line(-40, 140)]); town("boonsboro", 1792, 17, 29, [line(-55, 125)]); town("shepherdstown", 1762, 21, 33, [line(-25, 155), line(65, 245)]); town("smoketown", 1750, 4, 16, [line(10, 190)])

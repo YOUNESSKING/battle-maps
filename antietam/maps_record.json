@@ -1,0 +1,930 @@
+{
+ "_": "Written by: python3 tools/check_map_lock.py antietam --record (never by hand). The bake record of every map: STYLE_LOCK 2k.",
+ "film": "antietam",
+ "recorded": "2026-12-25T20:22Z",
+ "python_packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "cv2": "5.1.0",
+  "PIL": "13.0.0",
+  "skimage": "0.26.0"
+ },
+ "inputs": {
+  "maps.json": {
+   "sha256": "30c5f96b6ff7cecc12467f2e90a563cf79489a275567a5eba541879b7426abbb",
+   "bytes": 1661
+  },
+  "kit/data/places.py": {
+   "sha256": "f06e3c1242e57824f6d9dd6e379d7c78e9a782a914702f6aec2d1fc768296f68",
+   "bytes": 7276
+  },
+  "research/GEO.json": {
+   "sha256": "a8a4a3902a041a0effdcb91497f19aa15a4e2ab9b34f37cf05ec899968389212",
+   "bytes": 46856
+  },
+  "kit/data/rivers_home.json": {
+   "sha256": "641314f7dd83cde24a3d7cd339895f7ef6dfb23e8408b830df69cc4b5cc4988e",
+   "bytes": 777923
+  },
+  "kit/data/rivers_field.json": {
+   "sha256": "eb0445ca8c5cac468399e0d51d1e2876034e69053fb1c8bee89a7d451b591d97",
+   "bytes": 108588
+  },
+  "kit/data/rivers_wide.json": {
+   "sha256": "a7e40de6afe9d654f34511d5ff9c119f302af53e73411017a927dfb0683d5c57",
+   "bytes": 212348
+  },
+  "kit/data/rivers_close.json": {
+   "sha256": "eb0445ca8c5cac468399e0d51d1e2876034e69053fb1c8bee89a7d451b591d97",
+   "bytes": 108588
+  },
+  "kit/data/rivers_north.json": {
+   "sha256": "66d214850e24dd9b827397d937f8c522edc46d84dca110b4db0b773b7090bc0d",
+   "bytes": 117177
+  },
+  "kit/data/rivers_lane.json": {
+   "sha256": "1a3b6c301222ca9922ece05aaf8eb1f212ed1291a540bf477f6c1b5dbee51541",
+   "bytes": 108325
+  },
+  "kit/data/rivers_bridge.json": {
+   "sha256": "d5c28501a9a52ace2e54c725e7f7ba13c1719384261d8606e6b4f6e44c85b530",
+   "bytes": 118973
+  },
+  "kit/data/rivers_valley.json": {
+   "sha256": "d290d7ed1ef8e0d2221c55453cfdf25d8b75d07fef0e3fa8a1e0b4e3468bf5d3",
+   "bytes": 118001
+  },
+  "desk/places_home.json": {
+   "sha256": "cc447fc29bd4130f09cfa370e9ef03f5e2dec14ba1c4c303b2fb189d703f11de",
+   "bytes": 4700
+  },
+  "desk/places_valley.json": {
+   "sha256": "930542fbb7671812149d26ff602b2ac09f65d11542748286fba867a632ec0a64",
+   "bytes": 3365
+  },
+  "desk/towns_2j/baltimore.png": {
+   "sha256": "70cbc9e7be3802aa046fd570f81585d7beb1a02ce9aecd386647d1ca2110e22f",
+   "bytes": 484218
+  },
+  "desk/towns_2j/boonsboro.png": {
+   "sha256": "f5c19909110cf2070307caab0ee45c79ea40dbae8c6d387053a6898c7c1f259d",
+   "bytes": 164777
+  },
+  "desk/towns_2j/carlisle.png": {
+   "sha256": "a26751d449ce526bc8e4113118f9019226b2a998299631e2e3ffcfac7c6b6937",
+   "bytes": 220947
+  },
+  "desk/towns_2j/chambersburg.png": {
+   "sha256": "7d601af38ef399c620a42df77c9498cf02a14594fa045d47b7e842cbde472f0c",
+   "bytes": 230739
+  },
+  "desk/towns_2j/frederick.png": {
+   "sha256": "544158af363da81c1bf6b9f41475ce5001b805db07d80f321e5535b36c03e57d",
+   "bytes": 299168
+  },
+  "desk/towns_2j/hagerstown.png": {
+   "sha256": "4791f3d93a0083b9f0f2b45cd24de1d546eef1bfbcfe0b923aa8006dc1145b3b",
+   "bytes": 290197
+  },
+  "desk/towns_2j/harpers_ferry.png": {
+   "sha256": "98804bb068ea48c25904369782173448d3447f1a1c9307ce51563301dfc19750",
+   "bytes": 207329
+  },
+  "desk/towns_2j/harrisburg.png": {
+   "sha256": "5b785aca51cc6bfae572a434966f5b5329b0c518435af35ca20cc6c714b82c4c",
+   "bytes": 353902
+  },
+  "desk/towns_2j/keedysville.png": {
+   "sha256": "bac0c79d657915f5192bd3945168a3f4a1ba18dbd2f2c4f42ea43d12c199cec7",
+   "bytes": 106168
+  },
+  "desk/towns_2j/sharpsburg.png": {
+   "sha256": "819f2e659689364477c157fe3204b9a0cb997b19fb8b14736bdef5a577ed4659",
+   "bytes": 225247
+  },
+  "desk/towns_2j/shepherdstown.png": {
+   "sha256": "e81abb36f9e935be61d40631945ea5db50bbba1db73aa6c63aa01581a40bd043",
+   "bytes": 233218
+  },
+  "desk/towns_2j/smoketown.png": {
+   "sha256": "cc227a86d93ea30f53e9a171a2b5b90361b024794a0419a79ae35ed66b9d6eca",
+   "bytes": 78139
+  },
+  "desk/towns_2j/washington.png": {
+   "sha256": "a2c2bab7fe2b84ddf80d8d2c38bf4bbde135f295235bfdbb7f4cd08460b6353b",
+   "bytes": 459418
+  },
+  "desk/towns_2j/york.png": {
+   "sha256": "05201af86e85ea44fffacf15b30b68eb310809d54c6b64aed00c4e1157ae07dc",
+   "bytes": 258752
+  },
+  "research/ROADS_home.json": {
+   "sha256": "9a4459812f0ac8df46adb6eb65a573f7ad9b22451d0338e60f0fb02d73602c04",
+   "bytes": 5309
+  },
+  "research/ROADS_valley.json": {
+   "sha256": "216a911cd7ec4797cf270f828b31ec37863bc3dca7a8b6b0223a84b97ecede56",
+   "bytes": 13627
+  }
+ },
+ "maps": {
+  "home": {
+   "window": {
+    "lat": 39.55,
+    "lon": -77.35,
+    "zoom": 9
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py antietam home",
+   "files": {
+    "assets/home.json": {
+     "sha256": "3d0b5c9eed2a70586c038a2be7205d5d2bd8de9cd8218949180741247ff7f5f2",
+     "bytes": 246
+    },
+    "assets/home_m.jpg": {
+     "sha256": "7a200ae8947e3f64ca202197fdc1f921e81a00c2999ef722f4903b977c430ea8",
+     "bytes": 3729510
+    },
+    "assets/home_m_close.jpg": {
+     "sha256": "799993d96b6868da24f38fd41e4d2294372b114289f6ea210817ba45621c8801",
+     "bytes": 4764507
+    },
+    "assets/home_m.json": {
+     "sha256": "5ba4482511ab9689d5f85bedfd8b07c8882f75a0c861f02f6a6c106c70d168e4",
+     "bytes": 289
+    },
+    "assets/home_m_water.png": {
+     "sha256": "e57f004a3d54d947d2f77d2cf177700ab89e7f55d92443ae8745f73a8503ccda",
+     "bytes": 183091
+    },
+    "assets/home_m_land.png": {
+     "sha256": "fd63d40df4b845b29f4e0a9a4c43904b2fe2b908c7ceca475e4c26e2e88e1743",
+     "bytes": 184864
+    },
+    "assets/home_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/home_bake.json": {
+     "sha256": "c4d1817ed75036277901902f684d37ec0d8040474de613ed53e2f4f51eb308c2",
+     "bytes": 114
+    },
+    "kit/data/masks_home/rivers_w.png": {
+     "sha256": "e0468ee393210cde9fec2f3d8e032e493cc64e26aab81de5c74c8387c684fbb9",
+     "bytes": 164837
+    },
+    "kit/data/masks_home/woods_w.png": {
+     "sha256": "20e5254a6a7087c6a9615988ea08880df2ba2c7d30c4cdf76431a5ecab8ce563",
+     "bytes": 224068
+    },
+    "kit/data/masks_home/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_home/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_home/roads.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "assets/home_w.jpg": {
+     "sha256": "ae1423b2279f1c59a6accac51d06b8889fc9d78675c832193b1976f57fe83591",
+     "bytes": 3877344
+    },
+    "assets/home_w_close.jpg": {
+     "sha256": "32715b39aac8a46ee27eaf6e1f8f419e32d296761ecd3b8550b7663e551ef7cf",
+     "bytes": 4980542
+    },
+    "assets/src/home_hd_elev.npy": {
+     "sha256": "e01ecba65424bbc0f3679496546442a800ea9102012f80957a8264dfee6f240b",
+     "bytes": 74649728
+    },
+    "build/relief_src/home_m.jpg": {
+     "sha256": "125a5f51bb7a3511ca68b64ff8f4f93d3f3e25170fe99bafa22fdf029f18744d",
+     "bytes": 3999767
+    },
+    "build/relief_src/home_m_close.jpg": {
+     "sha256": "08d4e6e287dde070cb0eed7d468875269b599c8f9e157f8169560b422edcdd5c",
+     "bytes": 5079111
+    }
+   }
+  },
+  "field": {
+   "window": {
+    "lat": 39.46,
+    "lon": -77.735,
+    "zoom": 14
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py antietam field",
+   "files": {
+    "assets/field.json": {
+     "sha256": "4af267d38736795a105401afe3f7de67fb518cc036453cd8e4367f68e6a2f80c",
+     "bytes": 251
+    },
+    "assets/field_m.jpg": {
+     "sha256": "4faecbb251c19a45535d82fb6ee6be4355e65807a0fdf208dbe225a52380a1f8",
+     "bytes": 3929715
+    },
+    "assets/field_m_close.jpg": {
+     "sha256": "f43213e9970f25282ed03caa42bca88333bf52da106a8302a98d9ed2abc7e009",
+     "bytes": 5473837
+    },
+    "assets/field_m.json": {
+     "sha256": "15d3baf2763eebb1b80385bf1b201487c2512b7a37a67fb5a5579ad115ed8ef2",
+     "bytes": 294
+    },
+    "assets/field_m_water.png": {
+     "sha256": "84e363e7b0afbc699c380672fc203f98aa161fcb8dbcf7608b394261e5106978",
+     "bytes": 76371
+    },
+    "assets/field_m_land.png": {
+     "sha256": "62a40e072a135ff5300df74d19f1d0cfe4aec451b56cdfafb785cb6df4aaea4a",
+     "bytes": 77371
+    },
+    "assets/field_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/field_bake.json": {
+     "sha256": "5856e0bd00dd1d8eb294c6c43677f1f6b3ed203c7392b0470f54e7fd13b99516",
+     "bytes": 162005
+    },
+    "kit/data/masks_field/rivers_w.png": {
+     "sha256": "2d06524d28c94e026342f644f57b47d5d3062c5eb301cfb6a6f4ac202e1b080a",
+     "bytes": 73106
+    },
+    "kit/data/masks_field/woods_w.png": {
+     "sha256": "45b34e09eac0e07d3486d88030d9d5a9ae7c9fb37c053f9300d3a61ee24385a3",
+     "bytes": 168709
+    },
+    "kit/data/masks_field/towns.png": {
+     "sha256": "a33af1ef0dfcd8331c40c7f1eb46987afd544ef123e6b5efeb626f2f8cea0176",
+     "bytes": 19542
+    },
+    "kit/data/masks_field/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_field/roads.png": {
+     "sha256": "a315d4356d10405c74cf8229855cd112eb24afabfb788a0fa84b83fada441109",
+     "bytes": 69842
+    },
+    "assets/field_w.jpg": {
+     "sha256": "d7b0ffa013bba502b7f8de243f77fe27df779288e8b21d88b1f54717642e6935",
+     "bytes": 3988235
+    },
+    "assets/field_w_close.jpg": {
+     "sha256": "bc5841d0f9be8041be8e94709ab61d887ac9400843eccd1948052f19bbf0d3d4",
+     "bytes": 5658021
+    },
+    "assets/src/field_hd_elev.npy": {
+     "sha256": "56bae9ba6053c6cece7b2a4d8ae89bdbb9350f233c685af8efce832eaedbbaa5",
+     "bytes": 74649728
+    },
+    "build/relief_src/field_m.jpg": {
+     "sha256": "410276943bc99cdb1c167f81f806a0ecaa4759c059471aba1de8ae32dc519092",
+     "bytes": 3968964
+    },
+    "build/relief_src/field_m_close.jpg": {
+     "sha256": "aaf2cbae869f4879ec80531933d0e57ee7f53a190bd19fe7cf812b5f43bec242",
+     "bytes": 5537191
+    }
+   }
+  },
+  "wide": {
+   "window": {
+    "lat": 39.47,
+    "lon": -77.72,
+    "zoom": 11
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py antietam wide",
+   "files": {
+    "assets/wide.json": {
+     "sha256": "96dbd00a4593377687e923e01f0e9acf8d78f6aa658ad7dd0500dde5af1b444f",
+     "bytes": 248
+    },
+    "assets/wide_m.jpg": {
+     "sha256": "459c514ec3681fc156d8c5923aa2e039eff637c51378ec41010206c02a925e86",
+     "bytes": 4155657
+    },
+    "assets/wide_m_close.jpg": {
+     "sha256": "411c3f2cc4eb9eed13103970e44d228f9998e3f114944e1a8b04f6ba8e21af53",
+     "bytes": 5524144
+    },
+    "assets/wide_m.json": {
+     "sha256": "0b3b230c33c4bd47addcebe07243098cfe0cff17236565567d0f060892c3ddd8",
+     "bytes": 291
+    },
+    "assets/wide_m_water.png": {
+     "sha256": "6e99422e8aba9f2207333ca38cd0d73954d6007b3cbc6e95eb72bf6a7cb1b85a",
+     "bytes": 141995
+    },
+    "assets/wide_m_land.png": {
+     "sha256": "4be40f8c1ece318ceb1f98268aa65c774dc13c3f6a13151cc286a5d7617d73c9",
+     "bytes": 143990
+    },
+    "assets/wide_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/wide_bake.json": {
+     "sha256": "f0114d8fc0d90a80d4f084df7387c5512349e13986e02806cfab3ae28191c68f",
+     "bytes": 114
+    },
+    "kit/data/masks_wide/rivers_w.png": {
+     "sha256": "157184b5ef5282dfaa3e90889673f69ad01e975f042d047f4ef79af40c47019b",
+     "bytes": 133051
+    },
+    "kit/data/masks_wide/woods_w.png": {
+     "sha256": "7d060f2f60b627240b61eab3249f3de2ce6c98992b79e24b8af4f13bf35161d5",
+     "bytes": 199613
+    },
+    "kit/data/masks_wide/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_wide/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_wide/roads.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "assets/wide_w.jpg": {
+     "sha256": "ca0d0ab1ff17bd6a1c3e31867268572ddaff99f3a43f3a29e49b40d1383bb9f6",
+     "bytes": 4261192
+    },
+    "assets/wide_w_close.jpg": {
+     "sha256": "df726826ecb4013de8dd9f97473355017c0b466751b2171785335be1ebe98ace",
+     "bytes": 5713369
+    },
+    "assets/src/wide_hd_elev.npy": {
+     "sha256": "1e9b0e9b81fa994810f9bb9cefb36a9b0cd7e3c0ac3cc1e320ecad2b14625d3b",
+     "bytes": 74649728
+    },
+    "build/relief_src/wide_m.jpg": {
+     "sha256": "2502e77c3df6a3c4165af2723084e1e46e4c95c35b597fe5a54e950c305cd7a4",
+     "bytes": 4188147
+    },
+    "build/relief_src/wide_m_close.jpg": {
+     "sha256": "7539ad86ed90df6b644dfbfeba182a5983931c2bd3bd08eb5a9f510871d12765",
+     "bytes": 5574790
+    }
+   }
+  },
+  "close": {
+   "window": {
+    "lat": 39.46,
+    "lon": -77.735,
+    "zoom": 14
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py antietam close",
+   "files": {
+    "assets/close.json": {
+     "sha256": "e315f479cbe7a416560f13ba0f57f7638c13eaa96a07f3a93b95fca64674dc8b",
+     "bytes": 251
+    },
+    "assets/close_m.jpg": {
+     "sha256": "4faecbb251c19a45535d82fb6ee6be4355e65807a0fdf208dbe225a52380a1f8",
+     "bytes": 3929715
+    },
+    "assets/close_m_close.jpg": {
+     "sha256": "f43213e9970f25282ed03caa42bca88333bf52da106a8302a98d9ed2abc7e009",
+     "bytes": 5473837
+    },
+    "assets/close_m.json": {
+     "sha256": "d9aa1ed3ee11bff2c8c810458368bd0c4d504bafad976ca0a6576cefa058e290",
+     "bytes": 294
+    },
+    "assets/close_m_water.png": {
+     "sha256": "84e363e7b0afbc699c380672fc203f98aa161fcb8dbcf7608b394261e5106978",
+     "bytes": 76371
+    },
+    "assets/close_m_land.png": {
+     "sha256": "62a40e072a135ff5300df74d19f1d0cfe4aec451b56cdfafb785cb6df4aaea4a",
+     "bytes": 77371
+    },
+    "assets/close_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/close_bake.json": {
+     "sha256": "2d690d7cdfbe61b1bd13c7ea3aa3bdaa86707f8958a5d2ced47059a87f1a02cb",
+     "bytes": 162005
+    },
+    "kit/data/masks_close/rivers_w.png": {
+     "sha256": "2d06524d28c94e026342f644f57b47d5d3062c5eb301cfb6a6f4ac202e1b080a",
+     "bytes": 73106
+    },
+    "kit/data/masks_close/woods_w.png": {
+     "sha256": "45b34e09eac0e07d3486d88030d9d5a9ae7c9fb37c053f9300d3a61ee24385a3",
+     "bytes": 168709
+    },
+    "kit/data/masks_close/towns.png": {
+     "sha256": "a33af1ef0dfcd8331c40c7f1eb46987afd544ef123e6b5efeb626f2f8cea0176",
+     "bytes": 19542
+    },
+    "kit/data/masks_close/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_close/roads.png": {
+     "sha256": "a315d4356d10405c74cf8229855cd112eb24afabfb788a0fa84b83fada441109",
+     "bytes": 69842
+    },
+    "assets/close_w.jpg": {
+     "sha256": "d7b0ffa013bba502b7f8de243f77fe27df779288e8b21d88b1f54717642e6935",
+     "bytes": 3988235
+    },
+    "assets/close_w_close.jpg": {
+     "sha256": "bc5841d0f9be8041be8e94709ab61d887ac9400843eccd1948052f19bbf0d3d4",
+     "bytes": 5658021
+    },
+    "assets/src/close_hd_elev.npy": {
+     "sha256": "56bae9ba6053c6cece7b2a4d8ae89bdbb9350f233c685af8efce832eaedbbaa5",
+     "bytes": 74649728
+    },
+    "build/relief_src/close_m.jpg": {
+     "sha256": "410276943bc99cdb1c167f81f806a0ecaa4759c059471aba1de8ae32dc519092",
+     "bytes": 3968964
+    },
+    "build/relief_src/close_m_close.jpg": {
+     "sha256": "aaf2cbae869f4879ec80531933d0e57ee7f53a190bd19fe7cf812b5f43bec242",
+     "bytes": 5537191
+    }
+   }
+  },
+  "north": {
+   "window": {
+    "lat": 39.4835,
+    "lon": -77.7465,
+    "zoom": 16
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py antietam north",
+   "files": {
+    "assets/north.json": {
+     "sha256": "e5a3645e7bfac30a8605337388c9d8bd378dfc4e83d7d6f0029a7d17ee6ce99e",
+     "bytes": 254
+    },
+    "assets/north_m.jpg": {
+     "sha256": "0449775b956f86541fe462d77df039c827f31f08c1618d187adaf7b20e369256",
+     "bytes": 3642367
+    },
+    "assets/north_m_close.jpg": {
+     "sha256": "7b43a5786294e340500cbb71fad36bd23247f983bfe481d9ee1966be5abfc12b",
+     "bytes": 5423765
+    },
+    "assets/north_m.json": {
+     "sha256": "421bf1fc61870aa387db66cd1b3931d15be62448f8eec377c4d5dd17856f5604",
+     "bytes": 297
+    },
+    "assets/north_m_water.png": {
+     "sha256": "e9199953be86cf4b59509d199fdb2b8b71f623f5d0a80f04d9211f5a95c0211c",
+     "bytes": 34720
+    },
+    "assets/north_m_land.png": {
+     "sha256": "8d2e214deac9c8c1b34d463d07ece6510259cbcad0af014922987a4d1fca30c4",
+     "bytes": 34907
+    },
+    "assets/north_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/north_bake.json": {
+     "sha256": "3f54d4862b110409a1a3f3ebf12678e264b81d2064b65de168d5b18636a4dd99",
+     "bytes": 878450
+    },
+    "kit/data/masks_north/rivers_w.png": {
+     "sha256": "7874097afd0756d02ebda6808fb25f1b8b9e04b8add8c5e2b78b13df46b3dd08",
+     "bytes": 35600
+    },
+    "kit/data/masks_north/woods_w.png": {
+     "sha256": "10daea100a1c138ff9992dd67b505148fabc56ac5834175ef1bd539dd8090878",
+     "bytes": 81933
+    },
+    "kit/data/masks_north/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_north/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_north/roads.png": {
+     "sha256": "f4ff8c04691d0db067ab52ec8fddaf3dad4418bf9c0eaf566aa28b054aca6a35",
+     "bytes": 39978
+    },
+    "assets/north_w.jpg": {
+     "sha256": "9f9776a609117184fd86ac91b71cd1aadba44ac838c46fc2a8bd7b4177113eb0",
+     "bytes": 3709107
+    },
+    "assets/north_w_close.jpg": {
+     "sha256": "35db251f5fc8e61b7ac5001ad50340abb832a45e905e869a22f1e4923b30ebea",
+     "bytes": 5629056
+    },
+    "assets/src/north_hd_elev.npy": {
+     "sha256": "3dc2b25a2c6b11dba00549b27604e4425bb6a48e23305a906c2a33c8e0444050",
+     "bytes": 74649728
+    },
+    "build/relief_src/north_m.jpg": {
+     "sha256": "baab5a7a68d614e9a77cad789f01985c75c9fb0c23a4e5c147d21ab5e61be400",
+     "bytes": 3685113
+    },
+    "build/relief_src/north_m_close.jpg": {
+     "sha256": "973ba314c2fb78e8881e7b84694ec90f1700fe7e429ff82627abdfbfd2dfa86f",
+     "bytes": 5487616
+    }
+   }
+  },
+  "lane": {
+   "window": {
+    "lat": 39.4735,
+    "lon": -77.7395,
+    "zoom": 16
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py antietam lane",
+   "files": {
+    "assets/lane.json": {
+     "sha256": "908ee6bb7374dc8bd58cb1aa815352c8a5c4bd2a55711ce90610cc1bb2acc8be",
+     "bytes": 253
+    },
+    "assets/lane_m.jpg": {
+     "sha256": "2717e1c51f0c3bd386a3f03ec7b94e5074f42e384c8bbdb6223f261eb3b18d5f",
+     "bytes": 3631843
+    },
+    "assets/lane_m_close.jpg": {
+     "sha256": "94bb5ab7880af64ab85af4d831b0641989a39bd3fca31dec3634802ab3f4f1b8",
+     "bytes": 5483911
+    },
+    "assets/lane_m.json": {
+     "sha256": "58abc74234765a8c75d0fa04a62e09b85248acee7315cfe2eebb8d0eeba0269b",
+     "bytes": 296
+    },
+    "assets/lane_m_water.png": {
+     "sha256": "92a4f3b7a6ee15a79a917e33f54d3603c33f47d38021622b597a1254d2bbca9e",
+     "bytes": 35645
+    },
+    "assets/lane_m_land.png": {
+     "sha256": "f72cd2b315cee00ead0616e1161073dc1514ffdcf80034a214a6d56aa6d7c163",
+     "bytes": 36068
+    },
+    "assets/lane_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/lane_bake.json": {
+     "sha256": "11cf46e35f9aa1c0840d055695a418843c59f9dbb7151717c233e8ef98ad2d3f",
+     "bytes": 879940
+    },
+    "kit/data/masks_lane/rivers_w.png": {
+     "sha256": "a6d7cc84f4c3b818841807a5e89412da8e64c74a6c2a90419130059f1a02415b",
+     "bytes": 36895
+    },
+    "kit/data/masks_lane/woods_w.png": {
+     "sha256": "9f4ff58490fee5def5a31ad35d480f66fb99886f82c6c54bb12d7c8516d25126",
+     "bytes": 68022
+    },
+    "kit/data/masks_lane/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_lane/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_lane/roads.png": {
+     "sha256": "fe9182c030a0f93820783cddc9262dc0b5ad7b7f2c3feb7dfe601f429f0d6b53",
+     "bytes": 47821
+    },
+    "assets/lane_w.jpg": {
+     "sha256": "c89697bbab6fc64f3a200d29eec690f20637c0a1112dabba4148fb4a747d8588",
+     "bytes": 3679786
+    },
+    "assets/lane_w_close.jpg": {
+     "sha256": "bcb891a50ea2aadf9991e4303f7d933dc60d72eb040d85bc774d9bfd50b0a181",
+     "bytes": 5683123
+    },
+    "assets/src/lane_hd_elev.npy": {
+     "sha256": "02bb26074f9b3933c8b3955c163b1cd10511af5a9aac3cc5faa8ae22dbf8e0c3",
+     "bytes": 74649728
+    },
+    "build/relief_src/lane_m.jpg": {
+     "sha256": "8916de49a1132b036f08abd18f3e9d617c7ebeb0c0eac4ad1c3886bb3318faca",
+     "bytes": 3671247
+    },
+    "build/relief_src/lane_m_close.jpg": {
+     "sha256": "7b99765d2007f56e69a0d277143e1ed8a640bbd30e73a1096557c1551bfecec4",
+     "bytes": 5547910
+    }
+   }
+  },
+  "bridge": {
+   "window": {
+    "lat": 39.4505,
+    "lon": -77.7385,
+    "zoom": 16
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py antietam bridge",
+   "files": {
+    "assets/bridge.json": {
+     "sha256": "dcff619cf81525da363196e96127ebec29c5c6dcfe200b2a2bd26fb8da84be60",
+     "bytes": 255
+    },
+    "assets/bridge_m.jpg": {
+     "sha256": "4b9c807b190e09020c25a951431b45ebccb1576dbc91f54832d059fdd78f8050",
+     "bytes": 3653232
+    },
+    "assets/bridge_m_close.jpg": {
+     "sha256": "cf4585b45340e61e1074a5ac81c5bf39b1bd3d0e7e6fac2e71364c34e78b084d",
+     "bytes": 5463249
+    },
+    "assets/bridge_m.json": {
+     "sha256": "775282440e85a562cbed798fe3a0fa794fb857ad34d38b5862cb407ed5593816",
+     "bytes": 298
+    },
+    "assets/bridge_m_water.png": {
+     "sha256": "33775a45b7e663589ff91fb6f9e36ad08e389db82ca14f59eb20793071c04362",
+     "bytes": 35492
+    },
+    "assets/bridge_m_land.png": {
+     "sha256": "efc491647a5a61cbe55374bd217c5ae52dde0976b5ecf17469f44a15ed6ed4ae",
+     "bytes": 35662
+    },
+    "assets/bridge_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/bridge_bake.json": {
+     "sha256": "fdab3ff399c779fe79e0807a976727ee0b6e30a5d1913b4bc72df9e1ca79d608",
+     "bytes": 886422
+    },
+    "kit/data/masks_bridge/rivers_w.png": {
+     "sha256": "00c8a62609b71227a12c0dd9bee35b0b65cf4bece5b381c7df17df31496d8cb0",
+     "bytes": 36087
+    },
+    "kit/data/masks_bridge/woods_w.png": {
+     "sha256": "43857a14c9af4b592c0e820e2561e44d3e2f0aef83c496c67e01e5dfd56c5ae6",
+     "bytes": 77536
+    },
+    "kit/data/masks_bridge/towns.png": {
+     "sha256": "ae806dd215d73ac1d76e6214aebcdb29db6a3c419e35dd32c5386aedf1827cae",
+     "bytes": 19509
+    },
+    "kit/data/masks_bridge/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_bridge/roads.png": {
+     "sha256": "730d3b9bac2381b7521c12f0c35d267d9ae97e12e41c6611f90ec94b1af4f984",
+     "bytes": 47765
+    },
+    "assets/bridge_w.jpg": {
+     "sha256": "39d5922fdb921a6f425d573651b33636aca8872e2b85250031fb1b3c4ac0b940",
+     "bytes": 3716456
+    },
+    "assets/bridge_w_close.jpg": {
+     "sha256": "3760fbb0f92f2bf99e65ed37ce1250714ee159a46856675f7ce9da535f5b074d",
+     "bytes": 5676570
+    },
+    "assets/src/bridge_hd_elev.npy": {
+     "sha256": "ae81102b608153151a5f13946118772719b14450f92e4f2e37d1e224c6085dcf",
+     "bytes": 74649728
+    },
+    "build/relief_src/bridge_m.jpg": {
+     "sha256": "5d0721339860fe9f781ace4ec457361a9dda7feb109a15b28e97567d5aaae313",
+     "bytes": 3705054
+    },
+    "build/relief_src/bridge_m_close.jpg": {
+     "sha256": "4415a361861dcfca8d77aef6b70a701992fe8e27676fa1918814dbf08f1aaf2c",
+     "bytes": 5541311
+    }
+   }
+  },
+  "valley": {
+   "window": {
+    "lat": 39.4685,
+    "lon": -77.728,
+    "zoom": 14
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py antietam valley",
+   "files": {
+    "assets/valley.json": {
+     "sha256": "6c744c9c359d0854fbeb1b897b5877c16a3048eedf97080d02e80928db031d80",
+     "bytes": 254
+    },
+    "assets/valley_m.jpg": {
+     "sha256": "03c4d3ad518a618a0168b5f814abd2e892f6c30ef42aab861ed9a2ae244dce46",
+     "bytes": 3901313
+    },
+    "assets/valley_m_close.jpg": {
+     "sha256": "db90b72e90c30d1043842cf58e2b96d74ae5e1da58a54a6e413af2bfa937fc0f",
+     "bytes": 5437697
+    },
+    "assets/valley_m.json": {
+     "sha256": "01e5ff0f2ace132eb231c1f8edf576d73d75ea28770ef3d0a15ff55c48e75ad3",
+     "bytes": 297
+    },
+    "assets/valley_m_water.png": {
+     "sha256": "d2d7a31b1f619fa45c6ecd61cb5e36ec78804dbe68317998a0c836b694697e76",
+     "bytes": 75269
+    },
+    "assets/valley_m_land.png": {
+     "sha256": "2b7b76e0b2e99a6fe5e3f2c42b0b439fa39713dc08ef831e8a1b02deb3ca4013",
+     "bytes": 76157
+    },
+    "assets/valley_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/valley_bake.json": {
+     "sha256": "4f76efd94093990f9430c4333fa74dccbce132dd140329cae05df47c04ad5fd1",
+     "bytes": 116
+    },
+    "kit/data/masks_valley/rivers_w.png": {
+     "sha256": "3a87fd79a7b5392031bc06ad4cd7bb4d1b28340a83735c65cdc432864c9d2305",
+     "bytes": 72290
+    },
+    "kit/data/masks_valley/woods_w.png": {
+     "sha256": "48e67c1334984e956d583c1f078af677052caae9a26663a86dc21a6281869589",
+     "bytes": 166786
+    },
+    "kit/data/masks_valley/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_valley/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_valley/roads.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "assets/valley_w.jpg": {
+     "sha256": "eb2e8323c7ad6b5a735f74b3e0b5d8e674dab6d450c879a89d9b69a507ba4814",
+     "bytes": 3998913
+    },
+    "assets/valley_w_close.jpg": {
+     "sha256": "19f5814480aa3987044083abc4e4c73ba4709056ef0a7b78921f8417c8c3f42c",
+     "bytes": 5641396
+    },
+    "assets/src/valley_hd_elev.npy": {
+     "sha256": "f67c5144fe7c20184b827beee7cbad5f06db88ed9f014a2a1d17fbcdb0c14b11",
+     "bytes": 74649728
+    },
+    "build/relief_src/valley_m.jpg": {
+     "sha256": "d58d8c28089035b62cea73468b7a1fc65b48b84f2fcb7c811efd460d8c8ad903",
+     "bytes": 3942188
+    },
+    "build/relief_src/valley_m_close.jpg": {
+     "sha256": "d026bdd8806489ecea0650d6934d07b924c1f9cd2ea82ca777f26411ca00ad87",
+     "bytes": 5501701
+    }
+   }
+  }
+ },
+ "sheets": {
+  "home": {
+   "made_by": "python3 desk/make_sheet.py home",
+   "files": {
+    "desk/sheets/home/lb_baltimore.png": {
+     "sha256": "70d0718d203ba3ff386c6728a9d55a3d6220676352151ab73c6175eaf0427cc9",
+     "bytes": 66503
+    },
+    "desk/sheets/home/lb_frederick.png": {
+     "sha256": "490b6171f31967d88820c975ec19ca5942f87ff9d2016929d67154622935ffbf",
+     "bytes": 61045
+    },
+    "desk/sheets/home/lb_hagerstown.png": {
+     "sha256": "78f985ca678b721d368badb02622fe4639a5ec0b981e70e56febd9ccd91f28c1",
+     "bytes": 88403
+    },
+    "desk/sheets/home/lb_harpers_ferry.png": {
+     "sha256": "89d839a557f61ccc13da757c9b57e65f1a794794cefe6ad393edcecea9daabf9",
+     "bytes": 71996
+    },
+    "desk/sheets/home/lb_harrisburg.png": {
+     "sha256": "49a155dd8dc2e7d13557ffb9321f54f62d64b1c501899e9a3edeae16fbc36c4e",
+     "bytes": 77045
+    },
+    "desk/sheets/home/lb_sharpsburg.png": {
+     "sha256": "6085423d35a203e3c15462442e6bd384304df1abd8efb844187f95dffc7ce1d9",
+     "bytes": 82498
+    },
+    "desk/sheets/home/lb_washington.png": {
+     "sha256": "e0aa09989ef78859babeff0f49bfdbf7aaabf058eae8e43554811ff9d1066cf5",
+     "bytes": 88298
+    },
+    "desk/sheets/home/pl_dot.png": {
+     "sha256": "3e635b817518b8d881222cfe760fca2adf47cb2752026c3dd9ca1f4474e28699",
+     "bytes": 3502
+    },
+    "desk/sheets/home/pl_none.png": {
+     "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634",
+     "bytes": 69
+    },
+    "desk/sheets/home/places.json": {
+     "sha256": "46967f082a418bd396b965a47281552765deee143fccd45b401207074b3ecaa3",
+     "bytes": 3823
+    },
+    "desk/sheets/home/sheet.jpg": {
+     "sha256": "0ca0f93b9d90266c5342651bcbe2857105091133a0326a1ba68ab974e4e564e6",
+     "bytes": 3913214
+    },
+    "desk/sheets/home/sheet_nokey.jpg": {
+     "sha256": "d7f1cfbc2e1d206d204c315f33e29221d5050028bc96f112bda10e3193097618",
+     "bytes": 3918661
+    }
+   }
+  },
+  "valley": {
+   "made_by": "python3 desk/make_sheet.py valley",
+   "files": {
+    "desk/sheets/valley/lb_boonsboro.png": {
+     "sha256": "e168b74f77d90cea4d10c94ffce4a02062956341c53af376483a76d0c999f608",
+     "bytes": 49655
+    },
+    "desk/sheets/valley/lb_botelers_ford.png": {
+     "sha256": "8c39eacdc4bea716de3b657990c9d12ee189b52096fe7be7855904f6abb19c7e",
+     "bytes": 54226
+    },
+    "desk/sheets/valley/lb_burnside_bridge.png": {
+     "sha256": "b848f1fc9397d75fe740da445587e29087f178b96759b80bbd893198ea02cd2f",
+     "bytes": 60986
+    },
+    "desk/sheets/valley/lb_dunker_church.png": {
+     "sha256": "82ef8ac5239648b15aa6106af5c071286fd27125a0e1ceabad90f8127db69204",
+     "bytes": 57691
+    },
+    "desk/sheets/valley/lb_keedysville.png": {
+     "sha256": "4fbe3c71e6c84b7deb20c997a1e6aefd0aeed0809aa4db3aa7a55d48701b69c8",
+     "bytes": 67122
+    },
+    "desk/sheets/valley/lb_miller_farm.png": {
+     "sha256": "b6936498b95ae5bc541a4e603ea49bec27f5e29963a2190f2d3993528433825b",
+     "bytes": 46965
+    },
+    "desk/sheets/valley/lb_mumma_farm.png": {
+     "sha256": "21029cf4cc1106588ed0685f798966bb4cac00335f9a04f08b0c82111a14ff3b",
+     "bytes": 45012
+    },
+    "desk/sheets/valley/lb_piper_farm.png": {
+     "sha256": "7d75ee75980a9e845003b549f1cf1ec5c1a40660fbcf34906e4ef4a2a26e246a",
+     "bytes": 45746
+    },
+    "desk/sheets/valley/lb_poffenberger_farm.png": {
+     "sha256": "91652af83e83efb730dc39901eeae4ea1a2ac0cbd359a8065ee663b87d089e70",
+     "bytes": 73958
+    },
+    "desk/sheets/valley/lb_pry_house.png": {
+     "sha256": "7feb1e75ad3f9ad566b35ab41c1a488219b7adf500e5415e4b24ab936d4ce5de",
+     "bytes": 45330
+    },
+    "desk/sheets/valley/lb_roulette_farm.png": {
+     "sha256": "7374e420e3c0cb4949f36e1dfd52f9b0b5dbfeb4fcbfb59e19cd9171abf65921",
+     "bytes": 55752
+    },
+    "desk/sheets/valley/lb_sharpsburg.png": {
+     "sha256": "3026bb4dc6cf8d1292e23fb215a461557a2b0764d3a638a98ad4b0d8040739bb",
+     "bytes": 87969
+    },
+    "desk/sheets/valley/lb_shepherdstown.png": {
+     "sha256": "b31cf2c6bc294febe92762c9d56ab7129523a3b039c4b8aa18cde607d76dd484",
+     "bytes": 88884
+    },
+    "desk/sheets/valley/lb_smoketown.png": {
+     "sha256": "6e471df6f9d2e6b6995e0b0809551f0c54f244b3c715ae22e39155ae17d96c05",
+     "bytes": 59068
+    },
+    "desk/sheets/valley/pl_dot.png": {
+     "sha256": "3e635b817518b8d881222cfe760fca2adf47cb2752026c3dd9ca1f4474e28699",
+     "bytes": 3502
+    },
+    "desk/sheets/valley/pl_none.png": {
+     "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634",
+     "bytes": 69
+    },
+    "desk/sheets/valley/places.json": {
+     "sha256": "4e23f9f2da1f4d8cb3dc7e8f7e823fd53ad5421f08a1c4d88495b97666592e36",
+     "bytes": 5099
+    },
+    "desk/sheets/valley/sheet.jpg": {
+     "sha256": "91236fed6d8dab3f745b76978b23017ce7eb91c11b72d3c9668fc660e5e5e9b9",
+     "bytes": 4110811
+    },
+    "desk/sheets/valley/sheet_nokey.jpg": {
+     "sha256": "083b27afaa27f9272a0e8d6ee5c56a5b593a13636c5bf50eb7c6b3eac78fd2d1",
+     "bytes": 4115290
+    }
+   }
+  }
+ },
+ "proof": {
+  "build/maps_proof.jpg": {
+   "sha256": "c8bdc615e9bec896a3e62730f10eb48b15ef17b8e2c565cb0a29ce965bb79de5",
+   "bytes": 4619720
+  }
+ }
+}

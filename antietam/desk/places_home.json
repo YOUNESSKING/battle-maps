@@ -1,25 +1,175 @@
 {
- "_": "The home sheet of this film (STYLE_LOCK 2j; the rules R1 to R15 with a worked example: research/style_tests/home_map_rules/RULES.md, cowpens_inputs/places_home.json). Fill it, bake (python3 tools/film_maps/make_maps.py FILM home), then python3 tools/check_home_map.py FILM must print HOME MAP OK. Keys are points of research/GEO.json (the part after the slash).",
+ "_": "The home sheet: Maryland, September 1862 (STYLE_LOCK 2j). Printed (7): Antietam, Harpers Ferry, Frederick, Hagerstown, Washington, Baltimore, Harrisburg. Painted, no name: York, Chambersburg, Carlisle (junctions of printed roads).",
  "look": "2j",
  "plate": [
   "antietam/assets/home_m.jpg"
  ],
  "fs": 1.0,
  "town_k": 1.0,
- "places": [],
+ "places": [
+  {
+   "key": "sharpsburg",
+   "name": "Antietam",
+   "side": "l",
+   "size": 240,
+   "was": "Sharpsburg and Antietam Creek, 17 September 1862",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "harpers_ferry",
+   "name": "Harpers Ferry",
+   "side": "l",
+   "size": 165,
+   "was": "Virginia; US arsenal, surrendered to Jackson 15 Sept 1862",
+   "src": "research/GEO.json",
+   "ldy": 90
+  },
+  {
+   "key": "frederick",
+   "name": "Frederick",
+   "side": "r",
+   "size": 185,
+   "was": "town on the National Road",
+   "src": "research/GEO.json",
+   "ldy": -70
+  },
+  {
+   "key": "hagerstown",
+   "name": "Hagerstown",
+   "side": "l",
+   "size": 185,
+   "was": "county town",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "washington",
+   "name": "Washington",
+   "side": "b",
+   "size": 185,
+   "was": "the capital",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "baltimore",
+   "name": "Baltimore",
+   "side": "r",
+   "size": 185,
+   "was": "the largest city of the region",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "harrisburg",
+   "name": "Harrisburg",
+   "side": "r",
+   "size": 185,
+   "was": "capital of Pennsylvania",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "york"
+  },
+  {
+   "key": "chambersburg"
+  },
+  {
+   "key": "carlisle"
+  }
+ ],
  "_places": "5 to 7 printed names. First the battle (the red ring): {\"key\", \"name\", \"side\": \"b\", \"size\": 240, \"was\", \"src\"}; towns size 185, lesser places 165; a camp or ford: \"sym\": \"dot\". Any other name the script speaks: \"hidden\": true. A place at a road's end with no name: {\"key\"} only. side = r, l, t, b; ldx / ldy move a name off a road, a junction or the border (plate px).",
- "towns": {},
+ "towns": {
+  "harpers_ferry": {
+   "art": "harpers_ferry",
+   "k": 0.6,
+   "dx": -14,
+   "dy": 10,
+   "why": "on the point between the Potomac and the Shenandoah, Virginia side"
+  },
+  "frederick": {
+   "art": "frederick",
+   "k": 0.75,
+   "dx": -14,
+   "why": "west of the Monocacy"
+  },
+  "hagerstown": {
+   "art": "hagerstown",
+   "k": 0.8
+  },
+  "washington": {
+   "art": "washington",
+   "k": 0.85,
+   "dx": 62,
+   "dy": -30,
+   "why": "stands on the north-east bank of the Potomac"
+  },
+  "baltimore": {
+   "art": "baltimore",
+   "k": 0.9,
+   "dx": -30,
+   "dy": -36,
+   "why": "stands at the head of its harbour, not over it"
+  },
+  "harrisburg": {
+   "art": "harrisburg",
+   "k": 0.75,
+   "dx": 88,
+   "dy": -62,
+   "why": "stands on the east bank of the Susquehanna, beside it and not over it"
+  },
+  "york": {
+   "art": "york",
+   "k": 0.8
+  },
+  "chambersburg": {
+   "art": "chambersburg",
+   "k": 0.75
+  },
+  "carlisle": {
+   "art": "carlisle",
+   "k": 0.75
+  }
+ },
  "_towns": "{\"key\": {\"art\": \"file in desk/towns_2j without .png\", \"k\": 1.0}} for every painted town; dx / dy (plate px) + \"why\" when the picture must stand beside a river; \"no_road\": \"why\" for a town no sourced road reaches.",
  "roads_file": "research/ROADS_home.json",
- "roads": [],
+ "roads": [
+  {
+   "id": "national_road"
+  },
+  {
+   "id": "hagerstown_sharpsburg"
+  },
+  {
+   "id": "sharpsburg_harpers_ferry"
+  },
+  {
+   "id": "frederick_harpers_ferry"
+  },
+  {
+   "id": "frederick_washington"
+  },
+  {
+   "id": "washington_baltimore"
+  },
+  {
+   "id": "hagerstown_harrisburg"
+  },
+  {
+   "id": "baltimore_york"
+  },
+  {
+   "id": "york_harrisburg"
+  }
+ ],
  "_roads": "[{\"id\": an id of the roads file}]; cut_at / drop only to join two traces. No source, no road. What is left out and why: \"_not_drawn\".",
- "big_rivers": [],
+ "big_rivers": [
+  "Potomac River",
+  "Susquehanna River"
+ ],
  "_big_rivers": "the rivers that were forded or ferried on the date (names as in kit/data/rivers_home.json): the road bed stops at each bank.",
  "border": {
-  "line": "TODO: a line of research/GEO.json, or delete this entry when no border crosses the sheet"
+  "line": "home/mason_dixon"
  },
  "key": {
-  "title": "TODO REGION, YEAR",
+  "title": "MARYLAND, 1862",
   "xy": [
    572,
    1173
@@ -29,10 +179,15 @@
    [
     "road",
     "Road"
+   ],
+   [
+    "line",
+    "Mason-Dixon line"
    ]
   ],
   "miles": 25,
-  "px_per_km": 0
+  "px_per_km": 4.242
  },
- "_key": "in an empty corner of the home window (map px 540..2340 x 237..1382); px_per_km = 1000 / metres per map px (the check prints the number); a row [\"line\", \"... line\"] when a border is printed."
+ "_key": "in an empty corner of the home window (map px 540..2340 x 237..1382); px_per_km = 1000 / metres per map px (the check prints the number); a row [\"line\", \"... line\"] when a border is printed.",
+ "_not_drawn": "Baltimore and Ohio Railroad (the 2j sheet has no railroad line kind); Hagerstown pike beyond Sharpsburg to Shepherdstown and Sharpsburg to Boonsboro (4 to 9 km = under the painted towns at zoom 9)."
 }

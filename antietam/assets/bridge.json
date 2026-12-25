@@ -1,0 +1,19 @@
+{
+ "name": "bridge",
+ "center": [
+  39.4505,
+  -77.7385
+ ],
+ "zoom": 16,
+ "origin_world_px": [
+  4764291,
+  6383990
+ ],
+ "size": [
+  2880,
+  1620
+ ],
+ "meters_per_px": 1.84,
+ "sea_below": 0.5,
+ "credit": "Terrain: Mapzen / AWS Terrain Tiles (open data)"
+}
