@@ -6,22 +6,22 @@
   "_": "the title words, the globe's place, the desk shot's raised name, date card, print sheet and pin place: opening_kit.py work / render read them; no tool holds a film's word",
   "work": "/home/user/kits/first-light/work_antietam",
   "orbit": {
-   "year": "TODO",
-   "place": "TODO",
-   "third": "TODO",
+   "year": "1862",
+   "place": "MARYLAND",
+   "third": "THE UNITED STATES",
    "lon_lat": [
-    "TODO",
-    "TODO"
+    -77.745,
+    39.47
    ],
    "res": "1920x1080",
    "samples": 8
   },
   "atlas": {
-   "year": "TODO",
-   "place": "TODO",
-   "date_card": "TODO",
-   "sheet": "TODO",
-   "pin_place": "TODO",
+   "year": "1862",
+   "place": "ANTIETAM",
+   "date_card": "17 SEPTEMBER",
+   "sheet": "home",
+   "pin_place": "sharpsburg",
    "print_names": [],
    "dur": 6.5,
    "land": 5.3,
@@ -50,9 +50,9 @@
   "desk_uv": "$KIT/v9/v9_atlas_uv.json",
   "comp": "desk/renders_p/v9_home_0-11.mp4",
   "comp_after": "desk/renders_p/v9_home_0-11.mp4",
-  "plate": "$KIT/plates/TODO_SHEET/whole.jpg",
-  "plate_corners": "$KIT/plates/TODO_SHEET/whole.corners.json",
-  "sheet": "desk/sheets/TODO_SHEET/sheet.jpg"
+  "plate": "$KIT/plates/home/whole.jpg",
+  "plate_corners": "$KIT/plates/home/whole.corners.json",
+  "sheet": "desk/sheets/home/sheet.jpg"
  },
  "cloud": {
   "_": "our own cloud dive with deeper billows (tools/v9_cloudsrc_km.py; frame 0 = page frame 206). White inside = page frames 219-237, never used (218 left out too: flat once enlarged). In = 206-217, out = 239-258. Crop: no gap at the edges of the closed cloud, and the hard-edged ground chip right of x 1650 stays outside.",
@@ -274,24 +274,23 @@
  },
  "_rise": "the first rise back onto the desk: either fill \"rise\" (the opening block's own rise: from_t, start_f, end_f, comp_first_f, cloud_frames) or name it in \"later_joins\" when it is a cloud pass of tools/cloudpass_km.py",
  "opening_plan": {
-  "_": "opening_kit.py plan fills every time and frame number of the opening from the word times: give only the words as they are spoken",
   "title": [
    {
-    "text": "TODO",
-    "words": "TODO"
+    "text": "1862",
+    "words": "eighteen sixty-two"
    },
    {
-    "text": "TODO",
-    "words": "TODO"
+    "text": "MARYLAND",
+    "words": "Maryland"
    },
    {
-    "text": "TODO",
-    "words": "TODO"
+    "text": "THE UNITED STATES",
+    "words": "the United States"
    }
   ],
   "pin": {
-   "id": "pin-TODO",
-   "words": "TODO"
+   "id": "pin-antietam",
+   "words": "Antietam"
   }
  }
 }

@@ -58,8 +58,8 @@ A count often used is twenty-two thousand, seven hundred and seventeen. Three th
 [MAP: n-1 | north | night mode, lantern points appear around a farm tagged POFFENBERGER FARM; banner CLARA BARTON (photograph) on her name; a wagon mark arrives from the north on "a wagon of supplies"]
 That night, thousands of wounded men were still out on the field. Clara Barton had reached a farm behind the Union right by about midday, with a wagon of supplies. She found the surgeons dressing wounds with corn leaves. When darkness came, she brought out the lanterns she had packed, and the surgeons worked on.
 
-[DESK: n-2 | valley | READ Clara Barton's account, marked on "I have never mended that hole in my sleeve"; slip HER OWN ACCOUNT, WRITTEN LATER]
-Earlier, she had knelt to give a wounded man a drink. As she later wrote, a ball passed between her body and her arm, and killed him. I have never mended that hole in my sleeve, she wrote.
+[DESK: n-2 | valley | READ Clara Barton's account as printed in W. E. Barton, The Life of Clara Barton (1922) vol. 1 p. 201, marked on "I have never mended that hole in my sleeve"; slip HER OWN ACCOUNT, WRITTEN LATER]
+Earlier, she had knelt to give a wounded man a drink. As she later wrote, a bullet passed between them, tore a hole in her sleeve, and killed him. I have never mended that hole in my sleeve, she wrote.
 
 [MAP: n-3 | field | date slip 18 SEPTEMBER 1862, grey morning; both lines still, no fire; small white marks between the lines on "unofficial truces"; blue reserve boxes east of the creek pulse on "fresh troops"]
 The next morning, the eighteenth, both armies were still there. Neither attacked. In places, soldiers arranged unofficial truces to reach the wounded. Many who lay between the lines could not be reached at all. McClellan had fresh troops, many of whom had barely fired a shot. He did not send them in.
@@ -89,8 +89,8 @@ That is how this channel works: the telegram, the report, the page itself. If th
 
 ## CHAPTER 4 — THE BURIAL DETAILS
 
-[MAP: b-1 | lane | date slip 19 SEPTEMBER 1862, no fire, grey light; small blue boxes move slowly along the lane; a blue box tagged 130TH PENNSYLVANIA; slip "UNDERTAKER-IN-CHIEF", ONE OF ITS MEN, 1904]
-The Union army held the field, so the Union army buried the dead. Its own men first, then the Confederates. The work went on for days. One Pennsylvania regiment, the Hundred and Thirtieth, was given the Sunken Road. One of its men later called the regiment undertaker-in-chief.
+[MAP: b-1 | lane | date slip 19 SEPTEMBER 1862, no fire, grey light; small blue boxes move slowly along the lane; a blue box tagged 130TH PENNSYLVANIA; READ Pennsylvania at Antietam (1906) p. 164, marked on "undertaker-chief"; slip ONE OF ITS MEN, 1904]
+The Union army held the field, so the Union army buried the dead. Its own men first, then the Confederates. The work went on for days. One Pennsylvania regiment, the Hundred and Thirtieth, was given the Sunken Road. One of its men later said the regiment was honored with the appointment of undertaker-chief.
 
 [DESK: b-2 | valley | READ L. Stetson, 27 September 1862, "I found the burial rude and imperfect, like all soldiers' graves upon the field"; then slip CPL. OSCAR CORNMAN, 1ST MINNESOTA with READ Stillwater Messenger, 30 September 1862, "apart from all the others, in a beautiful grove"; slips A BOARD WITH A NAME and LONG TRENCHES, NO NAMES]
 Where a friend was there to do it, a man got his own grave, and a board with his name. A father came to find the grave of his son, an officer. I found the burial rude and imperfect, he wrote, like all soldiers' graves upon the field. A Minnesota company buried one of its corporals apart from all the others. A newspaper back home said it was in a beautiful grove. His name was Oscar Cornman. Most of the Confederate dead went into long trenches, without names.
@@ -144,7 +144,7 @@ Antietam was not the crushing victory he wanted. Lee's army had escaped. But the
 It freed no one that day. It did not reach Maryland, a slave state that had stayed loyal. Around Sharpsburg itself, people remained enslaved. But it changed what the war was for. From the new year, more than three million people would be declared free by the United States.
 
 [DESK: e-4 | home | arrow slip LONDON at the east edge; READ Russell to Palmerston, 17 September 1862, "the time is come for offering mediation"; then READ Palmerston, 2 October 1862, "Its advance has been lately checked"; slip NO OFFER WAS MADE]
-And London? On the very day of the battle, the Foreign Secretary had written that the time is come for offering mediation. Then the news from Maryland arrived, and the Prime Minister pulled back. Southern success had seemed to be coming, he wrote. Its advance has been lately checked. The cabinet argued on into November. It never made the offer.
+And London? On the very day of the battle, the Foreign Secretary had written that the time is come for offering mediation. Then the news from Maryland arrived, and the Prime Minister pulled back. Southern success had seemed to be approaching, he wrote. Its advance has been lately checked. The cabinet argued on into November. It never made the offer.
 
 [DESK: e-5 | valley | date slip 3 OCTOBER 1862; archive in the projector frame: Gardner's photograph of Lincoln facing McClellan before the tent, caption 3 OCTOBER 1862, SIXTEEN DAYS AFTER THE BATTLE; a small ring on Letterman in the photograph; then date slip 5 NOVEMBER 1862]
 On the third of October, Lincoln stood on this field himself. Gardner photographed him there, facing McClellan, in front of a tent. Among the officers in that picture is Jonathan Letterman. Lincoln wanted Lee pursued. McClellan stayed where he was. A friend later remembered Lincoln looking down at the camps one morning. This, the President said, is General McClellan's body-guard. The order removing him is dated the fifth of November.
