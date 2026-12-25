@@ -33,6 +33,12 @@ def g_maps():
     need(f"{R}/tools/check_map_lock.py", "tools/check_map_lock.py is not in this checkout"); c, s = run("maps", PY, "tools/check_map_lock.py", NAME, cwd=R)
     if c or "MAP LOCK OK" not in s: raise Bad(" | ".join(s.strip().splitlines()[:3])[:300])
     return last(s)
+def g_home():
+    """the home map on the desk is made by the 2j recipe (research/style_tests/home_map_rules/RULES.md)"""
+    if CF.get("home_accept"): return "accepted in pipeline.json: " + str(CF["home_accept"])[:200]
+    need(f"{R}/tools/check_home_map.py", "tools/check_home_map.py is not in this checkout"); c, s = run("home", PY, "tools/check_home_map.py", NAME, CF.get("home_sheet", "home"), cwd=R)
+    if c or "HOME MAP OK" not in s: raise Bad(" | ".join(s.strip().splitlines()[:4])[:400])
+    return last(s)
 def g_sound():
     need(f"{F}/tools/check_sound_lock.py", "no tools/check_sound_lock.py in the film"); c, s = run("sound", PY, "tools/check_sound_lock.py")
     if c or "SOUND LOCK OK" not in s: raise Bad(" ".join(x.strip() for x in s.splitlines() if x.strip().startswith("- "))[:300] or last(s))
@@ -148,7 +154,7 @@ def g_pack():
         q = [Image.open(t).convert("RGB").resize((1280, 720)).crop((1027, 584, 1280, 720)) for t in th]; s = Image.new("RGB", (263 * len(q), 136)); [s.paste(x, (263 * i, 0)) for i, x in enumerate(q)]; s.save(f"{LOG}/badge_corner.png")
     if bad: raise Bad("; ".join(bad)[:500])
     return f"{len(ti)} titles of {', '.join(str(len(t)) for t in ti)} characters; description {len(D)} characters, {len(ch)} chapters, no link; {len(th)} thumbnails 1280x720. By eye: the badge corner (x > 1127, y > 634), {rel(LOG)}/badge_corner.png"
-G = [("public", "public repository", g_public), ("maps", "map lock (2k)", g_maps), ("sound", "sound lock", g_sound), ("rec", "sound recordings", g_rec), ("edit", "edit and renders", g_edit), ("look", "look lock (2g)", g_look), ("land", "land on the word", g_land), ("plan", "V9 lock, plan (2i)", g_plan), ("film", "film: frames, sound, QA, battle", g_film), ("v9", "V9 lock, film (2i)", g_v9), ("pack", "packaging", g_pack)]
+G = [("public", "public repository", g_public), ("maps", "map lock (2k)", g_maps), ("home", "home map (2j)", g_home), ("sound", "sound lock", g_sound), ("rec", "sound recordings", g_rec), ("edit", "edit and renders", g_edit), ("look", "look lock (2g)", g_look), ("land", "land on the word", g_land), ("plan", "V9 lock, plan (2i)", g_plan), ("film", "film: frames, sound, QA, battle", g_film), ("v9", "V9 lock, film (2i)", g_v9), ("pack", "packaging", g_pack)]
 if [x for x in ONLY if x not in [g[0] for g in G]]: sys.exit("gates: " + ", ".join(g[0] for g in G))
 print(f"PIPELINE CHECK  {NAME}   film: {rel(film) if film else 'none'}", flush=True)
 for k, n, f in G:

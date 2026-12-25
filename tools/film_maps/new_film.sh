@@ -12,7 +12,8 @@ cp -a --update=none $LB/kit/lib/. $F/kit/lib/; cp -a --update=none $LB/kit/fonts
 for f in bake_hd make_land; do put $LB/tools/$f.py $F/tools/$f.py; done; put $LB/tools/cinzel-600.ttf $F/tools/cinzel-600.ttf
 for f in bake fetch_3dep_km relief_km draw_border_km; do put $KM/tools/$f.py $F/tools/$f.py; done
 for f in make_sheet.py sheet2j.py build_desk.py proof.py stills.py land_check.py README.md; do put $KM/desk/$f $F/desk/$f; done; [ -e $F/desk/kit ] || cp -a $KM/desk/kit $F/desk/kit
-put $KM/desk/towns_2j/make_towns_2j.py $F/desk/towns_2j/make_towns_2j.py; put $KM/units.json $F/units.json
+put tools/film_maps/make_towns_2j.py $F/desk/towns_2j/make_towns_2j.py; put $KM/units.json $F/units.json
+[ -e $F/desk/places_home.json ] || sed "s#@@FILM@@#$F#g" tools/film_maps/places_home_template.json > $F/desk/places_home.json     # the home sheet (STYLE_LOCK 2j recipe)
 put tools/film_maps/places_template.py $F/kit/data/places.py; put tools/film_maps/maps_template.json $F/maps.json
 [ -e $F/research/GEO.json ] || echo '{"points": {}, "lines": {}}' > $F/research/GEO.json
 sed -i "s#battle-maps/kingsmountain#battle-maps/$F#g; s#work_kingsmountain#work_$F#g" $F/desk/*.py

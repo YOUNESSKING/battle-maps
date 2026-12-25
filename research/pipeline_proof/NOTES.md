@@ -31,3 +31,6 @@ A dummy film (`zz_pipeline_proof`, the Cowpens, 17 January 1781, three sentences
 
 ## Run or only read
 Run: everything in the table. Voice A was converted once (not repeated in the second clone). Only read: RunPod, delivery, critics, packaging, the moving-shot queue (`v9/chain.sh`), `v9_rise_km.py`, the voice patch tools.
+
+## Afterwards: the bare desk map (25 Dec 2026)
+The owner saw that this dummy film's desk map was bare (`opening_proof_sheet.jpg`). Cause: the template had no home map, so the dive's zoom 11 map was the sheet, with one place and nothing else. Put right the same day: the home map recipe (STYLE_LOCK 2j, "THE RECIPE"; `research/style_tests/home_map_rules/`), a `home` map in the templates, and the gate `home` (`tools/check_home_map.py`).

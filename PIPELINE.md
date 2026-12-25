@@ -69,7 +69,14 @@ Gate: `python3 ../tools/doc_kit/word_times.py report audio/word_times.json` (how
 python3 tools/film_maps/make_maps.py FILM           # root
 python3 tools/check_map_lock.py FILM                # root: MAP LOCK OK, before the scenes and before assembly; --deep once before delivery
 ```
-Out: battle map, wide and close map, desk sheets, proof sheet. LOOK at the proof: the lock check passes a black map.
+Out: battle map, wide and close map, the home sheet, proof sheet. LOOK at the proof: the lock check passes a black map.
+**The home map (the sheet on the desk) has its own recipe: STYLE_LOCK 2j, "THE RECIPE"; rules R1 to R15 and a worked example in `research/style_tests/home_map_rules/RULES.md`.** It is the map `home` of `maps.json` (zoom 9, never the dive's zoom 11 map). By hand: five to seven places with sources, every river of the region in `places.py`, the roads traced from a period map (`research/ROADS_home.json`), one line per town (`desk/towns_2j/make_towns_2j.py`), then `desk/places_home.json`. Then:
+```
+python3 tools/film_maps/make_maps.py FILM home                              # root; 6 min, the sheet alone: --sheets-only, 90 s
+python3 tools/check_home_map.py FILM                                        # root: HOME MAP OK (a new folder starts BROKEN, with what is missing)
+python3 tools/film_maps/show_home.py FILM home build/sheets/home_whole.jpg  # root: the still; LOOK at it beside research/style_tests/map_six_places/out_whole_sheet_2700.jpg
+```
+Two critics (map design; viewer and history) score the still against that reference before any scene uses the sheet: 8.5 or more from each, fixes only in the inputs.
 **The cloud dive's pair comes from the chain**: `maps.json` has `"wide"` and `"close": {"kind": "dive", "dive": {"wide": "wide", "onto": "field"}}`; `make_maps.py` works out the close window, prints `DIVE PAIR OK: close is exactly 8x inside wide`, copies the pictures to `marion/assets/FILM_<map>_m*.jpg` and writes `closeBox` and `target` into `dive/films/FILM_clean.json`. Only the pair again: `make_maps.py FILM --finish-only`.
 **A map a battle scene is built on must sit in a slot** (`"slots"` in `maps.json`, e.g. `{"blackriver": "field"}`): without it the scene page dies silently and the stills show a bare map.
 **Every map needs a river or creek inside it** (name it in `places.py`, its subregion in `hu4`): the locked painter turns a map without water black. `make_maps.py` stops on that since 2026-12-25. Time: 16:26 to 17:09 for five maps, with two repeats.
@@ -172,6 +179,7 @@ Time: picture 68 min for the first cut with an empty cache (two threads), 109 s 
 | Gate | Command | Passes when | Catches |
 |---|---|---|---|
 | maps, 2k | `python3 tools/check_map_lock.py FILM` (root) | `MAP LOCK OK` | a map not made by the chain, a scene with an old map |
+| home map, 2j | `python3 tools/check_home_map.py FILM` (root) | `HOME MAP OK` | a bare desk map: no zoom 9 map, too few rivers, places, towns or roads, a road ending in the open, a key in the wrong place |
 | sound | `python3 tools/check_sound_lock.py` | `SOUND LOCK OK` | a replaced locked sound or level |
 | recordings | `python3 tools/check_recordings.py FILM` (root) | `RECORDINGS OK (n files)` | a recording missing from `sound/es/` or the kit, a cue, bed or effect that is not in `sound/recordings.json`, a stray stem beside a bed |
 | edit | `python3 tools/edit_km.py` | no MISSING, STALE none, no drawn desk | a missing or old render |

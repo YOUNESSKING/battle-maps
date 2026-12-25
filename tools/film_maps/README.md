@@ -27,9 +27,11 @@ python3 tools/check_map_lock.py FILM --deep  # 8. must print MAP LOCK OK
 **4. `kit/data/places.py`**: per map the river names to fetch and their widths, woods share, circles kept free of woods, `CREST`, `BORDERS`. The template holds the locked numbers per scale: keep them.
 River names for lettering: `SRC` in `kit/river_lines.py`.
 
-**5. Desk sheets**: `desk/places_<sheet>.json` (copy `kingsmountain/desk/places_carolinas.json`; rules: STYLE_LOCK 2j). The least that bakes: `look` "2j", `plate` ["FILM/assets/<map>_m.jpg"], `fs`, `town_k`, `places` [{"key": a GEO.json point, "name", "side", "size"}], `towns` {}, `roads` [], `big_rivers` [], `ridge` {"at": point, "k", "a"}, `key` {"title", "xy", "k", "rows", "miles", "px_per_km"}. Handwork that no script does:
+**5. The home sheet** (the map on the desk): `desk/places_home.json`, started for you by `new_film.sh` with what each entry wants. **The rules are STYLE_LOCK 2j, "THE RECIPE" (R1 to R15, worked example and inputs: `research/style_tests/home_map_rules/`).** It is the map `home` of `maps.json`: always zoom 9, its centre chosen so the story's five to seven places fill the middle 1800 x 1145 map px; never the dive's zoom 11 map (few rivers, thin woods: a bare sheet). After the bake: `python3 tools/check_home_map.py FILM` = `HOME MAP OK`, then `python3 tools/film_maps/show_home.py FILM home OUT.jpg` and look at it beside `research/style_tests/map_six_places/out_whole_sheet_2700.jpg`. Handwork that no script does:
+- places: five to seven, each a point of `GEO.json` with its source; the battle first.
+- rivers: every river of the region in `kit/data/places.py` (the Carolinas: the list `_CA` of the Kings Mountain file).
 - roads: trace them from a sourced period map and write `research/ROADS_<name>.json` = `{"id": {"source": "...", "acc_m": 5000, "ll": [[lat, lon], ...]}}`; name it in `"roads_file"`. No source, no road.
-- towns: one line per town in `desk/towns_2j/make_towns_2j.py` (house count of the date), run it; each town a different picture.
+- towns: one line per town in `desk/towns_2j/make_towns_2j.py` (house count of the date, a palisade for a fortified post), run it; each town a different picture, beside its river, never over it.
 - `ridge.at` = the GEO.json point the small painted ridge starts from; the key plate's empty corner, title and scale.
 `desk/make_sheet.py SHEET` and `... SHEET --no-key` (the same sheet without the key, for plates that would cut it) run inside step 6.
 Then the 3D desk plates: `desk/README.md`, "Plate mode" (Blender + the licensed kit, outside git).

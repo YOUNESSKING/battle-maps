@@ -1,0 +1,38 @@
+{
+ "_": "The home sheet of this film (STYLE_LOCK 2j; the rules R1 to R15 with a worked example: research/style_tests/home_map_rules/RULES.md, cowpens_inputs/places_home.json). Fill it, bake (python3 tools/film_maps/make_maps.py FILM home), then python3 tools/check_home_map.py FILM must print HOME MAP OK. Keys are points of research/GEO.json (the part after the slash).",
+ "look": "2j",
+ "plate": [
+  "@@FILM@@/assets/home_m.jpg"
+ ],
+ "fs": 1.0,
+ "town_k": 1.0,
+ "places": [],
+ "_places": "5 to 7 printed names. First the battle (the red ring): {\"key\", \"name\", \"side\": \"b\", \"size\": 240, \"was\", \"src\"}; towns size 185, lesser places 165; a camp or ford: \"sym\": \"dot\". Any other name the script speaks: \"hidden\": true. A place at a road's end with no name: {\"key\"} only. side = r, l, t, b; ldx / ldy move a name off a road, a junction or the border (plate px).",
+ "towns": {},
+ "_towns": "{\"key\": {\"art\": \"file in desk/towns_2j without .png\", \"k\": 1.0}} for every painted town; dx / dy (plate px) + \"why\" when the picture must stand beside a river; \"no_road\": \"why\" for a town no sourced road reaches.",
+ "roads_file": "research/ROADS_home.json",
+ "roads": [],
+ "_roads": "[{\"id\": an id of the roads file}]; cut_at / drop only to join two traces. No source, no road. What is left out and why: \"_not_drawn\".",
+ "big_rivers": [],
+ "_big_rivers": "the rivers that were forded or ferried on the date (names as in kit/data/rivers_home.json): the road bed stops at each bank.",
+ "border": {
+  "line": "TODO: a line of research/GEO.json, or delete this entry when no border crosses the sheet"
+ },
+ "key": {
+  "title": "TODO REGION, YEAR",
+  "xy": [
+   572,
+   1173
+  ],
+  "k": 0.95,
+  "rows": [
+   [
+    "road",
+    "Road"
+   ]
+  ],
+  "miles": 25,
+  "px_per_km": 0
+ },
+ "_key": "in an empty corner of the home window (map px 540..2340 x 237..1382); px_per_km = 1000 / metres per map px (the check prints the number); a row [\"line\", \"... line\"] when a border is printed."
+}

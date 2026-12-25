@@ -1,6 +1,6 @@
 # The home map: rules to remake it (25 Dec 2026)
 
-**Status: a PROPOSAL. Nothing here is a lock until the owner approves the picture (`compare_sheet.jpg`).**
+**Status: LOCKED by the owner on 25 Dec 2026 ("lets make them in style lock") after he saw `compare_sheet.jpg`. The rule is STYLE_LOCK 2j, "THE RECIPE"; this file is its full text and worked example. New films start with it (`tools/film_maps/` templates) and `tools/pipeline_check.py` runs the check as the gate `home`.**
 Owner, 25 Dec 2026: "the map is not like the first film... we created the map here through critics. We achieved 9 out of 10
 from critics. Can you maybe go to those round critics and create rules to remake it, and maybe try to make one sheet or one
 map and show it to me here. Then we'll try to lock it."
@@ -69,7 +69,7 @@ choose the window and what is laid on it. Commands are from the repo root; `FILM
 - **R13.** `python3 tools/film_maps/make_maps.py FILM home` (about 6 minutes), `python3 tools/check_map_lock.py FILM --deep`
   = `MAP LOCK OK`, then `python3 tools/check_home_map.py FILM` = **`HOME MAP OK`** (it counts R1 to R10; on a bare sheet
   like the test film's it prints ten findings).
-- **R14. Look.** `python3 research/style_tests/home_map_rules/show_home.py FILM home OUT.jpg` (whole view) and
+- **R14. Look.** `python3 tools/film_maps/show_home.py FILM home OUT.jpg` (whole view) and
   `... --win X Y 900 506.25 --out 1920 1080 --font 60 --ring 29` (closer view), beside the reference picture.
 - **R15. Two critics** (map design; viewer and history) score the still against the reference before any scene uses the
   sheet. Below 8.5 from either: fix what is laid on the map and ask again. The base is not repainted.
