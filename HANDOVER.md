@@ -1,5 +1,10 @@
 # HANDOVER v3: faceless military-history channel (Tactical Genius style)
 
+> **Since 2026-12-24 the way a film is made is `PIPELINE.md` (root), not the older steps below.** It was written from the Kings Mountain
+> film #30 as it really ran: `tools/new_film.sh` starts a film, `tools/pipeline_check.py` runs every gate, the maps come from
+> `tools/film_maps/README.md`, the 3D kit installs itself (`tools/first_light/get_kit.sh`), and each film records what git does not hold
+> in its own `PRESERVATION.md`. This file is kept for its history, lessons and the older films.
+
 **Owner:** Youness Fakiri · **Updated:** 2026-10-05 (after the O.P. Smith video; first live YouTube numbers: title + first-minute rules, §10)
 **How to use:** start a new Claude Code cloud session on the repo `younessking/battle-maps` (environment with **Full** network access), attach the Gemini research file, and say: *"Read HANDOVER.md. Make the full video from this research."*
 
