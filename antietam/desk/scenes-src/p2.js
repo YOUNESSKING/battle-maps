@@ -47,16 +47,17 @@ const tCd=P("p-4","the captain's"), tFd=P("p-4","field"), tLo=P("p-4","looked"),
 D.date(t4-.3,null); D.date(P("p-4","wrote"),"JULY 1863");
 D.to(S,t4-.3,2.2,.8,{dx:-420,dy:-120,tilt:13,rot:-.4}); D.drift(t4+2,12,{push:.05});
 D.banner([1500,900],{side:"blue",name:"Dr. Holmes",portrait:"holmes_sr_head.png",pennant:null,t:P("p-4","Holmes"),until:tLo-.35,k:1.6,dy:120});
-D.slip(tCd,tLo-.35,"THE CAPTAIN’S FATHER",{right:110,top:440,size:48}); D.ring(S,tFd,{w:210,h:140,until:tLo+.4,id:"ring-that-field"});
-CAP(D.doc(tLo,tTp-.4,{img:"doc_holmes_sunbeam_p12.jpg",pageW:2124,pageH:3444,xh:17.5,pitch:48.5,full:true,hold:1.9,w:1500,h:560,crop:[385,838],cap:"O. W. Holmes, The Atlantic Monthly, July 1863",id:"doc-sunbeam",marks:[
+D.slip(tCd,tLo-.35,"THE CAPTAIN’S FATHER",{right:110,top:440,size:48}); D.ring(S,tFd,{w:150,h:104,until:tLo+.4,id:"ring-that-field"});
+CAP(D.doc(tLo,tTp-.4,{img:"doc_holmes_sunbeam_p12.jpg",pageW:2124,pageH:3444,xh:17.5,pitch:48.5,full:true,hold:1.9,w:1500,h:560,crop:[385,820],cap:"O. W. Holmes, The Atlantic Monthly, July 1863",id:"doc-sunbeam",marks:[
   {rect:[1065,868,48,40],t:tHe,dur:.12,id:"mark-we"},{rect:[420,914,692,40],t:P("p-4","buried them"),dur:1.5,id:"mark-buried-them"},{rect:[420,963,692,40],t:P("p-4","as he would"),dur:.9,id:"mark-as-we-would"},{rect:[420,1011,692,40],t:P("p-4","the dead they"),dur:1.5,id:"mark-the-dead"},{rect:[420,1059,200,40],t:P("p-4","represented"),dur:.5,id:"mark-represented"}]}),tLo+2.2);
 D.cam(tTp-.6,2.0,{x:1960,y:620,s:.5,tilt:17,rot:-1}); D.thread([S,[1700,700],[2250,430],NY],P("p-4","pictures",2),1.2,{colour:"blue",until:tGr-.3});
 D.date(tTp-.3+.3,"OCTOBER 1862");
 D.tag(NY,"NEW YORK",{t:tNY,dx:-420,dy:-34,size:46,rot:0,until:tGr-.4,id:"new-york-again"});
 D.to(S,tGr-.5,2.3,1.4,{dx:0,dy:-60,tilt:9,rot:0}); D.drift(tGr+1.9,4,{push:.05});
-[[1262,828],[1274,814],[1288,824],[1304,812],[1320,826],[1334,814],[1348,830]].forEach((p,i)=>GRAVE(i%2?"red":"blue",p,tGr+.06*i)); D.land("graves-by-the-ring",tGr,"small head-boards come up round the ring");
-BX("blue",[1244,896],tAr,"the-army"); BX("blue",[1296,902],tAr+.12); BX("blue",[1348,896],tAr+.24);
-D.tag(S,"SHARPSBURG",{t:tSh,dx:120,dy:-34,size:50,rot:0});
+D.place(S).nm.to(tGr-.3,.25,0);
+[[1262,828],[1274,814],[1288,824],[1304,812],[1320,826]].forEach((p,i)=>GRAVE(i%2?"red":"blue",p,tGr+.06*i)); D.land("graves-by-the-ring",tGr,"small head-boards come up round the ring");
+BX("blue",[1350,834],tAr,"the-army"); BX("blue",[1350,868],tAr+.12); BX("blue",[1302,887],tAr+.24);      // round the ring, clear of Harpers Ferry and Frederick
+D.tag(S,"SHARPSBURG",{t:tSh,dx:-555,dy:-34,size:50,rot:0,until:wEnd-.25});      // against the ring, on its left; the printed name steps aside for it
 D.date(wEnd,null);
 D.chapter(wEnd+.5,{kicker:"CHAPTER 6",kickerT:wEnd+.15,title:"A TOWN OF<br>THIRTEEN HUNDRED",size:120,darkFrom:wEnd-.3,darkDur:.8});
 

@@ -19,13 +19,13 @@ bare(...HOME7); D.view(0,"whole_nokey");
 const k="k-1", tL=P(k,"In London"), tWe=P(k,"weighing"), tSe=P(k,"separation"), tIn=P(k,"In Washington"), tWa=P(k,"Washington"), tPr=P(k,"proclamation"), tAs=P(k,"aside"), tVi=P(k,"waiting"), tBo=P(k,"Both"), tDay=P(k,"single day"), tCr=P(k,"creek"), tSh=P(k,"Sharpsburg"), tAn=P(k,"Antietam");
 D.cam(tL-.9,5.0,{x:1560,y:830,s:.34,tilt:24,rot:0},"sine.inOut");
 D.date(tL,"1862");
-D.slip(P(k,"London"),tIn-.2,"LONDON",S(0,{size:64}));
-D.slip(tWe,tIn-.2,"WEIGHING A PEACE",S(1,{top:275})); D.slip(tSe,tIn-.2,"BUILT ON SEPARATION",S(2,{top:390,ox:true}));
+D.slip(P(k,"London"),tIn-.42,"LONDON",S(0,{size:64}));
+D.slip(tWe,tIn-.42,"WEIGHING A PEACE",S(1,{top:275})); D.slip(tSe,tIn-.42,"BUILT ON SEPARATION",S(2,{top:390,ox:true}));
 D.to([1585,1102],tIn-.1,2.0,.62,{dx:-250,dy:60}); D.drift(tIn+1.9,4.6,{push:.05});
 name("washington",tWa,tBo-.1);
-D.slip(tPr,tBo-.2,"A PROCLAMATION OF FREEDOM",S(0,{size:48})); D.slip(tAs,tBo-.2,"PUT ASIDE",S(1)); D.slip(tVi,tBo-.2,"WAITING FOR A VICTORY",S(2,{ox:true}));
+D.slip(tPr,tBo-.42,"A PROCLAMATION OF FREEDOM",S(0,{size:48})); D.slip(tAs,tBo-.42,"PUT ASIDE",S(1)); D.slip(tVi,tBo-.42,"WAITING FOR A VICTORY",S(2,{ox:true}));
 D.to("sharpsburg",tBo-.1,3.4,.95,{dx:120,dy:40}); D.drift(tBo+3.3,D.DUR-tBo-3.3,{push:.06});
-D.slip(tDay,tAn-.2,"A SINGLE DAY",S(0,{size:60}));
+D.slip(tDay,tAn-.42,"A SINGLE DAY",S(0,{size:60}));
 D.ring("sharpsburg",tCr,{w:110,h:84});
 D.pin("sharpsburg","red",{t:tSh,k:1.4,id:"pin-sharpsburg"});
 { const l=name("sharpsburg",tAn,null).lb; l.style.left=(parseFloat(l.style.left)-150)+"px"; }     // the name hangs clear of the ring

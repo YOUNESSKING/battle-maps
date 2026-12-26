@@ -30,6 +30,12 @@
    "args": "--view whole --lens 90 --frame-margin .13",
    "print": "nokey"
   },
+  "home/corner": {
+   "cls": "corner",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--view whole --tilt 48 --azimuth 14 --lens 70 --props on"
+  },
   "valley/half_a": {
    "cls": "half",
    "res": "3840x2160",
@@ -40,7 +46,7 @@
    "cls": "low",
    "res": "3840x2160",
    "print": "nokey",
-   "args": "--aim 0.46,0.50 --cover 0.54 --tilt 37 --azimuth 7 --lens 60"
+   "args": "--aim 0.46,0.50 --cover 0.54 --tilt 37 --azimuth -7 --lens 60"
   },
   "valley/whole": {
    "cls": "whole",
@@ -53,23 +59,29 @@
    "args": "--view whole --lens 90 --frame-margin .13",
    "print": "nokey"
   },
+  "valley/corner": {
+   "cls": "corner",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--view whole --tilt 48 --azimuth 14 --lens 70 --props on"
+  },
   "home/top_a": {
    "cls": "top",
    "res": "2880x1620",
    "print": "nokey",
    "args": "--aim 0.42,0.50 --cover 0.3 --tilt 10 --azimuth 0 --lens 60"
   },
-  "valley/low_b": {
-   "cls": "low",
-   "res": "3840x2160",
-   "print": "nokey",
-   "args": "--aim 0.22,0.86 --cover 0.54 --tilt 37 --azimuth -7 --lens 60"
-  },
   "valley/low_c": {
    "cls": "low",
    "res": "3840x2160",
    "print": "nokey",
    "args": "--aim 0.38,0.34 --cover 0.54 --tilt 37 --azimuth 7 --lens 60"
+  },
+  "valley/low_b": {
+   "cls": "low",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.18,0.86 --cover 0.54 --tilt 37 --azimuth -7 --lens 60"
   },
   "home/half_b": {
    "cls": "half",

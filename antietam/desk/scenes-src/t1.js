@@ -17,6 +17,7 @@ const MARKQ=(list)=>[...document.querySelectorAll(".mq:not(.used)")].forEach((e,
 const nameClear=(px)=>{ D.place("sharpsburg").lb.style.transform=`translate(${-px}px,0)`; };
 const S="sharpsburg", RF="roulette_farm", MF="mumma_farm", PF="poffenberger_farm";
 D.init({start:{x:1290,y:900,s:.7,tilt:15,rot:-.8}});
+nameClear(34);
 off("keedysville","boonsboro","shepherdstown","smoketown","botelers_ford","pry_house",RF,MF,PF,"miller_farm","piper_farm","dunker_church","burnside_bridge");
 const t2=P("t-2","Joseph"), t3=P("t-3","The Mumma"), t4=P("t-4","Sickness"), t5=P("t-5","Forty-four");
 /* ---- t-1 the town ---- */
@@ -50,21 +51,21 @@ const scorch=D.unit("red",MF,{hidden:true}); scorch.b.className=""; scorch.b.sty
 D.torch(MF,tBu-.2,tAs+.6,{fade:.5,scale:.7,swell:tCo}); D.land("the-house-burns",tBu,"fire glow at the farm, a scorched spot stays");
 D.date(tMo,"17 SEPTEMBER 1862");
 D.slip(tCo,tAs-.3,"ON A CONFEDERATE ORDER",{right:110,top:260,size:54});
+D.date(tAs-.3,null);      // the claim, the refusal and the rule are years later: no date over them
 D.slip(tAs,tMr-.3,"THE MUMMAS’ CLAIM",{right:110,top:110,size:60}); D.slip(tRe,tMr-.3,"REFUSED",{right:110,top:230,size:78,ox:true,mode:"slam"});
 D.slip(tUa,tMr-.3,"TAKEN BY THE UNION ARMY: PAID",{right:110,top:420,size:46}); D.slip(P("t-3","battle",2),tMr-.3,"DESTROYED IN BATTLE: NOT PAID",{right:110,top:530,size:46,ox:true});
-D.date(tMr-.2,null);
 D.cam(tMr-.5,2.6,{x:1420,y:830,s:.62,tilt:16,rot:-.8}); D.drift(tMr+2.1,7,{push:.05});
-D.num(tHu,t4-.35,{n:"150+",to:150,caption:"CLAIMS FILED",right:140,top:190,size:220,id:"150-claims"});
+D.num(tHu,t4-.35,{n:"150+",caption:"CLAIMS FILED",right:140,top:190,size:220,id:"150-claims"});
 D.slip(tDc,t4-.35,"SOME WAITED DECADES",{right:140,top:570,size:54}); D.slip(tNv,t4-.35,"SOME WERE NEVER PAID",{right:140,top:690,size:54,ox:true});
 /* ---- t-4 the sickness ---- */
 const tLe=P("t-4","ledger"), tDo=P("t-4","doubling"), tLa=P("t-4","late October"), tRo=P("t-4","Roulette"), tCm=P("t-4","Carrie"), tDi=P("t-4","died"), tHm=P("t-4","How many"), tNr=P("t-4","no record");
 D.to(S,t4-.4,2.2,1.2,{dx:-330,dy:60,tilt:11,rot:0}); D.drift(t4+1.9,6,{push:.04});
 D.slip(t4+0,P("t-4","A town")-.3,"SICKNESS",{right:200,top:300,size:80,ox:true});
-const led=D.tally(tLe,tRo-.35,{h:"A DOCTOR’S LEDGER<br>ABOUT 7 A DAY",n:7,h2:"LATE OCTOBER:<br>ABOUT 16 A DAY",t2:tDo,n2:16,groups:[[16,tDo+.1]],right:150,top:200,id:"ledger"}); led.el.querySelectorAll(".nine s").forEach(e=>{ e.style.marginRight="0"; });
-D.date(tLa,"OCTOBER 1862");
+const led=D.tally(tLe,tRo-.35,{h:"A DOCTOR’S LEDGER<br>PATIENTS A DAY",n:7,h2:"MORE THAN<br>DOUBLE",t2:tDo,n2:16,groups:[[16,tDo+.1]],right:150,top:200,id:"ledger"}); led.el.querySelectorAll(".nine s").forEach(e=>{ e.style.marginRight="0"; });
+D.date(t4,"1862"); D.date(tLa,"OCTOBER 1862");
 D.to(RF,tRo-.6,2.0,1.35,{dx:-420,dy:220,tilt:10,rot:0}); D.drift(tRo+1.5,5.6,{push:.04});
 D.place(RF,{t:tRo}); D.pin(RF,"brass",{t:tRo,k:1.5,until:t5-.3,id:"pin-roulette"}); D.place(RF,{hide:t5-.3});
-D.slip(tCm,tHm-.35,"CARRIE MAY ROULETTE",{sub:"Not yet two years old",right:110,top:180,size:56}); D.slip(tDi,tHm-.35,"DIED OF TYPHOID, 21 OCTOBER",{right:110,top:380,size:46,ox:true});
+D.slip(tCm,tHm-.35,"CARRIE MAY ROULETTE",{sub:"Not yet two years old",right:110,top:180,size:56}); D.slip(tDi,tHm-.35,"DIED OF TYPHOID THAT MONTH",{right:110,top:380,size:46,ox:true});
 D.cam(tHm-.4,2.4,{x:1400,y:880,s:.85,tilt:13,rot:-.4}); D.drift(tHm+2,4.6,{push:.05});
 D.line(P("t-4","How"),tNr-.35,"HOW MANY?",{top:800,size:64}); D.line(tNr,t5-.3,"NO RECORD WE HAVE FOUND CAN SAY",{top:800,size:54,ox:true});
 /* ---- t-5 the letter ---- */

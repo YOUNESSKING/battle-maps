@@ -71,6 +71,7 @@ doc_walpole_p351.jpg | Spencer Walpole, The Life of Lord John Russell (1889), vo
 doc_barton_p201.jpg | William E. Barton, The Life of Clara Barton (1922), vol. 1: Clara Barton's own account, p. 201 | Internet Archive | https://archive.org/details/lifeofclarabarto0001will (leaf n232) | public domain by age (published before 1931)
 doc_nyt_brady_p5.jpg | The New York Times, 20 October 1862: Brady's Photographs. Pictures of the Dead at Antietam (breakfast line), p. 5 | Internet Archive | https://archive.org/details/sim_new-york-times_1862-10-20_12_3455 (leaf n4) | public domain by age (published before 1931) | greyscale with the dark microfilm background evened out (tone only)
 doc_nyt_proclamation_p1.jpg | The New York Times, 23 September 1862, p. 1: the preliminary Emancipation Proclamation, newspaper printing, p. 1 | Internet Archive | https://archive.org/details/sim_new-york-times_1862-09-23_12_3432 (leaf n0) | public domain by age (published before 1931) | greyscale with the dark microfilm background evened out (tone only)
+doc_go139_p1.jpg | War Department, Adjutant General's Office, General Orders No. 139, Washington, 24 September 1862, p. 1: the preliminary Emancipation Proclamation of 22 September 1862, official printing | U.S. National Library of Medicine, on the Internet Archive | https://archive.org/details/101653973.nlm.nih.gov (file 101653973_000001.tif in 101653973_images.zip) | public domain: a United States government printing of 1862 (the record itself gives no rights text) | full page, 1613 x 2691, saved as JPEG, nothing retouched; replaces doc_nyt_proclamation_p1.jpg in scene e1
 
 ---
 
@@ -158,3 +159,7 @@ Compiled 2026-12-25. Nothing downloaded. Item pages: `https://www.loc.gov/item/<
 | Bowie, Descriptive List of Confederate burials | https://digital.whilbr.org/digital/collection/p16715coll64 | 1869 | NOT OPENED |
 
 **Not found:** any period picture of Brady's New York gallery in October 1862. The NPS "Mathew Brady Studio" page shows the Washington building: not to be used for New York.
+
+### Added 26 Dec 2026 (desk scenes, round 2)
+doc_bl2_p603.jpg | Battles and Leaders of the Civil War, vol. 2, p. 603 (the editors' note on the losses at Antietam: "There is not the slightest reason for doubting that many of the 'missing' of Lee's army were killed"; the sentence runs from the last line of the left column to the first line of the right one; opened and read) | Internet Archive | https://archive.org/details/battlesleadersof02john (leaf n628) | public domain by age (published before 1931)
+desk/assets/letterman_head.png | Jonathan Letterman, crop (x 1856-1996, y 1532-1727) of loc_2018666256 (Gardner, 3 October 1862), eighth from the left in the Library of Congress name order; enlarged and lightened (tone only), nothing painted | Library of Congress | https://www.loc.gov/item/2018666256/ | LoC: No known restrictions on publication

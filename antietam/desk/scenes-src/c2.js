@@ -27,13 +27,13 @@ D.slip(tGo,P(X,"From")-.3,"THE GOVERNOR OF MARYLAND",{sub:"has the graves search
 D.slip(tGf,P(X,"From")-.3,"FOUND AND LISTED",{right:110,top:370,size:56}); G.forEach((u,i)=>D.always(t=>{ const k=c01((t-tGf-.08*i)*6)*(1-c01((t-tGf-.08*i-.25)*4)), f=k>.01?`brightness(${(1+1.1*k).toFixed(3)})`:"none"; if(u.b.__f!==f){ u.b.__f=f; u.b.style.filter=f; } }));
 D.date(P(X,"eighteen",2),"FROM 1872");
 D.cam(t72-.4,2.8,{x:1390,y:805,s:1.4,tilt:10,rot:0}); D.drift(t72+2.4,9.5,{push:.04});
-const plot=(i)=>[1282+(i%6)*10,800-0+Math.floor(i/6)*13];      // the rows stand just below the painted town
+const plot=(i)=>[1348+(i%6)*10,820+Math.floor(i/6)*13];      // the rows stand on open ground at the south-east edge of the painted town
 G.forEach((u,i)=>D.move(u,[[1312,806],[1340,790]].slice(0,0).concat([plot(i).map((v,j)=>j?v-14:v)]),tMo+.13*i,1.7,"sine.inOut")); D.land("they-are-moved",tMo,"the red head-boards leave the ring for Hagerstown");
 D.place(H,{t:tHa}); D.place(S).nm.to(tMo+.2,.4,0);
 /* others from South Mountain, the ridge between the ring and Frederick */
 const SMT=[1350,846]; D.tag(SMT,"SOUTH MOUNTAIN",{t:tSm,dx:70,dy:-28,size:42,rot:0,until:tFe-.3}); [0,1,2].forEach(i=>{ const u=GRAVE("red",[SMT[0]-8+i*10,SMT[1]-4+i*3],P(X,"others")+.1*i); D.move(u,[plot(9+i).map((v,j)=>j?v-14:v)],tSm+.2+.15*i,1.8,"sine.inOut"); }); D.land("others-from-south-mountain",P(X,"others"),"three more head-boards on the ridge");
-D.num(t2,null,{n:"2,000+",to:2000,caption:"CONFEDERATE DEAD",right:110,top:130,size:180,colour:"ox",id:"2000-confederate"});
-D.slip(tFe,null,"ONLY A FEW HUNDRED<br>HAVE NAMES",{right:110,top:500,size:54});
+D.num(t2,null,{n:"2,000+",caption:"CONFEDERATE DEAD",right:110,top:130,size:180,colour:"ox",id:"2000-confederate"});
+D.slip(tFe,null,"ONLY A FEW HUNDRED<br>HAVE NAMES",{right:110,top:640,size:54});
 
 /* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in */
 window.addEventListener("load",()=>D._frame(D.tl.time())); document.fonts.ready.then(()=>D._frame(D.tl.time()));

@@ -18,7 +18,7 @@ const nameClear=(px)=>{ D.place("sharpsburg").lb.style.transform=`translate(${-p
 /* a real sheet or plate under the reader's glass. keys = [{t,d,w:[left,top,width,height] of the window, c:[x,y] of the scan at its centre, s: frame px per scan px}] in time order.
    fold = Track 0..1: 0 = lying folded, face down, in the corner; 1 = open. in/out: fades (or t of the slide in). */
 const EASE=gsap.parseEase("sine.inOut"), PAD=12;
-const ZOOM=(img,iw,ih,keys,o)=>{ const e=document.createElement("div"); e.className="slip"; e.style.cssText=`left:0;top:0;padding:${PAD}px;transform-origin:50% 50%`; e.innerHTML=`<div class="zw" style="position:relative;overflow:hidden;background:#d9cdb0"><img src="assets/${img}" alt="" style="position:absolute;left:0;top:0;width:${iw}px;height:${ih}px;transform-origin:0 0"></div>`+(o.fold?`<div class="bk" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(90,64,28,0) 49.4%,rgba(90,64,28,.42) 50%,rgba(255,250,232,.5) 50.6%,rgba(255,250,232,0) 53%),linear-gradient(0deg,rgba(90,64,28,0) 49.4%,rgba(90,64,28,.42) 50%,rgba(255,250,232,.5) 50.6%,rgba(255,250,232,0) 53%),linear-gradient(135deg,#ece0c2,#dccba3)"></div>`:""); document.querySelector("#scr").appendChild(e);
+const ZOOM=(img,iw,ih,keys,o)=>{ const e=document.createElement("div"); e.className="slip"; e.style.cssText=`left:0;top:0;padding:${PAD}px;transform-origin:50% 50%`; e.innerHTML=`<div class="zw" style="position:relative;overflow:hidden;background:#d9cdb0"><img src="assets/${img}" alt="" style="position:absolute;left:0;top:0;width:${iw}px;height:${ih}px;transform-origin:0 0"></div>`+(o.fold?`<div class="bk" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(90,64,28,0) 49.4%,rgba(90,64,28,.42) 50%,rgba(255,250,232,.5) 50.6%,rgba(255,250,232,0) 53%),linear-gradient(0deg,rgba(90,64,28,0) 49.4%,rgba(90,64,28,.42) 50%,rgba(255,250,232,.5) 50.6%,rgba(255,250,232,0) 53%),linear-gradient(135deg,#ece0c2,#dccba3)"><img src="assets/${img}" alt="" style="position:absolute;left:${PAD}px;top:${PAD}px;width:calc(100% - ${2*PAD}px);height:calc(100% - ${2*PAD}px);transform:scaleX(-1);opacity:.45;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.8) brightness(1.15)"></div>`:"")      /* the back of the folded sheet: its own print shows through, faint and mirrored */; document.querySelector("#scr").appendChild(e);
   const win=e.querySelector(".zw"), im=win.querySelector("img"), bk=e.querySelector(".bk"), marks=[];
   const at=(t)=>{ let q={w:keys[0].w,c:keys[0].c,s:keys[0].s}; for(let i=1;i<keys.length;i++){ const k=keys[i]; if(t<k.t) break; const u=EASE(c01((t-k.t)/k.d)), s=q.s*Math.pow(k.s/q.s,u), v=Math.abs(k.s/q.s-1)<.01?u:(1/q.s-1/s)/(1/q.s-1/k.s); q={s,c:q.c.map((a,j)=>a+(k.c[j]-a)*v),w:q.w.map((a,j)=>a+(k.w[j]-a)*u)}; } return q; };
   keys.slice(1).forEach(k=>window.SHOTS.push(+k.t.toFixed(3)));
@@ -82,16 +82,16 @@ E.ring([2060,1535,200,90],tOs,"ring-oscar-cornman",m3-.2); D.slip(tMi,m3-.4,"BUR
 /* ---- m-3 the count ---- */
 D.date(m3-.35,null);
 const R={right:70}; D.slip(m3+(p(3,"park")-m3),n58-.5,"A PARK HISTORIAN",Object.assign({top:200,size:50},R)); D.slip(p(3,"every mark"),n58-.5,"EVERY MARK",Object.assign({top:320,size:56},R)); D.slip(tBy,n58-.5,"BY HAND",Object.assign({top:445,size:56,ox:true},R)); D.slip(tTd,n58-.5,"NEARLY TWO DAYS",Object.assign({top:570,size:56},R));
-D.num(n58,m4-.35,{n:"5,844",to:5844,step:1,caption:"GRAVES",right:70,top:60,size:170,rot:.8,id:"5844-graves"});
-D.num(n26,m4-.35,{n:"2,634",to:2634,step:1,caption:"UNION",right:70,top:345,size:140,rot:-.6,colour:"var(--blue)",id:"2634-union"});
-D.num(n32,m4-.35,{n:"3,210",to:3210,step:1,caption:"CONFEDERATE",right:70,top:600,size:140,rot:.6,colour:"ox",id:"3210-confederate"});
+D.num(n58,m4-.35,{n:"5,844",caption:"GRAVES",right:70,top:60,size:170,rot:.8,id:"5844-graves"});
+D.num(n26,m4-.35,{n:"2,634",caption:"UNION",right:70,top:345,size:140,rot:-.6,colour:"var(--blue)",id:"2634-union"});
+D.num(n32,m4-.35,{n:"3,210",caption:"CONFEDERATE",right:70,top:600,size:140,rot:.6,colour:"ox",id:"3210-confederate"});
 E.mark([3500,2375,160,120],nU,.6,"mark-union-rows",tMt); E.mark([3838,2945,155,122],nC,.6,"mark-confederate-rows",tMt);
 D.slip(tUc,m4-.35,"USUAL COUNT: 1,546",Object.assign({top:870,size:50},R));
 /* ---- m-4 the two numbers ---- */
 D.night(m4-.4,true,3);
-D.num(n36,tMs-.4,{n:"3,654",to:3654,step:1,caption:"THE USUAL COUNT",right:70,top:50,size:160,rot:.7,id:"3654-killed"});
+D.num(n36,tMs-.4,{n:"3,654",caption:"THE USUAL COUNT",right:70,top:50,size:160,rot:.7,id:"3654-killed"});
 D.slip(p(4,"killed"),tMs-.4,"KILLED AT ANTIETAM",Object.assign({top:305,size:50},R));
-D.num(tMm,tMs-.4,{n:"5,844",to:5844,step:1,caption:"GRAVES ON THE MAP",right:70,top:425,size:160,rot:-.7,colour:"ox",id:"5844-again"});
+D.num(tMm,tMs-.4,{n:"5,844",caption:"GRAVES ON THE MAP",right:70,top:425,size:160,rot:-.7,colour:"ox",id:"5844-again"});
 D.slip(tNe,tMs-.4,"NEARLY 2,200 MORE",Object.assign({top:705,size:54},R)); D.slip(tNo,tMs-.4,"NO ONE CAN SAY<br>FOR CERTAIN WHY",Object.assign({top:825,size:54,ox:true},R));
 D.slip(tMs,m5-.5,"SOME OF THE MISSING",{sub:"were surely dead",right:70,top:130,size:50}); D.slip(tWo,m5-.5,"SOME OF THE WOUNDED",{sub:"died within days",right:70,top:350,size:50}); D.slip(tFc,m5-.5,"THE FIRST COUNTS",{sub:"the Confederate one above all",right:70,top:570,size:50}); D.slip(tNv,m5-.5,"NEVER COMPLETE",{right:70,top:790,size:62,ox:true});
 /* ---- m-5 the candles ---- */
@@ -105,13 +105,13 @@ const FX4=[[1040,430],[1420,430],[1420,900],[1040,900]].map(q=>D.unit("blue",q,{
 const cg=cv.getContext("2d"), hs=(i,k)=>{ const s=Math.sin(i*127.1+k*311.7)*43758.5453; return s-Math.floor(s); }, COLS=46, RWS=56, TR=[tVo,p(5,"field")+.6];
 let blank=true; D.always(t=>{ if(t<TR[0]-.1){ if(!blank){ cg.clearRect(0,0,1920,1080); blank=true; } return; } blank=false; cg.clearRect(0,0,1920,1080); cg.globalCompositeOperation="lighter";
   const [a,b,c,d]=FX4.map(u=>{ const r=u.el.getBoundingClientRect(); return [r.left,r.top]; }), dx1=b[0]-c[0], dx2=d[0]-c[0], sx=a[0]-b[0]+c[0]-d[0], dy1=b[1]-c[1], dy2=d[1]-c[1], sy=a[1]-b[1]+c[1]-d[1], q=dx1*dy2-dx2*dy1, g=(sx*dy2-dx2*sy)/q, h=(dx1*sy-sx*dy1)/q, A=b[0]-a[0]+g*b[0], B=d[0]-a[0]+h*d[0], C=b[1]-a[1]+g*b[1], E2=d[1]-a[1]+h*d[1];
-  const kz=Math.min(1,Math.hypot(b[0]-a[0],b[1]-a[1])/545), edge=(u,v)=>Math.pow(Math.abs(2*u-1),4)+Math.pow(Math.abs(2*v-1),4)+.16*Math.sin(u*13+v*5)+.14*Math.sin(v*17-u*7)>.92, far=1-c01((t-D.DUR+.9)/.9);
-  for(let j=0;j<RWS;j++){ const tj=TR[0]+(TR[1]-TR[0])*j/(RWS-1); if(t<tj-.05) break; for(let i=0;i<COLS;i++){ const n=j*COLS+i, on=c01((t-tj-.5*i/COLS)*4); if(on<=0) continue; const u=(i+.5+.55*(hs(n,1)-.5))/COLS, v=1-(j+.5+.55*(hs(n,2)-.5))/RWS, w=g*u+h*v+1; if(edge(u,v)) continue; const x=(A*u+B*v+a[0])/w, y=(C*u+E2*v+a[1])/w; if(x<-9||x>1929||y<-9||y>1089) continue; const f=on*far*(.78+.22*Math.sin(t*(5+4*hs(n,3))+n)); cg.fillStyle=`rgba(255,150,50,${(.17*f).toFixed(3)})`; cg.beginPath(); cg.arc(x,y,6.5*kz,0,7); cg.fill(); cg.fillStyle=`rgba(255,226,150,${(.95*f).toFixed(3)})`; cg.beginPath(); cg.arc(x,y,Math.max(.8,1.7*kz),0,7); cg.fill(); } } });
+  const kz=Math.min(1,Math.hypot(b[0]-a[0],b[1]-a[1])/545), edge=(u,v)=>Math.pow(Math.abs(2*u-1),4)+Math.pow(Math.abs(2*v-1),4)+.16*Math.sin(u*13+v*5)+.14*Math.sin(v*17-u*7)>.92;
+  for(let j=0;j<RWS;j++){ const tj=TR[0]+(TR[1]-TR[0])*j/(RWS-1); if(t<tj-.05) break; for(let i=0;i<COLS;i++){ const n=j*COLS+i, on=c01((t-tj-.5*i/COLS)*4); if(on<=0) continue; const u=(i+.5+.55*(hs(n,1)-.5))/COLS, v=1-(j+.5+.55*(hs(n,2)-.5))/RWS, w=g*u+h*v+1; if(edge(u,v)) continue; const x=(A*u+B*v+a[0])/w, y=(C*u+E2*v+a[1])/w; if(x<-9||x>1929||y<-9||y>1089) continue; const f=on*(.78+.22*Math.sin(t*(5+4*hs(n,3))+n)); cg.fillStyle=`rgba(255,150,50,${(.17*f).toFixed(3)})`; cg.beginPath(); cg.arc(x,y,6.5*kz,0,7); cg.fill(); cg.fillStyle=`rgba(255,226,150,${(.95*f).toFixed(3)})`; cg.beginPath(); cg.arc(x,y,Math.max(.8,1.7*kz),0,7); cg.fill(); } } });
 D.date(tDe,"DECEMBER"); D.land("the-first-candles",tVo,"candle points come up row after row");
-D.num(t23,tBt-.4,{n:"23,110",to:23110,step:10,caption:"CANDLES",right:110,top:120,size:180,id:"23110-candles"});
-D.slip(tCn,tBt-.4,"A DECEMBER TRADITION<br>SINCE 1989",{right:110,top:440,size:42}); D.slip(tOf,tBt-.4,"ONE FOR EVERY MAN<br>COUNTED AS FALLEN",{right:110,top:610,size:50,ox:true});
-D.date(tBt-.3,null); D.cam(tBt-.4,D.DUR-tBt+.4,{x:1440,y:830,s:.36,tilt:23,rot:-1.6},"sine.inOut");
-D.line(t12,tPe-.3,"TWELVE HOURS",{top:830,size:78}); D.line(tRs,null,"THE REST OF THEIR LIVES",{top:830,size:58});
+D.num(t23,tBt-.4,{n:"23,110",caption:"CANDLES",right:110,top:120,size:180,id:"23110-candles"});
+D.slip(tCn,tBt-.4,"ALMOST EVERY DECEMBER",{right:110,top:440,size:46}); D.slip(tOf,tBt-.4,"ONE FOR EVERY MAN<br>COUNTED AS FALLEN",{right:110,top:610,size:50,ox:true});
+D.date(tBt-.3,null); D.cam(tBt-.4,D.DUR-tBt+.4,{x:1330,y:780,s:.5,tilt:19,rot:-1.2},"sine.inOut")      /* the pull back stops where the lit field is still large and the key plate is out of the frame */;
+D.line(t12,tPe-.3,"TWELVE HOURS",{top:830,size:78}); D.line(tRs,tRs+4,"THE REST OF THEIR LIVES",{top:830,size:58});
 
 /* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in */
 window.addEventListener("load",()=>D._frame(D.tl.time())); document.fonts.ready.then(()=>D._frame(D.tl.time()));

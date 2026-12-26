@@ -15,9 +15,10 @@ const GRAVE=(side,p,t,o)=>{ const u=D.unit(side,p,{hidden:true,k:(o||{}).k||1});
 const MARKQ=(list)=>[...document.querySelectorAll(".mq:not(.used)")].forEach((e,i)=>{ const [t,d,id]=list[i]; e.classList.add("used"); e.style.background="linear-gradient(rgba(255,205,40,.55),rgba(255,205,40,.55)) no-repeat 0 60%/0% 86%"; D.always(q=>{ const k=(100*c01((q-t)/d)).toFixed(2); if(e.__k!==k){ e.__k=k; e.style.backgroundSize=k+"% 86%"; } }); D.land(id,t,"marker starts"); });
 /* the home sheet's name "Antietam" stands clear of the red ring */
 const nameClear=(px)=>{ D.place("sharpsburg").lb.style.transform=`translate(${-px}px,0)`; };
-const S="sharpsburg", W="washington", WT=[1586,1100];      // WT = the painted town, a little off its exact point
+const S="sharpsburg", W="washington", WT=[1570,1103];      // WT = the painted town, a little off its exact point
 D.init({start:{x:1500,y:900,s:.5,tilt:18,rot:-1}});
 off("harpers_ferry","frederick","hagerstown","baltimore","harrisburg",W); nameClear(150); ringOn(S,{w:120,h:84});
+D.place(W).lb.style.transform="translate(-175px,370px)";      // under the painted town here: the banner stands where the name is printed
 const US34=(f)=>{ const i=f.el.querySelector(".bn-pen img"); i.src="assets/"+"us34_flag.png"; i.style.objectFit="cover"; return f; };
 const e2=P("e-2","Antietam"), e3=P("e-3","It freed"), e4=P("e-4","And London");
 /* ---- e-1 the draft put aside ---- */
@@ -47,18 +48,19 @@ D.date(tD,"22 SEPTEMBER 1862"); D.cam(tD-.5,2.2,{x:1790,y:1030,s:.95,tilt:12,rot
 D.slip(tFi,tL2-.1+.0,"FIVE DAYS AFTER THE BATTLE",{right:110,top:180,size:52});
 US34(D.banner(WT,{side:"blue",name:"Lincoln",portrait:"lincoln_head.png",pennant:"us",t:tL2,until:e3-.3,k:1.5,dy:-60,id:"banner-lincoln-2"})); D.place(W,{t:tL2,id:"washington-again"});  D.place(W,{hide:e3-.4});
 D.slip(P("e-2","warning"),tAl-.35,"LINCOLN’S WARNING",{right:110,top:180,size:58}); D.slip(tJa,tAl-.35,"FROM 1 JANUARY 1863",{right:110,top:310,size:58,ox:true});
-CAP(D.doc(tAl,e3-.35,{img:"doc_nyt_proclamation_p1.jpg",pageW:7056,pageH:9776,xh:22,pitch:69,full:true,hold:.45,fullH:760,w:1660,h:690,crop:[372,5318],cap:"The New York Times, 23 September 1862, page 1",id:"doc-proclamation",marks:[
-  {rect:[795,5344,588,56],t:P("e-2","as slaves"),dur:.9,id:"mark-all-persons"},{rect:[425,5414,400,56],t:P("e-2","any state"),dur:.9,id:"mark-any-state"},{rect:[636,5552,274,56],t:P("e-2","in rebellion"),dur:.9,id:"mark-in-rebellion"},{rect:[698,5620,695,56],t:P("e-2","be then"),dur:1.5,id:"mark-thenceforward"},{rect:[425,5692,428,56],t:P("e-2","and forever"),dur:1.6,id:"mark-forever-free"}]}),tAl+1.0);
+/* the War Department's own printing of 24 September 1862 (General Orders No. 139): the right half of the lines first, then one move to the line's start for "forever free" */
+CAP(D.doc(tAl,e3-.35,{img:"doc_go139_p1.jpg",pageW:1613,pageH:2691,xh:20,pitch:55,full:true,hold:.4,fullH:760,w:1780,h:466,crop:[505,1783],scrollTo:[{t:P("e-2","and forever")-.1,dur:.45,x:95,y:1783}],cap:"War Department, General Orders No. 139, 24 September 1862 · National Library of Medicine",id:"doc-proclamation",marks:[
+  {rect:[730,1840,538,46],t:P("e-2","as slaves"),dur:.9,id:"mark-all-persons"},{rect:[1266,1840,216,46],t:P("e-2","any state"),dur:.5,id:"mark-any-state"},{rect:[1188,1895,294,44],t:P("e-2","in rebellion"),dur:.6,id:"mark-then-be-in"},{rect:[832,1950,650,46],t:P("e-2","be then"),dur:1.3,id:"mark-thenceforward"},{rect:[120,2005,268,46],t:P("e-2","forever free"),dur:.7,id:"mark-forever-free"}]}),tAl+1.0);
 /* ---- e-3 who it did not reach ---- */
 const tNo=P("e-3","no one"), tMd=P("e-3","Maryland"), tLy=P("e-3","loyal"), tAr=P("e-3","Around"), tEsl=P("e-3","enslaved"), tCh=P("e-3","changed"), tNy=P("e-3","new year"), t3m=P("e-3","three million"), tUS=P("e-3","United States");
 D.cam(e3-.4,2.3,{x:1480,y:860,s:.58,tilt:17,rot:-.8}); D.drift(e3+2,5.4,{push:.05});
 D.slip(tNo,tMd-.4,"NO ONE FREED THAT DAY",{right:110,top:180,size:56});
 D.slip(tMd,tAr-.35,"MARYLAND: NOT COVERED",{right:110,top:180,size:56,ox:true}); D.slip(P("e-3","slave state"),tAr-.35,"A SLAVE STATE",{right:110,top:310,size:50}); D.slip(tLy,tAr-.35,"THAT STAYED LOYAL",{right:110,top:425,size:50});
-D.to(S,tAr-.4,2.4,1.15,{dx:-120,dy:-60,tilt:11,rot:0}); D.drift(tAr+2.1,5,{push:.04}); D.tag(S,"SHARPSBURG",{t:P("e-3","Sharpsburg"),dx:90,dy:-34,size:46,rot:0,until:tNy-.4});
+D.to(S,tAr-.4,2.4,1.15,{dx:-120,dy:-60,tilt:11,rot:0}); D.drift(tAr+2.1,5,{push:.04}); D.place(S).nm.to(tAr-.3,.25,0).to(tNy+1.6,.3,1); D.tag(S,"SHARPSBURG",{t:P("e-3","Sharpsburg"),dx:-520,dy:-34,size:46,rot:0,until:tNy-.4});
 D.slip(tEsl,tNy-.4,"STILL ENSLAVED",{right:110,bottom:260,size:62,ox:true});
 D.line(P("e-3","war was for"),tNy-.4,"WHAT THE WAR WAS FOR",{top:880,size:56});
 D.date(tNy,"1 JANUARY 1863"); D.cam(tNy-.5,2.6,{x:1500,y:850,s:.45,tilt:20,rot:-1.2}); D.drift(tNy+2,6,{push:.05});
-D.num(t3m,e4-.35,{n:"3,000,000",to:3000000,step:50000,caption:"MORE THAN THREE MILLION PEOPLE",right:110,top:190,size:170,id:"three-million"});
+D.num(t3m,e4-.35,{n:"3,000,000",caption:"MORE THAN THREE MILLION PEOPLE",right:110,top:190,size:170,id:"three-million"});
 D.slip(P("e-3","declared"),e4-.35,"DECLARED FREE<br>IN THE REBEL STATES",{right:110,bottom:130,size:54});
 /* ---- e-4 London ---- */
 const tDy=P("e-4","the battle"), tFS=P("e-4","Foreign"), tTt=P("e-4","the time"), tNe=P("e-4","news"), tPM=P("e-4","Prime"), tPb=P("e-4","pulled"), tCb=P("e-4","cabinet"), tNov=P("e-4","November"), tNe2=P("e-4","never made");
@@ -66,10 +68,10 @@ D.date(e4-.2,null);
 D.cam(e4-.5,2.4,{x:2010,y:760,s:.46,tilt:18,rot:-1}); D.drift(e4+1.9,17,{push:.04});
 D.slip(P("e-4","London"),tFS-.35,'LONDON <svg width="120" height="34" viewBox="0 0 120 34" style="vertical-align:-1px"><path d="M4 17H108M90 4L112 17L90 30" fill="none" stroke="#1c140e" stroke-width="6"/></svg>',{right:110,top:420,size:80,id:"london"});
 D.date(tDy,"17 SEPTEMBER 1862");
-CAP(D.doc(tFS,tNe-.35,{img:"doc_walpole_p349.jpg",pageW:3174,pageH:5066,xh:35,pitch:93,full:true,hold:.8,w:1780,h:440,crop:[830,2560],cap:"Lord Russell to Palmerston, 17 September 1862 · Walpole (1889)",id:"doc-russell",marks:[{rect:[1016,2752,1411,86],t:tTt,dur:2.4,id:"mark-the-time-is-come"}]}),tFS+1.2);
+CAP(D.doc(tFS,tNe-.35,{img:"doc_walpole_p349.jpg",pageW:3174,pageH:5066,xh:35,pitch:93,full:true,hold:.8,w:1780,h:448,crop:[830,2564],cap:"Lord Russell to Palmerston, 17 September 1862 · Walpole (1889)",id:"doc-russell",marks:[{rect:[1016,2752,1411,86],t:tTt,dur:2.4,id:"mark-the-time-is-come"}]}),tFS+1.2);
 D.thread([S,[1720,900],[2250,770],[2960,560]],tNe,1.8,{colour:"blue",w:9,until:tPb+.4}); D.land("the-news-crosses",tNe,"a thread runs from the red ring to the east edge");
 D.date(tPM,"2 OCTOBER 1862");
-CAP(D.doc(tPb,tCb-.35,{img:"doc_walpole_p351.jpg",pageW:3174,pageH:5066,xh:35,pitch:93,full:true,hold:.8,w:1780,h:440,crop:[830,1562],scrollTo:[{t:P("e-4","Its advance")+.2,dur:.45,x:240,y:1640}],cap:"Palmerston to Russell, 2 October 1862 · Walpole (1889)",id:"doc-palmerston",marks:[{rect:[1010,1744,1410,80],t:P("e-4","seemed"),dur:1.4,id:"mark-approaching"},{rect:[2500,1744,98,72],t:P("e-4","Its"),dur:.12,id:"mark-its"},{rect:[290,1828,1125,82],t:P("e-4","has been"),dur:1.6,id:"mark-lately-checked"}]}),tPb+1.2);
+CAP(D.doc(tPb,tCb-.35,{img:"doc_walpole_p351.jpg",pageW:3174,pageH:5066,xh:35,pitch:93,full:true,hold:.8,w:1780,h:452,crop:[830,1636],scrollTo:[{t:P("e-4","Its advance")+.2,dur:.45,x:240,y:1636}],cap:"Palmerston to Russell, 2 October 1862 · Walpole (1889)",id:"doc-palmerston",marks:[{rect:[1010,1744,1410,80],t:P("e-4","seemed"),dur:1.4,id:"mark-approaching"},{rect:[2500,1744,98,72],t:P("e-4","Its"),dur:.12,id:"mark-its"},{rect:[290,1828,1125,82],t:P("e-4","has been"),dur:1.6,id:"mark-lately-checked"}]}),tPb+1.2);
 D.cam(tCb-.4,2.6,{x:1700,y:800,s:.55,tilt:17,rot:-.8}); D.drift(tCb+2.1,3.6,{push:.05});
 D.slip(P("e-4","argued"),null,"THE CABINET ARGUED",{right:110,top:420,size:56}); D.date(tNov,"NOVEMBER 1862"); D.slip(tNe2,null,"NO OFFER WAS MADE",{right:110,top:550,size:66,ox:true});
 

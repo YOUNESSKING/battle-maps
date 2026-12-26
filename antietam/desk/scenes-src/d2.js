@@ -23,7 +23,7 @@ const L0=[[1310,1120],[1374,1120],[1310,1166],[1374,1166]], L1=[[1372,925],[1436
 const r=L0.map(p=>D.unit("red",p)); r.forEach((u,i)=>D.move(u,[[L0[i][0]+42,1040],L1[i]],tAc-1.5,3.3));
 bn(r[1],"red","Lee","lee_head.png",tLee,tMc-.3);
 D.land("lee-crosses",tAc,"the red boxes are at the river");
-D.slip(tMa,tMc-.3,"INTO MARYLAND",S(0,{size:58}));
+D.slip(tMa,tMc-.42,"INTO MARYLAND",S(0,{size:58}));
 /* the Union army, out of Washington */
 const B0=[[1556,1068],[1620,1068],[1556,1114],[1620,1114]], b=B0.map((p,i)=>still(D.unit("blue",p,{t:tMc,id:"union-"+(i+1)})));
 b.forEach((u,i)=>D.move(u,[[B0[i][0]-48,B0[i][1]-72]],P(k,"came after")-.1,3.0));
@@ -36,16 +36,18 @@ D.hide([...b,...bx],tLs-.1,.5);
 D.move(r[2],[[1340,985],[1316,988]],tSp-.1,2.3); D.move(r[0],[[1358,912],[1348,898]],tSp-.1,2.3);
 D.move(r[1],[[1405,850],[1378,795]],tSp-.1,2.6); D.move(r[3],[[1470,915],[1455,840]],tSp-.1,2.6);
 name("harpers_ferry",tHF,tTh-.1); D.ring([1298,918],P(k,"Ferry"),{w:170,h:130,until:tTh-.1});
-D.num(t12,tTh-.2,{n:"12,000+",caption:"UNION SOLDIERS",size:140,right:90,top:110,id:"12000-surrender"});
-D.slip(tSu,tTh-.2,"SURRENDER",{right:110,top:410,size:60,ox:true});
+D.num(t12,tTh-.42,{n:"12,000+",caption:"UNION SOLDIERS",size:140,right:90,top:110,id:"12000-surrender"});
+D.slip(tSu,tTh-.42,"SURRENDER",{right:110,top:410,size:60,ox:true});
 D.date(t15,"15 SEPTEMBER 1862");
 /* the ridge */
 D.cam(tTh-.2,2.8,{x:1330,y:858,s:1.75,tilt:8,rot:0},"sine.inOut"); D.drift(tTh+2.6,D.DUR-tTh-2.6,{push:.05});
-[[1291,822],[1294,846],[1291,870],[1294,894]].forEach((p,i)=>D.move([r[1],r[3],r[0],r[2]][i],[p],tGa-.1+.05*i,2.0));
+[[1292,831],[1292,842],[1292,853],[1292,864]].forEach((p,i)=>D.move([r[1],r[3],r[0],r[2]][i],[p],tGa-.1+.05*i,2.0)); r.forEach(u=>u.sc.to(tGa-.1,1.4,.55,"sine.inOut"));   // small here: the ground between the two rivers is 20 map px wide
 D.land("boxes-on-the-ridge",tRi,"the red boxes come together on the ridge");
-D.pin([1313,858],"brass",{t:tSh,k:1.1,id:"pin-sharpsburg",until:tCr+.0});
-D.tag([1313,858],"SHARPSBURG",{t:tSh,dx:46,dy:-70,size:56,rot:-.8,until:tCr-.25});
-D.tag([1318,845],"ANTIETAM CREEK",{t:tCr,dx:40,dy:-95,size:50,rot:-.8}); D.tag([1318,845],"IN FRONT",{t:P(k,"in front"),dx:40,dy:-5,size:42,rot:-.4,colour:"ox"});
-D.tag([1280,870],"POTOMAC",{t:tPo,dx:-440,dy:40,size:50,rot:-.8}); D.tag([1280,870],"AT HIS BACK",{t:tBk,dx:-500,dy:130,size:42,rot:-.4,colour:"ox"});
+D.pin([1300,857],"brass",{t:tSh,k:1.1,id:"pin-sharpsburg",until:tCr+.0});
+D.tag([1300,857],"SHARPSBURG",{t:tSh,dx:30,dy:-130,size:56,rot:-.8,until:tCr-.42});
+/* each river lights along its own printed line on its word, and its slip touches it */
+D.thread([[1309,807],[1312,820],[1310,832],[1306,843],[1304,851]],tCr-.05,.7,{colour:"#8fd0ea",w:5}); D.thread([[1278,838],[1281,846],[1278,854],[1277,863],[1287,866],[1295,874],[1297,884],[1299,900]],tPo-.05,.7,{colour:"#8fd0ea",w:7});
+D.tag([1312,823],"ANTIETAM CREEK",{t:tCr,dx:10,dy:-36,size:50,rot:-.8}); D.tag([1312,823],"IN FRONT",{t:P(k,"in front"),dx:10,dy:46,size:42,rot:-.4,colour:"ox"});
+D.tag([1278,855],"POTOMAC",{t:tPo,dx:-400,dy:-40,size:50,rot:-.8}); D.tag([1278,855],"AT HIS BACK",{t:tBk,dx:-450,dy:42,size:42,rot:-.4,colour:"ox"});
 /* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in */
 window.addEventListener("load",()=>D._frame(D.tl.time())); document.fonts.ready.then(()=>D._frame(D.tl.time()));

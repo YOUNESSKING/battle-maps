@@ -60,7 +60,7 @@ def load(edit=None, clips=True):
         if "to" in p and fr(tm(p["to"])) != p["f1"]: raise SystemExit(f"edit.json: {p['id']} ends at frame {fr(tm(p['to']))} but the next piece starts at {p['f1']}")
     if R[0]["f0"] != 0: raise SystemExit("edit.json: the first piece must start at 0")
     miss = []; R0 = [dict(p) for p in R]; CL = []; zl = total - n_voice
-    if tail: R.append(dict(id="tail", kind="tail", f0=n_voice, f1=total, dissolve=0, zoom=E.get("tail_zoom", 0.04), miss=False, S=None))
+    if tail: R.append(dict(id="tail", kind="tail", f0=n_voice, f1=total, dissolve=0, zoom=E.get("tail_zoom", 0.04), live=E.get("tail_live", 0), miss=False, S=None))
     if clips:
         for c in E.get("clips", []):
             c = dict(c); c["at0"] = tm(c["at"]); c["S"] = sources(c)

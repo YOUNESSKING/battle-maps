@@ -162,6 +162,8 @@ def patch(fm, f):
             o = cv2.inpaint(c, k, 5, cv2.INPAINT_TELEA); w = cv2.GaussianBlur(cv2.dilate(k, np.ones((5, 5), np.uint8)), (0, 0), 2)[..., None] / 255.; rgb[Y0:y1 + m, X0:x1 + m] = np.rint(c * (1 - w) + o * w); g = rgb2yuv(rgb.astype(np.float32)); y, uv = fm[0].copy(), fm[1].copy(); a, b, d, e = Y0, min(H, y1 + m), X0, min(W, x1 + m); y[a:b, d:e] = g[0][a:b, d:e]; uv[a // 2:b // 2, d // 2:e // 2] = g[1][a // 2:b // 2, d // 2:e // 2]; fm = (y, uv)
     return fm
 def raw(p, f, fresh=False, passes=True):
+    if p["kind"] == "tail" and p.get("live"):                              # edit.json "tail_live": the last scene was rendered past the narration (--post), so the tail plays on instead of freezing
+        return raw(R[p["i"] - 1], f, fresh, passes)
     if p["kind"] == "tail":
         b = last_of(R[p["i"] - 1]); u = (f - p["f0"] + 1) / (p["f1"] - p["f0"]); z = 1 + p["zoom"] * u; g = lambda im, w, h: cv2.warpAffine(im, np.float32([[z, 0, (1 - z) * (w - 1) / 2], [0, z, (1 - z) * (h - 1) / 2]]), (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         return g(b[0], W, H), g(b[1], W // 2, H // 2)

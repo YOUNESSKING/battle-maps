@@ -17,6 +17,7 @@ const MARKQ=(list)=>[...document.querySelectorAll(".mq:not(.used)")].forEach((e,
 const nameClear=(px)=>{ D.place("sharpsburg").lb.style.transform=`translate(${-px}px,0)`; };
 const S="sharpsburg", CEM=[1296,936];      // Antietam National Cemetery: on the Boonsboro pike at the east edge of the town
 D.init({start:{x:1290,y:700,s:.78,tilt:15,rot:-.8}});
+nameClear(34);
 off("keedysville","boonsboro","shepherdstown","smoketown","botelers_ford","pry_house","roulette_farm","mumma_farm","poffenberger_farm","miller_farm","piper_farm","dunker_church","burnside_bridge");
 const tDe=P("c-1","the dead"), tFa=P("c-1","Families"), tSo=P("c-1","some of"), tHo=P("c-1","home"), t65=P("c-1","sixty-five"), tGr=P("c-1","ground"), tCe=P("c-1","cemetery"), tFi=P("c-1","The first"), tBo=P("c-1","both armies"), c2=P("c-2","It did");
 /* small head-boards in rows where the fighting was: cornfield, west woods, sunken road, lower bridge. Not a count. */
@@ -38,12 +39,12 @@ D.slip(c2+.0+(P("c-2","did not")-c2),tR-.3,"IT DID NOT HAPPEN",{right:110,top:18
 D.slip(P("c-2","two reasons"),tOn-.35,"TWO REASONS",{sub:"National Park Service",right:110,top:150,size:54}); D.slip(tBi,tOn-.35,"BITTERNESS OVER THE WAR",{right:110,top:560,size:48}); D.slip(tRu,tOn-.35,"A RUINED SOUTH",{right:110,top:675,size:48});
 /* only the blue ones gather in the plot */
 const blue=M.filter(m=>m.sd==="b"&&!m.gone); blue.forEach((m,i)=>{ const c=i%5, r=Math.floor(i/5), a=tUn+.12*i; D.move(m.u,[[CEM[0]-24+c*12,CEM[1]-16+r*13]],a,1.9,"sine.inOut"); }); D.land("only-union-dead-gather",tUn,"the blue head-boards move into the plot");
-D.cam(tOn-.2,3.2,{x:1390,y:840,s:1.12,tilt:11,rot:0}); D.drift(tOn+3.2,8,{push:.03});
-D.date(tDd,"17 SEPTEMBER 1867"); D.slip(tAn,t47-.6,"FIVE YEARS TO THE DAY",{right:110,top:150,size:54}); D.slip(tJo,t47-.6,"PRESIDENT ANDREW JOHNSON",{sub:"at the dedication",right:110,bottom:110,size:48});
+D.cam(tOn-.2,3.2,{x:1372,y:800,s:1.12,tilt:11,rot:0}); D.drift(tOn+3.2,8,{push:.03});
+D.date(tDd,"17 SEPTEMBER 1867"); D.slip(tAn,t47-.6,"FIVE YEARS TO THE DAY",{right:110,top:150,size:54}); D.slip(tJo,t47-.6,"PRESIDENT ANDREW JOHNSON",{sub:"at the dedication",right:110,bottom:50,size:44});
 D.cam(t47-.7,2.6,{x:1375,y:920,s:1.45,tilt:9,rot:0}); D.drift(t47+1.9,10.4,{push:.05});
-D.num(t47,null,{n:"4,776",to:4776,step:1,caption:"UNION SOLDIERS",right:110,top:120,size:180,colour:"var(--blue)",id:"4776-union"});
-D.slip(tFr,t18-.45,"ANTIETAM, AND OTHER<br>MARYLAND BATTLEFIELDS",{right:110,top:480,size:46});
-D.num(t18,null,{n:"1,836",to:1836,step:1,caption:"WITHOUT A NAME",right:110,top:480,size:180,colour:"ox",id:"1836-unknown"});
+D.num(t47,null,{n:"4,776",caption:"UNION SOLDIERS",right:110,top:120,size:180,colour:"var(--blue)",id:"4776-union"});
+D.slip(tFr,t18-.6,"ANTIETAM, AND OTHER<br>MARYLAND BATTLEFIELDS",{right:110,top:480,size:46});
+D.num(t18,null,{n:"1,836",caption:"WITHOUT A NAME",right:110,top:480,size:180,colour:"ox",id:"1836-unknown"});
 blue.forEach((m,i)=>{ if([1,4,6,8,11].includes(i)) D.always(t=>{ const f=t>=tNn+.05*i?"grayscale(1) brightness(2.6)":"none"; if(m.u.b.__f!==f){ m.u.b.__f=f; m.u.b.style.filter=f; } }); }); D.land("the-nameless-turn-pale",tNn,"a third of the head-boards turn pale");
 
 /* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in */

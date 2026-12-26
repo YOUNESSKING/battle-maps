@@ -34,6 +34,7 @@ const ZOOM=(img,iw,ih,keys,o)=>{ const e=document.createElement("div"); e.classN
     ring(r,t,id,t1){ const m=document.createElement("div"); m.style.cssText="position:absolute"; m.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><path d="M8,52 C6,18 40,4 62,6 C92,9 98,36 94,58 C90,88 54,97 30,93 C8,89 4,66 12,44" fill="none" stroke="#a3161a" stroke-width="7" stroke-linecap="round" pathLength="100" vector-effect="non-scaling-stroke" style="stroke-dasharray:100 120;stroke-dashoffset:110"/></svg>'; win.appendChild(m); const p=m.querySelector("path"); p.removeAttribute("vector-effect"); p.setAttribute("stroke-width","4"); D.land(id,t,"the red ring starts on the sheet (done +0.5 s)"); marks.push((q,v,s)=>{ place(m,r,v,s); S(p,"strokeDashoffset",(q<t?110:102*(1-gsap.parseEase("power2.out")(c01((q-t)/.5)))).toFixed(2)); S(m,"opacity",(t1==null?1:1-c01((q-t1)*4)).toFixed(3)); }); } }; };
 const S="sharpsburg";
 D.init({start:{x:1320,y:840,s:.72,tilt:15,rot:-.8}});
+nameClear(34);
 off("keedysville","boonsboro","shepherdstown","smoketown","botelers_ford","pry_house","roulette_farm","mumma_farm","poffenberger_farm","miller_farm","piper_farm","dunker_church","burnside_bridge");
 const US34=(f)=>{ const i=f.el.querySelector(".bn-pen img"); i.src="assets/"+"us34_flag.png"; i.style.objectFit="cover"; return f; };
 const tD=P("e-5","third"), tL=P("e-5","Lincoln"), tG=P("e-5","photographed"), tFc=P("e-5","facing"), tJ=P("e-5","Jonathan"), tLe=P("e-5","Letterman"), tW=P("e-5","Lincoln wanted"), tPu=P("e-5","pursued"), tMc=P("e-5","McClellan",2), tSt=P("e-5","stayed"), tFr=P("e-5","friend"), tCa=P("e-5","camps"), tTh=P("e-5","This the"), tOr=P("e-5","The order"), tRe=P("e-5","removing"), tFi=P("e-5","fifth");
@@ -47,7 +48,7 @@ D.slip(tG,tJ-.3,"SIXTEEN DAYS AFTER THE BATTLE",{sub:"Alexander Gardner, 3 Octob
 D.slip(tJ,tW-.3,"JONATHAN LETTERMAN",{sub:"Alexander Gardner, 3 October 1862 · Library of Congress",left:730,top:900,size:44,rot:0});
 /* Lee is over the river; the camps do not move */
 D.cam(tW-1.3,1.6,{x:1030,y:960,s:.72,tilt:15,rot:-.6}); D.drift(tW+.4,9.6,{push:.05});
-const red=[[470,1150],[540,1220],[470,1290]].map((p,i)=>BX("red",p,P("e-5","Lee")+.12*i,i?null:"lee-beyond-the-potomac"));
+const red=[[530,1110],[600,1180],[522,1250]].map((p,i)=>BX("red",p,P("e-5","Lee")+.12*i,i?null:"lee-beyond-the-potomac"));
 D.slip(tPu,tFr-.35,"LINCOLN WANTED LEE PURSUED",{right:110,top:100,size:50});
 const camp=[[1040,880],[1190,850],[1340,890],[1060,1120],[1340,1110]].map((p,i)=>BX("blue",p,tMc+.12*i,i?null:"the-army-in-its-camps"));
 US34(D.banner([1560,1210],{side:"blue",name:"McClellan",portrait:"mcclellan_head.png",pennant:"us",t:tMc,until:tTh-.3,k:1.45}));

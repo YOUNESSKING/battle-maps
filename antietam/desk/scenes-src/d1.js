@@ -18,15 +18,15 @@ const a="k-4", b="k-5", tSt=P(a,"It is"), tWh=P(a,"what happened"), t17=P(a,"sev
 D.date(0,"17 SEPTEMBER 1862");
 const red=[[1105,560],[1118,690],[1150,820]].map(p=>D.unit("red",p)), blu=[[1470,540],[1500,670],[1520,800]].map(p=>D.unit("blue",p));
 D.cam(0,6.8,{x:1330,y:730,s:.68,tilt:15,rot:-.7},"sine.inOut");
-D.slip(P(a,"battle"),t17-.3,"NOT ONLY A BATTLE",S(0)); D.slip(tWh,t17-.3,"WHAT HAPPENED TO THEM",S(1,{ox:true}));
+D.slip(P(a,"battle"),t17-.42,"NOT ONLY A BATTLE",S(0)); D.slip(tWh,t17-.42,"WHAT HAPPENED TO THEM",S(1,{ox:true}));
 D.hide([...red,...blu],tWh,.9);
-D.num(t17,tDe-.2,{n:"17,000+",caption:"WOUNDED",size:150,right:110,top:120,id:"17000-wounded"});
+D.num(t17,tDe-.42,{n:"17,000+",caption:"WOUNDED",size:150,right:110,top:120,id:"17000-wounded"});
 D.to("sharpsburg",t17+.6,3.0,.92,{dx:-330,dy:-10}); D.drift(t17+3.6,4.2,{push:.05});
 name("sharpsburg",tFa,t5-.2);
-D.slip(t13,tDe-.2,"ABOUT 1,300 PEOPLE",{right:110,top:470,size:56});
-D.slip(tDe,t5-.3,"THE DEAD",S(0,{size:64})); D.slip(tBu,t5-.3,"AND WHO BURIED THEM",S(1,{top:275,size:46}));
+D.slip(t13,tDe-.42,"ABOUT 1,300 PEOPLE",{right:110,top:470,size:56});
+D.slip(tDe,t5-.42,"THE DEAD",S(0,{size:64})); D.slip(tBu,t5-.42,"AND WHO BURIED THEM",S(1,{top:275,size:46}));
 D.cam(tDe-.1,6.8,{x:1330,y:840,s:.72,tilt:15,rot:-.6},"sine.inOut");
-D.slip(tMi,t5-.3,"THE MISSING",S(2,{top:420,size:64})); D.slip(tNe,t5-.3,"NEVER ACCOUNTED FOR",S(3,{top:545,size:46,ox:true}));
+D.slip(tMi,t5-.42,"THE MISSING",S(2,{top:420,size:64})); D.slip(tNe,t5-.42,"NEVER ACCOUNTED FOR",S(3,{top:545,size:46,ox:true}));
 /* k-5: a blank folded sheet, face down (its print is not shown before the last chapter) */
 const tSu=P(b,"surveyor"), tMap=P(b,"map"), tGr=P(b,"graves"), t58=P(b,"five thousand"), tHi=P(b,"Then historians"), tLo=P(b,"lost sight"), t150=P(b,"more than"), tHo=P(b,"Hold on"), tPa=P(b,"sheet of");
 D.date(P(b,"Two"),"1864");
@@ -36,11 +36,12 @@ document.querySelector("#scr").appendChild(sh);
 const sx=D.track(-900).to(tMap-.45,.45,0,"power3.out").to(tLo,1.3,-760,"power2.in").to(tHo,.7,-430,"power3.out").to(D.DUR-3.4,.5,-430), so=D.track(0).set(tMap-.45,1);
 D.always(t=>{ sh.style.opacity=so.at(t); sh.style.transform=`translateX(${sx.at(t).toFixed(1)}px) rotate(${(-5+sx.at(t)*.006).toFixed(2)}deg)`; });
 D.land("the-folded-sheet",tMap,"the blank folded sheet lies on the desk"); D.land("sheet-slides-away",tLo,"the sheet slides out of sight"); D.land("sheet-comes-back",tHo,"a corner of it stays in view");
-D.slip(tSu,tGr-.2,"A SURVEYOR’S MAP",S(0,{size:56}));
-D.slip(tGr,tHi-.2,"THE SOLDIERS’ GRAVES",S(3,{top:450}));
-D.num(t58,tHi-.2,{n:"5,844",caption:"GRAVES",from:0,to:5844,size:180,right:110,top:120,id:"5844-graves"});
-D.slip(tLo,tHo-.2,"LOST SIGHT OF",S(0,{size:58})); D.slip(t150,tHo-.2,"MORE THAN 150 YEARS",S(1,{top:275,ox:true}));
+D.slip(tSu,tGr-.42,"A SURVEYOR’S MAP",S(0,{size:56}));
+D.slip(tGr,tHi-.42,"THE SOLDIERS’ GRAVES",S(3,{top:450}));
+D.num(t58,tHi-.42,{n:"5,844",caption:"GRAVES",size:180,right:110,top:120,id:"5844-graves"});
+D.slip(tLo,tHo-.42,"LOST SIGHT OF",S(0,{size:58})); D.slip(t150,tHo-.42,"MORE THAN 150 YEARS",S(1,{top:275,ox:true}));
 D.slip(tPa,D.DUR-3.5,"THAT SHEET OF PAPER",S(0,{size:56}));
+D.date(D.DUR-3.7,null);      // the old date is gone before the card: the next scene opens on its own
 chapter(D.DUR-2.8,"CHAPTER 1","TWELVE HOURS");
 /* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in */
 window.addEventListener("load",()=>D._frame(D.tl.time())); document.fonts.ready.then(()=>D._frame(D.tl.time()));
