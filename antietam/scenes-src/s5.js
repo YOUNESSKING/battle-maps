@@ -8,7 +8,7 @@ const F30 = (t) => Math.round(t * 30) / 30 + 0.001, BSC = 1.7;   // BSC = units.
 // ---- where every unit is at any time (start + moves), so that a volley can only come from a box that is there
 const TRK = {}, HELD = [];
 const BLK = (id) => B.units[id].el.querySelector(".blk");
-const PUT = (id, side, p, o = {}) => { UNIT(id, side, p, o.type || "infantry", { ech: "" }); TRK[id] = { p, side, m: [], gone: 1e9, k: [[0, 1]], b: +gsap.getProperty(BLK(id), "scaleX") || 1 }; return id; };
+const PUT = (id, side, p, o = {}) => { UNIT(id, side, p, o.type || "infantry", { ech: "" }); B.units[id].el.dataset.k = id; TRK[id] = { p, side, m: [], gone: 1e9, k: [[0, 1]], b: +gsap.getProperty(BLK(id), "scaleX") || 1 }; return id; };
 const POS = (id, t) => { let q = TRK[id].p; for (const [t0, t1, a, b] of TRK[id].m) { if (t >= t1) q = b; else { if (t > t0) { const k = (t - t0) / (t1 - t0); q = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; } break; } } return q; };
 const GO = (id, t0, t1, p, ease = "sine.inOut") => { const a = POS(id, t0); TRK[id].m.push([t0, t1, a, p]); B.move(id, t0, t1 - t0, p[0], p[1], ease); };
 const GOS = (map, t0, t1, ease, st = 0.05) => Object.entries(map).forEach(([id, p], i) => GO(id, t0 + st * i, t1 + st * i, p, ease));
@@ -31,14 +31,16 @@ const SHOOTCAM = (keys) => { let K = keys.map((k) => k.slice()); const at_ = (t)
 // ---- words on the picture: cream paper, Cinzel capitals (as the date slip), full on the spoken word, gone when told
 const PAPER = "background:linear-gradient(175deg,#f3e9d2,#e2d3b2);box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 0 26px rgba(120,90,40,.25);color:#1c140e", OX = "#8b1519";
 const LAND = (el, t, until) => { gsap.set(el, { autoAlpha: 0 }); tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.09, ease: "none", immediateRender: false }, Math.max(0, t - 0.07)); if (until != null) tl.to(el, { autoAlpha: 0, duration: 0.25 }, until); return el; };
-const ONSCR = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); return el; };
+const ONSCR = (html, css) => { const el = document.createElement("div"); el.className = "onscr"; el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); return el; };
 // PAPERS(css, until, rows): rows = [html, t, size, colour]; the paper opens with its first row, every other row lands on its own word
 const PAPERS = (css, until, rows) => { const el = ONSCR(`<div style="padding:16px 36px 14px;${PAPER};text-align:center;font-family:Cinzel,serif;font-weight:700;letter-spacing:.06em;white-space:nowrap">${rows.map(([h, , z, c]) => `<div class="rw" style="overflow:hidden;font-size:${z || 48}px;line-height:1.24;${c ? "color:" + c : ""}">${h}</div>`).join("")}</div>`, css);
   LAND(el, rows[0][1], until); [...el.querySelectorAll(".rw")].forEach((r, i) => { if (i) { gsap.set(r, { height: 0, opacity: 0 }); tl.to(r, { height: Math.round((rows[i][2] || 48) * 1.24), opacity: 1, duration: 0.09, ease: "none" }, rows[i][1] - 0.07); } }); return el; };
-const TAG = (id, html, dx, dy, t, until, size = 38) => { const d = document.createElement("div"); d.style.cssText = `position:absolute;left:calc(50% + ${dx}px);top:calc(50% + ${dy}px);transform:translate(-50%,-50%);padding:11px 18px 8px;${PAPER};font:700 ${size}px/1.14 Cinzel,serif;letter-spacing:.05em;white-space:nowrap;text-align:center`;
+const TAG = (id, html, dx, dy, t, until, size = 38) => { const d = document.createElement("div"); d.className = "tagx"; d.style.cssText = `position:absolute;left:calc(50% + ${dx}px);top:calc(50% + ${dy}px);transform:translate(-50%,-50%);padding:11px 18px 8px;${PAPER};font:700 ${size}px/1.14 Cinzel,serif;letter-spacing:.05em;white-space:nowrap;text-align:center`;
   d.innerHTML = html; B.units[id].el.firstElementChild.appendChild(d); B.units[id].el.style.zIndex = 45; return LAND(d, t, until); };
 const NAME = (text, p, t, until, o = {}) => { const el = PLACE_LABEL(text, p, t, { size: 40, dy: -24, ...o, hold: 99 }); tl.getTweensOf(el).forEach((w) => w.kill()); return LAND(el, t, until); };
 const BANR = (key, name, side, at, t, off, until) => { const w = BANNER(key, name, side === "allies" ? "us" : "gb", at, t, { side: off, until }); tl.getTweensOf(w).filter((x) => Math.abs(x.startTime() - t) < 0.01).forEach((x) => x.kill()); gsap.set(w, { y: 0 }); LAND(w, t, until); gsap.set(w.firstElementChild, { scale: BSC, transformOrigin: "50% 100%" }); return w; };
+// SLIP: a paper slip tied by a thin stalk to a surveyed point (nothing is drawn on the map); dx, dy = the middle of the slip in screen px from the point
+const SLIP = (html, p, dx, dy, t, until, size = 32) => { const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><svg style="position:absolute;left:0;top:0;overflow:visible" width="1" height="1"><line x1="0" y1="0" x2="${dx}" y2="${dy}" stroke="#1c140e" stroke-width="5"/><line x1="0" y1="0" x2="${dx}" y2="${dy}" stroke="#f3e9d2" stroke-width="2.4"/><circle r="8" fill="#f3e9d2" stroke="#1c140e" stroke-width="3"/></svg><div class="tagx" style="position:absolute;left:${dx}px;top:${dy}px;transform:translate(-50%,-50%);padding:10px 18px 7px;${PAPER};font:700 ${size}px/1.14 Cinzel,serif;letter-spacing:.05em;white-space:nowrap">${html}</div></div>`, p[0], p[1], {})); return LAND(el, t, until); };
 const BAR = (col) => `<div style="height:16px;margin:8px 2px 6px;background:rgba(28,20,14,.2)"><i class="bar" style="display:block;height:100%;background:${col};transform-origin:0 50%"></i></div>`;   // the strength of a unit; BARTO shortens it on the word
 const BARTO = (el, f, t, d = 0.9) => tl.to(el.querySelector(".bar"), { scaleX: f, duration: d, ease: "power1.inOut" }, t);
 const BLUE_C = "#1e3f94", RED_C = "#d4472f";   // units.json
@@ -48,18 +50,20 @@ const DAY = "17 SEPTEMBER 1862";
 // S5 (h-7, h-8), map field (7.38 m / map px). Voice times = word_times.json minus 286.66. FACT_NOTES B: A. P. Hill's division comes up from the south-west late in the afternoon, strikes the Union left, Burnside's men
 // go back to the heights by the creek; dusk; both armies hold almost the ground of the morning. The count: American Battlefield Trust (C).
 LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.4 });
-const KEYS = [[0, 1290, 960, 1.62], [4.0, 1270, 1000, 1.7, "sine.inOut"], [10.5, 1370, 960, 1.95, "sine.inOut"], [14.6, 1410, 940, 1.9, "sine.inOut"], [19.6, 1440, 720, 1.15, "sine.inOut"], [26.6, 1450, 710, 1.18, "sine.inOut"], [31.0, 1760, 700, 1.2, "sine.inOut"], [END, 1720, 710, 1.36, "sine.inOut"]]; CAM_KEYS = KEYS;
+const KEYS = [[0, 1290, 960, 1.62], [0.42, 1290, 960, 1.62, "none"], [4.0, 1270, 1000, 1.7, "sine.inOut"], [10.5, 1370, 960, 1.95, "sine.inOut"], [14.6, 1400, 940, 1.9, "sine.inOut"], [19.6, 1422, 720, 1.15, "sine.inOut"], [26.6, 1450, 685, 1.18, "sine.inOut"], [31.0, 1760, 647, 1.2, "sine.inOut"], [END, 1720, 653, 1.22, "sine.inOut"]]; CAM_KEYS = KEYS;
 BW.dateNow(DAY);
 const BL = { n1: [1395, 850], n2: [1400, 905], n3: [1385, 962], n4: [1360, 1020], k1: [1460, 940], a1: [1260, 370], a2: [1360, 375], m1: [1450, 460], u1: [1420, 560], u2: [1500, 610], p1: [1610, 735], f1: [1560, 520] };
 const RD = { t1: [1325, 860], t2: [1310, 935], h1: [1010, 1235], h2: [945, 1262], h3: [880, 1285], h4: [815, 1300], j1: [1210, 480], j2: [1255, 560], d1: [1330, 685], l1: [1410, 755] };
 Object.entries(BL).forEach(([k, p]) => PUT(k, "allies", p)); Object.entries(RD).forEach(([k, p]) => PUT(k, "british", p)); ["a1", "m1", "u1", "j1", "j2", "d1"].forEach((id) => SIZE0(id, 0.74, 0.85));
-FIRE(["n1", "n2"], ["t1", "t2"], 0.45); FIRE(["t1", "t2"], ["n2", "n3"], 2.02);
+FIRE(["n1", "n2"], ["t1", "t2"], 0.64); FIRE(["t1", "t2"], ["n2", "n3"], 2.02);
 // the march, and the blow
-VIA("h1", [[1130, 1190], [1240, 1110], [1312, 1055]], 0.05, 9.7); VIA("h2", [[1060, 1215], [1180, 1140], [1245, 1050]], 0.05, 9.8); VIA("h3", [[1000, 1235], [1130, 1160], [1318, 1115]], 0.05, 10.2); VIA("h4", [[940, 1255], [1090, 1180], [1235, 1125]], 0.05, 10.2);
+// one column on one road, one box length and more between the boxes (all at 43 map px a second), then it fans out
+{ const R = [[815, 1300], [880, 1285], [945, 1262], [1010, 1235], [1130, 1190]], ON = (id, i, pts) => { const L = [TRK[id].p, ...R.slice(i), ...pts], S = L.slice(1).reduce((a, p, j) => a + Math.hypot(p[0] - L[j][0], p[1] - L[j][1]), 0); VIA(id, L.slice(1), 0.42, 0.42 + S / 43.4); };
+  ON("h1", 4, [[1240, 1110], [1312, 1055]]); ON("h2", 3, [[1240, 1125], [1318, 1118]]); ON("h3", 2, [[1205, 1135], [1245, 1050]]); ON("h4", 1, [[1180, 1160], [1235, 1125]]); }
 BANR("ap_hill", "A. P. Hill", "british", "h1", 3.36, [-150, -80], 14.8);
 PAPERS("right:96px;top:250px", 9.6, [["17 MILES", 6.18, 66], ["FROM HARPERS FERRY", 7.48, 42, OX]]);
-FIRE(["n4"], ["h1"], 8.75, { n: 8 }); FIRE(["h1", "h3"], ["n4"], 11.05, { n: 7 }); FIRE(["t2", "h2"], ["n3", "n4"], 11.35, { n: 6 }); THIN("n4", 11.4, 0.6, 0.75); THIN("n3", 11.7, 0.74);
-GOS({ n4: [1432, 1012], n3: [1450, 945], n2: [1455, 890], n1: [1452, 835], k1: [1548, 925] }, 11.6, 14.0); GOS({ h1: [1348, 990], h3: [1368, 1052], h2: [1262, 1000], h4: [1280, 1070], t2: [1345, 928], t1: [1345, 865] }, 11.9, 14.2);
+FIRE(["n4"], ["h1"], 8.75, { n: 8 }); FIRE(["h1", "h2"], ["n4"], 11.05, { n: 7 }); FIRE(["t2", "h3"], ["n3", "n4"], 11.37, { n: 6 }); THIN("n4", 11.4, 0.6, 0.75); THIN("n3", 11.7, 0.74);
+GOS({ n4: [1432, 1012], n3: [1450, 945], n2: [1455, 890], n1: [1452, 835], k1: [1548, 925] }, 11.6, 14.0); GOS({ h1: [1348, 990], h2: [1368, 1052], h3: [1262, 1000], h4: [1280, 1070], t2: [1345, 928], t1: [1345, 865] }, 11.9, 14.2);
 FIRE(["h1", "t2"], ["n4", "n3"], 14.4); FIRE(["n3", "n2"], ["t2", "t1"], 14.8);
 LIGHT("dusk", 14.8, 2.6, 0.42);
 PAPERS("right:96px;top:250px", 22.2, [["12 HOURS", 18.82, 66]]); ["a1", "m1", "u1", "p1", "n2"].forEach((id, i) => PULSE(id, 20.12 + 0.04 * i, 1.14)); ["j1", "j2", "d1", "l1", "t2", "h1"].forEach((id, i) => PULSE(id, 20.34 + 0.04 * i, 1.14));

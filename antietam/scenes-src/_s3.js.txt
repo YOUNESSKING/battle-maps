@@ -1,7 +1,7 @@
 // S3 (h-5), map lane (1.84 m / map px). Voice times = word_times.json minus 216.52. The lane: GEO road/sunken_road. FACT_NOTES B: Rodes and G. B. Anderson (about 2,200) in the lane;
 // French's men come first, from the Roulette and Mumma farms, then Richardson's on their left; Barlow's men fire along the lane; the line breaks and goes back south to the Piper farm. Muskets only.
 LIVING({ clouds: 0.08, light: "day" });
-const KEYS = [[0, 1330, 640, 1.35], [2.6, 1420, 880, 1.7, "sine.inOut"], [9.4, 1420, 900, 1.8, "sine.inOut"], [16.0, 1440, 895, 1.75, "sine.inOut"], [19.4, 1430, 960, 1.6, "sine.inOut"], [24.2, 1420, 950, 1.7, "sine.inOut"], [END, 1410, 940, 2.0, "sine.inOut"]]; CAM_KEYS = KEYS;
+const KEYS = [[0, 1330, 640, 1.35], [2.6, 1408, 880, 1.7, "sine.inOut"], [9.4, 1420, 900, 1.8, "sine.inOut"], [16.0, 1440, 895, 1.75, "sine.inOut"], [19.4, 1430, 960, 1.6, "sine.inOut"], [24.2, 1420, 950, 1.7, "sine.inOut"], [END - 0.42, 1410, 940, 2.0, "sine.inOut"]]; CAM_KEYS = KEYS;
 BW.dateNow(DAY);
 const LANE = [[1163, 971], [1409, 942], [1483, 989], [1593, 1032], [1620, 1068], [1588, 1139], [1548, 1198], [1637, 1239]];
 const BL = { f1: [1230, 560], f2: [1310, 570], f3: [1390, 560], g1: [1290, 440], g2: [1375, 430], g3: [1460, 440], i1: [1700, 560], i2: [1780, 600], i3: [1850, 660] };
@@ -23,6 +23,6 @@ GOS({ g1: [1300, 885], g3: [1470, 925], i1: [1555, 962], i2: [1640, 985] }, 18.5
 PAPERS("right:96px;top:230px", 24.4, [["MORE THAN 5,000", 19.16, 60], ["FROM BOTH SIDES", 21.09, 44], ["FALLEN", 22.61, 50, OX]]);
 ["g1", "g3", "i1"].forEach((id, i) => THIN(id, 20.4 + 0.5 * i, 0.62, 0.75)); ["r1", "r3", "a2"].forEach((id, i) => LEAVE(id, 21.4 + 0.2 * i, -10, 90, 1.8)); ["x1", "x2"].forEach((id) => LEAVE(id, 21.8, 0, 60, 1.6));
 GOS({ g1: [1290, 830], g3: [1470, 865], i1: [1560, 905], i2: [1655, 950], i3: [1690, 1040], f1: [1215, 790], f3: [1385, 800] }, 22.8, 25.2);
-NAME("THE SUNKEN ROAD", [1400, 1035], 25.29, 27.45, { size: 56 }); NAME("BLOODY LANE", [1400, 1035], 27.56, null, { size: 64 });
+NAME("THE SUNKEN ROAD", [1400, 1035], 25.29, 27.45, { size: 56 }); NAME("BLOODY LANE", [1400, 1035], 27.56, END - 0.68, { size: 64 });
 LINE_LAYERS(LANE, [{ col: "#f6eeda", w: 6, op: 0.6 }], 25.3, { dur: 1.2, until: END + 1 });
 SMOKE(1.84, 1.75); SHOOTCAM(KEYS);

@@ -390,7 +390,8 @@
   {
    "id": "dive2",
    "dir": "down",
-   "cut": "h-2"
+   "cut": "h-2",
+   "gather": 1
   },
   {
    "id": "rise2",

@@ -8,7 +8,7 @@ const F30 = (t) => Math.round(t * 30) / 30 + 0.001, BSC = 1.7;   // BSC = units.
 // ---- where every unit is at any time (start + moves), so that a volley can only come from a box that is there
 const TRK = {}, HELD = [];
 const BLK = (id) => B.units[id].el.querySelector(".blk");
-const PUT = (id, side, p, o = {}) => { UNIT(id, side, p, o.type || "infantry", { ech: "" }); TRK[id] = { p, side, m: [], gone: 1e9, k: [[0, 1]], b: +gsap.getProperty(BLK(id), "scaleX") || 1 }; return id; };
+const PUT = (id, side, p, o = {}) => { UNIT(id, side, p, o.type || "infantry", { ech: "" }); B.units[id].el.dataset.k = id; TRK[id] = { p, side, m: [], gone: 1e9, k: [[0, 1]], b: +gsap.getProperty(BLK(id), "scaleX") || 1 }; return id; };
 const POS = (id, t) => { let q = TRK[id].p; for (const [t0, t1, a, b] of TRK[id].m) { if (t >= t1) q = b; else { if (t > t0) { const k = (t - t0) / (t1 - t0); q = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; } break; } } return q; };
 const GO = (id, t0, t1, p, ease = "sine.inOut") => { const a = POS(id, t0); TRK[id].m.push([t0, t1, a, p]); B.move(id, t0, t1 - t0, p[0], p[1], ease); };
 const GOS = (map, t0, t1, ease, st = 0.05) => Object.entries(map).forEach(([id, p], i) => GO(id, t0 + st * i, t1 + st * i, p, ease));
@@ -31,14 +31,16 @@ const SHOOTCAM = (keys) => { let K = keys.map((k) => k.slice()); const at_ = (t)
 // ---- words on the picture: cream paper, Cinzel capitals (as the date slip), full on the spoken word, gone when told
 const PAPER = "background:linear-gradient(175deg,#f3e9d2,#e2d3b2);box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 0 26px rgba(120,90,40,.25);color:#1c140e", OX = "#8b1519";
 const LAND = (el, t, until) => { gsap.set(el, { autoAlpha: 0 }); tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.09, ease: "none", immediateRender: false }, Math.max(0, t - 0.07)); if (until != null) tl.to(el, { autoAlpha: 0, duration: 0.25 }, until); return el; };
-const ONSCR = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); return el; };
+const ONSCR = (html, css) => { const el = document.createElement("div"); el.className = "onscr"; el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); return el; };
 // PAPERS(css, until, rows): rows = [html, t, size, colour]; the paper opens with its first row, every other row lands on its own word
 const PAPERS = (css, until, rows) => { const el = ONSCR(`<div style="padding:16px 36px 14px;${PAPER};text-align:center;font-family:Cinzel,serif;font-weight:700;letter-spacing:.06em;white-space:nowrap">${rows.map(([h, , z, c]) => `<div class="rw" style="overflow:hidden;font-size:${z || 48}px;line-height:1.24;${c ? "color:" + c : ""}">${h}</div>`).join("")}</div>`, css);
   LAND(el, rows[0][1], until); [...el.querySelectorAll(".rw")].forEach((r, i) => { if (i) { gsap.set(r, { height: 0, opacity: 0 }); tl.to(r, { height: Math.round((rows[i][2] || 48) * 1.24), opacity: 1, duration: 0.09, ease: "none" }, rows[i][1] - 0.07); } }); return el; };
-const TAG = (id, html, dx, dy, t, until, size = 38) => { const d = document.createElement("div"); d.style.cssText = `position:absolute;left:calc(50% + ${dx}px);top:calc(50% + ${dy}px);transform:translate(-50%,-50%);padding:11px 18px 8px;${PAPER};font:700 ${size}px/1.14 Cinzel,serif;letter-spacing:.05em;white-space:nowrap;text-align:center`;
+const TAG = (id, html, dx, dy, t, until, size = 38) => { const d = document.createElement("div"); d.className = "tagx"; d.style.cssText = `position:absolute;left:calc(50% + ${dx}px);top:calc(50% + ${dy}px);transform:translate(-50%,-50%);padding:11px 18px 8px;${PAPER};font:700 ${size}px/1.14 Cinzel,serif;letter-spacing:.05em;white-space:nowrap;text-align:center`;
   d.innerHTML = html; B.units[id].el.firstElementChild.appendChild(d); B.units[id].el.style.zIndex = 45; return LAND(d, t, until); };
 const NAME = (text, p, t, until, o = {}) => { const el = PLACE_LABEL(text, p, t, { size: 40, dy: -24, ...o, hold: 99 }); tl.getTweensOf(el).forEach((w) => w.kill()); return LAND(el, t, until); };
 const BANR = (key, name, side, at, t, off, until) => { const w = BANNER(key, name, side === "allies" ? "us" : "gb", at, t, { side: off, until }); tl.getTweensOf(w).filter((x) => Math.abs(x.startTime() - t) < 0.01).forEach((x) => x.kill()); gsap.set(w, { y: 0 }); LAND(w, t, until); gsap.set(w.firstElementChild, { scale: BSC, transformOrigin: "50% 100%" }); return w; };
+// SLIP: a paper slip tied by a thin stalk to a surveyed point (nothing is drawn on the map); dx, dy = the middle of the slip in screen px from the point
+const SLIP = (html, p, dx, dy, t, until, size = 32) => { const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><svg style="position:absolute;left:0;top:0;overflow:visible" width="1" height="1"><line x1="0" y1="0" x2="${dx}" y2="${dy}" stroke="#1c140e" stroke-width="5"/><line x1="0" y1="0" x2="${dx}" y2="${dy}" stroke="#f3e9d2" stroke-width="2.4"/><circle r="8" fill="#f3e9d2" stroke="#1c140e" stroke-width="3"/></svg><div class="tagx" style="position:absolute;left:${dx}px;top:${dy}px;transform:translate(-50%,-50%);padding:10px 18px 7px;${PAPER};font:700 ${size}px/1.14 Cinzel,serif;letter-spacing:.05em;white-space:nowrap">${html}</div></div>`, p[0], p[1], {})); return LAND(el, t, until); };
 const BAR = (col) => `<div style="height:16px;margin:8px 2px 6px;background:rgba(28,20,14,.2)"><i class="bar" style="display:block;height:100%;background:${col};transform-origin:0 50%"></i></div>`;   // the strength of a unit; BARTO shortens it on the word
 const BARTO = (el, f, t, d = 0.9) => tl.to(el.querySelector(".bar"), { scaleX: f, duration: d, ease: "power1.inOut" }, t);
 const BLUE_C = "#1e3f94", RED_C = "#d4472f";   // units.json
@@ -48,32 +50,34 @@ const DAY = "17 SEPTEMBER 1862";
 // S4 (h-6), map bridge (1.84 m / map px). Voice times = word_times.json minus 245.99. FACT_NOTES B: Toombs' Georgians (a few hundred) on the steep west bluff, several failed assaults, Rodman's division goes
 // round by Snavely's Ford, about 1 p.m. the 51st New York and the 51st Pennsylvania cross; then the corps climbs toward the town. No caption at the bridge: it was stone, the chain paints timber.
 LIVING({ clouds: 0.08, light: "day" });
-const KEYS = [[0, 1700, 740, 1.4], [2.9, 1790, 800, 1.8, "sine.inOut"], [10.8, 1790, 805, 1.95, "sine.inOut"], [13.4, 1800, 805, 2.05, "sine.inOut"], [17.6, 1770, 800, 2.0, "sine.inOut"], [21.0, 1400, 640, 1.22, "sine.inOut"], [24.4, 1400, 640, 1.24, "sine.inOut"], [28.0, 1500, 700, 1.5, "sine.inOut"], [33.8, 1430, 690, 1.62, "sine.inOut"], [END, 1420, 690, 1.7, "sine.inOut"]]; CAM_KEYS = KEYS;
+const KEYS = [[0, 1700, 740, 1.4], [0.42, 1700, 740, 1.4, "none"], [2.9, 1790, 800, 1.8, "sine.inOut"], [10.8, 1790, 805, 1.95, "sine.inOut"], [13.4, 1800, 805, 2.05, "sine.inOut"], [17.6, 1770, 800, 2.0, "sine.inOut"], [21.0, 1400, 640, 1.22, "sine.inOut"], [24.4, 1400, 640, 1.24, "sine.inOut"], [28.0, 1500, 638, 1.5, "sine.inOut"], [33.8, 1430, 637, 1.62, "sine.inOut"], [END - 0.42, 1420, 636, 1.7, "sine.inOut"]]; CAM_KEYS = KEYS;
 BW.dateNow(DAY);
-const BL = { c1: [1905, 690], c2: [1985, 740], ny: [1935, 800], pa: [2015, 845], e1: [2065, 700], e2: [2100, 790], o1: [2130, 890], v1: [1600, 1500], v2: [1690, 1520] };
-const RD = { g1: [1640, 740], g2: [1672, 835], g3: [1740, 905], j1: [1190, 420], j2: [1170, 510], j3: [1165, 600], j4: [1160, 690] };
-Object.entries(BL).forEach(([k, p]) => PUT(k, "allies", p)); Object.entries(RD).forEach(([k, p]) => PUT(k, "british", p));
+const BL = { c1: [1905, 690], c2: [1985, 740], ny: [1935, 800], pa: [2015, 845], e1: [2065, 700], e2: [2100, 790], o1: [2140, 932], v1: [1600, 1500], v2: [1690, 1520] };
+const RD = { g1: [1640, 740], g2: [1672, 835], j1: [1190, 420], j2: [1170, 510], j3: [1165, 600], j4: [1160, 690] };
+Object.entries(BL).forEach(([k, p]) => PUT(k, "allies", p)); Object.entries(RD).forEach(([k, p]) => PUT(k, "british", p)); ["g1", "g2"].forEach((id) => SIZE0(id, 0.74));   // fewer than 500 men: two smaller boxes
+["j1", "j2", "j3", "j4"].forEach((id) => { const e = B.units[id].el; gsap.set(e, { autoAlpha: 0 }); tl.to(e, { autoAlpha: 1, duration: 0.35 }, 20.3); });   // Lee's line before the town: seen from the climb on
 // the assaults that failed
-GO("c1", 0.1, 2.6, [1815, 735]); GO("c2", 0.3, 2.8, [1885, 770]); FIRE(["g1", "g2"], ["c1"], 1.05, { n: 4 }); focus([1750, 808], 40, 2.8, 5.0);
-FIRE(["g1", "g2", "g3"], ["c1", "c2"], 4.8); FIRE(["c1", "c2"], ["g1", "g2"], 5.2); GOS({ c1: [1890, 675], c2: [1965, 725] }, 5.6, 7.0); THIN("c1", 5.5, 0.72);
+SLIP("LOWER BRIDGE", [1750, 808], 160, 118, 2.72, 17.8);   // GEO ant/burnside_bridge = [1750.2, 808.2]
+GO("c1", 0.42, 2.6, [1815, 735]); GO("c2", 0.5, 2.8, [1885, 770]); FIRE(["g1", "g2"], ["c1"], 1.05, { n: 4 }); focus([1750, 808], 40, 2.8, 5.0);
+FIRE(["g1", "g2"], ["c1", "c2"], 4.8, { n: 8 }); FIRE(["c1", "c2"], ["g1", "g2"], 5.2); GOS({ c1: [1890, 675], c2: [1965, 725] }, 5.6, 7.0); THIN("c1", 5.5, 0.72);
 TAG("g1", "A FEW HUNDRED<br>GEORGIANS", -240, 0, 5.84, 12.0, 38);
-GOS({ c2: [1870, 762], e1: [1830, 712] }, 7.5, 9.9); FIRE(["g1", "g2", "g3"], ["c2", "e1"], 10.85); FIRE(["c2", "e1"], ["g1", "g2"], 11.2); GOS({ c2: [1960, 720], e1: [1920, 650] }, 11.8, 13.0); THIN("c2", 11.5, 0.72); LEAVE("c1", 11.6, 40, -60, 1.2);
+GOS({ c2: [1870, 762], e1: [1830, 712] }, 7.5, 9.9); FIRE(["g1", "g2"], ["c2", "e1"], 10.85); FIRE(["c2", "e1"], ["g1", "g2"], 11.2); GOS({ c2: [1960, 720], e1: [1920, 650] }, 11.8, 13.0); THIN("c2", 11.5, 0.72); LEAVE("c1", 11.6, 40, -60, 1.2);
 PAPERS("right:96px;top:140px", 12.1, [["ABOUT 3 HOURS", 9.78, 56]]);
 // two regiments
-GOS({ ny: [1880, 795], pa: [1950, 835] }, 11.6, 13.3); PULSE("ny", 13.4); PULSE("pa", 13.6); TAG("ny", "51ST NEW YORK", 0, -70, 14.66, 16.2, 36); TAG("pa", "51ST PENNSYLVANIA", 90, 72, 15.32, 16.2, 36);
+GOS({ ny: [1880, 795], pa: [1950, 835] }, 11.6, 13.3); PULSE("ny", 13.4); PULSE("pa", 13.6); TAG("ny", "51ST NEW YORK", 0, -70, 14.66, 16.2, 36); TAG("pa", "51ST PENNSYLVANIA", 160, 72, 15.32, 16.2, 36);
 VIA("ny", [[1805, 826], [1750, 808], [1700, 775]], 16.0, 17.2); VIA("pa", [[1805, 826], [1762, 812]], 16.25, 17.3); FIRE(["ny"], ["g1", "g2"], 17.44, { n: 9 }); FIRE(["g2"], ["ny"], 17.75, { n: 6 });
-GOS({ g1: [1450, 640], g2: [1480, 740] }, 17.95, 19.7, "power1.in"); LEAVE("g3", 17.9, -60, 40, 1.2);
+GOS({ g1: [1450, 640], g2: [1480, 740] }, 17.95, 19.7, "power1.in");
 // the corps climbs
 BANR("burnside", "Burnside", "allies", [1800, 680], 18.78, "up", 24.4); 
-VIA("ny", [[1560, 610], [1370, 480]], 18.0, 22.4); VIA("pa", [[1700, 775], [1540, 660], [1365, 570]], 18.0, 22.7); VIA("e1", [[1870, 790], [1750, 808], [1560, 660], [1450, 520]], 17.6, 23.6); VIA("c2", [[1870, 790], [1750, 808], [1600, 720], [1445, 625]], 18.2, 24.0);
-VIA("v1", [[1520, 1300], [1400, 1000], [1355, 760]], 16.0, 23.2); VIA("v2", [[1590, 1320], [1470, 1020], [1360, 665]], 16.0, 23.0); VIA("e2", [[1870, 790], [1750, 808], [1640, 760]], 20.4, 25.6); VIA("o1", [[1870, 790], [1750, 808], [1600, 780], [1480, 750]], 18.6, 25.0);
+VIA("ny", [[1560, 610], [1370, 480]], 18.0, 22.4); VIA("pa", [[1700, 775], [1540, 660], [1365, 570]], 18.0, 22.7); VIA("e1", [[1870, 790], [1750, 808], [1560, 660], [1450, 520]], 17.6, 23.6); VIA("c2", [[1870, 790], [1750, 808], [1600, 720], [1445, 625]], 18.4, 24.2);
+VIA("v1", [[1520, 1300], [1400, 1000], [1355, 760]], 16.0, 23.2); VIA("v2", [[1590, 1320], [1470, 1020], [1360, 665]], 16.0, 23.0); VIA("e2", [[1870, 790], [1750, 808], [1650, 690]], 20.4, 25.6); VIA("o1", [[1870, 790], [1750, 808], [1600, 780], [1480, 750]], 18.6, 25.0);
 LEAVE("g1", 19.8, -120, -40, 1.6); LEAVE("g2", 20.0, -120, -10, 1.6);
 NAME("SHARPSBURG", [967, 346], 20.76, 24.6, { size: 46, dy: 44, dx: -50 });
 GOS({ j2: [1120, 500], j3: [1085, 600], j4: [1105, 705] }, 22.0, 23.4); FIRE(["j1", "j2", "j3", "j4"], ["ny", "pa", "v2", "v1"], 23.75); FIRE(["ny", "pa", "v1"], ["j1", "j2", "j4"], 24.15);
 // the wagon and the coffee
 wagon([[1750, 808], [1700, 770], [1640, 765], [1580, 770], [1525, 765]], 26.2, 5.0, END + 1, { s: 26 }); TAG("o1", "23RD OHIO", 30, 98, 28.28, 33.6, 36);
 FIRE(["v1", "v2"], ["j4", "j3"], 25.42); GOS({ o1: [1450, 748] }, 28.6, 31.0); FIRE(["j3", "j4"], ["v2", "v1"], 28.72, { n: 4 }); FIRE(["j3", "j4"], ["o1", "v1"], 33.0); FIRE(["v1", "o1"], ["j4"], 33.4, { n: 5 }); THIN("v1", 33.5, 0.75);
-PAPERS("right:96px;top:120px", END - 0.6, [["COMMISSARY SERGEANT", 26.94, 40], ["WILLIAM McKINLEY", 34.6, 58], ["LATER PRESIDENT", 37.52, 44, OX], ["OF THE UNITED STATES", 37.8, 44, OX]]);
-FIRE(["v2", "v1"], ["j3", "j4"], 36.0, { n: 4 }); GOS({ v2: [1320, 660], v1: [1312, 750], o1: [1400, 735], ny: [1330, 480], pa: [1325, 565] }, 37.0, 40.2);
+PAPERS("right:96px;top:120px", END - 0.7, [["COMMISSARY SERGEANT", 26.94, 40], ["WILLIAM McKINLEY", 34.6, 58], ["LATER PRESIDENT", 37.52, 44, OX], ["OF THE UNITED STATES", 37.8, 44, OX]]);
+FIRE(["v2", "v1"], ["j3", "j4"], 36.0, { n: 4 }); GOS({ v2: [1320, 660], v1: [1312, 750], o1: [1400, 735], ny: [1330, 480], pa: [1325, 565] }, 36.8, 39.9);
 SMOKE(1.84, 1.6); SHOOTCAM(KEYS);
 }

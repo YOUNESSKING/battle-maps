@@ -8,7 +8,7 @@ const F30 = (t) => Math.round(t * 30) / 30 + 0.001, BSC = 1.7;   // BSC = units.
 // ---- where every unit is at any time (start + moves), so that a volley can only come from a box that is there
 const TRK = {}, HELD = [];
 const BLK = (id) => B.units[id].el.querySelector(".blk");
-const PUT = (id, side, p, o = {}) => { UNIT(id, side, p, o.type || "infantry", { ech: "" }); TRK[id] = { p, side, m: [], gone: 1e9, k: [[0, 1]], b: +gsap.getProperty(BLK(id), "scaleX") || 1 }; return id; };
+const PUT = (id, side, p, o = {}) => { UNIT(id, side, p, o.type || "infantry", { ech: "" }); B.units[id].el.dataset.k = id; TRK[id] = { p, side, m: [], gone: 1e9, k: [[0, 1]], b: +gsap.getProperty(BLK(id), "scaleX") || 1 }; return id; };
 const POS = (id, t) => { let q = TRK[id].p; for (const [t0, t1, a, b] of TRK[id].m) { if (t >= t1) q = b; else { if (t > t0) { const k = (t - t0) / (t1 - t0); q = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; } break; } } return q; };
 const GO = (id, t0, t1, p, ease = "sine.inOut") => { const a = POS(id, t0); TRK[id].m.push([t0, t1, a, p]); B.move(id, t0, t1 - t0, p[0], p[1], ease); };
 const GOS = (map, t0, t1, ease, st = 0.05) => Object.entries(map).forEach(([id, p], i) => GO(id, t0 + st * i, t1 + st * i, p, ease));
@@ -31,14 +31,16 @@ const SHOOTCAM = (keys) => { let K = keys.map((k) => k.slice()); const at_ = (t)
 // ---- words on the picture: cream paper, Cinzel capitals (as the date slip), full on the spoken word, gone when told
 const PAPER = "background:linear-gradient(175deg,#f3e9d2,#e2d3b2);box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 0 26px rgba(120,90,40,.25);color:#1c140e", OX = "#8b1519";
 const LAND = (el, t, until) => { gsap.set(el, { autoAlpha: 0 }); tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.09, ease: "none", immediateRender: false }, Math.max(0, t - 0.07)); if (until != null) tl.to(el, { autoAlpha: 0, duration: 0.25 }, until); return el; };
-const ONSCR = (html, css) => { const el = document.createElement("div"); el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); return el; };
+const ONSCR = (html, css) => { const el = document.createElement("div"); el.className = "onscr"; el.style.cssText = "position:absolute;" + css; el.innerHTML = html; SCN.insertBefore(el, document.getElementById("credit")); return el; };
 // PAPERS(css, until, rows): rows = [html, t, size, colour]; the paper opens with its first row, every other row lands on its own word
 const PAPERS = (css, until, rows) => { const el = ONSCR(`<div style="padding:16px 36px 14px;${PAPER};text-align:center;font-family:Cinzel,serif;font-weight:700;letter-spacing:.06em;white-space:nowrap">${rows.map(([h, , z, c]) => `<div class="rw" style="overflow:hidden;font-size:${z || 48}px;line-height:1.24;${c ? "color:" + c : ""}">${h}</div>`).join("")}</div>`, css);
   LAND(el, rows[0][1], until); [...el.querySelectorAll(".rw")].forEach((r, i) => { if (i) { gsap.set(r, { height: 0, opacity: 0 }); tl.to(r, { height: Math.round((rows[i][2] || 48) * 1.24), opacity: 1, duration: 0.09, ease: "none" }, rows[i][1] - 0.07); } }); return el; };
-const TAG = (id, html, dx, dy, t, until, size = 38) => { const d = document.createElement("div"); d.style.cssText = `position:absolute;left:calc(50% + ${dx}px);top:calc(50% + ${dy}px);transform:translate(-50%,-50%);padding:11px 18px 8px;${PAPER};font:700 ${size}px/1.14 Cinzel,serif;letter-spacing:.05em;white-space:nowrap;text-align:center`;
+const TAG = (id, html, dx, dy, t, until, size = 38) => { const d = document.createElement("div"); d.className = "tagx"; d.style.cssText = `position:absolute;left:calc(50% + ${dx}px);top:calc(50% + ${dy}px);transform:translate(-50%,-50%);padding:11px 18px 8px;${PAPER};font:700 ${size}px/1.14 Cinzel,serif;letter-spacing:.05em;white-space:nowrap;text-align:center`;
   d.innerHTML = html; B.units[id].el.firstElementChild.appendChild(d); B.units[id].el.style.zIndex = 45; return LAND(d, t, until); };
 const NAME = (text, p, t, until, o = {}) => { const el = PLACE_LABEL(text, p, t, { size: 40, dy: -24, ...o, hold: 99 }); tl.getTweensOf(el).forEach((w) => w.kill()); return LAND(el, t, until); };
 const BANR = (key, name, side, at, t, off, until) => { const w = BANNER(key, name, side === "allies" ? "us" : "gb", at, t, { side: off, until }); tl.getTweensOf(w).filter((x) => Math.abs(x.startTime() - t) < 0.01).forEach((x) => x.kill()); gsap.set(w, { y: 0 }); LAND(w, t, until); gsap.set(w.firstElementChild, { scale: BSC, transformOrigin: "50% 100%" }); return w; };
+// SLIP: a paper slip tied by a thin stalk to a surveyed point (nothing is drawn on the map); dx, dy = the middle of the slip in screen px from the point
+const SLIP = (html, p, dx, dy, t, until, size = 32) => { const el = pinS(GG.pin(`<div style="position:relative;width:0;height:0"><svg style="position:absolute;left:0;top:0;overflow:visible" width="1" height="1"><line x1="0" y1="0" x2="${dx}" y2="${dy}" stroke="#1c140e" stroke-width="5"/><line x1="0" y1="0" x2="${dx}" y2="${dy}" stroke="#f3e9d2" stroke-width="2.4"/><circle r="8" fill="#f3e9d2" stroke="#1c140e" stroke-width="3"/></svg><div class="tagx" style="position:absolute;left:${dx}px;top:${dy}px;transform:translate(-50%,-50%);padding:10px 18px 7px;${PAPER};font:700 ${size}px/1.14 Cinzel,serif;letter-spacing:.05em;white-space:nowrap">${html}</div></div>`, p[0], p[1], {})); return LAND(el, t, until); };
 const BAR = (col) => `<div style="height:16px;margin:8px 2px 6px;background:rgba(28,20,14,.2)"><i class="bar" style="display:block;height:100%;background:${col};transform-origin:0 50%"></i></div>`;   // the strength of a unit; BARTO shortens it on the word
 const BARTO = (el, f, t, d = 0.9) => tl.to(el.querySelector(".bar"), { scaleX: f, duration: d, ease: "power1.inOut" }, t);
 const BLUE_C = "#1e3f94", RED_C = "#d4472f";   // units.json
@@ -50,15 +52,15 @@ const DAY = "17 SEPTEMBER 1862";
 // about 9 Sedgwick's division crosses the pike into the West Woods, McLaws and Walker strike it from the south: about 2,200 down in about 20 minutes. 1st Texas (Hood) 186 of 226; 12th Massachusetts (Ricketts) 224 of 334.
 LIVING({ clouds: 0.08, light: "morning", lightK: 0.5 });
 const KEYS = [[0, 1450, 850, 1.2], [5.6, 1440, 955, 1.24, "sine.inOut"], [7.7, 1440, 940, 1.26, "sine.inOut"], [9.4, 1440, 850, 1.45, "sine.inOut"], [14.0, 1440, 860, 1.5, "sine.inOut"], [18.4, 1450, 860, 1.5, "sine.inOut"], [20.6, 1640, 850, 1.5, "sine.inOut"], [38.4, 1600, 845, 1.62, "sine.inOut"],
-  [41.0, 1470, 850, 2.1, "sine.inOut"], [47.4, 1470, 848, 2.15, "sine.inOut"], [49.0, 1540, 838, 2.15, "sine.inOut"], [54.0, 1530, 850, 1.9, "sine.inOut"], [57.2, 1520, 870, 1.8, "sine.inOut"], [59.9, 1370, 1080, 1.42, "sine.inOut"], [68.6, 1340, 1110, 1.5, "sine.inOut"], [72.2, 1330, 1130, 2.0, "sine.inOut"], [END, 1325, 1130, 2.25, "sine.inOut"]]; CAM_KEYS = KEYS;
+  [41.0, 1470, 850, 2.1, "sine.inOut"], [47.4, 1470, 848, 2.15, "sine.inOut"], [49.0, 1540, 838, 2.15, "sine.inOut"], [54.0, 1530, 850, 1.9, "sine.inOut"], [57.2, 1520, 870, 1.8, "sine.inOut"], [59.9, 1370, 1080, 1.42, "sine.inOut"], [68.6, 1340, 1110, 1.5, "sine.inOut"], [72.2, 1320, 1090, 2.0, "sine.inOut"], [END, 1315, 1085, 2.25, "sine.inOut"]]; CAM_KEYS = KEYS;
 BW.dateNow(DAY);
-const BL = { b1: [1185, 610], b2: [1275, 625], b3: [1365, 615], b4: [1455, 625], b5: [1545, 615], m1: [1560, 330], m2: [1650, 340], m3: [1740, 330], s1: [2420, 930], s2: [2510, 930], s3: [2600, 930], cp: [2510, 985] };
-const RD = { r1: [1200, 905], r2: [1350, 905], r3: [1440, 915], r4: [1530, 905], r5: [1620, 930], h1: [1240, 1225], h2: [1230, 1300], w1: [1080, 1500], w2: [1170, 1520], w3: [1260, 1510] };
+const BL = { b1: [1185, 610], b2: [1275, 625], b3: [1365, 615], b4: [1455, 625], b5: [1545, 615], m1: [1560, 330], m2: [1650, 340], m3: [1740, 330], s1: [2420, 867], s2: [2420, 930], s3: [2420, 993], cp: [2480, 930] };
+const RD = { r1: [1200, 905], r2: [1350, 905], r3: [1440, 915], r4: [1530, 905], r5: [1620, 930], h1: [1240, 1225], h2: [1230, 1300], w1: [1120, 1500], w2: [1170, 1520], w3: [1260, 1510] };
 Object.entries(BL).forEach(([k, p]) => PUT(k, "allies", p)); Object.entries(RD).forEach(([k, p]) => PUT(k, "british", p)); gsap.set(BLK("cp"), { scale: TRK.cp.b * 0.72 });
 LIGHT("day", 9.5, 9, 0.4);
 // down the pike
 GOS({ b1: [1235, 750], b2: [1330, 748], b3: [1415, 745], b4: [1500, 750], b5: [1585, 762] }, 0.02, 6.7, "none", 0.03);
-BANR("hooker", "Hooker", "allies", "b1", 1.54, [-215, 215], 9.9); NAME("HAGERSTOWN PIKE", [1408, 1120], 3.84, 7.6, { size: 28, rot: 73, dx: 0, dy: -18 });
+BANR("hooker", "Hooker", "allies", "b1", 1.54, [-215, 305], 9.9); NAME("HAGERSTOWN PIKE", [1408, 1120], 3.84, 7.6, { size: 28, rot: 73, dx: 0, dy: -18 });
 { const c = pinS(GG.pin(`<svg width="84" height="66" viewBox="0 0 64 50" style="overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))"><path d="M5 22 L32 5 L59 22 Z" fill="#8d8272" stroke="#2b2116" stroke-width="2"/><rect x="9" y="22" width="46" height="25" fill="#f7f2e6" stroke="#2b2116" stroke-width="2"/><path d="M17 29h6v8h-6z M41 29h6v8h-6z M28 31h8v16h-8z" fill="#4a4033"/></svg>`, 1425, 1290, {})); LAND(c, 5.74, 8.6); }   // the small white church, no steeple
 focus([1425, 1300], 60, 5.74, 7.8);
 FIRE(["r2", "r3", "r4"], ["b2", "b3", "b4"], 7.05); FIRE(["b2", "b4"], ["r2", "r4"], 7.42);
@@ -68,14 +70,14 @@ BANR("jackson", "Jackson", "british", "r1", 11.16, [-230, 120], 18.4);
 FIRE(["r1", "r3", "r5"], ["b1", "b3", "b5"], 12.2); FIRE(["b2", "b4"], ["r2", "r4"], 12.55);
 // four hours, back and forth
 PAPERS("right:96px;top:130px", 18.5, [["ABOUT 4 HOURS", 13.72, 54]]);
-GOS({ b1: [1262, 845], b2: [1355, 850], b3: [1440, 850], b4: [1525, 850], b5: [1605, 862] }, 13.0, 14.35); GOS({ r1: [1215, 1000], r3: [1430, 1010], r4: [1515, 1005], r5: [1600, 1020] }, 13.05, 14.3); LEAVE("r2", 13.05, 5, 40, 1.0);
+GOS({ b1: [1262, 845], b2: [1355, 850], b3: [1440, 850], b4: [1525, 850], b5: [1605, 862] }, 13.0, 14.35); GOS({ r1: [1180, 1000], r3: [1430, 1010], r4: [1515, 1005], r5: [1600, 1020] }, 13.05, 14.3); LEAVE("r2", 13.05, 5, 40, 1.0);
 FIRE(["b2", "b3", "b4"], ["r3", "r4"], 14.5);
 GOS({ h1: [1360, 868], h2: [1275, 872], r3: [1445, 872], r4: [1530, 872], r5: [1612, 890] }, 14.95, 16.35); GOS({ b1: [1235, 735], b2: [1330, 730], b4: [1500, 730], b5: [1585, 745] }, 15.15, 16.45); LEAVE("b3", 15.25, 0, -45, 1.0);
 GOS({ b1: [1250, 800], b2: [1350, 805], b4: [1505, 805], b5: [1590, 805] }, 16.7, 17.6); GOS({ h1: [1375, 948], h2: [1285, 955], r3: [1460, 950], r4: [1545, 950], r5: [1620, 960] }, 16.7, 17.6);
 FIRE(["b1", "b2", "b4", "b5"], ["h2", "h1", "r4", "r5"], 17.85); FIRE(["h1", "r3", "r5"], ["b2", "b4", "b5"], 18.25);
 // Mansfield's men come up through the smoke; the lines thin
 GOS({ m1: [1440, 745], m2: [1425, 670], m3: [1700, 740] }, 18.8, 26.5, "sine.inOut", 0.2); ["b4", "h1", "r3"].forEach((id, i) => THIN(id, 19.2 + 0.4 * i, 0.74));
-FIRE(["h1", "r3", "r4"], ["b2", "b4"], 22.05); FIRE(["b2", "b5"], ["h1", "r5"], 22.45); LEAVE("r5", 23.1, 6, 40, 1.1); THIN("b5", 23.4, 0.74); THIN("b2", 24.6, 0.86);
+FIRE(["h1", "r3", "r4"], ["b2", "b4"], 22.05, { n: 8 }); FIRE(["b2", "b5"], ["h1", "r5"], 22.52, { n: 8 }); LEAVE("r5", 23.1, 6, 40, 1.1); THIN("b5", 23.4, 0.74); THIN("b2", 24.6, 0.86);
 FIRE(["m1", "b4", "m3"], ["r3", "r4"], 27.95); FIRE(["h2", "r3", "r4"], ["b2", "m1", "b4"], 28.3); LEAVE("b1", 27.0, -10, -40, 1.1); LEAVE("r4", 29.4, 0, 40, 1.1);
 TAG("b2", "WISCONSIN", -186, 0, 28.84, 38.9, 36); PULSE("b2", 28.84);
 FIRE(["b2", "m1"], ["h1", "r3"], 31.0); FIRE(["h2", "h1", "r3"], ["b2", "m1"], 31.4);
@@ -83,25 +85,25 @@ FIRE(["h2", "h1"], ["b2"], 34.95); FIRE(["m1", "b5"], ["r3"], 35.35); THIN("b2",
 FIRE(["h1", "r3"], ["m1", "b2"], 38.6);
 // the First Texas
 GO("h1", 38.9, 39.7, [1400, 985]); THIN("h1", 39.0, 1, 1); GO("h1", 40.2, 41.5, [1408, 868]); GO("m1", 39.0, 41.0, [1440, 745]); GO("h2", 39.4, 41.2, [1285, 950]); GO("r3", 39.4, 41.2, [1550, 940]); GO("b2", 39.2, 41, [1345, 750]);
-const TX = TAG("h1", `1ST TEXAS${BAR(RED_C)}<div class="x"></div>`, 0, 112, 39.64, 48.3, 40);
-{ const x = TX.querySelector(".x"); x.innerHTML = `<div class="a">226 MEN</div><div class="b" style="color:${OX};font-size:36px;padding:0 10px">186 FELL &middot; 82 %</div>`; const a = x.querySelector(".a"), b = x.querySelector(".b"); LAND(a, 41.85); gsap.set(b, { height: 0, opacity: 0, overflow: "hidden" }); tl.to(b, { height: 46, opacity: 1, duration: 0.09 }, 44.63); }
+const TX = TAG("h1", `1ST TEXAS${BAR(RED_C)}<div class="x"></div>`, 0, 124, 39.64, 48.3, 40);
+{ const x = TX.querySelector(".x"); x.innerHTML = `<div class="a">226 MEN</div><div class="b" style="color:${OX};font-size:36px;padding:0 10px">186 FELL</div>`; const a = x.querySelector(".a"), b = x.querySelector(".b"); LAND(a, 41.85); gsap.set(b, { height: 0, opacity: 0, overflow: "hidden" }); tl.to(b, { height: 46, opacity: 1, duration: 0.09 }, 44.63); }
 FIRE(["h1"], ["m1"], 43.45, { n: 7 }); FIRE(["m1", "b2"], ["h1"], 43.8, { n: 6 }); BARTO(TX, 0.177, 44.7, 1.6); THIN("h1", 44.8, 0.72, 0.85); THIN("h1", 45.6, 0.46, 0.7);
 FIRE(["m1"], ["h1"], 47.0);
 // the Twelfth Massachusetts, at the east side of the corn
 const MA = TAG("b5", `12TH MASSACHUSETTS${BAR(BLUE_C)}<div class="b" style="color:${OX}">LOST 2 OF EVERY 3</div>`, 110, -116, 48.06, 53.6, 40); { const b = MA.querySelector(".b"); gsap.set(b, { height: 0, opacity: 0, overflow: "hidden" }); tl.to(b, { height: 46, opacity: 1, duration: 0.09 }, 49.84); }
-THIN("b5", 46.8, 1, 1); GO("r3", 45.8, 47.6, [1545, 922]); FIRE(["r3"], ["b5"], 47.4, { n: 6 }); BARTO(MA, 0.33, 49.9, 1.2); THIN("b5", 50.1, 0.7, 0.8); THIN("b5", 51.0, 0.5, 0.7);
-FIRE(["b5", "m3"], ["r3"], 51.5, { n: 7 }); FIRE(["r3"], ["b5"], 51.85, { n: 7 });
-PAPERS("right:96px;top:640px", 58.0, [["ABOUT 8,000", 54.44, 74], ["FALLEN", 55.73, 54, OX]]);
-LEAVE("h1", 52.6, 0, 60, 1.2); GO("h2", 53, 55.5, [1240, 1060]); GO("r3", 53, 56, [1500, 1075]); LEAVE("b5", 53.8, 0, -50, 1.2); GO("r1", 50, 56, [1130, 1090]); GO("m1", 53, 56, [1450, 860]); GO("m3", 53, 56, [1610, 900]);
-// the West Woods
-GOS({ s1: [1690, 990], s2: [1770, 985], s3: [1850, 980], cp: [1770, 1035] }, 52.6, 58.4, "none", 0); LEAVE("r3", 58.2, 10, 60, 1.0); LEAVE("h2", 58.6, -20, 60, 1.0); LEAVE("r1", 58.8, -40, 40, 1.0);
-GOS({ s1: [1175, 1115], s2: [1265, 1115], s3: [1355, 1110], cp: [1262, 1165] }, 58.4, 62.2, "sine.out", 0); GOS({ w1: [1165, 1235], w2: [1255, 1250], w3: [1345, 1245] }, 60.0, 62.95, "power1.in", 0.05);
-NAME("WEST WOODS", [1190, 1010], 61.29, 66.0, { size: 46 });
-FIRE(["w1", "w2", "w3"], ["s1", "s2", "s3"], 63.6); FIRE(["w1", "w3"], ["s1", "s3"], 64.05); FIRE(["s2"], ["w2"], 64.0);
+THIN("b5", 46.8, 1, 1); GO("m3", 45.4, 47.2, [1718, 806]); GO("r3", 45.8, 47.25, [1545, 922]); FIRE(["r3"], ["b5"], 47.42, { n: 9 }); BARTO(MA, 0.33, 49.9, 1.2); THIN("b5", 50.1, 0.7, 0.8); THIN("b5", 51.0, 0.5, 0.7);
+FIRE(["b5", "m3"], ["r3"], 51.5, { n: 7 });
+PAPERS("right:96px;top:130px", 58.0, [["ABOUT 8,000", 54.44, 74], ["FALLEN", 55.73, 54, OX]]);
+LEAVE("h1", 52.6, 0, 60, 1.2); GO("h2", 53, 55.5, [1240, 1060]); GO("r3", 53, 56, [1500, 1075]); LEAVE("b5", 53.8, 0, -50, 1.2); GO("r1", 50, 56, [1130, 1090]); GO("m1", 53, 56, [1450, 860]); GO("m3", 53, 56, [1610, 830]);
+// the West Woods: Sedgwick's line runs north to south and faces west; McLaws and Walker come from the south onto its left end and wrap round it
+GOS({ s1: [1690, 927], s2: [1690, 990], s3: [1690, 1053], cp: [1750, 990] }, 52.6, 58.4, "none", 0); LEAVE("r3", 58.2, 10, 60, 1.0); LEAVE("h2", 58.6, -20, 60, 1.0); LEAVE("r1", 58.8, -40, 40, 1.0);
+GOS({ s1: [1240, 1005], s2: [1240, 1068], s3: [1240, 1131], cp: [1300, 1068] }, 58.4, 62.0, "sine.out", 0); GOS({ w2: [1240, 1246], w1: [1140, 1180], w3: [1345, 1194] }, 59.8, 62.8, "power1.in", 0.05);
+NAME("WEST WOODS", [1160, 905], 61.29, 66.0, { size: 46 });
+FIRE(["w2", "w1", "w3"], ["s3"], 63.2, { n: 8 }); FIRE(["s3"], ["w2"], 64.01, { n: 6 });
 PAPERS("right:96px;top:300px", 69.0, [["ABOUT 20 MINUTES", 64.53, 52], ["ABOUT 2,200 DOWN", 66.08, 52, OX]]);
 ["s1", "s2", "s3"].forEach((id, i) => { THIN(id, 65.2 + 0.3 * i, 0.74, 0.8); THIN(id, 66.5 + 0.25 * i, 0.55, 0.7); });
-FIRE(["w1", "w2", "w3"], ["s1", "s2", "s3"], 68.0); LEAVE("s1", 68.6, 0, -90, 1.6); LEAVE("s3", 68.8, 20, -90, 1.6); LEAVE("s2", 69.0, 0, -100, 1.6);
+FIRE(["w2", "w1", "w3"], ["s3"], 67.4, { n: 8 }); LEAVE("s1", 68.6, 0, -100, 1.6); LEAVE("s2", 68.8, 0, -100, 1.6); LEAVE("s3", 69.0, 0, -100, 1.6);
 // the young captain
-tl.to(BLK("cp"), { scale: TRK.cp.b * 1.1, duration: 0.2, yoyo: true, repeat: 1 }, 70.01); tl.to(BLK("cp"), { scale: TRK.cp.b * 1.0, duration: 0.2, yoyo: true, repeat: 1 }, 74.33); focus([1262, 1165], 40, 74.2, END); focus([1262, 1165], 40, 70.01, 73.5); GOS({ w1: [1140, 1262], w2: [1255, 1292], w3: [1375, 1272] }, 69.4, 72.2);
+tl.to(BLK("cp"), { scale: TRK.cp.b * 1.1, duration: 0.2, yoyo: true, repeat: 1 }, 70.01); tl.to(BLK("cp"), { scale: TRK.cp.b * 1.0, duration: 0.2, yoyo: true, repeat: 1 }, 74.33); focus([1300, 1068], 40, 74.2, END); focus([1300, 1068], 40, 70.01, 73.5); GOS({ w1: [1165, 1130], w2: [1245, 1185], w3: [1362, 1176] }, 69.4, 72.2);
 SMOKE(1.84, 1.6); SHOOTCAM(KEYS);
 }
