@@ -199,7 +199,7 @@ story += [H("Owner note: before upload"), P(esc(LISTEN_WHY), "warn"), *bullets([
           Spacer(1, 2 * mm), P("Recommended main title: B (highest score, and it matches the thumbnail words). The owner picks."), PageBreak()]
 story += [H("2. Thumbnails"), img("thumb_A_ferguson_restored.jpg", 108), P(esc(TA_CAP), "cell"), Spacer(1, 4 * mm), img("thumb_A_ferguson.jpg", 108), P(esc(TB_CAP), "cell"), Spacer(1, 4 * mm),
           table(E_(THUMBS), [100, 45]), Spacer(1, 2 * mm), P(esc(THUMB_NOTE)), P("3. Test &amp; Compare plan", "h2"), *bullets([esc(x) for x in TEST]), PageBreak(),
-          H("Thumbnail sheet and feed-size check"), img("thumbs_sheet.jpg", 172), PageBreak()]
+          H("Thumbnail sheet and feed-size check"), img("thumbs_sheet_ferguson.jpg", 172), PageBreak()]
 story += [H("4. Description (copy and paste)"), P("NO links (channel rule). Paste it as it is.", "warn"),
           Preformatted(desc, S["mono"], maxLineLength=104), PageBreak(),
           P("5. Tags", "h2"), P(esc(tags)), P("6. Chapters", "h2"), table([["Starts", "Chapter"]] + [c.split(" ", 1) for c in chapters], [20, 150]), PageBreak()]
