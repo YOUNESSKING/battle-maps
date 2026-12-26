@@ -3,7 +3,7 @@ Everything is drawn at 2x (2560x1440 master) and reduced to 1280x720. Coordinate
 Portrait = a book plate of a real painting (assets/media/archive/SOURCES.md, "Thumbnail portraits"): Isaac Shelby by Matthew Harris Jouett (Henderson
 1917) or John Sevier by Charles Willson Peale (Turner 1910). The black-and-white halftone is descreened, cut out with hand-set outlines and toned to a
 warm sepia (round 2: no colour); no feature is redrawn, nothing AI-made.
-usage (from kingsmountain/): python3 tools/make_thumb_km.py [A|B|sheet ...]   -> youtube/thumb_A_MAIN.jpg, thumb_B.jpg (+ _2560), thumbs_sheet.jpg"""
+usage (from kingsmountain/): python3 tools/make_thumb_km.py [A|B|sheet|A_ferguson|B_ferguson|A_ferguson_framed|sheet_ferguson ...]   -> youtube/thumb_A_MAIN.jpg, thumb_B.jpg (+ _2560), thumbs_sheet.jpg"""
 import math, sys, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 K = 2; W, H = 1280 * K, 720 * K; AN = "tools/Anton-Regular.ttf"; CIN = "tools/cinzel-600.ttf"; ARC = "assets/media/archive/"
@@ -92,6 +92,24 @@ def shelby():
     body = [(262, 690), (240, 640), (222, 590), (206, 520), (194, 440), (190, 370), (200, 310), (206, 240), (232, 170), (290, 112), (360, 76), (440, 68), (510, 88), (566, 136), (606, 208), (626, 300), (646, 330), (642, 400), (624, 450), (632, 505), (644, 570), (668, 738), (716, 780), (764, 812), (850, 846), (960, 900), (1040, 970), (1100, 1254), (-160, 1254), (0, 1022), (70, 945), (140, 866), (206, 772), (208, 736)]
     a = region(sh, sc([body]), 1); a = cv2.GaussianBlur(cv2.erode(a, np.ones((9, 9), np.uint8)), (0, 0), 2); cloth = np.clip(1 - np.maximum(m["face"], m["linen"]), 0, 1); l = l * (1 - cloth) + dust * cloth
     return sepia(l, a, sh), dict(cx=400 * s + PX, top=150 * s, chin=690 * s)
+def ferguson_src():
+    """the anonymous miniature (250 x 290 px web copy), enlarged 8x by plain resampling: JPEG blocks calmed, mild sharpening, tone only; the painting's own colours, nothing redrawn"""
+    g = cv2.imread(ARC + "ferguson_miniature_250.jpg"); g = cv2.fastNlMeansDenoisingColored(g, None, 2, 4, 3, 9); u = cv2.resize(g, None, fx=8, fy=8, interpolation=cv2.INTER_CUBIC)
+    u = cv2.GaussianBlur(cv2.bilateralFilter(u, 0, 14, 7), (0, 0), 2)[..., ::-1].astype(np.float32) / 255; return np.clip(u + .32 * (u - cv2.GaussianBlur(u, (0, 0), 9)) + .15 * (u - cv2.GaussianBlur(u, (0, 0), 30)), 0, 1)
+def ferguson():
+    u = ferguson_src(); s = 2; sh = u.shape[:2]
+    body = [(365, 640), (352, 600), (356, 540), (330, 490), (321, 430), (330, 372), (360, 325), (412, 298), (470, 289), (528, 301), (576, 331), (606, 368), (619, 420), (627, 470), (633, 500), (623, 522), (617, 572), (607, 630), (592, 680), (604, 704), (640, 738), (690, 788), (728, 832), (735, 872), (752, 910), (766, 945), (736, 1000), (640, 1062), (480, 1078), (332, 1056), (240, 982), (198, 930), (202, 880), (231, 812), (276, 760), (334, 718), (366, 692), (374, 664)]
+    a = region(sh, [[(x * s, y * s) for x, y in body]], 2.6); core = region(sh, [[(x * s, y * s) for x, y in body]], 1); core = cv2.GaussianBlur(cv2.erode(core, np.ones((41, 41), np.uint8)), (0, 0), 8)
+    lum = u @ np.array([.3, .59, .11], np.float32); blue = np.clip((u[..., 2] - u[..., 0]) * 5, 0, 1) * (1 - core); u = u * (1 - blue[..., None]) + (lum[..., None] * np.array([1.03, .98, .92], np.float32)) * blue[..., None]      # the blue background's spill on the cut edge goes neutral
+    v = np.clip(.5 + (u - .5) * 1.04 - .05, 0, 1) ** 1.12; l = v @ np.array([.3, .59, .11], np.float32); c = cv2.GaussianBlur(v - l[..., None], (0, 0), 5); w = (smooth(.05, -.02, c[..., 0]) * smooth(.12, .30, l))[..., None]
+    c = c * (1 - w) + (l[..., None] * np.array([.085, -.02, -.12], np.float32)) * w; v = l[..., None] + c * 1.35; v = v * np.array([1.0, .945, .88], np.float32)      # the web copy's green-blue cast in the flesh and linen goes to a warm neutral; the coat keeps its own red
+    return np.dstack([np.clip(v, 0, 1), a]), dict(cx=500 * s, top=378 * s, chin=675 * s)
+def ferguson_object():
+    """the miniature as the object it is: gold frame and hanging loop, the white backdrop cut away"""
+    u = ferguson_src(); m = np.zeros((u.shape[0] + 2, u.shape[1] + 2), np.uint8); q = cv2.GaussianBlur((u * 255).astype(np.uint8), (0, 0), 3).copy(); q[:14] = 255; q[-14:] = 255; q[:, :14] = 255; q[:, -14:] = 255
+    cv2.floodFill(q, m, (5, 5), 0, (26,) * 3, (26,) * 3, cv2.FLOODFILL_MASK_ONLY | cv2.FLOODFILL_FIXED_RANGE | 8); a = (1 - m[1:-1, 1:-1]).astype(np.uint8); n, lb, st, _ = cv2.connectedComponentsWithStats(a); a = (lb == 1 + st[1:, 4].argmax()).astype(np.float32)
+    a = cv2.GaussianBlur(cv2.erode(a, np.ones((15, 15), np.uint8)), (0, 0), 2.5); v = np.clip(.5 + (u - .5) * 1.10 - .05, 0, 1) ** 1.12; l = v @ np.array([.3, .59, .11], np.float32); v = l[..., None] + (v - l[..., None]) * 1.22
+    return np.dstack([np.clip(v * np.array([1.0, .96, .89], np.float32), 0, 1), a]), dict(cx=485 * 2, top=378 * 2, chin=675 * 2)
 def sepia(l, a, sh):
     """warm high-contrast sepia, the Geronimo / Little Bighorn treatment: tone only"""
     lo = cv2.GaussianBlur(l, (0, 0), 45); v = np.clip(.50 + (l - .5) * 1.10 + (lo - .55) * .30, 0, 1)                    # the painting's broad light and shade is lifted, not its texture
@@ -154,9 +172,9 @@ def make_A():
     g = blank((236, 44, 36, 0)); ImageDraw.Draw(g).ellipse([(CX - CR * .9) * K, (CY - CR * .9) * K, (CX + CR * .5) * K, (CY + CR * .2) * K], fill=(236, 44, 36, 150)); g.putalpha(ImageChops.multiply(blur(g, 50).split()[3], img(((xx - CX) ** 2 + (yy - CY) ** 2 < (CR - 2) ** 2).astype(np.float32)))); im = over(im, g)
     o, f = place(PORT[A_WHO](), *A_FACE); al = o[..., 3]
     if A_CLIP: ins = smooth(1.5, -1.5, np.sqrt((xx - CX) ** 2 + (yy - CY) ** 2) - (CR - 1)); al = al * np.where(yy < CY - 20, 1, np.maximum(ins, smooth(CY + 20, CY - 20, yy)))
-    o[..., :3] *= (1 - .80 * smooth(520, 715, yy))[..., None]; im = portrait(im, np.dstack([o[..., :3], al]), 8)
-    x, WD = 22, 796; im, r1, y1 = strip(im, x, CAP_Y, L1, size_for("THEY WON IN ONE HOUR", WD - 30)); im, r2, y2 = strip(im, x, y1 + 6, L2, size_for("THEN HANGED 9 PRISONERS", WD - 30)); im, r3, y3 = strip(im, x, y2 + 6, [(T3, (250, 246, 236))], 29, pad=(12, 6), bg=(10, 8, 8), track=1.2)
-    print("A caption right", r1, r2, r3, "bottom", y3, "marker", b); finish(im, "thumb_A_MAIN", 1)
+    o[..., :3] *= (1 - A_BURN * smooth(520, 715, yy))[..., None]; im = portrait(im, np.dstack([o[..., :3], al]), 8)
+    x, WD = 22, 796; im, r1, y1 = strip(im, x, CAP_Y, L1, size_for(L1[0][0], WD - 30)); im, r2, y2 = strip(im, x, y1 + 6, L2, size_for("THEN HANGED 9 PRISONERS", WD - 30)); im, r3, y3 = strip(im, x, y2 + 6, [(T3, (250, 246, 236))], 29, pad=(12, 6), bg=(10, 8, 8), track=1.2)
+    print("A caption right", r1, r2, r3, "bottom", y3, "marker", b); finish(im, A_OUT, 1)
 def portrait(im, o, dx):
     lay = img(o); A_ = lay.split()[3]; sh = blank(); sh.paste(blank((12, 0, 0, 215)), (dx * K, 9 * K), A_); im = over(over(im, blur(sh, 11)), lay)
     e = ImageChops.subtract(A_, A_.filter(ImageFilter.GaussianBlur(6 * K))); side = img(smooth(640, 420, yy)); rim = blank((255, 190, 120, 0)); rim.putalpha(ImageChops.multiply(e, side).point(lambda v: int(min(255, v * .75)))); return over(im, rim)
@@ -198,10 +216,10 @@ def make_B():
         for p, c in parts: d.text((x, y * K - bb[1]), p, font=f, fill=c + (255,), stroke_width=4 * K, stroke_fill=(10, 8, 16, 255)); x += f.getlength(p)
         return im, y + (bb[3] - bb[1]) / K
     WH = (250, 243, 226); RD = (255, 48, 34); X1 = 1250; w_ = B_W
-    im, y = line(im, 26, [("THEY WON IN ONE HOUR", WH)], w_, X1); im, y = line(im, y + 18, [("THEN ", WH), ("HANGED", RD)], w_, X1); im, y = line(im, y + 18, [("9 PRISONERS", WH)], w_, X1)
+    im, y = line(im, B_Y, [(L1[0][0], WH)], w_, X1); im, y = line(im, y + 18, [("THEN ", WH), ("HANGED", RD)], w_, X1); im, y = line(im, y + 18, [("9 PRISONERS", WH)], w_, X1)
     im, r3, y3 = strip(im, X1 - w_, y + 16, [(T3, (250, 246, 236))], 28, pad=(10, 6), bg=(8, 8, 12), track=1.0); print("B text bottom", y, y3, r3)
     (ax, ay), R, (bx, by), (sw, sh_) = B_LOW; im = gold_arc(im, [(ax + R * .9, ay - 6), (ax + R * 1.5, ay - 38), (bx - sw / 2 - 90, by - 38), (bx - sw / 2 - 12, by - 4)], 18, 32)
-    im = seal(im, (ax, ay), R); t = "KINGS MOUNTAIN"; f = 40; wd = ImageFont.truetype(AN, 1000).getlength(t) * f / 1000 + 24; im, *_ = strip(im, ax - wd / 2, ay + R * .74, [(t, INK)], f, pad=(12, 7)); im = tally_slip(im, (bx, by), sw, sh_, -2.5); finish(im, "thumb_B", 2)
+    im = seal(im, (ax, ay), R); t = "KINGS MOUNTAIN"; f = 40; wd = ImageFont.truetype(AN, 1000).getlength(t) * f / 1000 + 24; im, *_ = strip(im, ax - wd / 2, ay + R * .74, [(t, INK)], f, pad=(12, 7)); im = tally_slip(im, (bx, by), sw, sh_, -2.5); finish(im, B_OUT, 2)
 # ================= sheet =================
 def sheet():
     A, B = [Image.open(f"youtube/{n}.jpg") for n in ("thumb_A_MAIN", "thumb_B")]
@@ -217,13 +235,30 @@ def sheet():
     for i, im in enumerate((A, B)): s.paste(im.resize((168, 94), Image.LANCZOS).resize((336, 188), Image.NEAREST), (30 + i * 352, 1664))
     s.save("youtube/thumbs_sheet.jpg", quality=90); print("sheet")
 # ================= settings =================
-PORT = dict(sevier=sevier, shelby=shelby)
+PORT = dict(sevier=sevier, shelby=shelby, ferguson=ferguson, ferguson_object=ferguson_object)
 A_WHO, A_FACE, A_DISC, A_CLIP = "shelby", (345, 1035, 92), (1030, 415, 302), True; CAP_Y = 464
 A_BOX = [((50, -26), VERM), ((-50, 28), VERM), ((-8, -84), NAVY), ((82, -84), NAVY), ((138, -18), NAVY), ((112, 48), NAVY), ((26, 78), NAVY), ((-64, 84), NAVY), ((-136, 26), NAVY)]
 # CHECK, both thumbnails: nothing in the duration-badge corner (YouTube draws the video length at about x > 1127, y > 634 on 1280x720): no text, card or face there
 B_FLIP = True      # the painting is mirrored in B so that he faces the caption (plain civilian coat, no insignia)
 B_WHO, B_FACE, B_W, B_LOW = "shelby", (415, 262, 118), 640, ((664, 520), 84, (1030, 522), (270, 178))
+A_OUT, B_OUT, A_BURN, B_Y = "thumb_A_MAIN", "thumb_B", .80, 26
+FERG = dict(L1=[("THEY KILLED HIM IN ONE HOUR", INK)], B_FLIP=False)      # Ferguson fell near the end of the 65-minute battle; "they" hanged the nine a week later
+PRESET = {"A_ferguson": (make_A, dict(FERG, A_WHO="ferguson", A_FACE=(290, 1020, 112), CAP_Y=474, A_OUT="thumb_A_ferguson", A_BURN=.55)),
+          "A_ferguson_framed": (make_A, dict(FERG, A_WHO="ferguson_object", A_FACE=(194, 1040, 232), CAP_Y=474, A_CLIP=False, A_BURN=0, A_OUT="thumb_A_ferguson_framed")),
+          "B_ferguson": (make_B, dict(FERG, B_WHO="ferguson", B_FACE=(340, 250, 125), B_OUT="thumb_B_ferguson"))}
+def sheet_ferguson():
+    F = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", s); N = [("A Shelby (current MAIN)", "thumb_A_MAIN"), ("B Shelby (current)", "thumb_B"), ("A Ferguson", "thumb_A_ferguson"), ("B Ferguson", "thumb_B_ferguson"), ("A Ferguson, framed miniature", "thumb_A_ferguson_framed")]
+    I = [(n, Image.open(f"youtube/{f}.jpg")) for n, f in N]; s = Image.new("RGB", (2620, 2700), (15, 15, 15)); d = ImageDraw.Draw(s)
+    for i, (n, im) in enumerate(I): x, y = 20 + i % 2 * 1300, 50 + i // 2 * 780; d.text((x, y - 36), n, font=F(24), fill="white"); s.paste(im, (x, y))
+    for y, w, h in [(1640, 320, 180), (2070, 168, 94)]:
+        d.text((1320, y - 30), f"feed size {w} x {h}, same order", font=F(20), fill=(200, 200, 200))
+        for i, (_, im) in enumerate(I): s.paste(im.resize((w, h), Image.LANCZOS), (1320 + (i % 3 if w > 200 else i) * (w + 12), y + (i // 3 * (h + 10) if w > 200 else 0)))
+    d.text((1320, 2200), "168 x 94 enlarged 2x (the same pixels)", font=F(20), fill=(200, 200, 200))
+    for i, (_, im) in enumerate(I): s.paste(im.resize((168, 94), Image.LANCZOS).resize((336, 188), Image.NEAREST), (1320 + i % 3 * 350, 2232 + i // 3 * 200))
+    s.save("youtube/thumbs_sheet_ferguson.jpg", quality=90); print("sheet_ferguson")
 if __name__ == "__main__":
+    BASE = dict(globals())
     for a in sys.argv[1:] or ["A", "B", "sheet"]:
         if "=" in a: k, v = a.split("=", 1); globals()[k] = eval(v)
-        else: dict(A=make_A, B=make_B, sheet=sheet)[a]()
+        elif a in PRESET: fn, kv = PRESET[a]; globals().update(kv); fn(); globals().update({k: BASE[k] for k in kv})
+        else: dict(A=make_A, B=make_B, sheet=sheet, sheet_ferguson=sheet_ferguson)[a]()

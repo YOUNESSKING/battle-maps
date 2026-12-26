@@ -184,3 +184,9 @@ The 2-minute test's own log (the look decisions 21-25 the film starts from): `ki
 34. **RunPod (owner's request in this session, 24 Dec):** the three remaining 3D kit shots were finished on one rented pod (RTX 4000 Ada, 16 vCPU, $0.28/h, 37 min, $0.18; 5-7 s/frame against ~95 s here; frames match ours within 0.02 levels mean). Pod terminated, list verified empty, kit files left nowhere. Recipe (our scripts only): `research/runpod/` (Blender section).
 
 35. **Master shipped without the "7 OCTOBER" card fix:** in the opening 3D desk shot the words 7 OCTOBER on the kit's card are half covered by the raised 1780 (critic A SHOULD, not a MUST). Fixing it means changing the card art (`tools/first_light/kingsmountain/tools/km_atlas_art.py`), re-rendering the shot's 195 frames and rebuilding the opening and the master; a second slip would show the date twice, which the lock forbids. Both critics said YES and the date is spoken, so it ships as is; the change is noted for the next film.
+
+## Ferguson thumbnail option (2026-12-26, owner asked for the British officer instead of Shelby)
+New files beside the Shelby ones, nothing overwritten: `youtube/thumb_A_ferguson.jpg`, `thumb_A_ferguson_framed.jpg`, `thumb_B_ferguson.jpg` (+ 2560x1440),
+sheet `youtube/thumbs_sheet_ferguson.jpg`. Words: THEY KILLED HIM IN ONE HOUR / THEN HANGED 9 PRISONERS / WHAT HISTORY LEFT OUT · KINGS MOUNTAIN 1780.
+True as worded: Ferguson was killed near the end of the battle of about 65 minutes (official report: "a little before" the surrender); the victors hanged
+nine prisoners on 14 October. He was shot, not hanged. Not scored by critics. Build: `tools/make_thumb_km.py A_ferguson B_ferguson A_ferguson_framed sheet_ferguson`.
