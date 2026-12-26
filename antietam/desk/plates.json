@@ -100,6 +100,18 @@
    "res": "3840x2160",
    "print": "nokey",
    "args": "--aim 0.38,0.54 --cover 0.54 --tilt 37 --azimuth -7 --lens 60"
+  },
+  "home/top_b": {
+   "cls": "top",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.4535,0.522 --cover 0.3 --tilt 10 --azimuth 0 --lens 60"
+  },
+  "home/low_c": {
+   "cls": "low",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.42,0.62 --cover 0.54 --tilt 37 --azimuth 7 --lens 60"
   }
  }
 }

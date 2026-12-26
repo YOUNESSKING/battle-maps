@@ -34,3 +34,5 @@ __pycache__/
 /scenes_v5/
 /sound/es/
 gofile*.json
+/assets/media/sfx/candidates/
+!/audio/pauses.json

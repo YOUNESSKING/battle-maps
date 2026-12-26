@@ -1,6 +1,7 @@
 {
  "_": "THE EDIT of the film (format: tools/README_km.md). Times are film seconds, or a paragraph id with an offset ('q-1', 'h-5.end +0.1'). A piece runs from its 'from' to the next piece's 'from'.",
- "tail": 16, "tail_live": 1,
+ "tail": 16,
+ "tail_live": 1,
  "tail_zoom": 0.04,
  "end_fade": 1.5,
  "key_rows": [
@@ -96,6 +97,32 @@
    "dissolve": 12
   },
   {
+   "id": "dive2",
+   "kind": "dive",
+   "from": "h-2 -1.6",
+   "src": [
+    {
+     "path": "build/dive_clean.mp4"
+    }
+   ],
+   "src_in": 5.6667,
+   "speed": 1,
+   "dissolve": 15,
+   "_": "the real fall into the map, as the first film's dive2: page frames 170 to 218; the cut to s2a lies under full cloud"
+  },
+  {
+   "id": "s2a",
+   "kind": "stylew",
+   "paras": [
+    "h-2",
+    "h-2"
+   ],
+   "src": [
+    "renders_v5/s2a.mp4"
+   ],
+   "dissolve": 0
+  },
+  {
    "id": "s2",
    "kind": "stylew",
    "paras": [
@@ -105,7 +132,8 @@
    "src": [
     "renders_v5/s2.mp4"
    ],
-   "dissolve": 0
+   "dissolve": 0,
+   "from": "h-3"
   },
   {
    "id": "s3",
@@ -391,7 +419,7 @@
    "id": "dive2",
    "dir": "down",
    "cut": "h-2",
-   "gather": 1
+   "slow": 1.7
   },
   {
    "id": "rise2",
@@ -439,6 +467,12 @@
    "to": 2.95,
    "sync": "loudest",
    "what": "the camera swings to the next map"
+  },
+  {
+   "t": "h-2 -2.6",
+   "sound": "Organic, Wind, Strong Medium",
+   "db": -19,
+   "what": "the fall into the map"
   },
   {
    "t": "w-4",
