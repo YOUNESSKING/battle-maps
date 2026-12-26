@@ -1,0 +1,179 @@
+{
+ "lock": "V9 (STYLE_LOCK 2i)",
+ "film": "build/Antietam_master_A_1080p.mp4",
+ "fps": 30,
+ "root": "..",
+ "title_landings": [
+  1.9,
+  3.4,
+  4.55
+ ],
+ "joins": [
+  {
+   "name": "globe to map",
+   "from": 4.8,
+   "to": 6.5,
+   "type": "dive",
+   "block": "opening_v9.dive1"
+  },
+  {
+   "name": "our sheet view to the kit desk shot",
+   "from": 20.0333,
+   "to": 20.5333,
+   "type": "move",
+   "block": "opening_v9.move"
+  },
+  {
+   "name": "desk to battle",
+   "from": 26.7,
+   "to": 29.0,
+   "type": "dive",
+   "block": "opening_v9.dive2"
+  }
+ ],
+ "opening_cues": [
+  {
+   "id": "title-1862",
+   "t": 1.9,
+   "frame": 57,
+   "words": "eighteen sixty-two",
+   "word_start": 1.9,
+   "word_end": 2.85
+  },
+  {
+   "id": "title-maryland",
+   "t": 3.4,
+   "frame": 102,
+   "words": "Maryland",
+   "word_start": 3.4,
+   "word_end": 4.15
+  },
+  {
+   "id": "title-the-united-states",
+   "t": 4.55,
+   "frame": 136,
+   "words": "the United States",
+   "word_start": 4.55,
+   "word_end": 5.4
+  },
+  {
+   "id": "pin-antietam",
+   "t": 25.52,
+   "frame": 765,
+   "words": "Antietam",
+   "word_start": 25.52,
+   "word_end": 26.18
+  }
+ ],
+ "word_times": "audio/word_times.json",
+ "labels": [],
+ "cards": [],
+ "cuts": [],
+ "flags": {
+  "year": null,
+  "drawn": []
+ },
+ "sfx": {
+  "stem": "build/v9/fx_stem.wav",
+  "voice_stem": "build/v9/voice_stem.wav",
+  "cues": [
+   {
+    "kind": "bed",
+    "t": 0.0,
+    "file": "ES_Ambience, Scifi, Space, Dark, Airy Tone, Drone - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -27,
+    "to": 6.5
+   },
+   {
+    "kind": "hit",
+    "t": 1.9,
+    "file": "ES_Designed, Boom, Cinematic Hit, Low Boom - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -12,
+    "tail": 1.6
+   },
+   {
+    "kind": "hit",
+    "t": 3.4,
+    "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -17,
+    "tail": 0.9
+   },
+   {
+    "kind": "hit",
+    "t": 4.55,
+    "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -17,
+    "tail": 0.9
+   },
+   {
+    "kind": "rise",
+    "t": 5.72,
+    "file": "ES_Designed, Riser, Transition, Whoosh, Fast, Short 02 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -16
+   },
+   {
+    "kind": "wind",
+    "t": 5.75,
+    "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -13
+   },
+   {
+    "kind": "landing",
+    "t": 6.25,
+    "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -15
+   },
+   {
+    "kind": "whoosh",
+    "t": 20.27,
+    "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -19,
+    "tail": 0.5
+   },
+   {
+    "kind": "wind",
+    "t": 28.0,
+    "file": "ES_Swooshes, Whoosh, Wind, Crisp, Cinematic 03 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -13
+   },
+   {
+    "kind": "landing",
+    "t": 29.0,
+    "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -13
+   },
+   {
+    "kind": "landing",
+    "t": 29.0,
+    "file": "ES_Rocks, Impact, Heavy, Drop On Ground, Grit - Epidemic Sound.wav",
+    "source": "Epidemic Sound",
+    "db": -12,
+    "tail": 0.35
+   }
+  ]
+ },
+ "desk_shot": {
+  "from": 20.53,
+  "to": 26.7,
+  "uv_dump": "/home/user/kits/first-light/work_antietam/v9/v9_atlas_uv.json",
+  "print_canvas": [
+   4740,
+   3555
+  ],
+  "print_offset": [
+   175,
+   108
+  ],
+  "printed_names": []
+ }
+}

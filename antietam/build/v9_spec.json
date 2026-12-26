@@ -312,8 +312,17 @@
   ]
  },
  "flags": {
-  "year": null,
-  "drawn": []
+  "year": 1862,
+  "drawn": [
+   {
+    "file": "assets/media/us34_flag.png",
+    "side": "us"
+   },
+   {
+    "file": "assets/media/csa1_13_flag.png",
+    "side": "cs"
+   }
+  ]
  },
  "desk_shot": {
   "from": 20.53,
