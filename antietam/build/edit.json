@@ -430,6 +430,144 @@
    "lift": 0.333
   }
  ],
- "fx": [],
- "beds": []
+ "fx": [
+  {
+   "t": "h-1",
+   "sound": "Organic, Wind, Strong Medium",
+   "db": -23,
+   "from": 2.05,
+   "to": 2.95,
+   "sync": "loudest",
+   "what": "the camera swings to the next map"
+  },
+  {
+   "t": "w-4",
+   "sound": "Organic, Wind, Strong Medium",
+   "db": -23,
+   "from": 2.05,
+   "to": 2.95,
+   "sync": "loudest",
+   "what": "the camera swings to the next map"
+  },
+  {
+   "t": "p-2",
+   "sound": "Organic, Wind, Strong Medium",
+   "db": -23,
+   "from": 2.05,
+   "to": 2.95,
+   "sync": "loudest",
+   "what": "the camera swings to the next map"
+  },
+  {
+   "t": "e-5",
+   "sound": "Organic, Wind, Strong Medium",
+   "db": -23,
+   "from": 2.05,
+   "to": 2.95,
+   "sync": "loudest",
+   "what": "the camera swings to the next map"
+  },
+  {
+   "t": "e-6",
+   "sound": "Organic, Wind, Strong Medium",
+   "db": -23,
+   "from": 2.05,
+   "to": 2.95,
+   "sync": "loudest",
+   "what": "the camera swings to the next map"
+  },
+  {
+   "t": "c-3",
+   "sound": "Organic, Wind, Strong Medium",
+   "db": -23,
+   "from": 2.05,
+   "to": 2.95,
+   "sync": "loudest",
+   "what": "the camera swings to the next map"
+  },
+  {
+   "t": "c-4",
+   "sound": "Organic, Wind, Strong Medium",
+   "db": -23,
+   "from": 2.05,
+   "to": 2.95,
+   "sync": "loudest",
+   "what": "the camera swings to the next map"
+  }
+ ],
+ "beds": [
+  {
+   "track": "Down to Seconds",
+   "from": 0,
+   "to": "h-1 -2.0",
+   "in": 26,
+   "fade_in": 1.5
+  },
+  {
+   "track": "There Is Still Time",
+   "from": "h-1 -2.0",
+   "to": "h-6 -2.0",
+   "in": 0
+  },
+  {
+   "track": "Seasick",
+   "from": "h-6 -2.0",
+   "to": "n-1 -2.0",
+   "in": 0
+  },
+  {
+   "track": "Incertitude",
+   "from": "n-1 -2.0",
+   "to": "w-1 -2.0",
+   "in": 8.0
+  },
+  {
+   "track": "Eaux",
+   "from": "w-1 -2.0",
+   "to": "b-1 -2.0",
+   "in": 0
+  },
+  {
+   "track": "Incertitude",
+   "from": "b-1 -2.0",
+   "to": "p-1 -2.0",
+   "in": 112.0
+  },
+  {
+   "track": "Whispering Horizon",
+   "from": "p-1 -2.0",
+   "to": "t-1 -2.0",
+   "in": 28.0
+  },
+  {
+   "track": "There Is Still Time",
+   "from": "t-1 -2.0",
+   "to": "e-1 -2.0",
+   "in": 60.0
+  },
+  {
+   "track": "Eaux",
+   "from": "e-1 -2.0",
+   "to": "c-1 -2.0",
+   "in": 10.0
+  },
+  {
+   "track": "Incertitude",
+   "from": "c-1 -2.0",
+   "to": "m-1 -2.0",
+   "in": 130.0
+  },
+  {
+   "track": "Whispering Horizon",
+   "from": "m-1 -2.0",
+   "to": "m-5",
+   "in": 100.0
+  },
+  {
+   "track": "Boxes of Memories",
+   "from": "m-5",
+   "to": "end",
+   "in": 1.0
+  }
+ ]
 }
