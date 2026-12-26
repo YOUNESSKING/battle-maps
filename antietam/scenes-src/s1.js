@@ -71,19 +71,19 @@ Object.entries(BL).forEach(([k, p]) => PUT(k, "allies", p)); Object.entries(RD).
 const N_ = ["a1", "a2", "a3", "a4"], J_ = ["j1", "j2", "j3", "j4"], D_ = ["d1", "d2", "d3"], U_ = ["u1", "u2", "u3"], B_ = ["n1", "n2", "n3"], T_ = ["l3", "t1", "t2"];
 // the whole day in one breath: the north, the middle, the south
 BY(N_, 0, 40, 0.05, 1.5); VOL(N_, J_, 1.65); VOL(J_, N_, 2.2);
-BANR("mcclellan", "McClellan", "allies", "u4", tMc, [120, 60]); BANR("lee", "Lee", "british", "l1", tLe, [-150, 60]);
+BANR("mcclellan", "McClellan", "allies", "u4", tMc, [330, 60]); BANR("lee", "Lee", "british", "l1", tLe, [-240, 110]);
 GO("u1", 1.6, tLe, [1420, 520]); GO("u2", 1.7, tLe + 0.1, [1478, 560]); GO("u3", 1.8, tLe + 0.2, [1545, 590]); VOL(U_, D_, tLe + 0.45); VOL(D_, U_, tLe + 1.0); BY(B_, -46, 0, tMc, tLe + 0.7);
 BY(N_, 0, 26, tLe + 0.2, tLe + 1.4); BY(J_, 0, 18, tLe + 0.2, tLe + 1.4); VOL(N_, J_, tDk - 0.35); VOL(B_, T_, tDk + 0.1); VOL([...J_, ...T_], [...N_, ...B_], tDk + 0.6);
 LIGHT("dusk", tDk - 0.3, 3.0, 0.36);
 // by nightfall: whole boxes are gone from both lines (never a smaller box)
-const NUM = PAPERS("right:96px;top:250px", t3 - 0.4, [["ABOUT <span class='n'>0</span>", t23, 78], ["FALLEN", tFa, 58, OX], ["THE BLOODIEST SINGLE DAY", tBl, 36], ["OF BATTLE IN AMERICAN HISTORY", tBa, 36]]);
+const NUM = PAPERS("right:96px;top:450px", t3 - 0.4, [["ABOUT <span class='n'>0</span>", t23, 78], ["FALLEN", tFa, 58, OX], ["THE BLOODIEST SINGLE DAY", tBl, 36], ["OF BATTLE IN AMERICAN HISTORY", tBa, 36]]);
 { const n = NUM.querySelector(".n"), o = { v: 1000 }; n.style.cssText = "display:inline-block;min-width:4.4em;text-align:left"; tl.fromTo(o, { v: 1000 }, { v: 23000, duration: 0.95, ease: "power1.out", onUpdate: () => { n.textContent = (Math.round(o.v / 100) * 100).toLocaleString("en-US"); } }, t23 + 0.02); }
 [["j2", 0, 26], ["a3", 0, -26], ["d2", 0, 26], ["u2", 26, -20], ["n2", 30, 0], ["t1", -30, 0]].forEach(([id, x, y], i) => LEAVE(id, tNf + 0.35 * i, x, y, 0.9));
 VOL(["a1", "a2", "a4"], ["j1", "j3", "j4"], t23 + 1.3, 4); VOL(["d1", "d3", "l3", "t2"], ["u1", "u3", "n1", "n3"], tBl + 0.2, 4); VOL(["u1", "u3", "n1", "n3"], ["d1", "d3", "t2"], tBa + 0.6, 4);
 // what the word means: the last fire of the day dies while the rows land; the lines draw apart
 LIGHT("night", t3 - 0.6, 4.5, 0.5); BY(["a1", "a2", "a4"], 0, -46, t3, t3 + 5); BY(["j1", "j3", "j4"], 0, 30, t3, t3 + 5); BY(["u1", "u3"], 60, -20, t3 + 0.5, t3 + 6); BY(["n1", "n3"], 40, 0, t3 + 0.5, t3 + 6); VOL(["j1", "j3"], ["a1", "a2"], t3 + 6.0, 3);
 const ROW = (a, c) => `<div style="display:flex;justify-content:space-between;gap:40px"><span>${a}</span><span class="${c}"></span></div>`;
-PAPERS("right:110px;top:250px", END - 0.7, [["FALLEN", tF2, 74, OX], [ROW("KILLED", "k"), w("k-3", "killed"), 50], [ROW("WOUNDED", "w"), w("k-3", "wounded"), 50], [ROW("MISSING OR CAPTURED", "m"), w("k-3", "missing"), 50]]).classList.add("ledger1");
+PAPERS("right:110px;top:450px", END - 0.7, [["FALLEN", tF2, 74, OX], [ROW("KILLED", "k"), w("k-3", "killed"), 50], [ROW("WOUNDED", "w"), w("k-3", "wounded"), 50], [ROW("MISSING OR CAPTURED", "m"), w("k-3", "missing"), 50]]).classList.add("ledger1");
 { const C = document.querySelector(".ledger1"), put = (q, html, t) => { const e = C.querySelector(q); e.innerHTML = html; LAND(e, t); return e; }; C.firstElementChild.style.minWidth = "800px"; put(".k", "ABOUT 3,650", w("k-3", "three thousand"));
   put(".w", `<span style="background:rgba(255,205,40,.6);padding:0 12px">3 OF EVERY 4</span>`, w("k-3", "Three of every")); }
 BY(["m1", "m2"], 0, 60, tF2, tF2 + 7); BY(["d1", "d3"], -10, 18, tF2, tF2 + 6); BY(["l3", "t2"], -22, 0, tF2, tF2 + 6); BY(["p1", "p2"], -40, 0, tF2 + 2, tF2 + 9);

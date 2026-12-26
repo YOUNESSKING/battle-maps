@@ -1,13 +1,13 @@
-"""The rise shot at 538.27 s with q4's OWN overlays (pin, KINGS MOUNTAIN, night, grain, date slip): q4's built page is photographed for its frames 0-107 with the kit's moving
+"""The rise shot with n1's OWN overlays (pin, the battle name, night, grain, date slip): n1's built page is photographed for its frames 0-107 with the kit's moving
 shot (shotA_rise) as its background instead of the plates, and its map view driven by the shot's own camera (moves/rise_uv.json: where the print is on every frame), so everything
-glued to the map follows the 3D move and frame 108 of q4 goes on without a step (the view eases onto q4's own over the last 12 frames).
--> kit_shots/out/rise_q4.mp4 (108 frames, bt709; outside git)      usage: python3 tools/v9_rise_km.py [rise|pullback] [--standin
-"pullback" = the same for the film's last shot: s8b's page runs on past its last frame (end card, pin, ring, night light) over shotB_pullback -> kit_shots/out/pullback.mp4 (210 frames).
+glued to the map follows the 3D move and frame 108 of n1 goes on without a step (the view eases onto n1's own over the last 12 frames).
+-> kit_shots/out/rise_n1.mp4 (108 frames, bt709; outside git)      usage: python3 tools/v9_rise_km.py [rise|pullback] [--standin
+"pullback" = the same for the film's last shot: m1's page runs on past its last frame (end card, pin, ring, night light) over shotB_pullback -> kit_shots/out/pullback.mp4 (210 frames).
   [--standin OUT.mp4 = with the rendered proof frames, nearest one held]"""
 import glob, json, os, re, shutil, subprocess, sys
 import cv2, numpy as np
-K = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); W = os.environ.get("KIT_WORK", "/home/user/kits/first-light/work_antietam"); PB = "pullback" in sys.argv; N, SC, CL, UV = (210, "s8b", "shotB_pullback", "pullback") if PB else (108, "q4", "shotA_rise", "rise"); T = f"{K}/build/v9/rise_page"; ST = "--standin" in sys.argv
-out = sys.argv[sys.argv.index("--standin") + 1] if ST else f"{K}/kit_shots/out/{'pullback' if PB else 'rise_q4'}.mp4"; clip = f"{W}/out/{CL}.mp4"
+K = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); W = os.environ.get("KIT_WORK", "/home/user/kits/first-light/work_antietam"); PB = "pullback" in sys.argv; N, SC, CL, UV = (210, "m1", "shotB_pullback", "pullback") if PB else (108, "n1", "shotA_rise", "rise"); T = f"{K}/build/v9/rise_page"; ST = "--standin" in sys.argv
+out = sys.argv[sys.argv.index("--standin") + 1] if ST else f"{K}/kit_shots/out/{'pullback' if PB else 'rise_n1'}.mp4"; clip = f"{W}/out/{CL}.mp4"
 if not ST and not os.path.exists(clip): sys.exit(f"WAITING for {clip}")
 shutil.rmtree(T, ignore_errors=True); shutil.copytree(f"{K}/desk/scenes_p/{SC}", T, symlinks=True); os.makedirs(T + "/bg")
 if ST:

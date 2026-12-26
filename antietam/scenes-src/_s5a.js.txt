@@ -6,7 +6,7 @@ const KEYS = [[0, 1330, 850, 1.5], [t0 - 0.9, 1330, 850, 2.1, "sine.inOut"], [t0
 BW.dateNow(DAY);
 const B_ = ["n1", "n2", "n3", "n4", "n5", "n6"].map((k, i) => PUT(k, "allies", [1392 + (i % 2 ? 6 : -6), 690 + 52 * i])), C_ = ["k1", "k2", "k3"].map((k, i) => PUT(k, "allies", [1500, 730 + 70 * i])), T_ = ["t1", "t2", "t3"].map((k, i) => PUT(k, "british", [1236, 680 + 56 * i]));
 const H_ = ["h1", "h2", "h3", "h4", "h5", "h6"].map((k, i) => PUT(k, "british", [1140 - 66 * (i % 3) - 30 * Math.floor(i / 3), 1010 + 66 * Math.floor(i / 3) + 16 * (i % 3)]));
-BANR("burnside", "Burnside", "allies", "k1", t0 - 1.2, [130, 20]); BANR("ap_hill", "A. P. Hill", "british", "h2", t0 - 1.2, [-110, 80]);
+BANR("burnside", "Burnside", "allies", "k1", t0 - 1.2, [150, 110]); BANR("ap_hill", "A. P. Hill", "british", "h2", t0 - 1.2, [-310, 110]);
 VOL(T_, ["n1", "n2", "n3"], t0 - 0.35, 6);
 // the blow: up from the south-west, onto the end of the line and round it
 [[1290, 880], [1300, 944], [1318, 1008], [1240, 852], [1262, 1070], [1384, 1046]].forEach((p, i) => GO(H_[i], t0 - 1.2 + 0.06 * i, tFl + 0.2 + 0.06 * i, p, "power1.in"));
