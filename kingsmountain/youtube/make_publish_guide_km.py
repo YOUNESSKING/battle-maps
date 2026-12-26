@@ -50,11 +50,11 @@ titles = [("B  recommended MAIN", "They Won Kings Mountain in One Hour — So Wh
 for _, t, _ in titles: assert len(t) <= 100 and t in rd("titles.txt")
 
 TITLE = "Kings Mountain: publishing guide"
-CAP = "THEY WON IN ONE HOUR / THEN HANGED 9 PRISONERS (HANGED in red)"
-TA_CAP = "A (MAIN): " + CAP + " / WHAT HISTORY LEFT OUT · KINGS MOUNTAIN 1780. Our painted map, the ridge ringed by blue boxes, the red route from 7 OCT to BIGGERSTAFF'S · 14 OCT, Isaac Shelby after Jouett."
-TB_CAP = "B (Test & Compare): the same words on navy; a 7 OCT seal, a gold arrow and nine red tally marks dated 14 OCT. Thumbnail check: nothing in the duration-badge corner (bottom right)."
-THUMBS = [["Thumbnail (overall score)", "Critic 1", "Critic 2"], ["A  MAIN", "8.5", "8.3"], ["B  Test & Compare", "8.6", "8.5"]]
-THUMB_NOTE = "Critic 2's one blocker on A (the bright map competing with the units) was fixed after round 3 and NOT re-scored. Nothing in either thumbnail is AI-made. The portrait shows Shelby in later life, not in 1780; it is mirrored in B."
+CAP = "THEY KILLED HIM IN ONE HOUR / THEN HANGED 9 PRISONERS (HANGED in red)"
+TA_CAP = "A (MAIN): " + CAP + " / WHAT HISTORY LEFT OUT · KINGS MOUNTAIN 1780. Our painted map, the ridge ringed by blue boxes, the red route from 7 OCT to BIGGERSTAFF'S · 14 OCT, and Major Patrick Ferguson, AI-restored from a period miniature."
+TB_CAP = "Test & Compare: the same thumbnail with the real miniature (anonymous, c. 1774-77), only enlarged. Same words and layout, so the test compares the two portraits."
+THUMBS = [["Thumbnail", "vidIQ, with title B"], ["Ferguson restored  MAIN", "82"], ["Ferguson real miniature  Test & Compare", "81"], ["Earlier version with Isaac Shelby (thumb_A_MAIN.jpg, not used)", "76"]]
+THUMB_NOTE = "The owner chose the restored portrait on 26 Dec 2026. It was remade with vidIQ (GPT Image 2.6) from the miniature: much of the eye, skin and lace detail is invented, so the description discloses it. No critic has scored the Ferguson versions."
 FACTS = [["Final film", "Value"],
          ["Video file", "kingsmountain/build/KingsMountain_master_A_1080p.mp4"],
          ["Running time", "23:03 (1383.467 s), 1080p"],
@@ -64,8 +64,8 @@ SCORES = [["Critic round", "A: LOOK / REALISM", "B: STORY+SYNC / SOUND+READABILI
           ["1", "7.6 / 7.9", "8.5 / 8.0 / 8.5"], ["2", "8.3 / 8.5", "8.7 / 8.5 / 8.6"], ["3 (final)", "8.6 / 8.7, publish YES", "8.9 / 8.7 / 8.9, STAKES PASS, publish YES"]]
 LISTEN = ["7:07 \"shot\"", "7:46 \"Tarleton's\"", "8:29 \"shots rang out\"", "11:20 \"court\"", "15:21 \"militia service\"", "The names Bethabara and Uzal, wherever they are spoken"]
 LISTEN_WHY = "Before upload, the owner listens to these words in the master. Nobody in the build can hear: they were checked only by transcription."
-TEST = ["Publish with title B + thumbnail A.",
-        "Test & Compare: thumbnail B against A; titles A and C against B.",
+TEST = ["Publish with title B + the restored Ferguson thumbnail.",
+        "Test & Compare: the real-miniature thumbnail against the restored one; titles A and C against B.",
         "If only titles can change later, keep A for last: it repeats the thumbnail less well (thumbnail critic 1).",
         "Judge on CTR and impressions on days 1-3, SEPARATELY from retention; keep the winner and log it in research/CHANNEL_LOG.md."]
 PUB = "Publishing queue: the American Revolution is our proven era, so put this film early in the queue, never right after a flop (research/DATA_RULES.md). Publish the strongest videos 2-4 days apart."
@@ -86,14 +86,15 @@ CHECK = ["Chapters show on the progress bar, and each mark from chapter 1 on lan
          "Auto-captions: Ferguson, Shelby, Sevier, Campbell, Cleveland, Biggerstaff's, Bethabara, Allaire, Uzal Johnson, DePeyster, Sycamore Shoals, Watauga, Gilbert Town, Winnsboro, Waxhaws, Buford, Cornwallis, Tarleton.",
          "End screen and card open the right film; the comment is pinned.",
          "The description has no links."]
-UP = ["Listen to the words listed under the owner note.", "Upload the master; paste title B, the description and the tags; upload youtube/thumb_A_MAIN.jpg.",
+UP = ["Listen to the words listed under the owner note.", "Upload the master; paste title B, the description and the tags; upload youtube/thumb_A_ferguson_restored.jpg.",
       "Tick 'altered or synthetic content'.", "Set up Test & Compare.", "Add the end screen and the card; pin the comment; schedule.", "After 24-72 h, run the measuring prompt."]
 CLAIMS = [["Claim", "Verdict", "Source"],
  ["900 riflemen (title A, film)", "The official report's figure (about nine hundred). DISPUTED: one modern article argues 1,300-1,750 fought", "FACT_NOTES part 1, ch. 1 (D 224-227)"],
  ["Won in one hour", "OK: 65 minutes (official report, Allaire); other counts 47 minutes to 'near an hour'", "part 1, ch. 2 (D 296-297)"],
  ["Hanged 9 prisoners a week later", "OK: nine hanged 14 October 1780 after a field court; battle 7 October", "part 1, ch. 4 (D 340, 510-511, 544)"],
  ["THEY (title B, thumbnails)", "The victorious militia. Never say Shelby ordered or presided over the hangings: Campbell commanded; Shelby says he stopped them after nine; others credit the commanding officer", "part 1, ch. 4 (D 342-343)"],
- ["Shelby's face on the thumbnails", "A leader of the victors; portrait by M. H. Jouett (later life), 1917 plate, public domain", "assets/media/archive/SOURCES.md"],
+ ["THEY KILLED HIM IN ONE HOUR (thumbnails)", "OK: Ferguson was shot near the end of the battle of about 65 minutes. He was not hanged", "part 1, ch. 2"],
+ ["Ferguson's face on the thumbnails", "Portrait miniature, anonymous, c. 1774-77 (private collection), public domain by age; the main thumbnail is an AI restoration of it", "assets/media/archive/SOURCES.md"],
  ["Overmountain Men (title C)", "The usual name for the army; it also held Virginians and Carolinians from east of the mountains", "part 1, ch. 1"],
  ["More than 600 prisoners", "OK; counts run from about 600 to 716", "part 2, accounting table"],
  ["Only about 130 still prisoners", "OK: Greene to Washington, 7 December 1780", "part 2, ch. 5"],
@@ -127,11 +128,11 @@ Battle 30, In The Margins format. Made by make_publish_guide_km.py from the text
 Why each is literally true: see titles.txt.
 
 ## 2. Thumbnails
-![A MAIN](thumb_A_MAIN.jpg)
+![A MAIN](thumb_A_ferguson_restored.jpg)
 
 {TA_CAP}
 
-![B](thumb_B.jpg)
+![Test & Compare](thumb_A_ferguson.jpg)
 
 {TB_CAP}
 
@@ -192,12 +193,12 @@ open("PUBLISHING_GUIDE.md", "w", encoding="utf-8").write(md)
 E_ = lambda rows: [[esc(str(c)) for c in r] for r in rows]
 H = lambda t: P(t, "h1")
 story = [Spacer(1, 16 * mm), P("KINGS MOUNTAIN", "cover"), P("WHAT HAPPENED TO BOTH ARMIES AFTER", "cover"), Spacer(1, 4 * mm),
-         P("Publishing guide: everything you need to upload the finished video", "coversub"), Spacer(1, 8 * mm), img("thumb_A_MAIN.jpg", 160), Spacer(1, 3 * mm), P(esc(TA_CAP), "coversub"), PageBreak()]
+         P("Publishing guide: everything you need to upload the finished video", "coversub"), Spacer(1, 8 * mm), img("thumb_A_ferguson_restored.jpg", 160), Spacer(1, 3 * mm), P(esc(TA_CAP), "coversub"), PageBreak()]
 story += [H("Owner note: before upload"), P(esc(LISTEN_WHY), "warn"), *bullets([esc(x) for x in LISTEN]), P(esc(PUB)), P("The final film", "h2"), table(E_(FACTS), [45, 125]), Spacer(1, 4 * mm), table(E_(SCORES), [28, 45, 97]), PageBreak(), H("1. Titles"),
           table(E_([["", "Title", "Chars", "vidIQ"]] + [[k, t, len(t), s] for k, t, s in titles]), [32, 110, 13, 15]),
           Spacer(1, 2 * mm), P("Recommended main title: B (highest score, and it matches the thumbnail words). The owner picks."), PageBreak()]
-story += [H("2. Thumbnails"), img("thumb_A_MAIN.jpg", 122), P(esc(TA_CAP), "cell"), Spacer(1, 4 * mm), img("thumb_B.jpg", 122), P(esc(TB_CAP), "cell"), Spacer(1, 4 * mm),
-          table(E_(THUMBS), [70, 40, 40]), Spacer(1, 2 * mm), P(esc(THUMB_NOTE)), P("3. Test &amp; Compare plan", "h2"), *bullets([esc(x) for x in TEST]), PageBreak(),
+story += [H("2. Thumbnails"), img("thumb_A_ferguson_restored.jpg", 108), P(esc(TA_CAP), "cell"), Spacer(1, 4 * mm), img("thumb_A_ferguson.jpg", 108), P(esc(TB_CAP), "cell"), Spacer(1, 4 * mm),
+          table(E_(THUMBS), [100, 45]), Spacer(1, 2 * mm), P(esc(THUMB_NOTE)), P("3. Test &amp; Compare plan", "h2"), *bullets([esc(x) for x in TEST]), PageBreak(),
           H("Thumbnail sheet and feed-size check"), img("thumbs_sheet.jpg", 172), PageBreak()]
 story += [H("4. Description (copy and paste)"), P("NO links (channel rule). Paste it as it is.", "warn"),
           Preformatted(desc, S["mono"], maxLineLength=104), PageBreak(),

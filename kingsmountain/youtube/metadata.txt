@@ -2,7 +2,7 @@ KINGS MOUNTAIN (Battle 30, In The Margins format): upload settings
 
 Title:            They Won Kings Mountain in One Hour — So Why Did They Hang 9 Prisoners a Week Later?  (recommended; owner picks)
 Alternative titles: see titles.txt
-Thumbnail:        thumb_A_MAIN.jpg (main); thumb_B.jpg (Test & Compare)
+Thumbnail:        thumb_A_ferguson_restored.jpg (main); thumb_A_ferguson.jpg (Test & Compare)
 Description:      description.txt (complete, paste as it is)
 Tags:             tags.txt
 Category:         Education (27)
@@ -10,7 +10,7 @@ Video language:   English
 Audio language:   English
 Captions:         English; check the auto-captions for names
 Audience:         Not made for kids
-Altered or synthetic content: YES, tick the box. AI narration (synthetic voice); maps are animated graphics; no AI-generated images of real people; thumbnails use a period portrait from a 1917 printed plate, nothing AI-made.
+Altered or synthetic content: YES, tick the box. AI narration (synthetic voice); maps are animated graphics; no AI-generated images of people in the film; the main thumbnail's portrait of Patrick Ferguson is AI-restored from a period miniature (vidIQ).
 Playlist:         American Revolution (create it if the channel has none); also the In The Margins / "what happened after" playlist if there is one
 End screen:       last 16 seconds (from 22:47): our Daniel Morgan / Cowpens film (the picture names it under NEXT, on the left; put the elements on the right) + Subscribe. Also add an end screen on the channel's busiest video that points to this one.
 Cards:            one card at about 17:20 (the Cowpens is named, chapter 6) to the Daniel Morgan film
