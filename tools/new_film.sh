@@ -1,9 +1,9 @@
 #!/bin/bash
-# Start a new film in the locked look: a folder with the Kings Mountain pipeline and none of its content (PIPELINE.md, stage 0).
+# Start a new film in the locked look: a folder with the Kings Mountain pipeline and twelve of its scenes as skeletons, otherwise none of its content (PIPELINE.md, stage 0).
 # usage: bash tools/new_film.sh FOLDER [FilePrefix] ["Film title"]        e.g. bash tools/new_film.sh cowpens Cowpens "Cowpens: ..."
 # FOLDER = lower case letters, digits, _. It must not exist: this script never writes into a folder it did not make, and it never deletes anything.
 # When a step fails the half-made folder stays, marked with NOT_FINISHED.txt: look at it, remove it by hand, run again.
-# Not copied: script, voice, music, renders, maps, places, scenes, archive, decisions, packaging. Text templates: templates/film/.
+# Not copied: script, voice, music, renders, maps, places, archive, decisions, packaging. Twelve scenes of the first film come along as skeletons to start from (skeletons/). Text templates: templates/film/.
 set -euo pipefail; cd "$(dirname "${BASH_SOURCE[0]}")/.."; R=$PWD
 F=${1:-}; [[ "$F" =~ ^[a-z][a-z0-9_]{1,40}$ ]] || { echo 'usage: bash tools/new_film.sh FOLDER [FilePrefix] ["Film title"]   (FOLDER: lower case letters, digits, _)'; exit 1; }
 PX=${2:-$(python3 -c "import sys;print(''.join(w.capitalize() for w in sys.argv[1].split('_')))" "$F")}; TITLE=${3:-$PX}
@@ -49,6 +49,8 @@ sub("desk/plates_plan.py", (r'"d0 f1 [^"]*"\.split\(\)', '[l.split()[0] for l in
 sub("tools/master_km.sh", (r'P=\(\); for r in "0 487\.36667" "487\.36667 958\.26667" "958\.26667 "; do set -- \$r;',
     '''mapfile -t RS < <(python3 -c "import sys; sys.path.insert(0, 'tools'); import edit_km as E; L = E.load(); s = [p['f0'] for p in L['R']]; a, b = [min(s, key=lambda x: abs(x - L['n'] * k / 3)) / 30 for k in (1, 2)]; print(f'0 {a:.5f}'); print(f'{a:.5f} {b:.5f}'); print(f'{b:.5f}')")      # the piece starts nearest to one and two thirds\nP=(); for r in "${RS[@]}"; do set -- $r;'''),
     (r' {6}W="0 487[^\n]*', ""))
+gate = f"python3 ../tools/moving_sample.py {F} --approved || exit 1      # the owner's yes to the moving sample comes before the full film (PIPELINE.md, stage 7b)\n"
+for p, g in (("tools/master_km.sh", gate), ("tools/finalize_km2.sh", '[ -n "$PILOT" ] || ' + gate.replace(" || exit 1", " || exit 1", 1))): sub(p, (r"(?<=\n)set -e; cd [^\n]*\n", open(p).read().split("\nset -e; cd ", 1)[1].split("\n", 1)[0].join(["set -e; cd ", "\n"]) + g))
 sub("tools/voice_splice_km.py", (r'WHAT WAS FIXED WITH IT.*?"""', 'Worked example (three words): kingsmountain/tools/voice_splice_km.py."""'))
 sub("tools/assemble_full.py", (r"SCENES = \{.*?\n\}\n", "SCENES = {}      # scene name -> (first tag, last tag); only for mix B's music bed and the old assembly\n"), (r'CHAPTERS = \[\("k-1".*?\)\]', "CHAPTERS = []"))
 sub("desk/build_desk.py", (r"<title>Kings Mountain desk", "<title>" + PX + " desk"), (r"ALIAS = \{.*?\}\n", "ALIAS = {}      # short picture name used in the scenes -> file name in assets/media/archive\n"),
@@ -127,6 +129,11 @@ __pycache__/
 gofile*.json
 """)
 P
+# 3b -- the first film's own scenes to start from (templates/film/skeletons/README.md); not used by any tool until they are copied into scenes-src
+mkdir -p "$F"/skeletons/{desk,battle}; sed "s#@FILM@#$F#g" templates/film/skeletons/README.md > "$F/skeletons/README.md"; cp $KM/build/edit.json "$F/skeletons/edit.json"
+sk(){ local d=$1 s=$2; shift 2; for x in "$@"; do { echo "/* SKELETON: scene $x of the first film (Kings Mountain #30). Copy it, keep its structure, change ALL its content (skeletons/README.md). Its facts, places and names are not this film's. */"; cat "$s/$x.js"; } > "$F/skeletons/$d/$x.js"; done; }
+sk desk $KM/desk/scenes-src d0 f1 f2 q4 r1 s8b; sk battle $KM/scenes-src h1 h2 h3 h4 s2 s4
+
 # 4 -- proof that the copy is sound: every script parses, no path or import points to another film's folder
 python3 - "$F" <<'P'
 import ast, glob, os, re, subprocess, sys
