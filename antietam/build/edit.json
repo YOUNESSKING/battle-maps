@@ -6,23 +6,430 @@
  "key_rows": [
   [
    "blue",
-   "TODO"
+   "UNION"
   ],
   [
    "red",
-   "TODO"
+   "CONFEDERATE"
   ]
  ],
- "pieces": [],
+ "pieces": [
+  {
+   "id": "open",
+   "kind": "clip",
+   "with": "v9_opening",
+   "from": 0,
+   "src": [
+    {
+     "path": "build/v9/opening.mp4",
+     "start": 0
+    }
+   ],
+   "_": "the V9 opening (tools/assemble_v9_km.sh): title from space, dive, home view, swing, kit desk shot, dive 2; film frames 0-848"
+  },
+  {
+   "id": "v9_home",
+   "kind": "desk",
+   "paras": [
+    "k-1",
+    "k-1"
+   ],
+   "src": [
+    "desk/renders_p/v9_home.mp4",
+    {
+     "path": "desk/renders/v9_home.mp4",
+     "fallback": true
+    }
+   ],
+   "pre": 1.0,
+   "without": "v9_opening",
+   "from": 0
+  },
+  {
+   "id": "s1",
+   "kind": "stylew",
+   "paras": [
+    "k-2",
+    "k-3"
+   ],
+   "src": [
+    "renders_v5/s1.mp4"
+   ],
+   "dissolve": 0,
+   "if": {
+    "v9_opening": {
+     "from": 28.3,
+     "dissolve": 4
+    }
+   }
+  },
+  {
+   "id": "d1",
+   "kind": "desk",
+   "paras": [
+    "k-4",
+    "k-5"
+   ],
+   "src": [
+    "desk/renders_p/d1.mp4",
+    {
+     "path": "desk/renders/d1.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 0
+  },
+  {
+   "id": "d2",
+   "kind": "desk",
+   "paras": [
+    "h-1",
+    "h-1"
+   ],
+   "src": [
+    "desk/renders_p/d2.mp4",
+    {
+     "path": "desk/renders/d2.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 0,
+   "swing": 14
+  },
+  {
+   "id": "s2",
+   "kind": "stylew",
+   "paras": [
+    "h-2",
+    "h-4"
+   ],
+   "src": [
+    "renders_v5/s2.mp4"
+   ],
+   "dissolve": 0
+  },
+  {
+   "id": "s3",
+   "kind": "stylew",
+   "paras": [
+    "h-5",
+    "h-5"
+   ],
+   "src": [
+    "renders_v5/s3.mp4"
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "stylew",
+   "paras": [
+    "h-6",
+    "h-6"
+   ],
+   "src": [
+    "renders_v5/s4.mp4"
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "stylew",
+   "paras": [
+    "h-7",
+    "h-8"
+   ],
+   "src": [
+    "renders_v5/s5.mp4"
+   ]
+  },
+  {
+   "id": "n1",
+   "kind": "desk",
+   "paras": [
+    "n-1",
+    "n-4"
+   ],
+   "src": [
+    "desk/renders_p/n1.mp4",
+    {
+     "path": "desk/renders/n1.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 0
+  },
+  {
+   "id": "w1",
+   "kind": "desk",
+   "paras": [
+    "w-1",
+    "w-3"
+   ],
+   "src": [
+    "desk/renders_p/w1.mp4",
+    {
+     "path": "desk/renders/w1.mp4",
+     "fallback": true
+    }
+   ]
+  },
+  {
+   "id": "w2",
+   "kind": "desk",
+   "paras": [
+    "w-4",
+    "w-6"
+   ],
+   "src": [
+    "desk/renders_p/w2.mp4",
+    {
+     "path": "desk/renders/w2.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 0,
+   "swing": 14
+  },
+  {
+   "id": "b1",
+   "kind": "desk",
+   "paras": [
+    "b-1",
+    "b-4"
+   ],
+   "src": [
+    "desk/renders_p/b1.mp4",
+    {
+     "path": "desk/renders/b1.mp4",
+     "fallback": true
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "kind": "desk",
+   "paras": [
+    "p-1",
+    "p-1"
+   ],
+   "src": [
+    "desk/renders_p/p1.mp4",
+    {
+     "path": "desk/renders/p1.mp4",
+     "fallback": true
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "kind": "desk",
+   "paras": [
+    "p-2",
+    "p-4"
+   ],
+   "src": [
+    "desk/renders_p/p2.mp4",
+    {
+     "path": "desk/renders/p2.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 0,
+   "swing": 14
+  },
+  {
+   "id": "t1",
+   "kind": "desk",
+   "paras": [
+    "t-1",
+    "t-5"
+   ],
+   "src": [
+    "desk/renders_p/t1.mp4",
+    {
+     "path": "desk/renders/t1.mp4",
+     "fallback": true
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "kind": "desk",
+   "paras": [
+    "e-1",
+    "e-4"
+   ],
+   "src": [
+    "desk/renders_p/e1.mp4",
+    {
+     "path": "desk/renders/e1.mp4",
+     "fallback": true
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "kind": "desk",
+   "paras": [
+    "e-5",
+    "e-5"
+   ],
+   "src": [
+    "desk/renders_p/e2.mp4",
+    {
+     "path": "desk/renders/e2.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 0,
+   "swing": 14
+  },
+  {
+   "id": "e3",
+   "kind": "desk",
+   "paras": [
+    "e-6",
+    "e-6"
+   ],
+   "src": [
+    "desk/renders_p/e3.mp4",
+    {
+     "path": "desk/renders/e3.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 0,
+   "swing": 14
+  },
+  {
+   "id": "c1",
+   "kind": "desk",
+   "paras": [
+    "c-1",
+    "c-2"
+   ],
+   "src": [
+    "desk/renders_p/c1.mp4",
+    {
+     "path": "desk/renders/c1.mp4",
+     "fallback": true
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "kind": "desk",
+   "paras": [
+    "c-3",
+    "c-3"
+   ],
+   "src": [
+    "desk/renders_p/c2.mp4",
+    {
+     "path": "desk/renders/c2.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 0,
+   "swing": 14
+  },
+  {
+   "id": "c3",
+   "kind": "desk",
+   "paras": [
+    "c-4",
+    "c-4"
+   ],
+   "src": [
+    "desk/renders_p/c3.mp4",
+    {
+     "path": "desk/renders/c3.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 0,
+   "swing": 14
+  },
+  {
+   "id": "m1",
+   "kind": "desk",
+   "paras": [
+    "m-1",
+    "m-5"
+   ],
+   "src": [
+    "desk/renders_p/m1.mp4",
+    {
+     "path": "desk/renders/m1.mp4",
+     "fallback": true
+    }
+   ]
+  }
+ ],
  "switches": {
   "v9_opening": "build/v9/opening.mp4"
  },
  "patches": [],
- "passes": [],
+ "passes": [
+  {
+   "id": "dive1b",
+   "with": "v9_opening",
+   "dir": "down",
+   "cut": 28.3,
+   "slow": 1.7
+  },
+  {
+   "id": "dive1",
+   "without": "v9_opening",
+   "dir": "down",
+   "cut": "k-2"
+  },
+  {
+   "id": "rise1",
+   "dir": "up",
+   "cut": "k-4"
+  },
+  {
+   "id": "dive2",
+   "dir": "down",
+   "cut": "h-2"
+  },
+  {
+   "id": "rise2",
+   "dir": "up",
+   "cut": "n-1"
+  }
+ ],
  "clips": [],
  "furniture_patch": {},
- "overlays": [],
- "cards": [],
+ "overlays": [
+  {
+   "id": "ovl_h2",
+   "kind": "overlay",
+   "paras": [
+    "h-2",
+    "h-2"
+   ]
+  },
+  {
+   "id": "ovl_h8",
+   "kind": "overlay",
+   "paras": [
+    "h-8",
+    "h-8"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kicker": "CHAPTER 2",
+   "title": "THE LONGEST NIGHT",
+   "from": "h-8.end +0.05",
+   "kicker_at": "h-8.end +0.8",
+   "title_at": "h-8.end +1.4",
+   "until": "n-1",
+   "lift": 0.333
+  }
+ ],
  "fx": [],
  "beds": []
 }

@@ -1,4 +1,93 @@
 {
  "_": "Written by plates_plan.py --write; edit by hand if needed.",
- "plates": {}
+ "plates": {
+  "home/desk": {
+   "cls": "desk",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim=-.215,.62 --cover .74 --tilt 27 --azimuth 7 --lens 60 --props pencils --pages desk_pages.json"
+  },
+  "home/half_a": {
+   "cls": "half",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.62,0.54 --cover 0.86 --tilt 30 --azimuth 6 --lens 60"
+  },
+  "home/low_a": {
+   "cls": "low",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.54,0.54 --cover 0.54 --tilt 37 --azimuth 7 --lens 60"
+  },
+  "home/whole": {
+   "cls": "whole",
+   "res": "3840x2160",
+   "args": "--view whole --lens 90 --frame-margin .13"
+  },
+  "home/whole_nokey": {
+   "cls": "whole",
+   "res": "3840x2160",
+   "args": "--view whole --lens 90 --frame-margin .13",
+   "print": "nokey"
+  },
+  "valley/half_a": {
+   "cls": "half",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.46,0.54 --cover 0.86 --tilt 30 --azimuth 6 --lens 60"
+  },
+  "valley/low_a": {
+   "cls": "low",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.46,0.50 --cover 0.54 --tilt 37 --azimuth 7 --lens 60"
+  },
+  "valley/whole": {
+   "cls": "whole",
+   "res": "3840x2160",
+   "args": "--view whole --lens 90 --frame-margin .13"
+  },
+  "valley/whole_nokey": {
+   "cls": "whole",
+   "res": "3840x2160",
+   "args": "--view whole --lens 90 --frame-margin .13",
+   "print": "nokey"
+  },
+  "home/top_a": {
+   "cls": "top",
+   "res": "2880x1620",
+   "print": "nokey",
+   "args": "--aim 0.42,0.50 --cover 0.3 --tilt 10 --azimuth 0 --lens 60"
+  },
+  "valley/low_b": {
+   "cls": "low",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.22,0.86 --cover 0.54 --tilt 37 --azimuth -7 --lens 60"
+  },
+  "valley/low_c": {
+   "cls": "low",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.38,0.34 --cover 0.54 --tilt 37 --azimuth 7 --lens 60"
+  },
+  "home/half_b": {
+   "cls": "half",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.42,0.62 --cover 0.86 --tilt 30 --azimuth -6 --lens 60"
+  },
+  "home/low_b": {
+   "cls": "low",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.54,0.46 --cover 0.54 --tilt 37 --azimuth -7 --lens 60"
+  },
+  "valley/low_d": {
+   "cls": "low",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.38,0.54 --cover 0.54 --tilt 37 --azimuth -7 --lens 60"
+  }
+ }
 }

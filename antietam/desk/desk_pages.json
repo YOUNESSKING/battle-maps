@@ -1,5 +1,33 @@
 {
  "_": "Printed pages laid on the 3D desk beside the sheet; format: kingsmountain/desk/desk_pages.json.",
- "pages": [],
- "pencils": []
+ "pages": [
+  {
+   "img": "doc_holmes_hunt_p738.jpg",
+   "left": -2700,
+   "top": 420,
+   "w": 1150,
+   "rot": -4
+  },
+  {
+   "img": "doc_letterman_p42.jpg",
+   "left": -1480,
+   "top": 240,
+   "w": 1150,
+   "rot": 3
+  },
+  {
+   "img": "doc_barton_p201.jpg",
+   "left": -1960,
+   "top": 1980,
+   "w": 1150,
+   "rot": -2
+  }
+ ],
+ "pencils": [
+  [
+   -330,
+   1560,
+   4
+  ]
+ ]
 }

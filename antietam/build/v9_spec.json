@@ -41,8 +41,21 @@
  ],
  "word_times": "audio/word_times.json",
  "title": {
-  "shot": "kit Orbit title, render_hero.sh orbit --dur 7.0 --land 1.02 --land-place 2.28 --land-third 5.24 --res 1920x1080",
-  "words": []
+  "shot": "kit Orbit title; the render command comes from this file: opening_kit.py args",
+  "words": [
+   {
+    "text": "1862",
+    "t": 1.9
+   },
+   {
+    "text": "MARYLAND",
+    "t": 3.4
+   },
+   {
+    "text": "THE UNITED STATES",
+    "t": 4.55
+   }
+  ]
  },
  "clips": {
   "orbit": "build/v9/orbit.mp4",
@@ -71,25 +84,25 @@
   "key_span": 92
  },
  "dive1": {
-  "start_f": 165,
-  "end_f": 216,
-  "orbit_frames": 210,
+  "start_f": 144,
+  "end_f": 195,
+  "orbit_frames": 189,
   "ring": [
    0.507,
    0.795
   ],
   "top_zoom": 12.0,
-  "drop_from_f": 171,
+  "drop_from_f": 150,
   "drop_frames": 20,
-  "cloud_in_f": 182,
-  "swap_f": 190,
+  "cloud_in_f": 161,
+  "swap_f": 169,
   "fall_frames": 24,
-  "own_frames_from_f": 196,
-  "clean_f": 212
+  "own_frames_from_f": 175,
+  "clean_f": 191
  },
  "move": {
-  "start_f": 310,
-  "end_f": 325,
+  "start_f": 601,
+  "end_f": 616,
   "desk_frame": 9,
   "swing": 0.9,
   "ref": [
@@ -115,13 +128,13 @@
    3555
   ],
   "print_offset": [
-   5,
-   116
+   175,
+   108
   ]
  },
  "dive2": {
-  "start_f": 510,
-  "end_f": 558,
+  "start_f": 801,
+  "end_f": 849,
   "desk_last_frame": 194,
   "pin": [
    0.505,
@@ -129,9 +142,9 @@
   ],
   "push": 3.4,
   "push_frames": 44,
-  "cloud_in_f": 525,
-  "jump_f": 547,
-  "lands_t": 19.3,
+  "cloud_in_f": 816,
+  "jump_f": 838,
+  "lands_t": 29.0,
   "_": "4 frames longer than the cut to s1 (554): the assembly dissolves them into the cloud pass 'dive1b', where the clouds part over the battle scene itself (no bare ridge)"
  },
  "rise": null,
@@ -141,7 +154,40 @@
   "dive2": "build/v9/dive2.mp4",
   "rise": "build/v9/rise_unused.mp4"
  },
- "opening_cues": [],
+ "opening_cues": [
+  {
+   "id": "title-1862",
+   "t": 1.9,
+   "frame": 57,
+   "words": "eighteen sixty-two",
+   "word_start": 1.9,
+   "word_end": 2.85
+  },
+  {
+   "id": "title-maryland",
+   "t": 3.4,
+   "frame": 102,
+   "words": "Maryland",
+   "word_start": 3.4,
+   "word_end": 4.15
+  },
+  {
+   "id": "title-the-united-states",
+   "t": 4.55,
+   "frame": 136,
+   "words": "the United States",
+   "word_start": 4.55,
+   "word_end": 5.4
+  },
+  {
+   "id": "pin-antietam",
+   "t": 25.52,
+   "frame": 765,
+   "words": "Antietam",
+   "word_start": 25.52,
+   "word_end": 26.18
+  }
+ ],
  "cuts": [],
  "labels": [],
  "cards": [],
@@ -150,107 +196,118 @@
   "dir": "sound/es",
   "stem": "build/v9/fx_stem.wav",
   "voice_stem": "build/v9/voice_stem.wav",
-  "stem_seconds": 21.5,
+  "stem_seconds": 31.2,
   "cues": [
    {
     "kind": "bed",
     "t": 0.0,
-    "to": 7.2,
+    "to": 6.5,
     "skip": 4.0,
     "db": -27,
     "source": "Epidemic Sound",
     "file": "ES_Ambience, Scifi, Space, Dark, Airy Tone, Drone - Epidemic Sound.wav",
-    "on": "TODO"
+    "on": "TODO",
+    "ref_t": 0.0
    },
    {
     "kind": "hit",
-    "t": 1.02,
+    "t": 1.9,
     "db": -12,
     "tail": 1.6,
     "tail_fade": 1.0,
     "source": "Epidemic Sound",
     "file": "ES_Designed, Boom, Cinematic Hit, Low Boom - Epidemic Sound.wav",
-    "on": "TODO"
+    "on": "1862 lands",
+    "ref_t": 1.02
    },
    {
     "kind": "hit",
-    "t": 2.28,
+    "t": 3.4,
     "db": -17,
     "tail": 0.9,
     "tail_fade": 0.7,
     "source": "Epidemic Sound",
     "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
-    "on": "TODO"
+    "on": "MARYLAND lands",
+    "ref_t": 2.28
    },
    {
     "kind": "hit",
-    "t": 5.24,
+    "t": 4.55,
     "db": -17,
     "tail": 0.9,
     "tail_fade": 0.7,
     "source": "Epidemic Sound",
     "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
-    "on": "TODO"
+    "on": "THE UNITED STATES lands",
+    "ref_t": 5.24
    },
    {
     "kind": "rise",
-    "t": 6.42,
+    "t": 5.72,
     "db": -16,
     "source": "Epidemic Sound",
     "file": "ES_Designed, Riser, Transition, Whoosh, Fast, Short 02 - Epidemic Sound.wav",
-    "on": "TODO"
+    "on": "TODO",
+    "ref_t": 6.42
    },
    {
     "kind": "wind",
-    "t": 6.45,
+    "t": 5.75,
     "db": -13,
     "source": "Epidemic Sound",
     "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
-    "on": "TODO"
+    "on": "TODO",
+    "ref_t": 6.45
    },
    {
     "kind": "landing",
-    "t": 6.95,
+    "t": 6.25,
     "db": -15,
     "source": "Epidemic Sound",
     "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
-    "on": "TODO"
+    "on": "TODO",
+    "ref_t": 6.95
    },
    {
     "kind": "whoosh",
-    "t": 10.57,
+    "t": 20.27,
     "db": -19,
     "tail": 0.5,
     "tail_fade": 0.4,
     "source": "Epidemic Sound",
     "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
-    "on": "TODO"
+    "on": "TODO",
+    "ref_t": 10.57
    },
    {
     "kind": "wind",
-    "t": 18.3,
+    "t": 28.0,
     "db": -13,
     "source": "Epidemic Sound",
     "file": "ES_Swooshes, Whoosh, Wind, Crisp, Cinematic 03 - Epidemic Sound.wav",
-    "on": "TODO"
+    "on": "TODO",
+    "ref_t": 18.3
    },
    {
     "kind": "landing",
-    "t": 19.3,
+    "t": 29.0,
     "db": -13,
     "source": "Epidemic Sound",
     "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
-    "on": "TODO"
+    "on": "TODO",
+    "ref_t": 19.3
    },
    {
     "kind": "landing",
-    "t": 19.3,
+    "t": 29.0,
     "db": -12,
     "tail": 0.35,
     "tail_fade": 0.25,
     "source": "Epidemic Sound",
     "file": "ES_Rocks, Impact, Heavy, Drop On Ground, Grit - Epidemic Sound.wav",
-    "on": "TODO"
+    "on": "TODO",
+    "ref_t": 19.3
    }
   ]
  },
@@ -259,16 +316,16 @@
   "drawn": []
  },
  "desk_shot": {
-  "from": 10.8,
-  "to": 17.0,
+  "from": 20.53,
+  "to": 26.7,
   "uv_dump": "/home/user/kits/first-light/work_antietam/v9/v9_atlas_uv.json",
   "print_canvas": [
    4740,
    3555
   ],
   "print_offset": [
-   5,
-   116
+   175,
+   108
   ],
   "printed_names": []
  },

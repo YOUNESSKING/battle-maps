@@ -1,4 +1,161 @@
 {
- "_": "Written by plates_plan.py --scenes.",
- "scenes": {}
+ "_": "Written by plates_plan.py --scenes. build_desk.py --plates waits only for these plates.",
+ "scenes": {
+  "v9_home": {
+   "sheet": "home",
+   "plates": [
+    "home/half_a",
+    "home/low_a",
+    "home/whole",
+    "home/whole_nokey"
+   ]
+  },
+  "d1": {
+   "sheet": "valley",
+   "plates": [
+    "valley/half_a",
+    "valley/low_a",
+    "valley/whole",
+    "valley/whole_nokey"
+   ]
+  },
+  "d2": {
+   "sheet": "home",
+   "plates": [
+    "home/low_a",
+    "home/top_a",
+    "home/whole",
+    "home/whole_nokey"
+   ]
+  },
+  "n1": {
+   "sheet": "valley",
+   "plates": [
+    "valley/half_a",
+    "valley/low_c",
+    "valley/whole",
+    "valley/whole_nokey"
+   ]
+  },
+  "w1": {
+   "sheet": "valley",
+   "plates": [
+    "valley/half_a",
+    "valley/low_b",
+    "valley/whole",
+    "valley/whole_nokey"
+   ]
+  },
+  "w2": {
+   "sheet": "home",
+   "plates": [
+    "home/desk",
+    "home/half_a",
+    "home/half_b",
+    "home/low_a",
+    "home/low_b",
+    "home/whole",
+    "home/whole_nokey"
+   ]
+  },
+  "b1": {
+   "sheet": "valley",
+   "plates": [
+    "valley/half_a",
+    "valley/low_a",
+    "valley/low_d",
+    "valley/whole",
+    "valley/whole_nokey"
+   ]
+  },
+  "p1": {
+   "sheet": "valley",
+   "plates": [
+    "valley/half_a",
+    "valley/low_a",
+    "valley/whole",
+    "valley/whole_nokey"
+   ]
+  },
+  "p2": {
+   "sheet": "home",
+   "plates": [
+    "home/half_a",
+    "home/low_a",
+    "home/whole",
+    "home/whole_nokey"
+   ]
+  },
+  "t1": {
+   "sheet": "valley",
+   "plates": [
+    "valley/half_a",
+    "valley/low_a",
+    "valley/whole",
+    "valley/whole_nokey"
+   ]
+  },
+  "e1": {
+   "sheet": "home",
+   "plates": [
+    "home/half_a",
+    "home/half_b",
+    "home/low_a",
+    "home/whole",
+    "home/whole_nokey"
+   ]
+  },
+  "e2": {
+   "sheet": "valley",
+   "plates": [
+    "valley/half_a",
+    "valley/low_d",
+    "valley/whole",
+    "valley/whole_nokey"
+   ]
+  },
+  "e3": {
+   "sheet": "home",
+   "plates": [
+    "home/half_a",
+    "home/low_a",
+    "home/whole",
+    "home/whole_nokey"
+   ]
+  },
+  "c1": {
+   "sheet": "valley",
+   "plates": [
+    "valley/low_a",
+    "valley/whole",
+    "valley/whole_nokey"
+   ]
+  },
+  "c2": {
+   "sheet": "home",
+   "plates": [
+    "home/low_a",
+    "home/whole",
+    "home/whole_nokey"
+   ]
+  },
+  "c3": {
+   "sheet": "valley",
+   "plates": [
+    "valley/half_a",
+    "valley/low_a",
+    "valley/whole",
+    "valley/whole_nokey"
+   ]
+  },
+  "m1": {
+   "sheet": "valley",
+   "plates": [
+    "valley/half_a",
+    "valley/low_a",
+    "valley/whole",
+    "valley/whole_nokey"
+   ]
+  }
+ }
 }
