@@ -112,6 +112,12 @@
    "res": "3840x2160",
    "print": "nokey",
    "args": "--aim 0.42,0.62 --cover 0.54 --tilt 37 --azimuth 7 --lens 60"
+  },
+  "home/top_c": {
+   "cls": "top",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.4535,0.522 --cover 0.155 --tilt 8 --azimuth 0 --lens 60"
   }
  }
 }

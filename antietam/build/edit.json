@@ -99,16 +99,16 @@
   {
    "id": "dive2",
    "kind": "dive",
-   "from": "h-2 -1.6",
+   "from": "h-2 -1.2",
    "src": [
     {
      "path": "build/dive_clean.mp4"
     }
    ],
-   "src_in": 5.6667,
+   "src_in": 6.0667,
    "speed": 1,
    "dissolve": 15,
-   "_": "the real fall into the map, as the first film's dive2: page frames 170 to 218; the cut to s2a lies under full cloud"
+   "_": "the real fall into the map, as the first film's dive2: page frames 182 to 218; the cut to s2a lies under full cloud"
   },
   {
    "id": "s2a",

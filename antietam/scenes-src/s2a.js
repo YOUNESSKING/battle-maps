@@ -63,12 +63,12 @@ LIGHT("day", 9.5, 9, 0.4);
 // down the pike
 LINE(BU, 752, 0.3, 6.3, 4, "none"); 
 BANR("hooker", "Hooker", "allies", "b7", 1.46, [150, 170]);
-NAME("HAGERSTOWN PIKE", [1310, 806], 3.76, 7.2, { size: 30, rot: 78, dx: -52, dy: 0 });
+NAME("HAGERSTOWN PIKE", [1312, 792], 3.76, 6.6, { size: 27, rot: 78, dx: -52, dy: 0 });
 VOL(RU, BU, 6.75); VOL(BU, RU, 7.5);
 NAME("THE CORNFIELD", [1424, 838], 9.32, 12.9, { size: 52 });
 VOL(BU, RU, 9.95); BANR("jackson", "Jackson", "british", "r1", 11.14, [-160, 60]); VOL(RU, BU, 11.75);
 // some four hours: back and forth through the corn, three times
-PAPERS("right:96px;top:130px", 18.4, [["ABOUT 4 HOURS", 13.42, 54]]);
+PAPERS("left:50%;margin-left:-190px;bottom:120px", 18.4, [["ABOUT 4 HOURS", 13.42, 54]]);
 LINE(BU, 842, 12.75, 14.1); LINE(RU, 962, 12.85, 14.1); VOL(BU, RU, 14.35);
 LINE(HN, 1010, 13.0, 14.6); LINE(RU, 856, 14.9, 16.1); LINE(HN, 926, 14.9, 16.2); LINE(BU, 736, 14.9, 16.1); VOL(RU, BU, 16.35, 8);
 LINE(BU, 800, 16.8, 17.9); LINE(RU, 918, 16.8, 17.9); LINE(HN, 992, 16.8, 17.9); VOL(BU, RU, 18.1);
