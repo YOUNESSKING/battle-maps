@@ -163,3 +163,10 @@ Compiled 2026-12-25. Nothing downloaded. Item pages: `https://www.loc.gov/item/<
 ### Added 26 Dec 2026 (desk scenes, round 2)
 doc_bl2_p603.jpg | Battles and Leaders of the Civil War, vol. 2, p. 603 (the editors' note on the losses at Antietam: "There is not the slightest reason for doubting that many of the 'missing' of Lee's army were killed"; the sentence runs from the last line of the left column to the first line of the right one; opened and read) | Internet Archive | https://archive.org/details/battlesleadersof02john (leaf n628) | public domain by age (published before 1931)
 desk/assets/letterman_head.png | Jonathan Letterman, crop (x 1856-1996, y 1532-1727) of loc_2018666256 (Gardner, 3 October 1862), eighth from the left in the Library of Congress name order; enlarged and lightened (tone only), nothing painted | Library of Congress | https://www.loc.gov/item/2018666256/ | LoC: No known restrictions on publication
+
+### Added 26 Dec 2026 (commander portraits of the reworked film; crop, grey, contrast and size only, nothing painted)
+desk/assets/sumner_head.png | Edwin V. Sumner, studio card | Library of Congress | https://www.loc.gov/item/2023632121/ | rights line to be read again on the page before publishing
+desk/assets/mansfield_head.png | Joseph K. F. Mansfield, studio card | Library of Congress | https://www.loc.gov/item/2021636784/ | rights line to be read again on the page before publishing
+desk/assets/french_head.png | William H. French, Brady card of 1862 | Library of Congress | https://www.loc.gov/item/2023630155/ | rights line to be read again on the page before publishing
+desk/assets/dh_hill_head.png | Daniel Harvey Hill in uniform | Wikimedia Commons, File:Daniel Harvey Hill.jpg | https://commons.wikimedia.org/wiki/File:Daniel_Harvey_Hill.jpg | licence line to be read on the page before publishing
+desk/assets/toombs_head.png | Robert Toombs, Brady-Handy portrait, in civilian clothes (not a picture of 1862) | Wikimedia Commons, File:CSA SecState Toombs (cropped).jpg | https://commons.wikimedia.org/wiki/File:CSA_SecState_Toombs_(cropped).jpg | licence line to be read on the page before publishing

@@ -26,7 +26,7 @@ const k="p-1", G="Alexander Gardner · Library of Congress", tGa=P(k,"Alexander"
 D.date(0,"19 SEPTEMBER 1862");
 D.cam(0,4.4,{x:1420,y:740,s:.72,tilt:15,rot:-.6},"sine.inOut"); D.drift(4.4,8,{push:.07}); GOON(tBr-.3,2.4,-70,30,1.1);
 D.slip(tGa,tBr-.42,"ALEXANDER GARDNER",S(0,{size:56})); D.slip(tGi,tBr-.42,"JAMES GIBSON",S(1,{top:270,size:56}));
-ARMY("blue",[[1467,857],[1330,915],[1199,966],[1060,1030],[960,1130],[880,1240]],4,-1,tBr-.4,tBr+.4,{id:"the-army-follows-to-the-river"}); const wg=wagon([1385,890],0,{k:.62,until:tPh-.1}); D.move(wg,[[1330,900],[1238,880],[1236,770]],.3,tSe-.2,"sine.inOut"); D.land("the-camera-is-set-up",tSe,"the wagon mark stands on the field"); D.ring([1236,770],P(k,"camera"),{w:120,h:90,until:tPh-.1,id:"ring-camera"});
+ARMY("blue",[[1467,857],[1330,915],[1199,966],[1060,1030],[960,1130],[880,1240]],4,-4.5,tBr+3.1,tBr+.4,{id:"the-army-follows-to-the-river"}); const wg=wagon([1385,890],0,{k:.62,until:tPh-.1}); D.move(wg,[[1330,900],[1238,880],[1236,770]],.3,tSe-.2,"sine.inOut"); D.land("the-camera-is-set-up",tSe,"the wagon mark stands on the field"); D.ring([1236,770],P(k,"camera"),{w:120,h:90,until:tPh-.1,id:"ring-camera"});
 D.slip(tBr,tPh-.42,"MATHEW BRADY",S(0,{size:60})); 
 D.cam(tPh-.2,3.0,{x:1298,y:830,s:.95,tilt:11,rot:0},"sine.inOut"); D.drift(tPh+2.8,4,{push:.04});
 D.picture(tCh,tAnd-.42,{img:"loc_2018671471_antietam-maryland-dunker-church-on-battlefie.jpg",cap:"DUNKER CHURCH, SEPTEMBER 1862",credit:G,w:560,h:420,left:70,top:190,rot:-1.4,kenburns:{from:[2.1,-6,5],to:[2.2,-6,5]}});

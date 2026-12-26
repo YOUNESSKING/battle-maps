@@ -8,13 +8,14 @@ own coefficients in the print's coordinates), <shot>_uv.json (where the print is
 import hashlib, json, os, subprocess, sys
 import numpy as np
 from PIL import Image
-W = os.environ.get('FIRST_LIGHT_WORK', '/home/user/kits/first-light/work_kingsmountain'); R = '/home/user/battle-maps'; D = f'{R}/kingsmountain/desk'; HERE = os.path.dirname(os.path.abspath(__file__))
+W = os.environ.get('FIRST_LIGHT_WORK', '/home/user/kits/first-light/work_kingsmountain'); R = '/home/user/battle-maps'; FILM = os.environ.get('FILM', 'kingsmountain'); D = f'{R}/{FILM}/desk'; HERE = os.path.dirname(os.path.abspath(__file__))
 os.environ.setdefault('BLENDER', next((p for p in ('/opt/blender/blender-4.4.1-linux-x64/blender', '/home/user/kits/blender-4.4.1-linux-x64/blender') if os.path.exists(p)), '/opt/blender/blender-4.4.1-linux-x64/blender'))
 sys.path.insert(0, f'{D}/plate_tools'); import plate_colour as pc
 SHOTS = {
  'rise': dict(sheet='kmwide', plate='kmwide/whole_nokey', n=108, join=107, out='shotA_rise', view='.715101,-741.698,-209.234', move='--from-uv .6205,.642 --cover-from .22'),
  'pullback': dict(sheet='carolinas', plate='carolinas/corner', n=210, join=0, out='shotB_pullback', view='.545,-61.286,-62.726', move='--back 1.45 --tilt-to 28 --az-to 6'),
 }
+if os.path.exists(f'{D}/moves.json'): SHOTS = json.load(open(f'{D}/moves.json'))['shots']      # another film's own two shots: FILM=antietam FIRST_LIGHT_WORK=... render_move.py rise
 def coef(png, M, sheet):              # the same fit as desk/plate_tools/render_plates.py grade()
     im = Image.open(png).convert('RGB'); w, h = im.size; q = 8 * w // 3840; a = np.asarray(im.resize((w // q, h // q), Image.BOX)).astype(float)
     u, v, ok = where(M, a.shape[1], a.shape[0], q); ok &= (u > .01) & (u < .99) & (v > .01) & (v < .99)
@@ -33,23 +34,23 @@ def grade(raw, out, M, k, mean, G, c):
     uv, m = pc.uv_mask(G, w, h); Image.fromarray(pc.apply((im * 255 + .5).astype('uint8'), uv, m, c, pc.LEVEL, base=base)).save(out + '.part', 'PNG'); os.replace(out + '.part', out)      # the map in the sheet's colours, with the plate's own coefficients
 def main():
     name = sys.argv[1]; s = SHOTS[name]; frames = sys.argv[sys.argv.index('--frames') + 1] if '--frames' in sys.argv else 'all'; sheet = f"{D}/sheets/{s['sheet']}/sheet_nokey.jpg"
-    pa = json.load(open(f'{D}/plates.json'))['plates'][s['plate']]['args'].split(); samples = '8'
+    pa = json.load(open(f'{D}/plates.json'))['plates'][s['plate']]['args'].split(); samples = '8'; res = os.environ.get('MOVE_RES', '1920x1080'); q = int(res.split('x')[0]) / 1920      # MOVE_RES=1280x720 = a faster first pass, enlarged when it is encoded
     h = hashlib.sha256(open(sheet, 'rb').read())
     for f in (f'{HERE}/km_move.py', f'{D}/plate_tools/km_plate_aim.py'): h.update(open(f, 'rb').read())
-    h.update(json.dumps([s, pa, samples]).encode()); d = f'{W}/moves/{name}_{h.hexdigest()[:10]}'; os.makedirs(d, exist_ok=True); uvf = f'{W}/moves/{name}_uv.json'; out = f"{W}/out/{s['out']}"
+    h.update(json.dumps([s, pa, samples] + ([res] if q != 1 else [])).encode()); d = f'{W}/moves/{name}_{h.hexdigest()[:10]}'; os.makedirs(d, exist_ok=True); uvf = f'{W}/moves/{name}_uv.json'; out = f"{W}/out/{s['out']}"
     if frames == 'all' and os.path.exists(out + '.DONE') and d in open(out + '.DONE').read(): print('already complete', out + '.mp4'); return
     print('frames folder', d, flush=True)
-    r = subprocess.run(['bash', f'{W}/render_plate_aim.sh', sheet, f'{d}/base', '--sheet', 'print', '--paper', 'b9a985', '--flag-clear', '40', '--dof', 'sharp', '--grid', '65x37', '--res', '1920x1080', '--threads', '0', '--no-render', *pa,
-        '--move', name, '--view-crop', s['view'], '--n', str(s['n']), '--frames-dir', d, '--frames', frames, '--shot-samples', samples, '--uv', uvf, *s['move'].split(), *(['--plan-only'] if '--plan' in sys.argv else [])], env={**os.environ, 'DRIVER': f'{HERE}/km_move.py'})
+    r = subprocess.run(['bash', f'{W}/render_plate_aim.sh', sheet, f'{d}/base', '--sheet', 'print', '--paper', 'b9a985', '--flag-clear', '40', '--dof', 'sharp', '--grid', '65x37', '--res', res, '--threads', '0', '--no-render', *pa,
+        '--move', name, '--view-crop', s['view'], '--n', str(s['n']), '--frames-dir', d, '--frames', frames, '--shot-samples', samples, '--uv', uvf, *s['move'].split(), *(['--plan-only'] if '--plan' in sys.argv else [])], env={**os.environ, 'DRIVER': f'{HERE}/km_move.py', 'PLATE_DRIVER': f'{D}/plate_tools/km_plate_aim.py'})
     if r.returncode: sys.exit('Blender stopped; run the same command again to resume')
     if '--plan' in sys.argv: return
     uv = json.load(open(uvf)); png = f"{W}/plates/{s['plate']}.png"; have = [n for n in range(s['n']) if os.path.exists(f'{d}/f_{n:04d}.png')]
     if not (os.path.exists(png) and os.path.exists(png[:-4] + '.key')): sys.exit(f"waiting for the plate {s['plate']} (it gives the grade): run again when it exists")
     pj = json.load(open(png[:-4] + '.corners.json')); k, mean = coef(png, np.array(pj['flat_mapping']['through_print_corners_flat']['matrix_print_unit_square_to_pixels']), sheet)
     c = pc.fit(np.asarray(Image.open(png).convert('RGB')), np.array(pj['print_grid']['points'], 'float32'), np.asarray(Image.open(sheet).convert('RGB')))
-    for n in have: grade(f'{d}/f_{n:04d}.png', f'{d}/g_{n:04d}.png', fit(uv[str(n)], 1), k, mean, np.array(uv[str(n)], 'float32')[:, 2:].reshape(21, 33, 2), c)
+    for n in have: grade(f'{d}/f_{n:04d}.png', f'{d}/g_{n:04d}.png', fit(uv[str(n)], q), k, mean, np.array(uv[str(n)], 'float32')[:, 2:].reshape(21, 33, 2) * q, c)
     if frames != 'all': return
     assert len(have) == s['n']; os.makedirs(f'{W}/out', exist_ok=True)
-    subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-y', '-framerate', '30', '-i', f'{d}/g_%04d.png', '-frames:v', str(s['n']), '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart', out + '.w.mp4'], check=True); os.replace(out + '.w.mp4', out + '.mp4')
+    subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-y', '-framerate', '30', '-i', f'{d}/g_%04d.png', '-frames:v', str(s['n']), *(['-vf', 'scale=1920:1080:flags=lanczos'] if q != 1 else []), '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart', out + '.w.mp4'], check=True); os.replace(out + '.w.mp4', out + '.mp4')
     open(out + '.DONE', 'w').write(json.dumps({'frames_dir': d, 'n': s['n'], 'uv': uvf})); print('DONE', out + '.mp4')
 if __name__ == '__main__': main()

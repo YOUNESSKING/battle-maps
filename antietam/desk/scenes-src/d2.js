@@ -43,23 +43,23 @@ const WALK=(side,road,lead,i,gap,legs,t0)=>{ const u=D.unit(side,road[0],{hidden
 /* ---- Lee: Leesburg, White's Ford, Frederick; then the five columns of Special Orders 191 ---- */
 const RR=[[1240,1210],[1322,1078],[1363,1015],[1397,980],[1420,925],[1418,874],[1370,861],[1343,842]], RL=D.path(RR), redLead=D.track(350);
 redLead.to(.2,4.2,RL.L*.50,"none").to(4.4,Math.max(3,tFr-4.6),RL.L*.80,"none");
-const LINE=[822,836,850,864,878], RX=1288;                                                    // on the ridge, west of the creek
+const LINE=[816,834,852,870,888], RX=1288;                                                    // on the ridge, west of the creek
 const reds=[
-  WALK("red",RR,redLead,0,122,[[tRe-1.2,3.6,[[1370,861],[1343,842],[1331,829],[1318,797],[1306,768]]],[t14+.2,3.4,[[1318,797],[1329,824]]],[tNi+.4,3.6,[[1316,838],[1306,850]]],[tGa-.3,2.4,[[1298,836],[RX,LINE[0]]]]],.05),   // Longstreet: Hagerstown, back to the pass, over the creek
-  WALK("red",RR,redLead,1,122,[[tRe-.7,3.0,[[1370,861],[1343,842]]],[t13,2.6,[[1333,842]]],[tNi+.8,3.6,[[1322,852],[1308,866]]],[tGa-.1,2.4,[[RX,LINE[1]]]]],.05),                               // D. H. Hill: Boonsboro and the pass
+  WALK("red",RR,redLead,0,122,[[tRe-1.2,3.6,[[1370,861],[1343,842],[1331,829],[1318,797],[1306,768]]],[t14+.2,3.4,[[1318,797],[1318,810]]],[tNi+.4,3.6,[[1310,828],[1300,840]]],[tGa-.3,2.4,[[1298,836],[RX,LINE[0]]]]],.05),   // Longstreet: Hagerstown, back to the pass, over the creek
+  WALK("red",RR,redLead,1,122,[[tRe-.7,3.0,[[1370,861],[1343,842]]],[t13,2.6,[[1322,842]]],[tNi+.8,3.6,[[1316,856],[1302,868]]],[tGa-.1,2.4,[[RX,LINE[1]]]]],.05),                               // D. H. Hill: Boonsboro and the pass
   WALK("red",RR,redLead,2,122,[[t9+.4,Math.max(4,t3c+1.6-t9),[[1370,861],[1343,842],[1328,832],[1285,812],[1245,812],[1217,850],[1262,908]]],[tGa+.2,3.6,[[1256,885],[1272,872],[RX,LINE[2]]]]],.05), // Jackson: round by Martinsburg, back over the ford at Shepherdstown
   WALK("red",RR,redLead,3,122,[[t9+1.0,Math.max(3.4,t3c+1.4-t9-1),[[1385,868],[1345,884],[1328,896]]],[tGa+.5,3.8,[[1296,946],[1256,900],[1272,872],[RX,LINE[3]]]]],.05),                        // McLaws: Maryland Heights
   WALK("red",RR,redLead,4,122,[[t9+1.4,Math.max(3.4,t3c+1.4-t9-1.2),[[1372,939],[1330,942]]],[tGa+.9,4.2,[[1290,948],[1256,900],[1272,872],[RX,LINE[4]]]]],.05)];                                // Walker: Loudoun Heights
 D.land("lee-crosses",tAc,"the red column is on the river");
 D.thread(RR.slice(0,6),.2,tFr,{colour:"red",until:t9+1.2,ease:"none",w:6});
-bn(reds[0],"red","Lee","lee_head.png",tLee,tNi-.3,{dx:0,k:1.2});
+bn(reds[0],"red","Lee","lee_head.png",tLee,tIf-.1,{dx:-190,dy:70,k:1.2}); bn(reds[0],"red","Lee","lee_head.png",t14+1.6,tNi-.3,{dx:-190,dy:70,k:1.2,id:"banner-lee-pass"});
 /* ---- McClellan: Washington, Rockville, Frederick, South Mountain, the east bank ---- */
 const BR=[[1555,1105],[1512,1030],[1470,962],[1432,905],[1418,874],[1395,868],[1370,861],[1343,842],[1331,831]], BL=D.path(BR), blueLead=D.track(0), atF=BL.L*.70;
 blueLead.to(tMc-.2,t9-tMc,atF*.60,"power1.out").to(t9+.2,tIf-t9,atF*.72,"none").to(tIf-.1,t13-tIf+.6,atF*1.0,"none").to(tNo,t14-tNo,atF*1.06,"none");
-const BX=1324, BY=[815,829,843,857,871], PASS=[[1352,820],[1356,836],[1354,852],[1346,882],[1374,846]];
+const BX=1324, BY=[812,830,848,866,884], PASS=[[1366,796],[1372,824],[1370,852],[1358,884],[1408,838]];
 const blues=[0,1,2,3,4].map(i=>WALK("blue",BR,blueLead,i,112,[[t14+.1*i,2.6+.15*i,[[1385,865],PASS[i]]],[tDk-.6+.1*i,1.6,[[PASS[i][0]-10,PASS[i][1]]]],[tFs-1.4+.25*i,3.2,[[1343,842],[BX+16,BY[i]+[10,6,2,1,0][i]],[BX,BY[i]]]],...(i<2?[[t16+.3+.45*i,Math.max(3,tX-t16+1.2),[[1319,806+4*i],[1311,800+2*i],[1303-6*i,806+3*i]]]]:[])],tMc-.1+.12*i));
 D.thread(BR.slice(0,5),tMc,t13-tMc,{colour:"blue",until:t14,ease:"none",w:6});
-bn(blues[0],"blue","McClellan","mcclellan_head.png",tMc,tNi-.3,{k:1.2});
+bn(blues[0],"blue","McClellan","mcclellan_head.png",tMc,tNi-.3,{dx:200,dy:40,k:1.2});
 KEY(P(a,"Union"),t9-.1);
 /* a-1: what Lee wrote from Frederick */
 name("frederick",tFr,t14-.1);
