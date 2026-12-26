@@ -1,10 +1,13 @@
 Antietam: what happened to the 23,000 who fell: titles. Format: a line "A  MAIN (vidIQ nn)", then the title alone on the next line, then why it is literally true.
 
-A  MAIN (vidIQ TODO)
-TODO
+A  MAIN (vidIQ not scored: a paid call, the owner has not been asked)
+Antietam Was America's Bloodiest Day of Battle — So What Happened to the 23,000 Who Fell?
+True: the bloodiest single day of battle in American history (the words "of battle" are kept on purpose); 22,717 killed, wounded, missing or captured, "some 23,000" (FACT_NOTES P1 184, 196, 218-223).
 
-B  Test & Compare (vidIQ TODO)
-TODO
+B  Test & Compare (vidIQ not scored)
+The Battle of Antietam Lasted 12 Hours — What Happened to the 23,000 Men Who Fell?
+True: about twelve hours of combat (P1 166); 23,000 as above.
 
-C  Test & Compare (vidIQ TODO)
-TODO
+C  Test & Compare (vidIQ not scored)
+23,000 Fell at Antietam in One Day — Where Did the Wounded, the Dead and the Missing Go?
+True: 3,654 killed, 17,292 wounded, 1,771 missing or captured (P1 181-183); the film follows each group.

@@ -70,8 +70,17 @@
  "cards": [],
  "cuts": [],
  "flags": {
-  "year": null,
-  "drawn": []
+  "year": 1862,
+  "drawn": [
+   {
+    "file": "assets/media/us34_flag.png",
+    "side": "us"
+   },
+   {
+    "file": "assets/media/csa1_13_flag.png",
+    "side": "cs"
+   }
+  ]
  },
  "sfx": {
   "stem": "build/v9/fx_stem.wav",

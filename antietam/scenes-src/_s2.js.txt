@@ -43,7 +43,7 @@ FIRE(["m1"], ["h1"], 47.0);
 // the Twelfth Massachusetts, at the east side of the corn
 const MA = TAG("b5", `12TH MASSACHUSETTS${BAR(BLUE_C)}<div class="b" style="color:${OX}">LOST 2 OF EVERY 3</div>`, 110, -116, 48.06, 53.6, 40); { const b = MA.querySelector(".b"); gsap.set(b, { height: 0, opacity: 0, overflow: "hidden" }); tl.to(b, { height: 46, opacity: 1, duration: 0.09 }, 49.84); }
 THIN("b5", 46.8, 1, 1); GO("r3", 45.8, 47.6, [1545, 922]); FIRE(["r3"], ["b5"], 47.4, { n: 6 }); BARTO(MA, 0.33, 49.9, 1.2); THIN("b5", 50.1, 0.7, 0.8); THIN("b5", 51.0, 0.5, 0.7);
-FIRE(["b5", "m3"], ["r3"], 51.5); FIRE(["r3"], ["b5"], 51.85);
+FIRE(["b5", "m3"], ["r3"], 51.5, { n: 7 }); FIRE(["r3"], ["b5"], 51.85, { n: 7 });
 PAPERS("right:96px;top:640px", 58.0, [["ABOUT 8,000", 54.44, 74], ["FALLEN", 55.73, 54, OX]]);
 LEAVE("h1", 52.6, 0, 60, 1.2); GO("h2", 53, 55.5, [1240, 1060]); GO("r3", 53, 56, [1500, 1075]); LEAVE("b5", 53.8, 0, -50, 1.2); GO("r1", 50, 56, [1130, 1090]); GO("m1", 53, 56, [1450, 860]); GO("m3", 53, 56, [1610, 900]);
 // the West Woods

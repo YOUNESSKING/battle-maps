@@ -189,6 +189,7 @@ for (a, b_real, name) in SEGS:
     SX = cnS + musS + fr[:n] * (1 - FDK * venv)[:, None]; vo = vo + SX   # r14i: the fire ducked 60 % under the voice
     # battle bed: the 3D films' distant-warfare ambience, battle windows only (from the first visible shot), 1 s fades, -23 dB, ducked 35 %
     tb = (sh[0][0] - 0.8) if sh else (guns[0][0] - 1.0) if guns else None
+    if tb is not None: tb = max(0.0, tb)   # a shot in a piece's first 0.8 s: the bed starts with the piece (Antietam s1), never before it
     if tb is not None and tb < d - 1:
         amb = rd(f"{GM}/cand5_distant-warfare.mp3", None, 70, d - tb + 0.5); amb = np.pad(amb, ((0, max(0, int((d - tb) * SR) + 1 - len(amb))), (0, 0)))
         i0 = int(tb * SR); m = n - i0; e = np.clip(np.minimum(np.arange(m) / SR, (m - np.arange(m)) / SR) / 1.0, 0, 1)

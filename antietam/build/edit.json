@@ -93,8 +93,7 @@
      "fallback": true
     }
    ],
-   "dissolve": 0,
-   "swing": 14
+   "dissolve": 12
   },
   {
    "id": "s2",
