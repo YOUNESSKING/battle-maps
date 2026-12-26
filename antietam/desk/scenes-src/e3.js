@@ -16,6 +16,9 @@ const MARKQ=(list)=>[...document.querySelectorAll(".mq:not(.used)")].forEach((e,
 /* the home sheet's name "Antietam" stands clear of the red ring */
 const nameClear=(px)=>{ D.place("sharpsburg").lb.style.transform=`translate(${-px}px,0)`; };
 const S="sharpsburg", F="frederick", X="e-6";
+/* an army on its road (rework): n boxes walk ROAD one behind the other, a box length apart at every zoom; a box shows once it has left the start; the road is drawn behind them. The slips stay few: the map tells it */
+const ARMY=(side,road,n,t0,d,until,o)=>{ o=o||{}; const R=D.path(road), k=o.k||.8, lead=D.track(o.from||0).to(t0,d,1,o.ease||"sine.inOut"), gone=D.track(1).to(until-.4,.4,0), us=[]; for(let i=0;i<n;i++){ const u=D.unit(side,road[0],{hidden:true,k}); u.dt=null; const q=t=>lead.at(t)*R.L-i*(o.gap||118)*k/D.camAt(t).s; u.pos=t=>R.at(Math.max(0,q(t))); u.op={at:t=>t<t0-.2?0:Math.max(0,Math.min(1,(q(t)+(i?0:30))/24+(i?0:.2)))*gone.at(t),to(){return this;}}; us.push(u); }
+  if(!o.noroad) D.thread(road,t0,d,{colour:side,until:until-.1,ease:"sine.inOut",w:5}); if(o.id) D.land(o.id,t0,o.what||"the boxes are on the road"); return us; };
 D.init({start:{x:1500,y:880,s:.6,tilt:16,rot:-.8}});
 off("harpers_ferry",F,"hagerstown","washington","baltimore","harrisburg"); nameClear(150); ringOn(S,{w:120,h:84});
 const tO=P(X,"In October"), tFr=P(X,"Frederick's"), t4=P(X,"four hundred"), t2=P(X,"two hundred"), tLa=P(X,"The last"), tSm=P(X,"Smoketown"), tCl=P(X,"close"), tSp=P(X,"spring"), tSo=P(X,"Some of"), tCp=P(X,"The captain"), tOl=P(X,"Oliver"), tSu=P(X,"Supreme"), tJo=P(X,"John"), tH=P(X,"hit five"), tSe=P(X,"senator"), tGo=P(X,"governor"), tCB=P(X,"Clara"), tRC=P(X,"American Red"), tTh=P(X,"They were"), tDe=P(X,"The dead"), wEnd=P(X,"fields")+.75;
@@ -23,13 +26,13 @@ D.date(0,"1862"); D.date(P(X,"October"),"OCTOBER 1862");
 D.place(S).nm.to(tO-.3,.25,0);
 D.to(F,tO-.4,2.2,1.05,{dx:-300,dy:120,tilt:12,rot:-.2}); D.drift(tO+1.9,5.6,{push:.05});
 D.place(F,{t:tFr}); D.place(F,{hide:tLa-.3}); D.pin([1402,876],"blue",{t:tFr,k:1.6,until:tLa-.3,id:"pin-frederick"});
-D.slip(t4,tLa-.35,"ABOUT 400 BACK TO DUTY",{right:110,top:160,size:64}); D.slip(t2,tLa-.35,"253 BURIED",{right:110,top:300,size:64,ox:true});
+ARMY("blue",[[1407,882],[1390,915],[1372,945],[1352,962],[1330,1000]],3,t4-.5,tLa-t4+.4,tLa+.2,{id:"back-to-duty",what:"men go back to the army"}); D.slip(t4,tLa-.35,"ABOUT 400 BACK TO DUTY",{right:110,top:160,size:64}); D.slip(t2,tLa-.35,"253 BURIED",{right:110,top:300,size:64,ox:true});
 /* Smoketown is a place of the valley sheet: here it is named on a slip, with no pin */
 D.cam(tLa-.3,2.2,{x:1400,y:850,s:1.45,tilt:9,rot:0}); D.drift(tLa+2,4.8,{push:.04});
 D.slip(P(X,"field hospital"),tSo-.35,"THE LAST FIELD HOSPITAL",{right:110,top:170,size:52}); D.slip(tSm,tSo-.35,"SMOKETOWN",{right:110,top:285,size:64,ox:true});
-D.slip(tCl,tSo-.35,"LAST TO CLOSE",{right:110,top:425,size:52}); D.date(tSp,"SPRING 1863");
+D.date(tSp,"SPRING 1863");
 /* two of the wounded with long lives; Clara Barton, who nursed them, stands alone */
-D.cam(tSo-.4,2.6,{x:1500,y:860,s:.5,tilt:18,rot:-1}); D.drift(tSo+2.4,tCB-tSo-3.2,{push:.03}); D.date(tSo,null);
+D.cam(tSo-.4,2.6,{x:1450,y:850,s:.41,tilt:21,rot:-1.2}); D.drift(tSo+2.4,tCB-tSo-3.2,{push:.03}); D.date(tSo,null);
 D.line(P(X,"long lives"),tCp-.3,"LONG LIVES AHEAD",{top:800,size:62});
 const row=[[1100,900],[1500,900],[1900,900]], E=tDe-.5, Q=tCB-.4, by=(p,s,t,o)=>D.tag(p,s,Object.assign({t,dx:-150,dy:40,size:40,rot:0,until:Q},o||{}));
 const mid=(f)=>{ const b=f.c.style.transform; D.always(()=>{ if(!f.__m){ const w=f.c.offsetWidth; if(w){ f.__m=1; f.c.style.transform=b.replace(/translate\([^,]*,/,`translate(${-w/2}px,`); } } }); return f; };

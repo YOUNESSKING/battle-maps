@@ -2,18 +2,21 @@
 usage: python3 desk/build_desk.py SCENE SHEET FIRST_PARA LAST_PARA [--pre S] [--post S] [--audio DIR] [--no-lint]
   SCENE  -> desk/scenes-src/SCENE.js (plain JS that uses D)            SHEET -> desk/sheets/SHEET/ (make_sheet.py)
   duration = start of FIRST_PARA .. start of the paragraph after LAST_PARA (end of the audio when it is the last), from audio/timing.json;
-  --pre starts S earlier (the opening: 1.0), --post runs S longer. Word times (audio/word_times.json) become scene seconds.
+  --pre starts S earlier (the opening: 1.0), --post runs S longer; --end-word "At first" ends the scene on these words of LAST_PARA. Word times (audio/word_times.json) become scene seconds.
 Output desk/scenes/SCENE/ = index.html, data.js, scene.js, kit/, assets/ (hard links), hyperframes.json. Every "x.jpg|png|webp" named in the
 scene script is looked for in desk/assets, assets/media/archive, assets/media, assets and linked; a missing file stops the build."""
 import argparse, glob, json, os, re, shutil, subprocess, sys
 K = os.path.dirname(os.path.abspath(__file__)); KM = os.path.dirname(K); R = os.path.dirname(KM)
-a = argparse.ArgumentParser(); [a.add_argument(x) for x in ("scene", "sheet", "first", "last")]; a.add_argument("--pre", type=float, default=0); a.add_argument("--post", type=float, default=0); a.add_argument("--audio", default=f"{KM}/audio"); a.add_argument("--no-lint", action="store_true"); a.add_argument("--plates", nargs="?", const="on", default=os.environ.get("DESK_PLATES") or None, help="on = the 3D desk stills (desk/scenes_p/SCENE); partial = with whatever plates exist (proofs)"); a = a.parse_args()
+a = argparse.ArgumentParser(); [a.add_argument(x) for x in ("scene", "sheet", "first", "last")]; a.add_argument("--pre", type=float, default=0); a.add_argument("--post", type=float, default=0); a.add_argument("--end-word", default=""); a.add_argument("--audio", default=f"{KM}/audio"); a.add_argument("--no-lint", action="store_true"); a.add_argument("--plates", nargs="?", const="on", default=os.environ.get("DESK_PLATES") or None, help="on = the 3D desk stills (desk/scenes_p/SCENE); partial = with whatever plates exist (proofs)"); a = a.parse_args()
 def key(p): return p.get("key") or re.match(r"[A-Z ]*:?\s*([\w-]+)", p["tag"])[1]
 T = json.load(open(f"{a.audio}/timing.json")); W = json.load(open(f"{a.audio}/word_times.json")); P = T["paragraphs"]; ks = [w["key"] for w in W["paragraphs"]]
 if len(ks) != len(P): sys.exit(f"timing.json has {len(P)} paragraphs, word_times.json {len(ks)}: re-run word_times.py")
 bad = [k for k, p, w in zip(ks, P, W["paragraphs"]) if abs(p["start"] - w["start"]) > .05]
 if bad: sys.exit(f"timing.json and word_times.json disagree on {bad}: re-run word_times.py")
 kx = lambda k: ks.index(k if k in ks else "DESK: " + k); i0, i1 = kx(a.first), kx(a.last); t0 = P[i0]["start"] - a.pre; t1 = (P[i1 + 1]["start"] if i1 + 1 < len(P) else T["duration"]) + a.post
+if a.end_word:      # the scene ends on this word of LAST_PARA (a short desk scene before a dive)
+    ws = W["paragraphs"][i1]["words"]; low = [re.sub(r"\W", "", w["w"].lower()) for w in ws]; q = [re.sub(r"\W", "", x.lower()) for x in a.end_word.replace("_", " ").split()]
+    t1 = next(ws[i]["start"] for i in range(len(ws)) if low[i:i + len(q)] == q) + a.post
 if t0 < -1e-6: sys.exit(f"--pre {a.pre} starts before the film")
 n = round((t1 - t0) * 30); dur = n / 30
 PLATES = None

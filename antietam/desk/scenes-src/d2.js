@@ -15,6 +15,9 @@ const still=(u)=>{ u.dt=null; return u; };
 const fromDark=()=>{ D.darkT.v0=.86; D.darkT.to(0,.8,0,"sine.inOut"); };
 const KEY=(t0,t1)=>D.key(t0,t1,[["blue","UNION"],["red","CONFEDERATE"]]);
 const chapter=(t,kicker,title)=>D.chapter(t+.55,{kicker,kickerT:t,title,darkFrom:t-.7});       // after the last spoken word: the title is not narrated
+/* an army on its road (rework): n boxes walk ROAD one behind the other, a box length apart at every zoom; a box shows once it has left the start; the road is drawn behind them. The slips stay few: the map tells it */
+const ARMY=(side,road,n,t0,d,until,o)=>{ o=o||{}; const R=D.path(road), k=o.k||.8, lead=D.track(o.from||0).to(t0,d,1,o.ease||"sine.inOut"), gone=D.track(1).to(until-.4,.4,0), us=[]; for(let i=0;i<n;i++){ const u=D.unit(side,road[0],{hidden:true,k}); u.dt=null; const q=t=>lead.at(t)*R.L-i*(o.gap||118)*k/D.camAt(t).s; u.pos=t=>R.at(Math.max(0,q(t))); u.op={at:t=>t<t0-.2?0:Math.max(0,Math.min(1,(q(t)+(i?0:30))/24+(i?0:.2)))*gone.at(t),to(){return this;}}; us.push(u); }
+  if(!o.noroad) D.thread(road,t0,d,{colour:side,until:until-.1,ease:"sine.inOut",w:5}); if(o.id) D.land(o.id,t0,o.what||"the boxes are on the road"); return us; };
 D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:1440,y:860,s:.33,tilt:23,rot:-1.6}, breathe:false}); bare(...HOME7); fromDark();
 const a="a-1", b="a-2", c="a-3", d="a-4", k="h-1";
 const tSe=P(a,"September"), tLee=P(a,"Lee"), tAc=P(a,"across"), tMa=P(a,"into Maryland"), tMc=P(a,"McClellan's"), tLa=P(a,"far larger"), tFr=P(a,"Frederick"), tIn=P(a,"independence"), tCa=P(a,"He called"), tFew=P(a,"Few did");
@@ -70,6 +73,9 @@ D.date(t13,"13 SEPTEMBER 1862");
 const sh=document.createElement("div"); sh.style.cssText="position:absolute;left:1240px;top:560px;width:430px;height:300px;opacity:0;box-shadow:12px 18px 34px rgba(0,0,0,.6),inset 0 0 60px rgba(120,88,40,.35);background:repeating-linear-gradient(180deg,rgba(60,42,20,0) 0 25px,rgba(60,42,20,.20) 25px 28px),linear-gradient(90deg,rgba(90,64,28,0) 49.2%,rgba(90,64,28,.42) 50%,rgba(255,250,232,.5) 50.8%,rgba(255,250,232,0) 54%),linear-gradient(135deg,#ece0c2,#dccba3)"; document.querySelector("#scr").appendChild(sh);
 { const sy=D.track(620).to(tPa-.4,.4,0,"power3.out").to(t14-.5,.5,-80,"power2.in"), so=D.track(0).set(tPa-.4,1).to(t14-.4,.4,0), sr=D.track(9).to(tPa-.4,.4,-3,"power2.out"); D.always(t=>{ sh.style.opacity=so.at(t); sh.style.transform=`translateY(${sy.at(t).toFixed(1)}px) rotate(${sr.at(t).toFixed(2)}deg)`; }); }
 D.land("the-lost-orders",tPa,"a folded sheet of paper lands beside Frederick"); D.slip(tCo,t14-.4,"LEE’S ORDERS",{left:1290,top:885,size:52,rot:-3,ox:true});
+/* "where the pieces of his army were going": each road is drawn once more, one after the other */
+[[[1420,925],[1385,868],[1343,842],[1331,829],[1318,797],[1306,768]],[[1343,842],[1328,832],[1285,812],[1245,812],[1217,850],[1262,908]],[[1385,868],[1345,884],[1328,896]],[[1420,925],[1372,939],[1330,942]]].forEach((r,i)=>D.thread(r,tSa+.9*i,Math.max(2.5,tNo-tSa-1.8),{colour:"red",until:t14-.2+.1*i,ease:"none",w:7})); D.land("the-pieces-roads",tSa,"the roads of the split army are drawn");
+ARMY("blue",[[1432,905],[1418,874],[1398,868],[1384,865]],2,tNo,t14-tNo+.3,t14+.5,{noroad:1,id:"the-union-army-sets-off"});
 /* a-4: South Mountain */
 D.date(t14,"14 SEPTEMBER 1862");
 D.ring([1343,843],tSM,{w:330,h:330,until:tNi-.1,id:"ring-south-mountain"}); D.slip(tSM,tNi-.1,"SOUTH MOUNTAIN",{left:110,bottom:130,size:54});
@@ -80,7 +86,7 @@ bn(reds[2],"red","Jackson","jackson_head.png",tJa,tGa+.2,{k:1.1,dx:-150});
 /* h-1: Harpers Ferry falls; both armies come to the creek */
 D.night(t12-1.0,false);
 D.num(t12,tGa-.3,{n:"12,000+",caption:"UNION SOLDIERS",size:140,right:90,top:110,id:"12000-surrender"});
-D.slip(tSu,tGa-.3,"SURRENDER",{right:110,top:410,size:60,ox:true}); D.hide(gar,tSu+.25,.5);
+D.slip(tSu,tGa-.3,"SURRENDER",{right:110,top:410,size:60,ox:true}); D.hide(gar,tSu+.25,.5); [[[1278,880],[1290,903]],[[1338,884],[1316,904]],[[1336,948],[1314,934]]].forEach((r,i)=>{ const u=still(D.unit("red",r[0],{t:tH2-1.2+.1*i,k:.8})); D.move(u,[r[1]],tH2-.8+.1*i,Math.max(3,t12-tH2+.6)); D.hide(u,tGa-.2,.4); }); D.land("the-ring-closes",tH2,"the red boxes close on Harpers Ferry");
 D.date(t15,"15 SEPTEMBER 1862");
 D.land("boxes-on-the-ridge",tRi,"the red boxes come together on the ridge");
 bn([RX-6,830],"red","Lee","lee_head.png",tGa+.4,null,{dx:-200,dy:120,k:1.2,id:"banner-lee-ridge"}); bn([BX+6,830],"blue","McClellan","mcclellan_head.png",P(k,"McClellan's"),null,{dx:200,dy:120,k:1.2,id:"banner-mcclellan-creek"});

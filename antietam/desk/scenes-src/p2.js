@@ -16,32 +16,34 @@ const MARKQ=(list)=>[...document.querySelectorAll(".mq:not(.used)")].forEach((e,
 /* the home sheet's name "Antietam" stands clear of the red ring */
 const nameClear=(px)=>{ D.place("sharpsburg").lb.style.transform=`translate(${-px}px,0)`; };
 const S="sharpsburg", NY=[2661,262];      // New York City by the sheet's own projection (40.71 N, 74.00 W); the harbour is painted there
+/* the camera travels on: from where it is at t by dx, dy map px, k times closer */
+const GOON=(t,d,dx,dy,k)=>{ const c=D.camAt(t); D.cam(t,d,{x:c.x/2+dx,y:c.y/2+dy,s:c.s*(k||1),tilt:c.tilt,rot:c.rot},"sine.inOut"); };
 D.init({start:{x:1500,y:800,s:.44,tilt:19,rot:-1.2}});
 off("harpers_ferry","frederick","hagerstown","washington","baltimore","harrisburg");
 nameClear(150); ringOn(S,{w:120,h:84});
 /* ---- p-2 the gallery ---- */
 const o1=P("p-2","October"), tPi=P("p-2","pictures"), tGa=P("p-2","gallery"), tBr=P("p-2","Broadway"), tUn=P("p-2","under his"), tPl=P("p-2","placard"), tDe=P("p-2","The Dead"), tFi=P("p-2","For the first"), tPh=P("p-2","photographs"), t3=P("p-3","The New");
 D.date(o1,"OCTOBER 1862");
-D.cam(.9,2.6,{x:1960,y:640,s:.5,tilt:17,rot:-1}); D.drift(3.6,7.4,{push:.05});
+D.cam(.9,2.6,{x:1960,y:640,s:.42,tilt:20,rot:-1}); D.drift(3.6,7.4,{push:.05}); GOON(tFi-3.4,2.4,60,-30,1.06);
 D.thread([S,[1700,700],[2250,430],NY],tPi,1.2,{colour:"blue",until:tFi-.2}); D.land("thread-to-new-york",tPi,"the thread sets off");
 D.pin(NY,"blue",{t:tGa,k:1.6,until:tFi-.2,id:"pin-gallery"});
 D.tag(NY,"NEW YORK",{t:tGa,dx:-420,dy:-34,size:46,rot:0,until:tPl-.3});
-D.slip(tBr,tPl-.3,"BRADY’S GALLERY, BROADWAY",{right:110,top:430,size:52}); D.slip(tUn,tPl-.3,"UNDER HIS OWN NAME",{right:110,top:560,size:52,ox:true});
-D.slip(tPl,tDe-.4,"A PLACARD AT THE DOOR",{left:560,top:470,size:54});
+D.slip(tBr,tPl-.3,"BRADY’S GALLERY, BROADWAY",{right:110,top:430,size:52}); 
+
 D.quote(tDe,tFi-.4,{text:"The Dead of Antietam",by:"THE PLACARD AT BRADY’S DOOR",left:380,top:360,width:1000,size:112,id:"placard"});
 D.cam(tFi-.5,2.6,{x:1540,y:830,s:.66,tilt:15,rot:-.7}); D.drift(tFi+2.2,4.6,{push:.04});
 D.slip(P("p-2","first time"),t3-.5,"FOR THE FIRST TIME",{left:110,bottom:130,size:58});
-D.slip(P("p-2","their own"),t3-.5,"THEIR OWN DEAD",{left:110,bottom:250,size:58,ox:true});
+
 D.picture(tPh,P("p-2","battlefield")+.7,{img:"dead_wide_loc_2018671462_dunker_church.jpg",cap:"THE DUNKER CHURCH",credit:"A. Gardner, 1862 · Library of Congress",w:520,h:380,focus:"70% 45%",right:150,top:210,kenburns:{from:[1.26,-6,0],to:[1.24,-6,0]}});
 /* ---- p-3 the Times ---- */
 const NYT={img:"doc_nyt_brady_p5.jpg",pageW:7056,pageH:9776,xh:20,pitch:46.5};
 const tTi=P("p-3","Times"), tCa=P("p-3","Then came"), tIf=P("p-3","If he"), t4=P("p-4","Doctor");
-D.cam(t3-.2,2.4,{x:1700,y:760,s:.5,tilt:17,rot:-1}); D.drift(t3+2.3,19,{push:.05});
+D.cam(t3-.2,2.4,{x:1620,y:800,s:.42,tilt:20,rot:-1.2}); D.drift(t3+2.3,19,{push:.05});
 D.date(P("p-3","New York")+0,"20 OCTOBER 1862");
 CAP(D.doc(tTi,t4-.35,Object.assign({full:true,hold:1.1,w:1800,h:470,crop:[2301,2262],scrollTo:[{t:tCa+.5,dur:1.3,y:4272}],cap:"The New York Times, 20 October 1862, page 5",id:"doc-times",marks:[
   {rect:[2808,2404,504,46],t:P("p-3","We see"),dur:1.4,id:"mark-we-see"},{rect:[2350,2452,436,46],t:P("p-3","paper"),dur:1.2,id:"mark-paper-at-breakfast"},{rect:[2800,2452,512,46],t:P("p-3","but dismiss"),dur:1.3,id:"mark-dismiss"},{rect:[2350,2497,292,46],t:P("p-3","with the"),dur:.9,id:"mark-coffee"},
   {rect:[3215,4325,97,44],t:tIf,dur:.25,id:"mark-if-he"},{rect:[2350,4371,962,44],t:P("p-3","has not"),dur:2.8,id:"mark-door-yards"},{rect:[2350,4418,505,44],t:P("p-3","and along"),dur:1.0,id:"mark-streets"},{rect:[2862,4418,450,44],t:P("p-3","He has done"),dur:.8,id:"mark-he-has-done"},{rect:[2350,4465,205,42],t:P("p-3","very like"),dur:.9,id:"mark-very-like-it"}]},NYT)),tTi+1.4);
-D.slip(P("p-3","still quoted"),t4-.35,"STILL QUOTED",{right:110,top:150,size:56});
+
 /* ---- p-4 Holmes ---- */
 const tCd=P("p-4","the captain's"), tFd=P("p-4","field"), tLo=P("p-4","looked"), tHe=P("p-4","he buried"), tTp=P("p-4","The pictures"), tNY=P("p-4","New York"), tGr=P("p-4","graves"), tAr=P("p-4","army"), tSh=P("p-4","Sharpsburg"), wEnd=tSh+.8;
 D.date(t4-.3,null); D.date(P("p-4","wrote"),"JULY 1863");

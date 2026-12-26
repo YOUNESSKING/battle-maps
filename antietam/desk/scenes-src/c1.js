@@ -16,6 +16,8 @@ const MARKQ=(list)=>[...document.querySelectorAll(".mq:not(.used)")].forEach((e,
 /* the home sheet's name "Antietam" stands clear of the red ring */
 const nameClear=(px)=>{ D.place("sharpsburg").lb.style.transform=`translate(${-px}px,0)`; };
 const S="sharpsburg", CEM=[1296,936];      // Antietam National Cemetery: on the Boonsboro pike at the east edge of the town
+/* the camera travels on: from where it is at t by dx, dy map px, k times closer */
+const GOON=(t,d,dx,dy,k)=>{ const c=D.camAt(t); D.cam(t,d,{x:c.x/2+dx,y:c.y/2+dy,s:c.s*(k||1),tilt:c.tilt,rot:c.rot},"sine.inOut"); };
 D.init({start:{x:1290,y:700,s:.78,tilt:15,rot:-.8}});
 nameClear(34);
 off("keedysville","boonsboro","shepherdstown","smoketown","botelers_ford","pry_house","roulette_farm","mumma_farm","poffenberger_farm","miller_farm","piper_farm","dunker_church","burnside_bridge");
@@ -24,24 +26,24 @@ const tDe=P("c-1","the dead"), tFa=P("c-1","Families"), tSo=P("c-1","some of"), 
 const ROWS=[["b",1150,590,1],["r",1235,585,1],["b",1310,625,-1],["r",1130,690,1],["b",1225,745,-1],["r",1310,812,1],["b",1370,760,1]], M=[];
 ROWS.forEach(([sd,x,y,k],r)=>{ for(let i=0;i<4;i++) M.push({sd,p:[x+i*22,y+i*5*k],u:GRAVE(sd,[x+i*22,y+i*5*k],tDe+.05*M.length)}); });
 D.land("graves-in-the-fields",tDe,"small head-boards come up over the fields");
-D.drift(0,8.6,{push:.08});
-D.slip(P("c-1","where the"),tFa-.35,"WHERE THE BURIAL DETAILS LEFT THEM",{right:110,top:150,size:46});
+D.drift(0,8.6,{push:.08}); GOON(tFa,2.6,40,-60,1.05);
+
 /* some are taken home */
 [3,8,17,24].forEach((n,i)=>{ const u=M[n].u; D.move(u,[[M[n].p[0]+[60,-90,150,240][i],M[n].p[1]-[170,190,230,200][i]]],tFa+.4+.3*i,3.0); D.hide(u,tFa+2.6+.3*i,.7); M[n].gone=1; }); D.land("some-are-taken-away",P("c-1","Families"),"four head-boards leave the fields");
 D.slip(tHo,tGr-.4,"SOME TAKEN HOME",{right:110,top:150,size:58});
 D.date(P("c-1","eighteen"),"1865");
 D.cam(t65-.3,2.4,{x:1370,y:745,s:.86,tilt:13,rot:-.4}); D.drift(t65+2.1,7,{push:.03});
-D.ring(CEM,tGr,{w:220,h:150,id:"ring-cemetery"}); D.slip(P("c-1","Maryland"),tCe-.35,"MARYLAND BUYS GROUND",{right:110,top:150,size:54});
-D.slip(tCe,c2-.35,"ANTIETAM NATIONAL CEMETERY",{right:110,top:150,size:50}); D.slip(tFi,c2-.35,"THE FIRST PLAN",{right:110,top:560,size:54}); D.slip(tBo,c2-.35,"BOTH ARMIES",{right:110,top:680,size:64});
+D.ring(CEM,tGr,{w:220,h:150,id:"ring-cemetery"}); 
+D.slip(tCe,c2-.35,"ANTIETAM NATIONAL CEMETERY",{right:110,top:150,size:50}); D.slip(tBo,c2-.35,"BOTH ARMIES",{right:110,top:680,size:64});
 /* ---- c-2 ---- */
 const tR=P("c-2","The Park"), tBi=P("c-2","bitterness"), tRu=P("c-2","a ruined"), tOn=P("c-2","Only"), tUn=P("c-2","Union dead"), tDd=P("c-2","dedicated"), tAn=P("c-2","anniversary"), tJo=P("c-2","President"), t47=P("c-2","four thousand"), tFr=P("c-2","from Antietam"), t18=P("c-2","One thousand"), tNn=P("c-2","no name");
 D.slip(c2+.0+(P("c-2","did not")-c2),tR-.3,"IT DID NOT HAPPEN",{right:110,top:180,size:62,ox:true});
-D.slip(P("c-2","two reasons"),tOn-.35,"TWO REASONS",{sub:"National Park Service",right:110,top:150,size:54}); D.slip(tBi,tOn-.35,"BITTERNESS OVER THE WAR",{right:110,top:560,size:48}); D.slip(tRu,tOn-.35,"A RUINED SOUTH",{right:110,top:675,size:48});
+D.slip(P("c-2","two reasons"),tOn-.35,"TWO REASONS",{sub:"National Park Service",right:110,top:150,size:54}); D.slip(tBi,tOn-.35,"BITTERNESS OVER THE WAR",{right:110,top:560,size:48}); 
 /* only the blue ones gather in the plot */
 const blue=M.filter(m=>m.sd==="b"&&!m.gone); blue.forEach((m,i)=>{ const c=i%5, r=Math.floor(i/5), a=tUn+.12*i; D.move(m.u,[[CEM[0]-24+c*12,CEM[1]-16+r*13]],a,1.9,"sine.inOut"); }); D.land("only-union-dead-gather",tUn,"the blue head-boards move into the plot");
 D.cam(tOn-.2,3.2,{x:1372,y:800,s:1.12,tilt:11,rot:0}); D.drift(tOn+3.2,8,{push:.03});
 D.date(tDd,"17 SEPTEMBER 1867"); D.slip(tAn,t47-.6,"FIVE YEARS TO THE DAY",{right:110,top:150,size:54}); D.slip(tJo,t47-.6,"PRESIDENT ANDREW JOHNSON",{sub:"at the dedication",right:110,bottom:50,size:44});
-D.cam(t47-.7,2.6,{x:1375,y:920,s:1.45,tilt:9,rot:0}); D.drift(t47+1.9,10.4,{push:.05});
+D.cam(t47-.7,2.6,{x:1375,y:920,s:1.45,tilt:9,rot:0}); D.drift(t47+1.9,10.4,{push:.05}); GOON(t18-.4,2.8,-20,-30,1.1);
 D.num(t47,null,{n:"4,776",caption:"UNION SOLDIERS",right:110,top:120,size:180,colour:"var(--blue)",id:"4776-union"});
 D.slip(tFr,t18-.6,"ANTIETAM, AND OTHER<br>MARYLAND BATTLEFIELDS",{right:110,top:480,size:46});
 D.num(t18,null,{n:"1,836",caption:"WITHOUT A NAME",right:110,top:480,size:180,colour:"ox",id:"1836-unknown"});

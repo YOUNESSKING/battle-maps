@@ -32,6 +32,11 @@ const ZOOM=(img,iw,ih,keys,o)=>{ const e=document.createElement("div"); e.classN
   return {el:e,at,
     mark(r,t,d,id,t1){ const m=document.createElement("div"); m.style.cssText="position:absolute;background:rgba(255,205,40,.5);mix-blend-mode:multiply;transform-origin:0 50%;border-radius:6px"; win.appendChild(m); D.land(id,t,"marker starts on the sheet"); marks.push((q,v,s)=>{ place(m,r,v,s); S(m,"transform",`scaleX(${c01((q-t)/d).toFixed(4)})`); S(m,"opacity",(t1==null?1:1-c01((q-t1)*4)).toFixed(3)); }); },
     ring(r,t,id,t1){ const m=document.createElement("div"); m.style.cssText="position:absolute"; m.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><path d="M8,52 C6,18 40,4 62,6 C92,9 98,36 94,58 C90,88 54,97 30,93 C8,89 4,66 12,44" fill="none" stroke="#a3161a" stroke-width="7" stroke-linecap="round" pathLength="100" vector-effect="non-scaling-stroke" style="stroke-dasharray:100 120;stroke-dashoffset:110"/></svg>'; win.appendChild(m); const p=m.querySelector("path"); p.removeAttribute("vector-effect"); p.setAttribute("stroke-width","4"); D.land(id,t,"the red ring starts on the sheet (done +0.5 s)"); marks.push((q,v,s)=>{ place(m,r,v,s); S(p,"strokeDashoffset",(q<t?110:102*(1-gsap.parseEase("power2.out")(c01((q-t)/.5)))).toFixed(2)); S(m,"opacity",(t1==null?1:1-c01((q-t1)*4)).toFixed(3)); }); } }; };
+/* an army on its road (rework): n boxes walk ROAD one behind the other, a box length apart at every zoom; a box shows once it has left the start; the road is drawn behind them. The slips stay few: the map tells it */
+const ARMY=(side,road,n,t0,d,until,o)=>{ o=o||{}; const R=D.path(road), k=o.k||.8, lead=D.track(o.from||0).to(t0,d,1,o.ease||"sine.inOut"), gone=D.track(1).to(until-.4,.4,0), us=[]; for(let i=0;i<n;i++){ const u=D.unit(side,road[0],{hidden:true,k}); u.dt=null; const q=t=>lead.at(t)*R.L-i*(o.gap||118)*k/D.camAt(t).s; u.pos=t=>R.at(Math.max(0,q(t))); u.op={at:t=>t<t0-.2?0:Math.max(0,Math.min(1,(q(t)+(i?0:30))/24+(i?0:.2)))*gone.at(t),to(){return this;}}; us.push(u); }
+  if(!o.noroad) D.thread(road,t0,d,{colour:side,until:until-.1,ease:"sine.inOut",w:5}); if(o.id) D.land(o.id,t0,o.what||"the boxes are on the road"); return us; };
+/* the camera travels on: from where it is at t by dx, dy map px, k times closer */
+const GOON=(t,d,dx,dy,k)=>{ const c=D.camAt(t); D.cam(t,d,{x:c.x/2+dx,y:c.y/2+dy,s:c.s*(k||1),tilt:c.tilt,rot:c.rot},"sine.inOut"); };
 D.init({start:{x:1330,y:800,s:.66,tilt:17,rot:-.8}});
 off("sharpsburg","keedysville","boonsboro","shepherdstown","smoketown","botelers_ford","pry_house","roulette_farm","mumma_farm","poffenberger_farm","miller_farm","piper_farm","dunker_church","burnside_bridge");
 const p=(k,s,n)=>P("m-"+k,s,n);
@@ -63,25 +68,25 @@ const NY="New York Public Library";
 D.date(t1a,"1864");
 D.slip(tSv,tPu-.3,"A SURVEYOR AND<br>RAILROAD PROMOTER",{left:110,top:300,size:54}); D.slip(tSi,tMp+.3,"SIMON G. ELLIOTT",{left:110,top:480,size:62,ox:true});
 E.mark([4430,6305,1160,215],p(1,"Antietam"),1.0,"mark-the-title",tHe+.3); E.mark([4840,6855,400,48],p(1,"battlefield"),.6,"mark-elliott",tHe+.3);
-D.slip(tNt,tAl-.4,"NOT THERE WHEN THE GRAVES WERE DUG",{left:300,top:880,size:46});
+
 E.mark([3440,7138,380,46],tGr,.6,"mark-union-graves",tAl); E.mark([3440,7178,380,46],p(1,"dug"),.6,"mark-rebel-graves",tAl);
 D.slip(tAl,p(1,"It was")-.3,"ALMOST CERTAINLY",{left:120,top:770,size:54}); D.slip(p(1,"other"),p(1,"It was")-.3,"BUILT ON OTHER MEN’S RECORDS",{left:120,top:880,size:54});
-D.slip(p(1,"and then"),tOne-.3,"FORGOTTEN",{left:110,top:480,size:80});
-D.slip(tOne,m2-.3,"ONE COPY",{left:110,top:360,size:62}); D.slip(tNY,m2-.3,"NEW YORK PUBLIC LIBRARY",{left:110,top:490,size:62,ox:true});
-D.cam(tFo-.4,3.6,{x:1290,y:830,s:.78,tilt:15,rot:-.6}); D.drift(tFo+3.2,8,{push:.06});
+
+D.slip(tNY,m2-.3,"NEW YORK PUBLIC LIBRARY",{left:110,top:490,size:62,ox:true});
+D.cam(tFo-.4,3.6,{x:1290,y:830,s:.78,tilt:15,rot:-.6}); D.drift(tFo+3.2,8,{push:.06}); GOON(m3-.6,3.2,60,-40,.9); GOON(n58+1,4.0,-50,30,1.06); GOON(m4-.4,3.0,-60,60,.92); GOON(tMs-.2,3.6,70,-50,1.1); GOON(tLi,3.4,30,20,1.05);
 /* ---- m-2 ---- */
 D.date(p(2,"spring"),"SPRING 2020");
 D.slip(p(2,"two Gettysburg"),tSe-.4,"TWO GETTYSBURG RESEARCHERS",{left:110,top:300,size:50}); D.slip(tTi,tSe-.4,"TIMOTHY SMITH",{left:110,top:430,size:62}); D.slip(tAn,tSe-.4,"ANDREW DALTON",{left:110,top:560,size:62});
-D.slip(tSe,tOp-.1,"SEARCHING THE LIBRARY’S WEBSITE",{left:110,top:360,size:50}); D.slip(p(2,"Gettysburg",2),tOp-.1,"FOR A MAP OF GETTYSBURG",{left:110,top:480,size:50});
+
 D.slip(tUt,tSh-.3,"“… UTTERLY<br>TAKEN ABACK”",{sub:"Timothy Smith",left:80,top:400,size:52});
-D.slip(tTr,t50-.3,"TRENCH AFTER TRENCH",{right:130,bottom:110,size:62});
-D.slip(t50,tOg-.3,"FIFTY SINGLE GRAVES",{right:130,bottom:220,size:56}); D.slip(p(2,"with a"),tOg-.3,"WITH A NAME",{right:130,bottom:110,size:56,ox:true});
+
+D.slip(t50,tOg-.3,"FIFTY SINGLE GRAVES",{right:130,bottom:220,size:56}); 
 D.picture(tGa,tLi-.2,{img:"loc_2018671468_antietam-maryland-a-lone-grave.jpg",cap:"A LONE GRAVE",credit:"A. Gardner, 1862 · Library of Congress",w:560,h:430,right:110,top:80,rot:1.2,focus:"50% 60%",kenburns:{from:[1.1,0,0],to:[1.5,0,-11]}});
 E.ring([3180,2305,180,80],tJM,"ring-john-marshall",tLi+.6); D.slip(tJM,tLi-.2,"JOHN MARSHALL",{sub:"28th Pennsylvania",left:130,bottom:110,size:62});
-E.ring([2060,1535,200,90],tOs,"ring-oscar-cornman",m3-.2); D.slip(tMi,m3-.4,"BURIED BY A MINNESOTA COMPANY",{right:130,bottom:285,size:46}); D.slip(tOs,m3-.4,"OSCAR CORNMAN",{sub:"The map prints “1st Md.”",right:130,bottom:120,size:62});
+E.ring([2060,1535,200,90],tOs,"ring-oscar-cornman",m3-.2); D.slip(tOs,m3-.4,"OSCAR CORNMAN",{sub:"The map prints “1st Md.”",right:130,bottom:120,size:62});
 /* ---- m-3 the count ---- */
 D.date(m3-.35,null);
-const R={right:70}; D.slip(m3+(p(3,"park")-m3),n58-.5,"A PARK HISTORIAN",Object.assign({top:200,size:50},R)); D.slip(p(3,"every mark"),n58-.5,"EVERY MARK",Object.assign({top:320,size:56},R)); D.slip(tBy,n58-.5,"BY HAND",Object.assign({top:445,size:56,ox:true},R)); D.slip(tTd,n58-.5,"NEARLY TWO DAYS",Object.assign({top:570,size:56},R));
+const R={right:70}; D.slip(tBy,n58-.5,"BY HAND",Object.assign({top:445,size:56,ox:true},R)); 
 D.num(n58,m4-.35,{n:"5,844",caption:"GRAVES",right:70,top:60,size:170,rot:.8,id:"5844-graves"});
 D.num(n26,m4-.35,{n:"2,634",caption:"UNION",right:70,top:345,size:140,rot:-.6,colour:"var(--blue)",id:"2634-union"});
 D.num(n32,m4-.35,{n:"3,210",caption:"CONFEDERATE",right:70,top:600,size:140,rot:.6,colour:"ox",id:"3210-confederate"});
@@ -96,9 +101,9 @@ D.slip(tNe,tMs-.4,"NEARLY 2,200 MORE",Object.assign({top:705,size:54},R)); D.sli
 D.slip(tMs,m5-.5,"SOME OF THE MISSING",{sub:"were surely dead",right:70,top:130,size:50}); D.slip(tWo,m5-.5,"SOME OF THE WOUNDED",{sub:"died within days",right:70,top:350,size:50}); D.slip(tFc,m5-.5,"THE FIRST COUNTS",{sub:"the Confederate one above all",right:70,top:570,size:50}); D.slip(tNv,m5-.5,"NEVER COMPLETE",{right:70,top:790,size:62,ox:true});
 /* ---- m-5 the candles ---- */
 const tLv=p(5,"Most of"), tHm=p(5,"home"), tBk=p(5,"back to"), tTh=p(5,"Thousands"), tCe=p(5,"cemeteries"), tWn=p(5,"without"), tDe=p(5,"December"), tVo=p(5,"volunteers"), tSt=p(5,"set out"), t23=p(5,"twenty-three",2), tCn=p(5,"candles"), tOf=p(5,"One for"), tFl=p(5,"fallen"), tBt=p(5,"The battle"), t12=p(5,"twelve"), tPe=p(5,"For the"), tRs=p(5,"the rest");
-D.cam(m5-1.2,3.0,{x:1330,y:800,s:.74,tilt:16,rot:-.7}); D.drift(m5+2,13,{push:.04});
-D.line(tLv,tTh-.35,"MOST OF THEM LIVED",{top:300,size:78}); D.slip(tHm,tTh-.35,"HOME",{left:560,top:470,size:60}); D.slip(tBk,tTh-.35,"OR BACK TO THE WAR",{left:860,top:470,size:60});
-D.slip(tTh,tDe-.4,"THOUSANDS MORE",{right:110,top:180,size:60}); D.slip(tCe,tDe-.4,"IN THE CEMETERIES NEARBY",{right:110,top:310,size:54}); D.slip(tWn,tDe-.4,"MANY WITHOUT A NAME",{right:110,top:430,size:54,ox:true});
+D.cam(m5-1.2,3.0,{x:1330,y:800,s:.74,tilt:16,rot:-.7}); D.drift(m5+2,13,{push:.04}); ARMY("blue",[[1330,915],[1467,857],[1640,650],[1765,534],[1980,420],[2240,320]],3,tLv-.3,tTh-tLv+.6,tTh+.6,{id:"home-or-back-to-the-war"}); ARMY("red",[[1100,1015],[1010,1060],[925,1140],[880,1240],[855,1360]],3,tLv-.1,tTh-tLv+.4,tTh+.6);
+D.line(tLv,tTh-.35,"MOST OF THEM LIVED",{top:300,size:78}); 
+D.slip(tTh,tDe-.4,"THOUSANDS MORE",{right:110,top:180,size:60}); D.slip(tCe,tDe-.4,"IN THE CEMETERIES NEARBY",{right:110,top:310,size:54}); 
 for(let i=0;i<15;i++) D.hide(GRAVE("blue",[1262+(i%5)*20,912+Math.floor(i/5)*24],tTh+.05*i),tDe,.6); D.land("rows-in-the-cemetery",tTh,"rows of head-boards at the edge of the town");
 /* candle points over the painted field, row after row: drawn on a canvas above the night, each tied to its spot on the sheet through four corner anchors */
 const FX4=[[1040,430],[1420,430],[1420,900],[1040,900]].map(q=>D.unit("blue",q,{hidden:true})), cv=document.createElement("canvas"); cv.width=1920; cv.height=1080; cv.style.cssText="position:absolute;left:0;top:0"; { const s=document.querySelector("#scr"); s.insertBefore(cv,s.firstChild); }
@@ -109,8 +114,8 @@ let blank=true; D.always(t=>{ if(t<TR[0]-.1){ if(!blank){ cg.clearRect(0,0,1920,
   for(let j=0;j<RWS;j++){ const tj=TR[0]+(TR[1]-TR[0])*j/(RWS-1); if(t<tj-.05) break; for(let i=0;i<COLS;i++){ const n=j*COLS+i, on=c01((t-tj-.5*i/COLS)*4); if(on<=0) continue; const u=(i+.5+.55*(hs(n,1)-.5))/COLS, v=1-(j+.5+.55*(hs(n,2)-.5))/RWS, w=g*u+h*v+1; if(edge(u,v)) continue; const x=(A*u+B*v+a[0])/w, y=(C*u+E2*v+a[1])/w; if(x<-9||x>1929||y<-9||y>1089) continue; const f=on*(.78+.22*Math.sin(t*(5+4*hs(n,3))+n)); cg.fillStyle=`rgba(255,150,50,${(.17*f).toFixed(3)})`; cg.beginPath(); cg.arc(x,y,6.5*kz,0,7); cg.fill(); cg.fillStyle=`rgba(255,226,150,${(.95*f).toFixed(3)})`; cg.beginPath(); cg.arc(x,y,Math.max(.8,1.7*kz),0,7); cg.fill(); } } });
 D.date(tDe,"DECEMBER"); D.land("the-first-candles",tVo,"candle points come up row after row");
 D.num(t23,tBt-.4,{n:"23,110",caption:"CANDLES",right:110,top:120,size:180,id:"23110-candles"});
-D.slip(tCn,tBt-.4,"ALMOST EVERY DECEMBER",{right:110,top:440,size:46}); D.slip(tOf,tBt-.4,"ONE FOR EVERY MAN<br>COUNTED AS FALLEN",{right:110,top:610,size:50,ox:true});
-D.date(tBt-.3,null); D.cam(tBt-.4,D.DUR-tBt+.4,{x:1330,y:780,s:.5,tilt:19,rot:-1.2},"sine.inOut")      /* the pull back stops where the lit field is still large and the key plate is out of the frame */;
+D.slip(tOf,tBt-.4,"ONE FOR EVERY MAN<br>COUNTED AS FALLEN",{right:110,top:610,size:50,ox:true});
+D.date(tBt-.3,null); D.cam(tBt-.4,D.DUR-tBt+.4,{x:1400,y:810,s:.40,tilt:21,rot:-1.4},"sine.inOut")      /* the pull back stops where the lit field is still large and the key plate is out of the frame */;
 D.line(t12,tPe-.3,"TWELVE HOURS",{top:830,size:78}); D.line(tRs,tRs+4,"THE REST OF THEIR LIVES",{top:830,size:58});
 
 /* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in */

@@ -17,13 +17,13 @@ BY(G_, 0, 76, t3h + 0.6, tUn + 0.2); VOL(G_, R_, tUn + 0.45, 7); VOL(R_, G_, tUn
 BANR("french", "French", "allies", "g5", tFr, [70, -120]); BY(F_, 0, 84, tFr - 1.6, tFr - 0.1); VOL([...F_, "g2", "g4", "g5"], R_, tFr + 0.1, 7); VOL(R_, [...F_, "g2", "g4"], tFr + 0.75, 7); LEAVE("f1", tFr + 1.0, 0, -50, 1.0);
 // Richardson on the left; Barlow's box turns onto the end of the lane and fires along it
 I_.forEach((id, i) => GO(id, tUn, tRi + 0.6, [1520 + 60 * i, 905 + 26 * i], "none")); BANR("richardson", "Richardson", "allies", "i4", tRi, [120, -60]);
-VOL(I_, ["r6", "r7"], tRi + 0.9, 8); GO("i4", tRi + 1.1, tBr - 0.1, [1636, 1050]); GO("i3", tRi + 1.1, tBr - 0.1, [1624, 992]); VOL(["i3", "i4", "i2"], ["r7", "r6", "r5"], tBr + 0.05, 9); VOL(R_, [...F_, "g2", "g4", "i1"], tBr - 0.8, 6);
+VOL(I_, ["r6", "r7"], tRi + 0.9, 8); VOL(R_, [...F_, "i1"], tRi + 1.9, 7); VOL([...F_, "g2", "g4", "g5"], R_, tRi + 2.9, 7); GO("i4", tRi + 1.1, tBr - 0.1, [1636, 1050]); GO("i3", tRi + 1.1, tBr - 0.1, [1624, 992]); VOL(["i3", "i4", "i2"], ["r7", "r6", "r5"], tBr + 0.05, 9); VOL(R_, [...F_, "g2", "g4", "i1"], tBr - 0.8, 6);
 // it breaks, from the east end to the west
 ["r7", "r6", "r5"].forEach((id, i) => LEAVE(id, tBr + 0.5 + 0.25 * i, -30, 80, 1.2)); [["r1", 1190, 1085], ["r2", 1262, 1092], ["r4", 1360, 1090]].forEach(([id, x, y], i) => GO(id, tBr + 0.9 + 0.15 * i, tBr + 2.8 + 0.15 * i, [x, y], "power1.in")); BY(X_, 0, 10, tBr, tBr + 2.5);
 GO("f3", tBr + 0.8, t5 + 0.6, [1262, 940]); GO("g2", tBr + 0.8, t5 + 0.6, [1330, 930]); GO("f5", tBr + 0.8, t5 + 0.7, [1398, 926]); GO("g4", tBr + 0.8, t5 + 0.7, [1462, 948]); GO("i1", tBr + 0.8, t5 + 0.7, [1526, 980]); GO("i2", tBr + 0.8, t5 + 0.7, [1580, 1012]); GO("g5", tBr + 0.8, t5 + 0.7, [1468, 880]);
 PAPERS("right:96px;top:170px", tSR - 0.8, [["MORE THAN 5,000", t5, 60], ["FROM BOTH SIDES", tBo, 44], ["FALLEN", tFa, 50, OX]]);
 VOL(["f3", "g2", "f5", "g4", "i1"], ["r1", "r2", "r4", ...X_], t5 + 0.95, 7); VOL(["r1", "r2", "r4", ...X_], ["f3", "g2", "f5"], t5 + 1.7, 7); [["f5", 0, -46], ["r4", 0, 46], ["x3", 0, 46], ["g4", 0, -46]].forEach(([id, x, y], i) => LEAVE(id, tBo + 0.4 * i, x, y, 1.1)); VOL(["f3", "g2", "i1", "i2"], ["r1", "r2", "x1", "x2"], tFa + 0.6, 6);
-VOL(["r1", "r2", "x1", "x2"], ["f3", "g2"], tFa + 2.1, 5);
+VOL(["r1", "r2", "x1", "x2"], ["f3", "g2"], tFa + 2.1, 5); BY(["f3", "g2", "i1", "i2", "g5", "i3", "i4"], 0, 28, tFa + 0.9, tFa + 2.6); BY(["r1", "r2", "x1", "x2"], 0, 30, tFa + 0.5, tFa + 2.4); BY(["f3", "g2", "i1", "i2"], 6, 14, tSR, tSR + 2.4); BY(["r1", "r2", "x1", "x2"], 6, 22, tSR, tSR + 2.6);
 // the name
 LIGHT("dusk", tFa + 0.5, 3.5, 0.2);
 NAME("THE SUNKEN ROAD", [1385, 1010], tSR, tBL - 0.12, { size: 56 }); NAME("BLOODY LANE", [1385, 1010], tBL, END - 0.5, { size: 68 });

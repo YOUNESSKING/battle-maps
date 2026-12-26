@@ -71,34 +71,34 @@
 0.40|0.30|0.80|They were knocked out of the ranks by dozens.
 @P CHAPTER 1 — TWELVE HOURS || MAP: h-3 | north | close on the corn: a red box tagged 1ST TEXAS, slips 226 MEN then 186 FELL, 82 % on the words; a blue box tagged 12TH MASSACHUSETTS, slip 2 OF EVERY 3; time slip 9:30 AM; result slip ABOUT 8,000 FALLEN
 0.40|0.30|0.80|The First Texas went into that corn with two hundred and twenty-six men.
-0.40|0.30|0.80|One hundred and eighty-six were killed or wounded.
-0.40|0.30|0.80|The Twelfth Massachusetts lost two men of every three.
+0.40|0.30|1.80|One hundred and eighty-six were killed or wounded.
+0.40|0.30|2.00|The Twelfth Massachusetts lost two men of every three.
 0.40|0.30|0.80|By half past nine, about eight thousand men had fallen around the cornfield.
 @P CHAPTER 1 — TWELVE HOURS || MAP: h-4 | north | carved label WEST WOODS; a blue division marches west across the pike into the woods; red boxes strike its left flank from the south, volleys; slips 20 MINUTES and 2,200 FALLEN; one small blue box pulses on "a young captain"
 0.40|0.30|0.80|Then Edwin Sumner led a fresh Union division into the West Woods.
-0.40|0.30|0.80|Lafayette McLaws's men struck it in the flank.
-0.40|0.30|0.80|In about twenty minutes, some twenty-two hundred men were down.
+0.40|0.30|3.00|Lafayette McLaws's men struck it in the flank.
+0.40|0.30|2.00|In about twenty minutes, some twenty-two hundred men were down.
 0.40|0.30|0.80|One of them was a young captain from Massachusetts, shot through the neck.
 0.50|0.28|1.70|Remember him.
 @P CHAPTER 1 — TWELVE HOURS || MAP: h-5 | lane | time slip 9:30 AM to 1 PM; carved label THE SUNKEN ROAD; red boxes in the lane, blue boxes come over the rise in waves, volleys; on "finally broke" the red boxes fall back south; result slip MORE THAN 5,000 FALLEN, BOTH SIDES; the label changes to BLOODY LANE on its word
 0.40|0.30|2.60|The fighting moved south, to a farm lane worn down below the fields around it.
-0.40|0.30|0.80|At first, about twenty-two hundred Confederates, under Daniel Harvey Hill, used it as a trench.
+0.40|0.30|1.80|At first, about twenty-two hundred Confederates, under Daniel Harvey Hill, used it as a trench.
 0.40|0.30|0.35|For more than three hours, Union brigades came over the rise in front of it,
-0.40|0.30|0.80|led by William French and Israel Richardson.
-0.40|0.30|0.80|When the line finally broke, more than five thousand men, from both sides, had fallen there.
+0.40|0.30|3.20|led by William French and Israel Richardson.
+0.40|0.30|1.80|When the line finally broke, more than five thousand men, from both sides, had fallen there.
 0.50|0.30|1.70|From that day, the sunken road had a new name: Bloody Lane.
 @P CHAPTER 1 — TWELVE HOURS || MAP: h-6 | bridge | carved label THE LOWER BRIDGE; a few red boxes on the west bluff, blue boxes (banner BURNSIDE) held on the east bank; slip ABOUT 3 HOURS; time slip 1 PM, two blue boxes 51ST NEW YORK and 51ST PENNSYLVANIA cross; then the blue line climbs west toward the town; a small wagon mark comes up behind the blue left on "hot coffee", name slip SGT. WILLIAM McKINLEY, 23RD OHIO
 0.40|0.30|2.60|In the afternoon, the battle reached a stone bridge at the south end of the field.
-0.40|0.30|0.80|A few hundred Georgians, under Robert Toombs, held that bridge against Ambrose Burnside's corps for about three hours.
-0.40|0.30|0.80|Around one o'clock, two regiments, from New York and Pennsylvania, charged across.
-0.40|0.30|0.80|Then the whole corps climbed toward Sharpsburg, and Lee's line began to bend.
+0.40|0.30|1.80|A few hundred Georgians, under Robert Toombs, held that bridge against Ambrose Burnside's corps for about three hours.
+0.40|0.30|3.40|Around one o'clock, two regiments, from New York and Pennsylvania, charged across.
+0.40|0.30|2.00|Then the whole corps climbed toward Sharpsburg, and Lee's line began to bend.
 0.40|0.30|0.80|Behind them, a nineteen-year-old commissary sergeant from Ohio drove hot coffee and food up to his regiment, under fire.
 0.50|0.28|1.20|His name was William McKinley.
 0.40|0.30|0.80|He would be President of the United States.
 @P CHAPTER 1 — TWELVE HOURS || MAP: h-7 | field | red boxes (banner A. P. HILL) arrive from the south-west, slip 17 MILES FROM HARPERS FERRY; they hit the blue left flank, blue falls back to the creek; time slip DUSK, the smoke thins; slip 12 HOURS
 0.40|0.30|0.35|Then, late in the afternoon, Ambrose Powell Hill's division arrived,
 0.40|0.30|2.60|after a march of some seventeen miles from Harpers Ferry.
-0.40|0.30|0.80|It struck the Union flank, and drove Burnside's men back toward the creek.
+0.40|0.30|3.20|It struck the Union flank, and drove Burnside's men back toward the creek.
 0.50|0.28|1.20|At dusk, the firing died away.
 0.40|0.30|0.80|After twelve hours, neither army had broken the other.
 0.40|0.30|0.80|Six generals, three from each side, were dead or dying.

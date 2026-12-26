@@ -16,17 +16,19 @@ const MARKQ=(list)=>[...document.querySelectorAll(".mq:not(.used)")].forEach((e,
 /* the home sheet's name "Antietam" stands clear of the red ring */
 const nameClear=(px)=>{ D.place("sharpsburg").lb.style.transform=`translate(${-px}px,0)`; };
 const S="sharpsburg", H="hagerstown", X="c-3";
+/* the camera travels on: from where it is at t by dx, dy map px, k times closer */
+const GOON=(t,d,dx,dy,k)=>{ const c=D.camAt(t); D.cam(t,d,{x:c.x/2+dx,y:c.y/2+dy,s:c.s*(k||1),tilt:c.tilt,rot:c.rot},"sine.inOut"); };
 D.init({start:{x:1330,y:850,s:1.3,tilt:10,rot:0}});
 off("harpers_ferry","frederick",H,"washington","baltimore","harrisburg"); nameClear(150); ringOn(S,{w:120,h:84});
 const tSt=P(X,"stayed"), tFu=P(X,"furrows"), t69=P(X,"sixty-nine"), tGo=P(X,"the governor"), tGf=P(X,"found"), t72=P(X,"seventy-two"), tMo=P(X,"moved"), tHa=P(X,"Hagerstown"), tSm=P(X,"South Mountain"), t2=P(X,"two thousand"), tFe=P(X,"few hundred");
 const G=[[1262,834],[1276,822],[1290,832],[1306,822],[1322,834],[1336,824],[1284,884],[1300,894],[1318,884]].map(p=>GRAVE("red",p));
-D.drift(0,3.4,{push:.06});
-D.slip(tSt,tGo-.4,"THE CONFEDERATE DEAD",{right:110,top:170,size:56}); D.slip(tFu,tGo-.4,"STILL IN THE FURROWS",{right:110,top:295,size:56,ox:true});
+D.drift(0,3.4,{push:.06}); GOON(tGo-.3,2.6,14,-8,1.08);
+D.slip(tSt,tGo-.4,"THE CONFEDERATE DEAD",{right:110,top:170,size:56}); 
 D.date(P(X,"eighteen"),"1869");
 D.slip(tGo,P(X,"From")-.3,"THE GOVERNOR OF MARYLAND",{sub:"has the graves searched for",right:110,top:170,size:50});
-D.slip(tGf,P(X,"From")-.3,"FOUND AND LISTED",{right:110,top:370,size:56}); G.forEach((u,i)=>D.always(t=>{ const k=c01((t-tGf-.08*i)*6)*(1-c01((t-tGf-.08*i-.25)*4)), f=k>.01?`brightness(${(1+1.1*k).toFixed(3)})`:"none"; if(u.b.__f!==f){ u.b.__f=f; u.b.style.filter=f; } }));
+G.forEach((u,i)=>D.always(t=>{ const k=c01((t-tGf-.08*i)*6)*(1-c01((t-tGf-.08*i-.25)*4)), f=k>.01?`brightness(${(1+1.1*k).toFixed(3)})`:"none"; if(u.b.__f!==f){ u.b.__f=f; u.b.style.filter=f; } }));
 D.date(P(X,"eighteen",2),"FROM 1872");
-D.cam(t72-.4,2.8,{x:1390,y:805,s:1.4,tilt:10,rot:0}); D.drift(t72+2.4,9.5,{push:.04});
+D.cam(t72-.4,2.8,{x:1390,y:805,s:1.4,tilt:10,rot:0}); D.drift(t72+2.4,9.5,{push:.04}); GOON(t2-.4,3.0,-30,14,.86);
 const plot=(i)=>[1348+(i%6)*10,820+Math.floor(i/6)*13];      // the rows stand on open ground at the south-east edge of the painted town
 G.forEach((u,i)=>D.move(u,[[1312,806],[1340,790]].slice(0,0).concat([plot(i).map((v,j)=>j?v-14:v)]),tMo+.13*i,1.7,"sine.inOut")); D.land("they-are-moved",tMo,"the red head-boards leave the ring for Hagerstown");
 D.place(H,{t:tHa}); D.place(S).nm.to(tMo+.2,.4,0);

@@ -2,9 +2,9 @@
 v9_home home k-1 k-1 --pre 1.0
 d1 valley k-4 k-5
 d2 home a-1 h-1
-j5 valley h-5 h-5 --pre 2.0
-j6 valley h-6 h-6 --pre 2.0
-j7 home h-7 h-7 --pre 2.0
+j5 valley h-5 h-5 --pre 2.0 --end-word At_first
+j6 valley h-6 h-6 --pre 2.0 --end-word A_few
+j7 home h-7 h-7 --pre 2.0 --end-word It_struck
 n1 valley n-1 n-4
 w1 valley w-1 w-3
 w2 home w-4 w-6

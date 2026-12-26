@@ -33,16 +33,18 @@ const ZOOM=(img,iw,ih,keys,o)=>{ const e=document.createElement("div"); e.classN
     mark(r,t,d,id,t1){ const m=document.createElement("div"); m.style.cssText="position:absolute;background:rgba(255,205,40,.5);mix-blend-mode:multiply;transform-origin:0 50%;border-radius:6px"; win.appendChild(m); D.land(id,t,"marker starts on the sheet"); marks.push((q,v,s)=>{ place(m,r,v,s); S(m,"transform",`scaleX(${c01((q-t)/d).toFixed(4)})`); S(m,"opacity",(t1==null?1:1-c01((q-t1)*4)).toFixed(3)); }); },
     ring(r,t,id,t1){ const m=document.createElement("div"); m.style.cssText="position:absolute"; m.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><path d="M8,52 C6,18 40,4 62,6 C92,9 98,36 94,58 C90,88 54,97 30,93 C8,89 4,66 12,44" fill="none" stroke="#a3161a" stroke-width="7" stroke-linecap="round" pathLength="100" vector-effect="non-scaling-stroke" style="stroke-dasharray:100 120;stroke-dashoffset:110"/></svg>'; win.appendChild(m); const p=m.querySelector("path"); p.removeAttribute("vector-effect"); p.setAttribute("stroke-width","4"); D.land(id,t,"the red ring starts on the sheet (done +0.5 s)"); marks.push((q,v,s)=>{ place(m,r,v,s); S(p,"strokeDashoffset",(q<t?110:102*(1-gsap.parseEase("power2.out")(c01((q-t)/.5)))).toFixed(2)); S(m,"opacity",(t1==null?1:1-c01((q-t1)*4)).toFixed(3)); }); } }; };
 const X="c-4", CF=[1235,598];
+/* the camera travels on: from where it is at t by dx, dy map px, k times closer */
+const GOON=(t,d,dx,dy,k)=>{ const c=D.camAt(t); D.cam(t,d,{x:c.x/2+dx,y:c.y/2+dy,s:c.s*(k||1),tilt:c.tilt,rot:c.rot},"sine.inOut"); };
 D.init({start:{x:1290,y:800,s:.7,tilt:16,rot:-.8}});
 off("sharpsburg","keedysville","boonsboro","shepherdstown","smoketown","botelers_ford","pry_house","roulette_farm","mumma_farm","poffenberger_farm","miller_farm","piper_farm","dunker_church","burnside_bridge");
 const tO=P(X,"October"), tV=P(X,"visitor"), tC=P(X,"Cornfield"), tBu=P(X,"burrow"), tBo=P(X,"bone"), tBt=P(X,"button"), tNY=P(X,"New York State"), tVo=P(X,"a New York"), tYo=P(X,"a young"), tBf=P(X,"buried where"), tAn=P(X,"anniversary"), tNb=P(X,"New York buried"), tSa=P(X,"Saratoga"), tNo=P(X,"Nobody"), tWh=P(X,"Which"), tSh=P(X,"a sheet"), wEnd=P(X,"paper")+.7;
-D.slip(P(X,"not finished"),tO-.35,"THE FIELD WAS NOT FINISHED",{right:110,top:170,size:52});
+
 D.date(tO,"OCTOBER 2008");
-D.to(CF,tO-.4,2.8,1.4,{dx:-300,dy:60,tilt:10,rot:0}); D.drift(tO+2.6,16,{push:.07});
+D.to(CF,tO-.4,2.8,1.4,{dx:-300,dy:60,tilt:10,rot:0}); D.drift(tO+2.6,16,{push:.07}); GOON(tNY-.4,2.8,30,-20,1.1);
 D.slip(tV,tBu-.35,"A VISITOR, WALKING",{right:110,top:170,size:54});
 D.ring(CF,tC,{w:230,h:140,until:tNb+.6,id:"ring-cornfield"}); D.tag(CF,"THE CORNFIELD",{t:tC,dx:-190,dy:-150,size:46,rot:0,until:tAn-.3});
-D.slip(tBu,tNY-.35,"BESIDE A BURROW",{right:110,top:170,size:54}); D.slip(tBo,tNY-.35,"BONE",{right:110,top:295,size:60,ox:true}); D.slip(tBt,tNY-.35,"AND A BUTTON",{right:110,top:425,size:60});
-D.slip(tNY,tAn-.35,"NEW YORK STATE BUTTONS",{right:110,top:170,size:54}); D.slip(tVo,tAn-.35,"A NEW YORK VOLUNTEER",{right:110,top:295,size:54}); D.slip(tYo,tAn-.35,"A YOUNG MAN",{right:110,top:420,size:54});
+
+D.slip(tNY,tAn-.35,"NEW YORK STATE BUTTONS",{right:110,top:170,size:54}); D.slip(tVo,tAn-.35,"A NEW YORK VOLUNTEER",{right:110,top:295,size:54}); 
 const g=GRAVE("blue",CF,tBf,{k:1.7}); D.land("buried-where-he-fell",tBf,"one head-board in the Cornfield");
 D.slip(P(X,"where he"),tAn-.35,"BURIED WHERE HE FELL",{right:110,top:545,size:54,ox:true});
 D.date(P(X,"nine"),"17 SEPTEMBER 2009");

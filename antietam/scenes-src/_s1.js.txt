@@ -26,5 +26,5 @@ const ROW = (a, c) => `<div style="display:flex;justify-content:space-between;ga
 PAPERS("right:110px;top:250px", END - 0.7, [["FALLEN", tF2, 74, OX], [ROW("KILLED", "k"), w("k-3", "killed"), 50], [ROW("WOUNDED", "w"), w("k-3", "wounded"), 50], [ROW("MISSING OR CAPTURED", "m"), w("k-3", "missing"), 50]]).classList.add("ledger1");
 { const C = document.querySelector(".ledger1"), put = (q, html, t) => { const e = C.querySelector(q); e.innerHTML = html; LAND(e, t); return e; }; C.firstElementChild.style.minWidth = "800px"; put(".k", "ABOUT 3,650", w("k-3", "three thousand"));
   put(".w", `<span style="background:rgba(255,205,40,.6);padding:0 12px">3 OF EVERY 4</span>`, w("k-3", "Three of every")); }
-BY(["m1", "m2"], 0, 60, tF2, tF2 + 7); BY(["p1", "p2"], -40, 0, tF2 + 2, tF2 + 9);
+BY(["m1", "m2"], 0, 60, tF2, tF2 + 7); BY(["d1", "d3"], -10, 18, tF2, tF2 + 6); BY(["l3", "t2"], -22, 0, tF2, tF2 + 6); BY(["p1", "p2"], -40, 0, tF2 + 2, tF2 + 9);
 SMOKE(7.4, 1.55); SHOOTCAM(KEYS);

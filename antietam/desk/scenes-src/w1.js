@@ -15,15 +15,18 @@ const wagon=(p,t,o)=>{ const u=mark(p,t,Object.assign({k:.5},o||{})), b=u.b; b.s
 const fromDark=()=>{ D.darkT.v0=.86; D.darkT.to(0,.8,0,"sine.inOut"); };
 const KEY=(t0,t1)=>D.key(t0,t1,[["blue","UNION"],["red","CONFEDERATE"]]);
 const chapter=(t,kicker,title)=>D.chapter(t+.55,{kicker,kickerT:t,title,darkFrom:t-.7});       // after the last spoken word: the title is not narrated
-D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:1420,y:640,s:.56,tilt:18,rot:-1}, breathe:false}); bare(...VALLEY); fromDark();
+/* an army on its road (rework): n boxes walk ROAD one behind the other, a box length apart at every zoom; a box shows once it has left the start; the road is drawn behind them. The slips stay few: the map tells it */
+const ARMY=(side,road,n,t0,d,until,o)=>{ o=o||{}; const R=D.path(road), k=o.k||.8, lead=D.track(o.from||0).to(t0,d,1,o.ease||"sine.inOut"), gone=D.track(1).to(until-.4,.4,0), us=[]; for(let i=0;i<n;i++){ const u=D.unit(side,road[0],{hidden:true,k}); u.dt=null; const q=t=>lead.at(t)*R.L-i*(o.gap||118)*k/D.camAt(t).s; u.pos=t=>R.at(Math.max(0,q(t))); u.op={at:t=>t<t0-.2?0:Math.max(0,Math.min(1,(q(t)+(i?0:30))/24+(i?0:.2)))*gone.at(t),to(){return this;}}; us.push(u); }
+  if(!o.noroad) D.thread(road,t0,d,{colour:side,until:until-.1,ease:"sine.inOut",w:5}); if(o.id) D.land(o.id,t0,o.what||"the boxes are on the road"); return us; };
+D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:1440,y:820,s:.34,tilt:24,rot:-1.6}, breathe:false}); bare(...VALLEY); fromDark();
 const a="w-1", b="w-2", c="w-3";
 /* ---- w-1 ---- */
 const tNa=P(a,"Jonathan"), tSix=P(a,"Six weeks"), tAm=P(a,"ambulance"), tTr=P(a,"trained"), tOw=P(a,"its own"), tAt=P(a,"Antietam"), tPa=P(a,"only partly"), tEv=P(a,"Even so"), tWo=P(a,"wounded"), tTw=P(a,"two o'clock"), tNd=P(a,"next day"), t2=P(b,"Hospitals");
 D.date(0,"SEPTEMBER 1862");
-D.cam(0,5.5,{x:1450,y:600,s:.66,tilt:16,rot:-.7},"sine.inOut"); D.drift(5.5,9,{push:.06});
+D.cam(1.2,4.3,{x:1450,y:600,s:.66,tilt:16,rot:-.7},"sine.inOut"); D.drift(5.5,9,{push:.06});
 bn([1385,720],"blue","Letterman","letterman_head.png",tNa,tAt-.2,{k:1.25});
 D.date(tSix,"2 AUGUST 1862");
-D.slip(tAm,tAt-.42,"AN AMBULANCE CORPS",S(0,{size:56})); D.slip(tTr,tAt-.42,"TRAINED CREWS",S(1)); D.slip(tOw,tAt-.42,"ITS OWN OFFICERS",S(2));
+D.slip(tAm,tAt-.42,"AN AMBULANCE CORPS",S(0,{size:56})); 
 D.date(tAt,"17 SEPTEMBER 1862"); D.slip(tPa,tEv-.42,"ONLY PARTLY IN PLACE",S(0,{ox:true}));
 /* ambulances: from the north field to the farms behind the Union right, over and over */
 const run=(p,t0,d,until)=>{ const m=wagon(p[0],t0,{k:.42,until}); D.move(m,p.slice(1),t0,d,"sine.inOut"); return m; };
@@ -35,7 +38,7 @@ D.date(tNd,"18 SEPTEMBER 1862");
 /* ---- w-2 ---- */
 const tLi=P(b,"The line"), tLb=P(b,"line of"), tLo=P(b,"long"), tHo=P(b,"the hospitals"), tBa=P(b,"Barns"), tFh=P(b,"farmhouses"), tCh=P(b,"churches"), tSc=P(b,"schoolhouses"), tPr=P(b,"Pry farm"), tKe=P(b,"Keedysville"), tSm=P(b,"Smoketown"), tHt=P(b,"hospital of"), t6=P(b,"six hundred"), t3=P(c,"Across");
 D.cam(t2-.1,3.4,{x:1430,y:620,s:.5,tilt:19,rot:-1},"sine.inOut"); D.drift(t2+3.4,7.6,{push:.05});
-D.slip(P(b,"whatever"),tLi-.42,"WHATEVER STOOD NEARBY",S(0));
+ARMY("blue",[[1467,857],[1330,915],[1199,966],[1060,1030],[960,1130]],4,t2-.3,tLi-t2+.5,tLi+.3,{id:"the-army-moves-up"}); D.slip(P(b,"whatever"),tLi-.42,"WHATEVER STOOD NEARBY",S(0));
 CAP(D.doc(tLi,tBa-.42,{img:"doc_letterman_p41.jpg",lines:4,xh:46,pitch:140,pageW:3484,pageH:5550,textR:2810,w:1740,crop:[510,1125],cap:"Jonathan Letterman, Medical Recollections of the Army of the Potomac (1866)",
   marks:[{rect:[2595,1270,172,88],t:tLi,dur:.2,id:"mark-the"},{rect:[551,1408,2211,92],t:tLb,dur:3.4,id:"mark-line-of-battle"},{rect:[551,1550,290,96],t:tLo,dur:.35,id:"mark-length"},{rect:[880,1550,1885,96],t:tHo,dur:1.6,id:"mark-hospitals-numerous"}]}));
 D.cam(tBa-.3,2.8,{x:1890,y:600,s:.72,tilt:15,rot:-.6},"sine.inOut"); D.drift(tBa+2.5,6,{push:.05});
@@ -52,11 +55,11 @@ D.date(t3+.0,"SEPTEMBER 1862");
 D.to([560,1383],t3-.2,2.8,.8,{dx:-170,dy:20}); D.drift(t3+2.6,9.4,{push:.05});
 for(let i=0;i<5;i++){ const t0=tCo+.75*i, m=wagon([1040,1035],t0,{k:.42,colour:"#d4472f",edge:"#f6eeda",until:t0+3.1}); D.move(m,[[930,1140],[875,1290],[855,1379],[760,1425],[640,1400]],t0,3.2,"none"); }
 D.land("confederate-wagons",tCo,"small red marks cross the river");
-name("shepherdstown",tSh,null);
-D.slip(tMa,tFi-.42,"MARY BEDINGER MITCHELL",S(0,{size:46})); D.slip(tGi,tFi-.42,"A GIRL THERE",S(1)); D.slip(P(c,"remembered"),tFi-.42,"REMEMBERED YEARS LATER",S(2,{size:46}));
-D.slip(tFi,tDe-.42,"THE FIRST WAGONS",S(0)); D.date(tTd,"15 SEPTEMBER 1862");
+name("shepherdstown",tSh,null); ARMY("red",[[985,1060],[925,1140],[880,1240],[857,1330],[800,1425],[640,1450],[520,1560]],4,t3-.6,tFi-t3+1,tFi+1.4,{k:.7,id:"lees-army-crosses"});
+D.slip(tMa,tFi-.42,"MARY BEDINGER MITCHELL",S(0,{size:46})); D.slip(P(c,"remembered"),tFi-.42,"REMEMBERED YEARS LATER",S(2,{size:46}));
+D.date(tTd,"15 SEPTEMBER 1862");
 D.cam(tDe-1.2,5.5,{x:700,y:1330,s:.98,tilt:11,rot:0},"sine.inOut");
-D.slip(tSt,tAf-.42,"A STRIP OF CLOTH",S(0)); D.slip(tHe,tAf-.42,"THE HEM OF HER PETTICOAT",S(1,{size:46,ox:true}));
+D.slip(tHe,tAf-.42,"THE HEM OF HER PETTICOAT",S(1,{size:46,ox:true}));
 D.date(tAn,"SEPTEMBER 1862");
 D.cam(tAf-1.7,1.7,{x:680,y:1520,s:.85,tilt:12,rot:0},"sine.inOut"); D.drift(tAf+.1,8,{push:.03});
 const MB="Mary Bedinger Mitchell · Battles and Leaders of the Civil War, vol. 2";
