@@ -2,7 +2,7 @@
 """Own script (not from the kit): the three 'paper_files' prints for the kit's Atlas set, for Kings Mountain.
   map   SRC X Y OUT SPAN    -> 5400x4050 JPEG of a period map; source pixel (X,Y) lands 51% across / 45% down = under the kit's fixed pin;
                                SPAN = source pixels shown across the sheet. Nothing is drawn on the map.
-  cards OUTDIR FONT_DIR     -> date.png (2220x1410) and subject.png (2640x1612): OUR OWN plain props (not documents):
+  cards OUTDIR FONT_DIR [DATE LINE] -> date.png (2220x1410) and subject.png (2640x1612): OUR OWN plain props (not documents):
                                '7 OCTOBER' above the raised year 1780, and a ruled card without text.
 The centre of both cards stays empty: the kit puts its raised 3D letters there."""
 import sys, os
@@ -27,13 +27,13 @@ if sys.argv[1] == 'map':
     im.crop(box).resize((W, H), Image.LANCZOS).save(out, quality=93)
     print('map plate', out, 'source window', box, 'enlarged x%.2f' % (W / sw))
 else:
-    outdir, fonts = sys.argv[2], sys.argv[3]
+    outdir, fonts = sys.argv[2], sys.argv[3]; DATE = sys.argv[4] if len(sys.argv) > 4 else '7 OCTOBER'      # the date card's line (the film's opening config: kit.atlas.date_card)
     press = os.path.join(fonts, 'Press.ttf'); mono = os.path.join(fonts, 'Mono.ttf')
     ink, red, line = (52, 44, 38), (150, 52, 36), (120, 98, 74)
     # date card: 3.70 x 2.35 units; the raised year covers x 340..1880, y 388..1021. Reads "7 OCTOBER" / (raised) "1780".
     d = paper(2220, 1410, (238, 227, 201)); g = ImageDraw.Draw(d)
     g.rectangle([58, 58, 2162, 1352], outline=line, width=6); g.rectangle([86, 86, 2134, 1324], outline=line, width=2)
-    spaced(g, (0, 128), '7 OCTOBER', ImageFont.truetype(press, 212), ink, 36, anchor_centre_x=1110)
+    spaced(g, (0, 128), DATE, ImageFont.truetype(press, 212 if len(DATE) <= 10 else int(212 * 10 / len(DATE))), ink, 36, anchor_centre_x=1110)
     g.line([330, 1190, 1890, 1190], fill=red, width=5)
     d.save(os.path.join(outdir, 'date.png'))
     # note card: 4.60 x 2.81 units; a plain ruled card, no text (no cue was given for a note; eyelets at (196,176) and (321,176))

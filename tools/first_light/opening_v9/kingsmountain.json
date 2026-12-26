@@ -2,6 +2,7 @@
  "_": "The spec of the locked reference: Kings Mountain test V9 (STYLE_LOCK 2i). A new film copies this file and changes the values.",
  "root": "../../../kingsmountain_test",
  "kit_work": "/home/user/kits/first-light/work_kingsmountain",
+ "kit": {"_": "the 3D shots' words and place, as this film's hand-set files held them (opening_kit.py)", "work": "/home/user/kits/first-light/work_kingsmountain", "orbit": {"year": "1780", "place": "THE CAROLINAS", "third": "THE AMERICAN SOUTH", "lon_lat": [-81.377, 35.141], "res": "1920x1080", "samples": 8}, "atlas": {"year": "1780", "place": "KINGS MOUNTAIN", "date_card": "7 OCTOBER", "sheet": "(a period map print, set by hand in the test)", "pin_place": "kings_mountain", "print_names": [], "dur": 6.5, "land": 5.3, "res": "1280x720", "samples": 8}},
  "film": "build/KingsMountain_V9_kit.mp4",
  "manifest": "v9_lock_manifest.json",
  "fps": 30, "size": [1920, 1080],

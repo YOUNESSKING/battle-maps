@@ -1,0 +1,173 @@
+{
+ "_": "Every sound recording the tools of @FILM@ open that is NOT in git under this film. The files themselves never go into git (licensed audio; the repository is public). Check: python3 tools/check_recordings.py @FILM@ (repo root); format: its -h. Licence notes and where each sound is heard: sound/SOURCES.md. Fill it as the sound is chosen: one entry per recording, with the title and the Epidemic Sound id AT THE MOMENT OF DOWNLOAD (an id that is not written down has to be searched again by title). The six TODO entries are the cue kinds of the opening (build/v9_spec.json, sfx.cues: every cue file must be here). The skeleton spec still carries Kings Mountain's cue file names: if this film keeps those recordings, copy their entries from kingsmountain/sound/recordings.json; if not, change the spec and this list together. Add one entry per music track (\"source\": \"epidemic-sound-music\", \"match\": \"sound/es/ES_<track>*.wav\", \"count\", \"stems\") and per mix A effect (build/edit.json beds and fx). The kit entries below are complete: tools/new_film.sh copied those files.",
+ "recordings": [
+  {
+   "file": "sound/es/TODO_bed.wav",
+   "name": "TODO",
+   "source": "epidemic-sound-sfx",
+   "id": null,
+   "used_by": "build/v9_spec.json sfx cue kind \"bed\": the low bed under the title from space"
+  },
+  {
+   "file": "sound/es/TODO_hit.wav",
+   "name": "TODO",
+   "source": "epidemic-sound-sfx",
+   "id": null,
+   "used_by": "build/v9_spec.json sfx cue kind \"hit\": a title line lands (one recording per different hit)"
+  },
+  {
+   "file": "sound/es/TODO_rise.wav",
+   "name": "TODO",
+   "source": "epidemic-sound-sfx",
+   "id": null,
+   "used_by": "build/v9_spec.json sfx cue kind \"rise\": the rise into the first dive"
+  },
+  {
+   "file": "sound/es/TODO_wind.wav",
+   "name": "TODO",
+   "source": "epidemic-sound-sfx",
+   "id": null,
+   "used_by": "build/v9_spec.json sfx cue kind \"wind\": wind through the cloud, one per dive"
+  },
+  {
+   "file": "sound/es/TODO_landing.wav",
+   "name": "TODO",
+   "source": "epidemic-sound-sfx",
+   "id": null,
+   "used_by": "build/v9_spec.json sfx cue kind \"landing\": the soft landing after each dive"
+  },
+  {
+   "file": "sound/es/TODO_whoosh.wav",
+   "name": "TODO",
+   "source": "epidemic-sound-sfx",
+   "id": null,
+   "used_by": "build/v9_spec.json sfx cue kind \"whoosh\": the camera swing to the desk shot"
+  },
+  {
+   "file": "assets/media/sfx/candidates/cand1_hit.wav",
+   "name": "candidates/cand1_hit.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/candidates/cand1_hit.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "5195b00fe184ff7b77ee8197bc3a254eece9add9716e7608360b4f0cc411ef64"
+  },
+  {
+   "file": "assets/media/sfx/candidates/cand2_hit.wav",
+   "name": "candidates/cand2_hit.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/candidates/cand2_hit.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "616c6fd405065fa13fd9dfd799ef57e91fd52454c7dd1f7eec2c7fc081be90ed"
+  },
+  {
+   "file": "assets/media/sfx/candidates/cand3_hit.wav",
+   "name": "candidates/cand3_hit.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/candidates/cand3_hit.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "647d9f3ca603c6ff4bfb893cc4c3bd8e4e7c1199e9cbc172f70e9c63b0d6ee68"
+  },
+  {
+   "file": "assets/media/sfx/candidates/cand4_hit.wav",
+   "name": "candidates/cand4_hit.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/candidates/cand4_hit.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "86218c20feaff9c6316113a80c5fbe04f4f17cd024fd97f4801b897276691f09"
+  },
+  {
+   "file": "assets/media/sfx/gun_fire.wav",
+   "name": "gun_fire.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/gun_fire.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "503e3b2c1fc79dfd111f30d3c5663af9abd5ee3982a9abbc7a4a1e272aa24dd0"
+  },
+  {
+   "file": "assets/media/sfx/mortar_thump.wav",
+   "name": "mortar_thump.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/mortar_thump.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "2ca6f41da2feb6b422ee041e2bb4a4aa6f66ce160c4cb0fe27dffe41286be99e"
+  },
+  {
+   "file": "assets/media/sfx/jet_flyby.wav",
+   "name": "jet_flyby.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/jet_flyby.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "3c2f694a9d772660e4afa156e53d08aa8de6c2ecc6792189646cf5469df0e324"
+  },
+  {
+   "file": "assets/media/sfx/prop_flyby.wav",
+   "name": "prop_flyby.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/prop_flyby.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "71e1e60d51cdf6a461ac627c277c898c2c0be9c4b2e50bbadd18709fc8f6a72c"
+  },
+  {
+   "file": "assets/media/sfx/heli_flyby.wav",
+   "name": "heli_flyby.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/heli_flyby.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "e7030e00c357f194170b6dc55a4c2ab2a264fcedb669ddbdc57d07cadb9b97c9"
+  },
+  {
+   "file": "assets/media/sfx/zoom_whoosh.wav",
+   "name": "zoom_whoosh.wav",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/sfx/zoom_whoosh.wav",
+   "used_by": "the locked sound kit: tools/check_sound_lock.py, tools/make_film_audio.py (through tools/sound_km.py)",
+   "sha256": "c279008a22b34da85fce71c6287a0ead8dae05540ba973fe8138f646562dac1c"
+  },
+  {
+   "file": "assets/media/music_src_anguish.mp3",
+   "name": "music_src_anguish.mp3",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/music_src_anguish.mp3",
+   "used_by": "the locked music bed: tools/make_music_bed.py -> assets/media/music.wav (mix B, and the stand-in of mix A)",
+   "sha256": "b1750903a90c2cfe88445196e78181a9093c0a3bc08f8bed39993d969fe0d268"
+  },
+  {
+   "file": "assets/media/music_src_long-note-one.mp3",
+   "name": "music_src_long-note-one.mp3",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/music_src_long-note-one.mp3",
+   "used_by": "the locked music bed: tools/make_music_bed.py -> assets/media/music.wav (mix B, and the stand-in of mix A)",
+   "sha256": "665aef3a5eaba25a0108f632e85895516868813a764a58bc203702829ac4c6c1"
+  },
+  {
+   "file": "assets/media/music_src_long-note-two.mp3",
+   "name": "music_src_long-note-two.mp3",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/music_src_long-note-two.mp3",
+   "used_by": "the locked music bed: tools/make_music_bed.py -> assets/media/music.wav (mix B, and the stand-in of mix A)",
+   "sha256": "53fd96b8fdcae5d2a9bb35a342cfb67344994952f76ff60ff94f56644262f93b"
+  },
+  {
+   "file": "assets/media/music_src_wounded.mp3",
+   "name": "music_src_wounded.mp3",
+   "source": "goosegreen-kit",
+   "id": null,
+   "from": "goosegreen/assets/media/music_src_wounded.mp3",
+   "used_by": "the locked music bed: tools/make_music_bed.py -> assets/media/music.wav (mix B, and the stand-in of mix A)",
+   "sha256": "958100142a82f526a4d4e9985538ace6235f292e67d52d6770b30c24377b677e"
+  }
+ ]
+}

@@ -185,11 +185,12 @@ def pictures(spec_path):
 
     # 4. the rise back onto the desk: the composition's own frames (its camera is already pulling back from the place) under our cloud
     # thinning away. The assembly plays the battle film's dive reversed up to its cloud, then dissolves 3 frames into this piece.
-    R = sp["rise"]; R0, R1 = R["start_f"], R["end_f"]; cf = frames(P(C["comp_after"]), R0 - R["comp_first_f"], R1 - R["comp_first_f"]); out = writer(P(sp["out"]["rise"]))
-    for n in range(R0, R1):
-        u = (n - R0) / R["cloud_frames"]; col, a = cloud(n_in * (1 - np.clip(u, 0, 1))); a = np.clip((a * (1 - sm(u)) ** 2 - 0.12 * sm(u)) / (1 - 0.12 * sm(u)), 0, 1)     # thin wisps go first: no grey smudge left at the end
-        out.stdin.write(np.clip(cf[n - R0].astype(np.float32) * (1 - a) + col * a, 0, 255).astype(np.uint8).tobytes())
-    out.stdin.close(); out.wait(); print(sp["out"]["rise"], R1 - R0, "frames, film frames %d-%d" % (R0, R1 - 1))
+    if sp.get("rise"):                                                               # a film whose first rise is a later join ("later_joins") has "rise": null
+      R = sp["rise"]; R0, R1 = R["start_f"], R["end_f"]; cf = frames(P(C["comp_after"]), R0 - R["comp_first_f"], R1 - R["comp_first_f"]); out = writer(P(sp["out"]["rise"]))
+      for n in range(R0, R1):
+          u = (n - R0) / R["cloud_frames"]; col, a = cloud(n_in * (1 - np.clip(u, 0, 1))); a = np.clip((a * (1 - sm(u)) ** 2 - 0.12 * sm(u)) / (1 - 0.12 * sm(u)), 0, 1)     # thin wisps go first: no grey smudge left at the end
+          out.stdin.write(np.clip(cf[n - R0].astype(np.float32) * (1 - a) + col * a, 0, 255).astype(np.uint8).tobytes())
+      out.stdin.close(); out.wait(); print(sp["out"]["rise"], R1 - R0, "frames, film frames %d-%d" % (R0, R1 - 1))
 
 # ----------------------------------------------------------------------------------------------------------------- sound
 SR = 48000
@@ -231,7 +232,7 @@ def manifest(spec_path):
          "title_landings": [w["t"] for w in sp["title"]["words"]],
          "joins": [{"name": "globe to map", "from": T(sp["dive1"]["start_f"]), "to": T(sp["dive1"]["end_f"]), "type": "dive", "block": "opening_v9.dive1"},
                    {"name": "our sheet view to the kit desk shot", "from": T(sp["move"]["start_f"]), "to": T(sp["move"]["end_f"]), "type": "move", "block": "opening_v9.move"},
-                   {"name": "desk to battle", "from": T(sp["dive2"]["start_f"]), "to": sp["dive2"]["lands_t"], "type": "dive", "block": "opening_v9.dive2"}] + [{"name": "battle back to the desk", "from": sp["rise"]["from_t"], "to": T(sp["rise"]["end_f"]), "type": "rise", "block": "opening_v9.rise"}] + sp.get("later_joins", []),
+                   {"name": "desk to battle", "from": T(sp["dive2"]["start_f"]), "to": sp["dive2"]["lands_t"], "type": "dive", "block": "opening_v9.dive2"}] + ([{"name": "battle back to the desk", "from": sp["rise"]["from_t"], "to": T(sp["rise"]["end_f"]), "type": "rise", "block": "opening_v9.rise"}] if sp.get("rise") else []) + sp.get("later_joins", []),
          "opening_cues": sp["opening_cues"], "word_times": sp["word_times"],
          "labels": sp.get("labels", []), "cards": sp.get("cards", []), "cuts": sp.get("cuts", []), "flags": sp.get("flags", {}),
          "sfx": {"stem": S["stem"], "voice_stem": S.get("voice_stem", ""), "cues": [{k: c[k] for k in ("kind", "t", "file", "source", "db", "tail") if k in c} | ({"to": c["to"]} if "to" in c else {}) for c in S["cues"]]},

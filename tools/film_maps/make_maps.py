@@ -2,10 +2,12 @@
 usage (repo root):  python3 tools/film_maps/make_maps.py FILM [MAP ...] [--fetch-rivers] [--sheets-only] [--finish-only]
   MAP ...          only these maps (default: all of maps.json); a map with "art" (a committed picture) gets that picture, the chain makes only its masks
   --fetch-rivers   fetch the river data again although <film>/kit/data/rivers_<map>.json exists (this moves the woods: see README, "What repeats")
-  --sheets-only    only the desk sheets; --finish-only: only the lists, the proof and the record
+  --sheets-only    only the desk sheets; --finish-only: only the lists, the dive pair, the proof and the record
+A map with "dive": {"wide": W, "onto": B} is the cloud dive's close map: its window is computed (B's centre, W's zoom + 3 = exactly 8x) and written into maps.json; when
+every map is made the pair is checked (DIVE PAIR OK), copied to marion/assets/<FILM>_<map>_m*.jpg and its closeBox + target written into dive/films/<FILM>_clean.json.
 Per map: 1 relief (bake.py, bake_hd.py, make_land.py, fetch_3dep_km.py)  2 rivers  3 make_w.py + make_m.py  4 border  5 relief_km.py. Then slots, PLACES.md, the desk
 sheets, maps_proof.jpg and maps_record.json (tools/check_map_lock.py --record). Logs: <film>/logs/map_<map>.log. About 5 min and 3 GB a map; one map at a time."""
-import argparse, glob, importlib.util, json, os, shutil, subprocess, sys
+import argparse, glob, importlib.util, json, math, os, shutil, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 a = argparse.ArgumentParser(); a.add_argument("film"); a.add_argument("maps", nargs="*"); [a.add_argument("--" + f, action="store_true") for f in ("fetch-rivers", "sheets-only", "finish-only")]; a = a.parse_args()
 F = os.path.abspath(os.path.join(R, a.film)); os.chdir(F); J = json.load(open("maps.json")); M = J["maps"]; [os.makedirs(d, exist_ok=True) for d in ("logs", "assets/src", "build")]
@@ -13,6 +15,32 @@ miss = [p for p in ("numpy", "scipy", "cv2", "PIL", "skimage", "fontTools") if n
 if miss: sys.exit(f"missing python packages {miss}: pip install scikit-image opencv-python-headless scipy pillow fonttools brotli")
 bad = [m for m in a.maps if m not in M]
 if bad: sys.exit(f"{bad} not in {a.film}/maps.json (it has {list(M)})")
+DV = {m: c["dive"] for m, c in M.items() if c.get("dive")}           # the cloud dive's close map: {"dive": {"wide": the wide map, "onto": the map whose centre it lands on}}
+for m, d in DV.items():                                              # its window is computed, never typed: three zoom steps (exactly 8x) inside the wide map, centred on "onto"
+    if d.get("wide") not in M or d.get("onto") not in M or M[d["wide"]].get("dive"): sys.exit(f'{m}: "dive" must name two other maps of maps.json: {{"wide": ..., "onto": ...}} (it has {list(M)})')
+    w = dict(lat=M[d["onto"]]["lat"], lon=M[d["onto"]]["lon"], zoom=M[d["wide"]]["zoom"] + 3)
+    if {k: M[m].get(k) for k in w} != w:
+        M[m].update(w); print(f"{m}: the dive's close map, window written into maps.json: {w}")
+        open("maps.json", "w").write("{\n" + ",\n".join(f" {json.dumps(k)}: " + ("{\n" + ",\n".join(f"  {json.dumps(n)}: {json.dumps(c)}" for n, c in v.items()) + "\n }" if k == "maps" else json.dumps(v)) for k, v in J.items()) + "\n}\n")
+    o = lambda c: [int((c["lon"] + 180) / 360 * 256 * 2 ** c["zoom"] - 1440), int((1 - math.asinh(math.tan(math.radians(c["lat"]))) / math.pi) / 2 * 256 * 2 ** c["zoom"] - 810)]   # tools/bake.py: the window's corner
+    b = [o(M[m])[i] / 8 - o(M[d["wide"]])[i] for i in (0, 1)]
+    if not (0 <= b[0] <= 2520 and 0 <= b[1] <= 1417.5): sys.exit(f"{m}: its window would start at {b} of the wide map {d['wide']} (2880 x 1620, the window is 360 x 202.5): it leaves the map. Move the centre of {d['wide']} nearer to the centre of {d['onto']}")
+def dive(m, d):
+    """Check the pair (close exactly 8x inside wide, neither black), put the four pictures where the dive page reads them, write the geometry into the dive's film file."""
+    from PIL import Image; Image.MAX_IMAGE_PIXELS = None
+    w, film, MA = d["wide"], os.path.basename(F), f"{R}/marion/assets"; A, B = (json.load(open(f"assets/{n}.json")) for n in (w, m))
+    box = [(B["origin_world_px"][i] / 8 - A["origin_world_px"][i]) for i in (0, 1)] + [B["size"][0] / 8, B["size"][1] / 8]
+    if B["zoom"] - A["zoom"] != 3 or A["size"] != B["size"]: sys.exit(f"DIVE PAIR BROKEN: {m} (zoom {B['zoom']}, {B['size']}) is not exactly 8x inside {w} (zoom {A['zoom']}, {A['size']}): bake both again with make_maps.py")
+    if box[0] < 0 or box[1] < 0 or box[0] + box[2] > A["size"][0] or box[1] + box[3] > A["size"][1]: sys.exit(f"DIVE PAIR BROKEN: the close window {box} (in {w} map px) leaves the wide map {A['size']}: move the wide map's centre nearer to the centre of {d['onto']}")
+    cp = [(f"assets/{w}_m.jpg", f"{film}_{w}_m.jpg"), (f"assets/{w}_m_close.jpg", f"{film}_{w}_m_close.jpg"), (f"assets/{m}_m.jpg", f"{film}_{m}_m.jpg"), (f"assets/{m}_m_close.jpg", f"{film}_{m}_m2.jpg")]
+    for src, _ in cp:
+        if not os.path.exists(src): sys.exit(f"DIVE PAIR BROKEN: {src} is missing: python3 tools/film_maps/make_maps.py {a.film} {src.split('/')[1].split('_m')[0]}")
+        if Image.open(src).convert("L").resize((64, 36)).getextrema()[1] < 8: sys.exit(f"DIVE PAIR BROKEN: {src} is black (no river or creek inside the map: see the README)")
+    for src, dst in cp: shutil.copy(src, f"{MA}/{dst}")              # the names carry the film: no other film's art is touched
+    f = f"dive/films/{film}_clean.json"; tgt = [box[0] + box[2] / 2, box[1] + box[3] / 2]
+    if os.path.exists(f):
+        q = json.load(open(f)); q["maps"].update(wide=f"{film}_{w}", wideSize=A["size"], close=f"{film}_{m}", closeBox=box); q["target"] = tgt; json.dump(q, open(f, "w"), indent=1)
+    print(f"DIVE PAIR OK: {m} is exactly 8x inside {w}: closeBox {box}, target {tgt} ({w} map px)" + (f", written into {f}" if os.path.exists(f) else f"; no {f} to write them into") + f"; pictures: marion/assets/{film}_{w}_m.jpg, _m_close.jpg, {film}_{m}_m.jpg, _m2.jpg", flush=True)
 def run(m, *c, env=None):
     log = open(f"logs/map_{m}.log", "a"); s = " ".join([f"{k}={v}" for k, v in (env or {}).items()] + ["python3", *c]); print("  " + s, flush=True); log.write(f"\n$ {s}\n"); log.flush()
     if subprocess.run([sys.executable, *c], stdout=log, stderr=log, env={**os.environ, **(env or {})}).returncode: sys.exit(f"STOPPED at: {s}\nsee {F}/logs/map_{m}.log")
@@ -81,4 +109,5 @@ if not a.finish_only:
         if not a.maps or s in a.maps: print("sheet", s, flush=True); run(s, "desk/make_sheet.py", s); run(s, "desk/make_sheet.py", s, "--no-key")
 absent = [m for m in M if not os.path.exists(f"assets/{m}_m.jpg")] + [s for s in J.get("sheets", []) if not os.path.exists(f"desk/sheets/{s}/sheet.jpg")]
 if absent: sys.exit(f"done, but still missing: {absent}. No proof sheet and no record until every map of maps.json is made.")
+[dive(m, d) for m, d in DV.items()]
 proof(); print("LOOK at", f"{F}/build/maps_proof.jpg"); sys.exit(subprocess.run([sys.executable, f"{R}/tools/check_map_lock.py", a.film, "--record"]).returncode)

@@ -4,8 +4,14 @@
 The kit may be used in our published films. Its own files (the .blend sets, its source, prints and scripts) are NOT in this
 repository and must never be committed here: the repo is public, and using the kit is not the same as redistributing it.
 
-- Get the kit from the owner's link (first-light.founderos.link: `downloads/first-light.zip`, `downloads/blender.zip`) and unzip it
-  outside the repo, e.g. `/home/user/kits/first-light/kit/`. Blender 4.4.1 (official linux-x64 build) runs the sets headless on CPU.
+- **Every session has the kit (owner 2026-12-25): `bash tools/first_light/get_kit.sh`.** It runs by itself when the cloud machine is built (the environment's setup
+  script) and again at session start (`setup.sh`, after the done marker; log `/tmp/first-light-kit.log`). Ready = the file
+  `/home/user/kits/first-light/READY` exists (proven on a fresh machine, 25 Dec: kit and Blender were there before the session's first command). It downloads `first-light.zip` from the owner's link, checks it is the version our films were made with
+  (a different file is kept aside, not unpacked), unpacks it to `/home/user/kits/first-light/kit/` and installs Blender 4.4.1 (official
+  linux-x64 build, checksum checked). About 35 s on a fresh machine; two lines when everything is there. `kit/` stays untouched: a film
+  works in its own copy (`work_<film>/`). **If the link ever dies, the installer takes the same zip from the owner's backup copy**, named in the variable
+  `FIRST_LIGHT_KIT_URL` of the cloud environment (set on 2026-12-25; a Google Drive share link works as it is). Tried with the kit's own link made dead: fetched
+  from the backup, checksum equal, unpacked, `FIRST LIGHT KIT READY`. The backup link is never written into this repository.
 - Open `.blend` files only with `--background --factory-startup --disable-autoexec`.
 - Everything in this folder is OUR code and text: wrappers around the kit's `film.py`, the Earth-plate baker for the Orbit set,
   and the Kings Mountain drivers (`kingsmountain/`: `render_hero.sh`, `tools/km_shot.py`, the two project specs, README, SOURCES).

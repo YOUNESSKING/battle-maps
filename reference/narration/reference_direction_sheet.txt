@@ -1,0 +1,42 @@
+# THE DIRECTION SHEET of the approved reference passage (Kings Mountain cold open, owner 2026-12-25)
+# exaggeration|cfg|stop after (s)|text
+@P COLD OPEN || MAP: k-1 | THE DIVE BLOCK (dive/films/kingsmountain.json): `kmwide`, frame 0 = the Carolina border country, red box pins on the ridge, blue box pins riding in from the west; plaque 1780 on "In seventeen eighty"; dive onto `km14`, landing on "Kings Mountain" (carved label on the word); plaque 7 OCTOBER 1780 on "On the seventh of October"; on "One hour later" the red boxes on the ridge ringed by blue
+0.40|0.30|0.40|In seventeen eighty, in the Carolinas, Britain was close to winning back the American South,
+0.40|0.30|0.80|and the plan rested on Americans who would fight for the King.
+0.40|0.30|0.45|On the seventh of October, about a thousand of them held a wooded ridge on the border:
+0.45|0.30|1.20|Kings Mountain.
+0.55|0.28|1.90|One hour later, that army no longer existed.
+@P COLD OPEN || MAP: k-2 | `kmridge`: THE ARMIES key (PATRIOT MILITIA blue / LOYALIST MILITIA RED); red boxes along the crest; on "about nine hundred riflemen" blue boxes close in from the west; on "At about three" plaque time 3 PM, blue boxes ring the ridge and climb (engine musket smoke, auto-aim, in the pauses); on "The Loyalists charged" red boxes push downhill, blue give ground; on "Each time" blue come back up
+0.40|0.30|0.75|They were hunted by about nine hundred riflemen: Patriot militia from Virginia, the Carolinas, and the settlements beyond the mountains.
+0.45|0.30|0.80|At about three in the afternoon, the riflemen surrounded the ridge, and climbed it from every side.
+0.50|0.30|0.90|The Loyalists charged downhill with the bayonet, again and again.
+0.45|0.30|1.60|Each time, the riflemen gave ground, then came back, from tree to tree.
+@P COLD OPEN || MAP: k-3 | `kmridge` close on the north-east end: on "Major Patrick Ferguson" his banner tag (red side; the miniature); on "Every other man" both keys pulse; on "Ferguson tried" his box rides for the gap, musket shots, the banner falls on "shot from the saddle"
+0.40|0.30|0.70|Their commander, Major Patrick Ferguson, was the only Briton on the field.
+0.45|0.30|1.20|Every other man, on both sides, was an American.
+0.50|0.30|0.40|Ferguson tried to cut his way out, and was shot from the saddle,
+0.55|0.28|1.80|hit by at least six bullets.
+@P COLD OPEN || MAP: k-4 | `kmridge`: on "White flags" white flag marks over the red boxes; on "The firing did not stop" more blue shots; red boxes fade (BW.wipe, no slam); on "It is murder" a parchment quote card IT IS MURDER TO KILL THEM NOW
+0.40|0.30|1.00|White flags went up.
+0.55|0.28|1.20|The firing did not stop.
+0.45|0.30|0.35|Some of the victors, remembering Patriots cut down while surrendering that spring, kept shooting,
+0.45|0.30|0.70|until their own commander, Colonel William Campbell, ran among them, shouting:
+0.75|0.30|1.90|It is murder to kill them now!
+@P COLD OPEN || MAP: k-5 | `kmwide`: on "In sixty-five minutes" ledger card KINGS MOUNTAIN, 7 OCTOBER 1780 · 65 MINUTES; on "More than six hundred" a red prisoner column leaves the ridge north-west between blue boxes, counter 600+; on "Two months later" plaque DECEMBER 1780, the column thins; on "only about a hundred and thirty" the counter lands on 130
+0.40|0.30|1.10|In sixty-five minutes, it was over.
+0.40|0.30|0.80|More than six hundred Loyalists were marched off that ridge as prisoners.
+0.45|0.30|1.10|Hold on to that number.
+0.40|0.30|0.90|Two months later, only about a hundred and thirty of them were still prisoners.
+0.50|0.28|1.90|So where did the rest go?
+@P COLD OPEN || MAP: k-6 | `kmwide` zoom on Biggerstaff's, dusk to night: plaque 14 OCTOBER 1780 on "One week after the battle"; place label BIGGERSTAFF'S on "at a farm called Biggerstaff's"; on "More than thirty" a card 30+ CONDEMNED; on "Nine were hanged" nine marks, three at a time, torch glow
+0.40|0.30|0.75|One week after the battle, at a farm called Biggerstaff's, the victors put some of their prisoners on trial.
+0.45|0.30|1.00|Thirty or more were condemned to death.
+0.50|0.28|1.90|Nine were hanged that night, three at a time, from an oak, by torchlight.
+@P COLD OPEN || MAP: k-7 | `kmwide` wide, still: gold title on "what happened next"; chapter card CHAPTER 1 / FIRE AND SWORD on "fire and sword"
+0.40|0.30|1.00|Everyone remembers who won at Kings Mountain.
+0.40|0.30|0.45|This is the story of what happened next, to both armies:
+0.40|0.30|0.40|where those prisoners went, what became of the men who beat them,
+0.42|0.30|1.10|and why, a hundred and fifty years later, an American president came to this ridge, on the day Americans unveiled a stone to the British officer who died on it.
+0.45|0.30|1.20|Hold on to that stone.
+0.42|0.30|0.60|The story begins, as one of the victors told it, with a threat:
+0.60|0.28|1.00|fire and sword.

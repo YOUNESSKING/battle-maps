@@ -1,0 +1,361 @@
+{
+ "_": "SKELETON of the V9 opening (STYLE_LOCK 2i, tools/first_light/opening_v9/README.md). The geometry and the shape of the times are Kings Mountain's; every time, word, label, join and flag is this film's own: fill the empty lists, move the times. Root = zz_opening_proof/.",
+ "root": "..",
+ "kit_work": "/home/user/kits/first-light/work_zz_opening_proof",
+ "film": "build/ZzOpeningProof_cut1_A_720p.mp4",
+ "manifest": "v9_lock_manifest.json",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "word_times": "audio/word_times.json",
+ "title": {
+  "shot": "kit Orbit title; the render command comes from this file: opening_kit.py args",
+  "words": [
+   {
+    "text": "1781",
+    "t": 1.18
+   },
+   {
+    "text": "SOUTH CAROLINA",
+    "t": 2.66
+   },
+   {
+    "text": "THE AMERICAN SOUTH",
+    "t": 4.72
+   }
+  ]
+ },
+ "clips": {
+  "orbit": "build/v9/orbit.mp4",
+  "desk_shot": "$KIT/out/shot2_atlas_proof.mp4",
+  "desk_uv": "$KIT/v9/v9_atlas_uv.json",
+  "comp": "desk/renders_p/v9_home_0-14.mp4",
+  "comp_after": "desk/renders_p/v9_home_0-14.mp4",
+  "plate": "$KIT/plates/home/whole.jpg",
+  "plate_corners": "$KIT/plates/home/whole.corners.json",
+  "sheet": "desk/sheets/home/sheet.jpg"
+ },
+ "cloud": {
+  "_": "our own cloud dive with deeper billows (tools/v9_cloudsrc_km.py; frame 0 = page frame 206). White inside = page frames 219-237, never used (218 left out too: flat once enlarged). In = 206-217, out = 239-258. Crop: no gap at the edges of the closed cloud, and the hard-edged ground chip right of x 1650 stays outside.",
+  "clip": "build/v9/cloud_src.mp4",
+  "first": 0,
+  "in_frames": 11,
+  "out_from": 33,
+  "out_frames": 19,
+  "crop": [
+   160,
+   0,
+   1600,
+   810
+  ],
+  "key_lo": 26,
+  "key_span": 92
+ },
+ "dive1": {
+  "start_f": 149,
+  "end_f": 200,
+  "orbit_frames": 194,
+  "ring": [
+   0.507,
+   0.795
+  ],
+  "top_zoom": 12.0,
+  "drop_from_f": 155,
+  "drop_frames": 20,
+  "cloud_in_f": 166,
+  "swap_f": 174,
+  "fall_frames": 24,
+  "own_frames_from_f": 180,
+  "clean_f": 196
+ },
+ "move": {
+  "start_f": 408,
+  "end_f": 423,
+  "desk_frame": 9,
+  "swing": 0.9,
+  "ref": [
+   [
+    1500,
+    600
+   ],
+   [
+    4600,
+    600
+   ],
+   [
+    4600,
+    2700
+   ],
+   [
+    1500,
+    2700
+   ]
+  ],
+  "print_canvas": [
+   4740,
+   3555
+  ],
+  "print_offset": [
+   -607,
+   -110
+  ]
+ },
+ "dive2": {
+  "start_f": 608,
+  "end_f": 656,
+  "desk_last_frame": 194,
+  "pin": [
+   0.505,
+   0.39
+  ],
+  "push": 3.4,
+  "push_frames": 44,
+  "cloud_in_f": 623,
+  "jump_f": 645,
+  "lands_t": 22.57,
+  "_": "4 frames longer than the cut to s1 (554): the assembly dissolves them into the cloud pass 'dive1b', where the clouds part over the battle scene itself (no bare ridge)"
+ },
+ "rise": null,
+ "out": {
+  "dive1": "build/v9/dive1.mp4",
+  "move": "build/v9/move.mp4",
+  "dive2": "build/v9/dive2.mp4",
+  "rise": "build/v9/rise_unused.mp4"
+ },
+ "opening_cues": [
+  {
+   "id": "title-1781",
+   "t": 1.18,
+   "frame": 35,
+   "words": "seventeen eighty-one",
+   "word_start": 1.18,
+   "word_end": 2.32
+  },
+  {
+   "id": "title-south-carolina",
+   "t": 2.66,
+   "frame": 79,
+   "words": "South Carolina",
+   "word_start": 2.66,
+   "word_end": 3.73
+  },
+  {
+   "id": "title-the-american-south",
+   "t": 4.72,
+   "frame": 141,
+   "words": "the American South",
+   "word_start": 4.72,
+   "word_end": 5.72
+  },
+  {
+   "id": "pin-the-cowpens",
+   "t": 19.09,
+   "frame": 572,
+   "words": "Cowpens",
+   "word_start": 19.09,
+   "word_end": 19.2
+  }
+ ],
+ "cuts": [],
+ "labels": [],
+ "cards": [],
+ "later_joins": [],
+ "sfx": {
+  "dir": "sound/es",
+  "stem": "build/v9/fx_stem.wav",
+  "voice_stem": "build/v9/voice_stem.wav",
+  "stem_seconds": 24.8,
+  "cues": [
+   {
+    "kind": "bed",
+    "t": 0.0,
+    "to": 6.67,
+    "skip": 4.0,
+    "db": -27,
+    "source": "Epidemic Sound",
+    "file": "ES_Ambience, Scifi, Space, Dark, Airy Tone, Drone - Epidemic Sound.wav",
+    "on": "TODO",
+    "ref_t": 0.0
+   },
+   {
+    "kind": "hit",
+    "t": 1.18,
+    "db": -12,
+    "tail": 1.6,
+    "tail_fade": 1.0,
+    "source": "Epidemic Sound",
+    "file": "ES_Designed, Boom, Cinematic Hit, Low Boom - Epidemic Sound.wav",
+    "on": "1781 lands",
+    "ref_t": 1.02
+   },
+   {
+    "kind": "hit",
+    "t": 2.66,
+    "db": -17,
+    "tail": 0.9,
+    "tail_fade": 0.7,
+    "source": "Epidemic Sound",
+    "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
+    "on": "SOUTH CAROLINA lands",
+    "ref_t": 2.28
+   },
+   {
+    "kind": "hit",
+    "t": 4.72,
+    "db": -17,
+    "tail": 0.9,
+    "tail_fade": 0.7,
+    "source": "Epidemic Sound",
+    "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
+    "on": "THE AMERICAN SOUTH lands",
+    "ref_t": 5.24
+   },
+   {
+    "kind": "rise",
+    "t": 5.89,
+    "db": -16,
+    "source": "Epidemic Sound",
+    "file": "ES_Designed, Riser, Transition, Whoosh, Fast, Short 02 - Epidemic Sound.wav",
+    "on": "TODO",
+    "ref_t": 6.42
+   },
+   {
+    "kind": "wind",
+    "t": 5.92,
+    "db": -13,
+    "source": "Epidemic Sound",
+    "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
+    "on": "TODO",
+    "ref_t": 6.45
+   },
+   {
+    "kind": "landing",
+    "t": 6.42,
+    "db": -15,
+    "source": "Epidemic Sound",
+    "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
+    "on": "TODO",
+    "ref_t": 6.95
+   },
+   {
+    "kind": "whoosh",
+    "t": 13.84,
+    "db": -12,
+    "tail": 0.5,
+    "tail_fade": 0.4,
+    "source": "Epidemic Sound",
+    "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
+    "on": "TODO",
+    "ref_t": 10.57,
+    "_": "louder than the lock's -19 dB: in this film the camera swing falls on spoken words (gate A10 found it buried at -19)"
+   },
+   {
+    "kind": "wind",
+    "t": 21.57,
+    "db": -13,
+    "source": "Epidemic Sound",
+    "file": "ES_Swooshes, Whoosh, Wind, Crisp, Cinematic 03 - Epidemic Sound.wav",
+    "on": "TODO",
+    "ref_t": 18.3
+   },
+   {
+    "kind": "landing",
+    "t": 22.57,
+    "db": -13,
+    "source": "Epidemic Sound",
+    "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
+    "on": "TODO",
+    "ref_t": 19.3
+   },
+   {
+    "kind": "landing",
+    "t": 22.57,
+    "db": -12,
+    "tail": 0.35,
+    "tail_fade": 0.25,
+    "source": "Epidemic Sound",
+    "file": "ES_Rocks, Impact, Heavy, Drop On Ground, Grit - Epidemic Sound.wav",
+    "on": "TODO",
+    "ref_t": 19.3
+   }
+  ]
+ },
+ "flags": {
+  "year": 1781,
+  "drawn": [
+   {
+    "file": "scenes_v5/s1/assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "scenes_v5/s1/assets/media/gb_flag_1606.png",
+    "side": "gb"
+   }
+  ]
+ },
+ "desk_shot": {
+  "from": 14.1,
+  "to": 20.27,
+  "uv_dump": "/home/user/kits/first-light/work_zz_opening_proof/v9/v9_atlas_uv.json",
+  "print_canvas": [
+   4740,
+   3555
+  ],
+  "print_offset": [
+   -607,
+   -110
+  ],
+  "printed_names": []
+ },
+ "kit": {
+  "work": "/home/user/kits/first-light/work_zz_opening_proof",
+  "orbit": {
+   "year": "1781",
+   "place": "SOUTH CAROLINA",
+   "third": "THE AMERICAN SOUTH",
+   "lon_lat": [
+    -81.818,
+    35.137
+   ],
+   "res": "1920x1080",
+   "samples": 8
+  },
+  "atlas": {
+   "year": "1781",
+   "place": "THE COWPENS",
+   "date_card": "17 JANUARY",
+   "sheet": "home",
+   "pin_place": "cowpens",
+   "print_names": [],
+   "dur": 6.5,
+   "land": 5.3,
+   "res": "1920x1080",
+   "samples": 8,
+   "name_color": "0.93,0.87,0.70",
+   "hide": "Typeset,Wax underline,Draughtsman pencil",
+   "loupe": "2.3,-1.3"
+  }
+ },
+ "opening_plan": {
+  "title": [
+   {
+    "text": "1781",
+    "words": "seventeen eighty-one"
+   },
+   {
+    "text": "SOUTH CAROLINA",
+    "words": "South Carolina"
+   },
+   {
+    "text": "THE AMERICAN SOUTH",
+    "words": "the American South"
+   }
+  ],
+  "pin": {
+   "id": "pin-the-cowpens",
+   "words": "Cowpens"
+  }
+ }
+}

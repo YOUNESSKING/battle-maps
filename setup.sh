@@ -31,3 +31,6 @@ fi
 python3 -c "import onnxruntime, cv2" 2>/dev/null || pip install -q onnxruntime opencv-python-headless >/dev/null 2>&1
 [ -f "$ROOT/ridgway/assets/media/music.wav" ] || ffmpeg -v error -y -i "$ROOT/ridgway/assets/media/music.mp3" -ar 48000 "$ROOT/ridgway/assets/media/music.wav"
 log "done"; touch /tmp/battle-maps-setup.done
+# The First Light kit and Blender (STYLE_LOCK 2i: every new film uses them). After the done marker, so it never delays the other steps.
+# Marker: /tmp/first-light-kit.done   Log: /tmp/first-light-kit.log   ("FIRST LIGHT KIT READY" or what is missing)
+log "first light kit"; bash "$ROOT/tools/first_light/get_kit.sh" > /tmp/first-light-kit.log 2>&1; touch /tmp/first-light-kit.done

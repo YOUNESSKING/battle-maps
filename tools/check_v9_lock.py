@@ -48,6 +48,7 @@ os.environ.setdefault("OMP_THREAD_LIMIT", "1")      # tesseract with many thread
 SR = 48000; FAILS = []; NOTES = []; NOTE_OF = {}
 def fail(code, msg): FAILS.append("%s  %s" % (code, msg))
 def note(msg, group): NOTES.append(msg); NOTE_OF[msg] = group      # a group's "ok" line is shown only if that group has no failure
+class Short(Exception): pass      # the film has no picture at a time the manifest names (it ends before it): reported as M3, never a traceback
 
 def audio(path, t0=0.0, dur=None):
     cmd = ["ffmpeg", "-v", "error", "-ss", str(t0)] + (["-t", str(dur)] if dur else []) + ["-i", path, "-vn", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"]
@@ -56,7 +57,9 @@ def luma_cmd(path, t0, t1): return ["ffmpeg", "-v", "error", "-ss", "%.4f" % max
 def luma_frames(path, t0, t1, fps):
     """every frame in [t0, t1) at 320x180, with the mean and spread of its luma. Holds all of them in memory: short spans only (a few seconds)"""
     r = subprocess.run(luma_cmd(path, t0, t1), capture_output=True, check=True).stdout
-    a = np.frombuffer(r, np.uint8); n = len(a) // (320 * 180); a = a[: n * 320 * 180].reshape(n, -1).astype(np.float32)
+    a = np.frombuffer(r, np.uint8); n = len(a) // (320 * 180)
+    if not n: raise Short(max(0, t0))
+    a = a[: n * 320 * 180].reshape(n, -1).astype(np.float32)
     return a, a.mean(1), a.std(1)
 def luma_levels(path, t0, t1):
     """only the mean and spread of the luma of every frame in [t0, t1): the same numbers as luma_frames, read 64 frames at a time (any length)"""
@@ -298,6 +301,20 @@ def check_loudness(film):
     if abs(I + 14.0) > 1.0: fail("E1", "loudness %.1f LUFS (must be -14 +/- 1)" % I)
     else: note("loudness %.1f LUFS" % I, "E")
 
+def unfilled(m):
+    """M2: a manifest written from a spec nobody has filled in yet (tools/new_film.sh makes one with empty lists). Without the title landings rules A and B cannot even be asked"""
+    if m.get("title_landings"): return False
+    also = [k for k, v in (("opening_cues", m.get("opening_cues")), ("sfx.cues", (m.get("sfx") or {}).get("cues")), ("flags.drawn", (m.get("flags") or {}).get("drawn")), ("desk_shot.printed_names", (m.get("desk_shot") or {}).get("printed_names"))) if not v]
+    fail("M2", "THE SPEC IS NOT FILLED IN: title_landings is empty (the title words and the times they land: \"title\": {\"words\": [...]} in the film's v9_spec.json)%s. Fill in the spec, write the manifest again (tools/first_light/opening_v9/opening_v9.py manifest SPEC.json), then run this again" % ("; also empty: " + ", ".join(also) if also else ""))
+    return True
+
+def short_film(m, film, t):
+    """M3: the film ends before a time its manifest names (a join, a cue, a card)"""
+    try: dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", film], capture_output=True, text=True).stdout.strip().strip(","))
+    except ValueError: dur = t
+    late = ["join '%s' %.2f-%.2f s" % (j["name"], j["from"], j["to"]) for j in m.get("joins", []) if j["to"] > dur] + ["cue '%s' %.2f s" % (c["id"], c["t"]) for c in m.get("opening_cues", []) + m.get("cards", []) if c["t"] > dur] + ["label \"%s\" %.2f s" % (l["text"], l["t"]) for l in m.get("labels", []) if l["t"] > dur]
+    fail("M3", "THE FILM IS SHORTER THAN ITS MANIFEST: %s is %.2f s long and has no picture at %.2f s; past its end the manifest names %s (is this the whole film, and is this its manifest? Only the manifest and the stem were checked)" % (os.path.basename(film), dur, t, "; ".join(late) or "nothing else"))
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]; plan = "--plan" in sys.argv
     if len(args) < 1: sys.exit(__doc__)
@@ -318,9 +335,13 @@ def main():
             film = os.path.join(base, m["film"])
             if not os.path.exists(film): fail("M1", "the film %s does not exist (use --plan to check the manifest and the stem before assembly)" % m["film"]); film = None
         if film is not None and not os.path.exists(film): fail("M1", "no such film: " + film); film = None
-        check_sound(m, base, film); check_joins(m, film); check_words(m, film); check_names(m, base)
-        check_voice(m, base); check_flags(m, base)
-        if film: check_clean_joins(m, film); check_first_visible(m, film); check_labels(m, film); check_steps(m, film); check_colour(film); check_doubled_voice(m, base, film); check_bed(film); check_loudness(film)
+        def checks(film):
+            check_sound(m, base, film); check_joins(m, film); check_words(m, film); check_names(m, base)
+            check_voice(m, base); check_flags(m, base)
+            if film: check_clean_joins(m, film); check_first_visible(m, film); check_labels(m, film); check_steps(m, film); check_colour(film); check_doubled_voice(m, base, film); check_bed(film); check_loudness(film)
+        if not unfilled(m):
+            try: checks(film)
+            except Short as e: del FAILS[:], NOTES[:]; short_film(m, film, e.args[0]); checks(None)      # start again without the film: every failure once
     bad = {f.split()[0][0] for f in FAILS}
     for n in NOTES:
         if NOTE_OF[n] not in bad: print("  ok    " + n)

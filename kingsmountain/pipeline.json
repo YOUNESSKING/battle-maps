@@ -9,5 +9,6 @@
   },
   "ovl_v9": {"about-1000": "opening card: its fade starts on about (12.25 s) and ends 3 frames later (STYLE_LOCK 2i; V9 gate C and G pass)"}
  },
- "qa_accept": [{"at": 131.6, "kind": "black", "why": "the CHAPTER ONE card, 1 s on dark"}]
+ "qa_accept": [{"at": 131.6, "kind": "black", "why": "the CHAPTER ONE card, 1 s on dark"}],
+ "home_accept": "this film was delivered before the home map recipe was written (25 Dec 2026); its three desk sheets are the look the recipe was taken from (STYLE_LOCK 2j) and stay as delivered"
 }

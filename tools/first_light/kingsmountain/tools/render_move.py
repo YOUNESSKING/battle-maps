@@ -9,7 +9,7 @@ import hashlib, json, os, subprocess, sys
 import numpy as np
 from PIL import Image
 W = os.environ.get('FIRST_LIGHT_WORK', '/home/user/kits/first-light/work_kingsmountain'); R = '/home/user/battle-maps'; D = f'{R}/kingsmountain/desk'; HERE = os.path.dirname(os.path.abspath(__file__))
-os.environ.setdefault('BLENDER', '/home/user/kits/blender-4.4.1-linux-x64/blender')
+os.environ.setdefault('BLENDER', next((p for p in ('/opt/blender/blender-4.4.1-linux-x64/blender', '/home/user/kits/blender-4.4.1-linux-x64/blender') if os.path.exists(p)), '/opt/blender/blender-4.4.1-linux-x64/blender'))
 sys.path.insert(0, f'{D}/plate_tools'); import plate_colour as pc
 SHOTS = {
  'rise': dict(sheet='kmwide', plate='kmwide/whole_nokey', n=108, join=107, out='shotA_rise', view='.715101,-741.698,-209.234', move='--from-uv .6205,.642 --cover-from .22'),

@@ -1,0 +1,7 @@
+33 phrases, 156.4 s. 0 phrase(s) still differ from the script, 5 word(s) to listen to.
+No tool can hear tone: a person listens to the whole voice before anything is built on it.
+listen         7.32 s  "and" (0.53)  in: and the plan rested on Americans who would fight for the King.
+listen        39.71 s  "charged" (0.56)  in: The Loyalists charged downhill with the bayonet, again and again.
+listen        80.14 s  "Until" (0.55)  in: until their own commander, Colonel William Campbell, ran among them, s
+listen       108.14 s  "Staffs," (0.55)  in: One week after the battle, at a farm called Biggerstaff's, the victors
+listen       154.79 s  "fire" (0.36)  in: fire and sword.

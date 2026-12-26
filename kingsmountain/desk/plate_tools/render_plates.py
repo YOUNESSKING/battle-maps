@@ -8,7 +8,7 @@ from PIL import Image, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import plate_colour as pc
 Image.MAX_IMAGE_PIXELS = None
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); W = os.environ.get("FIRST_LIGHT_WORK", "/home/user/kits/first-light/work_kingsmountain"); PD = os.environ.get("PLATES_DIR", f"{W}/plates")
-B = os.environ.get("BLENDER", "/home/user/kits/blender-4.4.1-linux-x64/blender")
+B = os.environ.get("BLENDER") or next((p for p in ('/opt/blender/blender-4.4.1-linux-x64/blender', '/home/user/kits/blender-4.4.1-linux-x64/blender') if os.path.exists(p)), '/opt/blender/blender-4.4.1-linux-x64/blender')
 def sheet(name, p): return f"{K}/sheets/{name.split('/')[0]}/sheet{'_nokey' if p.get('print') == 'nokey' else ''}.jpg"
 def args(p): return [f"{K}/{x}" if x == "desk_pages.json" else x for x in p["args"].split()]
 def key(name, p, samples):
