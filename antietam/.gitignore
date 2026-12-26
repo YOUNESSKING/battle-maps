@@ -36,3 +36,5 @@ __pycache__/
 gofile*.json
 /assets/media/sfx/candidates/
 !/audio/pauses.json
+
+!/build/edit_sample.json
