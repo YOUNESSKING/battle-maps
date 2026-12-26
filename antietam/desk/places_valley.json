@@ -10,9 +10,11 @@
   {
    "key": "sharpsburg",
    "name": "Sharpsburg",
-   "side": "b",
-   "size": 185,
-   "src": "research/GEO.json"
+   "size": 165,
+   "src": "research/GEO.json",
+   "side": "l",
+   "ldx": 78,
+   "ldy": -134
   },
   {
    "key": "keedysville",
@@ -24,9 +26,9 @@
   {
    "key": "boonsboro",
    "name": "Boonsboro",
-   "side": "b",
    "size": 165,
-   "src": "research/GEO.json"
+   "src": "research/GEO.json",
+   "side": "r"
   },
   {
    "key": "shepherdstown",
@@ -124,6 +126,30 @@
    "src": "research/GEO.json",
    "sym": "dot",
    "hidden": true
+  },
+  {
+   "key": "potomac_river",
+   "name": "Potomac River",
+   "side": "c",
+   "size": 150,
+   "hidden": true,
+   "xy": [
+    800,
+    640
+   ],
+   "src": "the river itself (kit/data/rivers_valley.json); xy = where the name stands, on open ground beside the water"
+  },
+  {
+   "key": "antietam_creek",
+   "name": "Antietam Creek",
+   "side": "c",
+   "size": 150,
+   "hidden": true,
+   "xy": [
+    1610,
+    935
+   ],
+   "src": "the river itself (kit/data/rivers_valley.json); xy = where the name stands, on open ground beside the water"
   }
  ],
  "towns": {
@@ -140,7 +166,8 @@
    "art": "shepherdstown"
   },
   "smoketown": {
-   "art": "smoketown"
+   "art": "smoketown",
+   "k": 1.5
   }
  },
  "roads_file": "research/ROADS_valley.json",
@@ -179,19 +206,26 @@
  "key": {
   "title": "THE ANTIETAM VALLEY",
   "xy": [
-   300,
-   160
+   2332,
+   1366
   ],
   "k": 0.95,
   "rows": [
    [
     "road",
     "Road"
+   ],
+   [
+    "line",
+    "Maryland | Virginia"
    ]
   ],
   "miles": 0.5,
   "px_per_km": 135.6
  },
  "_not_drawn": "farm lanes (Mumma, Roulette, Rohrbach) stay off the desk sheet; the road to Boteler's Ford is not drawn on Macomb 1863 or the 1904 atlas: no source, no road",
- "_crossings": "Antietam Creek, all standing in 1862 (GEO.json): ant/upper_bridge (stone), ant/middle_bridge (stone, Boonsboro pike), ant/burnside_bridge (stone, 1836). The 2j sheet has no bridge symbol: the road passes over the creek once at each. Potomac at Shepherdstown: no bridge (burned 1861); the road bed stops at each bank with the ford-or-ferry mark: a ferry served the crossing until a bridge was rebuilt about ten years later (whilbr.org/node/1931)."
+ "_crossings": "Antietam Creek, all standing in 1862 (GEO.json): ant/upper_bridge (stone), ant/middle_bridge (stone, Boonsboro pike), ant/burnside_bridge (stone, 1836). The 2j sheet has no bridge symbol: the road passes over the creek once at each. Potomac at Shepherdstown: no bridge (burned 1861); the road bed stops at each bank with the ford-or-ferry mark: a ferry served the crossing until a bridge was rebuilt about ten years later (whilbr.org/node/1931).",
+ "border": {
+  "line": "ant/virginia_line_1862"
+ }
 }

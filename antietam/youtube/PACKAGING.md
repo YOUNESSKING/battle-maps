@@ -23,7 +23,7 @@ Status: draft for the owner. Nothing here is scored with vidIQ (paid; not used).
 
 ## 2. Thumbnail words
 
-Main word: **MOST LIVED.** Small line above it: **23,000 FELL IN ONE DAY**
+Main word: **MOST LIVED.** Small line above it: **23,000 FELL.** (shortened from "23,000 FELL IN ONE DAY" after the critics, 26 Dec)
 
 **Why it works:** most people hear "23,000 fell" as 23,000 graves. The word flips that, and title A then asks what happened to them.
 

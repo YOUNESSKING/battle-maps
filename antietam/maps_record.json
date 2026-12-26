@@ -1,7 +1,7 @@
 {
  "_": "Written by: python3 tools/check_map_lock.py antietam --record (never by hand). The bake record of every map: STYLE_LOCK 2k.",
  "film": "antietam",
- "recorded": "2026-12-26T01:31Z",
+ "recorded": "2026-12-26T10:22Z",
  "python_packages": {
   "numpy": "2.5.5",
   "scipy": "1.18.1",
@@ -19,8 +19,8 @@
    "bytes": 7276
   },
   "research/GEO.json": {
-   "sha256": "a8a4a3902a041a0effdcb91497f19aa15a4e2ab9b34f37cf05ec899968389212",
-   "bytes": 46856
+   "sha256": "eb72b2b946d692eb8bc69234f75a26406373ad98aecec6d96987fd34e1daece0",
+   "bytes": 70061
   },
   "kit/data/rivers_home.json": {
    "sha256": "641314f7dd83cde24a3d7cd339895f7ef6dfb23e8408b830df69cc4b5cc4988e",
@@ -55,12 +55,12 @@
    "bytes": 118001
   },
   "desk/places_home.json": {
-   "sha256": "a57c269d320b913cae2e9ece4f8cfdf49f4a1ca29a3c8abfa48ab2fff61dfb3c",
-   "bytes": 5636
+   "sha256": "b1d0865b7bc6612b5d9bd8f8705f66d88f8156744d48becd2e5d8457be92e350",
+   "bytes": 6641
   },
   "desk/places_valley.json": {
-   "sha256": "c3626ebb27f0afa09f94a58543f1ae52f22b5abd34121b3125e4e3e6301fe30e",
-   "bytes": 3863
+   "sha256": "3ee7e2def44a6882f65ef9de518d78a617a6c4f50a760576a6e81151fd7df696",
+   "bytes": 4550
   },
   "desk/towns_2j/baltimore.png": {
    "sha256": "70cbc9e7be3802aa046fd570f81585d7beb1a02ce9aecd386647d1ca2110e22f",
@@ -123,8 +123,8 @@
    "bytes": 5609
   },
   "research/ROADS_valley.json": {
-   "sha256": "f4fc51d78057f6740ab4980099dc52ad34b5a7c050f92556ea7df6632606be5c",
-   "bytes": 14418
+   "sha256": "d35d7448e90bc020b8a5eaed2e0c2455285978ed3e0fa320e79699793cd999ae",
+   "bytes": 14800
   }
  },
  "maps": {
@@ -794,12 +794,12 @@
      "bytes": 66503
     },
     "desk/sheets/home/lb_frederick.png": {
-     "sha256": "490b6171f31967d88820c975ec19ca5942f87ff9d2016929d67154622935ffbf",
-     "bytes": 61045
+     "sha256": "b2c38eee66706d114e46e5b2eecb4933abd5e79f9bce8a9dff348514deeabdcf",
+     "bytes": 42233
     },
     "desk/sheets/home/lb_hagerstown.png": {
-     "sha256": "78f985ca678b721d368badb02622fe4639a5ec0b981e70e56febd9ccd91f28c1",
-     "bytes": 88403
+     "sha256": "82a5cc5f763954eaa5f2657b90b9abecbe87fa8310edf8a93fbedd8f3479a5ee",
+     "bytes": 77909
     },
     "desk/sheets/home/lb_harpers_ferry.png": {
      "sha256": "89d839a557f61ccc13da757c9b57e65f1a794794cefe6ad393edcecea9daabf9",
@@ -814,8 +814,8 @@
      "bytes": 82498
     },
     "desk/sheets/home/lb_washington.png": {
-     "sha256": "e0aa09989ef78859babeff0f49bfdbf7aaabf058eae8e43554811ff9d1066cf5",
-     "bytes": 88298
+     "sha256": "1d1595115f05fb4df8d5b23c4414b158526542b23145e3ab9db4138b46454d68",
+     "bytes": 63498
     },
     "desk/sheets/home/pl_dot.png": {
      "sha256": "3e635b817518b8d881222cfe760fca2adf47cb2752026c3dd9ca1f4474e28699",
@@ -826,22 +826,26 @@
      "bytes": 69
     },
     "desk/sheets/home/places.json": {
-     "sha256": "943360469a82175aff86259f0665f979e45eb58f8c230ea2b107288f46739e8b",
-     "bytes": 3834
+     "sha256": "fe6d920033c97e4012155744a39508a9a2d8bd41da7d6e84dd7830fc3ce2ef41",
+     "bytes": 3827
     },
     "desk/sheets/home/sheet.jpg": {
-     "sha256": "6fa015991c8025234189aed44d6526afca4b49944f089148b0d610f08e13fe93",
-     "bytes": 3915180
+     "sha256": "4bc8c55724ac8f3ab7a2041174949086e8a5d3e91a125ee4ce8a5b0aa63f72cf",
+     "bytes": 3923723
     },
     "desk/sheets/home/sheet_nokey.jpg": {
-     "sha256": "fb5d8a9eac21c52219a2659858507670afd3ca1ade26deb3986766ecfcdaf0eb",
-     "bytes": 3920643
+     "sha256": "be689aeb279229707d4f68ed030e3d838b45c0e84bd1925e9b809b2cdd28131e",
+     "bytes": 3928502
     }
    }
   },
   "valley": {
    "made_by": "python3 desk/make_sheet.py valley",
    "files": {
+    "desk/sheets/valley/lb_antietam_creek.png": {
+     "sha256": "584282321a10793f426d2ce936f1629f965148ae54061831a4fdb9bfdc0242eb",
+     "bytes": 73225
+    },
     "desk/sheets/valley/lb_boonsboro.png": {
      "sha256": "e168b74f77d90cea4d10c94ffce4a02062956341c53af376483a76d0c999f608",
      "bytes": 49655
@@ -878,6 +882,10 @@
      "sha256": "91652af83e83efb730dc39901eeae4ea1a2ac0cbd359a8065ee663b87d089e70",
      "bytes": 73958
     },
+    "desk/sheets/valley/lb_potomac_river.png": {
+     "sha256": "7838f0abe2074a791569f7fea540d7d2a29da38ed15d554b1522fb7366f3c2b9",
+     "bytes": 72267
+    },
     "desk/sheets/valley/lb_pry_house.png": {
      "sha256": "7feb1e75ad3f9ad566b35ab41c1a488219b7adf500e5415e4b24ab936d4ce5de",
      "bytes": 45330
@@ -887,8 +895,8 @@
      "bytes": 55752
     },
     "desk/sheets/valley/lb_sharpsburg.png": {
-     "sha256": "3026bb4dc6cf8d1292e23fb215a461557a2b0764d3a638a98ad4b0d8040739bb",
-     "bytes": 87969
+     "sha256": "f8c14948909a6d7dc802e493abf0c158afe87e259fa502f2fa90244a1ffb0517",
+     "bytes": 77383
     },
     "desk/sheets/valley/lb_shepherdstown.png": {
      "sha256": "b31cf2c6bc294febe92762c9d56ab7129523a3b039c4b8aa18cde607d76dd484",
@@ -907,16 +915,16 @@
      "bytes": 69
     },
     "desk/sheets/valley/places.json": {
-     "sha256": "86901dc2311eb2802fb6c00316fcfa0d9fb6854257d3112246501603721869e0",
-     "bytes": 5100
+     "sha256": "0e5d65c1572dbeca31d9eb55619306eb18e8c87b47675b50472609e3b999098b",
+     "bytes": 5693
     },
     "desk/sheets/valley/sheet.jpg": {
-     "sha256": "71f4939808b2fe418cd4f07c764f3d5794c66162b76fad2c8f465359cd934752",
-     "bytes": 4111563
+     "sha256": "cb7b4e65ff9af691096e630604d05d48a4b1218f99fc3f349514ca540f58983f",
+     "bytes": 4132131
     },
     "desk/sheets/valley/sheet_nokey.jpg": {
-     "sha256": "f359d7fe159954d82e5c372298b1d1f6306085710246856e75bb074fa875157d",
-     "bytes": 4116198
+     "sha256": "0483ff5f2e141cf720654a365924b552c4d7b59fa67d21b0b7cbc012a54a1fa1",
+     "bytes": 4129732
     }
    }
   }

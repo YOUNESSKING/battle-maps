@@ -1166,26 +1166,27 @@
 -77.71417
 ],
 [
-39.48526,
--77.7141
+39.48553,
+-77.71381
 ],
 [
-39.48478,
--77.71267
+39.48511,
+-77.7125
 ],
 [
-39.48399,
--77.7098
+39.48429,
+-77.70955
 ],
 [
-39.48315,
--77.70787
+39.48293,
+-77.70823
 ],
 [
 39.48103,
 -77.70562
 ]
-]
+],
+"fix": "26 Dec 2026: vertices 13 to 16 (counted from 0) moved at most 40 m (inside acc_m) off Little Antietam Creek. The 1904 atlas shows the road beside the creek, not on it; drawn at the sheet's road width the first trace covered it. It crosses Antietam Creek once, at ant/upper_bridge (stone, standing in 1862), and Little Antietam Creek once, just before the Boonsboro pike."
 },
 "mumma_lane": {
 "source": "Atlas of the Battlefield of Antietam (Antietam Battlefield Board, survey by E. B. Cope, positions by E. A. Carman), 1904, rev. 1908, sheet 6 to 6:20 a.m.; Library of Congress 2008621532; traced from the scan, georeferenced on 7 surviving landmarks (residual up to 40 m)",

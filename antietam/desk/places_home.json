@@ -10,47 +10,48 @@
   {
    "key": "sharpsburg",
    "name": "Antietam",
-   "side": "l",
    "size": 240,
    "was": "Sharpsburg and Antietam Creek, 17 September 1862",
-   "src": "research/GEO.json"
+   "src": "research/GEO.json",
+   "side": "l",
+   "ldy": -10
   },
   {
    "key": "harpers_ferry",
    "name": "Harpers Ferry",
-   "side": "l",
    "size": 165,
    "was": "Virginia; US arsenal, surrendered to Jackson 15 Sept 1862",
    "src": "research/GEO.json",
-   "ldy": 90,
-   "ldx": 30
+   "side": "l",
+   "ldy": 16
   },
   {
    "key": "frederick",
    "name": "Frederick",
-   "side": "t",
-   "size": 185,
+   "size": 138,
    "was": "town on the National Road",
    "src": "research/GEO.json",
-   "ldy": 0,
-   "ldx": 216
+   "side": "r",
+   "ldx": 30,
+   "ldy": -46
   },
   {
    "key": "hagerstown",
    "name": "Hagerstown",
-   "side": "l",
-   "size": 185,
+   "size": 165,
    "was": "county town",
-   "src": "research/GEO.json"
+   "src": "research/GEO.json",
+   "side": "r"
   },
   {
    "key": "washington",
    "name": "Washington",
-   "side": "b",
-   "size": 185,
+   "size": 132,
    "was": "the capital",
    "src": "research/GEO.json",
-   "ldy": 20
+   "side": "r",
+   "ldx": 0,
+   "ldy": 0
   },
   {
    "key": "baltimore",
@@ -63,10 +64,10 @@
   {
    "key": "harrisburg",
    "name": "Harrisburg",
-   "side": "r",
    "size": 185,
    "was": "capital of Pennsylvania",
-   "src": "research/GEO.json"
+   "src": "research/GEO.json",
+   "side": "r"
   },
   {
    "key": "york"
@@ -82,16 +83,16 @@
  "towns": {
   "harpers_ferry": {
    "art": "harpers_ferry",
-   "k": 0.5,
-   "dx": -90,
-   "dy": -26,
-   "why": "in the angle between the Potomac and the Shenandoah, Virginia side, clear of both rivers and of the point where they meet"
+   "k": 0.32,
+   "dx": -40,
+   "dy": -10,
+   "why": "in the angle where the Shenandoah meets the Potomac, Virginia side, at the confluence and clear of both rivers (art smaller for that)"
   },
   "frederick": {
    "art": "frederick",
-   "k": 0.6,
-   "dx": -72,
-   "why": "west of the Monocacy, clear of it"
+   "k": 0.42,
+   "dx": -24,
+   "why": "on its true point but for 3 km: its houses stop at the west bank of the Monocacy, which runs 4 km east of the town (art smaller for that)"
   },
   "hagerstown": {
    "art": "hagerstown",
@@ -101,10 +102,10 @@
   },
   "washington": {
    "art": "washington",
-   "k": 0.6,
-   "dx": 66,
-   "dy": -66,
-   "why": "stands on the north-east bank of the Potomac, clear of the river"
+   "k": 0.42,
+   "dx": 30,
+   "dy": -30,
+   "why": "on the north-east bank of the Potomac, clear of the river, within about 5 km of its true point (art smaller for that; critics round 3)"
   },
   "baltimore": {
    "art": "baltimore",
@@ -115,10 +116,10 @@
   },
   "harrisburg": {
    "art": "harrisburg",
-   "k": 0.75,
-   "dx": 88,
-   "dy": -62,
-   "why": "stands on the east bank of the Susquehanna, beside it and not over it"
+   "k": 0.4,
+   "dx": 60,
+   "dy": -30,
+   "why": "on the east bank of the Susquehanna, beside it and not over it; its roads come in over the Camelback Bridge"
   },
   "york": {
    "art": "york",
@@ -146,8 +147,8 @@
    "id": "sharpsburg_harpers_ferry",
    "tail": [
     [
-     39.36616,
-     -77.78046
+     39.33642,
+     -77.77222
     ]
    ]
   },
@@ -155,8 +156,8 @@
    "id": "frederick_harpers_ferry",
    "tail": [
     [
-     39.36616,
-     -77.78046
+     39.33642,
+     -77.77222
     ]
    ]
   },
@@ -176,23 +177,34 @@
    ]
   },
   {
-   "id": "hagerstown_harrisburg"
+   "id": "hagerstown_harrisburg",
+   "tail": [
+    [
+     40.28372,
+     -76.81915
+    ]
+   ]
   },
   {
    "id": "baltimore_york"
   },
   {
-   "id": "york_harrisburg"
+   "id": "york_harrisburg",
+   "tail": [
+    [
+     40.28372,
+     -76.81915
+    ]
+   ]
   }
  ],
  "_roads": "[{\"id\": an id of the roads file}]; cut_at / drop only to join two traces. No source, no road. What is left out and why: \"_not_drawn\".",
  "big_rivers": [
-  "Potomac River",
-  "Susquehanna River"
+  "Potomac River"
  ],
  "_big_rivers": "the rivers that were forded or ferried on the date (names as in kit/data/rivers_home.json): the road bed stops at each bank.",
  "border": {
-  "line": "home/mason_dixon"
+  "line": "home/maryland_border_1862"
  },
  "key": {
   "title": "MARYLAND, 1862",
@@ -208,7 +220,7 @@
    ],
    [
     "line",
-    "Mason-Dixon line"
+    "Maryland border"
    ]
   ],
   "miles": 25,
@@ -217,5 +229,6 @@
  "_key": "in an empty corner of the home window (map px 540..2340 x 237..1382); px_per_km = 1000 / metres per map px (the check prints the number); a row [\"line\", \"... line\"] when a border is printed.",
  "_not_drawn": "Baltimore and Ohio Railroad (the 2j sheet has no railroad line kind); Hagerstown pike beyond Sharpsburg to Shepherdstown and Sharpsburg to Boonsboro (4 to 9 km = under the painted towns at zoom 9).",
  "_roads_ends": "tail = the road ends at the gate of the town's picture where that picture stands beside its river (R5); drop [0] of washington_baltimore = the vertex on the Potomac under the old picture.",
- "_crossings": "Potomac at Harpers Ferry: ford-or-ferry mark, the road bed stops at each bank; in September 1862 the crossing was a pontoon bridge a few yards above the ruined railroad bridge (nps.gov, 1862 Battle of Harpers Ferry; War Department tablets). Susquehanna at Harrisburg: as before."
+ "_crossings": "Potomac at Harpers Ferry: ford-or-ferry mark, the road bed stops at each bank; in September 1862 the crossing was a pontoon bridge a few yards above the ruined railroad bridge (nps.gov, 1862 Battle of Harpers Ferry; War Department tablets). Susquehanna at Harrisburg: a bridge, so the road runs over the river: the covered Camelback Bridge (Theodore Burr), completed 1817 (Pennsylvania State Archives, MG-57 finding aid; state marker, hmdb.org m=6375, 1813-17), stood until the flood of 1902 (the archives say 1903). The 2j sheet has no bridge symbol. That river is therefore not in big_rivers; no other printed road crosses it.",
+ "_border": "26 Dec 2026: the whole Maryland border of September 1862 as ONE line (the recipe prints one): the Mason-Dixon line point for point as before, the Delaware line, the Virginia bank of the Potomac, the line north from its source. West Virginia dates from June 1863. See the note in GEO.json."
 }

@@ -9,7 +9,7 @@ import cv2, numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 cv2.setNumThreads(1)
 F = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ARC = F + "/assets/media/archive/"; OUT = F + "/youtube/"
-W, H = 1280, 720; WORD = "MOST LIVED."; LINE = "23,000 FELL IN ONE DAY"
+W, H = 1280, 720; WORD = "MOST LIVED."; LINE = "23,000 FELL."
 AN, CIN, SERB = F + "/tools/Anton-Regular.ttf", F + "/tools/cinzel-600.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 CREAM, INK, RED, VERM, NAVY, EDGE = (244, 236, 216), (18, 14, 12), (192, 24, 30), (0xd4, 0x47, 0x2f), (0x1e, 0x3f, 0x94), (0xf6, 0xee, 0xda)
 rng = np.random.default_rng(31); font = ImageFont.truetype
@@ -84,11 +84,11 @@ def make_A():
     im = Image.alpha_composite(im, blur(s, 18))
     for c in [(105, 235), (180, 283), (255, 335)]: im = ubox(im, c, VERM)
     for c in [(185, 112), (275, 152), (360, 205), (440, 268)]: im = ubox(im, c, NAVY)
-    im = sweep(im, [(395, 440), (560, 420), (640, 330), (690, 222)], 26, 40, (246, 242, 232))
-    im = tag(im, (155, 48), "ANTIETAM", 38); im = tag(im, (575, 112), "HOSPITALS", 40)
+    im = sweep(im, [(300, 318), (455, 345), (575, 285), (628, 172)], 36, 56, (246, 242, 232))   # from the battle line to the HOSPITALS tag (critics, 26 Dec)
+    im = tag(im, (175, 52), "ANTIETAM", 46); im = tag(im, (565, 110), "HOSPITALS", 48)
     c = blank(); d = ImageDraw.Draw(c); d.ellipse([1035 - 285, 330 - 285, 1035 + 285, 330 + 285], fill=(196, 26, 28, 255), outline=(214, 170, 84, 255), width=5); im = Image.alpha_composite(shadow(im, c.split()[3], 0, 0, 14, 200), c)
     im = put(im, portrait("barton", 420, 1040, 26))
-    f = font(AN, 62); w = int(f.getlength(LINE)); m = torn((24, 452, 24 + w + 32, 528), 1, 14); im = shadow(im, m, 4, 6, 6, 200); im.paste(blank(CREAM + (255,)), (0, 0), m); im = text(im, (40, 491), LINE, f, INK, op=0)
+    f = font(AN, 70); w = int(f.getlength(LINE)); m = torn((24, 452, 24 + w + 32, 528), 1, 14); im = shadow(im, m, 4, 6, 6, 200); im.paste(blank(CREAM + (255,)), (0, 0), m); im = text(im, (40, 491), LINE, f, INK, op=0)
     f = font(AN, 158); w = int(f.getlength(WORD)); m = torn((-20, 536, w + 84, 712), 10, 10); im = shadow(im, m, 4, 6, 8, 200)
     im.paste(Image.composite(blank((160, 16, 22, 255)), blank(RED + (255,)), noise(40).point(lambda v: 110 if v > 160 else 0)), (0, 0), m)
     save(text(im, (38, 625), WORD, f, (250, 246, 238), tex=True), "thumb_A.jpg")
@@ -105,11 +105,12 @@ def make_B():
     r = np.asarray(Image.open(F + "/assets/valley_hd_lift.jpg").convert("L").resize((W, H), Image.LANCZOS)).astype(float); a = a * (1 + .14 * np.clip((r - r.mean()) / r.std(), -2, 2))[..., None]
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"); wm = Image.open(F + "/assets/valley_m_water.png").split()[3].resize((W, H), Image.LANCZOS)
     l = blank((92, 134, 200, 0)); l.putalpha(wm.point(lambda v: int(v * .55))); im = Image.alpha_composite(im, l)
-    im = put(im, portrait("holmes", 400, 262, 40), (190, 210, 250))
-    im = text(im, (868, 76), LINE, fit(AN, LINE, 560), (255, 214, 120), "mm"); im = text(im, (868, 232), WORD, fit(AN, WORD, 770), CREAM, "mm", (4, 8), 8, 230)
-    im = sweep(im, [(812, 430), (870, 378), (925, 378), (972, 408)], 18, 28, (150, 205, 255), (80, 150, 255))
-    im = seal(im, (735, 448), 80, "1862", (196, 26, 32)); im = seal(im, (1085, 448), 80, "1902", (196, 146, 52))
-    for x, t in [(735, "SHOT IN THE NECK"), (1085, "SUPREME COURT")]: im = text(im, (x, 584), t, font(AN, 51), (246, 240, 226), "mm")
+    from PIL import ImageEnhance; ph = portrait("holmes", 400, 262, 40); im = put(im, tuple(Image.merge("RGBA", ImageEnhance.Brightness(q.convert("RGB")).enhance(1.2).split() + (q.split()[3],)) if isinstance(q, Image.Image) else q for q in ph) if isinstance(ph, tuple) else Image.merge("RGBA", ImageEnhance.Brightness(ph.convert("RGB")).enhance(1.2).split() + (ph.split()[3],)), (190, 210, 250))
+    im = text(im, (868, 70), LINE, fit(AN, LINE, 330), (255, 214, 120), "mm"); im = text(im, (855, 228), WORD, fit(AN, WORD, 820), CREAM, "mm", (4, 8), 8, 230)
+    im = sweep(im, [(812, 420), (870, 368), (925, 368), (972, 398)], 27, 42, (150, 205, 255), (80, 150, 255))
+    im = seal(im, (735, 438), 80, "1862", (196, 26, 32)); im = seal(im, (1085, 438), 80, "1902", (196, 146, 52))
+    for x, t in [(735, ("SHOT IN", "THE NECK")), (1085, ("SUPREME", "COURT"))]:
+        for i, q in enumerate(t): im = text(im, (x, 566 + 66 * i), q, font(AN, 66), (246, 240, 226), "mm")   # stacked, readable at 168 px (critics, 26 Dec)
     save(im, "thumb_B.jpg")
 
 def sheet():

@@ -44,7 +44,7 @@ for f in sorted(names):
     if not s: sys.exit(f"image {f} not found in desk/assets, assets/media/archive, assets/media, assets")
     os.makedirs(os.path.dirname(f"{out}/assets/{f}"), exist_ok=True); link(s, f"{out}/assets/{f}")
 pj = []; vf = f"{K}/plate_views.json"; VW = json.load(open(vf)).get(a.scene, []) if os.path.exists(vf) else []
-KEYBOX = {"carolinas": [120, 2516, 1566, 3166], "kmwide": [120, 2516, 2048, 3167], "east": [3860, 2720, 5639, 3099], "home": [1144, 2346, 1938, 2732], "valley": [600, 320, 1506, 628]}.get(a.sheet)          # sheet px of the printed key plate (sheet.jpg against sheet_nokey.jpg)
+KEYBOX = {"carolinas": [120, 2516, 1566, 3166], "kmwide": [120, 2516, 2048, 3167], "east": [3860, 2720, 5639, 3099], "home": [1144, 2346, 1938, 2732], "valley": [4664, 2732, 5560, 3106]}.get(a.sheet)          # sheet px of the printed key plate (sheet.jpg against sheet_nokey.jpg)
 for k, v in (PLATES or {}).items():
     c = json.load(open(f"{PD}/{k}.corners.json")); fn = "plate_" + k.replace("/", "_") + ".jpg"; link(f"{PD}/{k}.jpg", f"{out}/assets/{fn}")
     pj.append(dict(key=v.get('print') != 'nokey', name=k.split("/")[1], cls=v["cls"], img=fn, w=c["width"], h=c["height"], q=c["width"] / int(v["res"].split("x")[0]), M=[x for r in c["flat_mapping"]["through_print_corners_flat"]["matrix_print_unit_square_to_pixels"] for x in r], grid=c["print_grid"]["points"]))

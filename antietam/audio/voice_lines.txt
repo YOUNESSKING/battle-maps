@@ -162,12 +162,25 @@
 0.40|0.30|0.80|Our neighborhood, he said, is one vast graveyard.
 0.40|0.30|0.80|On one farm alone, the Roulette farm, the Park Service says more than seven hundred soldiers were buried.
 0.40|0.30|0.80|And the horses, hundreds of them, were gathered and burned.
-@P CHAPTER 4 — THE BURIAL DETAILS || DESK: b-4 | valley | (on the desk sheet, no battle look: small boxes and slips only) two slips side by side on the Confederate line: USUAL COUNT 1,546 DEAD and McCLELLAN'S REPORT ABOUT 2,700 BURIED; they do not match, both stay; chapter card CHAPTER 5 / THE DEAD OF ANTIETAM
+@P CHAPTER 4 — THE BURIAL DETAILS || DESK: b-4 | valley | (on the desk sheet, no battle look: small boxes and slips only) two slips side by side on the Confederate line: USUAL COUNT 1,546 DEAD and McCLELLAN'S REPORT ABOUT 2,700 BURIED; they do not match, both stay
 0.50|0.28|1.20|And here, the numbers begin to slip.
 0.40|0.30|0.80|The usual count of Confederate dead is one thousand five hundred and forty-six.
 0.40|0.30|0.80|But McClellan reported that his men counted and buried about twenty-seven hundred.
 0.50|0.28|1.20|Those numbers are far apart.
 0.50|0.28|1.70|Keep that in mind.
+@P CHAPTER 4 — THE BURIAL DETAILS || DESK: b-5 | valley | (critics round 1: the missing were promised in the cold open) slip MISSING OR CAPTURED with the counter 1,771 on "seventy-one"; a roll-call slip NO ANSWER AT ROLL CALL on "did not answer"; four quiet slips, one at a time, each leaving as the next lands: A PRISONER, LEFT THE RANKS, WOUNDED ELSEWHERE, BURIED WITHOUT A NAME; READ Battles and Leaders II p.603 marked on "not the slightest reason for doubting"; nothing new on "Nobody wrote down which ones"; chapter card CHAPTER 5 / THE DEAD OF ANTIETAM
+0.50|0.28|1.20|Then there were the missing.
+0.40|0.30|0.80|One thousand seven hundred and seventy-one men, from both armies, were listed as missing or captured.
+0.50|0.28|1.20|Missing did not mean dead.
+0.40|0.30|0.80|It meant that a man did not answer, when his name was called.
+0.40|0.30|0.70|He might be a prisoner.
+0.40|0.30|0.70|He might have walked away from the fighting.
+0.40|0.30|0.80|He might be lying wounded in a barn, miles from his regiment.
+0.50|0.28|1.70|Or he might be in one of the long trenches, buried without a name.
+0.45|0.30|1.20|For a family at home, that one word could mean any of these.
+0.40|0.30|0.80|Years later, the editors of a history compiled from the officers' own accounts looked at Lee's lists.
+0.55|0.28|1.20|There was not the slightest reason for doubting, they wrote, that many of the missing of Lee's army were killed.
+0.50|0.28|1.70|Nobody wrote down which ones.
 0.40|0.30|0.80|And while the burial details were still at work, a wagon arrived, carrying a camera.
 @P CHAPTER 5 — THE DEAD OF ANTIETAM || DESK: p-1 | valley | date slip 19 SEPTEMBER 1862; archive in the projector frame: Gardner's Dunker Church, Burnside Bridge, the Sunken Road (no bodies in these three: OPEN EVERY FILE FIRST, the best-known church and lane plates show bodies, choose other plates); name slips ALEXANDER GARDNER, JAMES GIBSON; on "the dead" ONE small Gardner plate, wide view, no faces; then Gardner's plate of Private John Marshall's grave and headboard, slip PVT. JOHN MARSHALL, 28TH PENNSYLVANIA, AGED 50
 0.40|0.30|0.35|Two days after the battle, Alexander Gardner and his assistant,
@@ -176,7 +189,7 @@
 0.40|0.30|0.80|They photographed the church, the bridge, and the sunken road.
 0.40|0.30|0.80|And, before the burial details reached them, the dead.
 0.40|0.30|0.80|One plate shows a single fresh grave, with a board at its head.
-0.40|0.30|0.80|The name on the board can still be read: John Marshall, Twenty-eighth Pennsylvania.
+0.40|0.30|0.80|The name on the board was John Marshall, Twenty-eighth Pennsylvania.
 @P CHAPTER 5 — THE DEAD OF ANTIETAM || DESK: p-2 | home | thread from the red ring to the north-east edge, arrow slip NEW YORK; date slip OCTOBER 1862; card THE DEAD OF ANTIETAM, BRADY'S GALLERY, BROADWAY; one more small plate, wide view
 0.40|0.30|0.80|In October, Brady hung the pictures in his gallery on Broadway, under his own name.
 0.50|0.30|1.70|A small placard at the door read: The Dead of Antietam.
