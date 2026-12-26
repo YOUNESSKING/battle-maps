@@ -1,0 +1,599 @@
+[
+ {
+  "file": "doc_or19_p218.jpg",
+  "book": "War of the Rebellion: Official Records, Series I, vol. 19, part 1 (1887): Hooker's report",
+  "page": 218,
+  "ia_item": "warofrebellion191unit",
+  "ia_leaf": 233,
+  "quote": "every stalk of corn in the northern and greater part of the field was cut as closely as could have been done with a knife",
+  "image_size": [
+   2509,
+   4230
+  ],
+  "rect": [
+   215,
+   3692,
+   2214,
+   191
+  ],
+  "line_rects": [
+   [
+    2259,
+    3692,
+    170,
+    47
+   ],
+   [
+    215,
+    3748,
+    2213,
+    67
+   ],
+   [
+    215,
+    3819,
+    1430,
+    64
+   ]
+  ],
+  "ocr_of_marked_words": "every stalk of corn in the northern and greater part of the field was cut as closely as could have been done with a knife"
+ },
+ {
+  "file": "doc_dawes_p90.jpg",
+  "book": "Rufus R. Dawes, Service with the Sixth Wisconsin Volunteers (1890)",
+  "page": 90,
+  "ia_item": "servsixthwiscon00dawerich",
+  "ia_leaf": 115,
+  "quote": "Men, I can not say fell; they were knocked out of the ranks by dozens.",
+  "image_size": [
+   2366,
+   3860
+  ],
+  "rect": [
+   238,
+   2404,
+   2000,
+   143
+  ],
+  "line_rects": [
+   [
+    1663,
+    2404,
+    575,
+    58
+   ],
+   [
+    238,
+    2485,
+    1786,
+    62
+   ]
+  ],
+  "ocr_of_marked_words": "Men, I can not say fell; they were knocked out of the ranks by dozens."
+ },
+ {
+  "file": "doc_letterman_p41.jpg",
+  "book": "Jonathan Letterman, Medical Recollections of the Army of the Potomac (1866)",
+  "page": 41,
+  "ia_item": "medicalrecollec00lettgoog",
+  "ia_leaf": 47,
+  "quote": "The line of battle was between six and seven miles in length",
+  "image_size": [
+   3484,
+   5550
+  ],
+  "rect": [
+   551,
+   1278,
+   2211,
+   380
+  ],
+  "line_rects": [
+   [
+    2601,
+    1278,
+    161,
+    74
+   ],
+   [
+    551,
+    1415,
+    2211,
+    77
+   ],
+   [
+    551,
+    1557,
+    283,
+    101
+   ]
+  ],
+  "ocr_of_marked_words": "The line of battle was between six and seven miles in length"
+ },
+ {
+  "file": "doc_letterman_p42.jpg",
+  "book": "Jonathan Letterman, Medical Recollections of the Army of the Potomac (1866)",
+  "page": 42,
+  "ia_item": "medicalrecollec00lettgoog",
+  "ia_leaf": 48,
+  "quote": "the wounded were brought from our right before two o'clock the day following the battle",
+  "image_size": [
+   3484,
+   5550
+  ],
+  "rect": [
+   633,
+   4330,
+   2202,
+   244
+  ],
+  "line_rects": [
+   [
+    633,
+    4330,
+    2202,
+    104
+   ],
+   [
+    633,
+    4470,
+    1623,
+    104
+   ]
+  ],
+  "ocr_of_marked_words": "the wounded were brought from our right before two o'clock the day following the battle"
+ },
+ {
+  "file": "doc_mitchell_p691.jpg",
+  "book": "Mary Bedinger Mitchell, A Woman's Recollections of Antietam, in Battles and Leaders of the Civil War, vol. 2",
+  "page": 691,
+  "ia_item": "battlesleadersof02john",
+  "ia_leaf": 716,
+  "quote": "There were six churches, and they were all full",
+  "image_size": [
+   2161,
+   3229
+  ],
+  "rect": [
+   84,
+   1754,
+   1805,
+   110
+  ],
+  "line_rects": [
+   [
+    949,
+    1754,
+    940,
+    50
+   ],
+   [
+    84,
+    1816,
+    219,
+    48
+   ]
+  ],
+  "ocr_of_marked_words": "There were six churches, and they were all full"
+ },
+ {
+  "file": "doc_mitchell_p692.jpg",
+  "book": "Mary Bedinger Mitchell, A Woman's Recollections of Antietam, in Battles and Leaders of the Civil War, vol. 2",
+  "page": 692,
+  "ia_item": "battlesleadersof02john",
+  "ia_leaf": 717,
+  "quote": "The whole town was a hospital",
+  "image_size": [
+   2161,
+   3229
+  ],
+  "rect": [
+   290,
+   964,
+   700,
+   48
+  ],
+  "line_rects": [
+   [
+    290,
+    964,
+    700,
+    48
+   ]
+  ],
+  "ocr_of_marked_words": "The whole town was a hospital"
+ },
+ {
+  "file": "doc_holmes_hunt_p738.jpg",
+  "book": "O. W. Holmes, My Hunt after \"The Captain\", The Atlantic Monthly, December 1862",
+  "page": 738,
+  "ia_item": "sim_atlantic_1862-12_10_62",
+  "ia_leaf": 89,
+  "quote": "Capt H—— wounded shot through the neck thought not mortal at Keedysville",
+  "image_size": [
+   2200,
+   3360
+  ],
+  "rect": [
+   465,
+   1365,
+   695,
+   85
+  ],
+  "line_rects": [
+   [
+    508,
+    1365,
+    652,
+    37
+   ],
+   [
+    465,
+    1413,
+    662,
+    37
+   ]
+  ],
+  "ocr_of_marked_words": "Capt H—— wounded shot through the neck thought not mortal at Keedysville"
+ },
+ {
+  "file": "doc_holmes_hunt_p760.jpg",
+  "book": "O. W. Holmes, My Hunt after \"The Captain\", The Atlantic Monthly, December 1862",
+  "page": 760,
+  "ia_item": "sim_atlantic_1862-12_10_62",
+  "ia_leaf": 111,
+  "quote": "\"How are you, Boy?\" \"How are you, Dad?\"",
+  "image_size": [
+   2200,
+   3360
+  ],
+  "rect": [
+   495,
+   555,
+   404,
+   84
+  ],
+  "line_rects": [
+   [
+    495,
+    555,
+    404,
+    36
+   ],
+   [
+    495,
+    602,
+    404,
+    37
+   ]
+  ],
+  "ocr_of_marked_words": "\"How are you, Boy?\" \"How are you, Dad?\""
+ },
+ {
+  "file": "doc_holmes_sunbeam_p12.jpg",
+  "book": "O. W. Holmes, Doings of the Sunbeam, The Atlantic Monthly, July 1863",
+  "page": 12,
+  "ia_item": "sim_atlantic_1863-07_12_69",
+  "ia_leaf": 15,
+  "quote": "we buried them in the recesses of our cabinet as we would have buried the mutilated remains of the dead they too vividly represented",
+  "image_size": [
+   2124,
+   3444
+  ],
+  "rect": [
+   420,
+   872,
+   693,
+   224
+  ],
+  "line_rects": [
+   [
+    1065,
+    872,
+    48,
+    34
+   ],
+   [
+    420,
+    916,
+    690,
+    35
+   ],
+   [
+    420,
+    965,
+    690,
+    35
+   ],
+   [
+    420,
+    1013,
+    690,
+    37
+   ],
+   [
+    420,
+    1061,
+    196,
+    35
+   ]
+  ],
+  "ocr_of_marked_words": "we buried them in the recesses of our cabinet as we would have buried the mutilated remains of the dead they too vividly represented"
+ },
+ {
+  "file": "doc_carpenter_p22.jpg",
+  "book": "F. B. Carpenter, Six Months at the White House with Abraham Lincoln (1866)",
+  "page": 22,
+  "ia_item": "sixmonthsatwhite00carpuoft",
+  "ia_leaf": 27,
+  "quote": "the last measure of an exhausted government, a cry for help",
+  "image_size": [
+   1916,
+   3204
+  ],
+  "rect": [
+   251,
+   779,
+   1542,
+   242
+  ],
+  "line_rects": [
+   [
+    1699,
+    779,
+    91,
+    52
+   ],
+   [
+    251,
+    865,
+    1542,
+    72
+   ],
+   [
+    251,
+    950,
+    249,
+    71
+   ]
+  ],
+  "ocr_of_marked_words": "the last measure of an exhausted government, a cry for help"
+ },
+ {
+  "file": "doc_paantietam_p164.jpg",
+  "book": "Pennsylvania at Antietam (1906)",
+  "page": 164,
+  "ia_item": "pennsylvaniaata00bosbgoog",
+  "ia_leaf": 212,
+  "quote": "undertaker-chief",
+  "image_size": [
+   3659,
+   5584
+  ],
+  "rect": [
+   641,
+   2751,
+   2383,
+   133
+  ],
+  "line_rects": [
+   [
+    2670,
+    2751,
+    354,
+    48
+   ],
+   [
+    641,
+    2833,
+    165,
+    51
+   ]
+  ],
+  "ocr_of_marked_words": "undertaker- chief."
+ },
+ {
+  "file": "doc_walpole_p349.jpg",
+  "book": "Spencer Walpole, The Life of Lord John Russell (1889), vol. 2: Russell to Palmerston, 17 Sept 1862",
+  "page": 349,
+  "ia_item": "lifelordjohnrus02walpgoog",
+  "ia_leaf": 364,
+  "quote": "the time is come for offering mediation",
+  "image_size": [
+   3174,
+   5066
+  ],
+  "rect": [
+   1016,
+   2757,
+   1411,
+   79
+  ],
+  "line_rects": [
+   [
+    1016,
+    2757,
+    1411,
+    79
+   ]
+  ],
+  "ocr_of_marked_words": "the time is come for offering mediation"
+ },
+ {
+  "file": "doc_walpole_p351.jpg",
+  "book": "Spencer Walpole, The Life of Lord John Russell (1889), vol. 2: Palmerston to Russell, 2 Oct 1862",
+  "page": 351,
+  "ia_item": "lifelordjohnrus02walpgoog",
+  "ia_leaf": 366,
+  "quote": "Its advance has been lately checked",
+  "image_size": [
+   3174,
+   5066
+  ],
+  "rect": [
+   290,
+   1744,
+   2305,
+   163
+  ],
+  "line_rects": [
+   [
+    2506,
+    1744,
+    89,
+    58
+   ],
+   [
+    290,
+    1830,
+    1121,
+    77
+   ]
+  ],
+  "ocr_of_marked_words": "Its advance has been lately checked"
+ },
+ {
+  "file": "doc_barton_p201.jpg",
+  "book": "William E. Barton, The Life of Clara Barton (1922), vol. 1: Clara Barton's own account",
+  "page": 201,
+  "ia_item": "lifeofclarabarto0001will",
+  "ia_leaf": 232,
+  "quote": "I have never mended that hole in my sleeve.",
+  "image_size": [
+   1856,
+   2908
+  ],
+  "rect": [
+   141,
+   2260,
+   1376,
+   116
+  ],
+  "line_rects": [
+   [
+    1362,
+    2260,
+    155,
+    42
+   ],
+   [
+    141,
+    2324,
+    985,
+    52
+   ]
+  ],
+  "ocr_of_marked_words": "I have never mended that hole in my sleeve."
+ },
+ {
+  "file": "doc_nyt_brady_p5.jpg",
+  "book": "The New York Times, 20 October 1862: Brady's Photographs. Pictures of the Dead at Antietam (breakfast line)",
+  "page": 5,
+  "ia_item": "sim_new-york-times_1862-10-20_12_3455",
+  "ia_leaf": 4,
+  "quote": "dismiss its recollection with the coffee",
+  "image_size": [
+   7056,
+   9776
+  ],
+  "rect": [
+   2350,
+   2452,
+   962,
+   91
+  ],
+  "line_rects": [
+   [
+    2872,
+    2452,
+    440,
+    46
+   ],
+   [
+    2350,
+    2497,
+    292,
+    46
+   ]
+  ],
+  "ocr_of_marked_words": "dismiss its recollection with the coffee"
+ },
+ {
+  "file": "doc_nyt_brady_p5.jpg",
+  "book": "The New York Times, 20 October 1862: Brady's Photographs (door-yards line)",
+  "page": 5,
+  "ia_item": "sim_new-york-times_1862-10-20_12_3455",
+  "ia_leaf": 4,
+  "quote": "If he has not brought bodies and laid them in our door-yards and along the streets, he has done something very like it.",
+  "image_size": [
+   7056,
+   9776
+  ],
+  "rect": [
+   2350,
+   4325,
+   962,
+   178
+  ],
+  "line_rects": [
+   [
+    3215,
+    4325,
+    95,
+    42
+   ],
+   [
+    2350,
+    4370,
+    962,
+    42
+   ],
+   [
+    2350,
+    4417,
+    962,
+    42
+   ],
+   [
+    2350,
+    4465,
+    205,
+    38
+   ]
+  ],
+  "ocr_of_marked_words": "If he has not brought bodies and laid them in our door-yards and along the streets, he has done something very like it."
+ },
+ {
+  "file": "doc_nyt_proclamation_p1.jpg",
+  "book": "The New York Times, 23 September 1862, p. 1: the preliminary Emancipation Proclamation, newspaper printing",
+  "page": 1,
+  "ia_item": "sim_new-york-times_1862-09-23_12_3432",
+  "ia_leaf": 0,
+  "quote": "shall be then, thenceforward, and forever, free",
+  "image_size": [
+   7056,
+   9776
+  ],
+  "rect": [
+   425,
+   5620,
+   968,
+   127
+  ],
+  "line_rects": [
+   [
+    698,
+    5620,
+    695,
+    52
+   ],
+   [
+    425,
+    5695,
+    425,
+    52
+   ]
+  ],
+  "ocr_of_marked_words": "shall be then, thenceforward, and forever, free"
+ }
+]

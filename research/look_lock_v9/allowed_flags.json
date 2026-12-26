@@ -20,6 +20,26 @@
     1606,
     1800
    ]
+  },
+  "e3cc0061bd79d19aa9d3705f84662aeb": {
+   "what": "US 34-star flag, rows 7-7-6-7-7, 13 stripes (as buford/assets/media/us34_flag.png; opened and counted for Antietam #31)",
+   "sides": [
+    "us"
+   ],
+   "years": [
+    1861,
+    1863
+   ]
+  },
+  "db3deb95a594b96098283e1aaa856491": {
+   "what": "Confederate First National (Stars and Bars), ring of 13 stars, three bars, no cross (as buford/assets/media/csa1_13_flag.png; opened and counted for Antietam #31)",
+   "sides": [
+    "cs"
+   ],
+   "years": [
+    1861,
+    1863
+   ]
   }
  }
 }
