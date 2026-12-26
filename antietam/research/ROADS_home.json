@@ -80,18 +80,19 @@
     -77.74866
    ],
    [
-    39.4162,
-    -77.7422
+    39.4171,
+    -77.71591
    ],
    [
-    39.326,
-    -77.7109
+    39.34641,
+    -77.7063
    ],
    [
     39.3234,
     -77.732
    ]
-  ]
+  ],
+  "fix": "26 Dec 2026: vertices 1 and 2 moved inside acc_m to the Maryland side of the Potomac; the first trace lay on the river."
  },
  "frederick_harpers_ferry": {
   "source": "Macomb / Strother, Upper Potomac from McCoy's Ferry to Conrad's Ferry, Engineer Department 1863, Library of Congress 99447367 and Colton 1864, Virginia, Maryland and Delaware, Library of Congress lva0000041; the vertices are the villages printed along the road, at their true positions",
@@ -110,18 +111,19 @@
     -77.6108
    ],
    [
-    39.3272,
-    -77.665
+    39.34704,
+    -77.66235
    ],
    [
-    39.326,
-    -77.7109
+    39.34641,
+    -77.7063
    ],
    [
     39.3234,
     -77.732
    ]
-  ]
+  ],
+  "fix": "26 Dec 2026: vertices 3 and 4 moved inside acc_m to the north bank of the Potomac; the first trace lay on the river from Weverton to Harpers Ferry."
  },
  "frederick_washington": {
   "source": "Bruff / Disturnell 1863, New map of the seat of war in Virginia and Maryland, Library of Congress 99448884 and Colton 1864, Virginia, Maryland and Delaware, Library of Congress lva0000041; the vertices are the villages printed along the road, at their true positions",

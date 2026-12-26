@@ -61,8 +61,8 @@
   "orbit": "build/v9/orbit.mp4",
   "desk_shot": "$KIT/out/shot2_atlas_2j.mp4",
   "desk_uv": "$KIT/v9/v9_atlas_uv.json",
-  "comp": "desk/renders_p/v9_home_0-11.mp4",
-  "comp_after": "desk/renders_p/v9_home_0-11.mp4",
+  "comp": "desk/renders_p/v9_home_0-22.mp4",
+  "comp_after": "desk/renders_p/v9_home_0-22.mp4",
   "plate": "$KIT/plates/home/whole.jpg",
   "plate_corners": "$KIT/plates/home/whole.corners.json",
   "sheet": "desk/sheets/home/sheet.jpg"
@@ -206,7 +206,7 @@
     "db": -27,
     "source": "Epidemic Sound",
     "file": "ES_Ambience, Scifi, Space, Dark, Airy Tone, Drone - Epidemic Sound.wav",
-    "on": "TODO",
+    "on": "space under the title",
     "ref_t": 0.0
    },
    {
@@ -248,7 +248,7 @@
     "db": -16,
     "source": "Epidemic Sound",
     "file": "ES_Designed, Riser, Transition, Whoosh, Fast, Short 02 - Epidemic Sound.wav",
-    "on": "TODO",
+    "on": "the drop toward the map begins",
     "ref_t": 6.42
    },
    {
@@ -257,7 +257,7 @@
     "db": -13,
     "source": "Epidemic Sound",
     "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
-    "on": "TODO",
+    "on": "air rush of the dive",
     "ref_t": 6.45
    },
    {
@@ -266,7 +266,7 @@
     "db": -15,
     "source": "Epidemic Sound",
     "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
-    "on": "TODO",
+    "on": "the dive lands on the map",
     "ref_t": 6.95
    },
    {
@@ -277,7 +277,7 @@
     "tail_fade": 0.4,
     "source": "Epidemic Sound",
     "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
-    "on": "TODO",
+    "on": "the camera swings to the desk shot",
     "ref_t": 10.57
    },
    {
@@ -286,7 +286,7 @@
     "db": -13,
     "source": "Epidemic Sound",
     "file": "ES_Swooshes, Whoosh, Wind, Crisp, Cinematic 03 - Epidemic Sound.wav",
-    "on": "TODO",
+    "on": "air rush of the dive",
     "ref_t": 18.3
    },
    {
@@ -295,7 +295,7 @@
     "db": -13,
     "source": "Epidemic Sound",
     "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
-    "on": "TODO",
+    "on": "the dive lands on the map",
     "ref_t": 19.3
    },
    {
@@ -306,7 +306,7 @@
     "tail_fade": 0.25,
     "source": "Epidemic Sound",
     "file": "ES_Rocks, Impact, Heavy, Drop On Ground, Grit - Epidemic Sound.wav",
-    "on": "TODO",
+    "on": "the dive lands on the map",
     "ref_t": 19.3
    }
   ]

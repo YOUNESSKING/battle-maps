@@ -1,7 +1,7 @@
 {
  "_": "Written by: python3 tools/check_map_lock.py antietam --record (never by hand). The bake record of every map: STYLE_LOCK 2k.",
  "film": "antietam",
- "recorded": "2026-12-25T20:22Z",
+ "recorded": "2026-12-26T01:31Z",
  "python_packages": {
   "numpy": "2.5.5",
   "scipy": "1.18.1",
@@ -55,12 +55,12 @@
    "bytes": 118001
   },
   "desk/places_home.json": {
-   "sha256": "cc447fc29bd4130f09cfa370e9ef03f5e2dec14ba1c4c303b2fb189d703f11de",
-   "bytes": 4700
+   "sha256": "a57c269d320b913cae2e9ece4f8cfdf49f4a1ca29a3c8abfa48ab2fff61dfb3c",
+   "bytes": 5636
   },
   "desk/places_valley.json": {
-   "sha256": "930542fbb7671812149d26ff602b2ac09f65d11542748286fba867a632ec0a64",
-   "bytes": 3365
+   "sha256": "c3626ebb27f0afa09f94a58543f1ae52f22b5abd34121b3125e4e3e6301fe30e",
+   "bytes": 3863
   },
   "desk/towns_2j/baltimore.png": {
    "sha256": "70cbc9e7be3802aa046fd570f81585d7beb1a02ce9aecd386647d1ca2110e22f",
@@ -119,12 +119,12 @@
    "bytes": 258752
   },
   "research/ROADS_home.json": {
-   "sha256": "9a4459812f0ac8df46adb6eb65a573f7ad9b22451d0338e60f0fb02d73602c04",
-   "bytes": 5309
+   "sha256": "5d236a3b2dfa54f5eb3e34dbe4bdf8bbf889d879c7d8df51262d369f06a1947d",
+   "bytes": 5609
   },
   "research/ROADS_valley.json": {
-   "sha256": "216a911cd7ec4797cf270f828b31ec37863bc3dca7a8b6b0223a84b97ecede56",
-   "bytes": 13627
+   "sha256": "f4fc51d78057f6740ab4980099dc52ad34b5a7c050f92556ea7df6632606be5c",
+   "bytes": 14418
   }
  },
  "maps": {
@@ -826,16 +826,16 @@
      "bytes": 69
     },
     "desk/sheets/home/places.json": {
-     "sha256": "46967f082a418bd396b965a47281552765deee143fccd45b401207074b3ecaa3",
-     "bytes": 3823
+     "sha256": "943360469a82175aff86259f0665f979e45eb58f8c230ea2b107288f46739e8b",
+     "bytes": 3834
     },
     "desk/sheets/home/sheet.jpg": {
-     "sha256": "0ca0f93b9d90266c5342651bcbe2857105091133a0326a1ba68ab974e4e564e6",
-     "bytes": 3913214
+     "sha256": "6fa015991c8025234189aed44d6526afca4b49944f089148b0d610f08e13fe93",
+     "bytes": 3915180
     },
     "desk/sheets/home/sheet_nokey.jpg": {
-     "sha256": "d7f1cfbc2e1d206d204c315f33e29221d5050028bc96f112bda10e3193097618",
-     "bytes": 3918661
+     "sha256": "fb5d8a9eac21c52219a2659858507670afd3ca1ade26deb3986766ecfcdaf0eb",
+     "bytes": 3920643
     }
    }
   },
@@ -907,16 +907,16 @@
      "bytes": 69
     },
     "desk/sheets/valley/places.json": {
-     "sha256": "4e23f9f2da1f4d8cb3dc7e8f7e823fd53ad5421f08a1c4d88495b97666592e36",
-     "bytes": 5099
+     "sha256": "86901dc2311eb2802fb6c00316fcfa0d9fb6854257d3112246501603721869e0",
+     "bytes": 5100
     },
     "desk/sheets/valley/sheet.jpg": {
-     "sha256": "91236fed6d8dab3f745b76978b23017ce7eb91c11b72d3c9668fc660e5e5e9b9",
-     "bytes": 4110811
+     "sha256": "71f4939808b2fe418cd4f07c764f3d5794c66162b76fad2c8f465359cd934752",
+     "bytes": 4111563
     },
     "desk/sheets/valley/sheet_nokey.jpg": {
-     "sha256": "083b27afaa27f9272a0e8d6ee5c56a5b593a13636c5bf50eb7c6b3eac78fd2d1",
-     "bytes": 4115290
+     "sha256": "f359d7fe159954d82e5c372298b1d1f6306085710246856e75bb074fa875157d",
+     "bytes": 4116198
     }
    }
   }

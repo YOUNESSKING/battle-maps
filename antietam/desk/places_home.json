@@ -22,16 +22,18 @@
    "size": 165,
    "was": "Virginia; US arsenal, surrendered to Jackson 15 Sept 1862",
    "src": "research/GEO.json",
-   "ldy": 90
+   "ldy": 90,
+   "ldx": 30
   },
   {
    "key": "frederick",
    "name": "Frederick",
-   "side": "r",
+   "side": "t",
    "size": 185,
    "was": "town on the National Road",
    "src": "research/GEO.json",
-   "ldy": -70
+   "ldy": 0,
+   "ldx": 216
   },
   {
    "key": "hagerstown",
@@ -47,7 +49,8 @@
    "side": "b",
    "size": 185,
    "was": "the capital",
-   "src": "research/GEO.json"
+   "src": "research/GEO.json",
+   "ldy": 20
   },
   {
    "key": "baltimore",
@@ -79,27 +82,29 @@
  "towns": {
   "harpers_ferry": {
    "art": "harpers_ferry",
-   "k": 0.6,
-   "dx": -14,
-   "dy": 10,
-   "why": "on the point between the Potomac and the Shenandoah, Virginia side"
+   "k": 0.5,
+   "dx": -90,
+   "dy": -26,
+   "why": "in the angle between the Potomac and the Shenandoah, Virginia side, clear of both rivers and of the point where they meet"
   },
   "frederick": {
    "art": "frederick",
-   "k": 0.75,
-   "dx": -14,
-   "why": "west of the Monocacy"
+   "k": 0.6,
+   "dx": -72,
+   "why": "west of the Monocacy, clear of it"
   },
   "hagerstown": {
    "art": "hagerstown",
-   "k": 0.8
+   "k": 0.62,
+   "dy": 12,
+   "why": "9 km south of the Mason-Dixon line: its roofs stay clear of the line"
   },
   "washington": {
    "art": "washington",
-   "k": 0.85,
-   "dx": 62,
-   "dy": -30,
-   "why": "stands on the north-east bank of the Potomac"
+   "k": 0.6,
+   "dx": 66,
+   "dy": -66,
+   "why": "stands on the north-east bank of the Potomac, clear of the river"
   },
   "baltimore": {
    "art": "baltimore",
@@ -138,16 +143,37 @@
    "id": "hagerstown_sharpsburg"
   },
   {
-   "id": "sharpsburg_harpers_ferry"
+   "id": "sharpsburg_harpers_ferry",
+   "tail": [
+    [
+     39.36616,
+     -77.78046
+    ]
+   ]
   },
   {
-   "id": "frederick_harpers_ferry"
+   "id": "frederick_harpers_ferry",
+   "tail": [
+    [
+     39.36616,
+     -77.78046
+    ]
+   ]
   },
   {
-   "id": "frederick_washington"
+   "id": "frederick_washington",
+   "tail": [
+    [
+     38.96368,
+     -77.00592
+    ]
+   ]
   },
   {
-   "id": "washington_baltimore"
+   "id": "washington_baltimore",
+   "drop": [
+    0
+   ]
   },
   {
    "id": "hagerstown_harrisburg"
@@ -189,5 +215,7 @@
   "px_per_km": 4.242
  },
  "_key": "in an empty corner of the home window (map px 540..2340 x 237..1382); px_per_km = 1000 / metres per map px (the check prints the number); a row [\"line\", \"... line\"] when a border is printed.",
- "_not_drawn": "Baltimore and Ohio Railroad (the 2j sheet has no railroad line kind); Hagerstown pike beyond Sharpsburg to Shepherdstown and Sharpsburg to Boonsboro (4 to 9 km = under the painted towns at zoom 9)."
+ "_not_drawn": "Baltimore and Ohio Railroad (the 2j sheet has no railroad line kind); Hagerstown pike beyond Sharpsburg to Shepherdstown and Sharpsburg to Boonsboro (4 to 9 km = under the painted towns at zoom 9).",
+ "_roads_ends": "tail = the road ends at the gate of the town's picture where that picture stands beside its river (R5); drop [0] of washington_baltimore = the vertex on the Potomac under the old picture.",
+ "_crossings": "Potomac at Harpers Ferry: ford-or-ferry mark, the road bed stops at each bank; in September 1862 the crossing was a pontoon bridge a few yards above the ruined railroad bridge (nps.gov, 1862 Battle of Harpers Ferry; War Department tablets). Susquehanna at Harrisburg: as before."
 }
