@@ -192,5 +192,4 @@ True as worded: Ferguson was killed near the end of the battle of about 65 minut
 nine prisoners on 14 October. He was shot, not hanged. Not scored by critics. Build: `tools/make_thumb_km.py A_ferguson B_ferguson A_ferguson_framed sheet_ferguson`.
 **Restored version (the owner asked for both, the real portrait and the remade one):** `youtube/thumb_A_ferguson_restored.jpg` and `thumb_B_ferguson_restored.jpg`
 (+ 2560x1440), same words and layout. The portrait `youtube/ferguson_ai_restored.jpg` is AI-restored from the miniature with vidIQ (GPT Image 2.6) at the
-owner's request, 26 Dec 2026; not a period image. The owner has not picked yet. If the restored one is chosen, the lines in the description, metadata and
-publishing guide that say nothing is AI-made / no AI-generated images of real people must change first. Not scored by critics.
+owner's request, 26 Dec 2026; not a period image. **The owner picked the restored one as the main thumbnail (26 Dec 2026)**; the real miniature is the Test & Compare variant, and the disclosure lines in the description, metadata and publishing guide now say so. Not scored by critics.
