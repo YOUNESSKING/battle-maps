@@ -1,0 +1,18 @@
+// S5a (h-7, second half), map bridge (1.84 m / map px). Hill's march plays on the desk (j7); this scene is on screen from the end of it to "died away". FACT_NOTES B: A. P. Hill's division comes up from the south-west late in the afternoon,
+// strikes the Union left; Burnside's men go back to the heights by the creek; dusk.
+LIVING({ clouds: 0.08, light: "afternoon", lightK: 0.45 });
+const t0 = w("h-7", "It struck"), tFl = w("h-7", "flank"), tDr = w("h-7", "drove"), tBu = w("h-7", "Burnside's"), tCr = w("h-7", "creek"), tDu = w("h-7", "At dusk"), tDi = w("h-7", "died"), t12 = w("h-7", "After twelve");
+const KEYS = [[0, 1330, 850, 1.5], [t0 - 0.9, 1330, 850, 2.1, "sine.inOut"], [t0 + 0.7, 1322, 860, 2.45, "power2.out"], [tDr, 1350, 850, 2.7, "sine.inOut"], [tCr, 1460, 810, 2.45, "sine.inOut"], [tDi, 1490, 800, 2.3, "sine.inOut"], [t12, 1480, 790, 1.8, "sine.in"], [END, 1480, 790, 1.8]]; CAM_KEYS = KEYS;
+BW.dateNow(DAY);
+const B_ = ["n1", "n2", "n3", "n4", "n5", "n6"].map((k, i) => PUT(k, "allies", [1392 + (i % 2 ? 6 : -6), 690 + 52 * i])), C_ = ["k1", "k2", "k3"].map((k, i) => PUT(k, "allies", [1500, 730 + 70 * i])), T_ = ["t1", "t2", "t3"].map((k, i) => PUT(k, "british", [1236, 680 + 56 * i]));
+const H_ = ["h1", "h2", "h3", "h4", "h5", "h6"].map((k, i) => PUT(k, "british", [1140 - 66 * (i % 3) - 30 * Math.floor(i / 3), 1010 + 66 * Math.floor(i / 3) + 16 * (i % 3)]));
+BANR("burnside", "Burnside", "allies", "k1", t0 - 1.2, [130, 20]); BANR("ap_hill", "A. P. Hill", "british", "h2", t0 - 1.2, [-110, 80]);
+VOL(T_, ["n1", "n2", "n3"], t0 - 0.35, 6);
+// the blow: up from the south-west, onto the end of the line and round it
+[[1290, 880], [1300, 944], [1318, 1008], [1240, 852], [1262, 1070], [1384, 1046]].forEach((p, i) => GO(H_[i], t0 - 1.2 + 0.06 * i, tFl + 0.2 + 0.06 * i, p, "power1.in"));
+VOL(["n4", "n5", "n6"], ["h1", "h2", "h3"], t0 + 0.55, 6); VOL(H_, ["n4", "n5", "n6"], tFl + 0.5, 9); LEAVE("n6", tFl + 0.9, 60, -10, 1.0); LEAVE("n5", tFl + 1.2, 60, -10, 1.0);
+VOL(["n3", "n4", "k3"], ["h1", "h2"], tFl + 1.1, 6); BY(H_, 66, -34, tDr, tBu + 0.8); BY(T_, 60, 0, tDr, tBu + 0.8);
+[["n1", 1560, 690], ["n2", 1572, 742], ["n3", 1584, 794], ["n4", 1590, 846], ["k1", 1650, 730], ["k2", 1655, 786], ["k3", 1650, 846]].forEach(([id, x, y], i) => GO(id, tDr + 0.1 + 0.04 * i, tCr + 0.7 + 0.04 * i, [x, y]));
+VOL([...H_, ...T_], ["n1", "n2", "n3", "n4"], tBu + 1.0, 8); BY(H_, 60, -40, tBu + 1.2, tCr + 0.8); BY(T_, 70, 10, tBu + 1.2, tCr + 0.8); LEAVE("n4", tCr - 0.1, 50, 0, 1.0); VOL(["n1", "n2", "n3", "k1", "k2", "k3"], [...H_, ...T_], tCr + 0.95, 7);
+LIGHT("dusk", tCr + 0.3, 2.6, 0.45); VOL(["h1", "h4", "t1"], ["n1", "n2"], tDu + 0.7, 4); VOL(["n2", "k2"], ["h1", "h4"], tDi - 0.2, 3);
+SMOKE(1.84, 2.3); SHOOTCAM(KEYS);

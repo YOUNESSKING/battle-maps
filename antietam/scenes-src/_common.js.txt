@@ -45,3 +45,13 @@ const BLUE_C = "#1e3f94", RED_C = "#d4472f";   // units.json
 const SMOKE = (mpu, s) => BW.gl({ mpu, volley: BW.smoke("musket.day", { K: 1 / s, wind: [38, -18], gone: END - 0.45 }) });
 ["pins", "overlay"].forEach((id) => gsap.set(document.getElementById(id), { filter: "brightness(1) saturate(1)" }));   // so that the kit's NIGHT_DIM fades from full light, not from black
 const DAY = "17 SEPTEMBER 1862";
+// ---- the first film's fight (owner 26 Dec 2026, "true to the first film"): shared by every battle scene ----
+{ const st = document.createElement("style"); st.textContent = "#vignette{opacity:.92 !important}#relief,#relief img{filter:brightness(.80) saturate(1.04) contrast(1.06)}"; document.head.appendChild(st); }   // the dark edges and the depth of the first film: __NOLENS (the trees) had switched them off
+// w("h-3", "Twelfth Massachusetts") = the scene second at which the narrator starts these words (WT = audio/word_times.json, written in by build.sh); n = which time they are said, e = true: where they end
+const WN = (s) => s.toLowerCase().replace(/[^a-z0-9' -]/g, "").replace(/-/g, " ").split(/\s+/).filter(Boolean);
+const w = (k, ph, n = 1, e = false) => { const L = []; WT[k].forEach((x) => WN(x[0]).forEach((y) => L.push([y, x[1], x[2]]))); const q = WN(ph); for (let i = 0; i + q.length <= L.length; i++) if (q.every((y, j) => L[i + j][0] === y) && --n === 0) return e ? L[i + q.length - 1][2] : L[i][1]; throw new Error(`not spoken in ${k}: ${ph}`); };
+const HERE = (ids, t) => ids.filter((id) => t < TRK[id].gone);
+const LINE = (ids, y, t0, t1, d = 4, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [POS(id, t0)[0], y + (i % 2 ? d : -d)], ease));
+const BY = (ids, dx, dy, t0, t1, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => { const p = POS(id, t0); GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [p[0] + dx, p[1] + dy], ease); });
+const VOL = (ids, foe, t, n = 6) => FIRE(HERE(ids, t), foe.filter((f) => typeof f !== "string" || t < TRK[f].gone), t, { step: 0.045, n });   // a whole line fires as one ripple
+const FALLS = (w_, t) => { tl.to(w_.firstElementChild, { rotation: -78, transformOrigin: "50% 100%", duration: 0.55, ease: "power2.in" }, t); tl.to(w_, { autoAlpha: 0, duration: 0.45 }, t + 0.75); };   // a commander is hit: his banner topples, as Ferguson's does

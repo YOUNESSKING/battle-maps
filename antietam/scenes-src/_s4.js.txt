@@ -1,33 +1,33 @@
-// S4 (h-6), map bridge (1.84 m / map px). Voice times = word_times.json minus 245.99. FACT_NOTES B: Toombs' Georgians (a few hundred) on the steep west bluff, several failed assaults, Rodman's division goes
-// round by Snavely's Ford, about 1 p.m. the 51st New York and the 51st Pennsylvania cross; then the corps climbs toward the town. No caption at the bridge: it was stone, the chain paints timber.
+// S4 (h-6), map bridge (1.84 m / map px). The first sentence plays on the desk (j6); this scene is on screen from the end of it. FACT_NOTES B: Toombs' Georgians (a few hundred) on the steep west bluff, several failed assaults,
+// Rodman's division goes round by Snavely's Ford, about 1 p.m. the 51st New York and the 51st Pennsylvania cross; then the corps climbs toward the town. The bridge itself is not drawn (it was stone, the chain paints timber: open with the owner).
 LIVING({ clouds: 0.08, light: "day" });
-const KEYS = [[0, 1700, 740, 1.4], [0.42, 1700, 740, 1.4, "none"], [2.9, 1790, 800, 1.8, "sine.inOut"], [10.8, 1790, 805, 1.95, "sine.inOut"], [13.4, 1800, 805, 2.05, "sine.inOut"], [17.6, 1770, 800, 2.0, "sine.inOut"], [21.0, 1400, 640, 1.22, "sine.inOut"], [24.4, 1400, 640, 1.24, "sine.inOut"], [28.0, 1500, 638, 1.5, "sine.inOut"], [33.8, 1430, 637, 1.62, "sine.inOut"], [END - 0.42, 1420, 636, 1.7, "sine.inOut"]]; CAM_KEYS = KEYS;
+const t0 = w("h-6", "A few"), tGe = w("h-6", "Georgians"), tTo = w("h-6", "Robert"), tHe = w("h-6", "held"), tBu = w("h-6", "Ambrose"), t3h = w("h-6", "three hours"), t1 = w("h-6", "Around one"), tNY = w("h-6", "New York"), tPa = w("h-6", "Pennsylvania"), tCh = w("h-6", "charged"), tCl = w("h-6", "Then the whole"), tSh = w("h-6", "Sharpsburg"), tLi = w("h-6", "Lee's"), tBe = w("h-6", "bend"),
+  tB2 = w("h-6", "Behind"), tCs = w("h-6", "commissary"), tOh = w("h-6", "Ohio"), tHc = w("h-6", "hot coffee"), tUf = w("h-6", "under fire"), tMK = w("h-6", "William"), tPr = w("h-6", "President"), tUS = w("h-6", "of the United");
+const KEYS = [[0, 1780, 780, 1.4], [t0 - 0.9, 1775, 785, 2.0, "sine.inOut"], [t0 + 0.8, 1770, 785, 2.4, "power2.out"], [t3h, 1775, 790, 2.55, "sine.inOut"], [tCh - 0.3, 1785, 800, 2.7, "sine.inOut"], [tCh + 1.6, 1740, 790, 2.75, "sine.inOut"], [tCl + 0.4, 1680, 760, 2.2, "sine.inOut"], [tSh + 0.6, 1400, 610, 1.75, "sine.inOut"], [tBe, 1330, 590, 2.0, "sine.inOut"], [tB2 + 1.6, 1430, 650, 2.3, "sine.inOut"], [tUf, 1400, 650, 2.5, "sine.inOut"], [END, 1375, 640, 2.75, "sine.inOut"]]; CAM_KEYS = KEYS;
 BW.dateNow(DAY);
-const BL = { c1: [1905, 690], c2: [1985, 740], ny: [1935, 800], pa: [2015, 845], e1: [2065, 700], e2: [2100, 790], o1: [2140, 932], v1: [1600, 1500], v2: [1690, 1520] };
-const RD = { g1: [1640, 740], g2: [1672, 835], j1: [1190, 420], j2: [1170, 510], j3: [1165, 600], j4: [1160, 690] };
-Object.entries(BL).forEach(([k, p]) => PUT(k, "allies", p)); Object.entries(RD).forEach(([k, p]) => PUT(k, "british", p)); ["g1", "g2"].forEach((id) => SIZE0(id, 0.74));   // fewer than 500 men: two smaller boxes
-["j1", "j2", "j3", "j4"].forEach((id) => { const e = B.units[id].el; gsap.set(e, { autoAlpha: 0 }); tl.to(e, { autoAlpha: 1, duration: 0.35 }, 20.3); });   // Lee's line before the town: seen from the climb on
+const BL = { c1: [1880, 690], c2: [1925, 745], c3: [1890, 640], ny: [1930, 800], pa: [1960, 850], e1: [2000, 690], e2: [2010, 750], e3: [2030, 810], o1: [2090, 850], v1: [1600, 1330], v2: [1660, 1350], v3: [1720, 1370] };
+const RD = { g1: [1628, 730], g2: [1655, 790], g3: [1690, 850], j1: [1150, 420], j2: [1140, 485], j3: [1130, 550], j4: [1130, 615], j5: [1135, 680] };
+Object.entries(BL).forEach(([k, p]) => PUT(k, "allies", p)); Object.entries(RD).forEach(([k, p]) => PUT(k, "british", p));
+const G_ = ["g1", "g2", "g3"], J_ = ["j1", "j2", "j3", "j4", "j5"];
+SLIP("LOWER BRIDGE", [1750, 808], 150, 150, t0 - 0.8, tCh - 0.2);   // GEO ant/burnside_bridge = [1750.2, 808.2]; named by "a stone bridge"
+BANR("toombs", "Toombs", "british", "g1", tTo, [-150, 40]); BANR("burnside", "Burnside", "allies", "e2", tBu, [150, 60]);
+TAG("g3", "A FEW HUNDRED", -190, 44, t0 + 0.05, tHe - 0.1, 36);
 // the assaults that failed
-SLIP("LOWER BRIDGE", [1750, 808], 160, 118, 2.72, 17.8);   // GEO ant/burnside_bridge = [1750.2, 808.2]
-GO("c1", 0.42, 2.6, [1815, 735]); GO("c2", 0.5, 2.8, [1885, 770]); FIRE(["g1", "g2"], ["c1"], 1.05, { n: 4 }); focus([1750, 808], 40, 2.8, 5.0);
-FIRE(["g1", "g2"], ["c1", "c2"], 4.8, { n: 8 }); FIRE(["c1", "c2"], ["g1", "g2"], 5.2); GOS({ c1: [1890, 675], c2: [1965, 725] }, 5.6, 7.0); THIN("c1", 5.5, 0.72);
-TAG("g1", "A FEW HUNDRED<br>GEORGIANS", -240, 0, 5.84, 12.0, 38);
-GOS({ c2: [1870, 762], e1: [1830, 712] }, 7.5, 9.9); FIRE(["g1", "g2"], ["c2", "e1"], 10.85); FIRE(["c2", "e1"], ["g1", "g2"], 11.2); GOS({ c2: [1960, 720], e1: [1920, 650] }, 11.8, 13.0); THIN("c2", 11.5, 0.72); LEAVE("c1", 11.6, 40, -60, 1.2);
-PAPERS("right:96px;top:140px", 12.1, [["ABOUT 3 HOURS", 9.78, 56]]);
+GO("c1", t0 - 1.0, t0 + 0.6, [1815, 735]); GO("c3", t0 - 1.0, t0 + 0.7, [1810, 680]); GO("c2", t0 - 0.8, t0 + 0.9, [1835, 790]); VOL(G_, ["c1", "c2", "c3"], t0 + 1.0, 9); VOL(["c1", "c2", "c3"], G_, t0 + 1.6, 6); LEAVE("c1", t0 + 2.0, 50, -30, 1.1); GO("c3", t0 + 2.3, t0 + 3.6, [1880, 650]); GO("c2", t0 + 2.3, t0 + 3.6, [1890, 745]);
+GO("e1", tHe - 0.6, tHe + 1.0, [1822, 720]); GO("c2", tHe - 0.4, tHe + 1.1, [1836, 780]); VOL(G_, ["e1", "c2"], tBu + 0.1, 9); VOL(["e1", "c2", "c3"], G_, tBu + 0.75, 6); LEAVE("c2", tBu + 1.1, 50, 20, 1.1); GO("e1", tBu + 1.3, t3h + 0.6, [1890, 690]); VOL(["c3", "e1"], G_, t3h + 0.9, 5); VOL(G_, ["c3", "e1"], t3h + 1.4, 6);
+PAPERS("right:96px;top:150px", t1 + 0.2, [["ABOUT 3 HOURS", w("h-6", "about three"), 56]]);
 // two regiments
-GOS({ ny: [1880, 795], pa: [1950, 835] }, 11.6, 13.3); PULSE("ny", 13.4); PULSE("pa", 13.6); TAG("ny", "51ST NEW YORK", 0, -70, 14.66, 16.2, 36); TAG("pa", "51ST PENNSYLVANIA", 160, 72, 15.32, 16.2, 36);
-VIA("ny", [[1805, 826], [1750, 808], [1700, 775]], 16.0, 17.2); VIA("pa", [[1805, 826], [1762, 812]], 16.25, 17.3); FIRE(["ny"], ["g1", "g2"], 17.44, { n: 9 }); FIRE(["g2"], ["ny"], 17.75, { n: 6 });
-GOS({ g1: [1450, 640], g2: [1480, 740] }, 17.95, 19.7, "power1.in");
+GO("ny", t1 - 0.6, t1 + 1.6, [1868, 800]); GO("pa", t1 - 0.5, t1 + 1.7, [1900, 850]); PULSE("ny", tNY); PULSE("pa", tPa); TAG("ny", "51ST NEW YORK", 20, -72, tNY, tCl + 0.6, 36); TAG("pa", "51ST PENNSYLVANIA", 60, 72, tPa, tCl + 0.6, 36);
+VOL([...G_], ["ny", "pa"], tNY - 0.5, 6); VIA("ny", [[1805, 822], [1750, 808], [1712, 778]], tCh - 0.1, tCh + 1.5); VIA("pa", [[1805, 826], [1752, 812]], tCh + 0.15, tCh + 1.55); VOL(["ny", "pa"], ["g2", "g3"], tCh + 1.65, 9); VOL(G_, ["ny"], tCh + 2.2, 7);
+LEAVE("g3", tCl - 0.7, -50, 20, 1.0); LEAVE("g2", tCl - 0.3, -60, 0, 1.1); LEAVE("g1", tCl + 0.1, -80, -20, 1.3);
 // the corps climbs
-BANR("burnside", "Burnside", "allies", [1800, 680], 18.78, "up", 24.4); 
-VIA("ny", [[1560, 610], [1370, 480]], 18.0, 22.4); VIA("pa", [[1700, 775], [1540, 660], [1365, 570]], 18.0, 22.7); VIA("e1", [[1870, 790], [1750, 808], [1560, 660], [1450, 520]], 17.6, 23.6); VIA("c2", [[1870, 790], [1750, 808], [1600, 720], [1445, 625]], 18.4, 24.2);
-VIA("v1", [[1520, 1300], [1400, 1000], [1355, 760]], 16.0, 23.2); VIA("v2", [[1590, 1320], [1470, 1020], [1360, 665]], 16.0, 23.0); VIA("e2", [[1870, 790], [1750, 808], [1650, 690]], 20.4, 25.6); VIA("o1", [[1870, 790], [1750, 808], [1600, 780], [1480, 750]], 18.6, 25.0);
-LEAVE("g1", 19.8, -120, -40, 1.6); LEAVE("g2", 20.0, -120, -10, 1.6);
-NAME("SHARPSBURG", [967, 346], 20.76, 24.6, { size: 46, dy: 44, dx: -50 });
-GOS({ j2: [1120, 500], j3: [1085, 600], j4: [1105, 705] }, 22.0, 23.4); FIRE(["j1", "j2", "j3", "j4"], ["ny", "pa", "v2", "v1"], 23.75); FIRE(["ny", "pa", "v1"], ["j1", "j2", "j4"], 24.15);
+VIA("ny", [[1560, 640], [1335, 470]], tCl - 0.2, tLi); VIA("pa", [[1700, 775], [1540, 660], [1330, 535]], tCl - 0.2, tLi + 0.2); VIA("e1", [[1840, 790], [1750, 808], [1570, 690], [1325, 600]], tCl - 0.8, tLi + 0.5); VIA("e2", [[1860, 790], [1750, 808], [1560, 700], [1430, 590]], tCl - 0.2, tLi + 1.2); VIA("e3", [[1870, 800], [1750, 808], [1580, 720], [1430, 660]], tCl + 0.2, tBe + 0.8); VIA("c3", [[1840, 790], [1750, 808], [1580, 700], [1440, 520]], tCl + 0.2, tBe + 0.6);
+VIA("v1", [[1520, 1200], [1400, 900], [1325, 665]], tCh, tLi + 0.2); VIA("v2", [[1590, 1220], [1450, 930], [1340, 730]], tCh, tLi + 0.4); VIA("v3", [[1660, 1240], [1500, 960], [1430, 725]], tCh, tLi + 0.9); VIA("o1", [[1870, 800], [1750, 808], [1600, 780], [1500, 700]], tCl + 0.6, tB2 + 1.5);
+NAME("SHARPSBURG", [967, 346], tSh, tB2, { size: 46, dy: 60, dx: 130 });
+const A_ = ["ny", "pa", "e1", "v1", "v2"]; VOL(J_, A_, tLi + 0.7, 8); VOL(A_, J_, tLi + 1.4, 8); BY(["j2", "j3", "j4"], -44, 0, tBe - 0.3, tBe + 0.9); BY(["j1", "j5"], -20, 0, tBe - 0.3, tBe + 0.9); LEAVE("j3", tBe + 0.9, -50, 0, 1.1); BY(A_, -26, 0, tBe + 0.2, tBe + 1.8);
 // the wagon and the coffee
-wagon([[1750, 808], [1700, 770], [1640, 765], [1580, 770], [1525, 765]], 26.2, 5.0, END + 1, { s: 26 }); TAG("o1", "23RD OHIO", 30, 98, 28.28, 33.6, 36);
-FIRE(["v1", "v2"], ["j4", "j3"], 25.42); GOS({ o1: [1450, 748] }, 28.6, 31.0); FIRE(["j3", "j4"], ["v2", "v1"], 28.72, { n: 4 }); FIRE(["j3", "j4"], ["o1", "v1"], 33.0); FIRE(["v1", "o1"], ["j4"], 33.4, { n: 5 }); THIN("v1", 33.5, 0.75);
-PAPERS("right:96px;top:120px", END - 0.7, [["COMMISSARY SERGEANT", 26.94, 40], ["WILLIAM McKINLEY", 34.6, 58], ["LATER PRESIDENT", 37.52, 44, OX], ["OF THE UNITED STATES", 37.8, 44, OX]]);
-FIRE(["v2", "v1"], ["j3", "j4"], 36.0, { n: 4 }); GOS({ v2: [1320, 660], v1: [1312, 750], o1: [1400, 735], ny: [1330, 480], pa: [1325, 565] }, 36.8, 39.9);
-SMOKE(1.84, 1.6); SHOOTCAM(KEYS);
+wagon([[1750, 808], [1690, 770], [1620, 752], [1560, 730], [1506, 716]], tB2 + 0.2, Math.max(3, tHc - tB2 + 0.6), END + 1, { s: 26 }); TAG("o1", "23RD OHIO", 30, 90, tOh, tMK - 0.2, 36);
+const J4 = ["j1", "j2", "j4", "j5"]; VOL(J4, A_, tB2 + 2.2, 7); VOL(A_, J4, tCs + 0.6, 7); GO("o1", tCs, tHc + 1.2, [1450, 700]); VOL(J4, [...A_, "o1"], tHc + 0.8, 7); LEAVE("e1", tHc + 1.6, 40, 0, 1.1); GO("e2", tHc + 2.0, tUf + 1.2, [1330, 595]); VOL(["ny", "pa", "v1", "v2"], J4, tUf + 0.3, 7); LEAVE("j4", tUf + 0.9, -50, 0, 1.1);
+PAPERS("right:96px;top:120px", END - 0.7, [["COMMISSARY SERGEANT", tCs, 40], ["WILLIAM McKINLEY", tMK, 58], ["LATER PRESIDENT", tPr, 44, OX], ["OF THE UNITED STATES", tUS, 44, OX]]);
+VOL(["j1", "j2", "j5"], ["ny", "pa", "v1"], tMK + 0.7, 6); VOL(["ny", "pa", "e2", "v1", "v2"], ["j1", "j2", "j5"], tPr + 0.2, 7); BY(["ny", "pa", "e2", "v1", "v2"], -30, 0, tPr + 0.8, END);
+SMOKE(1.84, 2.2); SHOOTCAM(KEYS);

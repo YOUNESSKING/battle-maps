@@ -1,5 +1,10 @@
 {
  "_": "Read by tools/pipeline_check.py. Findings a person has LOOKED at and accepted, each with its reason; everything else fails the check.",
  "land_accept": {},
- "qa_accept": []
+ "qa_accept": [],
+ "sample": {
+  "file": "build/Antietam_sample.mp4",
+  "owner_said": "Yes, this is more like it. And yes, I would like to see more of this.",
+  "date": "2026-12-26"
+ }
 }

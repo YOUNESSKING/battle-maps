@@ -6,7 +6,8 @@
 0.40|0.30|0.80|In Washington, a president had put a proclamation of freedom aside, waiting for a victory.
 0.50|0.30|1.70|Both would turn on a single day, beside a creek near the town of Sharpsburg: Antietam.
 @P COLD OPEN || MAP: k-2 | field | dive 2 into the battlefield, blue boxes east of the creek and red boxes on the ridge on screen in the first second; date slip 17 SEPTEMBER 1862 on "the seventeenth of September"; side key UNION / CONFEDERATE; musket smoke along the line; counter runs to 23,000 on "twenty-three thousand men"
-0.40|0.30|0.80|On the seventeenth of September, two American armies fought here from dawn until dark.
+0.40|0.30|0.40|On the seventeenth of September, two American armies,
+0.40|0.30|0.80|George McClellan's and Robert E Lee's, fought here from dawn until dark.
 0.40|0.30|0.80|By nightfall, about twenty-three thousand men had fallen.
 0.40|0.30|0.80|It is still the bloodiest single day of battle in American history.
 @P COLD OPEN || MAP: k-3 | field | dusk light, the boxes still; ledger card FALLEN = KILLED + WOUNDED + MISSING OR CAPTURED on "killed, wounded, missing or captured"; on "counted as killed" the row KILLED 3,650; on "Three of every four" the row WOUNDED 3 IN 4 pulses
@@ -26,13 +27,39 @@
 0.40|0.30|0.80|It marked the soldiers' graves, row after row: five thousand eight hundred and forty-four of them.
 0.40|0.30|0.80|Then historians lost sight of it, for more than a hundred and fifty years.
 0.50|0.28|1.70|Hold on to that sheet of paper.
-@P CHAPTER 1 — TWELVE HOURS || DESK: h-1 | home | date slip SEPTEMBER 1862; red column crosses the Potomac on "across the Potomac"; red banner LEE and blue banner McCLELLAN (Library of Congress portraits) on their names; pin HARPERS FERRY and slip 12,000+ SURRENDER, 15 SEPTEMBER on the words; the red boxes gather at the red ring on "Sharpsburg"
+@P CHAPTER 1 — TWELVE HOURS || DESK: a-1 | home | date slip SEPTEMBER 1862; the red column crosses the Potomac on "across the Potomac", banner LEE rides with it; the blue column leaves Washington on "came after him", banner McCLELLAN; the red column halts at Frederick
 0.40|0.30|0.80|In early September, Robert E Lee took the Confederate army across the Potomac, into Maryland.
 0.40|0.30|0.80|George McClellan's Union army came after him, with a far larger army.
+0.40|0.30|0.80|From his camp near Frederick, Lee wrote to his president.
+0.40|0.30|0.80|It was now in their power, he said, to ask the United States to recognize their independence.
+0.40|0.30|0.80|He called on the people of Maryland to join him.
+0.55|0.28|1.50|Few did.
+@P CHAPTER 1 — TWELVE HOURS || DESK: a-2 | home | date slip 9 SEPTEMBER 1862; the red column comes apart into five: three close round Harpers Ferry, two go on to Boonsboro and Hagerstown; the blue garrison box and its ring on "garrison"
+0.50|0.28|1.20|On the ninth, he took a risk.
 0.40|0.30|0.80|Lee split his army to capture the garrison at Harpers Ferry.
-0.40|0.30|0.80|More than twelve thousand Union soldiers surrendered there on the fifteenth.
-0.40|0.30|0.80|Then he gathered his men on the ridge at Sharpsburg.
+0.50|0.28|1.20|Three columns closed in on the town.
+0.40|0.30|0.80|The rest marched on, toward Boonsboro and Hagerstown.
+0.40|0.30|0.80|If McClellan found out, he could strike the pieces one by one.
+@P CHAPTER 1 — TWELVE HOURS || DESK: a-3 | home | date slip 13 SEPTEMBER 1862; the blue column reaches Frederick; a small folded paper lands beside it on "a sheet of paper", slip LEE'S ORDERS on "a copy of Lee's orders"
+0.55|0.28|1.50|And McClellan found out.
+0.40|0.30|0.35|On the thirteenth, near Frederick,
+0.40|0.30|0.80|a soldier from Indiana picked up a sheet of paper, wrapped around some cigars.
+0.55|0.28|1.50|It was a copy of Lee's orders.
+0.40|0.30|0.80|It said where the pieces of his army were going.
+0.45|0.30|1.20|By about noon, McClellan had it in his hands.
+@P CHAPTER 1 — TWELVE HOURS || DESK: a-4 | home | date slip 14 SEPTEMBER 1862; the blue boxes climb South Mountain against the red box at the pass, ring SOUTH MOUNTAIN on its word, slip ABOUT 5,000 LOST; night; the red boxes turn for the river, then stop
+0.40|0.30|0.80|The next day, the Union army climbed South Mountain, and fought for its passes until dark.
+0.45|0.30|1.50|About five thousand men were lost there, from both sides.
+0.40|0.30|0.80|That night, Lee decided to give up, and go back across the river.
+0.45|0.30|1.00|Then, before midnight, word came from Stonewall Jackson.
+0.55|0.28|1.70|Harpers Ferry was about to fall.
+@P CHAPTER 1 — TWELVE HOURS || DESK: h-1 | home | date slip 15 SEPTEMBER 1862; slip 12,000+ SURRENDER; the red boxes gather west of the red ring on "gathered", the blue boxes come up east of the creek on "arriving", banners LEE and McCLELLAN; date slip 16 SEPTEMBER 1862; two blue boxes cross the creek at the north end on "crossed over"; the camera falls onto the ring
+0.45|0.30|1.50|More than twelve thousand Union soldiers surrendered there on the fifteenth.
+0.40|0.30|0.80|Lee gathered his men on the ridge at Sharpsburg.
 0.40|0.30|0.80|Antietam Creek lay in front of him, and the Potomac at his back.
+0.40|0.30|0.80|On the far side of the creek, McClellan's men were arriving by the thousand.
+0.40|0.30|0.80|On the evening of the sixteenth, a Union corps crossed over, and skirmished in the woods until dark.
+0.50|0.28|1.70|Rain fell that night, on both armies.
 @P CHAPTER 1 — TWELVE HOURS || MAP: h-2 | north | time slip DAWN; blue boxes (banner HOOKER) come south along the Hagerstown Pike; carved labels THE CORNFIELD and DUNKER CHURCH on their words; red boxes (banner JACKSON) in the corn; volleys both ways, the lines swap ground twice; READ Hooker's report "cut as closely as could have been done with a knife" marked on "as closely as with a knife"; then READ Major Rufus Dawes, 6th Wisconsin, "knocked out of the ranks by dozens"
 0.40|0.30|0.80|At first light, Joseph Hooker's Union corps came down the Hagerstown Pike, toward a small white church.
 0.40|0.30|0.80|Between them lay a farmer's cornfield, and Stonewall Jackson's men.
@@ -48,27 +75,29 @@
 0.40|0.30|0.80|The Twelfth Massachusetts lost two men of every three.
 0.40|0.30|0.80|By half past nine, about eight thousand men had fallen around the cornfield.
 @P CHAPTER 1 — TWELVE HOURS || MAP: h-4 | north | carved label WEST WOODS; a blue division marches west across the pike into the woods; red boxes strike its left flank from the south, volleys; slips 20 MINUTES and 2,200 FALLEN; one small blue box pulses on "a young captain"
-0.40|0.30|0.80|Then a fresh Union division marched into the West Woods, and was struck in the flank.
+0.40|0.30|0.80|Then Edwin Sumner led a fresh Union division into the West Woods.
+0.40|0.30|0.80|Lafayette McLaws's men struck it in the flank.
 0.40|0.30|0.80|In about twenty minutes, some twenty-two hundred men were down.
 0.40|0.30|0.80|One of them was a young captain from Massachusetts, shot through the neck.
 0.50|0.28|1.70|Remember him.
 @P CHAPTER 1 — TWELVE HOURS || MAP: h-5 | lane | time slip 9:30 AM to 1 PM; carved label THE SUNKEN ROAD; red boxes in the lane, blue boxes come over the rise in waves, volleys; on "finally broke" the red boxes fall back south; result slip MORE THAN 5,000 FALLEN, BOTH SIDES; the label changes to BLOODY LANE on its word
-0.40|0.30|0.80|The fighting moved south, to a farm lane worn down below the fields around it.
-0.40|0.30|0.80|At first, about twenty-two hundred Confederates used it as a trench.
-0.40|0.30|0.80|For more than three hours, Union brigades came over the rise in front of it.
+0.40|0.30|2.60|The fighting moved south, to a farm lane worn down below the fields around it.
+0.40|0.30|0.80|At first, about twenty-two hundred Confederates, under Daniel Harvey Hill, used it as a trench.
+0.40|0.30|0.35|For more than three hours, Union brigades came over the rise in front of it,
+0.40|0.30|0.80|led by William French and Israel Richardson.
 0.40|0.30|0.80|When the line finally broke, more than five thousand men, from both sides, had fallen there.
 0.50|0.30|1.70|From that day, the sunken road had a new name: Bloody Lane.
 @P CHAPTER 1 — TWELVE HOURS || MAP: h-6 | bridge | carved label THE LOWER BRIDGE; a few red boxes on the west bluff, blue boxes (banner BURNSIDE) held on the east bank; slip ABOUT 3 HOURS; time slip 1 PM, two blue boxes 51ST NEW YORK and 51ST PENNSYLVANIA cross; then the blue line climbs west toward the town; a small wagon mark comes up behind the blue left on "hot coffee", name slip SGT. WILLIAM McKINLEY, 23RD OHIO
-0.40|0.30|0.80|In the afternoon, the battle reached a stone bridge at the south end of the field.
-0.40|0.30|0.80|A few hundred Georgians, on the bluff above it, held that bridge for about three hours.
+0.40|0.30|2.60|In the afternoon, the battle reached a stone bridge at the south end of the field.
+0.40|0.30|0.80|A few hundred Georgians, under Robert Toombs, held that bridge against Ambrose Burnside's corps for about three hours.
 0.40|0.30|0.80|Around one o'clock, two regiments, from New York and Pennsylvania, charged across.
-0.40|0.30|0.80|Ambrose Burnside's corps climbed toward Sharpsburg, and Lee's line began to bend.
+0.40|0.30|0.80|Then the whole corps climbed toward Sharpsburg, and Lee's line began to bend.
 0.40|0.30|0.80|Behind them, a nineteen-year-old commissary sergeant from Ohio drove hot coffee and food up to his regiment, under fire.
 0.50|0.28|1.20|His name was William McKinley.
 0.40|0.30|0.80|He would be President of the United States.
 @P CHAPTER 1 — TWELVE HOURS || MAP: h-7 | field | red boxes (banner A. P. HILL) arrive from the south-west, slip 17 MILES FROM HARPERS FERRY; they hit the blue left flank, blue falls back to the creek; time slip DUSK, the smoke thins; slip 12 HOURS
 0.40|0.30|0.35|Then, late in the afternoon, Ambrose Powell Hill's division arrived,
-0.40|0.30|0.80|after a march of some seventeen miles from Harpers Ferry.
+0.40|0.30|2.60|after a march of some seventeen miles from Harpers Ferry.
 0.40|0.30|0.80|It struck the Union flank, and drove Burnside's men back toward the creek.
 0.50|0.28|1.20|At dusk, the firing died away.
 0.40|0.30|0.80|After twelve hours, neither army had broken the other.
@@ -179,7 +208,8 @@
 0.50|0.28|1.70|Or he might be in one of the long trenches, buried without a name.
 0.45|0.30|1.20|For a family at home, that one word could mean any of these.
 0.40|0.30|0.80|Years later, the editors of a history compiled from the officers' own accounts looked at Lee's lists.
-0.55|0.28|1.20|There was not the slightest reason for doubting, they wrote, that many of the missing of Lee's army were killed.
+0.40|0.30|0.35|There was not the slightest reason for doubting, they wrote,
+0.40|0.30|0.80|that many of the missing of Lee's army were killed.
 0.50|0.28|1.70|Nobody wrote down which ones.
 0.40|0.30|0.80|And while the burial details were still at work, a wagon arrived, carrying a camera.
 @P CHAPTER 5 — THE DEAD OF ANTIETAM || DESK: p-1 | valley | date slip 19 SEPTEMBER 1862; archive in the projector frame: Gardner's Dunker Church, Burnside Bridge, the Sunken Road (no bodies in these three: OPEN EVERY FILE FIRST, the best-known church and lane plates show bodies, choose other plates); name slips ALEXANDER GARDNER, JAMES GIBSON; on "the dead" ONE small Gardner plate, wide view, no faces; then Gardner's plate of Private John Marshall's grave and headboard, slip PVT. JOHN MARSHALL, 28TH PENNSYLVANIA, AGED 50

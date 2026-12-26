@@ -118,6 +118,18 @@
    "res": "3840x2160",
    "print": "nokey",
    "args": "--aim 0.4535,0.522 --cover 0.155 --tilt 8 --azimuth 0 --lens 60"
+  },
+  "valley/top_a": {
+   "cls": "top",
+   "res": "2880x1620",
+   "print": "nokey",
+   "args": "--aim 0.459,0.481 --cover 0.3 --tilt 10 --azimuth 0 --lens 60"
+  },
+  "valley/top_b": {
+   "cls": "top",
+   "res": "2880x1620",
+   "print": "nokey",
+   "args": "--aim 0.4844,0.668 --cover 0.3 --tilt 10 --azimuth 0 --lens 60"
   }
  }
 }

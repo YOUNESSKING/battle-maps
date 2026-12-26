@@ -1,7 +1,7 @@
 {
  "_": "Written by: python3 tools/check_map_lock.py antietam --record (never by hand). The bake record of every map: STYLE_LOCK 2k.",
  "film": "antietam",
- "recorded": "2026-12-26T10:22Z",
+ "recorded": "2026-12-26T22:00Z",
  "python_packages": {
   "numpy": "2.5.5",
   "scipy": "1.18.1",
@@ -55,8 +55,8 @@
    "bytes": 118001
   },
   "desk/places_home.json": {
-   "sha256": "b1d0865b7bc6612b5d9bd8f8705f66d88f8156744d48becd2e5d8457be92e350",
-   "bytes": 6641
+   "sha256": "2f84ffecda2b1fe41b8e7415304b6a61c7eb53d2d90a538455db9b3795aac3c1",
+   "bytes": 6637
   },
   "desk/places_valley.json": {
    "sha256": "3ee7e2def44a6882f65ef9de518d78a617a6c4f50a760576a6e81151fd7df696",
@@ -814,8 +814,8 @@
      "bytes": 82498
     },
     "desk/sheets/home/lb_washington.png": {
-     "sha256": "1d1595115f05fb4df8d5b23c4414b158526542b23145e3ab9db4138b46454d68",
-     "bytes": 63498
+     "sha256": "93fed7031b27042b911405ecf4c9f1ee18649a69299426bb23ba10b625d992f7",
+     "bytes": 58139
     },
     "desk/sheets/home/pl_dot.png": {
      "sha256": "3e635b817518b8d881222cfe760fca2adf47cb2752026c3dd9ca1f4474e28699",
@@ -826,8 +826,8 @@
      "bytes": 69
     },
     "desk/sheets/home/places.json": {
-     "sha256": "fe6d920033c97e4012155744a39508a9a2d8bd41da7d6e84dd7830fc3ce2ef41",
-     "bytes": 3827
+     "sha256": "fd65a4af06f0dca8bc9acb3e50d142f214b6be248cfae175ade07f5194eae88f",
+     "bytes": 3817
     },
     "desk/sheets/home/sheet.jpg": {
      "sha256": "4bc8c55724ac8f3ab7a2041174949086e8a5d3e91a125ee4ce8a5b0aa63f72cf",
