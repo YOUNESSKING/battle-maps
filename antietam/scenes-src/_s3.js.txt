@@ -14,7 +14,7 @@ BANR("dh_hill", "D. H. Hill", "british", "r2", tHi, [-60, 175]); BY(X_, 0, -70, 
 BY(F_, 0, 140, t0 - 1.0, t0 + 2.2, "none"); VOL(R_, F_, t0 + 2.5, 8); VOL(F_, R_, t0 + 3.2, 6); LEAVE("f2", t0 + 3.0, 0, -50, 1.0); LEAVE("f4", t0 + 3.4, 0, -50, 1.0);
 BY(F_, 0, -80, t0 + 4.0, t0 + 5.4); BY(G_, 0, 180, t0 + 2.2, t3h + 0.2, "none"); VOL(R_, G_, t3h + 0.35, 8);
 BY(G_, 0, 76, t3h + 0.6, tUn + 0.2); VOL(G_, R_, tUn + 0.45, 7); VOL(R_, G_, tUn + 1.0, 8); LEAVE("g1", tUn + 1.4, 0, -50, 1.0); LEAVE("g3", tUn + 1.7, 0, -50, 1.0); LEAVE("r3", tUn + 1.2, 0, 46, 1.0);
-BANR("french", "French", "allies", "g5", tFr, [70, -120]); BY(F_, 0, 84, tFr - 1.6, tFr - 0.1); VOL([...F_, "g2", "g4", "g5"], R_, tFr + 0.1, 7); VOL(R_, [...F_, "g2", "g4"], tFr + 0.75, 7); LEAVE("f1", tFr + 1.0, 0, -50, 1.0);
+BANR("french", "French", "allies", "g5", tFr, [150, 60]); BY(F_, 0, 84, tFr - 1.6, tFr - 0.1); VOL([...F_, "g2", "g4", "g5"], R_, tFr + 0.1, 7); VOL(R_, [...F_, "g2", "g4"], tFr + 0.75, 7); LEAVE("f1", tFr + 1.0, 0, -50, 1.0);
 // Richardson on the left; Barlow's box turns onto the end of the lane and fires along it
 I_.forEach((id, i) => GO(id, tUn, tRi + 0.6, [1520 + 60 * i, 905 + 26 * i], "none")); BANR("richardson", "Richardson", "allies", "i4", tRi, [120, -60]);
 VOL(I_, ["r6", "r7"], tRi + 0.9, 8); VOL(R_, [...F_, "i1"], tRi + 1.9, 7); VOL([...F_, "g2", "g4", "g5"], R_, tRi + 2.9, 7); GO("i4", tRi + 1.1, tBr - 0.1, [1636, 1050]); GO("i3", tRi + 1.1, tBr - 0.1, [1624, 992]); VOL(["i3", "i4", "i2"], ["r7", "r6", "r5"], tBr + 0.05, 9); VOL(R_, [...F_, "g2", "g4", "i1"], tBr - 0.8, 6);

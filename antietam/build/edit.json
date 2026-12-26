@@ -121,7 +121,7 @@
    "src_in": 6.0667,
    "speed": 1,
    "dissolve": 15,
-   "from": 248.6,
+   "from": 241.07,
    "_": "the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"
   },
   {
@@ -178,7 +178,7 @@
    ],
    "pre": 2.0,
    "dissolve": 0,
-   "from": 339.63
+   "from": 332.07
   },
   {
    "id": "dive_j5",
@@ -192,7 +192,7 @@
    "src_in": 6.0667,
    "speed": 1,
    "dissolve": 15,
-   "from": 346.479,
+   "from": 338.91,
    "_": "the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"
   },
   {
@@ -206,7 +206,7 @@
     "renders_v5/s3.mp4"
    ],
    "dissolve": 0,
-   "from": 347.679
+   "from": 340.11
   },
   {
    "id": "s3b",
@@ -220,7 +220,7 @@
    ],
    "dissolve": 0,
    "scene": "s3",
-   "from": 368.86
+   "from": 360.58
   },
   {
    "id": "j6",
@@ -238,7 +238,7 @@
    ],
    "pre": 2.0,
    "dissolve": 0,
-   "from": 382.9
+   "from": 374.61
   },
   {
    "id": "dive_j6",
@@ -252,7 +252,7 @@
    "src_in": 6.0667,
    "speed": 1,
    "dissolve": 15,
-   "from": 389.74,
+   "from": 381.44,
    "_": "the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"
   },
   {
@@ -266,7 +266,7 @@
     "renders_v5/s4.mp4"
    ],
    "dissolve": 0,
-   "from": 390.94
+   "from": 382.64
   },
   {
    "id": "s4b",
@@ -280,7 +280,7 @@
    ],
    "dissolve": 0,
    "scene": "s4",
-   "from": 410.86
+   "from": 401.89
   },
   {
    "id": "j7",
@@ -298,7 +298,7 @@
    ],
    "pre": 2.0,
    "dissolve": 0,
-   "from": 435.07
+   "from": 426.12
   },
   {
    "id": "dive_j7",
@@ -312,7 +312,7 @@
    "src_in": 6.0667,
    "speed": 1,
    "dissolve": 15,
-   "from": 445.693,
+   "from": 436.74,
    "_": "the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"
   },
   {
@@ -326,7 +326,7 @@
     "renders_v5/s5a.mp4"
    ],
    "dissolve": 0,
-   "from": 446.893
+   "from": 437.94
   },
   {
    "id": "s5",
@@ -339,7 +339,7 @@
     "renders_v5/s5.mp4"
    ],
    "dissolve": 0,
-   "from": 458.603
+   "from": 449.64
   },
   {
    "id": "s5b",
@@ -601,22 +601,22 @@
   {
    "id": "rise_j5",
    "dir": "up",
-   "cut": 339.63
+   "cut": 332.07
   },
   {
    "id": "rise_j6",
    "dir": "up",
-   "cut": 382.9
+   "cut": 374.61
   },
   {
    "id": "rise_j7",
    "dir": "up",
-   "cut": 435.07
+   "cut": 426.12
   },
   {
    "id": "rise_s5",
    "dir": "up",
-   "cut": 458.603
+   "cut": 449.64
   },
   {
    "id": "rise2",
@@ -626,25 +626,25 @@
   {
    "id": "dive2",
    "dir": "down",
-   "cut": 249.8,
+   "cut": 242.27,
    "slow": 1.7
   },
   {
    "id": "dive_j5",
    "dir": "down",
-   "cut": 347.679,
+   "cut": 340.11,
    "slow": 1.7
   },
   {
    "id": "dive_j6",
    "dir": "down",
-   "cut": 390.94,
+   "cut": 382.64,
    "slow": 1.7
   },
   {
    "id": "dive_j7",
    "dir": "down",
-   "cut": 446.893,
+   "cut": 437.94,
    "slow": 1.7
   }
  ],
@@ -706,25 +706,25 @@
  ],
  "fx": [
   {
-   "t": 247.2,
+   "t": 239.67,
    "sound": "Organic, Wind, Strong Medium",
    "db": -19,
    "what": "the fall into the map: dive2"
   },
   {
-   "t": 345.079,
+   "t": 337.51,
    "sound": "Organic, Wind, Strong Medium",
    "db": -19,
    "what": "the fall into the map: dive_j5"
   },
   {
-   "t": 388.34,
+   "t": 380.04,
    "sound": "Organic, Wind, Strong Medium",
    "db": -19,
    "what": "the fall into the map: dive_j6"
   },
   {
-   "t": 444.293,
+   "t": 435.34,
    "sound": "Organic, Wind, Strong Medium",
    "db": -19,
    "what": "the fall into the map: dive_j7"
@@ -736,25 +736,25 @@
    "what": "up from the battle: rise1"
   },
   {
-   "t": 339.63,
+   "t": 332.07,
    "sound": "Organic, Wind, Strong Medium",
    "db": -22,
    "what": "up from the battle: rise_j5"
   },
   {
-   "t": 382.9,
+   "t": 374.61,
    "sound": "Organic, Wind, Strong Medium",
    "db": -22,
    "what": "up from the battle: rise_j6"
   },
   {
-   "t": 435.07,
+   "t": 426.12,
    "sound": "Organic, Wind, Strong Medium",
    "db": -22,
    "what": "up from the battle: rise_j7"
   },
   {
-   "t": 458.603,
+   "t": 449.64,
    "sound": "Organic, Wind, Strong Medium",
    "db": -22,
    "what": "up from the battle: rise_s5"

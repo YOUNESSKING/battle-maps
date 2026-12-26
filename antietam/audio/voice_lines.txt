@@ -103,7 +103,7 @@
 0.40|0.30|0.80|After twelve hours, neither army had broken the other.
 0.40|0.30|0.80|Six generals, three from each side, were dead or dying.
 @P CHAPTER 1 — TWELVE HOURS || MAP: h-8 | field | night falls; result card ANTIETAM, 17 SEPTEMBER 1862 with rows on their words: 22,717 FALLEN (American Battlefield Trust), KILLED 3,654, MISSING 1,771, WOUNDED 17,292; then READ Surgeon William Child, 22 September 1862, "a thousand times worse than the day of the battle"; chapter card CHAPTER 2 / THE LONGEST NIGHT
-0.40|0.30|0.80|A count often used is twenty-two thousand, seven hundred and seventeen.
+0.40|0.30|0.80|The count most often used is twenty-two thousand, seven hundred and seventeen.
 0.50|0.28|1.20|Three thousand six hundred and fifty-four killed.
 0.50|0.28|1.20|One thousand seven hundred and seventy-one missing.
 0.40|0.30|0.80|And seventeen thousand two hundred and ninety-two wounded.

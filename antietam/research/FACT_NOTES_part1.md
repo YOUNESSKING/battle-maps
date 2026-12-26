@@ -366,3 +366,11 @@ On the Elliott row: the map is of the Antietam field; whether every grave on it 
 
 ## Still open (check before scripting)
 22 July 1862 draft date (second source); McClellan's "Bobbie Lee" line; Palmerston's full 14 Sept text from Walpole; Smoketown hospital site and dates; number of field hospitals; number of days of burial; Sharpsburg churches used as hospitals; coordinates of Mumma farmhouse and Smoketown; Barton's sleeve story against her manuscript (Library of Congress, Clara Barton Papers); whiskey story for the 51sts.
+
+### Marches added to the desk map in the rework (26 Dec 2026)
+| Shown | Source | Status |
+|---|---|---|
+| Fresh Union troops come up on 18 September | Official Records vol. 19 part 1 (Couch in place late in the morning, Humphreys during the day), civilwar.com pages 66 and 31; NPS handbook 31 | SOLID in general; no number is shown |
+| Lee's army over the Potomac in the night of 18 September, then the Opequon near Martinsburg, Bunker Hill, Winchester | Lee's own report (historycentral.com/documents/Antietam.html) | SOLID |
+| The Union army over the Potomac at Berlin in late October | civilwarmonitor.com "The Bridge at Berlin"; emergingcivilwar.com 26 Oct 2021 | SOLID, shown as a general direction only |
+| The road to Fredericksburg in November and December | general knowledge; not confirmed in today's search | shown as a direction, no name, no date slip of its own: check before publishing |

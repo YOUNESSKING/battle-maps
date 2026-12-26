@@ -63,7 +63,7 @@ In the afternoon, the battle reached a stone bridge at the south end of the fiel
 Then, late in the afternoon, Ambrose Powell Hill's division arrived, after a march of some seventeen miles from Harpers Ferry. It struck the Union flank, and drove Burnside's men back toward the creek. At dusk, the firing died away. After twelve hours, neither army had broken the other. Six generals, three from each side, were dead or dying.
 
 [MAP: h-8 | field | night falls; result card ANTIETAM, 17 SEPTEMBER 1862 with rows on their words: 22,717 FALLEN (American Battlefield Trust), KILLED 3,654, MISSING 1,771, WOUNDED 17,292; then READ Surgeon William Child, 22 September 1862, "a thousand times worse than the day of the battle"; chapter card CHAPTER 2 / THE LONGEST NIGHT]
-A count often used is twenty-two thousand, seven hundred and seventeen. Three thousand six hundred and fifty-four killed. One thousand seven hundred and seventy-one missing. And seventeen thousand two hundred and ninety-two wounded. Five days later, an army surgeon wrote home. The days after the battle, he said, are a thousand times worse than the day of the battle.
+The count most often used is twenty-two thousand, seven hundred and seventeen. Three thousand six hundred and fifty-four killed. One thousand seven hundred and seventy-one missing. And seventeen thousand two hundred and ninety-two wounded. Five days later, an army surgeon wrote home. The days after the battle, he said, are a thousand times worse than the day of the battle.
 
 ## CHAPTER 2 — THE LONGEST NIGHT
 
