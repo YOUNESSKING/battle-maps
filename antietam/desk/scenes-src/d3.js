@@ -22,7 +22,7 @@ D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:1330,y:760,s:.62,til
 const k="h-1", tGa=P(k,"Lee gathered"), tRi=P(k,"ridge"), tSh=P(k,"Sharpsburg"), tCr=P(k,"Antietam Creek"), tPo=P(k,"Potomac"), tFs=P(k,"far side"), tMc=P(k,"McClellan's"), tAr=P(k,"arriving"), t16=P(k,"On the evening"), tCo=P(k,"Union corps"), tX=P(k,"crossed over"), tSk=P(k,"skirmished"), tRa=P(k,"Rain"), tEn=P(k,"both armies"), tDive=tEn+1.15;
 /* the camera first: the boxes measure their spacing with it */
 D.cam(tGa-.5,3.4,{x:1290,y:800,s:.95,tilt:12,rot:-.4},"power2.out"); D.drift(tGa+3.0,tCr-tGa-3.3,{push:.03}); D.cam(tCr-.2,3.0,{x:1230,y:800,s:.9,tilt:12,rot:-.3},"sine.inOut");
-D.cam(tFs-.3,3.4,{x:1395,y:760,s:.98,tilt:11,rot:-.2},"sine.inOut"); D.drift(tFs+3.2,Math.max(.3,t16-tFs-3.6),{push:.04}); D.cam(t16-.3,4.2,{x:1425,y:655,s:1.02,tilt:10,rot:0},"sine.inOut"); D.drift(t16+4.0,Math.max(.3,tDive-t16-4.1),{push:.07});
+D.cam(tFs-.3,3.4,{x:1395,y:760,s:.98,tilt:11,rot:-.2},"sine.inOut"); D.drift(tFs+3.2,Math.max(.3,t16-tFs-3.6),{push:.04}); D.cam(t16-.3,4.2,{x:1425,y:655,s:1.02,tilt:10,rot:0},"sine.inOut"); D.drift(t16+4.0,Math.max(.3,tEn-t16-5.5),{push:.05}); D.cam(tEn-1.4,tDive-tEn+1.35,{x:1322,y:556,s:1.2,tilt:9,rot:0},"sine.inOut");
 D.cam(tDive,D.DUR-tDive,{x:1300,y:545,s:6.6,tilt:2,rot:0},"power2.in");
 /* a box comes along its road, then goes to its own place; it shows once the box before it has left the road's start */
 const COME=(side,road,to,t,d,o)=>{ const u=D.unit(side,road[0],{hidden:true}); u.dt=null; D.move(u,road.slice(1).concat([to]),t,d,"sine.inOut"); u.op.to(t+.02,.3,1); return u; };

@@ -23,9 +23,9 @@ const ARMY=(side,road,n,t0,d,until,o)=>{ o=o||{}; const R=D.path(road), k=o.k||.
   if(!o.noroad) D.thread(road,t0,d,{colour:side,until:until-.1,ease:"sine.inOut",w:5}); if(o.id) D.land(o.id,t0,o.what||"the boxes are on the road"); return us; };
 /* the camera travels on: from where it is at t by dx, dy map px, k times closer */
 const GOON=(t,d,dx,dy,k)=>{ const c=D.camAt(t); D.cam(t,d,{x:c.x/2+dx,y:c.y/2+dy,s:c.s*(k||1),tilt:c.tilt,rot:c.rot},"sine.inOut"); };
-D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:1440,y:850,s:.30,tilt:25,rot:-2}, breathe:false}); bare(...VALLEY); fromDark();
+D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:1440,y:850,s:.30,tilt:25,rot:-2}, breathe:false}); bare(...VALLEY);
 const a="n-1", b="n-2", c="n-3", d="n-4", PF=[1211,463];
-D.nightT.v0=.62; D.lampT.v0=.4; D.date(0,"17 SEPTEMBER 1862");
+D.nightT.v0=.12; D.nightT.to(.7,2.4,.62,"sine.inOut"); D.lampT.v0=1; D.lampT.to(.7,2.4,.4,"sine.inOut"); D.date(0,"17 SEPTEMBER 1862");
 /* ---- n-1 ---- */
 const tNi=P(a,"night"), tTh=P(a,"thousands"), tCl=P(a,"Clara"), tFa=P(a,"farm"), tMd=P(a,"midday"), tWa=P(a,"wagon"), tSu=P(a,"surgeons"), tCo=P(a,"corn"), tDk=P(a,"darkness"), tLn=P(a,"lanterns"), tWo=P(a,"worked"), t2=P(b,"Earlier");
 D.time(tNi,"NIGHT");

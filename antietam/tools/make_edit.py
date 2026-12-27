@@ -17,7 +17,7 @@ S = lambda k: WT[k]["start"]; r = lambda x: round(x, 3)
 P = []
 def desk(i, a, b, **o): P.append(dict(id=i, kind="desk", paras=[a, b], src=[f"desk/renders_p/{o.get('scene', i)}.mp4", dict(path=f"desk/renders/{o.get('scene', i)}.mp4", fallback=True)], **o))
 def battle(i, a, b, **o): P.append(dict(id=i, kind="stylew", paras=[a, b], src=[f"renders_v5/{o.get('scene', i)}.mp4"], **{"dissolve": 0, **o}))
-def dive(i, cut, clip): P.append(dict(id=i, kind="dive", src=[clip], src_in=r((182 - clip.get("first", 0)) / 30), speed=1, dissolve=15, **{"from": r(cut - 1.2)}, _="the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"))
+def dive(i, cut, clip): P.append(dict(id=i, kind="dive", src=[clip], src_in=r((182 - clip.get("first", 0)) / 30), speed=1, dissolve=8, **{"from": r(cut - 1.2)}, _="the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"))
 P.append({"id": "open", "kind": "clip", "with": "v9_opening", "from": 0, "src": [{"path": "build/v9/opening.mp4", "start": 0}], "_": "the V9 opening (tools/assemble_v9_km.sh); film frames 0-848"})
 desk("v9_home", "k-1", "k-1", pre=1.0, without="v9_opening", **{"from": 0})
 battle("s1", "k-2", "k-3", **{"if": {"v9_opening": {"from": 28.3, "dissolve": 4}}}); battle("s1b", "k-2", "k-3", scene="s1", **{"from": "k-3"})

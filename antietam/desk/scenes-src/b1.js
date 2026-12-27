@@ -35,7 +35,7 @@ const u=[[1250,560],[1340,650],[1420,740],[1300,880]].map((p,i)=>D.unit("blue",p
 D.slip(P(a,"buried"),tDa-.42,"THE UNION ARMY BURIED THE DEAD",S(0,{size:42})); 
 
 /* burial parties: small squads go over the field, for days */
-[[[1330,915],[1230,830],[1200,740],[1175,650]],[[1440,560],[1500,600],[1510,690],[1480,790]],[[1240,500],[1170,480],[1130,560],[1140,640]]].forEach((r,i)=>ARMY("blue",r,2,.8+.5*i,tOne-1.2-.5*i,tOne-.1,{noroad:1,k:.5,id:i?null:"burial-parties-go-out"})); D.hide([u[0],u[1],u[3]],tOne-.1,.5); D.to(SR,tOne-.4,2.6,1.05,{dx:-250,dy:-60}); D.drift(tOne+2.2,10,{push:.05}); GOON(tOm-.3,2.8,30,10,1.08);
+[[[1250,820],[1215,770],[1190,710],[1175,640]],[[1440,560],[1500,600],[1510,690],[1480,790]],[[1240,500],[1170,480],[1130,560],[1140,640]]].forEach((r,i)=>ARMY("blue",r,2,.8+.5*i,tOne-1.2-.5*i,tOne-.1,{noroad:1,k:.5,id:i?null:"burial-parties-go-out"})); D.hide([u[0],u[1],u[3]],tOne-.1,.5); D.to(SR,tOne-.4,2.6,1.05,{dx:-250,dy:-60}); D.drift(tOne+2.2,10,{push:.05}); GOON(tOm-.3,2.8,30,10,1.08);
 D.move(u[2],[[1345,745]],tOne,1.8); D.tag(u[2],"130TH PENNSYLVANIA",{t:tHu,dx:58,dy:-34,size:46,rot:0,until:b0-.42,id:"130th-pennsylvania"});
 D.tag([1300,775],"THE SUNKEN ROAD",{t:tSu,dx:-590,dy:62,size:48,rot:-.8,until:b0-.42}); 
 D.slip(P(a,"later said"),b0-.42,"ONE OF ITS MEN, 1904",S(0));
