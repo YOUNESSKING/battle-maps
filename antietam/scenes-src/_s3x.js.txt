@@ -1,0 +1,31 @@
+// S3 (h-5), map lane (1.84 m / map px). The first sentence plays on the desk (j5: the fighting moves south); this scene is on screen from the end of it. The lane: GEO road/sunken_road.
+// FACT_NOTES B: D. H. Hill's men (Rodes, G. B. Anderson; about 2,200) in the lane; French's men come first, from the Roulette and Mumma farms, then Richardson's on their left; Barlow's men fire along the lane; the line breaks and goes back south. Muskets only.
+LIVING({ clouds: 0.08, light: "day" });
+const LANE = [[1163, 971], [1409, 942], [1483, 989], [1593, 1032], [1620, 1068], [1588, 1139], [1548, 1198], [1637, 1239]], laneY = (x) => { for (let i = 1; i < 4; i++) if (x <= LANE[i][0]) return LANE[i - 1][1] + (LANE[i][1] - LANE[i - 1][1]) * (x - LANE[i - 1][0]) / (LANE[i][0] - LANE[i - 1][0]); return LANE[3][1]; };
+const t0 = w("h-5", "At first"), t22 = w("h-5", "twenty two"), tCo = w("h-5", "Confederates"), tHi = w("h-5", "Daniel"), tTr = w("h-5", "trench"), t3h = w("h-5", "For more"), tUn = w("h-5", "Union"), tFr = w("h-5", "William"), tRi = w("h-5", "Israel"), tBr = w("h-5", "finally broke"), t5 = w("h-5", "more than five"), tBo = w("h-5", "both sides"), tFa = w("h-5", "fallen"), tSR = w("h-5", "sunken road"), tBL = w("h-5", "Bloody");
+const KEYS = [[0, 1372, 880, 1.5], [t0 - 0.9, 1372, 890, 2.1, "sine.inOut"], [t0 + 0.8, 1372, 910, 2.45, "power2.out"], [t3h, 1376, 905, 2.6, "sine.inOut"], [tFr, 1385, 898, 2.7, "sine.inOut"], [tRi + 0.4, 1440, 920, 2.45, "sine.inOut"], [tBr, 1440, 955, 2.6, "sine.inOut"], [tFa, 1400, 985, 2.45, "sine.inOut"], [tSR, 1385, 975, 2.6, "sine.inOut"], [END, 1375, 965, 3.0, "sine.inOut"]]; CAM_KEYS = KEYS;
+BW.dateNow(DAY);
+const RX = [1184, 1246, 1308, 1370, 1432, 1494, 1556], R_ = RX.map((x, i) => PUT("r" + (i + 1), "british", [x, laneY(x) + 1])), X_ = [1240, 1330, 1420].map((x, i) => PUT("x" + (i + 1), "british", [x, 1190]));
+const FX = [1200, 1262, 1324, 1386, 1448], F_ = FX.map((x, i) => PUT("f" + (i + 1), "allies", [x, 690 + (i % 2 ? 4 : -4)])), G_ = FX.map((x, i) => PUT("g" + (i + 1), "allies", [x + 14, 580 + (i % 2 ? 4 : -4)])), I_ = [0, 1, 2, 3].map((i) => PUT("i" + (i + 1), "allies", [1660 + 62 * i, 700 + 30 * i]));
+const LSM = (() => { const P = [], L = LANE, r = (i) => { const x = Math.sin(i * 91.7) * 43758.5; return x - Math.floor(x) - 0.5; }; for (let i = 0; i < L.length - 1; i++) { const a = L[Math.max(0, i - 1)], b = L[i], c = L[i + 1], d = L[Math.min(L.length - 1, i + 2)]; for (let k = 0; k < 9; k++) { const u = k / 9, q = (z) => 0.5 * (2 * b[z] + (c[z] - a[z]) * u * 0.6 + (-(c[z] - a[z]) * 1.2 + 6 * (c[z] - b[z]) - (d[z] - b[z]) * 0.6) * u * u + ((c[z] - a[z]) * 0.6 - 4 * (c[z] - b[z]) + (d[z] - b[z]) * 0.6) * u * u * u); P.push([q(0) + 1.4 * r(i * 9 + k), q(1) + 1.6 * r(i * 9 + k + 50)]); } } return P; })();
+LINE_LAYERS(LSM, [{ col: "#0a0a04", w: 62, op: 0.5, blur: 1, off: 6 }, { col: "#1d1a0c", w: 44, op: 0.8, blur: 1 }, { col: "#5b4c2b", w: 30, op: 0.95 }, { col: "#7b683d", w: 20, op: 0.7, blur: 1 }, { col: "#3b3019", w: 3, op: 0.8, off: -6 }, { col: "#3b3019", w: 3, op: 0.8, off: 6 }, { col: "#a3935c", w: 3, op: 0.5, off: -18 }], 0, { until: END + 1 });
+PAPERS("left:96px;top:190px", t3h - 0.2, [["ABOUT 2,200", t22, 60], ["CONFEDERATES", tCo, 44, OX]]);
+BANR("dh_hill", "D. H. Hill", "british", "r2", tHi, [-320, 175]); BY(X_, 0, -70, tTr, tTr + 3);
+// French: over the rise, three times
+BY(F_, 0, 140, t0 - 1.0, t0 + 2.2, "none"); VOL(R_, F_, t0 + 2.5, 8); VOL(F_, R_, t0 + 3.2, 6); LEAVE("f2", t0 + 3.0, 0, -50, 1.0); LEAVE("f4", t0 + 3.4, 0, -50, 1.0);
+BY(F_, 0, -80, t0 + 4.0, t0 + 5.4); BY(G_, 0, 180, t0 + 2.2, t3h + 0.2, "none"); VOL(R_, G_, t3h + 0.35, 8);
+BY(G_, 0, 76, t3h + 0.6, tUn + 0.2); VOL(G_, R_, tUn + 0.45, 7); VOL(R_, G_, tUn + 1.0, 8); LEAVE("g1", tUn + 1.4, 0, -50, 1.0); LEAVE("g3", tUn + 1.7, 0, -50, 1.0); LEAVE("r3", tUn + 1.2, 0, 46, 1.0);
+BANR("french", "French", "allies", "g5", tFr, [150, 60]); BY(F_, 0, 84, tFr - 1.6, tFr - 0.1); VOL([...F_, "g2", "g4", "g5"], R_, tFr + 0.1, 7); VOL(R_, [...F_, "g2", "g4"], tFr + 0.75, 7); LEAVE("f1", tFr + 1.0, 0, -50, 1.0);
+// Richardson on the left; Barlow's box turns onto the end of the lane and fires along it
+I_.forEach((id, i) => GO(id, tUn, tRi + 0.6, [1520 + 60 * i, 905 + 26 * i], "none")); BANR("richardson", "Richardson", "allies", "i4", tRi, [120, -60]);
+VOL(I_, ["r6", "r7"], tRi + 0.9, 8); VOL(R_, [...F_, "i1"], tRi + 1.9, 7); VOL([...F_, "g2", "g4", "g5"], R_, tRi + 2.9, 7); GO("i4", tRi + 1.1, tBr - 0.1, [1636, 1050]); GO("i3", tRi + 1.1, tBr - 0.1, [1624, 992]); VOL(["i3", "i4", "i2"], ["r7", "r6", "r5"], tBr + 0.05, 9); VOL(R_, [...F_, "g2", "g4", "i1"], tBr - 0.8, 6);
+// it breaks, from the east end to the west
+["r7", "r6", "r5"].forEach((id, i) => LEAVE(id, tBr + 0.5 + 0.25 * i, -30, 80, 1.2)); [["r1", 1190, 1085], ["r2", 1262, 1092], ["r4", 1360, 1090]].forEach(([id, x, y], i) => GO(id, tBr + 0.9 + 0.15 * i, tBr + 2.8 + 0.15 * i, [x, y], "power1.in")); BY(X_, 0, 10, tBr, tBr + 2.5);
+GO("f3", tBr + 0.8, t5 + 0.6, [1262, 940]); GO("g2", tBr + 0.8, t5 + 0.6, [1330, 930]); GO("f5", tBr + 0.8, t5 + 0.7, [1398, 926]); GO("g4", tBr + 0.8, t5 + 0.7, [1462, 948]); GO("i1", tBr + 0.8, t5 + 0.7, [1526, 980]); GO("i2", tBr + 0.8, t5 + 0.7, [1580, 1012]); GO("g5", tBr + 0.8, t5 + 0.7, [1468, 880]);
+PAPERS("left:96px;top:176px", tSR - 0.8, [["MORE THAN 5,000", t5, 60], ["FROM BOTH SIDES", tBo, 44], ["FALLEN", tFa, 50, OX]]);
+VOL(["f3", "g2", "f5", "g4", "i1"], ["r1", "r2", "r4", ...X_], t5 + 0.95, 7); VOL(["r1", "r2", "r4", ...X_], ["f3", "g2", "f5"], t5 + 1.7, 7); [["f5", 0, -46], ["r4", 0, 46], ["x3", 0, 46], ["g4", 0, -46]].forEach(([id, x, y], i) => LEAVE(id, tBo + 0.4 * i, x, y, 1.1)); VOL(["f3", "g2", "i1", "i2"], ["r1", "r2", "x1", "x2"], tFa + 0.6, 6);
+VOL(["r1", "r2", "x1", "x2"], ["f3", "g2"], tFa + 2.1, 5); BY(["f3", "g2", "i1", "i2", "g5", "i3", "i4"], 0, 28, tFa + 0.9, tFa + 2.6); BY(["r1", "r2", "x1", "x2"], 0, 30, tFa + 0.5, tFa + 2.4); BY(["f3", "g2", "i1", "i2"], 6, 14, tSR, tSR + 2.4); BY(["r1", "r2", "x1", "x2"], 6, 22, tSR, tSR + 2.6);
+// the name
+LIGHT("dusk", tFa + 0.5, 3.5, 0.2);
+NAME("THE SUNKEN ROAD", [1385, 1010], tSR, tBL - 0.12, { size: 56 }); NAME("BLOODY LANE", [1385, 1010], tBL, END - 0.5, { size: 68 });
+SMOKE(1.84, 2.4); SHOOTCAM(KEYS);
