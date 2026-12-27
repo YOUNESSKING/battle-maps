@@ -88,7 +88,7 @@ const A_ = ["ny", "pa", "e1", "v1", "v2"]; VOL(J_, A_, tLi + 0.7, 8); VOL(A_, J_
 // the wagon and the coffee
 wagon([[1750, 808], [1690, 770], [1620, 752], [1560, 730], [1506, 716]], tB2 + 0.2, Math.max(3, tHc - tB2 + 0.6), END + 1, { s: 26 }); TAG("o1", "23RD OHIO", 30, 90, tOh, tMK - 0.2, 36);
 const J4 = ["j1", "j2", "j4", "j5"]; VOL(J4, A_, tB2 + 2.2, 7); VOL(A_, J4, tCs + 0.6, 7); GO("o1", tCs, tHc + 1.2, [1450, 700]); VOL(J4, [...A_, "o1"], tHc + 0.8, 7); LEAVE("e1", tHc + 1.6, 40, 0, 1.1); GO("e2", tHc + 2.0, tUf + 1.2, [1330, 595]); VOL(["ny", "pa", "v1", "v2"], J4, tUf + 0.3, 7); LEAVE("j4", tUf + 0.9, -50, 0, 1.1);
-PAPERS("right:96px;top:120px", END - 0.7, [["COMMISSARY SERGEANT", tCs, 40], ["WILLIAM McKINLEY", tMK, 58], ["LATER PRESIDENT", tPr, 44, OX], ["OF THE UNITED STATES", tUS, 44, OX]]);
+PAPERS("right:70px;top:786px", END - 0.7, [["COMMISSARY SERGEANT", tCs, 40], ["WILLIAM McKINLEY", tMK, 58], ["LATER PRESIDENT", tPr, 44, OX], ["OF THE UNITED STATES", tUS, 44, OX]]);
 VOL(["j1", "j2", "j5"], ["ny", "pa", "v1"], tMK + 0.7, 6); VOL(["ny", "pa", "e2", "v1", "v2"], ["j1", "j2", "j5"], tPr + 0.2, 7); BY(["ny", "pa", "e2", "v1", "v2"], -30, 0, tPr + 0.8, END); BY(["j1", "j2", "j5"], -26, 0, tPr + 0.8, END); BY(["v3", "e3", "c3", "o1"], -34, -6, tMK, END);
 SMOKE(1.84, 2.2); SHOOTCAM(KEYS);
 }
