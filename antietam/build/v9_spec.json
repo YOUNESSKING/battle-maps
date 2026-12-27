@@ -61,8 +61,8 @@
   "orbit": "build/v9/orbit.mp4",
   "desk_shot": "$KIT/out/shot2_atlas_2j.mp4",
   "desk_uv": "$KIT/v9/v9_atlas_uv.json",
-  "comp": "desk/renders_p/v9_home_0-22.mp4",
-  "comp_after": "desk/renders_p/v9_home_0-22.mp4",
+  "comp": "desk/renders_p/v9_home.mp4",
+  "comp_after": "desk/renders_p/v9_home.mp4",
   "plate": "$KIT/plates/home/whole.jpg",
   "plate_corners": "$KIT/plates/home/whole.corners.json",
   "sheet": "desk/sheets/home/sheet.jpg"

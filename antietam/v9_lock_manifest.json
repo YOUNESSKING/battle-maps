@@ -89,83 +89,83 @@
    {
     "kind": "bed",
     "t": 0.0,
-    "file": "ES_Ambience, Scifi, Space, Dark, Airy Tone, Drone - Epidemic Sound.wav",
-    "source": "Epidemic Sound",
+    "file": "space bed.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "db": -27,
     "to": 6.5
    },
    {
     "kind": "hit",
     "t": 1.9,
-    "file": "ES_Designed, Boom, Cinematic Hit, Low Boom - Epidemic Sound.wav",
-    "source": "Epidemic Sound",
+    "file": "boom low.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "db": -12,
     "tail": 1.6
    },
    {
     "kind": "hit",
     "t": 3.4,
-    "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
-    "source": "Epidemic Sound",
+    "file": "boom.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "db": -17,
     "tail": 0.9
    },
    {
     "kind": "hit",
     "t": 4.55,
-    "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
-    "source": "Epidemic Sound",
+    "file": "boom.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "db": -17,
     "tail": 0.9
    },
    {
     "kind": "rise",
     "t": 5.72,
-    "file": "ES_Designed, Riser, Transition, Whoosh, Fast, Short 02 - Epidemic Sound.wav",
-    "source": "Epidemic Sound",
+    "file": "air riser.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "db": -16
    },
    {
     "kind": "wind",
     "t": 5.75,
-    "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
-    "source": "Epidemic Sound",
+    "file": "air drop.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "db": -13
    },
    {
     "kind": "landing",
     "t": 6.25,
-    "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
-    "source": "Epidemic Sound",
+    "file": "land book.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "db": -15
    },
    {
     "kind": "whoosh",
     "t": 20.27,
-    "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
-    "source": "Epidemic Sound",
+    "file": "air swing.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "db": -19,
     "tail": 0.5
    },
    {
     "kind": "wind",
-    "t": 28.0,
-    "file": "ES_Swooshes, Whoosh, Wind, Crisp, Cinematic 03 - Epidemic Sound.wav",
-    "source": "Epidemic Sound",
+    "t": 28.4,
+    "file": "air dive.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "db": -13
    },
    {
     "kind": "landing",
     "t": 29.0,
-    "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
-    "source": "Epidemic Sound",
+    "file": "land book.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "db": -13
    },
    {
     "kind": "landing",
     "t": 29.0,
-    "file": "ES_Rocks, Impact, Heavy, Drop On Ground, Grit - Epidemic Sound.wav",
-    "source": "Epidemic Sound",
+    "file": "land low.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "db": -12,
     "tail": 0.35
    }
