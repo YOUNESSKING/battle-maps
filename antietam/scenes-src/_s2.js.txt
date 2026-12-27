@@ -32,7 +32,7 @@ BANR("mclaws", "McLaws", "british", "w1", tMl, [-220, 80]);
 VOL(L_, ["sc", "sf", "si"], tMl + 1.25, 9); VOL(K_, ["sa", "sb", "sc"], tFl + 0.2, 8); VOL(["sc", "sf", "si"], L_, tFl + 0.75, 6); BY(["sa", "sb", "sd", "se", "sg", "sh"], -10, 12, tFl + 1.3, tFl + 3.0); VOL(K_, ["sa", "sb"], tFl + 2.3, 8); VOL(["sa", "sb", "si"], L_, tFl + 3.1, 6);   // the narrator is silent here: the fight fills it
 PAPERS("right:96px;top:40px", tOn + 0.1, [["ABOUT 20 MINUTES", t20, 52], ["ABOUT 2,200 DOWN", t22, 52, OX]]);
 LEAVE("sc", tFl + 1.0, 0, -50, 1.1); LEAVE("sf", tFl + 1.3, 0, -50, 1.1); BY(L_, 0, -46, tFl + 1.5, t20 + 0.8); VOL([...L_, ...K_], ["sb", "se", "si"], t20 + 1.05, 9); VOL(["sb", "se", "si"], L_, t20 + 1.6, 6);
-LEAVE("si", t20 + 1.7, 20, -50, 1.1); LEAVE("sb", t20 + 2.0, 20, -50, 1.1); BY(K_, 40, -22, t22, t22 + 1.4); BY(["sd", "se", "sg", "sh"], -6, 14, t22, t22 + 1.4); VOL(L_, ["se", "sh"], t22 + 1.5, 7); LEAVE("sa", t22 + 1.5, 30, -60, 1.3);
+LEAVE("si", t20 + 1.7, 20, -50, 1.1); LEAVE("sb", t20 + 2.0, 20, -50, 1.1); BY(K_, 40, -22, t22, t22 + 1.4); BY(["sd", "se", "sg", "sh"], -6, 14, t22, t22 + 1.4); VOL(L_, ["se", "sh"], t22 + 1.5, 4); LEAVE("sa", t22 + 1.5, 30, -60, 1.3);
 // the young captain: his box stays, the others go back north
 GO("sd", tOn - 0.4, tOn + 2.2, [1296, 940]); GO("sg", tOn - 0.4, tOn + 2.2, [1372, 936]); GO("sh", tOn - 0.2, tOn + 2.4, [1368, 996]); GO("se", tOn - 0.2, tOn + 1.2, [1290, 1040]);
 TAG("se", "A YOUNG CAPTAIN", -40, 74, w("h-4", "young"), END, 36); PULSE("se", w("h-4", "young")); VOL(["w2", "w3"], ["se"], tNk - 0.5, 5); focus([1290, 1040], 40, tNk, END); PULSE("se", tRe);
