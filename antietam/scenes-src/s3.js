@@ -59,26 +59,26 @@ const LINE = (ids, y, t0, t1, d = 4, ease = "sine.inOut") => HERE(ids, t0).forEa
 const SET = (ids, P, t0, t1, st = 0.05, ease = "sine.inOut") => ids.forEach((id, i) => { if (P[i] == null || t0 >= TRK[id].gone) return; const p = POS(id, t0 + st * i); GO(id, t0 + st * i, t1 + st * i, Array.isArray(P[i]) ? P[i] : [p[0], P[i]], ease); });
 const BY = (ids, dx, dy, t0, t1, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => { const p = POS(id, t0); GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [p[0] + dx, p[1] + dy], ease); });
 const VOL = (ids, foe, t, n = 6) => FIRE(HERE(ids, t), foe.filter((f) => typeof f !== "string" || t < TRK[f].gone), t, { step: 0.045, n });   // a whole line fires as one ripple
-const FALLS = (w_, t) => { tl.to(w_.firstElementChild, { rotation: -78, transformOrigin: "50% 100%", duration: 0.55, ease: "power2.in" }, t); tl.to(w_, { autoAlpha: 0, duration: 0.45 }, t + 0.75); };   // a commander is hit: his banner topples, as Ferguson's does
+const FALLS = (w_, t) => { tl.fromTo(w_.firstElementChild, { filter: "grayscale(0) brightness(1)" }, { filter: "grayscale(1) brightness(0.62)", duration: 0.7, ease: "sine.inOut", immediateRender: false }, t); tl.to(w_, { autoAlpha: 0, duration: 0.8, ease: "sine.in" }, t + 0.9); };   // a general is hit: his banner stays where it stands, turns grey and goes out (critic A, cuts 5 and 6: six toppling banners crossed the boxes and each other)
 // S3 (h-5), map lane (1.84 m / map px). The first sentence plays on the desk (j5: the fighting moves south); this scene is on screen from the end of it. The lane: GEO road/sunken_road.
 // FACT_NOTES B: D. H. Hill's men (Rodes, G. B. Anderson; about 2,200) in the lane; French's men come first, from the Roulette and Mumma farms, then Richardson's on their left; Barlow's men fire along the lane; the line breaks and goes back south. Muskets only.
 LIVING({ clouds: 0.08, light: "day" });
 const LANE = [[1163, 971], [1409, 942], [1483, 989], [1593, 1032], [1620, 1068], [1588, 1139], [1548, 1198], [1637, 1239]], laneY = (x) => { for (let i = 1; i < 4; i++) if (x <= LANE[i][0]) return LANE[i - 1][1] + (LANE[i][1] - LANE[i - 1][1]) * (x - LANE[i - 1][0]) / (LANE[i][0] - LANE[i - 1][0]); return LANE[3][1]; };
 const t0 = w("h-5", "At first"), t22 = w("h-5", "twenty two"), tCo = w("h-5", "Confederates"), tHi = w("h-5", "Daniel"), tTr = w("h-5", "trench"), t3h = w("h-5", "For more"), tUn = w("h-5", "Union"), tFr = w("h-5", "William"), tRi = w("h-5", "Israel"), tBr = w("h-5", "finally broke"), t5 = w("h-5", "more than five"), tBo = w("h-5", "both sides"), tFa = w("h-5", "fallen"), tSR = w("h-5", "sunken road"), tBL = w("h-5", "Bloody");
-const KEYS = [[0, 1372, 880, 1.5], [t0 - 0.9, 1372, 890, 2.1, "sine.inOut"], [t0 + 0.8, 1372, 910, 2.45, "power2.out"], [t3h, 1376, 905, 2.6, "sine.inOut"], [tFr, 1385, 898, 2.7, "sine.inOut"], [tRi + 0.4, 1440, 920, 2.45, "sine.inOut"], [tBr, 1440, 955, 2.6, "sine.inOut"], [tFa, 1400, 985, 2.45, "sine.inOut"], [tSR, 1385, 975, 2.6, "sine.inOut"], [END, 1375, 965, 3.0, "sine.inOut"]]; CAM_KEYS = KEYS;
+const KEYS = [[0, 1372, 880, 1.5], [t0 - 0.9, 1372, 890, 2.1, "sine.inOut"], [t0 + 0.8, 1372, 910, 2.45, "power2.out"], [t3h, 1376, 905, 2.6, "sine.inOut"], [tFr, 1385, 898, 2.7, "sine.inOut"], [tRi + 0.4, 1440, 920, 2.45, "sine.inOut"], [tBr, 1440, 955, 2.6, "sine.inOut"], [tFa, 1400, 985, 2.45, "sine.inOut"], [tSR, 1390, 980, 2.55, "sine.inOut"], [END, 1396, 982, 2.62, "sine.inOut"]]; CAM_KEYS = KEYS;
 BW.dateNow(DAY);
 const RX = [1184, 1246, 1308, 1370, 1432, 1494, 1556], R_ = RX.map((x, i) => PUT("r" + (i + 1), "british", [x, laneY(x) + 1])), X_ = [1240, 1330, 1420].map((x, i) => PUT("x" + (i + 1), "british", [x, 1190]));
 const FX = [1200, 1262, 1324, 1386, 1448], F_ = FX.map((x, i) => PUT("f" + (i + 1), "allies", [x, 690 + (i % 2 ? 4 : -4)])), G_ = FX.map((x, i) => PUT("g" + (i + 1), "allies", [x + 14, 580 + (i % 2 ? 4 : -4)])), I_ = [0, 1, 2, 3].map((i) => PUT("i" + (i + 1), "allies", [1660 + 62 * i, 700 + 30 * i]));
 LINE_LAYERS(LANE, [{ col: "#f6eeda", w: 6, op: 0.7 }], 0.05, { dur: 0.3, until: END + 1 });
-PAPERS("left:96px;top:190px", t3h - 0.2, [["ABOUT 2,200", t22, 60], ["CONFEDERATES", tCo, 44, OX]]);
-BANR("dh_hill", "D. H. Hill", "british", "r2", tHi, [-320, 175]); BY(X_, 0, -70, tTr, tTr + 3);
+PAPERS("left:96px;bottom:92px", t3h - 0.2, [["ABOUT 2,200", t22, 60], ["CONFEDERATES", tCo, 44, OX]]);
+BANR("dh_hill", "D. H. Hill", "british", "r2", tHi, [-345, 70]); BY(X_, 0, -70, tTr, tTr + 3);
 // French: over the rise, three times
 BY(F_, 0, 140, t0 - 1.0, t0 + 2.2, "none"); VOL(R_, F_, t0 + 2.5, 8); VOL(F_, R_, t0 + 3.2, 6); LEAVE("f2", t0 + 3.0, 0, -50, 1.0); LEAVE("f4", t0 + 3.4, 0, -50, 1.0);
 BY(F_, 0, -80, t0 + 4.0, t0 + 5.4); BY(G_, 0, 180, t0 + 2.2, t3h + 0.2, "none"); VOL(R_, G_, t3h + 0.35, 8);
 BY(G_, 0, 76, t3h + 0.6, tUn + 0.2); VOL(G_, R_, tUn + 0.45, 7); VOL(R_, G_, tUn + 1.0, 8); LEAVE("g1", tUn + 1.4, 0, -50, 1.0); LEAVE("g3", tUn + 1.7, 0, -50, 1.0); LEAVE("r3", tUn + 1.2, 0, 46, 1.0);
-BANR("french", "French", "allies", "g5", tFr, [150, 60]); BY(F_, 0, 84, tFr - 1.6, tFr - 0.1); VOL([...F_, "g2", "g4", "g5"], R_, tFr + 0.1, 7); VOL(R_, [...F_, "g2", "g4"], tFr + 0.75, 7); LEAVE("f1", tFr + 1.0, 0, -50, 1.0);
+BANR("french", "French", "allies", "g5", tFr, [150, 150]); BY(F_, 0, 84, tFr - 1.6, tFr - 0.1); VOL([...F_, "g2", "g4", "g5"], R_, tFr + 0.1, 7); VOL(R_, [...F_, "g2", "g4"], tFr + 0.75, 7); LEAVE("f1", tFr + 1.0, 0, -50, 1.0);
 // Richardson on the left; Barlow's box turns onto the end of the lane and fires along it
-I_.forEach((id, i) => GO(id, tUn, tRi + 0.6, [1520 + 60 * i, 905 + 26 * i], "none")); BANR("richardson", "Richardson", "allies", "i4", tRi, [120, -60]);
+I_.forEach((id, i) => GO(id, tUn, tRi + 0.6, [1520 + 60 * i, 905 + 26 * i], "none")); BANR("richardson", "Richardson", "allies", "i4", tRi, [110, -60]);
 VOL(I_, ["r6", "r7"], tRi + 0.9, 8); VOL(R_, [...F_, "i1"], tRi + 1.9, 7); VOL([...F_, "g2", "g4", "g5"], R_, tRi + 2.9, 7); GO("i4", tRi + 1.1, tBr - 0.1, [1636, 1050]); GO("i3", tRi + 1.1, tBr - 0.1, [1624, 992]); VOL(["i3", "i4", "i2"], ["r7", "r6", "r5"], tBr + 0.05, 9); VOL(R_, [...F_, "g2", "g4", "i1"], tBr - 0.8, 6);
 // it breaks, from the east end to the west
 ["r7", "r6", "r5"].forEach((id, i) => LEAVE(id, tBr + 0.5 + 0.25 * i, -30, 80, 1.2)); [["r1", 1190, 1085], ["r2", 1262, 1092], ["r4", 1360, 1090]].forEach(([id, x, y], i) => GO(id, tBr + 0.9 + 0.15 * i, tBr + 2.8 + 0.15 * i, [x, y], "power1.in")); BY(X_, 0, 10, tBr, tBr + 2.5);

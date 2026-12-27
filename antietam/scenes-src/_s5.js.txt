@@ -2,13 +2,13 @@
 // (the lane), Rodman (the Union left); Starke (near the pike), G. B. Anderson (the lane), Branch (the Confederate right). The count: American Battlefield Trust (C).
 LIVING({ clouds: 0.08, light: "dusk", lightK: 0.4 });
 const t12 = w("h-7", "After twelve"), tNe = w("h-7", "neither"), t6 = w("h-7", "Six generals"), t3 = w("h-7", "three from"), tDd = w("h-7", "dead or"), h0 = w("h-8", "The count"), h22 = w("h-8", "twenty two"), hK = w("h-8", "Three thousand"), hM = w("h-8", "One thousand"), hW = w("h-8", "And seventeen thousand"), h5 = w("h-8", "Five days");
-const KEYS = [[0, 1335, 690, 1.45], [t12, 1335, 690, 1.45, "none"], [t6 - 0.3, 1335, 700, 1.3, "sine.inOut"], [h0 - 0.8, 1335, 705, 1.36, "sine.inOut"], [h22 + 0.6, 1540, 640, 1.5, "sine.inOut"], [h5, 1500, 640, 1.62, "sine.inOut"], [END, 1470, 645, 1.72, "sine.inOut"]]; CAM_KEYS = KEYS;
+const KEYS = [[0, 1335, 690, 1.45], [t12, 1335, 690, 1.45, "none"], [t6 - 0.3, 1335, 700, 1.3, "sine.inOut"], [h0 - 0.8, 1335, 705, 1.36, "sine.inOut"], [h22 + 0.6, 1510, 606, 1.5, "sine.inOut"], [h5, 1485, 600, 1.6, "sine.inOut"], [END, 1465, 594, 1.66, "sine.inOut"]]; CAM_KEYS = KEYS;
 BW.dateNow(DAY);
 const BL = { a1: [1240, 380], a2: [1310, 386], a3: [1385, 380], m1: [1440, 470], u1: [1430, 545], u2: [1490, 600], u3: [1545, 650], p1: [1600, 725], k1: [1465, 860], k2: [1470, 915], k3: [1465, 970] }, RD = { j1: [1205, 500], j2: [1255, 560], h1: [1310, 610], d1: [1350, 680], d2: [1395, 725], l1: [1385, 790], x1: [1385, 850], x2: [1385, 905], x3: [1372, 962] };
 Object.entries(BL).forEach(([k, p]) => PUT(k, "allies", p)); Object.entries(RD).forEach(([k, p]) => PUT(k, "british", p));
 LIGHT("dusk", 0.01, 0.02, 0.42); BY(["a1", "a2", "a3", "m1"], 0, -16, t12 - 0.4, t12 + 2.4); BY(["j1", "j2", "h1"], 0, 16, t12 - 0.4, t12 + 2.4); BY(["u1", "u2", "p1"], 14, -8, t12 - 0.2, t12 + 2.6); BY(["d1", "d2", "l1"], -14, 8, t12 - 0.2, t12 + 2.6); BY(["k1", "k2", "k3"], 16, 0, t12, t12 + 2.8); BY(["x1", "x2", "x3"], -16, 0, t12, t12 + 2.8);   // the lines let go of each other
 PAPERS("right:96px;top:170px", t6 - 0.4, [["12 HOURS", w("h-7", "twelve"), 66]]); ["a1", "a2", "a3", "m1", "u1", "u2", "p1", "k1", "k2", "k3"].forEach((id, i) => PULSE(id, tNe + 0.05 * i, 1.14)); ["j1", "j2", "h1", "d1", "d2", "l1", "x1", "x2", "x3"].forEach((id, i) => PULSE(id, tNe + 0.6 + 0.05 * i, 1.14));
-// six generals: six banners at the places where they were hit; they topple one after the other
+// six generals: six banners at the places where they were hit; they stay upright, turn grey and go out one after the other
 [["mansfield", "Mansfield", "allies", [1386, 453], [330, 170]], ["richardson", "Richardson", "allies", [1440, 632], [560, 250]], ["rodman", "Rodman", "allies", [1400, 985], [290, 40]], ["starke", "Starke", "british", [1271, 493], [-250, 200]], ["gb_anderson", "G. B. Anderson", "british", [1392, 652], [-500, 290]], ["branch", "Branch", "british", [1330, 1000], [-230, 10]]]
   .forEach(([k, n, side, p, off], i) => FALLS(BANR(k, n, side, p, (i < 3 ? t6 : t3 - 0.35) + 0.13 * (i % 3), off, h0 - 0.6), tDd + 0.36 * [0, 2, 4, 1, 3, 5][i]));
 LIGHT("night", h0 - 0.8, 3.0, 0.5);

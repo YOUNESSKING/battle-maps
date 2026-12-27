@@ -27,9 +27,9 @@ D.place(S).nm.to(tO-.3,.25,0);
 D.to(F,tO-.4,2.2,1.05,{dx:-300,dy:120,tilt:12,rot:-.2}); D.drift(tO+1.9,5.6,{push:.05});
 D.place(F,{t:tFr}); D.place(F,{hide:tLa-.3}); D.pin([1402,876],"blue",{t:tFr,k:1.6,until:tLa-.3,id:"pin-frederick"});
 ARMY("blue",[[1407,882],[1390,915],[1372,945],[1352,962],[1330,1000]],3,t4-.5,tLa-t4+.4,tLa+.2,{id:"back-to-duty",what:"men go back to the army"}); D.slip(t4,tLa-.35,"ABOUT 400 BACK TO DUTY",{right:110,top:160,size:64}); D.slip(t2,tLa-.35,"253 BURIED",{right:110,top:300,size:64,ox:true});
-/* Smoketown is a place of the valley sheet: here it is named on a slip, with no pin */
+/* Smoketown is a place of the valley sheet: here it is named on a slip, and a pin stands at its place (GEO ant/smoketown, 5 km north of Sharpsburg) */
 D.cam(tLa-.3,2.2,{x:1400,y:850,s:1.45,tilt:9,rot:0}); D.drift(tLa+2,4.8,{push:.04});
-D.slip(P(X,"field hospital"),tSo-.35,"THE LAST FIELD HOSPITAL",{right:110,top:170,size:52}); D.slip(tSm,tSo-.35,"SMOKETOWN",{right:110,top:285,size:64,ox:true});
+D.slip(P(X,"field hospital"),tSo-.35,"THE LAST FIELD HOSPITAL",{right:110,top:170,size:52}); D.slip(tSm,tSo-.35,"SMOKETOWN",{right:110,top:285,size:64,ox:true}); D.pin([1303,830],"blue",{t:tSm,k:1.6,until:tSo-.35,id:"pin-smoketown"});
 D.date(tSp,"SPRING 1863");
 /* two of the wounded with long lives; Clara Barton, who nursed them, stands alone */
 D.cam(tSo-.4,2.6,{x:1450,y:850,s:.41,tilt:21,rot:-1.2}); D.drift(tSo+2.4,tCB-tSo-3.2,{push:.03}); D.date(tSo,null);

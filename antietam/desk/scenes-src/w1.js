@@ -62,9 +62,11 @@ D.date(tTd,"15 SEPTEMBER 1862");
 D.cam(tDe-1.2,5.5,{x:700,y:1330,s:.98,tilt:11,rot:0},"sine.inOut");
 D.slip(tHe,tAf-.42,"THE HEM OF HER PETTICOAT",S(1,{size:46,ox:true}));
 D.date(tAn,"SEPTEMBER 1862");
+/* the first wagons (from South Mountain, two days before) come over the river into the town, one behind the other */
+[0,1,2].forEach(i=>{ const t0=tFi+.6*i, m=wagon([905,1215],t0,{k:.5,until:t0+4.5}); D.move(m,[[875,1290],[855,1379],[760,1425],[640,1400]],t0,4.6,"none"); });
 D.cam(tAf-1.7,1.7,{x:680,y:1520,s:.85,tilt:12,rot:0},"sine.inOut"); D.drift(tAf+.1,8,{push:.03});
 const MB="Mary Bedinger Mitchell · Battles and Leaders of the Civil War, vol. 2";
-CAP(D.doc(tAf,tWh-.1,{img:"doc_mitchell_p691.jpg",lines:4,xh:23.5,pitch:60,pageW:2161,pageH:3229,textR:1935,w:1640,cap:MB,marks:[{rect:[943,1756,950,52],t:tSi,dur:1.8,id:"mark-six-churches"},{rect:[80,1816,226,52],t:tAl,dur:.5,id:"mark-all-full"}]}));
+CAP(D.doc(tAf,tWh-.1,{img:"doc_mitchell_lines.jpg",xh:23.5,pitch:62,pageW:1096,pageH:202,w:1586,h:292,crop:[0,0],scrollTo:[],cap:MB,marks:[{rect:[38,14,952,50],t:tSi,dur:1.8,id:"mark-six-churches"},{rect:[38,76,196,50],t:tAl,dur:.5,id:"mark-all-full"}]}));
 CAP(D.doc(tWh,D.DUR-.05,{img:"doc_mitchell_p692.jpg",lines:4,xh:23,pitch:59,pageW:2161,pageH:3229,textR:2060,w:1640,crop:[250,896],cap:MB,marks:[{rect:[286,962,712,54],t:tWh+.1,dur:1.5,id:"mark-whole-town"}]}));
 /* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in */
 window.addEventListener("load",()=>D._frame(D.tl.time())); document.fonts.ready.then(()=>D._frame(D.tl.time()));

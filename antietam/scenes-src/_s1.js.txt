@@ -3,7 +3,7 @@
 // Jackson and Hood round the Cornfield and the church, D. H. Hill at the lane, Longstreet's men before the town, Toombs over the bridge. McClellan's headquarters: the Pry house; Lee: the heights by the town.
 LIVING({ clouds: 0.08, light: "morning", lightK: 0.4 });
 const tMc = w("k-2", "George"), tLe = w("k-2", "Robert"), tDk = w("k-2", "dark"), tNf = w("k-2", "nightfall"), t23 = w("k-2", "twenty three"), tFa = w("k-2", "fallen"), tBl = w("k-2", "bloodiest"), tBa = w("k-2", "battle"), t3 = w("k-3", "Most"), tF2 = w("k-3", "Fallen");
-const KEYS = [[0, 1430, 560, 1.5], [tMc - 0.2, 1440, 560, 1.62, "power1.out"], [tDk + 0.2, 1440, 585, 1.72, "sine.inOut"], [t23, 1470, 600, 1.6, "sine.inOut"], [t3 - 0.6, 1520, 620, 1.55, "sine.inOut"], [tF2 - 0.4, 1590, 640, 1.5, "sine.inOut"], [END, 1560, 622, 1.62, "sine.inOut"]]; CAM_KEYS = KEYS;
+const KEYS = [[0, 1430, 560, 1.5], [tMc - 0.2, 1440, 560, 1.62, "power1.out"], [tDk + 0.2, 1440, 585, 1.72, "sine.inOut"], [t23, 1470, 570, 1.6, "sine.inOut"], [t3 - 0.6, 1520, 578, 1.55, "sine.inOut"], [tF2 - 0.4, 1590, 588, 1.5, "sine.inOut"], [END, 1560, 578, 1.62, "sine.inOut"]]; CAM_KEYS = KEYS;
 BW.dateNow(DAY);
 const BL = { a1: [1215, 352], a2: [1285, 360], a3: [1355, 352], a4: [1425, 360], m1: [1350, 290], m2: [1425, 296], u1: [1560, 470], u2: [1590, 520], u3: [1560, 570], u4: [1640, 495], p1: [1600, 690], p2: [1600, 745], n1: [1560, 890], n2: [1565, 940], n3: [1560, 990] };
 const RD = { j1: [1190, 470], j2: [1258, 478], j3: [1326, 470], j4: [1394, 478], h1: [1215, 555], h2: [1285, 562], d1: [1360, 632], d2: [1428, 645], d3: [1490, 668], l1: [1425, 745], l2: [1392, 815], l3: [1345, 880], t1: [1430, 935], t2: [1425, 985] };

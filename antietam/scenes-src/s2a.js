@@ -59,7 +59,7 @@ const LINE = (ids, y, t0, t1, d = 4, ease = "sine.inOut") => HERE(ids, t0).forEa
 const SET = (ids, P, t0, t1, st = 0.05, ease = "sine.inOut") => ids.forEach((id, i) => { if (P[i] == null || t0 >= TRK[id].gone) return; const p = POS(id, t0 + st * i); GO(id, t0 + st * i, t1 + st * i, Array.isArray(P[i]) ? P[i] : [p[0], P[i]], ease); });
 const BY = (ids, dx, dy, t0, t1, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => { const p = POS(id, t0); GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [p[0] + dx, p[1] + dy], ease); });
 const VOL = (ids, foe, t, n = 6) => FIRE(HERE(ids, t), foe.filter((f) => typeof f !== "string" || t < TRK[f].gone), t, { step: 0.045, n });   // a whole line fires as one ripple
-const FALLS = (w_, t) => { tl.to(w_.firstElementChild, { rotation: -78, transformOrigin: "50% 100%", duration: 0.55, ease: "power2.in" }, t); tl.to(w_, { autoAlpha: 0, duration: 0.45 }, t + 0.75); };   // a commander is hit: his banner topples, as Ferguson's does
+const FALLS = (w_, t) => { tl.fromTo(w_.firstElementChild, { filter: "grayscale(0) brightness(1)" }, { filter: "grayscale(1) brightness(0.62)", duration: 0.7, ease: "sine.inOut", immediateRender: false }, t); tl.to(w_, { autoAlpha: 0, duration: 0.8, ease: "sine.in" }, t + 0.9); };   // a general is hit: his banner stays where it stands, turns grey and goes out (critic A, cuts 5 and 6: six toppling banners crossed the boxes and each other)
 // S2a (h-2), map north (1.84 m / map px). The Cornfield at first light, as the first film's fight: the camera comes down out of the clouds, close on the two lines; Hooker and Jackson stand with their own men to the end; whole lines fire; no box is ever made smaller (owner 26 Dec).
 // FACT_NOTES B: Hooker (about 8,000) comes south along the pike at daybreak; Jackson's men in the corn; Hood's men counter-attack from behind the church about 7; Mansfield's corps arrives about 7:30.
 LIVING({ clouds: 0.08, light: "morning", lightK: 0.5 });
@@ -91,8 +91,10 @@ LEAVE("b3", 19.0, 0, -46, 1.0); LEAVE("r5", 19.3, 0, 46, 1.0); SET(MN, [[1360, 7
 VOL(RU.filter((r) => r !== "r5"), BU.filter((b) => b !== "b3"), 20.6, 7); GO("m1", 21.8, 23.4, [1360, 796]); GO("h3", 21.6, 23.2, [1484, 946]);
 VOL(["b1", "b2", "m1", "b4", "b5", "b6", "b7"], ["r2", "r4", "r6"], 23.75, 7); LEAVE("r2", 24.3, 0, 46, 1.0); LEAVE("b6", 25.0, 0, -46, 1.0); GO("h1", 25.2, 26.8, [1298, 906]); LEAVE("h2", 24.8, -20, 60, 1.2);
 VOL(["r1", "r3", "r4", "h3", "r6", "r7"], ["b2", "b4", "b7"], 26.2, 7); GO("m4", 26.6, 28.2, [1546, 828]);
+// the eastern end gives way once more and comes back, so the front never stands as two rows
+SET(["b4", "b5", "b7"], [786, 776, 772], 23.9, 25.5); SET(["h3", "r6", "r7"], [896, 894, 884], 24.1, 25.8); SET(["b4", "b5", "b7"], [812, 832, 838], 27.0, 28.7); SET(["h3", "r6", "r7"], [936, 950, 938], 27.0, 28.7);
 // the Sixth Wisconsin, at the pike
-TAG("b2", "WISCONSIN", 0, -58, 28.82, END, 34); PULSE("b2", 28.82); SET(["b1", "b2", "m1", "b4", "b5", "m4", "b7"], [820, 846, 836, 822, 830, 838, 814], 29.2, 31.4); SET(["r1", "h1", "r3", "r4", "h3", "r6", "r7", "h4"], [902, 924, 930, 922, 914, 920, 900, 1010], 29.2, 31.4);
+TAG("b2", "WISCONSIN", 0, 56, 28.82, END, 34); PULSE("b2", 28.82); SET(["b1", "b2", "m1", "b4", "b5", "m4", "b7"], [820, 846, 836, 822, 830, 838, 814], 29.2, 31.4); SET(["r1", "h1", "r3", "r4", "h3", "r6", "r7", "h4"], [902, 924, 930, 922, 914, 920, 900, 1010], 29.2, 31.4);
 VOL(["r1", "h1", "r3", "r4", "h3", "r6", "r7"], ["b1", "b2", "m1", "b4"], 31.8, 8); LEAVE("b1", 32.5, 0, -46, 0.9); VOL(["b2", "m1", "b4", "b5", "m4", "b7"], ["h1", "r4", "r6"], 33.95, 8); LEAVE("r6", 34.6, 0, 46, 0.9);
 VOL(["r1", "h1", "r3", "r4", "h3", "r7"], ["b2", "m1", "b5"], 36.2, 8); LEAVE("m1", 36.9, 0, -46, 0.9); LEAVE("b5", 37.6, 0, -46, 0.9); VOL(["b2", "b4", "m4", "b7"], ["r3", "h3"], 38.2, 7);
 SMOKE(1.84, 2.4); SHOOTCAM(KEYS);
