@@ -25,7 +25,33 @@
     "home/low_c",
     "home/top_b",
     "home/top_c",
-    "home/whole"
+    "home/whole",
+    "home/whole_nokey"
+   ]
+  },
+  "j5": {
+   "sheet": "valley",
+   "plates": [
+    "valley/low_a",
+    "valley/whole",
+    "valley/whole_nokey"
+   ]
+  },
+  "j6": {
+   "sheet": "valley",
+   "plates": [
+    "valley/low_a",
+    "valley/whole",
+    "valley/whole_nokey"
+   ]
+  },
+  "j7": {
+   "sheet": "home",
+   "plates": [
+    "home/top_b",
+    "home/top_c",
+    "home/whole",
+    "home/whole_nokey"
    ]
   },
   "n1": {
@@ -63,7 +89,6 @@
    "plates": [
     "valley/half_a",
     "valley/low_a",
-    "valley/low_d",
     "valley/whole",
     "valley/whole_nokey"
    ]
@@ -99,7 +124,6 @@
    "sheet": "home",
    "plates": [
     "home/half_a",
-    "home/half_b",
     "home/low_a",
     "home/whole",
     "home/whole_nokey"

@@ -75,7 +75,7 @@ TAG("g3", "A FEW HUNDRED", -190, 44, t0 + 0.05, tHe - 0.1, 36);
 // the assaults that failed
 GO("c1", t0 - 1.0, t0 + 0.6, [1815, 735]); GO("c3", t0 - 1.0, t0 + 0.7, [1810, 680]); GO("c2", t0 - 0.8, t0 + 0.9, [1835, 790]); VOL(G_, ["c1", "c2", "c3"], t0 + 1.0, 9); VOL(["c1", "c2", "c3"], G_, t0 + 1.6, 6); LEAVE("c1", t0 + 2.0, 50, -30, 1.1); GO("c3", t0 + 2.3, t0 + 3.6, [1880, 650]); GO("c2", t0 + 2.3, t0 + 3.6, [1890, 745]);
 GO("e1", tHe - 0.6, tHe + 1.0, [1822, 720]); GO("c2", tHe - 0.4, tHe + 1.1, [1836, 780]); VOL(G_, ["e1", "c2"], tBu + 0.1, 9); VOL(["e1", "c2", "c3"], G_, tBu + 0.75, 6); LEAVE("c2", tBu + 1.1, 50, 20, 1.1); GO("e1", tBu + 1.3, t3h + 0.6, [1890, 690]); VOL(["c3", "e1"], G_, t3h + 0.9, 5); VOL(G_, ["c3", "e1"], t3h + 1.4, 6);
-PAPERS("right:96px;top:150px", t1 + 0.2, [["ABOUT 3 HOURS", w("h-6", "about three"), 56]]);
+PAPERS("left:110px;top:830px", t1 + 0.2, [["ABOUT 3 HOURS", w("h-6", "about three"), 56]]);
 // two regiments
 GO("ny", t1 - 0.6, t1 + 1.6, [1868, 800]); GO("pa", t1 - 0.5, t1 + 1.7, [1900, 850]); PULSE("ny", tNY); PULSE("pa", tPa); TAG("ny", "51ST NEW YORK", 20, -72, tNY, tCl + 0.6, 36); TAG("pa", "51ST PENNSYLVANIA", 60, 72, tPa, tCl + 0.6, 36);
 VOL([...G_], ["ny", "pa"], tNY - 0.5, 6); VIA("ny", [[1805, 822], [1750, 808], [1712, 778]], tCh - 0.1, tCh + 1.5); VIA("pa", [[1805, 826], [1752, 812]], tCh + 0.15, tCh + 1.55); VOL(["ny", "pa"], ["g2", "g3"], tCh + 1.65, 9); VOL(G_, ["ny"], tCh + 2.2, 7); BY(["e2", "e3", "c3"], -34, 10, tCh + 1.0, tCh + 2.8); VOL(["ny", "pa", "c3", "e1"], ["g1", "g2"], tCh + 3.1, 8); VOL(["g1", "g2"], ["ny", "pa"], tCh + 3.7, 7);

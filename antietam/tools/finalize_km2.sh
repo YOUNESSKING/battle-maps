@@ -8,7 +8,7 @@ if [ -n "$PILOT" ]; then N=${PILOT_NAME:-KM_pilot}; V=build/${N}_video$SFX.mp4; 
 [ "${FINAL:-1}" = 0 ] || PA="$PA --final"
 ok=0; for i in 1 2 3; do if nice -n 10 python3 tools/assemble_km.py $PA --height $H; then ok=1; break; fi; sleep 45; done; [ $ok = 1 ]    # retries: a render may be replaced while it is read
 mk(){ # mix letter
-  nice -n 10 python3 tools/mix_$1_km.py $WIN --out build/${N}_mix_$2.wav
+  nice -n 10 python3 tools/mix_$1_km.py $WIN $MIXARGS --out build/${N}_mix_$2.wav
   ffmpeg -v error -y -i $V -i build/${N}_mix_$2.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart build/${N}_$2$SFX.part.mp4; mv build/${N}_$2$SFX.part.mp4 build/${N}_$2$SFX.mp4; }
 mk a A; OUT="build/${N}_A$SFX.mp4"; [ "$MIXB" = 0 ] || { mk b B; OUT="$OUT build/${N}_B$SFX.mp4"; }
 if [ "$H" = 1080 ]; then nice -n 10 ffmpeg -v error -y -i build/${N}_A.mp4 -vf scale=1280:720 -c:v libx264 -preset medium -crf 23 -threads ${THREADS:-2} -c:a copy -movflags +faststart build/${N}_A-720p.mp4; OUT="$OUT build/${N}_A-720p.mp4"; fi
