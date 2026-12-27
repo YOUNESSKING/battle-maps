@@ -68,7 +68,10 @@
  "word_times": "audio/word_times.json",
  "labels": [],
  "cards": [],
- "cuts": [],
+ "cuts": [
+  190.77,
+  662.53
+ ],
  "flags": {
   "year": 1862,
   "drawn": [
@@ -99,23 +102,23 @@
     "t": 1.9,
     "file": "boom low.wav",
     "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
-    "db": -12,
+    "db": -7,
     "tail": 1.6
    },
    {
     "kind": "hit",
     "t": 3.4,
-    "file": "boom.wav",
+    "file": "boom deep.wav",
     "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
-    "db": -17,
+    "db": -8,
     "tail": 0.9
    },
    {
     "kind": "hit",
     "t": 4.55,
-    "file": "boom.wav",
+    "file": "boom deep.wav",
     "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
-    "db": -17,
+    "db": -8,
     "tail": 0.9
    },
    {
@@ -138,6 +141,14 @@
     "file": "land book.wav",
     "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "db": -15
+   },
+   {
+    "kind": "landing",
+    "t": 6.25,
+    "file": "land deep.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "db": -8,
+    "tail": 0.5
    },
    {
     "kind": "whoosh",

@@ -21,7 +21,6 @@ All by Kevin MacLeod (incompetech.com), Creative Commons By Attribution 4.0, cre
 - Blue Feather · https://incompetech.com/music/royalty-free/mp3-royaltyfree/Blue%20Feather.mp3 · md5 0179322932698caa19b1f7548a1cda22
 - Decline · https://incompetech.com/music/royalty-free/mp3-royaltyfree/Decline.mp3 · md5 e17ddfef8219ea21af54709d171adc20
 - Heavy Heart · https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heavy%20Heart.mp3 · md5 b1d9b5fb731e0ec19fbeb22951b76ffe
-- Gloom Horizon · https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gloom%20Horizon.mp3 · md5 a37bb1dbec92513ea8c09dcfc0436679
 
 ## Effects
 

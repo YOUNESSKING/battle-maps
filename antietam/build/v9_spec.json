@@ -188,7 +188,10 @@
    "word_end": 26.18
   }
  ],
- "cuts": [],
+ "cuts": [
+  190.77,
+  662.53
+ ],
  "labels": [],
  "cards": [],
  "later_joins": [],
@@ -212,7 +215,7 @@
    {
     "kind": "hit",
     "t": 1.9,
-    "db": -12,
+    "db": -7,
     "tail": 1.6,
     "tail_fade": 1.0,
     "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
@@ -223,22 +226,22 @@
    {
     "kind": "hit",
     "t": 3.4,
-    "db": -17,
+    "db": -8,
     "tail": 0.9,
     "tail_fade": 0.7,
     "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
-    "file": "boom.wav",
+    "file": "boom deep.wav",
     "on": "MARYLAND lands",
     "ref_t": 2.28
    },
    {
     "kind": "hit",
     "t": 4.55,
-    "db": -17,
+    "db": -8,
     "tail": 0.9,
     "tail_fade": 0.7,
     "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
-    "file": "boom.wav",
+    "file": "boom deep.wav",
     "on": "THE UNITED STATES lands",
     "ref_t": 5.24
    },
@@ -268,6 +271,17 @@
     "file": "land book.wav",
     "on": "the dive lands on the map",
     "ref_t": 6.95
+   },
+   {
+    "kind": "landing",
+    "t": 6.25,
+    "db": -8,
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "land deep.wav",
+    "on": "the dive lands on the map",
+    "ref_t": 6.95,
+    "tail": 0.5,
+    "tail_fade": 0.3
    },
    {
     "kind": "whoosh",

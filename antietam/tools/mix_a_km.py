@@ -47,6 +47,21 @@ mu *= (db(2.0 * gap) * (1 - (1 - db(-4)) * env))[:, None]                       
 # no holes: where the bed itself falls quiet (a rest, a dying tail) it is lifted to within 4 dB of its usual level, by at most 22 dB, slowly
 _h = SR // 10; _m = n // _h; _e = np.array([rms(mu[i * _h:(i + 1) * _h]) for i in range(_m)]) ** 2; _d = dB(np.sqrt(uniform_filter1d(_e, 15, mode="nearest"))); _ref = np.median(_d); _g = np.clip(_ref - 4 - _d, 0, 22)
 _t = T0 + np.arange(_m) * .1; _g[(_t < 1.5) | (_t > L["n"] / 30 - 2.2)] = 0; _g = uniform_filter1d(maximum_filter1d(_g, 9), 13, mode="nearest"); mu *= db(np.interp(np.arange(n), np.arange(_m) * _h + _h / 2, _g)).astype(np.float32)[:, None]
+# short rests of the music (0.25 to 2 s, e.g. the whole band stops for a beat) are filled with the bed's own echo: gate K1 heard three of them as holes when the voice paused there too
+def echo_rests(mu):
+    from scipy.signal import fftconvolve
+    h = SR // 50; m = n // h; e = dB(np.sqrt((mu[:m * h].reshape(m, -1) ** 2).mean(1)) + 1e-9); ref = np.median(e); i = 100; done = []; rg = np.random.default_rng(7); L_ = int(2.2 * SR)
+    ir = (rg.standard_normal((L_, 2)) * np.exp(-np.arange(L_) / SR * 2.6)[:, None]).astype(np.float32); ir[:int(.02 * SR)] = 0
+    while i < m - 200:
+        if e[i] >= ref - 13: i += 1; continue
+        j = i
+        while j < m - 200 and e[j] < ref - 13: j += 1
+        if 12 <= j - i <= 100 and env[i * h:j * h].mean() < .5:          # only where the voice pauses too: every other rest stays as the composer wrote it
+            a, b = i * h, j * h; s = max(0, a - 3 * SR); f = int(.12 * SR); q0, q1 = a - f, min(n, b + f); wet = np.stack([fftconvolve(mu[s:q1, c], ir[:, c])[q0 - s:q1 - s] for c in (0, 1)], 1); wet *= db(ref - 3) / rms(wet[f:-f])
+            w = np.ones(q1 - q0); w[:f] = np.sin(np.linspace(0, np.pi / 2, f)) ** 2; w[-f:] = np.cos(np.linspace(0, np.pi / 2, f)) ** 2; mu[q0:q1] += (wet * w[:, None]).astype(np.float32); done.append(round(T0 + a / SR, 1))
+        i = j
+    print(f"rests of the music filled with its own echo: {len(done)} at", done); return mu
+mu = echo_rests(mu)
 MW = SR * 2; mw = np.array([dB(rms(mu[j:j + MW])) for j in range(0, n - MW + 1, SR // 2)])                 # the music stem alone, 2 s windows every 0.5 s
 inn = np.array([(T0 + j * .5 >= 2) and (T0 + j * .5 + 2 <= L["n"] / 30 - 4) for j in range(len(mw))]); od = [j for j in np.argsort(mw) if inn[j]]; q5 = []
 for j in od:

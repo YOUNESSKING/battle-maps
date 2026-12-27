@@ -49,9 +49,10 @@ def main():
     X = f"{src}/fx"; put("storm_arwen", load(f"{X}/storm_arwen.flac"))
     lp = lambda x, f: sosfiltfilt(butter(2, f, fs=SR, output="sos"), x, axis=0).astype(np.float32)
     slow = lambda x, k: np.stack([np.interp(np.arange(0, len(x) - 1, k), np.arange(len(x)), x[:, c]) for c in (0, 1)], 1).astype(np.float32)          # played slower = lower
-    put("space bed", lp(slow(load(f"{X}/space_wind.mp3"), .5), 420)); boom = load(f"{X}/cc0sfx/explosion.ogg"); put("boom low", lp(slow(boom, .45), 320)); put("boom", lp(slow(boom, .6), 500))
+    put("space bed", lp(slow(load(f"{X}/space_wind.mp3"), .5), 420)); boom = load(f"{X}/cc0sfx/explosion.ogg"); deep = lambda x, f: sosfiltfilt(butter(4, f, fs=SR, output="sos"), x, axis=0).astype(np.float32)          # only the body of the sound: it can be loud under a spoken word without covering it
+    put("boom low", deep(slow(boom, .3), 150)); put("boom deep", deep(slow(boom, .42), 160)); put("boom", lp(slow(boom, .6), 500))
     for i in range(1, 5): put(f"card place {i}", load(f"{X}/casino/Audio/card-place-{i}.ogg"))
-    put("pin tap", lp(load(f"{X}/casino/Audio/chip-lay-1.ogg"), 2600)); put("land book", lp(load(f"{X}/rpg/OGG/bookPlace1.ogg"), 2500)); put("land low", lp(slow(load(f"{X}/rpg/OGG/bookPlace2.ogg"), .55), 700))
+    put("pin tap", lp(load(f"{X}/casino/Audio/chip-lay-1.ogg"), 2600)); put("land book", lp(load(f"{X}/rpg/OGG/bookPlace1.ogg"), 2500)); put("land low", lp(slow(load(f"{X}/rpg/OGG/bookPlace2.ogg"), .55), 700)); put("land deep", deep(slow(load(f"{X}/rpg/OGG/bookPlace2.ogg"), .4), 170))
     for n, c, at in (("air dive", swell(1.5, .25, .8), 12), ("air drop", swell(.7, .55, .6), 60), ("air swing", swell(.45, .05, .6), 100), ("air riser", swell(1.3, .05, .25, 2.4), 130)): put(n, air(c, 100, at))
     md += ["", "The four `air ...` files, the dives, the rises and the swings are all cut from the Storm Arwen recording, opened with the speed of the camera (`air()`)."]
     open(f"{K}/sound/FREE_SOURCES.md", "w").write("\n".join(md) + "\n"); print(len(glob.glob(f"{OUT}/*.wav")), "files in sound/free")
