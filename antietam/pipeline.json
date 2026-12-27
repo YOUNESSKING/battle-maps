@@ -35,7 +35,9 @@
    "place-mumma-again": "the town's name starts to fade in on the frame of its spoken word, so it is still clear on that exact frame"
   },
   "e1": {
-   "the-war-goes-on": "not a text: boxes start to move in the pause just before the sentence that names them"
+   "the-war-goes-on": "not a text: boxes start to move in the pause just before the sentence that names them",
+   "mark-rebellion": "second line of one marker sweep: 'then be in' is marked on 'in rebellion', and the pen reaches 'rebellion against' on the next line of the page 0.3 s later, while the voice is still in that phrase",
+   "mark-to-be-approaching": "second line of one marker sweep that starts on 'seemed'; the pen reaches the next line of the page 5 frames after 'approaching' begins"
   },
   "e2": {
    "lee-beyond-the-potomac": "not a text: boxes start to move in the pause just before the sentence that names them"
