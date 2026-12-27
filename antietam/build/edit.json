@@ -118,7 +118,7 @@
      "path": "build/dive_clean.mp4"
     }
    ],
-   "src_in": 6.0667,
+   "src_in": 6.067,
    "speed": 1,
    "dissolve": 15,
    "from": 241.07,
@@ -186,10 +186,11 @@
    "src": [
     {
      "path": "build/dive/lane/f%04d.jpg",
+     "first": 176,
      "min_frames": 47
     }
    ],
-   "src_in": 6.0667,
+   "src_in": 0.2,
    "speed": 1,
    "dissolve": 15,
    "from": 338.91,
@@ -246,10 +247,11 @@
    "src": [
     {
      "path": "build/dive/bridge/f%04d.jpg",
+     "first": 176,
      "min_frames": 47
     }
    ],
-   "src_in": 6.0667,
+   "src_in": 0.2,
    "speed": 1,
    "dissolve": 15,
    "from": 381.44,
@@ -306,10 +308,11 @@
    "src": [
     {
      "path": "build/dive/hill/f%04d.jpg",
+     "first": 176,
      "min_frames": 47
     }
    ],
-   "src_in": 6.0667,
+   "src_in": 0.2,
    "speed": 1,
    "dissolve": 15,
    "from": 436.74,

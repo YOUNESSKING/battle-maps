@@ -17,7 +17,7 @@ S = lambda k: WT[k]["start"]; r = lambda x: round(x, 3)
 P = []
 def desk(i, a, b, **o): P.append(dict(id=i, kind="desk", paras=[a, b], src=[f"desk/renders_p/{o.get('scene', i)}.mp4", dict(path=f"desk/renders/{o.get('scene', i)}.mp4", fallback=True)], **o))
 def battle(i, a, b, **o): P.append(dict(id=i, kind="stylew", paras=[a, b], src=[f"renders_v5/{o.get('scene', i)}.mp4"], **{"dissolve": 0, **o}))
-def dive(i, cut, clip): P.append(dict(id=i, kind="dive", src=[clip], src_in=6.0667, speed=1, dissolve=15, **{"from": r(cut - 1.2)}, _="the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"))
+def dive(i, cut, clip): P.append(dict(id=i, kind="dive", src=[clip], src_in=r((182 - clip.get("first", 0)) / 30), speed=1, dissolve=15, **{"from": r(cut - 1.2)}, _="the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"))
 P.append({"id": "open", "kind": "clip", "with": "v9_opening", "from": 0, "src": [{"path": "build/v9/opening.mp4", "start": 0}], "_": "the V9 opening (tools/assemble_v9_km.sh); film frames 0-848"})
 desk("v9_home", "k-1", "k-1", pre=1.0, without="v9_opening", **{"from": 0})
 battle("s1", "k-2", "k-3", **{"if": {"v9_opening": {"from": 28.3, "dissolve": 4}}}); battle("s1b", "k-2", "k-3", scene="s1", **{"from": "k-3"})
@@ -25,7 +25,7 @@ desk("d1", "k-4", "k-5", dissolve=0); desk("d2", "a-1", "h-1", dissolve=12)
 dive("dive2", S("h-2"), dict(path="build/dive_clean.mp4")); battle("s2a", "h-2", "h-2"); battle("s2", "h-3", "h-4"); battle("s2b", "h-3", "h-4", scene="s2", **{"from": "h-4"})
 UP = [("rise1", "k-4")]; DOWN = [("dive2", S("h-2"), 0)]
 def fall(j, s, k, last, word, film, **o):      # the desk scene before a battle, its dive, the battle from .9 s before its first word
-    a = r(S(k) - 1.4); cut = r(W(last, word) - .9); desk(j, k, k, pre=2.0, dissolve=0, **{"from": a}); UP.append((f"rise_{j}", a)); dive(f"dive_{j}", cut, dict(path=f"build/dive/{film}/f%04d.jpg", min_frames=47)); DOWN.append((f"dive_{j}", cut, 0)); battle(s, k, k, **{"from": cut})
+    a = r(S(k) - 1.4); cut = r(W(last, word) - .9); desk(j, k, k, pre=2.0, dissolve=0, **{"from": a}); UP.append((f"rise_{j}", a)); dive(f"dive_{j}", cut, dict(path=f"build/dive/{film}/f%04d.jpg", first=176, min_frames=47)); DOWN.append((f"dive_{j}", cut, 0)); battle(s, k, k, **{"from": cut})
 fall("j5", "s3", "h-5", "h-5", "At first", "lane"); battle("s3b", "h-5", "h-5", scene="s3", **{"from": r(W("h-5", "When the line") - .2)})
 fall("j6", "s4", "h-6", "h-6", "A few", "bridge"); battle("s4b", "h-6", "h-6", scene="s4", **{"from": r(W("h-6", "Then the whole") - .2)})
 fall("j7", "s5a", "h-7", "h-7", "It struck", "hill"); t12 = r(W("h-7", "After twelve") - .6); battle("s5", "h-7", "h-8", **{"from": t12}); UP.append(("rise_s5", t12)); battle("s5b", "h-7", "h-8", scene="s5", **{"from": "h-8"})
