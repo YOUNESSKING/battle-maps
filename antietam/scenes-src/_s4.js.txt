@@ -10,7 +10,7 @@ const RD = { g1: [1628, 730], g2: [1655, 790], g3: [1690, 850], j1: [1150, 420],
 Object.entries(BL).forEach(([k, p]) => PUT(k, "allies", p)); Object.entries(RD).forEach(([k, p]) => PUT(k, "british", p));
 const G_ = ["g1", "g2", "g3"], J_ = ["j1", "j2", "j3", "j4", "j5"];
 SLIP("LOWER BRIDGE", [1750, 808], 150, 150, t0 - 0.8, tCh - 0.2);   // GEO ant/burnside_bridge = [1750.2, 808.2]; named by "a stone bridge"
-BANR("toombs", "Toombs", "british", "g1", tTo, [-150, 110]); BANR("burnside", "Burnside", "allies", "e2", tBu, [150, 130]);
+BANR("toombs", "Toombs", "british", "g1", tTo, [-200, 215]); BANR("burnside", "Burnside", "allies", "e2", tBu, [150, 130]);
 TAG("g3", "A FEW HUNDRED", -190, 44, t0 + 0.05, tHe - 0.1, 36);
 // the assaults that failed
 GO("c1", t0 - 1.0, t0 + 0.6, [1815, 735]); GO("c3", t0 - 1.0, t0 + 0.7, [1810, 680]); GO("c2", t0 - 0.8, t0 + 0.9, [1835, 790]); VOL(G_, ["c1", "c2", "c3"], t0 + 1.0, 9); VOL(["c1", "c2", "c3"], G_, t0 + 1.6, 6); LEAVE("c1", t0 + 2.0, 50, -30, 1.1); GO("c3", t0 + 2.3, t0 + 3.6, [1880, 650]); GO("c2", t0 + 2.3, t0 + 3.6, [1890, 745]);

@@ -21,7 +21,7 @@ def dive(i, cut, clip): P.append(dict(id=i, kind="dive", src=[clip], src_in=r((1
 P.append({"id": "open", "kind": "clip", "with": "v9_opening", "from": 0, "src": [{"path": "build/v9/opening.mp4", "start": 0}], "_": "the V9 opening (tools/assemble_v9_km.sh); film frames 0-848"})
 desk("v9_home", "k-1", "k-1", pre=1.0, without="v9_opening", **{"from": 0})
 battle("s1", "k-2", "k-3", **{"if": {"v9_opening": {"from": 28.3, "dissolve": 4}}}); battle("s1b", "k-2", "k-3", scene="s1", **{"from": "k-3"})
-desk("d1", "k-4", "k-5", dissolve=0); desk("d2", "a-1", "h-1", dissolve=12)
+desk("d1", "k-4", "k-5", dissolve=0); desk("d2", "a-1", "h-1", dissolve=12); desk("d3", "h-1", "h-1", dissolve=12, **{"from": r(W("h-1", "Lee gathered") - .2)})
 dive("dive2", S("h-2"), dict(path="build/dive_clean.mp4")); battle("s2a", "h-2", "h-2"); battle("s2", "h-3", "h-4"); battle("s2b", "h-3", "h-4", scene="s2", **{"from": "h-4"})
 UP = [("rise1", "k-4")]; DOWN = [("dive2", S("h-2"), 0)]
 def fall(j, s, k, last, word, film, **o):      # the desk scene before a battle, its dive, the battle from .9 s before its first word

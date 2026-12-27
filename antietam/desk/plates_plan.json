@@ -46,12 +46,12 @@
    ]
   },
   "j7": {
-   "sheet": "home",
+   "sheet": "valley",
    "plates": [
-    "home/top_b",
-    "home/top_c",
-    "home/whole",
-    "home/whole_nokey"
+    "valley/half_a",
+    "valley/low_a",
+    "valley/whole",
+    "valley/whole_nokey"
    ]
   },
   "n1": {
@@ -173,6 +173,15 @@
    ]
   },
   "m1": {
+   "sheet": "valley",
+   "plates": [
+    "valley/half_a",
+    "valley/low_a",
+    "valley/whole",
+    "valley/whole_nokey"
+   ]
+  },
+  "d3": {
    "sheet": "valley",
    "plates": [
     "valley/half_a",

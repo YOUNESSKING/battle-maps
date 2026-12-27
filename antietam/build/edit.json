@@ -111,6 +111,23 @@
    "dissolve": 12
   },
   {
+   "id": "d3",
+   "kind": "desk",
+   "paras": [
+    "h-1",
+    "h-1"
+   ],
+   "src": [
+    "desk/renders_p/d3.mp4",
+    {
+     "path": "desk/renders/d3.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 12,
+   "from": 214.9
+  },
+  {
    "id": "dive2",
    "kind": "dive",
    "src": [

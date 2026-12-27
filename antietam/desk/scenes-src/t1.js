@@ -21,6 +21,9 @@ const ARMY=(side,road,n,t0,d,until,o)=>{ o=o||{}; const R=D.path(road), k=o.k||.
   if(!o.noroad) D.thread(road,t0,d,{colour:side,until:until-.1,ease:"sine.inOut",w:5}); if(o.id) D.land(o.id,t0,o.what||"the boxes are on the road"); return us; };
 /* the camera travels on: from where it is at t by dx, dy map px, k times closer */
 const GOON=(t,d,dx,dy,k)=>{ const c=D.camAt(t); D.cam(t,d,{x:c.x/2+dx,y:c.y/2+dy,s:c.s*(k||1),tilt:c.tilt,rot:c.rot},"sine.inOut"); };
+const F1=1/30;
+const mark=(p,t,o)=>{ o=o||{}; const u=D.unit("blue",p,{hidden:true,k:o.k||.34,type:"plain",noglow:true}); u.b.style.background=o.colour||"#f3e9d2"; u.b.style.borderColor=o.edge||"#2a1c0d"; u.op.to(t-4*F1,4*F1,1); if(o.until!=null) D.hide(u,o.until); return u; };
+const wagon=(p,t,o)=>{ const u=mark(p,t,Object.assign({k:.5},o||{})), b=u.b; b.style.borderRadius="16px 16px 2px 2px"; for(const x of [3,29]){ const w=document.createElement("div"); w.style.cssText=`position:absolute;left:${x}px;bottom:-11px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:#2a1c0d;border:3px solid ${(o&&o.edge)||"#f3e9d2"}`; b.appendChild(w); } return u; };
 D.init({start:{x:1290,y:900,s:.7,tilt:15,rot:-.8}});
 nameClear(34);
 off("keedysville","boonsboro","shepherdstown","smoketown","botelers_ford","pry_house",RF,MF,PF,"miller_farm","piper_farm","dunker_church","burnside_bridge");
@@ -70,6 +73,7 @@ const led=D.tally(tLe,tRo-.35,{h:"A DOCTOR’S LEDGER<br>PATIENTS A DAY",n:7,h2:
 D.date(t4,"1862"); D.date(tLa,"OCTOBER 1862"); ARMY("blue",[[1330,915],[1250,960],[1230,1060],[1260,1180],[1300,1330],[1330,1480]],4,t4-.3,tRo-t4+3.4,tRo+3.4,{k:.8,id:"the-armies-move-on"});
 D.to(RF,tRo-.6,2.0,1.35,{dx:-420,dy:220,tilt:10,rot:0}); D.drift(tRo+1.5,5.6,{push:.04});
 D.place(RF,{t:tRo}); D.pin(RF,"brass",{t:tRo,k:1.5,until:t5-.3,id:"pin-roulette"}); D.place(RF,{hide:t5-.3});
+{ const dr=wagon([1240,850],tRo-.2,{k:.6,until:tHm-.35}); D.move(dr,[[1262,800],[1300,745],[1352,722]],tRo,tDi-tRo,"sine.inOut"); }   // the doctor drives out to the farm
 D.slip(tCm,tHm-.35,"CARRIE MAY ROULETTE",{sub:"Not yet two years old",right:110,top:180,size:56}); D.slip(tDi,tHm-.35,"DIED OF TYPHOID THAT MONTH",{right:110,top:380,size:46,ox:true});
 D.cam(tHm-.4,2.4,{x:1400,y:880,s:.85,tilt:13,rot:-.4}); D.drift(tHm+2,4.6,{push:.05});
 D.line(P("t-4","How"),tNr-.35,"HOW MANY?",{top:800,size:64}); D.line(tNr,t5-.3,"NO RECORD WE HAVE FOUND CAN SAY",{top:800,size:54,ox:true});
@@ -79,14 +83,14 @@ D.date(P("t-5","later"),"1906");
 D.cam(t5-.4,2.4,{x:1320,y:930,s:1.0,tilt:12,rot:-.2}); D.drift(t5+2.1,20.5,{push:.06}); GOON(P("t-5","Samuel")-.3,2.8,-20,-20,1.1);
 const env=D.unit("blue",[1290,1290],{hidden:true}); env.b.className=""; env.b.style.cssText="position:absolute;left:-34px;top:-22px;width:68px;height:44px;box-sizing:border-box;border:1px solid #8b7448;border-radius:2px;background:linear-gradient(to top right,rgba(0,0,0,0) 48.6%,#9a8455 49%,#9a8455 51%,rgba(0,0,0,0) 51.4%) 0 0/50% 60% no-repeat,linear-gradient(to top left,rgba(0,0,0,0) 48.6%,#9a8455 49%,#9a8455 51%,rgba(0,0,0,0) 51.4%) 100% 0/50% 60% no-repeat,linear-gradient(175deg,#f6eedb,#e0cfa8);box-shadow:3px 5px 8px rgba(0,0,0,.55);opacity:0";
 env.b.style.backgroundImage="linear-gradient(to top right,rgba(0,0,0,0) 48%,#9a8455 49%,#9a8455 51%,rgba(0,0,0,0) 52%),linear-gradient(to bottom right,rgba(0,0,0,0) 48%,#9a8455 49%,#9a8455 51%,rgba(0,0,0,0) 52%),linear-gradient(175deg,#f6eedb,#e0cfa8)"; env.b.style.backgroundSize="50% 62%,50% 62%,100% 100%"; env.b.style.backgroundPosition="100% 0,0 0,0 0";
-env.op.to(tLt,.13,1).to(tAt-.4,.3,0); D.move(env,[[1235,1160],[1215,1030],[1199,966]],tLt,tPo-tLt,"sine.inOut"); D.land("a-letter-sets-off",tLt,"a letter travels to the town");
+env.op.to(tLt,.13,1).to(tTo-.4,.3,0); D.move(env,[[1235,1160],[1215,1030],[1199,966]],tLt,tPo-tLt,"sine.inOut"); D.move(env,[[1215,1030],[1235,1160],[1290,1330]],P("t-5","He wrote"),4.2,"sine.inOut"); D.land("the-answer-goes-back",P("t-5","He wrote"),"the letter goes back down the road"); D.land("a-letter-sets-off",tLt,"a letter travels to the town");
 D.slip(tPo,tSm-.35,"SHARPSBURG POST OFFICE",{right:110,top:180,size:54}); D.slip(tOn,tSm-.35,"FROM ONE OF THE CONFEDERATES",{sub:"who had burned the house",right:110,top:310,size:46});
 D.place(MF,{t:tMh,id:"place-mumma-again"}); D.place(MF,{hide:tAt-.35});
 D.slip(tSm,tAt-.35,"SAMUEL MUMMA",{sub:"Postmaster",right:110,top:180,size:62}); 
 D.quote(tAt,tTo-.3,{text:'“<span class="mq">As to your burning our house,</span> <span class="mq">we know that in doing so,</span> <em class="mq">you were carrying out orders.</em>”',by:"SAMUEL MUMMA JR., 1906",left:460,top:330,width:1000,size:84,id:"quote-mumma"});
 MARKQ([[tAt,1.6,"mark-burning-our-house"],[P("t-5","we know"),1.4,"mark-we-know"],[P("t-5","you were"),1.5,"mark-carrying-out-orders"]]);
 D.cam(tTo-.3,3.6,{x:1440,y:840,s:.39,tilt:22,rot:-1.4}); D.drift(tTo+3.3,5,{push:.03});
-D.line(P("t-5","what had"),null,"WHAT HAD THE DAY BOUGHT?",{top:800,size:58});
+D.line(P("t-5","what had"),wEnd-.3,"WHAT HAD THE DAY BOUGHT?",{top:800,size:58});
 D.date(wEnd,null);
 D.chapter(wEnd+.5,{kicker:"CHAPTER 7",kickerT:wEnd+.15,title:"FIVE DAYS LATER",size:140,darkFrom:wEnd-.3,darkDur:.8});
 

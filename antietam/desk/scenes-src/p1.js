@@ -29,9 +29,9 @@ D.slip(tGa,tBr-.42,"ALEXANDER GARDNER",S(0,{size:56})); D.slip(tGi,tBr-.42,"JAME
 ARMY("blue",[[1467,857],[1330,915],[1199,966],[1060,1030],[960,1130],[880,1240]],4,-4.5,tBr+3.1,tBr+.4,{id:"the-army-follows-to-the-river"}); const wg=wagon([1385,890],0,{k:.62,until:tPh-.1}); D.move(wg,[[1330,900],[1238,880],[1236,770]],.3,tSe-.2,"sine.inOut"); D.land("the-camera-is-set-up",tSe,"the wagon mark stands on the field"); D.ring([1236,770],P(k,"camera"),{w:120,h:90,until:tPh-.1,id:"ring-camera"});
 D.slip(tBr,tPh-.42,"MATHEW BRADY",S(0,{size:60})); 
 D.cam(tPh-.2,3.0,{x:1298,y:830,s:.95,tilt:11,rot:0},"sine.inOut"); D.drift(tPh+2.8,4,{push:.04});
-D.picture(tCh,tAnd-.42,{img:"loc_2018671471_antietam-maryland-dunker-church-on-battlefie.jpg",cap:"DUNKER CHURCH, SEPTEMBER 1862",credit:G,w:560,h:420,left:70,top:190,rot:-1.4,kenburns:{from:[2.1,-6,5],to:[2.2,-6,5]}});
-D.picture(tBg,tAnd-.42,{img:"loc_2018666238_antietam-md-burnside-s-bridge.jpg",cap:"BURNSIDE BRIDGE, SEPTEMBER 1862",credit:G,w:560,h:420,right:70,top:190,rot:1.2,kenburns:{from:[1.22,0,-2],to:[1.30,0,-3]}});
-D.ring([1305,775],tSu,{w:210,h:170,until:tAnd-.1,id:"ring-sunken-road"}); D.tag([1305,775],"THE SUNKEN ROAD",{t:tSu,dx:-235,dy:120,size:36,rot:-.6,until:tAnd-.42});
+D.picture(tCh,tOn-.42,{img:"loc_2018671471_antietam-maryland-dunker-church-on-battlefie.jpg",cap:"DUNKER CHURCH, SEPTEMBER 1862",credit:G,w:560,h:420,left:70,top:190,rot:-1.4,kenburns:{from:[2.1,-6,5],to:[2.2,-6,5]}});
+D.picture(tBg,tOn-.42,{img:"loc_2018666238_antietam-md-burnside-s-bridge.jpg",cap:"BURNSIDE BRIDGE, SEPTEMBER 1862",credit:G,w:560,h:420,right:70,top:190,rot:1.2,kenburns:{from:[1.22,0,-2],to:[1.30,0,-3]}});
+D.ring([1305,775],tSu,{w:210,h:170,until:tOn-.3,id:"ring-sunken-road"}); D.tag([1305,775],"THE SUNKEN ROAD",{t:tSu,dx:-285,dy:120,size:36,rot:-.6,until:tOn-.42});
 D.cam(tAnd-.2,4.8,{x:1290,y:720,s:.8,tilt:13,rot:-.3},"sine.inOut"); D.lampT.to(tAnd,1.6,.55,"sine.inOut"); D.lampT.to(tOn-.2,1.0,1,"sine.inOut");
 
 D.picture(tOn,D.DUR-.1,{img:"loc_2018671468_antietam-maryland-a-lone-grave.jpg",cap:"A LONE GRAVE, SEPTEMBER 1862",credit:G,w:810,h:620,left:90,top:170,rot:-1,kenburns:{from:[1.2,0,3],to:[1.9,0,-9]}});

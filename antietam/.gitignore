@@ -38,3 +38,4 @@ gofile*.json
 !/audio/pauses.json
 
 !/build/edit_sample.json
+critics/first_film/

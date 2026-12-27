@@ -32,8 +32,7 @@ D.cam(tFr-1.5,2.8,{x:1435,y:905,s:1.02,tilt:13,rot:-.4},"sine.inOut"); D.drift(t
 D.cam(t9-.1,2.6,{x:1345,y:868,s:1.36,tilt:11,rot:-.2},"sine.inOut"); D.drift(t9+2.6,tIf-t9-2.8,{push:.07});
 D.cam(tIf-.2,3.0,{x:1400,y:880,s:1.02,tilt:13,rot:-.4},"sine.inOut"); D.cam(tSo-.6,2.6,{x:1395,y:872,s:1.5,tilt:11,rot:-.2},"sine.inOut"); D.drift(tSo+2.1,t14-tSo-2.4,{push:.05});
 D.cam(t14-.2,2.8,{x:1345,y:848,s:1.95,tilt:9,rot:0},"sine.inOut"); D.drift(t14+2.7,tNi-t14-2.9,{push:.05}); D.cam(tNi-.1,3.0,{x:1312,y:856,s:1.6,tilt:10,rot:0},"sine.inOut"); D.drift(tNi+3,t12-tNi-3.4,{push:.05});
-D.cam(t12-.3,2.4,{x:1300,y:880,s:1.75,tilt:9,rot:0},"sine.inOut"); D.cam(tGa-.3,3.2,{x:1306,y:850,s:2.3,tilt:8,rot:0},"sine.inOut"); D.drift(tGa+3.0,tDive-tGa-3.1,{push:.07});
-D.cam(tDive,D.DUR-tDive,{x:1306,y:846,s:7.5,tilt:2,rot:0},"power2.in");
+D.cam(t12-.3,2.4,{x:1300,y:880,s:1.75,tilt:9,rot:0},"sine.inOut"); D.drift(t12+2.1,Math.max(.2,tGa-t12-3.0),{push:.03}); D.cam(tGa-.95,1.6,{x:1306,y:846,s:3.4,tilt:8,rot:0},"power2.in");   // the push goes on on the valley sheet: d3
 /* ---- a box walks its road by distance: file = keeps its place behind the lead while the army is one column; legs = [t, seconds, path piece reached] afterwards ---- */
 const c01=v=>Math.max(0,Math.min(1,v)), E=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
 const WALK=(side,road,lead,i,gap,legs,t0)=>{ const u=D.unit(side,road[0],{hidden:true}); { let tv=t0; while(tv<D.DUR&&lead.at(tv)<i*gap/D.camAt(tv).s) tv+=F1; u.op.to(tv,.25,1); }   // a box shows only when the box before it has left the road's start
@@ -52,7 +51,7 @@ const reds=[
   WALK("red",RR,redLead,4,122,[[t9+1.4,Math.max(3.4,t3c+1.4-t9-1.2),[[1372,939],[1330,942]]],[tGa+.9,4.2,[[1290,948],[1256,900],[1272,872],[RX,LINE[4]]]]],.05)];                                // Walker: Loudoun Heights
 D.land("lee-crosses",tAc,"the red column is on the river");
 D.thread(RR.slice(0,6),.2,tFr,{colour:"red",until:t9+1.2,ease:"none",w:6});
-bn(reds[0],"red","Lee","lee_head.png",tLee,tIf-.1,{dx:-190,dy:70,k:1.2}); bn(reds[0],"red","Lee","lee_head.png",t14+1.6,tNi-.3,{dx:-190,dy:70,k:1.2,id:"banner-lee-pass"});
+bn(reds[0],"red","Lee","lee_head.png",tLee,tIf-.1,{dx:-190,dy:70,k:1.2}); bn(reds[0],"red","Lee","lee_head.png",t14+1.6,tNi-.3,{dx:-215,dy:175,k:1.2,id:"banner-lee-pass"});
 /* ---- McClellan: Washington, Rockville, Frederick, South Mountain, the east bank ---- */
 const BR=[[1555,1105],[1512,1030],[1470,962],[1432,905],[1418,874],[1395,868],[1370,861],[1343,842],[1331,831]], BL=D.path(BR), blueLead=D.track(0), atF=BL.L*.70;
 blueLead.to(tMc-.2,t9-tMc,atF*.60,"power1.out").to(t9+.2,tIf-t9,atF*.72,"none").to(tIf-.1,t13-tIf+.6,atF*1.0,"none").to(tNo,t14-tNo,atF*1.06,"none");
@@ -67,33 +66,26 @@ D.slip(tIn,tCa-.1,"INDEPENDENCE",S(0,{size:60})); D.slip(tFew,t9-.3,"FEW DID",S(
 /* a-2: the split */
 D.date(t9,"9 SEPTEMBER 1862");
 name("harpers_ferry",tHF,tGa-.1); name("hagerstown",tHa,t14-.1);
-const gar=still(D.unit("blue",[1302,918],{t:tGn,id:"garrison"})); D.ring([1302,918],P(b,"Ferry"),{w:190,h:130,until:tIf-.1}); D.slip(tPi,tAn-.2,"FIVE PIECES",S(0,{size:60,ox:true}));
+const gar=still(D.unit("blue",[1302,918],{t:tGn,id:"garrison"})); D.ring([1302,918],P(b,"Ferry"),{w:190,h:130,until:tIf-.1}); D.slip(tPi,tAn-.2,"IN PIECES",S(0,{size:60,ox:true}));
 /* a-3: the lost orders */
 D.date(t13,"13 SEPTEMBER 1862");
-const sh=document.createElement("div"); sh.style.cssText="position:absolute;left:1240px;top:560px;width:430px;height:300px;opacity:0;box-shadow:12px 18px 34px rgba(0,0,0,.6),inset 0 0 60px rgba(120,88,40,.35);background:repeating-linear-gradient(180deg,rgba(60,42,20,0) 0 25px,rgba(60,42,20,.20) 25px 28px),linear-gradient(90deg,rgba(90,64,28,0) 49.2%,rgba(90,64,28,.42) 50%,rgba(255,250,232,.5) 50.8%,rgba(255,250,232,0) 54%),linear-gradient(135deg,#ece0c2,#dccba3)"; document.querySelector("#scr").appendChild(sh);
+const sh=document.createElement("div"); sh.style.cssText="position:absolute;left:1340px;top:560px;width:430px;height:300px;opacity:0;box-shadow:12px 18px 34px rgba(0,0,0,.6),inset 0 0 60px rgba(120,88,40,.35);background:repeating-linear-gradient(180deg,rgba(60,42,20,0) 0 25px,rgba(60,42,20,.20) 25px 28px),linear-gradient(90deg,rgba(90,64,28,0) 49.2%,rgba(90,64,28,.42) 50%,rgba(255,250,232,.5) 50.8%,rgba(255,250,232,0) 54%),linear-gradient(135deg,#ece0c2,#dccba3)"; document.querySelector("#scr").appendChild(sh);
 { const sy=D.track(620).to(tPa-.4,.4,0,"power3.out").to(t14-.5,.5,-80,"power2.in"), so=D.track(0).set(tPa-.4,1).to(t14-.4,.4,0), sr=D.track(9).to(tPa-.4,.4,-3,"power2.out"); D.always(t=>{ sh.style.opacity=so.at(t); sh.style.transform=`translateY(${sy.at(t).toFixed(1)}px) rotate(${sr.at(t).toFixed(2)}deg)`; }); }
-D.land("the-lost-orders",tPa,"a folded sheet of paper lands beside Frederick"); D.slip(tCo,t14-.4,"LEE’S ORDERS",{left:1290,top:885,size:52,rot:-3,ox:true});
+D.land("the-lost-orders",tPa,"a folded sheet of paper lands beside Frederick"); D.slip(tCo,t14-.4,"LEE’S ORDERS",{left:1390,top:885,size:52,rot:-3,ox:true});
 /* "where the pieces of his army were going": each road is drawn once more, one after the other */
 [[[1420,925],[1385,868],[1343,842],[1331,829],[1318,797],[1306,768]],[[1343,842],[1328,832],[1285,812],[1245,812],[1217,850],[1262,908]],[[1385,868],[1345,884],[1328,896]],[[1420,925],[1372,939],[1330,942]]].forEach((r,i)=>D.thread(r,tSa+.9*i,Math.max(2.5,tNo-tSa-1.8),{colour:"red",until:t14-.2+.1*i,ease:"none",w:7})); D.land("the-pieces-roads",tSa,"the roads of the split army are drawn");
 ARMY("blue",[[1432,905],[1418,874],[1398,868],[1384,865]],2,tNo,t14-tNo+.3,t14+.5,{noroad:1,id:"the-union-army-sets-off"});
 /* a-4: South Mountain */
 D.date(t14,"14 SEPTEMBER 1862");
-D.ring([1343,843],tSM,{w:330,h:330,until:tNi-.1,id:"ring-south-mountain"}); D.slip(tSM,tNi-.1,"SOUTH MOUNTAIN",{left:110,bottom:130,size:54});
-D.num(t5,tNi-.2,{n:"ABOUT 5,000",caption:"LOST, BOTH SIDES",size:110,right:90,top:120,id:"5000-south-mountain"});
+D.ring([1343,843],tSM,{w:330,h:330,until:tNi-.1,id:"ring-south-mountain"}); D.tag([1343,843],"SOUTH MOUNTAIN",{t:tSM,dx:-630,dy:165,size:46,rot:-.6,until:tNi-.1});
+D.num(t5,tNi-.2,{n:"ABOUT 5,000",caption:"LOST, BOTH SIDES",size:110,right:70,top:800,id:"5000-south-mountain"});
 D.night(tDk-.4,true); D.slip(tGi,tTh-.1,"BACK ACROSS THE RIVER",S(0,{size:48})); D.slip(tJa,t12-.4,"WORD FROM JACKSON",S(0,{size:50,ox:true}));
 D.ring([1302,918],tH2,{w:190,h:130,until:tGa-.2,id:"ring-ferry-2"});
 bn(reds[2],"red","Jackson","jackson_head.png",tJa,tGa+.2,{k:1.1,dx:-150});
 /* h-1: Harpers Ferry falls; both armies come to the creek */
 D.night(t12-1.0,false);
-D.num(t12,tGa-.3,{n:"12,000+",caption:"UNION SOLDIERS",size:140,right:90,top:110,id:"12000-surrender"});
-D.slip(tSu,tGa-.3,"SURRENDER",{right:110,top:410,size:60,ox:true}); D.hide(gar,tSu+.25,.5); [[[1278,880],[1290,903]],[[1338,884],[1316,904]],[[1336,948],[1314,934]]].forEach((r,i)=>{ const u=still(D.unit("red",r[0],{t:tH2-1.2+.1*i,k:.8})); D.move(u,[r[1]],tH2-.8+.1*i,Math.max(3,t12-tH2+.6)); D.hide(u,tGa-.2,.4); }); D.land("the-ring-closes",tH2,"the red boxes close on Harpers Ferry");
-D.date(t15,"15 SEPTEMBER 1862");
-D.land("boxes-on-the-ridge",tRi,"the red boxes come together on the ridge");
-bn([RX-6,830],"red","Lee","lee_head.png",tGa+.4,null,{dx:-200,dy:120,k:1.2,id:"banner-lee-ridge"}); bn([BX+6,830],"blue","McClellan","mcclellan_head.png",P(k,"McClellan's"),null,{dx:200,dy:120,k:1.2,id:"banner-mcclellan-creek"});
-D.thread([[1309,807],[1312,820],[1310,832],[1306,843],[1304,851]],tCr-.05,.7,{colour:"#8fd0ea",w:6}); D.thread([[1278,838],[1281,846],[1278,854],[1277,863],[1287,866],[1295,874],[1297,884],[1299,900]],tPo-.05,.7,{colour:"#8fd0ea",w:8});
-D.slip(tCr,t16-.2,"ANTIETAM CREEK",{right:110,bottom:130,size:50}); D.slip(tPo,t16-.2,"THE POTOMAC",{left:110,bottom:130,size:50});
-D.date(t16,"16 SEPTEMBER 1862"); D.night(tSk,true); D.land("hooker-crosses",tX,"two blue boxes are over the creek");
-D.ring([1306,848],tEn,{w:420,h:470,until:null,id:"ring-antietam"});
-D.date(tDive+.1,"17 SEPTEMBER 1862"); D.night(tDive+.2,false);
+D.num(t12,tGa-.3,{n:"12,000+",caption:"UNION SOLDIERS",size:140,right:90,top:600,id:"12000-surrender"});
+D.slip(tSu,tGa-.3,"SURRENDER",{right:110,top:890,size:60,ox:true}); D.hide(gar,tSu+.25,.5); [[[1278,880],[1290,903]],[[1338,884],[1316,904]],[[1336,948],[1314,934]]].forEach((r,i)=>{ const u=still(D.unit("red",r[0],{t:tH2-1.2+.1*i,k:.8})); D.move(u,[r[1]],tH2-.8+.1*i,Math.max(3,t12-tH2+.6)); D.hide(u,tGa-.2,.4); }); D.land("the-ring-closes",tH2,"the red boxes close on Harpers Ferry");
+D.date(t12-.1,"SEPTEMBER 1862"); D.date(t15,"15 SEPTEMBER 1862");
 /* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in */
 window.addEventListener("load",()=>D._frame(D.tl.time())); document.fonts.ready.then(()=>D._frame(D.tl.time()));

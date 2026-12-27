@@ -35,12 +35,16 @@ const ZOOM=(img,iw,ih,keys,o)=>{ const e=document.createElement("div"); e.classN
 const X="c-4", CF=[1235,598];
 /* the camera travels on: from where it is at t by dx, dy map px, k times closer */
 const GOON=(t,d,dx,dy,k)=>{ const c=D.camAt(t); D.cam(t,d,{x:c.x/2+dx,y:c.y/2+dy,s:c.s*(k||1),tilt:c.tilt,rot:c.rot},"sine.inOut"); };
+const F1=1/30;
+const mark=(p,t,o)=>{ o=o||{}; const u=D.unit("blue",p,{hidden:true,k:o.k||.34,type:"plain",noglow:true}); u.b.style.background=o.colour||"#f3e9d2"; u.b.style.borderColor=o.edge||"#2a1c0d"; u.op.to(t-4*F1,4*F1,1); if(o.until!=null) D.hide(u,o.until); return u; };
+const wagon=(p,t,o)=>{ const u=mark(p,t,Object.assign({k:.5},o||{})), b=u.b; b.style.borderRadius="16px 16px 2px 2px"; for(const x of [3,29]){ const w=document.createElement("div"); w.style.cssText=`position:absolute;left:${x}px;bottom:-11px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:#2a1c0d;border:3px solid ${(o&&o.edge)||"#f3e9d2"}`; b.appendChild(w); } return u; };
 D.init({start:{x:1290,y:800,s:.7,tilt:16,rot:-.8}});
 off("sharpsburg","keedysville","boonsboro","shepherdstown","smoketown","botelers_ford","pry_house","roulette_farm","mumma_farm","poffenberger_farm","miller_farm","piper_farm","dunker_church","burnside_bridge");
 const tO=P(X,"October"), tV=P(X,"visitor"), tC=P(X,"Cornfield"), tBu=P(X,"burrow"), tBo=P(X,"bone"), tBt=P(X,"button"), tNY=P(X,"New York State"), tVo=P(X,"a New York"), tYo=P(X,"a young"), tBf=P(X,"buried where"), tAn=P(X,"anniversary"), tNb=P(X,"New York buried"), tSa=P(X,"Saratoga"), tNo=P(X,"Nobody"), tWh=P(X,"Which"), tSh=P(X,"a sheet"), wEnd=P(X,"paper")+.7;
 
 D.date(tO,"OCTOBER 2008");
 D.to(CF,tO-.4,2.8,1.4,{dx:-300,dy:60,tilt:10,rot:0}); D.drift(tO+2.6,16,{push:.07}); GOON(tNY-.4,2.8,30,-20,1.1);
+{ const v=mark([1330,650],tV,{k:.5,until:tNY-.3}); D.move(v,[[1290,632],[1262,606]],tV+.1,tBu-tV,"sine.inOut"); }   // the visitor walks into the Cornfield and stops by the burrow
 D.slip(tV,tBu-.35,"A VISITOR, WALKING",{right:110,top:170,size:54});
 D.ring(CF,tC,{w:230,h:140,until:tNb+.6,id:"ring-cornfield"}); D.tag(CF,"THE CORNFIELD",{t:tC,dx:-190,dy:-150,size:46,rot:0,until:tAn-.3});
 

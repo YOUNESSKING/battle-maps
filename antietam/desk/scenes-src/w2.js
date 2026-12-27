@@ -27,8 +27,9 @@ D.date(0,"SEPTEMBER 1862");
 /* ---- w-4 ---- */
 const tEa=P(a,"went east"), tSM=P(a,"South Mountain"), tFr=P(a,"Frederick"), tRr=P(a,"railroad"), tBa=P(a,"Baltimore"), tWa=P(a,"Washington"), tF2=P(a,"Frederick",2), t8=P(a,"eight"), t4m=P(a,"four months"), t8k=P(a,"more than"), t5=P(b,"And the");
 D.ring(SB,P(a,"wounded"),{w:150,h:120,until:tRr});
-const amb=[0,1,2].map(i=>{ const t0=tEa+.7*i, m=wagon(SB,t0,{k:.42,until:t0+2.5}); D.move(m,[[1345,850],[1380,866],FR],t0,2.6,"none"); return m; });
-ARMY("red",[[1272,868],[1240,858],[1211,862],[1190,895],[1178,916],[1150,955],[1135,980]],4,.2,tBa+.6,tWa+1.2,{gap:112,id:"lee-goes-to-winchester",what:"the red column goes on into Virginia"}); const th1=D.thread([SB,[1345,850],[1380,866],FR],tEa,tFr-tEa,{colour:"blue",until:t5-.42});
+const amb=[0,1,2,3,4,5].map(i=>{ const t0=tEa+.62*i, m=wagon(SB,t0,{k:.5,until:t0+3.1}); D.move(m,[[1345,850],[1380,866],FR],t0,3.2,"none"); return m; });
+[0,1,2].forEach(i=>{ const t0=tRr+.3+.5*i, m=wagon(FR,t0,{k:.5,until:t0+3.0}); D.move(m,[[1480,905],[1590,935],BA],t0,3.1,"none"); });   // and on by the railroad
+const th1=D.thread([SB,[1345,850],[1380,866],FR],tEa,tFr-tEa,{colour:"blue",until:t5-.42});
 D.tag([1348,846],"SOUTH MOUNTAIN",{t:tSM,dx:-40,dy:-190,size:46,rot:-.8,until:tRr-.42});
 name("frederick",tFr,tRr+.2); D.cam(tRr-.9,2.4,{x:1580,y:960,s:.86,tilt:13,rot:-.4},"sine.inOut");
 const th2=D.thread([FR,[1480,905],[1590,935],BA],tRr,tBa-tRr,{colour:"blue",until:t5-.42}), th3=D.thread([BA,[1650,975],WA],tBa,tWa-tBa,{colour:"blue",until:t5-.42});

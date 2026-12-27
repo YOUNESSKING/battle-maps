@@ -21,7 +21,7 @@ VOL(I_, ["r6", "r7"], tRi + 0.9, 8); VOL(R_, [...F_, "i1"], tRi + 1.9, 7); VOL([
 // it breaks, from the east end to the west
 ["r7", "r6", "r5"].forEach((id, i) => LEAVE(id, tBr + 0.5 + 0.25 * i, -30, 80, 1.2)); [["r1", 1190, 1085], ["r2", 1262, 1092], ["r4", 1360, 1090]].forEach(([id, x, y], i) => GO(id, tBr + 0.9 + 0.15 * i, tBr + 2.8 + 0.15 * i, [x, y], "power1.in")); BY(X_, 0, 10, tBr, tBr + 2.5);
 GO("f3", tBr + 0.8, t5 + 0.6, [1262, 940]); GO("g2", tBr + 0.8, t5 + 0.6, [1330, 930]); GO("f5", tBr + 0.8, t5 + 0.7, [1398, 926]); GO("g4", tBr + 0.8, t5 + 0.7, [1462, 948]); GO("i1", tBr + 0.8, t5 + 0.7, [1526, 980]); GO("i2", tBr + 0.8, t5 + 0.7, [1580, 1012]); GO("g5", tBr + 0.8, t5 + 0.7, [1468, 880]);
-PAPERS("left:96px;top:100px", tSR - 0.8, [["MORE THAN 5,000", t5, 60], ["FROM BOTH SIDES", tBo, 44], ["FALLEN", tFa, 50, OX]]);
+PAPERS("left:96px;top:176px", tSR - 0.8, [["MORE THAN 5,000", t5, 60], ["FROM BOTH SIDES", tBo, 44], ["FALLEN", tFa, 50, OX]]);
 VOL(["f3", "g2", "f5", "g4", "i1"], ["r1", "r2", "r4", ...X_], t5 + 0.95, 7); VOL(["r1", "r2", "r4", ...X_], ["f3", "g2", "f5"], t5 + 1.7, 7); [["f5", 0, -46], ["r4", 0, 46], ["x3", 0, 46], ["g4", 0, -46]].forEach(([id, x, y], i) => LEAVE(id, tBo + 0.4 * i, x, y, 1.1)); VOL(["f3", "g2", "i1", "i2"], ["r1", "r2", "x1", "x2"], tFa + 0.6, 6);
 VOL(["r1", "r2", "x1", "x2"], ["f3", "g2"], tFa + 2.1, 5); BY(["f3", "g2", "i1", "i2", "g5", "i3", "i4"], 0, 28, tFa + 0.9, tFa + 2.6); BY(["r1", "r2", "x1", "x2"], 0, 30, tFa + 0.5, tFa + 2.4); BY(["f3", "g2", "i1", "i2"], 6, 14, tSR, tSR + 2.4); BY(["r1", "r2", "x1", "x2"], 6, 22, tSR, tSR + 2.6);
 // the name

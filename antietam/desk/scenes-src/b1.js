@@ -97,6 +97,8 @@ D.torch([1655,445],tWb+.9,tOr-.1,{fade:.5,scale:.18});
 D.cam(tOr-.3,3.0,{x:1330,y:750,s:.92,tilt:11,rot:-.3},"sine.inOut"); D.drift(tOr+2.7,8,{push:.05});
 [[1180,840],[1192,615]].forEach((o,j)=>{ for(let i=0;i<7;i++) mark([o[0]+i*24,o[1]+i*6],tLt+.05*i+.2*j,{k:.32,colour:"#d4472f",edge:"#f6eeda",until:tYr-.3}); }); D.land("the-trenches-again",tLt,"the two long rows of small red marks");
 D.slip(tNn,tFm-.42,"WITHOUT A NAME",S(0,{size:58}));
+/* a family at home: word of him goes out along the roads, north and south */
+[[[1300,870],[1250,960],[1230,1060],[1260,1180]],[[1310,860],[1330,700],[1340,560],[1350,420]],[[1330,860],[1480,800],[1600,770],[1760,560]]].forEach((r,i)=>{ const m=mark(r[0],tFm+.35*i,{k:.5,until:tYr-.3}); D.move(m,r.slice(1),tFm+.1+.35*i,tYr-tFm-.9,"sine.inOut"); }); D.land("word-goes-home",tFm,"pale marks leave the town on three roads");
 
 /* the reading: Battles and Leaders 2, page 603, the last line of its left column and the first of its right one, as two strips of whole lines */
 D.date(tYr,"YEARS LATER"); D.cam(tYr-.3,3.4,{x:1400,y:640,s:.7,tilt:15,rot:-.6},"sine.inOut"); D.drift(tYr+3.1,14.5,{push:.07});
