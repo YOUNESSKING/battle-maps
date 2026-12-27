@@ -107,6 +107,8 @@ D.date(tYr,"YEARS LATER"); D.cam(tYr-.3,3.4,{x:1400,y:640,s:.7,tilt:15,rot:-.6},
 const BL={img:"doc_bl2_p603.jpg",xh:17,pitch:35.5,pageW:2161,pageH:3229,scrollTo:[],cap:"The editors · Battles and Leaders of the Civil War, vol. 2, p. 603",rot:-.4,left:50};
 strip(tEd,tAn-.42,Object.assign({},BL,{w:1790,h:104,crop:[90,731],top:556,textR:985,nocap:1,marks:[{rect:[264,740,648,38],t:tN2,dur:2.0,id:"mark-not-the-slightest"}]}));
 strip(P(e,"that many"),tAn-.42,Object.assign({},BL,{w:1790,h:156,crop:[1008,196],top:704,textR:1910,marks:[{rect:[1016,202,836,38],t:tMy,dur:2.2,id:"mark-many-were-killed"}]}));
+/* "while the burial details were still at work": the small squads again */
+[[[1250,820],[1215,770],[1190,710],[1175,640]],[[1440,560],[1500,600],[1510,690],[1480,790]],[[1290,470],[1340,520],[1390,600],[1400,690]]].forEach((r,i)=>ARMY("blue",r,2,tAn+.1+.35*i,D.DUR-tAn-3.2-.35*i,D.DUR-2.6,{noroad:1,k:.5,id:i?null:"burial-details-still-at-work"}));
 /* the camera wagon */
 D.date(tAn,"19 SEPTEMBER 1862");
 const wg=wagon([1980,420],tAn,{k:.72,until:D.DUR-3.0}); D.move(wg,[[1765,534],[1700,618],[1600,770],[1467,857],[1385,890]],tAn,P(e,"arrived")-tAn+.6,"sine.inOut"); D.land("the-camera-wagon",tWa,"a wagon comes down the Boonsboro pike");

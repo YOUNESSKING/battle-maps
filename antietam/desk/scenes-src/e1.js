@@ -47,7 +47,7 @@ D.slip(P("e-2","not the crushing"),P("e-2","But the")-.35,"NOT A CRUSHING VICTOR
 const red=[0,1,2].map(()=>D.unit("red",S,{hidden:true})); red.forEach((u,i)=>{ u.op.to(e2+2.6+.1*i,.3,1); });
 /* three red boxes, one behind the other, go back over the Potomac */
 const RP=D.path([[1300,850],[1272,868],[1211,862],[1178,916],[1150,955],[1128,1010]]), LEAD=D.track(.2).to(P("e-2","Lee's")-1.2,tD-P("e-2","Lee's")+.4,1,"sine.inOut"); red.forEach((u,i)=>{ u.pos=t=>RP.at(Math.max(0,LEAD.at(t)*RP.L-i*150/D.camAt(t).s)); });
-D.land("lee-goes-back",P("e-2","Lee's"),"the red boxes move off, over the Potomac"); D.hide(red,tD-.6,.5);
+D.thread([[1300,850],[1272,868],[1211,862],[1178,916],[1150,955],[1128,1010]],P("e-2","Lee's")-1.2,tD-P("e-2","Lee's")+.4,{colour:"red",until:tD-.6,ease:"sine.inOut",w:5}); D.land("lee-goes-back",P("e-2","Lee's"),"the red boxes move off, over the Potomac"); D.hide(red,tD-.6,.5);
 D.slip(tTu,tD-.4,"THE INVASION IS TURNED BACK",{right:110,top:180,size:52}); 
 D.date(tD,"22 SEPTEMBER 1862"); D.cam(tD-.5,2.2,{x:1790,y:1030,s:.95,tilt:12,rot:-.3}); D.drift(tD+1.8,17,{push:.04});
 
