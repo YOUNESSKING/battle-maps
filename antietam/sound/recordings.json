@@ -305,7 +305,7 @@
    "id": null,
    "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
    "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
-   "sha256": "57a9dff414e16b267aae932d5f5fe197cfbe14cb8228c29aaef494ab3f0c3833"
+   "sha256": "c2858782c53e6a94cb7f31a76f5625184d438283e4d842207af7dae8bbf74dd8"
   },
   {
    "file": "sound/free/boom.wav",
@@ -396,6 +396,24 @@
    "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
    "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
    "sha256": "805c34e8423eceed3c8998b0c746496e7316d26004d42a5afe6efbd0d37a8ee6"
+  },
+  {
+   "file": "sound/free/boom deep.wav",
+   "name": "boom deep",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "8df96dedf6c02851ab4a457f37af2feca314c5508ff2b5b048596783ba204a5b"
+  },
+  {
+   "file": "sound/free/land deep.wav",
+   "name": "land deep",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "5b5bf46d88f5bf821b3f1b27ba99572fdd9a4cec80def1cedfb942952b3fb763"
   }
  ]
 }
