@@ -44,6 +44,12 @@ def g_first():
     need(f"{F}/build/edit.json", "no build/edit.json"); c, s = run("first", PY, "tools/check_first_film.py", NAME, cwd=R)
     if c or not last(s).startswith("FIRST FILM OK"): raise Bad(last(s))
     return "; ".join([last(s)] + [x for x in s.splitlines() if x.startswith("agreed by the owner")])
+def g_words():
+    """every spoken phrase starts in the word times where the voice starts it (tools/check_word_times.py)"""
+    c, s = run("words", PY, "tools/check_word_times.py", NAME, cwd=R)
+    if "NOT CHECKED" in s and CF.get("before_first_film_rule"): return last(s)
+    if c: raise Bad(last(s))
+    return last(s)
 def g_sample():
     """the owner said yes to the moving sample before the long renders"""
     if CF.get("before_first_film_rule"): return "not asked of this film: " + CF["before_first_film_rule"]
@@ -174,7 +180,7 @@ def g_pack():
         q = [Image.open(t).convert("RGB").resize((1280, 720)).crop((1027, 584, 1280, 720)) for t in th]; s = Image.new("RGB", (263 * len(q), 136)); [s.paste(x, (263 * i, 0)) for i, x in enumerate(q)]; s.save(f"{LOG}/badge_corner.png")
     if bad: raise Bad("; ".join(bad)[:500])
     return f"{len(ti)} titles of {', '.join(str(len(t)) for t in ti)} characters; description {len(D)} characters, {len(ch)} chapters, no link; {len(th)} thumbnails 1280x720. By eye: the badge corner (x > 1127, y > 634), {rel(LOG)}/badge_corner.png"
-G = [("public", "public repository", g_public), ("maps", "map lock (2k)", g_maps), ("home", "home map (2j)", g_home), ("first", "same as the first film", g_first), ("sample", "moving sample, owner's yes", g_sample), ("critics", "critics against the first film", g_critics), ("sound", "sound lock", g_sound), ("rec", "sound recordings", g_rec), ("edit", "edit and renders", g_edit), ("look", "look lock (2g)", g_look), ("land", "land on the word", g_land), ("plan", "V9 lock, plan (2i)", g_plan), ("film", "film: frames, sound, QA, battle", g_film), ("v9", "V9 lock, film (2i)", g_v9), ("pack", "packaging", g_pack)]
+G = [("public", "public repository", g_public), ("maps", "map lock (2k)", g_maps), ("home", "home map (2j)", g_home), ("first", "same as the first film", g_first), ("words", "word times follow the voice", g_words), ("sample", "moving sample, owner's yes", g_sample), ("critics", "critics against the first film", g_critics), ("sound", "sound lock", g_sound), ("rec", "sound recordings", g_rec), ("edit", "edit and renders", g_edit), ("look", "look lock (2g)", g_look), ("land", "land on the word", g_land), ("plan", "V9 lock, plan (2i)", g_plan), ("film", "film: frames, sound, QA, battle", g_film), ("v9", "V9 lock, film (2i)", g_v9), ("pack", "packaging", g_pack)]
 if [x for x in ONLY if x not in [g[0] for g in G]]: sys.exit("gates: " + ", ".join(g[0] for g in G))
 print(f"PIPELINE CHECK  {NAME}   film: {rel(film) if film else 'none'}", flush=True)
 for k, n, f in G:

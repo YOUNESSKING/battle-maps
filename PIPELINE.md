@@ -64,7 +64,7 @@ python3 tts/narrate_doc.py plan FILM                                       # scr
 - After ANY change of the voice: rebuild and re-render the scenes of the changed paragraphs.
 - **Fallback (the voice of films #6 to #30, only if the owner asks):** Kokoro then voice A, `(cd tts && python3 ../FILM/tools/narrate.py)`, `cp audio/voice.wav audio/voice_kokoro.wav`, `/home/user/cb-venv/bin/python tts/convert_voice.py audio/voice_kokoro.wav tts/voices/test_A_chatterbox.mp3 audio/voice_A.wav`; its word fixes: `tools/voice_patch_km.py`, `tools/voice_splice_km.py` (worked example in `kingsmountain/tools/`). The Kings Mountain film was made this way.
 Time: about 5 s of work per second of voice on the 4-core machine (2 min 36 s of voice in about 13 min; a 22 minute film about 2 hours). Proven on the 2:42 reference passage only, not yet on a whole film.
-Gate: `DOC VOICE OK`; `python3 tools/doc_kit/word_times.py report FILM/audio/word_times.json` (how many words were heard, guessed, placed between); then **a person listens**. No agent can hear. Name the doubtful words with their times (the report lists them).
+Gate: `DOC VOICE OK`; `python3 tools/check_word_times.py FILM` = `WORD TIMES OK` (run it before any scene is built: a paragraph the listener skipped looks fine in the report, but everything in it lands late); `python3 tools/doc_kit/word_times.py report FILM/audio/word_times.json` (how many words were heard, guessed, placed between); then **a person listens**. No agent can hear. Name the doubtful words with their times (the report lists them).
 
 ## 4. Maps and sheets
 **Not described here on purpose: `tools/film_maps/README.md` (STYLE_LOCK 2k) is the recipe.** Nobody paints a map.
