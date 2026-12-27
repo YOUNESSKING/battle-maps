@@ -79,7 +79,7 @@ VOL(RU, BU, 6.75); VOL(BU, RU, 7.5);
 NAME("THE CORNFIELD", [1424, 838], 9.32, 12.9, { size: 52 });
 VOL(BU, RU, 9.95); BANR("jackson", "Jackson", "british", "r1", 11.14, [-160, 60]); VOL(RU, BU, 11.75);
 // some four hours: back and forth through the corn, three times
-PAPERS("left:50%;margin-left:-190px;bottom:120px", 18.4, [["ABOUT 4 HOURS", 13.42, 54]]);
+PAPERS("right:110px;bottom:84px", 18.4, [["ABOUT 4 HOURS", 13.42, 54]]);
 // 1: the Union middle breaks through, the Confederate line opens and bends back
 SET(BU, [796, 826, [1376, 872], [1424, 896], [1474, 870], 822, 788], 12.6, 13.95); SET(RU, [912, [1272, 938], [1312, 972], [1420, 1012], [1534, 968], [1582, 934], 906], 12.65, 13.95); VOL(BU, RU, 14.35);
 // 2: Hood's men strike the wedge from both sides, it is thrown back
