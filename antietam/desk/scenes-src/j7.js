@@ -24,7 +24,7 @@ const U=(s,p)=>still(D.unit(s,p)), rd=[[1262,640],[1285,725],[1300,812],[1270,90
 const bu=[[1420,1010],[1430,1090],[1425,1165]].map(p=>U("blue",p)); [[1330,985],[1338,1062],[1345,1140]].forEach((p,i)=>D.move(bu[i],[p],.8+.2*i,Math.max(3,tAr-1),"sine.inOut")); const gv=U("red",[1300,1010]); D.move(gv,[[1262,985]],1.0,Math.max(2.6,tAr-1.4),"sine.inOut");
 /* the column: one road, one box length between the boxes */
 const RD=[[735,1690],[775,1590],[822,1500],[848,1400],[857,1330],[885,1240],[930,1150],[1000,1080],[1090,1030],[1165,1015],[1210,1065],[1226,1130],[1245,1170]], R=D.path(RD), t0=.35, t1=tFe+.1, lead=D.track(.06).to(t0,t1-t0,1,"sine.inOut"), gap=112;
-[0,1,2,3].forEach(i=>{ const u=D.unit("red",RD[0],{hidden:true}); u.dt=null; const q=t=>lead.at(t)*R.L-i*gap/D.camAt(t).s; u.pos=t=>R.at(Math.max(0,q(t))); let tv=0; while(tv<D.DUR-1&&q(tv)<4) tv+=F1; u.op.to(i?tv:0,.25,1); if(!i) bn(u,"red","A. P. Hill","ap_hill_head.png",tHi,null,{k:1.2,dx:-240,dy:20}); });
+[0,1,2,3].forEach(i=>{ const u=D.unit("red",RD[0],{hidden:true}); u.dt=null; const q=t=>lead.at(t)*R.L-i*gap/D.camAt(t).s; u.pos=t=>R.at(Math.max(0,q(t))); let tv=0; while(tv<D.DUR-1&&q(tv)<4) tv+=F1; u.op.to(i?tv:0,.25,1); if(!i) bn(u,"red","A. P. Hill","ap_hill_head.png",tHi,null,{k:1.2,dx:-370,dy:75}); });
 D.thread(RD,t0,t1-t0,{colour:"red",until:null,ease:"sine.inOut",w:6}); D.land("hill-arrives",tAr,"the red column is over the river");
 D.num(t17,tDive-.1,{n:"17",caption:"MILES",size:170,right:120,top:150,id:"17-miles"}); D.slip(tHF,tDive-.1,"FROM HARPERS FERRY",{right:110,bottom:130,size:46});
 /* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in */
