@@ -7,7 +7,7 @@ What the film needs and this repository does not hold, and how each item is made
 | Item | Backup | Made again with |
 |---|---|---|
 | Five battle maps + `home`, `valley` (`assets/<map>*`, `kit/data`, `build/relief_src`) | no | `../tools/film_maps/README.md`: `make_maps.py`, then `../tools/check_map_lock.py antietam` = `MAP LOCK OK`. River files are in git; the bake is byte for byte |
-| Dives (`build/dive_clean.mp4`, `build/dive/{lane,bridge,hill}`, frames 176 to 222) | no | in `dive/`: `python3 tools/make_assets.py films/antietam_<name>.json`, then `VW=1920 VH=1080 N0=176 N1=223 node tools/frames18.mjs . ../build/dive/<name>`; the first dive: `films/antietam_clean.json`, `N0=0 N1=291`, then `python3 tools/dive_open_km.py --clean` |
+| Dives (`build/dive_clean.mp4`, `build/dive/{lane,bridge,hill}`, frames 176 to 222) | no | in `dive/`: `python3 tools/make_assets.py films/antietam_<name>.json`, then `PR=1.5 VW=1280 VH=720 N0=176 N1=223 node tools/frames18.mjs . ../build/dive/<name>`; the first dive: `films/antietam_clean.json`, `N0=0 N1=291`, then `python3 tools/dive_open_km.py --clean` |
 | Voice (`audio/voice_A.wav`, `voice_doc.parts/`) | `voice_doc_parts.tar`, `narration_v1.3.mp3` | keep the backup: `../tts/narrate_doc.py` gives the same rules, not the same reading. `audio/word_times.json` is in git; paragraph b-2 was heard again phrase by phrase, so never run `word_times.py make` over it. Check: `python3 ../tools/check_word_times.py antietam` |
 | Battle renders (`renders_v5/s1 s2a s2 s3 s4 s5a s5.mp4`) | `battle/` | `bash ../tools/doc_kit/render_queue.sh renders_v5 scenes_v5/<scene> ...` with hyperframes 0.10.4 first in PATH |
 | Desk renders (`desk/renders_p`, 20 scenes) | `desk/` | `WORKERS=3 PLATES=1 bash tools/desk_rq_km.sh <scene> ...` |
@@ -16,6 +16,7 @@ What the film needs and this repository does not hold, and how each item is made
 | Page readings over the battles (`build/ovl`) | no | `python3 tools/overlay_km.py ovl_h2`, `ovl_h8` |
 | Rise, pull-back, desk shot, title | no | `../tools/first_light/kingsmountain/tools/render_move.py rise` / `pullback`; `../tools/first_light/opening_v9/opening_kit.py render build/v9_spec.json atlas` / `orbit`; then `tools/v9_rise_km.py`, `opening_kit.py uv/finish/assemble`. Never `opening_kit.py work`: it bakes the print again |
 | Music and effects (`sound/free`) | licence list only | `python3 tools/free_sounds_km.py` downloads everything again from its free source and cuts it; sources and licences in `sound/FREE_SOURCES.md`. Music CC BY 4.0 (Kevin MacLeod; the credit in the description is required), effects CC0. No Epidemic Sound is left. The opening's own effects: `../tools/first_light/opening_v9/opening_v9.py sfx build/v9_spec.json`, then `DUCK_DB=10.2 python3 tools/v9_stemduck_km.py` |
+| Finished opening and kit shots, battle renders, voice parts, the three dives | no (kit renders never go into the public repository) | copies in the project folder `rework/work/` (`kit_shots/opening.mp4`, `shot1_orbit.mp4`, `shot2_atlas_2j.mp4`, `battle/`, `voice_doc_parts.tar`, `dives.tar`) |
 | The dive wind (`build/air_curves.json`) | in git | `python3 tools/air_curves_km.py VIDEO`, always after the picture and before the mix (`tools/finalize_km2.sh` does it) |
 | The edit | in git | `python3 tools/make_edit.py` from the word times |
 
