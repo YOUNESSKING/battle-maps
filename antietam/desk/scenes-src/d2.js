@@ -51,7 +51,7 @@ const reds=[
   WALK("red",RR,redLead,4,122,[[t9+1.4,Math.max(3.4,t3c+1.4-t9-1.2),[[1372,939],[1330,942]]],[tGa+.9,4.2,[[1290,948],[1256,900],[1272,872],[RX,LINE[4]]]]],.05)];                                // Walker: Loudoun Heights
 D.land("lee-crosses",tAc,"the red column is on the river");
 D.thread(RR.slice(0,6),.2,tFr,{colour:"red",until:t9+1.2,ease:"none",w:6});
-bn(reds[0],"red","Lee","lee_head.png",tLee,t9+.2,{dx:-190,dy:70,k:1.2}); bn(reds[0],"red","Lee","lee_head.png",tRe-1.6,tIf-.1,{dx:-122,dy:74,k:1.2,id:"banner-lee-split"}); bn(reds[0],"red","Lee","lee_head.png",t14+1.6,tNi-.3,{dx:-215,dy:222,k:1.2,id:"banner-lee-pass"});
+bn(reds[0],"red","Lee","lee_head.png",tLee,t9+.2,{dx:-190,dy:70,k:1.2}); bn(reds[0],"red","Lee","lee_head.png",tRe+.5,tIf-.1,{dx:-122,dy:74,k:1.2,id:"banner-lee-split"}); bn(reds[0],"red","Lee","lee_head.png",t14+1.6,tNi-.3,{dx:-215,dy:222,k:1.2,id:"banner-lee-pass"});
 /* ---- McClellan: Washington, Rockville, Frederick, South Mountain, the east bank ---- */
 const BR=[[1555,1105],[1512,1030],[1470,962],[1432,905],[1418,874],[1395,868],[1370,861],[1343,842],[1331,831]], BL=D.path(BR), blueLead=D.track(0), atF=BL.L*.70;
 blueLead.to(tMc-.2,t9-tMc,atF*.60,"power1.out").to(t9+.2,tIf-t9,atF*.72,"none").to(tIf-.1,t13-tIf+.6,atF*1.0,"none").to(tNo,t14-tNo,atF*1.06,"none");

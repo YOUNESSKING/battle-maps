@@ -68,14 +68,14 @@ const KEYS = [[0, 1330, 850, 1.5], [t0 - 0.9, 1330, 850, 2.1, "sine.inOut"], [t0
 BW.dateNow(DAY);
 const B_ = ["n1", "n2", "n3", "n4", "n5", "n6"].map((k, i) => PUT(k, "allies", [1392 + (i % 2 ? 6 : -6), 690 + 52 * i])), C_ = ["k1", "k2", "k3"].map((k, i) => PUT(k, "allies", [1500, 730 + 70 * i])), T_ = ["t1", "t2", "t3"].map((k, i) => PUT(k, "british", [1236, 680 + 56 * i]));
 const H_ = ["h1", "h2", "h3", "h4", "h5", "h6"].map((k, i) => PUT(k, "british", [1140 - 66 * (i % 3) - 30 * Math.floor(i / 3), 1010 + 66 * Math.floor(i / 3) + 16 * (i % 3)]));
-BANR("burnside", "Burnside", "allies", "k1", t0 - 1.2, [150, 110]); BANR("ap_hill", "A. P. Hill", "british", "h2", t0 - 1.2, [-310, -30]);
+BANR("burnside", "Burnside", "allies", "k1", t0 - 1.2, [150, 110]); BANR("ap_hill", "A. P. Hill", "british", "h2", t0 - 1.2, [-345, -10]);
 VOL(T_, ["n1", "n2", "n3"], t0 - 0.35, 6);
 // the blow: up from the south-west, onto the end of the line and round it
 [[1290, 880], [1300, 944], [1318, 1008], [1240, 852], [1252, 1012], [1376, 1038]].forEach((p, i) => GO(H_[i], t0 - 1.2 + 0.06 * i, tFl + 0.2 + 0.06 * i, p, "power1.in"));
 VOL(["n4", "n5", "n6"], ["h1", "h2", "h3"], t0 + 0.55, 6); VOL(H_, ["n4", "n5", "n6"], tFl + 0.5, 9); LEAVE("n6", tFl + 0.9, 60, -10, 1.0); LEAVE("n5", tFl + 1.2, 60, -10, 1.0);
-VOL(["n3", "n4", "k3"], ["h1", "h2"], tFl + 1.1, 6); BY(H_, 66, -34, tDr, tBu + 0.8); BY(T_, 60, 0, tDr, tBu + 0.8);
+VOL(["n3", "n4", "k3"], ["h1", "h2"], tFl + 1.1, 6); BY(H_.filter((h) => h !== "h4"), 66, -34, tDr, tBu + 0.8); BY(["h4"], 60, 12, tDr, tBu + 0.8); BY(T_, 60, 0, tDr, tBu + 0.8);
 [["n1", 1560, 690], ["n2", 1572, 742], ["n3", 1584, 794], ["n4", 1590, 846], ["k1", 1650, 730], ["k2", 1655, 786], ["k3", 1650, 846]].forEach(([id, x, y], i) => GO(id, tDr + 0.1 + 0.04 * i, tCr + 0.7 + 0.04 * i, [x, y]));
-VOL([...H_, ...T_], ["n1", "n2", "n3", "n4"], tBu + 1.0, 8); BY(H_, 60, -40, tBu + 1.2, tCr + 0.8); BY(T_, 70, 10, tBu + 1.2, tCr + 0.8); LEAVE("n4", tCr - 0.1, 50, 0, 1.0); VOL(["n1", "n2", "n3", "k1", "k2", "k3"], [...H_, ...T_], tCr + 0.95, 7);
+VOL([...H_, ...T_], ["n1", "n2", "n3", "n4"], tBu + 1.0, 8); BY(H_.filter((h) => h !== "h4"), 60, -40, tBu + 1.2, tCr + 0.8); BY(["h4"], 56, 4, tBu + 1.2, tCr + 0.8); BY(T_, 70, 10, tBu + 1.2, tCr + 0.8); LEAVE("n4", tCr - 0.1, 50, 0, 1.0); VOL(["n1", "n2", "n3", "k1", "k2", "k3"], [...H_, ...T_], tCr + 0.95, 7);
 LIGHT("dusk", tCr + 0.3, 2.6, 0.45); VOL(["h1", "h4", "t1"], ["n1", "n2"], tDu + 0.7, 4); VOL(["n2", "k2"], ["h1", "h4"], tDi - 0.2, 3);
 SMOKE(1.84, 2.3); SHOOTCAM(KEYS);
 }
