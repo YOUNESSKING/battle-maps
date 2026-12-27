@@ -12,3 +12,4 @@ Never write an agent's choice down as the owner's.
 
 - 2026-12-26 21:46, on the 73 second moving sample (desk approach, dive, Cornfield with Hooker and Jackson): "Yes, this is more like it. And yes, I would like to see more of this." In the same minute the owner tapped the option "Yes, make the whole film like this" on the card "Make the whole Antietam film like this 73 second sample?" (the option and card text are ours, the tap is the owner's). So: the whole film is made like the sample.
 - 2026-12-27 01:32, tapped on the card "Add about $2 to RunPod to render the 3D opening faster?": "No, render it here for free".
+- 2026-12-27 12:47, tapped on the card "Draw the Cornfield, sunken road and stone bridge on the battle maps?": "No, keep the maps as they are". So: no corn, lane or bridge drawings; the lock (2f, no fields) stands.
