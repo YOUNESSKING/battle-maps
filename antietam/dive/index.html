@@ -95,6 +95,7 @@ window.__r18 = { TA, TB };
 
 // ---------------- v6 camera beats (verbatim, v6 clip time) ----------------
 const DV = { push: 12.6, deckIn: 14.7, full: 15.85, deck: 15.95, wIn: 16.05, inside: 16.25, SW: 16.4, warm: 16.55, emerge: 17.25, clear: 17.55, haze: 18.2, land: 19.75 };
+const VIEW = Object.assign({ yaw: 0, seed: 0, k: 1 }, FD.view || {});   // each battle falls in from its own side, through its own clouds (0 / 0 / 1 = the locked v6 dive)
 const SW = DV.SW;   // region swap, inside the white-out
 const keys = [
   { t: 0.0, region: "wide", at: [1560, 712], dist: 640, tilt: 46, yaw: -3, fov: 30 },
@@ -108,6 +109,7 @@ const keys = [
   // Nelson's Ferry at the hand-off (2D camAt(8.5) = map (1310.9, 893.4), scale 13.34, tilt 7 deg -> 27.9 v6 units of height at fov 32)
   { t: DV.land, region: "close", at: FD.landKey.at, dist: FD.landKey.dist, tilt: FD.landKey.tilt, yaw: FD.landKey.yaw, fov: FD.landKey.fov, ease: "out" },   // r22: at [1517.41, 698.66], dist 48.7, tilt 7, yaw 0, fov 32
 ];
+keys.forEach((q) => { if (q.region === "wide") { q.yaw += VIEW.yaw; if (q.t < DV.deck) q.dist *= VIEW.k; } });
 const world = initWorld(document.getElementById("gl"), { base: "assets/", keys, width: W, height: H, antialias: false, shadowSize: 1536, bridgeBurnT: null });
 await world.ready;
 const hC = (x, y) => world.heightAt(x, y, "close"), hW = (x, y) => world.heightAt(x, y, "wide");
@@ -126,7 +128,7 @@ fxW.patchGround(world.regions.wide.terrain.material); fxC.patchGround(world.regi
 // corners) + a FLAT dive deck (group 1) that closes in from the frame edges as the camera falls onto it (coverage front + density ramp,
 // no billow-up); close: flat torn grey-blue stratus sheets just under the landing camera that stream past and tear open (emergence).
 const M = 1 / U;   // metres per unit
-const hsh = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+const hsh = (i, k) => { const x = Math.sin((i + VIEW.seed * 1000) * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 const NOISE = await loadCloudNoise("cloudtex/noise128.bin");
 const BRC = [1518, 725];   // the bridge label stays clear (wide)
 // wide fair-weather cumulus: rejection-sampled scatter, clustered by a low-frequency field, log-normal radii ~10-60

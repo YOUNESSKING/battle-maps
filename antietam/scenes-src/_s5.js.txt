@@ -14,7 +14,7 @@ PAPERS("right:96px;top:170px", t6 - 0.4, [["12 HOURS", w("h-7", "twelve"), 66]])
 LIGHT("night", h0 - 0.8, 3.0, 0.5);
 // the count, under the two commanders; as each row lands, whole boxes leave the lines
 BANR("mcclellan", "McClellan", "allies", "p1", h0 + 0.3, [330, 260]); BANR("lee", "Lee", "british", "l1", h0 + 0.6, [-300, 100]);
-const CNT = PAPERS("right:110px;top:180px", END - 1.0, [["22,717 FALLEN", h22, 72, OX], ["3,654 KILLED", hK, 50], ["1,771 MISSING", hM, 50], ["17,292 WOUNDED", hW, 50], ["COUNT: AMERICAN BATTLEFIELD TRUST", h22 - 0.5, 27]]);
+const CNT = PAPERS("right:110px;top:180px", END - 1.0, [["22,717 FALLEN", h22, 72, OX], ["3,654 KILLED", hK, 50], ["1,771 MISSING", hM, 50], ["17,292 WOUNDED", hW, 50], ["COUNT: AMERICAN BATTLEFIELD TRUST", h22 - 0.5, 34]]);
 CNT.firstElementChild.style.minWidth = "760px"; tl.to(CNT, { autoAlpha: 0, duration: 0.3 }, h5 - 0.2);
 [["a2", hK, 0, -20], ["h1", hK + 0.4, 0, 20], ["u2", hM, 20, -14], ["d2", hM + 0.4, -20, 14], ["k2", hW, 24, 0], ["x2", hW + 0.3, -24, 0], ["a3", hW + 0.7, 0, -20], ["j2", hW + 1.0, 0, 20]].forEach(([id, t, x, y]) => LEAVE(id, t, x, y, 1.2));
 BY(["a1", "m1", "u1", "u3"], 14, -14, h5, END - 0.5); BY(["j1", "d1", "x1", "x3"], -14, 14, h5, END - 0.5);

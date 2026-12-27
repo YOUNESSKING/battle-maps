@@ -73,7 +73,7 @@ const BB = ["b2", "n1", "b4", "n2", "m4", "b7", "n3"], RR = ["r1", "h1", "r3", "
 BANR("hooker", "Hooker", "allies", "b7", 0, [150, 170], tHp + 1.5); BANR("jackson", "Jackson", "british", "r1", 0, [-160, 60], tHp + 1.5);
 // fresh boxes step into the gaps, the First Texas goes in alone
 GO("n1", 0.2, 2.2, [1360, 828]); GO("n2", 0.3, 2.4, [1484, 828]); GO("n3", 0.4, 2.6, [1670, 828]); GO("x1", 0.2, 2.0, [1546, 920]);
-const TX = TAG("h1", `1ST TEXAS${BAR(RED_C)}<div class="x"></div>`, 0, 140, tTx, tMa - 0.4, 40);
+const TX = TAG("h1", `1ST TEXAS${BAR(RED_C)}<div class="x"></div>`, 0, 190, tTx, tMa - 0.4, 40);
 { const x = TX.querySelector(".x"); x.innerHTML = `<div class="a">226 MEN</div><div class="b" style="color:${OX};font-size:36px;padding:0 10px">186 FELL</div>`; const a = x.querySelector(".a"), b = x.querySelector(".b"); LAND(a, t226); gsap.set(b, { height: 0, opacity: 0, overflow: "hidden" }); tl.to(b, { height: 46, opacity: 1, duration: 0.09 }, t186); }
 GO("h1", tTx + 0.3, tTx + 1.8, [1306, 872]); VOL(BB.slice(0, 4), ["h1", "r3"], tTx + 2.1, 8); VOL(["h1", "r3", "r4"], ["b2", "n1"], t226 + 1.0, 7); VOL(["b2", "n1", "b4"], ["h1"], t186 + 0.4, 9); BARTO(TX, 0.177, t186 + 0.5, 1.6); VOL(RR, BB, t186 + 1.9, 6);
 LEAVE("h1", tMa - 0.6, 0, 60, 1.0);

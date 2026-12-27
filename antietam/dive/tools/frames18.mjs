@@ -5,8 +5,8 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.spl
   fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } const ext = path.extname(f); r.writeHead(200, { "content-type": { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".ttf": "font/ttf", ".css": "text/css" }[ext] || "application/octet-stream" }); r.end(d); }); }).listen(0);
 const exe = fs.readdirSync("/root/.cache/hyperframes/chrome/chrome-headless-shell").map((v) => `/root/.cache/hyperframes/chrome/chrome-headless-shell/${v}/chrome-headless-shell-linux64/chrome-headless-shell`)[0];
 const b = await puppeteer.launch({ executablePath: exe, args: ["--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
-const p = await b.newPage(); await p.setViewport({ width: +(process.env.VW || 1920), height: +(process.env.VH || 1080) });
-await p.evaluateOnNewDocument(() => {  });
+const p = await b.newPage(); await p.setViewport({ width: +(process.env.VW || 1920), height: +(process.env.VH || 1080), deviceScaleFactor: +(process.env.PR || 1) });
+await p.evaluateOnNewDocument((r) => { window.__PR = r; }, +(process.env.PR || 1));   // PR=1.5 with VW=1280 VH=720: true 1920x1080
 if (process.env.PLQ) await p.evaluateOnNewDocument((j) => { window.PLQT = JSON.parse(j); }, fs.readFileSync(process.env.PLQ, "utf8"));   // r22: the date plaque track
 p.on("pageerror", (e) => console.log("pageerror:", e.message));
 await p.goto(`http://localhost:${srv.address().port}/`, { waitUntil: "load", timeout: 180000 });

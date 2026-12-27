@@ -61,7 +61,7 @@ const FALLS = (w_, t) => { tl.to(w_.firstElementChild, { rotation: -78, transfor
 // S5 (h-7 from "After twelve hours", h-8), map field (7.38 m / map px). We rise out of the smoke over the whole field at dusk: both lines still there, the six generals, the count, both commanders. NPS 6 generals: Mansfield (East Woods), Richardson
 // (the lane), Rodman (the Union left); Starke (near the pike), G. B. Anderson (the lane), Branch (the Confederate right). The count: American Battlefield Trust (C).
 LIVING({ clouds: 0.08, light: "dusk", lightK: 0.4 });
-const t12 = w("h-7", "After twelve"), tNe = w("h-7", "neither"), t6 = w("h-7", "Six generals"), t3 = w("h-7", "three from"), tDd = w("h-7", "dead or"), h0 = w("h-8", "The count"), h22 = w("h-8", "twenty two"), hK = w("h-8", "Three thousand"), hM = w("h-8", "One thousand"), hW = w("h-8", "And seventeen"), h5 = w("h-8", "Five days");
+const t12 = w("h-7", "After twelve"), tNe = w("h-7", "neither"), t6 = w("h-7", "Six generals"), t3 = w("h-7", "three from"), tDd = w("h-7", "dead or"), h0 = w("h-8", "The count"), h22 = w("h-8", "twenty two"), hK = w("h-8", "Three thousand"), hM = w("h-8", "One thousand"), hW = w("h-8", "And seventeen thousand"), h5 = w("h-8", "Five days");
 const KEYS = [[0, 1335, 690, 1.45], [t12, 1335, 690, 1.45, "none"], [t6 - 0.3, 1335, 700, 1.3, "sine.inOut"], [h0 - 0.8, 1335, 705, 1.36, "sine.inOut"], [h22 + 0.6, 1540, 640, 1.5, "sine.inOut"], [h5, 1500, 640, 1.62, "sine.inOut"], [END, 1470, 645, 1.72, "sine.inOut"]]; CAM_KEYS = KEYS;
 BW.dateNow(DAY);
 const BL = { a1: [1240, 380], a2: [1310, 386], a3: [1385, 380], m1: [1440, 470], u1: [1430, 545], u2: [1490, 600], u3: [1545, 650], p1: [1600, 725], k1: [1465, 860], k2: [1470, 915], k3: [1465, 970] }, RD = { j1: [1205, 500], j2: [1255, 560], h1: [1310, 610], d1: [1350, 680], d2: [1395, 725], l1: [1385, 790], x1: [1385, 850], x2: [1385, 905], x3: [1372, 962] };
@@ -70,11 +70,11 @@ LIGHT("dusk", 0.01, 0.02, 0.42); BY(["a1", "a2", "a3", "m1"], 0, -16, t12 - 0.4,
 PAPERS("right:96px;top:170px", t6 - 0.4, [["12 HOURS", w("h-7", "twelve"), 66]]); ["a1", "a2", "a3", "m1", "u1", "u2", "p1", "k1", "k2", "k3"].forEach((id, i) => PULSE(id, tNe + 0.05 * i, 1.14)); ["j1", "j2", "h1", "d1", "d2", "l1", "x1", "x2", "x3"].forEach((id, i) => PULSE(id, tNe + 0.6 + 0.05 * i, 1.14));
 // six generals: six banners at the places where they were hit; they topple one after the other
 [["mansfield", "Mansfield", "allies", [1386, 453], [330, 170]], ["richardson", "Richardson", "allies", [1440, 632], [560, 250]], ["rodman", "Rodman", "allies", [1400, 985], [290, 40]], ["starke", "Starke", "british", [1271, 493], [-250, 200]], ["gb_anderson", "G. B. Anderson", "british", [1392, 652], [-500, 290]], ["branch", "Branch", "british", [1330, 1000], [-230, 10]]]
-  .forEach(([k, n, side, p, off], i) => FALLS(BANR(k, n, side, p, (i < 3 ? t6 : t3 - 0.35) + 0.13 * (i % 3), off, h0 - 0.6), tDd + 0.16 * [0, 2, 4, 1, 3, 5][i]));
+  .forEach(([k, n, side, p, off], i) => FALLS(BANR(k, n, side, p, (i < 3 ? t6 : t3 - 0.35) + 0.13 * (i % 3), off, h0 - 0.6), tDd + 0.36 * [0, 2, 4, 1, 3, 5][i]));
 LIGHT("night", h0 - 0.8, 3.0, 0.5);
 // the count, under the two commanders; as each row lands, whole boxes leave the lines
 BANR("mcclellan", "McClellan", "allies", "p1", h0 + 0.3, [330, 260]); BANR("lee", "Lee", "british", "l1", h0 + 0.6, [-300, 100]);
-const CNT = PAPERS("right:110px;top:180px", END - 1.0, [["22,717 FALLEN", h22, 72, OX], ["3,654 KILLED", hK, 50], ["1,771 MISSING", hM, 50], ["17,292 WOUNDED", hW, 50], ["COUNT: AMERICAN BATTLEFIELD TRUST", h22 - 0.5, 27]]);
+const CNT = PAPERS("right:110px;top:180px", END - 1.0, [["22,717 FALLEN", h22, 72, OX], ["3,654 KILLED", hK, 50], ["1,771 MISSING", hM, 50], ["17,292 WOUNDED", hW, 50], ["COUNT: AMERICAN BATTLEFIELD TRUST", h22 - 0.5, 34]]);
 CNT.firstElementChild.style.minWidth = "760px"; tl.to(CNT, { autoAlpha: 0, duration: 0.3 }, h5 - 0.2);
 [["a2", hK, 0, -20], ["h1", hK + 0.4, 0, 20], ["u2", hM, 20, -14], ["d2", hM + 0.4, -20, 14], ["k2", hW, 24, 0], ["x2", hW + 0.3, -24, 0], ["a3", hW + 0.7, 0, -20], ["j2", hW + 1.0, 0, 20]].forEach(([id, t, x, y]) => LEAVE(id, t, x, y, 1.2));
 BY(["a1", "m1", "u1", "u3"], 14, -14, h5, END - 0.5); BY(["j1", "d1", "x1", "x3"], -14, 14, h5, END - 0.5);

@@ -46,6 +46,7 @@ if FILM.get("r15data"):
 # film.js: the film's content in v6 units (positions) and its own seconds (times); the seam constants follow its swap time SW
 SW = FILM["sw"]; r6 = lambda x: round(x, 6)
 DIVE = {k: FILM[k] for k in ("sw", "landDur", "dur", "landKey", "gradeMatch", "plaque", "flagsOffBeforeSwap")}
+if "view" in FILM: DIVE["view"] = FILM["view"]
 DIVE["seam"] = {"edgeAfter": r6(SW - 1.0), "cloudUntil": r6(SW + 0.5), "wagonEnd": r6(SW + 0.6), "handoff": [r6(SW + 1.0), r6(SW + 1.3)], "gradeIn": [r6(SW + 0.8), r6(SW + 1.4)]}
 DIVE["roads"] = {k: [V(p) for p in v] for k, v in FILM["roads"].items()}
 DIVE["pins"] = []

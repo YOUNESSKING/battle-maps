@@ -46,7 +46,7 @@ const tD=P("e-5","third"), tL=P("e-5","Lincoln"), tG=P("e-5","photographed"), tF
 D.date(tD,"3 OCTOBER 1862"); D.drift(0,4.6,{push:.07}); GOON(tL-.3,2.4,50,-20,1.12);
 ARMY("blue",[[1765,534],[1640,650],[1520,800],[1400,890],[1270,945]],4,-1.5,tG+1.2,tG+.4,{noroad:1,id:"the-army-turns-out"}); US34(D.banner([1420,800],{side:"blue",name:"Lincoln",portrait:"lincoln_head.png",pennant:"us",t:tL,until:tG-.2,k:1.5}));
 /* the plate of 3 October: names left to right as the Library of Congress gives them, McClellan sixth, Letterman eighth, Lincoln tenth */
-const PH=ZOOM("loc_2018666256_antietam-md-president-lincoln-with-gen-georg.jpg",4000,3209,[{w:[590,60,1200,800],c:[2020,1700],s:.42},{t:tFc-.3,d:2.2,w:[590,60,1200,800],c:[1950,1780],s:.74},{t:P("e-5","Among")-.2,d:2.0,w:[590,60,1200,800],c:[1960,1760],s:.98}],{t0:tG,t1:tW-.3});
+const PH=ZOOM("loc_2018666256_antietam-md-president-lincoln-with-gen-georg_repaired.jpg",4000,3209,[{w:[590,60,1200,800],c:[2020,1700],s:.42},{t:tFc-.3,d:2.2,w:[590,60,1200,800],c:[1950,1780],s:.74},{t:P("e-5","Among")-.2,d:2.0,w:[590,60,1200,800],c:[1960,1760],s:.98}],{t0:tG,t1:tW-.3});
 PH.el.querySelector("img").style.filter="sepia(.18) contrast(1.03)"; D.land("the-plate",tG,"Gardner's plate of 3 October",{el:PH.el}); window.PAPER.push(tG);
 PH.ring([1815,1490,220,420],tJ,"ring-letterman",null);
 D.slip(tG,tJ-.3,"SIXTEEN DAYS AFTER THE BATTLE",{sub:"Alexander Gardner, 3 October 1862 · Library of Congress",left:730,top:900,size:44,rot:0});
