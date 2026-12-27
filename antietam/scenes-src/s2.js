@@ -59,7 +59,7 @@ const LINE = (ids, y, t0, t1, d = 4, ease = "sine.inOut") => HERE(ids, t0).forEa
 const SET = (ids, P, t0, t1, st = 0.05, ease = "sine.inOut") => ids.forEach((id, i) => { if (P[i] == null || t0 >= TRK[id].gone) return; const p = POS(id, t0 + st * i); GO(id, t0 + st * i, t1 + st * i, Array.isArray(P[i]) ? P[i] : [p[0], P[i]], ease); });
 const BY = (ids, dx, dy, t0, t1, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => { const p = POS(id, t0); GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [p[0] + dx, p[1] + dy], ease); });
 const VOL = (ids, foe, t, n = 6) => FIRE(HERE(ids, t), foe.filter((f) => typeof f !== "string" || t < TRK[f].gone), t, { step: 0.045, n });   // a whole line fires as one ripple
-const FALLS = (w_, t) => { tl.to(w_.firstElementChild, { rotation: -78, transformOrigin: "50% 100%", duration: 0.55, ease: "power2.in" }, t); tl.to(w_, { autoAlpha: 0, duration: 0.45 }, t + 0.75); };   // a commander is hit: his banner topples, as Ferguson's does
+const FALLS = (w_, t) => { tl.fromTo(w_.firstElementChild, { filter: "grayscale(0) brightness(1)" }, { filter: "grayscale(1) brightness(0.62)", duration: 0.7, ease: "sine.inOut", immediateRender: false }, t); tl.to(w_, { autoAlpha: 0, duration: 0.8, ease: "sine.in" }, t + 0.9); };   // a general is hit: his banner stays where it stands, turns grey and goes out (critic A, cuts 5 and 6: six toppling banners crossed the boxes and each other)
 // S2 (h-3, h-4), map north (1.84 m / map px): goes on from the last frame of s2a (same boxes, same places, same camera), then follows Sumner over the pike into the West Woods.
 // FACT_NOTES B: 1st Texas (Hood) 186 of 226; 12th Massachusetts (Ricketts, Hooker's corps) 224 of 334; about 9 Sumner leads Sedgwick's division, three lines deep, facing west; McLaws and Walker strike it from the south: about 2,200 down in about 20 minutes.
 LIVING({ clouds: 0.08, light: "day" });
@@ -77,14 +77,14 @@ BANR("hooker", "Hooker", "allies", "b7", 0, [150, 170], tHp + 1.5); BANR("jackso
 GO("n1", 0.2, 2.2, [1360, 834]); GO("n2", 0.3, 2.4, [1484, 812]); GO("n3", 0.4, 2.6, [1670, 800]); GO("x1", 0.2, 2.0, [1546, 920]);
 const TX = TAG("h1", `1ST TEXAS${BAR(RED_C)}<div class="x"></div>`, -78, 285, tTx, tMa - 0.4, 40);
 { const x = TX.querySelector(".x"); x.innerHTML = `<div class="a">226 MEN</div><div class="b" style="color:${OX};font-size:36px;padding:0 10px">186 FELL</div>`; const a = x.querySelector(".a"), b = x.querySelector(".b"); LAND(a, t226); gsap.set(b, { height: 0, opacity: 0, overflow: "hidden" }); tl.to(b, { height: 46, opacity: 1, duration: 0.09 }, t186); }
-GO("h1", tTx + 0.3, tTx + 1.8, [1316, 878]); SET(["b2", "n1", "b4"], [[1292, 826], [1360, 800], [1424, 808]], tTx + 0.5, tTx + 1.9); SET(["r3", "r4"], [902, 906], tMa - 1.2, tMa + 0.4); VOL(BB.slice(0, 4), ["h1", "r3"], tTx + 2.1, 8); VOL(["h1", "r3", "r4"], ["b2", "n1"], t226 + 1.0, 7); VOL(["b2", "n1", "b4"], ["h1"], t186 + 0.4, 9); BARTO(TX, 0.177, t186 + 0.5, 1.6); VOL(RR, BB, t186 + 1.9, 6);
+GO("h1", tTx + 0.3, tTx + 1.8, [1316, 878]); SET(["b2", "n1", "b4"], [[1292, 826], [1360, 800], [1424, 808]], tTx + 0.5, tTx + 1.9); SET(["r3", "r4"], [902, 906], tMa - 1.2, tMa + 0.4); VOL(BB.slice(0, 4), ["h1", "r3"], tTx + 2.1, 8); VOL(["h1", "r3", "r4"], ["b2", "n1"], t226 + 1.0, 7); VOL(["b2", "n1", "b4"], ["h1"], t186 + 0.4, 9); BARTO(TX, 0.177, t186 + 0.5, 1.6); VOL(RR.filter((r) => r !== "r7"), BB, t186 + 1.9, 5);
 LEAVE("h1", tMa - 0.6, 0, 60, 1.0);
 // the Twelfth Massachusetts
 const MA = TAG("m4", `12TH MASSACHUSETTS${BAR(BLUE_C)}<div class="b" style="color:${OX}">LOST 2 OF EVERY 3</div>`, -80, -196, tMa, tHp - 0.1, 40); { const b = MA.querySelector(".b"); gsap.set(b, { height: 0, opacity: 0, overflow: "hidden" }); tl.to(b, { height: 46, opacity: 1, duration: 0.09 }, tL2); }
-PULSE("m4", tMa); VOL(["r4", "h3", "x1", "r7"], ["m4"], tMa + 0.9, 9); BARTO(MA, 0.33, tL2 + 0.2, 1.2); VOL(["m4", "b7", "n2"], ["x1", "r7"], tL2 + 1.0, 7);
+PULSE("m4", tMa); VOL(["r4", "h3", "x1", "r7"], ["m4"], tMa + 0.9, 6); BARTO(MA, 0.33, tL2 + 0.2, 1.2); VOL(["m4", "b7", "n2"], ["x1", "r7"], tL2 + 1.0, 7);
 // about eight thousand
 PAPERS("right:96px;top:150px", tSu - 0.1, [["ABOUT 8,000", t8, 74], ["FALLEN", tF, 54, OX]]);
-VOL(RR, BB, tHp + 0.3, 7); VOL(BB, RR, tHp + 1.5, 7); [["m4", -46], ["n1", -46], ["r3", 50], ["h3", 50], ["x1", 50]].forEach(([id, y], i) => LEAVE(id, tHp + 1.9 + 0.3 * i, 0, y, 1.0)); [["r1", -40], ["r4", 0], ["r7", 20]].forEach(([id, x], i) => LEAVE(id, tF + 0.3 + 0.2 * i, x, 70, 1.4)); BY(["b2", "b4", "n2", "b7", "n3"], 0, 40, tF, tF + 2.4);
+VOL(RR, BB, tHp + 0.3, 5); VOL(BB, RR, tHp + 1.5, 5); [["m4", -46], ["n1", -46], ["r3", 50], ["h3", 50], ["x1", 50]].forEach(([id, y], i) => LEAVE(id, tHp + 1.9 + 0.3 * i, 0, y, 1.0)); [["r1", -40], ["r4", 0], ["r7", 20]].forEach(([id, x], i) => LEAVE(id, tF + 0.3 + 0.2 * i, x, 70, 1.4)); BY(["b2", "b4", "n2", "b7", "n3"], 0, 40, tF, tF + 2.4);
 // Sumner over the pike
 S.forEach((id, i) => { const c = Math.floor(i / 3), y = POS(id, 0)[1]; GO(id, tHp + 0.4, tSu + 0.6, [1420 + 76 * c, y], "none"); GO(id, tSu + 0.6, tWW + 0.7, [1196 + 76 * c, y], "sine.out"); });
 BANR("sumner", "Sumner", "allies", "sg", tSu, [185, 225]); NAME("WEST WOODS", [1150, 958], tWW, tFl + 0.6, { size: 46 });
@@ -94,7 +94,7 @@ BANR("mclaws", "McLaws", "british", "w1", tMl, [-220, 80]);
 VOL(L_, ["sc", "sf", "si"], tMl + 1.25, 9); VOL(K_, ["sa", "sb", "sc"], tFl + 0.2, 8); VOL(["sc", "sf", "si"], L_, tFl + 0.75, 6); BY(["sa", "sb", "sd", "se", "sg", "sh"], -10, 12, tFl + 1.3, tFl + 3.0); VOL(K_, ["sa", "sb"], tFl + 2.3, 8); VOL(["sa", "sb", "si"], L_, tFl + 3.1, 6);   // the narrator is silent here: the fight fills it
 PAPERS("right:96px;top:40px", tOn + 0.1, [["ABOUT 20 MINUTES", t20, 52], ["ABOUT 2,200 DOWN", t22, 52, OX]]);
 LEAVE("sc", tFl + 1.0, 0, -50, 1.1); LEAVE("sf", tFl + 1.3, 0, -50, 1.1); BY(L_, 0, -46, tFl + 1.5, t20 + 0.8); VOL([...L_, ...K_], ["sb", "se", "si"], t20 + 1.05, 9); VOL(["sb", "se", "si"], L_, t20 + 1.6, 6);
-LEAVE("si", t20 + 1.7, 20, -50, 1.1); LEAVE("sb", t20 + 2.0, 20, -50, 1.1); BY(K_, 40, -22, t22, t22 + 1.4); BY(["sd", "se", "sg", "sh"], -6, 14, t22, t22 + 1.4); VOL(L_, ["se", "sh"], t22 + 1.2, 9); LEAVE("sa", t22 + 1.5, 30, -60, 1.3);
+LEAVE("si", t20 + 1.7, 20, -50, 1.1); LEAVE("sb", t20 + 2.0, 20, -50, 1.1); BY(K_, 40, -22, t22, t22 + 1.4); BY(["sd", "se", "sg", "sh"], -6, 14, t22, t22 + 1.4); VOL(L_, ["se", "sh"], t22 + 1.5, 7); LEAVE("sa", t22 + 1.5, 30, -60, 1.3);
 // the young captain: his box stays, the others go back north
 GO("sd", tOn - 0.4, tOn + 2.2, [1296, 940]); GO("sg", tOn - 0.4, tOn + 2.2, [1372, 936]); GO("sh", tOn - 0.2, tOn + 2.4, [1368, 996]); GO("se", tOn - 0.2, tOn + 1.2, [1290, 1040]);
 TAG("se", "A YOUNG CAPTAIN", -40, 74, w("h-4", "young"), END, 36); PULSE("se", w("h-4", "young")); VOL(["w2", "w3"], ["se"], tNk - 0.5, 5); focus([1290, 1040], 40, tNk, END); PULSE("se", tRe);
