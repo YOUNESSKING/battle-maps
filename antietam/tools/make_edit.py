@@ -44,7 +44,7 @@ fx = []
 bed = lambda t, a, b, i=0, **o: {"track": t, "from": a, "to": b, "in": i, **o}
 night6 = dict(UP)["rise_j6"]
 beds = [bed("Lost Frontier", 0, 28.3, fade_in=1.5), bed("Oppressive Gloom", 28.3, "k-4", xf=1.5), bed("Dissappointment", "k-4", "a-1"), bed("The Escalation", "a-1", "h-2"), bed("The Descent", "h-2", night6, xf=1.5), bed("Grim League", night6, "h-8", 60),
-        bed("Dark Times", "h-8", "w-1"), bed("Plaint", "w-1", "b-1"), bed("Lost Time", "b-1", "p-1"), bed("On the Passing of Time", "p-1", "t-1"), bed("Relent", "t-1", "e-1"), bed("Death of Kings", "e-1", "e-5"), bed("Blue Feather", "e-5", "c-1", 60),
+        bed("Dark Times", "h-8", "w-1"), bed("Plaint", "w-1", "b-1"), bed("Lost Time", "b-1", "p-1"), bed("On the Passing of Time", "p-1", "t-1"), bed("Relent", "t-1", "e-1"), bed("Death of Kings", "e-1", "e-5"), bed("Blue Feather", "e-5", "c-1", 140),
         bed("Decline", "c-1", "m-1"), bed("Heavy Heart", "m-1", "end", "align_end")]
 E = {"_": "THE EDIT of the film, WRITTEN BY tools/make_edit.py (edit that). Format: tools/README_km.md. Times are film seconds, or a paragraph id with an offset. A piece runs from its 'from' to the next piece's 'from'.",
      "tail": 16, "tail_live": 1, "tail_zoom": .04, "end_fade": 1.5, "key_rows": [["blue", "UNION"], ["red", "CONFEDERATE"]], "pieces": P, "switches": {"v9_opening": "build/v9/opening.mp4"}, "patches": [], "passes": passes, "clips": clips, "furniture_patch": {},
