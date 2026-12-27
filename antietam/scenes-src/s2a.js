@@ -55,6 +55,8 @@ const WN = (s) => s.toLowerCase().replace(/[^a-z0-9' -]/g, "").replace(/-/g, " "
 const w = (k, ph, n = 1, e = false) => { const L = []; WT[k].forEach((x) => WN(x[0]).forEach((y) => L.push([y, x[1], x[2]]))); const q = WN(ph); for (let i = 0; i + q.length <= L.length; i++) if (q.every((y, j) => L[i + j][0] === y) && --n === 0) return e ? L[i + q.length - 1][2] : L[i][1]; throw new Error(`not spoken in ${k}: ${ph}`); };
 const HERE = (ids, t) => ids.filter((id) => t < TRK[id].gone);
 const LINE = (ids, y, t0, t1, d = 4, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [POS(id, t0)[0], y + (i % 2 ? d : -d)], ease));
+// SET(ids, [y or [x, y] per box], t0, t1): a line that bends, breaks or slants: every box gets its own place
+const SET = (ids, P, t0, t1, st = 0.05, ease = "sine.inOut") => ids.forEach((id, i) => { if (P[i] == null || t0 >= TRK[id].gone) return; const p = POS(id, t0 + st * i); GO(id, t0 + st * i, t1 + st * i, Array.isArray(P[i]) ? P[i] : [p[0], P[i]], ease); });
 const BY = (ids, dx, dy, t0, t1, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => { const p = POS(id, t0); GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [p[0] + dx, p[1] + dy], ease); });
 const VOL = (ids, foe, t, n = 6) => FIRE(HERE(ids, t), foe.filter((f) => typeof f !== "string" || t < TRK[f].gone), t, { step: 0.045, n });   // a whole line fires as one ripple
 const FALLS = (w_, t) => { tl.to(w_.firstElementChild, { rotation: -78, transformOrigin: "50% 100%", duration: 0.55, ease: "power2.in" }, t); tl.to(w_, { autoAlpha: 0, duration: 0.45 }, t + 0.75); };   // a commander is hit: his banner topples, as Ferguson's does
@@ -65,11 +67,12 @@ const KEYS = [[0, 1420, 900, 1.02], [2.6, 1418, 800, 2.3, "power2.out"], [6.6, 1
 BW.dateNow(DAY);
 const X = [1236, 1298, 1360, 1422, 1484, 1546, 1608], row = (y, d = 4) => X.map((x, i) => [x, y + (i % 2 ? d : -d)]);
 const BU = X.map((_, i) => "b" + (i + 1)), RU = X.map((_, i) => "r" + (i + 1)), HN = ["h1", "h2", "h3", "h4"], MN = ["m1", "m2", "m3", "m4"];
-row(664).forEach((p, i) => PUT(BU[i], "allies", p)); row(906).forEach((p, i) => PUT(RU[i], "british", p));
+[676, 660, 648, 654, 666, 652, 672].forEach((y, i) => PUT(BU[i], "allies", [X[i], y])); [894, 908, 920, 916, 924, 906, 890].forEach((y, i) => PUT(RU[i], "british", [X[i], y]));
 [[1267, 1180], [1360, 1190], [1453, 1185], [1546, 1190]].forEach((p, i) => PUT(HN[i], "british", p)); [[1329, 540], [1422, 532], [1515, 540], [1600, 532]].forEach((p, i) => PUT(MN[i], "allies", p));
 LIGHT("day", 9.5, 9, 0.4);
 // down the pike
-LINE(BU, 752, 0.3, 6.3, 4, "none"); 
+SET(BU, [744, 758, 772, 768, 756, 762, 738], 0.3, 6.3, 0.05, "none");   // no ruler line: the middle comes on first
+
 BANR("hooker", "Hooker", "allies", "b7", 1.46, [150, 170]);
 NAME("HAGERSTOWN PIKE", [1312, 792], 3.76, 6.6, { size: 27, rot: 78, dx: -52, dy: 0 });
 VOL(RU, BU, 6.75); VOL(BU, RU, 7.5);
@@ -77,16 +80,19 @@ NAME("THE CORNFIELD", [1424, 838], 9.32, 12.9, { size: 52 });
 VOL(BU, RU, 9.95); BANR("jackson", "Jackson", "british", "r1", 11.14, [-160, 60]); VOL(RU, BU, 11.75);
 // some four hours: back and forth through the corn, three times
 PAPERS("left:50%;margin-left:-190px;bottom:120px", 18.4, [["ABOUT 4 HOURS", 13.42, 54]]);
-LINE(BU, 842, 12.75, 14.1); LINE(RU, 962, 12.85, 14.1); VOL(BU, RU, 14.35);
-LINE(HN, 1010, 13.0, 14.6); LINE(RU, 856, 14.9, 16.1); LINE(HN, 926, 14.9, 16.2); LINE(BU, 736, 14.9, 16.1); VOL(RU, BU, 16.35, 8);
-LINE(BU, 800, 16.8, 17.9); LINE(RU, 918, 16.8, 17.9); LINE(HN, 992, 16.8, 17.9); VOL(BU, RU, 18.1);
+// 1: the Union middle breaks through, the Confederate line opens and bends back
+SET(BU, [796, 826, [1376, 872], [1424, 896], [1474, 870], 822, 788], 12.6, 13.95); SET(RU, [912, [1272, 938], [1312, 972], [1420, 1012], [1534, 968], [1582, 934], 906], 12.65, 13.95); VOL(BU, RU, 14.35);
+// 2: Hood's men strike the wedge from both sides, it is thrown back
+SET(HN, [[1318, 1034], [1372, 1056], [1482, 1056], [1540, 1034]], 12.9, 14.6); SET(HN, [[1330, 896], [1386, 930], [1466, 930], [1522, 896]], 14.8, 16.0, 0.04, "power1.in"); SET(RU, [846, [1282, 868], [1300, 940], [1424, 966], [1558, 940], [1572, 868], 838], 14.8, 16.0); SET(BU, [768, 748, [1360, 742], [1424, 764], [1486, 740], 752, 772], 14.95, 16.1); VOL([...RU.slice(0, 2), ...HN, ...RU.slice(5)], BU, 16.35, 8);
+// 3: fresh men come on again, the eastern end first: the front swings round
+SET(BU, [772, 778, [1360, 790], [1422, 806], [1484, 826], 838, 832], 16.75, 17.85); SET(RU, [886, [1298, 900], [1360, 912], [1422, 926], [1484, 948], [1546, 958], 946], 16.75, 17.85); SET(HN, [[1329, 992], [1391, 1004], [1453, 1020], [1546, 1034]], 16.75, 17.85); VOL(BU, RU, 18.1);
 // the corn is cut down: the lines go on firing under the two readings; whole boxes fall out, fresh ones step in from behind
-LEAVE("b3", 19.0, 0, -46, 1.0); LEAVE("r5", 19.3, 0, 46, 1.0); LINE(["m1", "m2", "m3", "m4"], 752, 18.4, 21.2);
-VOL(RU.filter((r) => r !== "r5"), BU.filter((b) => b !== "b3"), 20.6, 7); GO("m1", 21.8, 23.4, [1360, 796]); GO("h3", 21.6, 23.2, [1484, 914]);
-VOL(["b1", "b2", "m1", "b4", "b5", "b6", "b7"], ["r2", "r4", "r6"], 23.75, 7); LEAVE("r2", 24.3, 0, 46, 1.0); LEAVE("b6", 25.0, 0, -46, 1.0); GO("h1", 25.2, 26.8, [1298, 922]);
-VOL(["r1", "r3", "r4", "h3", "r6", "r7"], ["b2", "b4", "b7"], 26.2, 7); GO("m4", 26.6, 28.2, [1546, 804]);
+LEAVE("b3", 19.0, 0, -46, 1.0); LEAVE("r5", 19.3, 0, 46, 1.0); SET(MN, [[1360, 742], [1410, 728], [1500, 736], [1562, 756]], 18.4, 21.2);
+VOL(RU.filter((r) => r !== "r5"), BU.filter((b) => b !== "b3"), 20.6, 7); GO("m1", 21.8, 23.4, [1360, 796]); GO("h3", 21.6, 23.2, [1484, 946]);
+VOL(["b1", "b2", "m1", "b4", "b5", "b6", "b7"], ["r2", "r4", "r6"], 23.75, 7); LEAVE("r2", 24.3, 0, 46, 1.0); LEAVE("b6", 25.0, 0, -46, 1.0); GO("h1", 25.2, 26.8, [1298, 906]); LEAVE("h2", 24.8, -20, 60, 1.2);
+VOL(["r1", "r3", "r4", "h3", "r6", "r7"], ["b2", "b4", "b7"], 26.2, 7); GO("m4", 26.6, 28.2, [1546, 828]);
 // the Sixth Wisconsin, at the pike
-TAG("b2", "WISCONSIN", 0, -58, 28.82, END, 34); PULSE("b2", 28.82); LINE(["b1", "b2", "m1", "b4", "b5", "m4", "b7"], 830, 29.2, 31.4);
+TAG("b2", "WISCONSIN", 0, -58, 28.82, END, 34); PULSE("b2", 28.82); SET(["b1", "b2", "m1", "b4", "b5", "m4", "b7"], [820, 846, 836, 822, 830, 838, 814], 29.2, 31.4); SET(["r1", "h1", "r3", "r4", "h3", "r6", "r7", "h4"], [902, 924, 930, 922, 914, 920, 900, 1010], 29.2, 31.4);
 VOL(["r1", "h1", "r3", "r4", "h3", "r6", "r7"], ["b1", "b2", "m1", "b4"], 31.8, 8); LEAVE("b1", 32.5, 0, -46, 0.9); VOL(["b2", "m1", "b4", "b5", "m4", "b7"], ["h1", "r4", "r6"], 33.95, 8); LEAVE("r6", 34.6, 0, 46, 0.9);
 VOL(["r1", "h1", "r3", "r4", "h3", "r7"], ["b2", "m1", "b5"], 36.2, 8); LEAVE("m1", 36.9, 0, -46, 0.9); LEAVE("b5", 37.6, 0, -46, 0.9); VOL(["b2", "b4", "m4", "b7"], ["r3", "h3"], 38.2, 7);
 SMOKE(1.84, 2.4); SHOOTCAM(KEYS);

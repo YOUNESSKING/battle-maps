@@ -55,6 +55,8 @@ const WN = (s) => s.toLowerCase().replace(/[^a-z0-9' -]/g, "").replace(/-/g, " "
 const w = (k, ph, n = 1, e = false) => { const L = []; WT[k].forEach((x) => WN(x[0]).forEach((y) => L.push([y, x[1], x[2]]))); const q = WN(ph); for (let i = 0; i + q.length <= L.length; i++) if (q.every((y, j) => L[i + j][0] === y) && --n === 0) return e ? L[i + q.length - 1][2] : L[i][1]; throw new Error(`not spoken in ${k}: ${ph}`); };
 const HERE = (ids, t) => ids.filter((id) => t < TRK[id].gone);
 const LINE = (ids, y, t0, t1, d = 4, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [POS(id, t0)[0], y + (i % 2 ? d : -d)], ease));
+// SET(ids, [y or [x, y] per box], t0, t1): a line that bends, breaks or slants: every box gets its own place
+const SET = (ids, P, t0, t1, st = 0.05, ease = "sine.inOut") => ids.forEach((id, i) => { if (P[i] == null || t0 >= TRK[id].gone) return; const p = POS(id, t0 + st * i); GO(id, t0 + st * i, t1 + st * i, Array.isArray(P[i]) ? P[i] : [p[0], P[i]], ease); });
 const BY = (ids, dx, dy, t0, t1, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => { const p = POS(id, t0); GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [p[0] + dx, p[1] + dy], ease); });
 const VOL = (ids, foe, t, n = 6) => FIRE(HERE(ids, t), foe.filter((f) => typeof f !== "string" || t < TRK[f].gone), t, { step: 0.045, n });   // a whole line fires as one ripple
 const FALLS = (w_, t) => { tl.to(w_.firstElementChild, { rotation: -78, transformOrigin: "50% 100%", duration: 0.55, ease: "power2.in" }, t); tl.to(w_, { autoAlpha: 0, duration: 0.45 }, t + 0.75); };   // a commander is hit: his banner topples, as Ferguson's does
@@ -84,7 +86,7 @@ VOL(["a1", "a2", "a4"], ["j1", "j3", "j4"], t23 + 1.3, 4); VOL(["d1", "d3", "l3"
 LIGHT("night", t3 - 0.6, 4.5, 0.5); BY(["a1", "a2", "a4"], 0, -46, t3, t3 + 5); BY(["j1", "j3", "j4"], 0, 30, t3, t3 + 5); BY(["u1", "u3"], 60, -20, t3 + 0.5, t3 + 6); BY(["n1", "n3"], 40, 0, t3 + 0.5, t3 + 6); VOL(["j1", "j3"], ["a1", "a2"], t3 + 6.0, 3);
 const ROW = (a, c) => `<div style="display:flex;justify-content:space-between;gap:40px"><span>${a}</span><span class="${c}"></span></div>`;
 PAPERS("right:110px;top:450px", END - 0.7, [["FALLEN", tF2, 74, OX], [ROW("KILLED", "k"), w("k-3", "killed"), 50], [ROW("WOUNDED", "w"), w("k-3", "wounded"), 50], [ROW("MISSING OR CAPTURED", "m"), w("k-3", "missing"), 50]]).classList.add("ledger1");
-{ const C = document.querySelector(".ledger1"), put = (q, html, t) => { const e = C.querySelector(q); e.innerHTML = html; LAND(e, t); return e; }; C.firstElementChild.style.minWidth = "800px"; put(".k", "ABOUT 3,650", w("k-3", "three thousand"));
+{ const C = document.querySelector(".ledger1"), put = (q, html, t) => { const e = C.querySelector(q); e.innerHTML = html; LAND(e, t); return e; }; C.firstElementChild.style.minWidth = "800px"; put(".k", "ABOUT 3,650", w("k-3", "three thousand six"));
   put(".w", `<span style="background:rgba(255,205,40,.6);padding:0 12px">3 OF EVERY 4</span>`, w("k-3", "Three of every")); }
 BY(["m1", "m2"], 0, 60, tF2, tF2 + 7); BY(["d1", "d3"], -10, 18, tF2, tF2 + 6); BY(["l3", "t2"], -22, 0, tF2, tF2 + 6); BY(["p1", "p2"], -40, 0, tF2 + 2, tF2 + 9);
 SMOKE(7.4, 1.55); SHOOTCAM(KEYS);

@@ -31,6 +31,7 @@ D.date(tAt,"17 SEPTEMBER 1862"); D.slip(tPa,tEv-.42,"ONLY PARTLY IN PLACE",S(0,{
 /* ambulances: from the north field to the farms behind the Union right, over and over */
 const run=(p,t0,d,until)=>{ const m=wagon(p[0],t0,{k:.42,until}); D.move(m,p.slice(1),t0,d,"sine.inOut"); return m; };
 [[[1240,590],[1300,500],[1390,420]],[[1290,660],[1380,560],[1480,480]],[[1230,690],[1330,590],[1440,560]],[[1310,740],[1430,680],[1560,620]],[[1215,520],[1290,420],[1370,330]]].forEach((p,i)=>run(p,P(a,"it was")+.6*i,3.6,t2-.2));
+[[[1290,620],[1390,540],[1500,450],[1610,400]],[[1330,740],[1450,680],[1580,620],[1680,560]],[[1240,560],[1330,460],[1400,360],[1500,300]],[[1360,820],[1480,790],[1600,770]]].forEach((p,i)=>run(p,t2-.1+.5*i,P(b,"The line")-t2+1,P(b,"The line")+.6+.1*i));
 D.land("ambulances-run",P(a,"it was"),"small wagon marks leave the field");
 CAP(D.doc(tEv,t2-.42,{img:"doc_letterman_p42.jpg",h:314,xh:45,pitch:140,pageW:3484,pageH:5550,textR:2880,w:1740,crop:[590,4185],cap:"Jonathan Letterman, Medical Recollections of the Army of the Potomac (1866)",
   marks:[{rect:[633,4336,2202,92],t:P(a,"the wounded"),dur:2.5,id:"mark-wounded-from-our-right"},{rect:[633,4476,1625,92],t:tTw,dur:1.1,id:"mark-two-oclock"}]}));
@@ -38,7 +39,7 @@ D.date(tNd,"18 SEPTEMBER 1862");
 /* ---- w-2 ---- */
 const tLi=P(b,"The line"), tLb=P(b,"line of"), tLo=P(b,"long"), tHo=P(b,"the hospitals"), tBa=P(b,"Barns"), tFh=P(b,"farmhouses"), tCh=P(b,"churches"), tSc=P(b,"schoolhouses"), tPr=P(b,"Pry farm"), tKe=P(b,"Keedysville"), tSm=P(b,"Smoketown"), tHt=P(b,"hospital of"), t6=P(b,"six hundred"), t3=P(c,"Across");
 D.cam(t2-.1,3.4,{x:1430,y:620,s:.5,tilt:19,rot:-1},"sine.inOut"); D.drift(t2+3.4,7.6,{push:.05});
-ARMY("blue",[[1467,857],[1330,915],[1199,966],[1060,1030],[960,1130]],4,t2-.3,tLi-t2+.5,tLi+.3,{id:"the-army-moves-up"}); D.slip(P(b,"whatever"),tLi-.42,"WHATEVER STOOD NEARBY",S(0));
+ D.slip(P(b,"whatever"),tLi-.42,"WHATEVER STOOD NEARBY",S(0));
 CAP(D.doc(tLi,tBa-.42,{img:"doc_letterman_p41.jpg",lines:4,xh:46,pitch:140,pageW:3484,pageH:5550,textR:2810,w:1740,crop:[510,1125],cap:"Jonathan Letterman, Medical Recollections of the Army of the Potomac (1866)",
   marks:[{rect:[2595,1270,172,88],t:tLi,dur:.2,id:"mark-the"},{rect:[551,1408,2211,92],t:tLb,dur:3.4,id:"mark-line-of-battle"},{rect:[551,1550,290,96],t:tLo,dur:.35,id:"mark-length"},{rect:[880,1550,1885,96],t:tHo,dur:1.6,id:"mark-hospitals-numerous"}]}));
 D.cam(tBa-.3,2.8,{x:1890,y:600,s:.72,tilt:15,rot:-.6},"sine.inOut"); D.drift(tBa+2.5,6,{push:.05});

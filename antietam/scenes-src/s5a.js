@@ -55,6 +55,8 @@ const WN = (s) => s.toLowerCase().replace(/[^a-z0-9' -]/g, "").replace(/-/g, " "
 const w = (k, ph, n = 1, e = false) => { const L = []; WT[k].forEach((x) => WN(x[0]).forEach((y) => L.push([y, x[1], x[2]]))); const q = WN(ph); for (let i = 0; i + q.length <= L.length; i++) if (q.every((y, j) => L[i + j][0] === y) && --n === 0) return e ? L[i + q.length - 1][2] : L[i][1]; throw new Error(`not spoken in ${k}: ${ph}`); };
 const HERE = (ids, t) => ids.filter((id) => t < TRK[id].gone);
 const LINE = (ids, y, t0, t1, d = 4, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [POS(id, t0)[0], y + (i % 2 ? d : -d)], ease));
+// SET(ids, [y or [x, y] per box], t0, t1): a line that bends, breaks or slants: every box gets its own place
+const SET = (ids, P, t0, t1, st = 0.05, ease = "sine.inOut") => ids.forEach((id, i) => { if (P[i] == null || t0 >= TRK[id].gone) return; const p = POS(id, t0 + st * i); GO(id, t0 + st * i, t1 + st * i, Array.isArray(P[i]) ? P[i] : [p[0], P[i]], ease); });
 const BY = (ids, dx, dy, t0, t1, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => { const p = POS(id, t0); GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [p[0] + dx, p[1] + dy], ease); });
 const VOL = (ids, foe, t, n = 6) => FIRE(HERE(ids, t), foe.filter((f) => typeof f !== "string" || t < TRK[f].gone), t, { step: 0.045, n });   // a whole line fires as one ripple
 const FALLS = (w_, t) => { tl.to(w_.firstElementChild, { rotation: -78, transformOrigin: "50% 100%", duration: 0.55, ease: "power2.in" }, t); tl.to(w_, { autoAlpha: 0, duration: 0.45 }, t + 0.75); };   // a commander is hit: his banner topples, as Ferguson's does
@@ -66,10 +68,10 @@ const KEYS = [[0, 1330, 850, 1.5], [t0 - 0.9, 1330, 850, 2.1, "sine.inOut"], [t0
 BW.dateNow(DAY);
 const B_ = ["n1", "n2", "n3", "n4", "n5", "n6"].map((k, i) => PUT(k, "allies", [1392 + (i % 2 ? 6 : -6), 690 + 52 * i])), C_ = ["k1", "k2", "k3"].map((k, i) => PUT(k, "allies", [1500, 730 + 70 * i])), T_ = ["t1", "t2", "t3"].map((k, i) => PUT(k, "british", [1236, 680 + 56 * i]));
 const H_ = ["h1", "h2", "h3", "h4", "h5", "h6"].map((k, i) => PUT(k, "british", [1140 - 66 * (i % 3) - 30 * Math.floor(i / 3), 1010 + 66 * Math.floor(i / 3) + 16 * (i % 3)]));
-BANR("burnside", "Burnside", "allies", "k1", t0 - 1.2, [150, 110]); BANR("ap_hill", "A. P. Hill", "british", "h2", t0 - 1.2, [-310, 110]);
+BANR("burnside", "Burnside", "allies", "k1", t0 - 1.2, [150, 110]); BANR("ap_hill", "A. P. Hill", "british", "h2", t0 - 1.2, [-310, -30]);
 VOL(T_, ["n1", "n2", "n3"], t0 - 0.35, 6);
 // the blow: up from the south-west, onto the end of the line and round it
-[[1290, 880], [1300, 944], [1318, 1008], [1240, 852], [1262, 1070], [1384, 1046]].forEach((p, i) => GO(H_[i], t0 - 1.2 + 0.06 * i, tFl + 0.2 + 0.06 * i, p, "power1.in"));
+[[1290, 880], [1300, 944], [1318, 1008], [1240, 852], [1252, 1012], [1376, 1038]].forEach((p, i) => GO(H_[i], t0 - 1.2 + 0.06 * i, tFl + 0.2 + 0.06 * i, p, "power1.in"));
 VOL(["n4", "n5", "n6"], ["h1", "h2", "h3"], t0 + 0.55, 6); VOL(H_, ["n4", "n5", "n6"], tFl + 0.5, 9); LEAVE("n6", tFl + 0.9, 60, -10, 1.0); LEAVE("n5", tFl + 1.2, 60, -10, 1.0);
 VOL(["n3", "n4", "k3"], ["h1", "h2"], tFl + 1.1, 6); BY(H_, 66, -34, tDr, tBu + 0.8); BY(T_, 60, 0, tDr, tBu + 0.8);
 [["n1", 1560, 690], ["n2", 1572, 742], ["n3", 1584, 794], ["n4", 1590, 846], ["k1", 1650, 730], ["k2", 1655, 786], ["k3", 1650, 846]].forEach(([id, x, y], i) => GO(id, tDr + 0.1 + 0.04 * i, tCr + 0.7 + 0.04 * i, [x, y]));

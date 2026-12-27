@@ -26,5 +26,5 @@ VOL(["f3", "g2", "f5", "g4", "i1"], ["r1", "r2", "r4", ...X_], t5 + 0.95, 7); VO
 VOL(["r1", "r2", "x1", "x2"], ["f3", "g2"], tFa + 2.1, 5); BY(["f3", "g2", "i1", "i2", "g5", "i3", "i4"], 0, 28, tFa + 0.9, tFa + 2.6); BY(["r1", "r2", "x1", "x2"], 0, 30, tFa + 0.5, tFa + 2.4); BY(["f3", "g2", "i1", "i2"], 6, 14, tSR, tSR + 2.4); BY(["r1", "r2", "x1", "x2"], 6, 22, tSR, tSR + 2.6);
 // the name
 LIGHT("dusk", tFa + 0.5, 3.5, 0.2);
-NAME("THE SUNKEN ROAD", [1385, 1010], tSR, tBL - 0.12, { size: 56 }); NAME("BLOODY LANE", [1385, 1010], tBL, END - 0.5, { size: 68 });
+NAME("THE SUNKEN ROAD", [1385, 1010], tSR, tBL - 0.12, { size: 56, dx: -64 }); NAME("BLOODY LANE", [1385, 1010], tBL, END - 0.5, { size: 68 });
 SMOKE(1.84, 2.4); SHOOTCAM(KEYS);

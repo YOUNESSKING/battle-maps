@@ -41,7 +41,7 @@ D.cam(tU-.6,2.4,{x:1330,y:900,s:.95,tilt:13,rot:-.4}); D.drift(tU+1.8,5.2,{push:
 const camp=[[1060,820],[1190,790],[1330,800],[1050,1080],[1190,1110],[1340,1090]].map((p,i)=>{ const u=BX("blue",[[1330,640],[1390,560],[1470,680],[1420,980],[1480,1060],[1540,1150]][i],tU-1.2+.12*i,i?null:"the-army-round-the-town"); D.move(u,[p],tU-.9+.12*i,Math.max(4,t2-tU-1.2)); return u; });
 ARMY("blue",[[1765,534],[1640,650],[1480,850],[1330,915],[1230,955],[1180,1030]],3,tU-.6,t2-tU,t2,{k:.75}); D.slip(tSix,t2-.35,"ABOUT SIX WEEKS",{right:110,top:310,size:58});
 /* ---- t-2 Poffenberger, Davis ---- */
-D.hide(camp,t2-.3,.5); D.to(PF,t2-1.4,1.75,1.15,{dx:-330,dy:-170,tilt:11,rot:-.2}); D.drift(t2+.4,19.2,{push:.05}); GOON(P("t-2","A farmhand")-.3,2.6,40,60,.9);
+D.hide(camp,t2-.3,.5); D.to(PF,t2-1.4,1.75,1.15,{dx:-330,dy:-170,tilt:11,rot:-.2}); D.drift(t2+.4,P("t-2","an empty")-t2-.6,{push:.05}); GOON(P("t-2","an empty")-.1,6.5,14,-6,1.5); GOON(P("t-2","A farmhand")-.3,2.8,30,50,.62); D.drift(P("t-2","A farmhand")+2.6,9,{push:.06});
 const tP=P("t-2","Poffenberger"), tE=P("t-2","an empty"), tI=P("t-2","I had"), tFh=P("t-2","A farmhand"), tA=P("t-2","Alex"), tTh=P("t-2","They had"), tN=P("t-2","at night");
 D.place(PF,{t:tP}); D.pin(PF,"brass",{t:tP,k:1.5,until:t3-.4,id:"pin-poffenberger"}); D.place(PF,{hide:t3-.4});
 

@@ -55,6 +55,8 @@ const WN = (s) => s.toLowerCase().replace(/[^a-z0-9' -]/g, "").replace(/-/g, " "
 const w = (k, ph, n = 1, e = false) => { const L = []; WT[k].forEach((x) => WN(x[0]).forEach((y) => L.push([y, x[1], x[2]]))); const q = WN(ph); for (let i = 0; i + q.length <= L.length; i++) if (q.every((y, j) => L[i + j][0] === y) && --n === 0) return e ? L[i + q.length - 1][2] : L[i][1]; throw new Error(`not spoken in ${k}: ${ph}`); };
 const HERE = (ids, t) => ids.filter((id) => t < TRK[id].gone);
 const LINE = (ids, y, t0, t1, d = 4, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [POS(id, t0)[0], y + (i % 2 ? d : -d)], ease));
+// SET(ids, [y or [x, y] per box], t0, t1): a line that bends, breaks or slants: every box gets its own place
+const SET = (ids, P, t0, t1, st = 0.05, ease = "sine.inOut") => ids.forEach((id, i) => { if (P[i] == null || t0 >= TRK[id].gone) return; const p = POS(id, t0 + st * i); GO(id, t0 + st * i, t1 + st * i, Array.isArray(P[i]) ? P[i] : [p[0], P[i]], ease); });
 const BY = (ids, dx, dy, t0, t1, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => { const p = POS(id, t0); GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [p[0] + dx, p[1] + dy], ease); });
 const VOL = (ids, foe, t, n = 6) => FIRE(HERE(ids, t), foe.filter((f) => typeof f !== "string" || t < TRK[f].gone), t, { step: 0.045, n });   // a whole line fires as one ripple
 const FALLS = (w_, t) => { tl.to(w_.firstElementChild, { rotation: -78, transformOrigin: "50% 100%", duration: 0.55, ease: "power2.in" }, t); tl.to(w_, { autoAlpha: 0, duration: 0.45 }, t + 0.75); };   // a commander is hit: his banner topples, as Ferguson's does
@@ -86,6 +88,6 @@ VOL(["f3", "g2", "f5", "g4", "i1"], ["r1", "r2", "r4", ...X_], t5 + 0.95, 7); VO
 VOL(["r1", "r2", "x1", "x2"], ["f3", "g2"], tFa + 2.1, 5); BY(["f3", "g2", "i1", "i2", "g5", "i3", "i4"], 0, 28, tFa + 0.9, tFa + 2.6); BY(["r1", "r2", "x1", "x2"], 0, 30, tFa + 0.5, tFa + 2.4); BY(["f3", "g2", "i1", "i2"], 6, 14, tSR, tSR + 2.4); BY(["r1", "r2", "x1", "x2"], 6, 22, tSR, tSR + 2.6);
 // the name
 LIGHT("dusk", tFa + 0.5, 3.5, 0.2);
-NAME("THE SUNKEN ROAD", [1385, 1010], tSR, tBL - 0.12, { size: 56 }); NAME("BLOODY LANE", [1385, 1010], tBL, END - 0.5, { size: 68 });
+NAME("THE SUNKEN ROAD", [1385, 1010], tSR, tBL - 0.12, { size: 56, dx: -64 }); NAME("BLOODY LANE", [1385, 1010], tBL, END - 0.5, { size: 68 });
 SMOKE(1.84, 2.4); SHOOTCAM(KEYS);
 }

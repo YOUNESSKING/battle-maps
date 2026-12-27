@@ -55,6 +55,8 @@ const WN = (s) => s.toLowerCase().replace(/[^a-z0-9' -]/g, "").replace(/-/g, " "
 const w = (k, ph, n = 1, e = false) => { const L = []; WT[k].forEach((x) => WN(x[0]).forEach((y) => L.push([y, x[1], x[2]]))); const q = WN(ph); for (let i = 0; i + q.length <= L.length; i++) if (q.every((y, j) => L[i + j][0] === y) && --n === 0) return e ? L[i + q.length - 1][2] : L[i][1]; throw new Error(`not spoken in ${k}: ${ph}`); };
 const HERE = (ids, t) => ids.filter((id) => t < TRK[id].gone);
 const LINE = (ids, y, t0, t1, d = 4, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [POS(id, t0)[0], y + (i % 2 ? d : -d)], ease));
+// SET(ids, [y or [x, y] per box], t0, t1): a line that bends, breaks or slants: every box gets its own place
+const SET = (ids, P, t0, t1, st = 0.05, ease = "sine.inOut") => ids.forEach((id, i) => { if (P[i] == null || t0 >= TRK[id].gone) return; const p = POS(id, t0 + st * i); GO(id, t0 + st * i, t1 + st * i, Array.isArray(P[i]) ? P[i] : [p[0], P[i]], ease); });
 const BY = (ids, dx, dy, t0, t1, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => { const p = POS(id, t0); GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [p[0] + dx, p[1] + dy], ease); });
 const VOL = (ids, foe, t, n = 6) => FIRE(HERE(ids, t), foe.filter((f) => typeof f !== "string" || t < TRK[f].gone), t, { step: 0.045, n });   // a whole line fires as one ripple
 const FALLS = (w_, t) => { tl.to(w_.firstElementChild, { rotation: -78, transformOrigin: "50% 100%", duration: 0.55, ease: "power2.in" }, t); tl.to(w_, { autoAlpha: 0, duration: 0.45 }, t + 0.75); };   // a commander is hit: his banner topples, as Ferguson's does
@@ -77,7 +79,7 @@ GO("c1", t0 - 1.0, t0 + 0.6, [1815, 735]); GO("c3", t0 - 1.0, t0 + 0.7, [1810, 6
 GO("e1", tHe - 0.6, tHe + 1.0, [1822, 720]); GO("c2", tHe - 0.4, tHe + 1.1, [1836, 780]); VOL(G_, ["e1", "c2"], tBu + 0.1, 9); VOL(["e1", "c2", "c3"], G_, tBu + 0.75, 6); LEAVE("c2", tBu + 1.1, 50, 20, 1.1); GO("e1", tBu + 1.3, t3h + 0.6, [1890, 690]); VOL(["c3", "e1"], G_, t3h + 0.9, 5); VOL(G_, ["c3", "e1"], t3h + 1.4, 6);
 PAPERS("left:110px;top:830px", t1 + 0.2, [["ABOUT 3 HOURS", w("h-6", "about three"), 56]]);
 // two regiments
-GO("ny", t1 - 0.6, t1 + 1.6, [1868, 800]); GO("pa", t1 - 0.5, t1 + 1.7, [1900, 850]); PULSE("ny", tNY); PULSE("pa", tPa); TAG("ny", "51ST NEW YORK", 20, -72, tNY, tCl + 0.6, 36); TAG("pa", "51ST PENNSYLVANIA", 60, 72, tPa, tCl + 0.6, 36);
+GO("ny", t1 - 0.6, t1 + 1.6, [1868, 800]); GO("pa", t1 - 0.5, t1 + 1.7, [1900, 850]); PULSE("ny", tNY); PULSE("pa", tPa); TAG("ny", "51ST NEW YORK", 20, -72, tNY, tCl + 0.6, 36); TAG("pa", "51ST PENNSYLVANIA", 262, 6, tPa, tCl + 0.6, 36);
 VOL([...G_], ["ny", "pa"], tNY - 0.5, 6); VIA("ny", [[1805, 822], [1750, 808], [1712, 778]], tCh - 0.1, tCh + 1.5); VIA("pa", [[1805, 826], [1752, 812]], tCh + 0.15, tCh + 1.55); VOL(["ny", "pa"], ["g2", "g3"], tCh + 1.65, 9); VOL(G_, ["ny"], tCh + 2.2, 7); BY(["e2", "e3", "c3"], -34, 10, tCh + 1.0, tCh + 2.8); VOL(["ny", "pa", "c3", "e1"], ["g1", "g2"], tCh + 3.1, 8); VOL(["g1", "g2"], ["ny", "pa"], tCh + 3.7, 7);
 LEAVE("g3", tCl - 0.7, -50, 20, 1.0); LEAVE("g2", tCl - 0.3, -60, 0, 1.1); LEAVE("g1", tCl + 0.1, -80, -20, 1.3);
 // the corps climbs
@@ -88,7 +90,7 @@ const A_ = ["ny", "pa", "e1", "v1", "v2"]; VOL(J_, A_, tLi + 0.7, 8); VOL(A_, J_
 // the wagon and the coffee
 wagon([[1750, 808], [1690, 770], [1620, 752], [1560, 730], [1506, 716]], tB2 + 0.2, Math.max(3, tHc - tB2 + 0.6), END + 1, { s: 26 }); TAG("o1", "23RD OHIO", 30, 90, tOh, tMK - 0.2, 36);
 const J4 = ["j1", "j2", "j4", "j5"]; VOL(J4, A_, tB2 + 2.2, 7); VOL(A_, J4, tCs + 0.6, 7); GO("o1", tCs, tHc + 1.2, [1450, 700]); VOL(J4, [...A_, "o1"], tHc + 0.8, 7); LEAVE("e1", tHc + 1.6, 40, 0, 1.1); GO("e2", tHc + 2.0, tUf + 1.2, [1330, 595]); VOL(["ny", "pa", "v1", "v2"], J4, tUf + 0.3, 7); LEAVE("j4", tUf + 0.9, -50, 0, 1.1);
-PAPERS("right:70px;top:786px", END - 0.7, [["COMMISSARY SERGEANT", tCs, 40], ["WILLIAM McKINLEY", tMK, 58], ["LATER PRESIDENT", tPr, 44, OX], ["OF THE UNITED STATES", tUS, 44, OX]]);
+PAPERS("right:80px;top:64px", END - 0.7, [["COMMISSARY SERGEANT", tCs, 40], ["WILLIAM McKINLEY", tMK, 58], ["LATER PRESIDENT", tPr, 44, OX], ["OF THE UNITED STATES", tUS, 44, OX]]);
 VOL(["j1", "j2", "j5"], ["ny", "pa", "v1"], tMK + 0.7, 6); VOL(["ny", "pa", "e2", "v1", "v2"], ["j1", "j2", "j5"], tPr + 0.2, 7); BY(["ny", "pa", "e2", "v1", "v2"], -30, 0, tPr + 0.8, END); BY(["j1", "j2", "j5"], -26, 0, tPr + 0.8, END); BY(["v3", "e3", "c3", "o1"], -34, -6, tMK, END);
 SMOKE(1.84, 2.2); SHOOTCAM(KEYS);
 }

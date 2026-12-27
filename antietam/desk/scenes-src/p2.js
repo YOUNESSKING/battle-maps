@@ -36,7 +36,7 @@ D.slip(P("p-2","first time"),t3-.5,"FOR THE FIRST TIME",{left:110,bottom:130,siz
 
 D.picture(tPh,P("p-2","battlefield")+.7,{img:"dead_wide_loc_2018671462_dunker_church.jpg",cap:"THE DUNKER CHURCH",credit:"A. Gardner, 1862 · Library of Congress",w:520,h:380,focus:"70% 45%",right:150,top:210,kenburns:{from:[1.26,-6,0],to:[1.24,-6,0]}});
 /* ---- p-3 the Times ---- */
-const NYT={img:"doc_nyt_brady_p5.jpg",pageW:7056,pageH:9776,xh:20,pitch:46.5};
+const NYT={img:"doc_nyt_brady_p5_clean.jpg",pageW:7056,pageH:9776,xh:20,pitch:46.5};
 const tTi=P("p-3","Times"), tCa=P("p-3","Then came"), tIf=P("p-3","If he"), t4=P("p-4","Doctor");
 D.cam(t3-.2,2.4,{x:1620,y:800,s:.42,tilt:20,rot:-1.2}); D.drift(t3+2.3,19,{push:.05});
 D.date(P("p-3","New York")+0,"20 OCTOBER 1862");

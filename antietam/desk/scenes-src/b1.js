@@ -34,7 +34,8 @@ const u=[[1250,560],[1340,650],[1420,740],[1300,880]].map((p,i)=>D.unit("blue",p
 [[1290,585],[1375,680],[1390,800],[1340,900]].forEach((p,i)=>D.move(u[i],[p],tOw,8,"none"));
 D.slip(P(a,"buried"),tDa-.42,"THE UNION ARMY BURIED THE DEAD",S(0,{size:42})); 
 
-ARMY("blue",[[1330,915],[1199,966],[1060,1030],[960,1130],[880,1240],[868,1330]],4,.6,tSu+.4,tOm-.1,{id:"the-army-goes-to-the-river"}); D.hide([u[0],u[1],u[3]],tOne-.1,.5); D.to(SR,tOne-.4,2.6,1.05,{dx:-250,dy:-60}); D.drift(tOne+2.2,10,{push:.05}); GOON(tOm-.3,2.8,30,10,1.08);
+/* burial parties: small squads go over the field, for days */
+[[[1330,915],[1230,830],[1200,740],[1175,650]],[[1440,560],[1500,600],[1510,690],[1480,790]],[[1240,500],[1170,480],[1130,560],[1140,640]]].forEach((r,i)=>ARMY("blue",r,2,.8+.5*i,tOne-1.2-.5*i,tOne-.1,{noroad:1,k:.5,id:i?null:"burial-parties-go-out"})); D.hide([u[0],u[1],u[3]],tOne-.1,.5); D.to(SR,tOne-.4,2.6,1.05,{dx:-250,dy:-60}); D.drift(tOne+2.2,10,{push:.05}); GOON(tOm-.3,2.8,30,10,1.08);
 D.move(u[2],[[1345,745]],tOne,1.8); D.tag(u[2],"130TH PENNSYLVANIA",{t:tHu,dx:58,dy:-34,size:46,rot:0,until:b0-.42,id:"130th-pennsylvania"});
 D.tag([1300,775],"THE SUNKEN ROAD",{t:tSu,dx:-590,dy:62,size:48,rot:-.8,until:b0-.42}); 
 D.slip(P(a,"later said"),b0-.42,"ONE OF ITS MEN, 1904",S(0));
@@ -104,7 +105,7 @@ D.slip(tNn,tFm-.42,"WITHOUT A NAME",S(0,{size:58}));
 D.date(tYr,"YEARS LATER"); D.cam(tYr-.3,3.4,{x:1400,y:640,s:.7,tilt:15,rot:-.6},"sine.inOut"); D.drift(tYr+3.1,14.5,{push:.07});
 
 const BL={img:"doc_bl2_p603.jpg",xh:17,pitch:35.5,pageW:2161,pageH:3229,scrollTo:[],cap:"The editors · Battles and Leaders of the Civil War, vol. 2, p. 603",rot:-.4,left:50};
-strip(tNs,tAn-.42,Object.assign({},BL,{w:1790,h:104,crop:[90,731],top:556,textR:985,nocap:1,marks:[{rect:[264,740,648,38],t:tN2,dur:2.0,id:"mark-not-the-slightest"}]}));
+strip(tEd,tAn-.42,Object.assign({},BL,{w:1790,h:104,crop:[90,731],top:556,textR:985,nocap:1,marks:[{rect:[264,740,648,38],t:tN2,dur:2.0,id:"mark-not-the-slightest"}]}));
 strip(P(e,"that many"),tAn-.42,Object.assign({},BL,{w:1790,h:156,crop:[1008,196],top:704,textR:1910,marks:[{rect:[1016,202,836,38],t:tMy,dur:2.2,id:"mark-many-were-killed"}]}));
 /* the camera wagon */
 D.date(tAn,"19 SEPTEMBER 1862");

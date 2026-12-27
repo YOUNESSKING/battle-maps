@@ -18,13 +18,13 @@ const chapter=(t,kicker,title)=>D.chapter(t+.55,{kicker,kickerT:t,title,darkFrom
 D.init({home:{x:1440,y:850,s:.285,tilt:25,rot:-2}, start:{x:1390,y:1000,s:1.35,tilt:9,rot:0}, breathe:false}); bare(...VALLEY);
 const k="h-7", tLa=P(k,"late"), tHi=P(k,"Ambrose"), tAr=P(k,"arrived"), t17=P(k,"seventeen"), tHF=P(k,"Harpers"), tFe=P(k,"Ferry"), tDive=tFe+.75;
 D.date(0,"17 SEPTEMBER 1862");
-D.cam(.15,2.6,{x:1130,y:1010,s:.8,tilt:14,rot:-.5},"sine.out"); D.drift(2.8,Math.max(.2,tAr-3.1),{push:.03}); D.cam(tAr-.2,3.4,{x:1210,y:1010,s:.98,tilt:12,rot:-.2},"sine.inOut"); D.drift(tAr+3.3,Math.max(.2,tDive-tAr-3.4),{push:.04}); D.cam(tDive,D.DUR-tDive,{x:1330,y:1085,s:6.6,tilt:2,rot:0},"power2.in");
+D.cam(.05,3.0,{x:1010,y:1100,s:.66,tilt:15,rot:-.6},"sine.inOut"); D.drift(3.1,Math.max(.2,tAr-3.4),{push:.03}); D.cam(tAr-.2,3.4,{x:1210,y:1010,s:.98,tilt:12,rot:-.2},"sine.inOut"); D.drift(tAr+3.3,Math.max(.2,tDive-tAr-3.4),{push:.04}); D.cam(tDive,D.DUR-tDive,{x:1330,y:1085,s:6.6,tilt:2,rot:0},"power2.in");
 const U=(s,p)=>still(D.unit(s,p)), rd=[[1262,640],[1285,725],[1300,812],[1270,905]].map(p=>U("red",p)), bl=[[1375,590],[1405,680],[1400,775]].map(p=>U("blue",p));
 /* Burnside's corps climbs from the bridge toward the town; one red box gives way in front of it */
 const bu=[[1420,1010],[1430,1090],[1425,1165]].map(p=>U("blue",p)); [[1330,985],[1338,1062],[1345,1140]].forEach((p,i)=>D.move(bu[i],[p],.8+.2*i,Math.max(3,tAr-1),"sine.inOut")); const gv=U("red",[1300,1010]); D.move(gv,[[1262,985]],1.0,Math.max(2.6,tAr-1.4),"sine.inOut");
 /* the column: one road, one box length between the boxes */
 const RD=[[560,1290],[700,1262],[800,1235],[870,1180],[930,1110],[1000,1045],[1090,1010],[1160,1000],[1205,1060],[1222,1130],[1245,1170]], R=D.path(RD), t0=.35, t1=tFe+.1, lead=D.track(.17).to(t0,t1-t0,1,"sine.inOut"), gap=112;
-[0,1,2,3].forEach(i=>{ const u=D.unit("red",RD[0],{hidden:true}); u.dt=null; const q=t=>lead.at(t)*R.L-i*gap/D.camAt(t).s; u.pos=t=>R.at(Math.max(0,q(t))); let tv=0; while(tv<D.DUR-1&&q(tv)<4) tv+=F1; u.op.to(i?tv:0,.25,1); if(!i) bn(u,"red","A. P. Hill","ap_hill_head.png",tHi,null,{k:1.2,dx:-250,dy:60}); });
+[0,1,2,3].forEach(i=>{ const u=D.unit("red",RD[0],{hidden:true}); u.dt=null; const q=t=>lead.at(t)*R.L-i*gap/D.camAt(t).s; u.pos=t=>R.at(Math.max(0,q(t))); let tv=0; while(tv<D.DUR-1&&q(tv)<4) tv+=F1; u.op.to(i?tv:0,.25,1); if(!i) bn(u,"red","A. P. Hill","ap_hill_head.png",tHi,null,{k:1.2,dx:-230,dy:-80}); });
 D.thread(RD,t0,t1-t0,{colour:"red",until:null,ease:"sine.inOut",w:6}); D.land("hill-arrives",tAr,"the red column is over the river");
 D.num(t17,tDive-.1,{n:"17",caption:"MILES",size:170,right:120,top:150,id:"17-miles"}); D.slip(tHF,tDive-.1,"FROM HARPERS FERRY",{right:110,bottom:130,size:46});
 /* the carved names are measured against boxes and the frame edge: measure again once pictures and fonts are in */

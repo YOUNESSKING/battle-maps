@@ -55,6 +55,8 @@ const WN = (s) => s.toLowerCase().replace(/[^a-z0-9' -]/g, "").replace(/-/g, " "
 const w = (k, ph, n = 1, e = false) => { const L = []; WT[k].forEach((x) => WN(x[0]).forEach((y) => L.push([y, x[1], x[2]]))); const q = WN(ph); for (let i = 0; i + q.length <= L.length; i++) if (q.every((y, j) => L[i + j][0] === y) && --n === 0) return e ? L[i + q.length - 1][2] : L[i][1]; throw new Error(`not spoken in ${k}: ${ph}`); };
 const HERE = (ids, t) => ids.filter((id) => t < TRK[id].gone);
 const LINE = (ids, y, t0, t1, d = 4, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [POS(id, t0)[0], y + (i % 2 ? d : -d)], ease));
+// SET(ids, [y or [x, y] per box], t0, t1): a line that bends, breaks or slants: every box gets its own place
+const SET = (ids, P, t0, t1, st = 0.05, ease = "sine.inOut") => ids.forEach((id, i) => { if (P[i] == null || t0 >= TRK[id].gone) return; const p = POS(id, t0 + st * i); GO(id, t0 + st * i, t1 + st * i, Array.isArray(P[i]) ? P[i] : [p[0], P[i]], ease); });
 const BY = (ids, dx, dy, t0, t1, ease = "sine.inOut") => HERE(ids, t0).forEach((id, i) => { const p = POS(id, t0); GO(id, t0 + 0.04 * i, t1 + 0.04 * i, [p[0] + dx, p[1] + dy], ease); });
 const VOL = (ids, foe, t, n = 6) => FIRE(HERE(ids, t), foe.filter((f) => typeof f !== "string" || t < TRK[f].gone), t, { step: 0.045, n });   // a whole line fires as one ripple
 const FALLS = (w_, t) => { tl.to(w_.firstElementChild, { rotation: -78, transformOrigin: "50% 100%", duration: 0.55, ease: "power2.in" }, t); tl.to(w_, { autoAlpha: 0, duration: 0.45 }, t + 0.75); };   // a commander is hit: his banner topples, as Ferguson's does
@@ -63,19 +65,19 @@ const FALLS = (w_, t) => { tl.to(w_.firstElementChild, { rotation: -78, transfor
 LIVING({ clouds: 0.08, light: "day" });
 const tTx = w("h-3", "First Texas"), t226 = w("h-3", "two hundred"), t186 = w("h-3", "One hundred"), tMa = w("h-3", "Twelfth"), tL2 = w("h-3", "lost two"), tHp = w("h-3", "By half"), t8 = w("h-3", "eight thousand"), tF = w("h-3", "fallen"),
   tSu = w("h-4", "Edwin"), tWW = w("h-4", "West Woods"), tMl = w("h-4", "Lafayette"), tFl = w("h-4", "flank"), t20 = w("h-4", "twenty minutes"), t22 = w("h-4", "twenty two"), tOn = w("h-4", "One of them"), tNk = w("h-4", "neck"), tRe = w("h-4", "Remember");
-const KEYS = [[0, 1405, 905, 2.95], [t226, 1400, 900, 2.85, "sine.inOut"], [t186 + 1.0, 1390, 898, 3.05, "sine.inOut"], [tMa + 0.6, 1450, 868, 2.75, "sine.inOut"], [tHp, 1450, 872, 2.75, "sine.inOut"], [tF, 1440, 885, 2.4, "sine.inOut"], [tSu + 1.6, 1330, 1035, 2.2, "sine.inOut"], [tMl, 1290, 1062, 2.45, "sine.inOut"], [t20 + 2, 1275, 1068, 2.7, "sine.inOut"], [tNk, 1300, 1050, 3.1, "sine.inOut"], [END, 1300, 1046, 3.4, "sine.inOut"]]; CAM_KEYS = KEYS;
+const KEYS = [[0, 1405, 905, 2.95], [t226, 1400, 900, 2.85, "sine.inOut"], [t186 + 0.4, 1352, 896, 3.45, "sine.inOut"], [tMa - 0.5, 1350, 896, 3.55, "sine.inOut"], [tMa + 0.6, 1450, 868, 2.75, "sine.inOut"], [tHp, 1450, 872, 2.75, "sine.inOut"], [tF, 1440, 885, 2.4, "sine.inOut"], [tSu + 1.6, 1330, 1035, 2.2, "sine.inOut"], [tMl, 1290, 1062, 2.45, "sine.inOut"], [t20 + 2, 1275, 1068, 2.7, "sine.inOut"], [tNk, 1300, 1050, 3.1, "sine.inOut"], [END, 1300, 1046, 3.4, "sine.inOut"]]; CAM_KEYS = KEYS;
 BW.dateNow(DAY);
-const BL = { b2: [1298, 826], b4: [1422, 834], m4: [1546, 834], b7: [1608, 826], n1: [1360, 720], n2: [1484, 712], n3: [1670, 720] }, RD = { r1: [1236, 914], h1: [1298, 918], r3: [1360, 914], r4: [1422, 922], h3: [1484, 914], r7: [1608, 922], x1: [1546, 1010] };
+const BL = { b2: [1298, 846], b4: [1422, 822], m4: [1546, 838], b7: [1608, 814], n1: [1360, 720], n2: [1484, 712], n3: [1670, 720] }, RD = { r1: [1236, 902], h1: [1298, 924], r3: [1360, 930], r4: [1422, 922], h3: [1484, 914], r7: [1608, 900], x1: [1546, 1010] };
 Object.entries(BL).forEach(([k, p]) => PUT(k, "allies", p)); Object.entries(RD).forEach(([k, p]) => PUT(k, "british", p));
 const S = ["sa", "sb", "sc", "sd", "se", "sf", "sg", "sh", "si"]; S.forEach((id, i) => PUT(id, "allies", [1960 + 76 * Math.floor(i / 3), 1002 + 58 * (i % 3)]));   // three lines, one behind the other, each running north to south
 const L_ = ["w1", "w2", "w3", "w4"], K_ = ["y1", "y2", "y3"]; [[1130, 1330], [1200, 1340], [1270, 1330], [1340, 1340]].forEach((p, i) => PUT(L_[i], "british", p)); [[960, 1000], [955, 1060], [960, 1120]].forEach((p, i) => PUT(K_[i], "british", p));
 const BB = ["b2", "n1", "b4", "n2", "m4", "b7", "n3"], RR = ["r1", "h1", "r3", "r4", "h3", "x1", "r7"];
 BANR("hooker", "Hooker", "allies", "b7", 0, [150, 170], tHp + 1.5); BANR("jackson", "Jackson", "british", "r1", 0, [-160, 60], tHp + 1.5);
 // fresh boxes step into the gaps, the First Texas goes in alone
-GO("n1", 0.2, 2.2, [1360, 828]); GO("n2", 0.3, 2.4, [1484, 828]); GO("n3", 0.4, 2.6, [1670, 828]); GO("x1", 0.2, 2.0, [1546, 920]);
+GO("n1", 0.2, 2.2, [1360, 834]); GO("n2", 0.3, 2.4, [1484, 812]); GO("n3", 0.4, 2.6, [1670, 800]); GO("x1", 0.2, 2.0, [1546, 920]);
 const TX = TAG("h1", `1ST TEXAS${BAR(RED_C)}<div class="x"></div>`, 0, 285, tTx, tMa - 0.4, 40);
 { const x = TX.querySelector(".x"); x.innerHTML = `<div class="a">226 MEN</div><div class="b" style="color:${OX};font-size:36px;padding:0 10px">186 FELL</div>`; const a = x.querySelector(".a"), b = x.querySelector(".b"); LAND(a, t226); gsap.set(b, { height: 0, opacity: 0, overflow: "hidden" }); tl.to(b, { height: 46, opacity: 1, duration: 0.09 }, t186); }
-GO("h1", tTx + 0.3, tTx + 1.8, [1306, 872]); VOL(BB.slice(0, 4), ["h1", "r3"], tTx + 2.1, 8); VOL(["h1", "r3", "r4"], ["b2", "n1"], t226 + 1.0, 7); VOL(["b2", "n1", "b4"], ["h1"], t186 + 0.4, 9); BARTO(TX, 0.177, t186 + 0.5, 1.6); VOL(RR, BB, t186 + 1.9, 6);
+GO("h1", tTx + 0.3, tTx + 1.8, [1316, 878]); SET(["b2", "n1", "b4"], [[1292, 826], [1360, 800], [1424, 808]], tTx + 0.5, tTx + 1.9); SET(["r3", "r4"], [902, 906], tMa - 1.2, tMa + 0.4); VOL(BB.slice(0, 4), ["h1", "r3"], tTx + 2.1, 8); VOL(["h1", "r3", "r4"], ["b2", "n1"], t226 + 1.0, 7); VOL(["b2", "n1", "b4"], ["h1"], t186 + 0.4, 9); BARTO(TX, 0.177, t186 + 0.5, 1.6); VOL(RR, BB, t186 + 1.9, 6);
 LEAVE("h1", tMa - 0.6, 0, 60, 1.0);
 // the Twelfth Massachusetts
 const MA = TAG("m4", `12TH MASSACHUSETTS${BAR(BLUE_C)}<div class="b" style="color:${OX}">LOST 2 OF EVERY 3</div>`, -80, -126, tMa, tHp - 0.1, 40); { const b = MA.querySelector(".b"); gsap.set(b, { height: 0, opacity: 0, overflow: "hidden" }); tl.to(b, { height: 46, opacity: 1, duration: 0.09 }, tL2); }

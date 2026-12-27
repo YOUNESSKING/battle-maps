@@ -51,14 +51,14 @@ const reds=[
   WALK("red",RR,redLead,4,122,[[t9+1.4,Math.max(3.4,t3c+1.4-t9-1.2),[[1372,939],[1330,942]]],[tGa+.9,4.2,[[1290,948],[1256,900],[1272,872],[RX,LINE[4]]]]],.05)];                                // Walker: Loudoun Heights
 D.land("lee-crosses",tAc,"the red column is on the river");
 D.thread(RR.slice(0,6),.2,tFr,{colour:"red",until:t9+1.2,ease:"none",w:6});
-bn(reds[0],"red","Lee","lee_head.png",tLee,tIf-.1,{dx:-190,dy:70,k:1.2}); bn(reds[0],"red","Lee","lee_head.png",t14+1.6,tNi-.3,{dx:-215,dy:175,k:1.2,id:"banner-lee-pass"});
+bn(reds[0],"red","Lee","lee_head.png",tLee,t9+.2,{dx:-190,dy:70,k:1.2}); bn(reds[0],"red","Lee","lee_head.png",tRe-1.6,tIf-.1,{dx:-122,dy:74,k:1.2,id:"banner-lee-split"}); bn(reds[0],"red","Lee","lee_head.png",t14+1.6,tNi-.3,{dx:-215,dy:222,k:1.2,id:"banner-lee-pass"});
 /* ---- McClellan: Washington, Rockville, Frederick, South Mountain, the east bank ---- */
 const BR=[[1555,1105],[1512,1030],[1470,962],[1432,905],[1418,874],[1395,868],[1370,861],[1343,842],[1331,831]], BL=D.path(BR), blueLead=D.track(0), atF=BL.L*.70;
 blueLead.to(tMc-.2,t9-tMc,atF*.60,"power1.out").to(t9+.2,tIf-t9,atF*.72,"none").to(tIf-.1,t13-tIf+.6,atF*1.0,"none").to(tNo,t14-tNo,atF*1.06,"none");
 const BX=1324, BY=[812,830,848,866,884], PASS=[[1366,796],[1372,824],[1370,852],[1358,884],[1408,838]];
 const blues=[0,1,2,3,4].map(i=>WALK("blue",BR,blueLead,i,112,[[t14+.1*i,2.6+.15*i,[[1385,865],PASS[i]]],[tDk-.6+.1*i,1.6,[[PASS[i][0]-10,PASS[i][1]]]],[tFs-1.4+.25*i,3.2,[[1343,842],[BX+16,BY[i]+[10,6,2,1,0][i]],[BX,BY[i]]]],...(i<2?[[t16+.3+.45*i,Math.max(3,tX-t16+1.2),[[1319,806+4*i],[1311,800+2*i],[1303-6*i,806+3*i]]]]:[])],tMc-.1+.12*i));
 D.thread(BR.slice(0,5),tMc,t13-tMc,{colour:"blue",until:t14,ease:"none",w:6});
-bn(blues[0],"blue","McClellan","mcclellan_head.png",tMc,tNi-.3,{dx:200,dy:40,k:1.2});
+bn(blues[0],"blue","McClellan","mcclellan_head.png",tMc,tNi-.3,{dx:128,dy:22,k:1.2});
 KEY(P(a,"Union"),t9-.1);
 /* a-1: what Lee wrote from Frederick */
 name("frederick",tFr,t14-.1);
@@ -70,6 +70,8 @@ const gar=still(D.unit("blue",[1302,918],{t:tGn,id:"garrison"})); D.ring([1302,9
 /* a-3: the lost orders */
 D.date(t13,"13 SEPTEMBER 1862");
 const sh=document.createElement("div"); sh.style.cssText="position:absolute;left:1340px;top:560px;width:430px;height:300px;opacity:0;box-shadow:12px 18px 34px rgba(0,0,0,.6),inset 0 0 60px rgba(120,88,40,.35);background:repeating-linear-gradient(180deg,rgba(60,42,20,0) 0 25px,rgba(60,42,20,.20) 25px 28px),linear-gradient(90deg,rgba(90,64,28,0) 49.2%,rgba(90,64,28,.42) 50%,rgba(255,250,232,.5) 50.8%,rgba(255,250,232,0) 54%),linear-gradient(135deg,#ece0c2,#dccba3)"; document.querySelector("#scr").appendChild(sh);
+/* faint ink lines in a running hand: no letter can be read, no text is claimed */
+{ let q=7; const rnd=()=>(q=(q*16807)%2147483647)/2147483647; let h=""; for(const [x0,x1] of [[20,196],[232,408]]) for(let j=0;j<10;j++){ let x=x0+(j?0:22), y=23+j*28, e=x1-(j===9?80:rnd()*26); while(x<e){ const n=2+Math.floor(rnd()*5); h+=`M${x.toFixed(1)} ${y}`; for(let i=0;i<n;i++){ const a=4+rnd()*4, u=rnd()<.22?13:5+rnd()*2; h+=`q${(a*.2).toFixed(1)} ${(-u).toFixed(1)} ${(a*.7).toFixed(1)} ${(-u*.4).toFixed(1)}t${(a*.6).toFixed(1)} ${(u*.4).toFixed(1)}`; x+=a*1.3; } x+=6+rnd()*4; } } sh.innerHTML=`<svg width="430" height="300" style="position:absolute;inset:0"><path d="${h}" fill="none" stroke="#3a2a18" stroke-opacity=".62" stroke-width="1.7" stroke-linecap="round"/></svg>`; }
 { const sy=D.track(620).to(tPa-.4,.4,0,"power3.out").to(t14-.5,.5,-80,"power2.in"), so=D.track(0).set(tPa-.4,1).to(t14-.4,.4,0), sr=D.track(9).to(tPa-.4,.4,-3,"power2.out"); D.always(t=>{ sh.style.opacity=so.at(t); sh.style.transform=`translateY(${sy.at(t).toFixed(1)}px) rotate(${sr.at(t).toFixed(2)}deg)`; }); }
 D.land("the-lost-orders",tPa,"a folded sheet of paper lands beside Frederick"); D.slip(tCo,t14-.4,"LEE’S ORDERS",{left:1390,top:885,size:52,rot:-3,ox:true});
 /* "where the pieces of his army were going": each road is drawn once more, one after the other */
@@ -77,7 +79,7 @@ D.land("the-lost-orders",tPa,"a folded sheet of paper lands beside Frederick"); 
 ARMY("blue",[[1432,905],[1418,874],[1398,868],[1384,865]],2,tNo,t14-tNo+.3,t14+.5,{noroad:1,id:"the-union-army-sets-off"});
 /* a-4: South Mountain */
 D.date(t14,"14 SEPTEMBER 1862");
-D.ring([1343,843],tSM,{w:330,h:330,until:tNi-.1,id:"ring-south-mountain"}); D.tag([1343,843],"SOUTH MOUNTAIN",{t:tSM,dx:-630,dy:165,size:46,rot:-.6,until:tNi-.1});
+D.ring([1343,843],tSM,{w:330,h:330,until:tNi-.1,id:"ring-south-mountain"}); D.tag([1343,843],"SOUTH MOUNTAIN",{t:tSM,dx:-600,dy:-342,size:46,rot:-.6,until:tNi-.1});
 D.num(t5,tNi-.2,{n:"ABOUT 5,000",caption:"LOST, BOTH SIDES",size:110,right:70,top:800,id:"5000-south-mountain"});
 D.night(tDk-.4,true); D.slip(tGi,tTh-.1,"BACK ACROSS THE RIVER",S(0,{size:48})); D.slip(tJa,t12-.4,"WORD FROM JACKSON",S(0,{size:50,ox:true}));
 D.ring([1302,918],tH2,{w:190,h:130,until:tGa-.2,id:"ring-ferry-2"});
