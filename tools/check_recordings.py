@@ -103,8 +103,9 @@ def main():
     ed = os.path.join(F, a.edit) if a.edit else f"{F}/build/edit.json"
     if os.path.exists(ed):                       # mix_a_km.py: a bed opens sound/es/ES_<track>*.wav (all of them, summed), an effect sound/es/ES_*<sound>*.wav (exactly one)
         D = json.load(open(ed)); beds, fx = D.get("beds") or [], D.get("fx") or []
-        for b in beds: unlisted(f"sound/es/ES_{b['track']}*.wav", f"{os.path.relpath(ed, F)} bed {b['track']}")
-        for v in fx: unlisted(f"sound/es/ES_*{v['sound']}*.wav", f"{os.path.relpath(ed, F)} fx at {v.get('t')}")
+        sd = (D.get("sound_dir") or "sound/es").strip("/")          # "sound_dir": the film's own folder of free sounds, files named by their title alone
+        for b in beds: unlisted(f"sound/es/ES_{b['track']}*.wav" if sd == "sound/es" else f"{sd}/{b['track']}.wav", f"{os.path.relpath(ed, F)} bed {b['track']}")
+        for v in fx: unlisted(f"{sd}/ES_*{v['sound']}*.wav", f"{os.path.relpath(ed, F)} fx at {v.get('t')}")
         checked.append(f"{os.path.relpath(ed, F)} ({len(beds)} beds, {len(fx)} effects)")
     elif a.edit: out.append(f"LIST    no edit at {a.edit}"); wrong += 1
 

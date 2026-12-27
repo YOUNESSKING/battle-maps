@@ -7,7 +7,7 @@ import argparse, glob, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import sound_km as S, numpy as np, soundfile as sf
 from scipy.ndimage import uniform_filter1d, maximum_filter1d
 a = argparse.ArgumentParser(); a.add_argument("--from", dest="a", type=float, default=0); a.add_argument("--to", dest="b", type=float); a.add_argument("--voice", default="auto"); a.add_argument("--stand-in", action="store_true"); a.add_argument("--out", default=f"{S.K}/build/KM_mix_A.wav"); a = a.parse_args()
-SR, db, ED = S.SR, S.db, S.ED; L = ED.load(); f0, f1 = S.window(L, a.a, a.b); T0 = f0 / 30; n = int(round((f1 - f0) / 30 * SR)); F = 1 / 30; ES = f"{S.K}/sound/es"
+SR, db, ED = S.SR, S.db, S.ED; L = ED.load(); f0, f1 = S.window(L, a.a, a.b); T0 = f0 / 30; n = int(round((f1 - f0) / 30 * SR)); F = 1 / 30; ES = f"{S.K}/{L['E'].get('sound_dir', 'sound/es')}"
 rms = lambda x: float(np.sqrt(np.mean(x.astype(np.float64) ** 2)) + 1e-9); dB = lambda x: 20 * np.log10(x + 1e-9)
 vf, vn = S.voice_file(a.voice); k = S.locked(L, f0, f1, vf)
 vo = S.load(vf)[:, :1].copy(); i0 = int(round(T0 * SR)); allv = np.abs(vo).max(1) > .02; vr = rms(vo[allv]); vo = S.fit(vo[i0:], n); voiced = np.abs(vo).max(1) > .02; vo = vo * (db(-20) / vr)     # voice at -20 dB RMS where it speaks
@@ -18,7 +18,7 @@ print(f"voice peaks: held under {dB(_c):.1f} dB before the mix; turned down more
 env = uniform_filter1d(voiced.astype(np.float32), int(.35 * SR)); gap = 1 - np.clip(uniform_filter1d(voiced.astype(np.float32), int(1.6 * SR)) * 8, 0, 1)
 # ------------------------------------------------ music: one bed after another, slow level ride, 4 s crossfades in the chapter gaps
 def track(name):
-    fs = sorted(glob.glob(f"{ES}/ES_{name}*.wav"))
+    fs = sorted(glob.glob(f"{ES}/ES_{name}*.wav") or glob.glob(f"{ES}/{name}.wav"))
     if not fs: return None
     x = [S.load(f) for f in fs]; m = min(map(len, x)); return sum(q[:m] for q in x)          # stems (without the drum stem) are summed
 def ride(x, target=-37.0):
@@ -26,20 +26,20 @@ def ride(x, target=-37.0):
     h = SR // 10; m = len(x) // h; e = np.array([rms(x[i * h:(i + 1) * h]) for i in range(m)]) ** 2; e = dB(np.sqrt(uniform_filter1d(e, 100, mode="nearest"))); ref = np.median(e); g = np.clip(.75 * (ref - e), -12, 18)
     g = uniform_filter1d(g, 40, mode="nearest"); y = x * db(np.interp(np.arange(len(x)), np.arange(m) * h + h / 2, g)).astype(np.float32)[:, None]; return y * db(target - dB(rms(y)))
 mu = np.zeros((n, 2), np.float32); used = []; XF = 4.0; Tn = f1 / 30; cached = {}
-if a.stand_in or not glob.glob(f"{ES}/ES_Down to Seconds*.wav"):
+if a.stand_in or track(L["E"]["beds"][0]["track"]) is None:
     m = S.load(f"{S.K}/assets/media/music.wav")[i0:]; mu = S.fit(ride(m), n); used = ["STAND-IN: the locked music bed"]; print("NOTE: stand-in music (no Epidemic files)")
 else:
     B = L["E"]["beds"]
     for j, b in enumerate(B):
-        s = ED.tm(b["from"]); e = L["n"] / 30 if b["to"] == "end" else ED.tm(b["to"]); lo = s - (XF / 2 if j else 0); hi = e + (XF / 2 if j + 1 < len(B) else 0)
+        s = ED.tm(b["from"]); e = L["n"] / 30 if b["to"] == "end" else ED.tm(b["to"]); XI = b.get("xf", XF); XO = B[j + 1].get("xf", XF) if j + 1 < len(B) else 0; lo = s - (XI / 2 if j else 0); hi = e + XO / 2
         if hi <= T0 or lo >= Tn: continue
         if b["track"] not in cached:
             x = track(b["track"])
-            if x is None: raise SystemExit(f"sound/es: no file for the bed {b['track']!r}")
+            if x is None: raise SystemExit(f"{os.path.basename(ES)}: no file for the bed {b['track']!r}")
             cached[b["track"]] = ride(x)
         x = cached[b["track"]]; off = len(x) / SR - (hi - lo) if b["in"] == "align_end" else b["in"]; m = int(round((hi - lo) * SR)); o = int(round(off * SR)); y = np.zeros((m, 2), np.float32); q = x[max(0, o):max(0, o) + m - max(0, -o)]; y[max(0, -o):max(0, -o) + len(q)] = q
-        t = np.arange(m) / SR; w = np.ones(m, np.float32); fi = XF if j else b.get("fade_in", 1.5); w *= np.sin(np.clip(t / fi, 0, 1) * np.pi / 2)
-        if j + 1 < len(B): w *= np.cos(np.clip((t - (m / SR - XF)) / XF, 0, 1) * np.pi / 2)
+        t = np.arange(m) / SR; w = np.ones(m, np.float32); fi = XI if j else b.get("fade_in", 1.5); w *= np.sin(np.clip(t / fi, 0, 1) * np.pi / 2)
+        if j + 1 < len(B): w *= np.cos(np.clip((t - (m / SR - XO)) / XO, 0, 1) * np.pi / 2)
         else: EF = L["E"].get("end_fade", 3.5); w *= np.sin(np.clip((m / SR - t) / EF, 0, 1) * np.pi / 2) ** 2          # the bed plays to the last frame (gate K1: no hole up to 2 s before the end)
         p = int(round((lo - T0) * SR)); y *= w[:, None]; u0, u1 = max(0, p), min(n, p + m); mu[u0:u1] += y[u0 - p:u1 - p]; used.append(f"{b['track']} {max(lo, T0):.0f}-{min(hi, Tn):.0f} s"); short = o + m - len(x)
         if short > 3 * SR: print(f"WARNING bed {b['track']} ends {short / SR:.1f} s before its section does")
@@ -57,7 +57,7 @@ print("music stem, quietest 2 s windows:", ", ".join(f"{mw[j]:.1f} dB at {T0 + j
 fx = np.zeros((n, 2), np.float32); onset = lambda x: int(np.argmax(np.abs(x).max(1) > .25 * np.abs(x).max()))
 def put(x, t, g, on):
     i = int(round((t - T0) * SR)) - on; j = max(0, -i); i = max(0, i); y = x[j:j + max(0, n - i)] * g; fx[i:i + len(y)] += y
-tapf = glob.glob(f"{ES}/ES_*Tap On Paper*.wav"); cf = sorted(glob.glob(f"{ES}/ES_*Card*.wav")); ntap = ncard = 0; gapv = []; nodesk = []
+tapf = glob.glob(f"{ES}/ES_*Tap On Paper*.wav") + glob.glob(f"{ES}/pin tap.wav"); cf = sorted(glob.glob(f"{ES}/ES_*Card*.wav") + glob.glob(f"{ES}/card place *.wav")); ntap = ncard = 0; gapv = []; nodesk = []
 if tapf and cf:
     tap = S.load(tapf[0]); C = [S.load(f) for f in cf]; ev = []
     mute = [(c["f0"], c["f1"]) for c in L["clips"] if not c.get("sounds")]
@@ -68,6 +68,7 @@ if tapf and cf:
         see = lambda t: p["f0"] <= ED.fr(t) < p["f1"] and T0 <= t < Tn and not any(x <= ED.fr(t) < y for x, y in mute)
         ev += [(c["t"] + p["scene_start"], "tap") for c in J["land"] if (c["id"].startswith("pin") or "pin touches" in c["what"]) and see(c["t"] + p["scene_start"])]; ev += [(t + p["scene_start"], "card") for t in J["paper"] if see(t + p["scene_start"])]
     for v in ED.overlays(L["E"]): ev += [(t + v["start"], "card") for t in v["land"]["paper"] if T0 <= t + v["start"] < Tn]          # the page over the battle
+    joins = [p["f0"] / 30 for p in L["R"]]; ev = [(t, q) for t, q in ev if q == "tap" or not any(-.05 <= t - j < .15 for j in joins)]          # a paper that is already there when a scene opens does not land: no sound
     hits = [ED.tm(v["t"]) for v in L["E"].get("fx", [])]; last = {}; pins = [t for t, q in ev if q == "tap"]
     for t, q in sorted(set(ev)):
         if t - last.get(q, -9) < .3 or q == "card" and any(abs(t - s) < .12 for s in pins) or q == "card" and any(abs(t - s) < .1 for s in hits): continue
@@ -83,6 +84,14 @@ if tapf and cf:
         m = min(len(x) // 4, int(.25 * SR if v.get("sync") else .04 * SR)); x[-m:] *= np.linspace(1, 0, m)[:, None] ** 2
         if v.get("sync"): x[:m] *= np.linspace(0, 1, m)[:, None] ** 2
         on = int(np.argmax(uniform_filter1d((x ** 2).mean(1), SR // 5))) if v.get("sync") == "loudest" else onset(x); put(x, t if v.get("sync") else t + F, db(v["db"]) / np.abs(x).max(), on); print(f"fx {t:7.2f} s  {v['what']}")
+    AC = f"{S.K}/build/air_curves.json"
+    if L["E"].get("air"):                                                                                # the wind of dives, rises and swings, opened with the camera's own speed
+        import free_sounds_km as FS
+        if not os.path.exists(AC): raise SystemExit("no build/air_curves.json: run python3 tools/air_curves_km.py VIDEO first")
+        for i, v in enumerate(json.load(open(AC))["air"]):
+            if not T0 - 5 <= v["a"] < Tn + 5: continue
+            y = FS.air(np.array(v["curve"]), 30, 5 + 11 * i % 150, f"{ES}/storm_arwen.wav") * db(v["db"]); j = int(round((v["a"] - T0) * SR)); q = max(0, -j); j = max(0, j); y = y[q:q + max(0, n - j)]; fx[j:j + len(y)] += y
+            print(f"air {v['a']:7.2f}-{v['b']:.2f} s, loudest at {v['a'] + float(np.argmax(v['curve'])) / 30:.2f} s  {v['what']}")
     fx *= (1 - .35 * env)[:, None]
 g = np.float32(db(-20) / vr); kit = S.fit(S.load(k["fx"]), n); kit *= g; kit *= (1 - .35 * env)[:, None]                    # the kit cues (zoom sound, ticks)
 from scipy.ndimage import maximum_filter1d

@@ -162,7 +162,7 @@ def g_pack():
     if len(ti) < 3: bad.append(f"{len(ti)} titles found in titles.txt, 3 wanted")
     bad += ["title too long, " + x for x in long]
     if D:
-        lk = re.findall(r"https?://\S+|www\.\S+|\b[\w-]+\.(?:com|org|net|io|gov|link|ly|co|tv)\b(?:/\S*)?", D, re.I)
+        lk = re.findall(r"https?://\S+|www\.\S+|\b[\w-]+\.(?:com|org|net|io|gov|link|ly|co|tv)\b(?:/\S*)?", D.replace("Kevin MacLeod (incompetech.com)", ""), re.I)          # the credit his free licence asks for
         if lk: bad.append(f"link in the description: {lk[0]}")
         if len(D) > 5000: bad.append(f"description has {len(D)} characters (5000 at most)")
         if re.search(r"\(no ai\)", D, re.I) or not re.search(r"AI-generated|synthetic voice", D): bad.append("the AI disclosure is missing or says (No AI)")

@@ -25,7 +25,7 @@ assert int(last[0]) * 60 + int(last[1]) < length, "last chapter is after the end
 BEFORE = ["Listen to the whole film once. No tool can hear tone.",
           "Clara Barton's photograph (thumbnail A and the film): the Library of Congress page gives no rights statement. Read the item page before publishing.",
           "Elliott map (New York Public Library): the rights statement was not read by us.",
-          "Music and sound effects are licensed through Epidemic Sound: the subscription must be active and this channel linked to it on the day of publishing."]
+          "Music is by Kevin MacLeod under Creative Commons By Attribution 4.0: free for monetized videos as long as the credit stays in the description. Do not remove it. The film uses no Epidemic Sound file."]
 STEPS = ["Upload the film; paste title A, the description and the tags; upload thumb_A.jpg.",
          "Tick 'altered or synthetic content'. Not made for kids.",
          "Test & Compare: thumb_B.jpg against thumb_A.jpg; titles B and C against A.",

@@ -35,16 +35,21 @@ desk("e3", "e-6", "e-6", dissolve=0, swing=14); desk("c1", "c-1", "c-2"); desk("
 passes = [{"id": "dive1b", "with": "v9_opening", "dir": "down", "cut": 28.3, "slow": 1.7}, {"id": "dive1", "without": "v9_opening", "dir": "down", "cut": "k-2"}] + [dict(id=i, dir="up", cut=c) for i, c in UP] + [dict(id=i, dir="down", cut=c, slow=1.7) for i, c, _ in DOWN]
 clips = [dict(id="rise_n1", at="n-1", **{"in": 0}, dur=3.6, src=["kit_shots/out/rise_n1.mp4"], dissolve=0, dissolve_out=4, sounds=True, _="the real 3D rise off the field (tools/v9_rise_km.py); the clouds of rise2 open over it"),
          dict(id="pullback", at="end", **{"in": 0}, dur=7.0, src=["kit_shots/out/pullback.mp4"], dissolve=6, _="the lamp-lit desk; the tail holds on its last frame")]
-wind = "Organic, Wind, Strong Medium"
-fx = [dict(t=r(c - 2.6), sound=wind, db=-19, what="the fall into the map: " + i) for i, c, _ in DOWN] + [dict(t=c if isinstance(c, str) else c, sound=wind, db=-22, what="up from the battle: " + i) for i, c in UP]
-fx += [{"t": k, "sound": wind, "db": -23, "from": 2.05, "to": 2.95, "sync": "loudest", "what": "the camera swings to the next map"} for k in ("w-4", "e-6")]
+# air: the wind of a dive, a rise, a swing. Only WHERE it may sound is said here; how loud and bright it is at each frame is the camera's own speed, measured on the picture (tools/air_curves_km.py)
+sec = lambda c: S(c) if isinstance(c, str) else c
+air = [dict(a=r(c - 3.2), b=r(c + 1.6), db=-23, what="the fall into the map: " + i) for i, c, _ in DOWN] + [dict(a=r(sec(c) - .4), b=r(sec(c) + (4.5 if c == "n-1" else 3.0)), db=-27, what="up from the battle: " + i) for i, c in UP]
+air += [dict(a=r(S(k) - 1), b=r(S(k) + 1), db=-30, what="the camera swings to the next map") for k in ("w-4", "e-6")] + [dict(a=r(T["duration"] - .2), b=r(T["duration"] + 6.5), db=-31, what="the last pull-back")]
+fx = []
+# music: one free track per part of the story (sources and licences: sound/FREE_SOURCES.md); it changes where the picture changes
 bed = lambda t, a, b, i=0, **o: {"track": t, "from": a, "to": b, "in": i, **o}
-beds = [bed("Down to Seconds", 0, "a-1 -2.0", 26, fade_in=1.5), bed("There Is Still Time", "a-1 -2.0", "h-3 -2.0"), bed("Seasick", "h-3 -2.0", "h-7 -2.0"), bed("Down to Seconds", "h-7 -2.0", "n-1 -2.0", 60), bed("Incertitude", "n-1 -2.0", "w-1 -2.0", 8), bed("Eaux", "w-1 -2.0", "b-1 -2.0"),
-        bed("Incertitude", "b-1 -2.0", "p-1 -2.0", 112), bed("Whispering Horizon", "p-1 -2.0", "t-1 -2.0", 28), bed("There Is Still Time", "t-1 -2.0", "e-1 -2.0", 60), bed("Eaux", "e-1 -2.0", "c-1 -2.0", 10), bed("Incertitude", "c-1 -2.0", "m-1 -2.0", 130), bed("Whispering Horizon", "m-1 -2.0", "m-5", 100), bed("Boxes of Memories", "m-5", "end", 1)]
+night6 = dict(UP)["rise_j6"]
+beds = [bed("Lost Frontier", 0, 28.3, fade_in=1.5), bed("Oppressive Gloom", 28.3, "k-4", xf=1.5), bed("Dissappointment", "k-4", "a-1"), bed("The Escalation", "a-1", "h-2"), bed("The Descent", "h-2", night6, xf=1.5), bed("Grim League", night6, "h-8", 60),
+        bed("Dark Times", "h-8", "w-1"), bed("Plaint", "w-1", "b-1"), bed("Lost Time", "b-1", "p-1"), bed("On the Passing of Time", "p-1", "t-1"), bed("Relent", "t-1", "e-1"), bed("Death of Kings", "e-1", "e-5"), bed("Blue Feather", "e-5", "c-1", 60),
+        bed("Decline", "c-1", "m-1"), bed("Heavy Heart", "m-1", "end", "align_end")]
 E = {"_": "THE EDIT of the film, WRITTEN BY tools/make_edit.py (edit that). Format: tools/README_km.md. Times are film seconds, or a paragraph id with an offset. A piece runs from its 'from' to the next piece's 'from'.",
      "tail": 16, "tail_live": 1, "tail_zoom": .04, "end_fade": 1.5, "key_rows": [["blue", "UNION"], ["red", "CONFEDERATE"]], "pieces": P, "switches": {"v9_opening": "build/v9/opening.mp4"}, "patches": [], "passes": passes, "clips": clips, "furniture_patch": {},
      "overlays": [dict(id=i, kind="overlay", paras=[k, k]) for i, k in (("ovl_h2", "h-2"), ("ovl_h8", "h-8"))],
-     "cards": [{"kicker": "CHAPTER 2", "title": "THE LONGEST NIGHT", "from": "h-8.end +0.05", "kicker_at": "h-8.end +0.8", "title_at": "h-8.end +1.4", "until": "n-1 -1.1", "lift": .333}], "fx": fx, "beds": beds}
+     "cards": [{"kicker": "CHAPTER 2", "title": "THE LONGEST NIGHT", "from": "h-8.end +0.05", "kicker_at": "h-8.end +0.8", "title_at": "h-8.end +1.4", "until": "n-1 -1.1", "lift": .333}], "fx": fx, "air": air, "sound_dir": "sound/free", "beds": beds}
 json.dump(E, open("build/edit.json", "w"), indent=1, ensure_ascii=False)
 D0 = "17 SEPTEMBER 1862"
 def fu(s, first, time=(), key=(), hide=()): t0 = S(first); q = lambda x: x if x is None or isinstance(x, str) else r(x - t0); return dict(scene=s, date=[[0, D0]], time=[[r(a - t0), b] for a, b in time], key=[[r(a - t0), r(b - t0)] for a, b in key], hide=[[r(a - t0), r(b - t0)] for a, b in hide])

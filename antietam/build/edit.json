@@ -137,7 +137,8 @@
    ],
    "src_in": 6.067,
    "speed": 1,
-   "dissolve": 8,
+   "dissolve": 0,
+   "matte": "cloud",
    "from": 241.07,
    "_": "the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"
   },
@@ -209,7 +210,8 @@
    ],
    "src_in": 0.2,
    "speed": 1,
-   "dissolve": 8,
+   "dissolve": 0,
+   "matte": "cloud",
    "from": 338.91,
    "_": "the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"
   },
@@ -270,7 +272,8 @@
    ],
    "src_in": 0.2,
    "speed": 1,
-   "dissolve": 8,
+   "dissolve": 0,
+   "matte": "cloud",
    "from": 381.44,
    "_": "the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"
   },
@@ -331,7 +334,8 @@
    ],
    "src_in": 0.2,
    "speed": 1,
-   "dissolve": 8,
+   "dissolve": 0,
+   "matte": "cloud",
    "from": 436.74,
    "_": "the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"
   },
@@ -724,165 +728,181 @@
    "lift": 0.333
   }
  ],
- "fx": [
+ "fx": [],
+ "air": [
   {
-   "t": 239.67,
-   "sound": "Organic, Wind, Strong Medium",
-   "db": -19,
+   "a": 239.07,
+   "b": 243.87,
+   "db": -23,
    "what": "the fall into the map: dive2"
   },
   {
-   "t": 337.51,
-   "sound": "Organic, Wind, Strong Medium",
-   "db": -19,
+   "a": 336.91,
+   "b": 341.71,
+   "db": -23,
    "what": "the fall into the map: dive_j5"
   },
   {
-   "t": 380.04,
-   "sound": "Organic, Wind, Strong Medium",
-   "db": -19,
+   "a": 379.44,
+   "b": 384.24,
+   "db": -23,
    "what": "the fall into the map: dive_j6"
   },
   {
-   "t": 435.34,
-   "sound": "Organic, Wind, Strong Medium",
-   "db": -19,
+   "a": 434.74,
+   "b": 439.54,
+   "db": -23,
    "what": "the fall into the map: dive_j7"
   },
   {
-   "t": "k-4",
-   "sound": "Organic, Wind, Strong Medium",
-   "db": -22,
+   "a": 68.31,
+   "b": 71.71,
+   "db": -27,
    "what": "up from the battle: rise1"
   },
   {
-   "t": 332.07,
-   "sound": "Organic, Wind, Strong Medium",
-   "db": -22,
+   "a": 331.67,
+   "b": 335.07,
+   "db": -27,
    "what": "up from the battle: rise_j5"
   },
   {
-   "t": 374.61,
-   "sound": "Organic, Wind, Strong Medium",
-   "db": -22,
+   "a": 374.21,
+   "b": 377.61,
+   "db": -27,
    "what": "up from the battle: rise_j6"
   },
   {
-   "t": 426.12,
-   "sound": "Organic, Wind, Strong Medium",
-   "db": -22,
+   "a": 425.72,
+   "b": 429.12,
+   "db": -27,
    "what": "up from the battle: rise_j7"
   },
   {
-   "t": 449.64,
-   "sound": "Organic, Wind, Strong Medium",
-   "db": -22,
+   "a": 449.24,
+   "b": 452.64,
+   "db": -27,
    "what": "up from the battle: rise_s5"
   },
   {
-   "t": "n-1",
-   "sound": "Organic, Wind, Strong Medium",
-   "db": -22,
+   "a": 492.93,
+   "b": 497.83,
+   "db": -27,
    "what": "up from the battle: rise2"
   },
   {
-   "t": "w-4",
-   "sound": "Organic, Wind, Strong Medium",
-   "db": -23,
-   "from": 2.05,
-   "to": 2.95,
-   "sync": "loudest",
+   "a": 661.52,
+   "b": 663.52,
+   "db": -30,
    "what": "the camera swings to the next map"
   },
   {
-   "t": "e-6",
-   "sound": "Organic, Wind, Strong Medium",
-   "db": -23,
-   "from": 2.05,
-   "to": 2.95,
-   "sync": "loudest",
+   "a": 1287.53,
+   "b": 1289.53,
+   "db": -30,
    "what": "the camera swings to the next map"
+  },
+  {
+   "a": 1599.69,
+   "b": 1606.39,
+   "db": -31,
+   "what": "the last pull-back"
   }
  ],
+ "sound_dir": "sound/free",
  "beds": [
   {
-   "track": "Down to Seconds",
+   "track": "Lost Frontier",
    "from": 0,
-   "to": "a-1 -2.0",
-   "in": 26,
+   "to": 28.3,
+   "in": 0,
    "fade_in": 1.5
   },
   {
-   "track": "There Is Still Time",
-   "from": "a-1 -2.0",
-   "to": "h-3 -2.0",
+   "track": "Oppressive Gloom",
+   "from": 28.3,
+   "to": "k-4",
+   "in": 0,
+   "xf": 1.5
+  },
+  {
+   "track": "Dissappointment",
+   "from": "k-4",
+   "to": "a-1",
    "in": 0
   },
   {
-   "track": "Seasick",
-   "from": "h-3 -2.0",
-   "to": "h-7 -2.0",
+   "track": "The Escalation",
+   "from": "a-1",
+   "to": "h-2",
    "in": 0
   },
   {
-   "track": "Down to Seconds",
-   "from": "h-7 -2.0",
-   "to": "n-1 -2.0",
+   "track": "The Descent",
+   "from": "h-2",
+   "to": 374.61,
+   "in": 0,
+   "xf": 1.5
+  },
+  {
+   "track": "Grim League",
+   "from": 374.61,
+   "to": "h-8",
    "in": 60
   },
   {
-   "track": "Incertitude",
-   "from": "n-1 -2.0",
-   "to": "w-1 -2.0",
-   "in": 8
-  },
-  {
-   "track": "Eaux",
-   "from": "w-1 -2.0",
-   "to": "b-1 -2.0",
+   "track": "Dark Times",
+   "from": "h-8",
+   "to": "w-1",
    "in": 0
   },
   {
-   "track": "Incertitude",
-   "from": "b-1 -2.0",
-   "to": "p-1 -2.0",
-   "in": 112
+   "track": "Plaint",
+   "from": "w-1",
+   "to": "b-1",
+   "in": 0
   },
   {
-   "track": "Whispering Horizon",
-   "from": "p-1 -2.0",
-   "to": "t-1 -2.0",
-   "in": 28
+   "track": "Lost Time",
+   "from": "b-1",
+   "to": "p-1",
+   "in": 0
   },
   {
-   "track": "There Is Still Time",
-   "from": "t-1 -2.0",
-   "to": "e-1 -2.0",
+   "track": "On the Passing of Time",
+   "from": "p-1",
+   "to": "t-1",
+   "in": 0
+  },
+  {
+   "track": "Relent",
+   "from": "t-1",
+   "to": "e-1",
+   "in": 0
+  },
+  {
+   "track": "Death of Kings",
+   "from": "e-1",
+   "to": "e-5",
+   "in": 0
+  },
+  {
+   "track": "Blue Feather",
+   "from": "e-5",
+   "to": "c-1",
    "in": 60
   },
   {
-   "track": "Eaux",
-   "from": "e-1 -2.0",
-   "to": "c-1 -2.0",
-   "in": 10
+   "track": "Decline",
+   "from": "c-1",
+   "to": "m-1",
+   "in": 0
   },
   {
-   "track": "Incertitude",
-   "from": "c-1 -2.0",
-   "to": "m-1 -2.0",
-   "in": 130
-  },
-  {
-   "track": "Whispering Horizon",
-   "from": "m-1 -2.0",
-   "to": "m-5",
-   "in": 100
-  },
-  {
-   "track": "Boxes of Memories",
-   "from": "m-5",
+   "track": "Heavy Heart",
+   "from": "m-1",
    "to": "end",
-   "in": 1
+   "in": "align_end"
   }
  ]
 }
