@@ -19,16 +19,17 @@
   },
   "thumbnail_word": "HE DISMOUNTED.",
   "thumbnails": {
-    "A": "thumb_A.jpg (MAIN, Back Door recipe; fixed-brief critics 8.2 / 8.1)",
-    "B": "thumb_B.jpg (Test & Compare, Grand Maneuver recipe; 7.8 / 7.4)",
-    "C": "thumb_C.jpg (Test & Compare, Margins merge, real Brady photo; 7.5 / 7.6)"
+    "A": "thumb_A.jpg (MAIN, fully AI-made Back Door layout, round 2 of 2026-12-28; critics click 7.5 / history 8)",
+    "B": "thumb_B.jpg (Grand Maneuver layout, fully AI-made; critics 7 / 6; KNOWN ERROR: two stars on the shoulder strap, Buford was a one-star brigadier on 1 July 1863; label in the duration-badge corner)",
+    "C": "thumb_C.jpg (Margins-style, fully AI-made; critics 8 / 7)",
+    "old_handmade": "thumb_A/B/C_v1_handmade.jpg (rejected by the owner 2026-12-28)"
   },
   "category": "Education (27)",
   "language": "en",
   "default_audio_language": "en",
   "made_for_kids": false,
   "altered_or_synthetic_content": true,
-  "ai_disclosure": "AI narration (voice A, synthetic); AI-made thumbnail backdrop, seminary icon and AI colour repaint of the Buford portrait (thumbnails A and B; C uses the real Library of Congress photo); maps and animation made by the channel with AI-assisted tools",
+  "ai_disclosure": "AI narration (voice A, synthetic); thumbnails A, B and C are fully AI-generated images (vidIQ), including the painted scenes, overlays and the repainted Buford portrait based on the Library of Congress photograph; maps and animation made by the channel with AI-assisted tools",
   "tags_file": "tags.txt",
   "description_file": "description.md",
   "chapters_file": "chapters.txt",

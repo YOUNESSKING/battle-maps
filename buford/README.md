@@ -45,8 +45,8 @@ m3e 19111/19294/19302), audibly in sync per critic B = camera-pan / smoke false 
 ## Packaging (`youtube/`)
 Titles (vidIQ): A "John Buford's Top 3 Legendary Tactical Moves | The Cavalry That Fought on Foot at Gettysburg" 88 (MAIN, locked format);
 B "Gettysburg's First Day: The Cavalry That Got Off Their Horses and Held the Roads" 93; C "2,700 Cavalrymen vs an Infantry Division: How
-Buford Held Gettysburg Until the Army Came" 88. Word: **HE DISMOUNTED.** Thumbnails A (Back Door, critics 8.2 / 8.1, MAIN), B (Grand
-Maneuver, 7.8 / 7.4), C (Margins merge, real Brady photo, 7.5 / 7.6). Description (no links), tags, chapters, metadata (AI disclosure) and
+Buford Held Gettysburg Until the Army Came" 88. Word: **HE DISMOUNTED.** Thumbnails remade fully AI-made on 2026-12-28 (owner request; round 2 kept): A MAIN (critics 7.5 / 8),
+B (7 / 6, shows two stars: Buford wore one), C (8 / 7); old hand-built set kept as `youtube/thumb_*_v1_handmade.jpg`. Description (no links), tags, chapters, metadata (AI disclosure) and
 `Buford-publishing-guide.pdf`. Recommended publish: Sun 2027-01-03 14:00 UTC (only if the previous films did not flop).
 
 ## RunPod
