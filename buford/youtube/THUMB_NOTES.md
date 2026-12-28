@@ -137,3 +137,16 @@ Last tweak, A only (both critics agreed; pre-tweak copy `thumb_A_r7.jpg`):
 - The sweep starts at the FRONT (top) edge of the red mass with a clear gap, so it no longer overlaps the red boxes. It reads apart from them at 168x94.
 - The crossed sabres on the blue boxes are ~1.3x (r 10 -> 13).
 Nothing else changed. Sheet rebuilt.
+
+## 2026-12-28: thumbnails remade fully AI-made (owner: "the background should be AI generated, and overlays too")
+The owner rejected the hand-built thumbnails (our unit boxes, arrow, tags and seal over an AI background). New A, B and C are complete vidIQ
+`generate_thumbnail` images (references: the published Grant Back Door, the Marion Grand Maneuver example, the Little Bighorn Margins thumbnail and the
+LoC Buford photo). Two rounds, each judged by a click critic and a history critic; the owner chose to keep round 2 (`thumb/ai_r2/`, sheet
+`sheet_r2.jpg`). Old files kept as `thumb_*_v1_handmade.jpg`. 132 vidIQ credits.
+| Round | A click / history | B | C | vidIQ self-score A/B/C |
+|---|---|---|---|---|
+| 1 | 7.5 / 7 | 6.5 / 6 | 6 / 7 | 85 / 82 / 85 |
+| 2 | 7.5 / 8 | 7 / 6 | 8 / 7 | 91 / 88 / 80 |
+Open issues (not fixed, owner kept round 2): B shows TWO stars (Buford wore one on 1 July) and its LUTHERAN SEMINARY label sits in the
+duration-badge corner, and its building looks like a college hall; A's blue line is thin at 168 px and a few tiny painted horses stand by the seminary;
+C's seminary stands on a separate knoll.

@@ -127,3 +127,8 @@ Each decision: what, why. The owner pre-approved everything; these are logged so
 22. **Final build + delivery.** m1c re-rendered with the r3 fixes (road clear of the portrait, courier greys without a black frame; checked by eye);
     final 13:10.6, -14.2 LUFS, TP -2.5 dBTP, SOUND LOCK OK. Gofile https://gofile.io/d/eCpQuI4w (every md5 verified against the server).
     Chapters / film_length / PDF unchanged (length identical to r2/r3).
+
+23. **Thumbnails remade fully AI-made (owner 2026-12-28, explicit request, not pre-approval):** the hand-built A/B/C were rejected ("the background
+    should be AI generated, and overlays too"). Two rounds of complete vidIQ thumbnails with two critics; the owner said "Keep round two". New
+    thumb_A/B/C.jpg; old kept as thumb_*_v1_handmade.jpg; details and open issues (B's two stars) in youtube/THUMB_NOTES.md. Metadata AI disclosure
+    updated. The Gofile package (eCpQuI4w / wqWl2kDy) still holds the OLD thumbnails.
