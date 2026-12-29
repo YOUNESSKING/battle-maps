@@ -5,7 +5,7 @@ Commands come from the scripts and logs. Times are ours; they ran beside other w
 **2k maps, 2j home map, 2i whole film, 2h unit boxes, 2g battle** (all in `STYLE_LOCK.md`).
 
 `FILM` = the film's folder. Commands run in `FILM/` unless "root" is said. `_km` in a tool's name means this pipeline, not one film. `KIT=/home/user/kits/first-light`, `W=$KIT/work_FILM`.
-**Tried from this file alone on 2026-12-25** (a three-sentence Cowpens dummy, every stage on a small sample, about 45 minutes): what ran, what was wrong here and what still cannot be done from the text is in `research/pipeline_proof/NOTES.md`. The order that works is not quite the order of the numbers: **4 maps, 2 script, 3 voice, 7 battle; then 6 build the desk scenes, 5 plates, 6 render; 9 a first cut; 8 the opening last** (its gate needs the first cut's voice stem).
+**Tried from this file alone on 2026-12-25** (a three-sentence Cowpens dummy, every stage on a small sample, about 45 minutes): what ran, what was wrong here and what still cannot be done from the text is in `research/pipeline_proof/NOTES.md`. The order that works is not quite the order of the numbers: **4 maps, 2 script, 3 voice, then WRITE the scenes of 7 and 6 (stills only), 7a the count, 7b the moving sample and the owner's yes; only then 5 plates, 6 and 7 render; 9 a first cut; 8 the opening last** (its gate needs the first cut's voice stem).
 
 | # | Stage | Ours | Lock | Gate |
 |---|---|---|---|---|
@@ -17,9 +17,11 @@ Commands come from the scripts and logs. Times are ours; they ran beside other w
 | 5 | 3D shots and desk plates | 3 h 40 min plates, 7 h title, 37 min on a pod | 2i, 2j | frame count, `check_v9_lock.py` D |
 | 6 | Desk scenes, readings, cards | 86 min for one full render | 2i, 2j, 2h | `desk/land_check.py`, `box_overlap.cjs` |
 | 7 | Battle scenes | 112 min for one full render | 2g, 2h | `check_look_lock.py` |
+| 7a | The first film's count | 10 s | `research/first_film/MUST_HAVE.md` | `check_first_film.py` |
+| 7b | The moving sample, 60 to 90 s | not measured | | the owner's yes |
 | 8 | Opening, dives and rises | 11 min the dive, 2 min the opening | 2i | `check_v9_lock.py --plan` |
 | 9 | Edit, mix, master | 29 min | sound lock, 2i | `gates_km.py`, `check_v9_lock.py` |
-| 10 | Critics | 3 rounds | | both say YES |
+| 10 | Critics, the first film beside the new one | 3 rounds | | both say YES |
 | 11 | Packaging | not measured | PACKAGING_GUIDE | `pipeline_check.py`, 2 critics |
 | 12 | Delivery and preservation | 21 min for 19.4 GB | | md5 |
 | 13 | After publishing | | DATA_RULES | `CHANNEL_LOG.md` |
@@ -30,7 +32,7 @@ Commands come from the scripts and logs. Times are ours; they ran beside other w
 **The owner's word is needed for:** any change to a lock; money (a rented GPU, credits); the look of anything new; the main title and thumbnail; publishing. Write it in `OWNER_DECISIONS.md` with the owner's words. A choice we made is written as ours.
 
 ## 0. Start the folder
-Makes `FILM/` with the tools, empty decisions log, briefs and skeletons, and none of Kings Mountain's content. Refuses a folder that exists.
+Makes `FILM/` with the tools, empty decisions log and briefs. Twelve scenes of Kings Mountain and the shape of its edit come along in `FILM/skeletons/`: every scene starts from the one that does the same job, with all its content changed (`skeletons/README.md`). Refuses a folder that exists.
 ```
 bash tools/new_film.sh cowpens Cowpens "Cowpens: what the battle left behind"      # root
 ```
@@ -62,7 +64,7 @@ python3 tts/narrate_doc.py plan FILM                                       # scr
 - After ANY change of the voice: rebuild and re-render the scenes of the changed paragraphs.
 - **Fallback (the voice of films #6 to #30, only if the owner asks):** Kokoro then voice A, `(cd tts && python3 ../FILM/tools/narrate.py)`, `cp audio/voice.wav audio/voice_kokoro.wav`, `/home/user/cb-venv/bin/python tts/convert_voice.py audio/voice_kokoro.wav tts/voices/test_A_chatterbox.mp3 audio/voice_A.wav`; its word fixes: `tools/voice_patch_km.py`, `tools/voice_splice_km.py` (worked example in `kingsmountain/tools/`). The Kings Mountain film was made this way.
 Time: about 5 s of work per second of voice on the 4-core machine (2 min 36 s of voice in about 13 min; a 22 minute film about 2 hours). Proven on the 2:42 reference passage only, not yet on a whole film.
-Gate: `DOC VOICE OK`; `python3 tools/doc_kit/word_times.py report FILM/audio/word_times.json` (how many words were heard, guessed, placed between); then **a person listens**. No agent can hear. Name the doubtful words with their times (the report lists them).
+Gate: `DOC VOICE OK`; `python3 tools/check_word_times.py FILM` = `WORD TIMES OK` (run it before any scene is built: a paragraph the listener skipped looks fine in the report, but everything in it lands late); `python3 tools/doc_kit/word_times.py report FILM/audio/word_times.json` (how many words were heard, guessed, placed between); then **a person listens**. No agent can hear. Name the doubtful words with their times (the report lists them).
 
 ## 4. Maps and sheets
 **Not described here on purpose: `tools/film_maps/README.md` (STYLE_LOCK 2k) is the recipe.** Nobody paints a map.
@@ -138,6 +140,20 @@ flock /tmp/render.lock env PRODUCER_PAGE_UNRESPONSIVE_TIMEOUT_MS=240000 bash ../
 Scene source: the calls are in `research/look_lock_stylew/LOCK.md` section 3 (`BW.gl` with one `BW.smoke` preset, `UNIT`, `BW.musketVolley`); take the still half a second after a volley starts, the smoke is not there before.
 Time: 200 to 1,120 s a scene, 112 min for all 12. Gate on the render: dark frames and flash sync, inside `gates_km.py`.
 
+## 7a. The count: is it built like the first film?
+As soon as the scene scripts and `build/edit.json` are written, before any render (10 seconds, needs no picture):
+```
+python3 tools/check_first_film.py FILM            # root: FIRST FILM OK, or every shortfall against Kings Mountain
+```
+What it holds a film to, and why it exists: `research/first_film/MUST_HAVE.md`. A shortfall passes only with the owner's own words in `OWNER_DECISIONS.md` and in `pipeline.json` `"first_film_accept"`. "It saves time" or "it costs money" is a question to the owner, asked before the shortcut is taken.
+
+## 7b. The moving sample: the owner sees 60 to 90 seconds before anything long is rendered
+```
+python3 tools/moving_sample.py FILM               # root: picks the stretch (armies on the desk, real dive, battle with commanders), says what is missing in it, prints the commands
+python3 tools/compare_first_film.py FILM FILM/build/FILM_sample.mp4 --start S       # root: the sheets, first film above, sample below, in FILM/critics/first_film/
+```
+Only that stretch is rendered, at 720p, with voice and sound. Both critics compare it with the first film, their MUSTs are fixed, then the owner gets the sample and the sheets. The owner's yes goes word for word into `OWNER_DECISIONS.md` and `pipeline.json` `"sample"`. `tools/finalize_km2.sh` (without `PILOT`) and `tools/master_km.sh` of a new film stop until it is there. Meanwhile go on with what the sample cannot change: facts, packaging, archive pictures.
+
 ## 8. The opening, the dives and the rises
 **Opening (2i):** title from space with recorded sound, dive through our cloud, home view, one camera swing, the kit's desk shot, dive into the battle.
 In: stage 5's two clips, `build/v9_spec.json`, the recordings, the desk scene `v9_home` rendered over the frames `opening_kit.py numbers` calls "home" (`PLATES=1 bash tools/desk_rq_km.sh v9_home:0-14 v9_home`; set `clips.comp` to that file, `clips.plate`, `plate_corners` and `sheet` to the home sheet's). Out: `build/v9/opening.mp4`, the effects stem, `v9_lock_manifest.json`.
@@ -156,7 +172,7 @@ python3 ../tools/check_v9_lock.py build/FILM_cut1_A_720p.mp4          # V9 LOCK 
 ```
 What the gate found on the dummy and how it was put right in the config: the camera swing's whoosh fell on spoken words and was buried (A10): its cue's `db` raised from -19 to -12, `opening_v9.py sfx` + `manifest`, the cut again. A film with no rise made by the opening block has `"rise": null` (its rises go into `later_joins`).
 The cloud's white inside is never shown: `cloud` in the spec holds the frames on each side of it (the dive block's own, the same for every film; `cloud.src_pages` and `thin_from` if a film's dive differs). Measure when in doubt: mean luma over 175 with spread under 25 is white.
-**Every later dive and rise:** `"passes"` in `build/edit.json` (`tools/cloudpass_km.py`). The 3D rise and the last pull-back with our own pins and slips on them:
+**The dive into the main battle is the rendered dive clip**, a piece of its own in `build/edit.json` (`"kind": "dive"`, source `build/dive/clean/f%04d.jpg`; copy `dive2` of `skeletons/edit.json`), with a cloud pass laid over its landing. A cloud pass alone over a cut is not a dive: Antietam cut 2 was rejected for it. Small returns to a battle may use `"passes"` only (`tools/cloudpass_km.py`). The 3D rise and the last pull-back with our own pins and slips on them:
 ```
 python3 tools/v9_rise_km.py rise; python3 tools/v9_rise_km.py pullback
 ```
@@ -181,6 +197,9 @@ Time: picture 68 min for the first cut with an empty cache (two threads), 109 s 
 |---|---|---|---|
 | maps, 2k | `python3 tools/check_map_lock.py FILM` (root) | `MAP LOCK OK` | a map not made by the chain, a scene with an old map |
 | home map, 2j | `python3 tools/check_home_map.py FILM` (root) | `HOME MAP OK` | a bare desk map: no zoom 9 map, too few rivers, places, towns or roads, a road ending in the open, a key in the wrong place |
+| first film | `python3 tools/check_first_film.py FILM` (root) | `FIRST FILM OK` | fewer battle scenes, dives, commanders, marches or desk views than Kings Mountain; too much reading |
+| moving sample | `python3 tools/moving_sample.py FILM --approved` (root) | `SAMPLE APPROVED` | a long render the owner has not said yes to |
+| critics | inside `pipeline_check.py` | 2 reports | scores given without comparing with the first film |
 | sound | `python3 tools/check_sound_lock.py` | `SOUND LOCK OK` | a replaced locked sound or level |
 | recordings | `python3 tools/check_recordings.py FILM` (root) | `RECORDINGS OK (n files)` | a recording missing from `sound/es/` or the kit, a cue, bed or effect that is not in `sound/recordings.json`, a stray stem beside a bed |
 | edit | `python3 tools/edit_km.py` | no MISSING, STALE none, no drawn desk | a missing or old render |
@@ -195,7 +214,8 @@ Time: picture 68 min for the first cut with an empty cache (two threads), 109 s 
 A finding that is right as it is goes into `FILM/pipeline.json` with its reason, after someone has looked.
 
 ## 10. Critics
-`critics/BRIEF_CRITICS.md`, two at once: A look and realism, B story, sync, sound, format. Pilot, then at most three rounds on the full film; target 8.5. Ours: 7.6 / 7.9 to 8.6 / 8.7 (A), 8.5 / 8 / 8.5 to 8.9 / 8.7 / 8.9 (B).
+**First the comparison, then the score:** `python3 tools/compare_first_film.py FILM MOVIE.mp4` (root) makes five sheets in `FILM/critics/first_film/`, the first film above, the new film below (armies on the desk, dive, battle, rise, end). Each report opens with `## Against the first film`; a moment weaker than its counterpart cannot score above 8. The stills of the first film are in git; the film itself (720p) is in the project folder `/mnt/project-files/first_film/`, never in git.
+`critics/BRIEF_CRITICS.md`, two at once: A look and realism, B story, sync, sound, format. The moving sample first (7b), then at most three rounds on the full film; target 8.5. Ours: 7.6 / 7.9 to 8.6 / 8.7 (A), 8.5 / 8 / 8.5 to 8.9 / 8.7 / 8.9 (B).
 Report the scores honestly, with what was fixed after the last score. Take every MUST; log what is left as it is.
 
 ## 11. Packaging

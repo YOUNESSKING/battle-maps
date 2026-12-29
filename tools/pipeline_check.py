@@ -39,6 +39,32 @@ def g_home():
     need(f"{R}/tools/check_home_map.py", "tools/check_home_map.py is not in this checkout"); c, s = run("home", PY, "tools/check_home_map.py", NAME, CF.get("home_sheet", "home"), cwd=R)
     if c or "HOME MAP OK" not in s: raise Bad(" | ".join(s.strip().splitlines()[:4])[:400])
     return last(s)
+def g_first():
+    """as many battles, dives, commanders and marches as the first film (research/first_film/MUST_HAVE.md)"""
+    need(f"{F}/build/edit.json", "no build/edit.json"); c, s = run("first", PY, "tools/check_first_film.py", NAME, cwd=R)
+    if c or not last(s).startswith("FIRST FILM OK"): raise Bad(last(s))
+    return "; ".join([last(s)] + [x for x in s.splitlines() if x.startswith("agreed by the owner")])
+def g_words():
+    """every spoken phrase starts in the word times where the voice starts it (tools/check_word_times.py)"""
+    c, s = run("words", PY, "tools/check_word_times.py", NAME, cwd=R)
+    if "NOT CHECKED" in s and CF.get("before_first_film_rule"): return last(s)
+    if c: raise Bad(last(s))
+    return last(s)
+def g_sample():
+    """the owner said yes to the moving sample before the long renders"""
+    if CF.get("before_first_film_rule"): return "not asked of this film: " + CF["before_first_film_rule"]
+    c, s = run("sample", PY, "tools/moving_sample.py", NAME, "--approved", cwd=R)
+    if c: raise Bad(last(s))
+    return last(s)
+def g_critics():
+    """two critics compared the film with the first film before they scored"""
+    if CF.get("before_first_film_rule"): return "not asked of this film: " + CF["before_first_film_rule"]
+    P = [p for p in glob.glob(f"{F}/critics/*.md") if "BRIEF" not in p and "thumb" not in p]; good = []
+    for p in P:
+        x = open(p).read(); i = x.find("## Against the first film"); j = re.search(r"\d(?:\.\d+)? */ *10\b", x)
+        if i >= 0 and j and j.start() > i: good.append(os.path.basename(p))
+    if len(good) < 2: raise Bad(f"{len(good)} of {len(P)} critic reports open with \"## Against the first film\" before their scores, 2 wanted (critics/BRIEF_CRITICS.md)")
+    return f"{len(good)} reports compare with the first film before they score"
 def g_sound():
     need(f"{F}/tools/check_sound_lock.py", "no tools/check_sound_lock.py in the film"); c, s = run("sound", PY, "tools/check_sound_lock.py")
     if c or "SOUND LOCK OK" not in s: raise Bad(" ".join(x.strip() for x in s.splitlines() if x.strip().startswith("- "))[:300] or last(s))
@@ -136,7 +162,7 @@ def g_pack():
     if len(ti) < 3: bad.append(f"{len(ti)} titles found in titles.txt, 3 wanted")
     bad += ["title too long, " + x for x in long]
     if D:
-        lk = re.findall(r"https?://\S+|www\.\S+|\b[\w-]+\.(?:com|org|net|io|gov|link|ly|co|tv)\b(?:/\S*)?", D, re.I)
+        lk = re.findall(r"https?://\S+|www\.\S+|\b[\w-]+\.(?:com|org|net|io|gov|link|ly|co|tv)\b(?:/\S*)?", D.replace("Kevin MacLeod (incompetech.com)", ""), re.I)          # the credit his free licence asks for
         if lk: bad.append(f"link in the description: {lk[0]}")
         if len(D) > 5000: bad.append(f"description has {len(D)} characters (5000 at most)")
         if re.search(r"\(no ai\)", D, re.I) or not re.search(r"AI-generated|synthetic voice", D): bad.append("the AI disclosure is missing or says (No AI)")
@@ -154,7 +180,7 @@ def g_pack():
         q = [Image.open(t).convert("RGB").resize((1280, 720)).crop((1027, 584, 1280, 720)) for t in th]; s = Image.new("RGB", (263 * len(q), 136)); [s.paste(x, (263 * i, 0)) for i, x in enumerate(q)]; s.save(f"{LOG}/badge_corner.png")
     if bad: raise Bad("; ".join(bad)[:500])
     return f"{len(ti)} titles of {', '.join(str(len(t)) for t in ti)} characters; description {len(D)} characters, {len(ch)} chapters, no link; {len(th)} thumbnails 1280x720. By eye: the badge corner (x > 1127, y > 634), {rel(LOG)}/badge_corner.png"
-G = [("public", "public repository", g_public), ("maps", "map lock (2k)", g_maps), ("home", "home map (2j)", g_home), ("sound", "sound lock", g_sound), ("rec", "sound recordings", g_rec), ("edit", "edit and renders", g_edit), ("look", "look lock (2g)", g_look), ("land", "land on the word", g_land), ("plan", "V9 lock, plan (2i)", g_plan), ("film", "film: frames, sound, QA, battle", g_film), ("v9", "V9 lock, film (2i)", g_v9), ("pack", "packaging", g_pack)]
+G = [("public", "public repository", g_public), ("maps", "map lock (2k)", g_maps), ("home", "home map (2j)", g_home), ("first", "same as the first film", g_first), ("words", "word times follow the voice", g_words), ("sample", "moving sample, owner's yes", g_sample), ("critics", "critics against the first film", g_critics), ("sound", "sound lock", g_sound), ("rec", "sound recordings", g_rec), ("edit", "edit and renders", g_edit), ("look", "look lock (2g)", g_look), ("land", "land on the word", g_land), ("plan", "V9 lock, plan (2i)", g_plan), ("film", "film: frames, sound, QA, battle", g_film), ("v9", "V9 lock, film (2i)", g_v9), ("pack", "packaging", g_pack)]
 if [x for x in ONLY if x not in [g[0] for g in G]]: sys.exit("gates: " + ", ".join(g[0] for g in G))
 print(f"PIPELINE CHECK  {NAME}   film: {rel(film) if film else 'none'}", flush=True)
 for k, n, f in G:

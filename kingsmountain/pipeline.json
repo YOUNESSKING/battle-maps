@@ -1,5 +1,6 @@
 {
  "_": "Read by tools/pipeline_check.py. Findings a person has LOOKED at and accepted, each with its reason; everything else fails the check.",
+ "before_first_film_rule": "this IS the first film, delivered on 24 Dec 2026, before the rule",
  "land_accept": {
   "d0": {"65-minutes": "the count stops at 78.00 s, inside its own word sixty-five (77.63-78.21 s)"},
   "v9_home": {

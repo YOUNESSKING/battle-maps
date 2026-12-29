@@ -1,0 +1,23 @@
+{
+ "_": "The film's two moving 3D shots (tools/first_light/kingsmountain/tools/render_move.py). view = the plate crop of the desk scene at the join (kit/plates.js crops()): rise = n1 at 3.6 s on valley/whole_nokey, pullback = the last frame of m1 on valley/half_a. from-uv = the hill of the last attack, v counted from below.",
+ "shots": {
+  "rise": {
+   "sheet": "valley",
+   "plate": "valley/whole_nokey",
+   "n": 108,
+   "join": 107,
+   "out": "shotA_rise",
+   "view": "0.610506,-212.5644,-125.0638",
+   "move": "--from-uv .475,.395 --cover-from .22"
+  },
+  "pullback": {
+   "sheet": "valley",
+   "plate": "valley/half_a",
+   "n": 210,
+   "join": 0,
+   "out": "shotB_pullback",
+   "view": "0.520397,-78.3636,0.0209",
+   "move": "--back 1.55 --tilt-to 28 --az-to 6"
+  }
+ }
+}

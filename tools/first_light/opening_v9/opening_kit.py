@@ -166,7 +166,14 @@ if cmd == "finish":
     if have < n: die(f"the desk shot has {have} of {n} frames in {F}: render the rest first")
     if "--proof" in sys.argv:                                                        # a proof render at a small size: encoded as it is (the 2j grade needs the final frames and its masks)
         out = f"{W}/out/shot2_atlas_proof.mp4"; run(["ffmpeg", "-v", "error", "-y", "-framerate", "30", "-i", F + "/f_%04d.png", "-vf", "scale=1920:1080:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-crf", "14", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", "30", out]); print("wrote", out)
-    else: run(["python3", f"{W}/tools/finish_desk_shot.py"], env=dict(ENV, DESK_FRAMES=F))
+    else:
+        blend = f"{W}/v9/atlas_directed.blend"                                       # the masks read the directed scene (Antietam, 27 Dec: it was not there and the grade stopped)
+        if not os.path.exists(blend): run(hero("atlas", ["--check", "--save-blend", blend]), env=ENV, cwd=W)
+        from PIL import Image
+        if Image.open(F + "/f_0000.png").size != (1920, 1080):                       # frames rendered smaller: enlarged copies, because masks and grade work at 1920x1080
+            U = f"{W}/v9/atlas_up1080"; os.makedirs(U, exist_ok=True); shutil.copy(F + "/shot_plan.json", U)
+            run(["ffmpeg", "-v", "error", "-y", "-start_number", "0", "-i", F + "/f_%04d.png", "-vf", "scale=1920:1080:flags=lanczos", "-start_number", "0", U + "/f_%04d.png"]); F = U
+        run(["python3", f"{W}/tools/finish_desk_shot.py"], env=dict(ENV, DESK_FRAMES=F))
     sys.exit()
 
 # ---------------------------------------------------------------- assemble: every number from the spec

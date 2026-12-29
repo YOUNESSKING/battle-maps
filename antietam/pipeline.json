@@ -1,0 +1,62 @@
+{
+ "_": "Read by tools/pipeline_check.py. Findings a person has LOOKED at and accepted, each with its reason; everything else fails the check.",
+ "land_accept": {
+  "d2": {
+   "place-frederick": "the town's name starts to fade in on the frame of its spoken word, so it is still clear on that exact frame",
+   "place-hagerstown": "the town's name starts to fade in on the frame of its spoken word, so it is still clear on that exact frame",
+   "banner-lee-pass": "banner arrives 3 frames (0.1 s) before the word",
+   "date-september-1862-2": "date slip rolls 3 frames (0.1 s) before the words"
+  },
+  "d3": {
+   "banner-mcclellan-creek": "rides in from the frame's edge with his column on his name and is whole in the picture about 1.5 s later; looked at in the render",
+   "banner-hooker-evening": "4 frames before the word",
+   "date-17-september-1862": "rolls in the pause between the two sentences, before 'At first light'; looked at in the render"
+  },
+  "j5": {
+   "side-key": "the colour key belongs to the map, not to a word: it comes with the first picture"
+  },
+  "j6": {
+   "side-key": "the colour key belongs to the map, not to a word: it comes with the first picture"
+  },
+  "n1": {
+   "fresh-troops-come-up": "not a text: boxes start to move in the pause just before the sentence that names them"
+  },
+  "w1": {
+   "lees-army-crosses": "not a text: boxes start to move in the pause just before the sentence that names them"
+  },
+  "b1": {
+   "mark-chief": "the yellow marker reaches the second half of 'undertaker-chief' 0.4 s into that one long word",
+   "the-minnesota-company": "not a text: boxes start to move in the pause just before the sentence that names them",
+   "the-burial-details": "not a text: boxes start to move in the pause just before the sentence that names them"
+  },
+  "t1": {
+   "the-army-round-the-town": "not a text: the camps appear one after the other in the pause after 'graveyards'",
+   "the-armies-move-on": "not a text: boxes start to move in the pause just before the sentence that names them",
+   "place-mumma-again": "the town's name starts to fade in on the frame of its spoken word, so it is still clear on that exact frame"
+  },
+  "e1": {
+   "the-war-goes-on": "not a text: boxes start to move in the pause just before the sentence that names them",
+   "mark-rebellion": "second line of one marker sweep: 'then be in' is marked on 'in rebellion', and the pen reaches 'rebellion against' on the next line of the page 0.3 s later, while the voice is still in that phrase",
+   "mark-to-be-approaching": "second line of one marker sweep that starts on 'seemed'; the pen reaches the next line of the page 5 frames after 'approaching' begins"
+  },
+  "e2": {
+   "lee-beyond-the-potomac": "not a text: boxes start to move in the pause just before the sentence that names them"
+  },
+  "c3": {
+   "the-map": "a heading card: it stands in the pause between two sentences, like the chapter cards"
+  },
+  "m1": {
+   "home-or-back-to-the-war": "not a text: boxes start to move in the pause just before the sentence that names them"
+  },
+  "v9_home": {
+   "the-union-army-follows": "not a text: boxes start to move in the pause just before the sentence that names them",
+   "place-washington": "the town's name starts to fade in on the frame of its spoken word, so it is still clear on that exact frame"
+  }
+ },
+ "qa_accept": [],
+ "sample": {
+  "file": "build/Antietam_sample.mp4",
+  "owner_said": "Yes, this is more like it. And yes, I would like to see more of this.",
+  "date": "2026-12-26"
+ }
+}
