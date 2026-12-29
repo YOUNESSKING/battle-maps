@@ -1,6 +1,6 @@
-# Battle 32 (proposed): John Stark. Story plan
+# Battle 32: John Stark. Story plan
 
-Status, 28 Dec 2026: OUR recommendation, asked on a decision card. Not yet the owner's choice. Nothing is built.
+Status, 29 Dec 2026: go-ahead from the owner ("Let do it", read as yes to Stark and this plan). Script: `stark/script.md`. Where this plan and the script differ, the script wins.
 Owner's words (28 Dec 2026): "Can we do the commander with the style? Like the desk, the animation, the dive, and the globe, and the way that we write quotes from everything, and the way that we say the story, maybe to alter it a bit."
 Look: STYLE_LOCK 2i, 2j, 2k, 2g, 2h and `research/first_film/MUST_HAVE.md` (PR 254/255). Voice: `tts/DOCUMENTARY_VOICE.md`. Music: free licences only (an Epidemic Sound claim hit an earlier film).
 
