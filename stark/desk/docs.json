@@ -202,20 +202,20 @@
  "fire": {
   "img": "doc_fire.jpg",
   "w": 1720,
-  "h": 272,
+  "h": 276,
   "rects": [
    [
-    304,
-    113,
-    661,
-    73
+    308,
+    114,
+    671,
+    74
    ]
   ],
   "lines": [
    "firft to fire upon him"
   ],
   "cap": "John Burgoyne, A State of the Expedition from Canada (1780)",
-  "xh": 32.2
+  "xh": 32.7
  },
  "thunder": {
   "img": "doc_thunder.jpg",
