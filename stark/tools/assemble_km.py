@@ -240,19 +240,23 @@ def main():
     if a.final and bad: raise SystemExit("--final: fix these first:\n  " + "\n  ".join(bad))
     if a.dry: return
     lst = []; t0 = time.time(); done = new = 0; todo = [c for c in chunks() if c[1] < c[2]]
+    HP = os.environ.get("HELPER")                                                          # HELPER=0/2, 1/2 ...: a second process beside the main one: makes chunks from the end backwards into the cache, no film file
+    if HP: todo = todo[::-1][int(HP[0])::int(HP[2])]; PART = f".h{os.getpid()}.part.mp4"
+    else: PART = ".part.mp4"
     for p, f0, f1 in todo:
         o = f"{SEG}/{H}_{f0:06d}_{f1:06d}_{key(p, f0, f1)}.mp4"; lst.append((o, p, f0, f1)); n = f1 - f0
         if not (os.path.exists(o) and count(o) == n):
             e = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", f"{W}x{H}", "-r", "30", "-color_range", "tv", "-colorspace", "bt709", "-i", "-", *ENC, "-threads", THREADS, "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709",
-                                  "-color_primaries", "bt709", "-color_trc", "bt709", "-video_track_timescale", "15360", o + ".part.mp4"], stdin=subprocess.PIPE)
+                                  "-color_primaries", "bt709", "-color_trc", "bt709", "-video_track_timescale", "15360", o + PART], stdin=subprocess.PIPE)
             for f in range(f0, f1): e.stdin.write(pack(frame(p, f)))
             e.stdin.close()
-            if e.wait() or count(o + ".part.mp4") != n: raise SystemExit(f"chunk {o}: encoder failed")
+            if e.wait() or count(o + PART) != n: raise SystemExit(f"chunk {o}: encoder failed")
             for x in glob.glob(f"{SEG}/{H}_{f0:06d}_{f1:06d}_*.mp4"):
-                if not x.endswith(".part.mp4"): os.remove(x)
-            os.replace(o + ".part.mp4", o); new += 1
+                if x != o and not x.endswith(".part.mp4"): os.remove(x)
+            os.replace(o + PART, o); new += 1
             for k in [k for k in SRC if k[1] < p["i"] - 1]: SRC.pop(k).close()
         done += n; print(f"  {p['id']:6s} {f0:6d}-{f1:6d}  {done}/{N1 - N0} frames  {time.time() - t0:.0f} s", flush=True)
+    if HP: return
     tag = "" if (N0, N1) == (0, L["n"]) else f"_{a.a:g}-{N1 / FPS:g}"; out = a.out or ((f"{K}/build/KM_pilot_video" if a.pilot else f"{K}/build/KM_video{tag}") + ("" if H == 1080 else f"_{H}p") + ".mp4")
     ls = f"{SEG}/list_{os.getpid()}.txt"; open(ls, "w").write("".join(f"file '{o}'\nduration {(f1 - f0) / FPS:.6f}\n" for o, p, f0, f1 in lst))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", ls, "-c", "copy", "-video_track_timescale", "15360", "-movflags", "+faststart", out + ".part.mp4"], check=True); os.remove(ls)
