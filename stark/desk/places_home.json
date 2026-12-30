@@ -1,38 +1,259 @@
 {
- "_": "The home sheet of this film (STYLE_LOCK 2j; the rules R1 to R15 with a worked example: research/style_tests/home_map_rules/RULES.md, cowpens_inputs/places_home.json). Fill it, bake (python3 tools/film_maps/make_maps.py FILM home), then python3 tools/check_home_map.py FILM must print HOME MAP OK. Keys are points of research/GEO.json (the part after the slash).",
+ "_": "The home sheet: New England and the Hudson, 1775 to 1777 (STYLE_LOCK 2j). Printed (7). Painted without a name because a printed road ends there: Portsmouth, Haverhill, Skenesborough.",
  "look": "2j",
  "plate": [
   "stark/assets/home_m.jpg"
  ],
  "fs": 1.0,
  "town_k": 1.0,
- "places": [],
+ "places": [
+  {
+   "key": "bennington",
+   "name": "Bennington",
+   "size": 240,
+   "side": "b",
+   "was": "Vermont town and store depot; Stark's battle was fought 9 miles west of it, 16 August 1777",
+   "src": "research/GEO.json",
+   "ldx": 130,
+   "ldy": 0
+  },
+  {
+   "key": "saratoga",
+   "name": "Saratoga",
+   "size": 165,
+   "side": "l",
+   "was": "Schuyler's village; Burgoyne's surrender, 17 October 1777",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "albany",
+   "name": "Albany",
+   "size": 185,
+   "side": "l",
+   "was": "the Dutch town Burgoyne marched for",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "no4",
+   "name": "No. 4",
+   "size": 165,
+   "side": "t",
+   "was": "the fort and town at Charlestown, New Hampshire, where Stark gathered his men, July 1777",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "concord_nh",
+   "name": "Concord",
+   "size": 165,
+   "side": "r",
+   "was": "river town on the Merrimack",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "derryfield",
+   "name": "Derryfield",
+   "size": 165,
+   "side": "l",
+   "was": "Stark's home, today Manchester, New Hampshire",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "boston",
+   "name": "Boston",
+   "size": 185,
+   "side": "r",
+   "was": "the capital of Massachusetts, besieged 1775-76",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "portsmouth"
+  },
+  {
+   "key": "skenesborough"
+  },
+  {
+   "key": "haverhill"
+  },
+  {
+   "key": "fort_edward",
+   "name": "Fort Edward",
+   "size": 165,
+   "side": "r",
+   "src": "research/GEO.json",
+   "hidden": true
+  },
+  {
+   "key": "ticonderoga",
+   "name": "Ticonderoga",
+   "size": 165,
+   "side": "r",
+   "src": "research/GEO.json",
+   "hidden": true
+  },
+  {
+   "key": "manchester_vt",
+   "name": "Manchester",
+   "size": 165,
+   "side": "r",
+   "src": "research/GEO.json",
+   "hidden": true
+  },
+  {
+   "key": "medford",
+   "name": "Medford",
+   "size": 165,
+   "side": "r",
+   "src": "research/GEO.json",
+   "hidden": true
+  },
+  {
+   "key": "lexington",
+   "name": "Lexington",
+   "size": 165,
+   "side": "r",
+   "src": "research/GEO.json",
+   "hidden": true
+  },
+  {
+   "key": "charlestown_ma",
+   "name": "Charlestown",
+   "size": 165,
+   "side": "r",
+   "src": "research/GEO.json",
+   "hidden": true
+  },
+  {
+   "key": "exeter",
+   "name": "Exeter",
+   "size": 165,
+   "side": "r",
+   "src": "research/GEO.json",
+   "hidden": true
+  },
+  {
+   "key": "stillwater",
+   "name": "Stillwater",
+   "size": 165,
+   "side": "r",
+   "src": "research/GEO.json",
+   "hidden": true
+  }
+ ],
  "_places": "5 to 7 printed names. First the battle (the red ring): {\"key\", \"name\", \"side\": \"b\", \"size\": 240, \"was\", \"src\"}; towns size 185, lesser places 165; a camp or ford: \"sym\": \"dot\". Any other name the script speaks: \"hidden\": true. A place at a road's end with no name: {\"key\"} only. side = r, l, t, b; ldx / ldy move a name off a road, a junction or the border (plate px).",
- "towns": {},
+ "towns": {
+  "bennington": {
+   "art": "bennington",
+   "k": 0.5
+  },
+  "albany": {
+   "art": "albany",
+   "k": 0.62
+  },
+  "saratoga": {
+   "art": "saratoga",
+   "k": 0.72
+  },
+  "no4": {
+   "art": "no4",
+   "k": 0.72
+  },
+  "concord_nh": {
+   "art": "concord_nh",
+   "k": 0.74
+  },
+  "derryfield": {
+   "art": "derryfield",
+   "k": 0.68
+  },
+  "boston": {
+   "art": "boston",
+   "k": 0.66
+  },
+  "portsmouth": {
+   "art": "portsmouth",
+   "k": 0.6
+  },
+  "haverhill": {
+   "art": "haverhill",
+   "k": 0.6
+  },
+  "skenesborough": {
+   "art": "skenesborough",
+   "k": 0.6
+  }
+ },
  "_towns": "{\"key\": {\"art\": \"file in desk/towns_2j without .png\", \"k\": 1.0}} for every painted town; dx / dy (plate px) + \"why\" when the picture must stand beside a river; \"no_road\": \"why\" for a town no sourced road reaches.",
  "roads_file": "research/ROADS_home.json",
- "roads": [],
+ "roads": [
+  {
+   "id": "albany_saratoga"
+  },
+  {
+   "id": "saratoga_fort_edward"
+  },
+  {
+   "id": "fort_edward_skenesborough"
+  },
+  {
+   "id": "saratoga_cambridge"
+  },
+  {
+   "id": "cambridge_bennington"
+  },
+  {
+   "id": "bennington_manchester"
+  },
+  {
+   "id": "manchester_no4"
+  },
+  {
+   "id": "no4_concord"
+  },
+  {
+   "id": "concord_derryfield"
+  },
+  {
+   "id": "derryfield_haverhill"
+  },
+  {
+   "id": "haverhill_medford"
+  },
+  {
+   "id": "medford_boston"
+  },
+  {
+   "id": "portsmouth_boston"
+  }
+ ],
  "_roads": "[{\"id\": an id of the roads file}]; cut_at / drop only to join two traces. No source, no road. What is left out and why: \"_not_drawn\".",
- "big_rivers": [],
+ "big_rivers": [
+  "Hudson River",
+  "Connecticut River",
+  "Merrimack River"
+ ],
  "_big_rivers": "the rivers that were forded or ferried on the date (names as in kit/data/rivers_home.json): the road bed stops at each bank.",
  "border": {
-  "line": "TODO: a line of research/GEO.json, or delete this entry when no border crosses the sheet"
+  "line": "home/massachusetts_line"
  },
  "key": {
-  "title": "TODO REGION, YEAR",
+  "title": "NEW ENGLAND, 1775 TO 1777",
   "xy": [
-   572,
-   1173
+   1775,
+   275
   ],
   "k": 0.95,
   "rows": [
    [
     "road",
     "Road"
+   ],
+   [
+    "line",
+    "Massachusetts border"
    ]
   ],
   "miles": 25,
-  "px_per_km": 0
+  "px_per_km": 4.466
  },
  "_key": "in an empty corner of the home window (map px 540..2340 x 237..1382); px_per_km = 1000 / metres per map px (the check prints the number); a row [\"line\", \"... line\"] when a border is printed."
 }

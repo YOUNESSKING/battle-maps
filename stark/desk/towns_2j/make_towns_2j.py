@@ -28,3 +28,19 @@ if __name__ == "__main__":
     # town("NAME", seed, houses, radius, [line(angle_in, angle_out), ...])                       # what it was on the date; the source
     # town("NAME", seed, houses, radius, [...], palisade2(turn, half_w, half_h, [(side, t0, t1)], seed))   # a fortified post: open only where a road passes
     pass
+    # 1775 to 1777: house counts are the picture of the size, not a census; plans from the period maps named in research/GEO.json
+    town("bennington", 1761, 12, 25, [line(70, 250)])                                          # a hill village strung along one street, meeting house and store
+    town("albany", 1686, 46, 42, [line(10, 190), line(85, 265)])                               # the old Dutch town on the west bank
+    town("saratoga", 1745, 8, 20, [line(80, 260)])                                             # Schuyler's house, mills and a few farms
+    town("no4", 1744, 10, 24, [line(75, 255)])                                                 # Charlestown, New Hampshire: a street of houses; the old fort of 1744 was no longer kept up
+    town("concord_nh", 1727, 14, 26, [line(80, 260)])                                          # one long main street above the river
+    town("derryfield", 1751, 5, 16, [line(60, 240)])                                           # scattered farms by the Amoskeag Falls
+    town("boston", 1630, 92, 58, [line(-60, 120), line(20, 200), line(90, 270)], lobes=False)  # the largest town of New England
+    town("portsmouth", 1653, 44, 41, [line(-30, 150), line(60, 240)])                          # the chief port of New Hampshire
+    town("haverhill", 1640, 22, 32, [line(15, 195)])                                           # river town on the Merrimack
+    town("skenesborough", 1759, 7, 18, [line(95, 275)])                                        # Skene's house, mills and shipyard
+    # the second sheet, zoom 11
+    town("fort_edward", 1755, 9, 22, [line(80, 260)])                                          # the old fort of 1755 in ruins, a few houses on the east bank
+    town("manchester_vt", 1761, 11, 24, [line(70, 250)])                                       # a Vermont hill village
+    town("stillwater", 1762, 9, 22, [line(85, 265)])                                           # farms and mills on the west bank
+    town("cambridge_ny", 1764, 7, 19, [line(20, 200)])                                         # a farm settlement on the Bennington road

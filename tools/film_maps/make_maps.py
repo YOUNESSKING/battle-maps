@@ -73,7 +73,7 @@ def bake(m, c):
 def finish():
     if os.path.exists("tools/map_slots.py"): run("finish", "tools/map_slots.py")
     else:
-        for slot, m in J.get("slots", {}).items(): q = json.load(open(f"assets/{m}.json")); q["name"] = m; json.dump(q, open(f"assets/{slot}.json", "w"), indent=1)
+        for slot, m in [(x, y) for x, y in J.get("slots", {}).items() if os.path.exists(f"assets/{y}.json")]: q = json.load(open(f"assets/{m}.json")); q["name"] = m; json.dump(q, open(f"assets/{slot}.json", "w"), indent=1)
     if os.path.exists("tools/places_md_km.py"): run("finish", "tools/places_md_km.py")
     else: places_md()
 def places_md():

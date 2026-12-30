@@ -1,0 +1,169 @@
+{
+ "_": "Second desk sheet: the upper Hudson and the Vermont border, July to October 1777 (2j look, zoom 11), also the wide map of two dives.",
+ "look": "2j",
+ "plate": [
+  "stark/assets/hudson_m.jpg"
+ ],
+ "fs": 1.0,
+ "town_k": 1.0,
+ "places": [
+  {
+   "key": "bennington",
+   "name": "Bennington",
+   "size": 200,
+   "side": "r",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "saratoga",
+   "name": "Saratoga",
+   "size": 185,
+   "side": "l",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "fort_edward",
+   "name": "Fort Edward",
+   "size": 185,
+   "side": "l",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "manchester_vt",
+   "name": "Manchester",
+   "size": 185,
+   "side": "r",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "stillwater",
+   "name": "Stillwater",
+   "size": 165,
+   "side": "l",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "albany",
+   "name": "Albany",
+   "size": 185,
+   "side": "r",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "no4",
+   "name": "No. 4",
+   "size": 165,
+   "side": "b",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "cambridge_ny"
+  },
+  {
+   "key": "sancoick",
+   "name": "The mill",
+   "size": 150,
+   "side": "l",
+   "src": "research/GEO.json",
+   "hidden": true,
+   "sym": "dot"
+  },
+  {
+   "key": "walloomsac",
+   "name": "Walloomsac",
+   "size": 150,
+   "side": "b",
+   "src": "research/GEO.json",
+   "hidden": true,
+   "sym": "dot"
+  },
+  {
+   "key": "bemis_heights",
+   "name": "Bemis Heights",
+   "size": 150,
+   "side": "l",
+   "src": "research/GEO.json",
+   "hidden": true,
+   "sym": "dot"
+  },
+  {
+   "key": "fort_miller",
+   "name": "Fort Miller",
+   "size": 150,
+   "side": "l",
+   "src": "research/GEO.json",
+   "hidden": true,
+   "sym": "dot"
+  },
+  {
+   "key": "arlington",
+   "name": "Arlington",
+   "size": 150,
+   "side": "l",
+   "src": "research/GEO.json",
+   "hidden": true,
+   "sym": "dot"
+  }
+ ],
+ "towns": {
+  "bennington": {
+   "art": "bennington",
+   "k": 0.95
+  },
+  "saratoga": {
+   "art": "saratoga",
+   "k": 0.8
+  },
+  "fort_edward": {
+   "art": "fort_edward",
+   "k": 0.8
+  },
+  "manchester_vt": {
+   "art": "manchester_vt",
+   "k": 0.85
+  },
+  "stillwater": {
+   "art": "stillwater",
+   "k": 0.8
+  },
+  "albany": {
+   "art": "albany",
+   "k": 1.1
+  },
+  "cambridge_ny": {
+   "art": "cambridge_ny",
+   "k": 0.7
+  },
+  "no4": {
+   "art": "no4",
+   "k": 0.9
+  }
+ },
+ "roads_file": "research/ROADS_hudson.json",
+ "roads": [
+  {
+   "id": "albany_saratoga"
+  },
+  {
+   "id": "saratoga_fort_edward"
+  },
+  {
+   "id": "fort_edward_skenesborough"
+  },
+  {
+   "id": "saratoga_cambridge"
+  },
+  {
+   "id": "cambridge_bennington"
+  },
+  {
+   "id": "bennington_manchester"
+  },
+  {
+   "id": "manchester_no4"
+  }
+ ],
+ "big_rivers": [
+  "Hudson River"
+ ]
+}
