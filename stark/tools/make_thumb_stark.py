@@ -19,11 +19,14 @@ def shadow(im, mask, dx, dy, r, op):
     s = blank(); s.paste(blank((0, 0, 0, op)), (dx, dy), mask); return Image.alpha_composite(im, blur(s, r))
 
 # ---------- portrait: hand outline on the engraving (px of a 700 px wide view), refined by grabCut ----------
-POLY = [(330, 50), (430, 52), (510, 85), (560, 150), (582, 220), (580, 300), (576, 400), (560, 480), (535, 560), (528, 600), (566, 650), (560, 668), (540, 672), (560, 750), (590, 830), (660, 862), (700, 880), (700, 974), (0, 974), (0, 800), (60, 775), (100, 750), (130, 640), (150, 540), (165, 485), (190, 470), (140, 410), (100, 370), (88, 310), (110, 240), (150, 180), (200, 110), (260, 70)]
+POLY = [(330, 50), (385, 47), (440, 54), (500, 78), (540, 112), (566, 160), (581, 222), (580, 300), (574, 400), (560, 440), (549, 480), (538, 520), (527, 560), (520, 604), (548, 640), (564, 656), (556, 668), (540, 672), (560, 750), (590, 830), (660, 862), (720, 884), (720, 990), (-20, 990), (-20, 802), (60, 775), (100, 750), (130, 640), (150, 540), (163, 488), (190, 470), (140, 412), (100, 370), (87, 310), (110, 240), (150, 180), (200, 110), (262, 68)]
+def soft(q, n=3):
+    for _ in range(n): q = [v for a, b in zip(q, q[1:] + q[:1]) for v in ((.8 * a[0] + .2 * b[0], .8 * a[1] + .2 * b[1]), (.2 * a[0] + .8 * b[0], .2 * a[1] + .8 * b[1]))]
+    return q
 def portrait(key, head_h, cx, top):
     im = Image.open(F + "/desk/assets/stark_head.png").convert("RGB"); w, h = im.size; k = w / 700; a = np.asarray(im)[:, :, ::-1].copy()
-    q = np.round(np.array(POLY) * k).astype(np.int32); m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [q], 255); al = cv2.GaussianBlur(m, (0, 0), 1.8)
-    g = cv2.GaussianBlur(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY), (0, 0), 1.5); lo, hi = np.percentile(g[m > 128], (1, 99.5)); g = np.clip((g.astype(float) - lo) / (hi - lo), 0, 1); g = np.clip(g ** 1.25, 0, 1)
+    q = np.round(np.array(soft(POLY)) * k).astype(np.int32); m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [q], 255); al = cv2.GaussianBlur(m, (0, 0), 1.8)
+    g = cv2.GaussianBlur(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY), (0, 0), 2.4) * .65 + cv2.cvtColor(a, cv2.COLOR_BGR2GRAY) * .35; lo, hi = np.percentile(g[m > 128], (1, 99.5)); g = np.clip((g.astype(float) - lo) / (hi - lo), 0, 1); g = np.clip(g ** 1.35, 0, 1)
     p = ImageOps.colorize(Image.fromarray((g * 255).astype(np.uint8)), black=(20, 14, 11), mid=(150, 112, 78), white=(252, 238, 214)).convert("RGBA"); p.putalpha(Image.fromarray(al))
     s = head_h / ((665 - 50) * k); p = p.resize((int(w * s), int(h * s)), Image.LANCZOS); lay = blank(); lay.paste(p, (int(cx - 335 * k * s), int(top - 50 * k * s))); return lay
 def put(im, p, rim=(255, 214, 150)):
@@ -59,23 +62,25 @@ def save(im, name): im.convert("RGB").save(OUT + name, quality=94, subsampling=0
 
 # ---------- A: painted Hudson sheet, the ring round the hill, one sweep, Stark ----------
 def make_A():
-    x0, y0, k = 2380, 1420, .82                                       # window on the hudson sheet (sheet px)
+    x0, y0, k = 2608, 1459, .82                                       # window on the hudson sheet (sheet px): Baum's hill at (330, 270), Bennington at (549, 447)
     im = Image.open(F + "/desk/sheets/hudson/sheet_nokey.jpg").convert("RGB").crop((x0, y0, int(x0 + W / k), int(y0 + H / k))).resize((W, H), Image.LANCZOS)
     a = np.asarray(im).astype(np.float32) / 255; l = a.mean(2, keepdims=True); yy, xx = np.mgrid[0:H, 0:W]
-    a = (l + (a - l) * .8) * np.array([1.62, 1.38, 1.10]); a = .36 + (a - .36) * 1.15
-    lit = np.exp(-((xx - 330) / 420) ** 2 - ((yy - 230) / 280) ** 2)[..., None]; a = a * (.66 + .56 * lit); fade = np.clip((xx - 700) / 170, 0, 1)[..., None]; a = a * (1 - fade) + np.array([.06, .052, .045]) * fade
-    im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).convert("RGBA"); cx, cy = 395, 285
-    im = sweep(im, [(150, 420), (40, 250), (120, 95), (335, 88)], 30, 50, (246, 242, 232))
-    for dx, dy in [(-58, -26), (22, -30), (-20, 32), (60, 30)]: im = ubox(im, (cx + dx, cy + dy), VERM, 82, 52)
-    for dx, dy in [(-190, 10), (-150, 105), (-20, 132), (115, 118), (195, 40), (170, -75), (60, -128)]: im = ubox(im, (cx + dx, cy + dy), NAVY, 82, 52)
-    im = tag(im, (205, 44), "BENNINGTON", 46)
-    c = blank(); d = ImageDraw.Draw(c); d.ellipse([1010 - 300, 345 - 300, 1010 + 300, 345 + 300], fill=(196, 26, 28, 255), outline=(214, 170, 84, 255), width=5); im = Image.alpha_composite(shadow(im, c.split()[3], 0, 0, 14, 200), c)
-    im = put(im, portrait("stark", 520, 1010, 22))
-    f = font(AN, 190); w = int(f.getlength(WORD)); m = torn((-20, 500, w + 84, 712), 10, 10); im = shadow(im, m, 4, 6, 8, 200)
+    a = (l + (a - l) * .75) * np.array([1.50, 1.26, 1.00]); a = .34 + (a - .34) * 1.2
+    lit = np.exp(-((xx - 330) / 330) ** 2 - ((yy - 250) / 230) ** 2)[..., None]; a = a * (.42 + .78 * lit); fade = np.clip((xx - 650) / 170, 0, 1)[..., None]; a = a * (1 - fade) + np.array([.05, .045, .04]) * fade
+    im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).convert("RGBA"); cx, cy = 330, 262
+    s = blank(); d = ImageDraw.Draw(s)
+    for px, py, r in [(cx - 95, cy - 45, 50), (cx + 95, cy + 40, 46), (cx, cy - 88, 48), (cx - 40, cy + 85, 52), (cx + 110, cy - 50, 40)]: d.ellipse([px - r * 1.4, py - r * .7, px + r * 1.4, py + r * .7], fill=(240, 232, 214, 120))
+    im = Image.alpha_composite(im, blur(s, 16))
+    im = sweep(im, [(655, 330), (650, 60), (300, -5), (232, 178)], 30, 52, (246, 242, 232))
+    for dx, dy in [(-42, -24), (42, -24), (-42, 28), (42, 28)]: im = ubox(im, (cx + dx, cy + dy), VERM, 76, 48)
+    for dx, dy in [(-205, -52), (-205, 2), (-205, 56), (-128, 122), (-42, 122), (44, 122), (175, -30), (175, 24)]: im = ubox(im, (cx + dx, cy + dy), NAVY, 76, 48)
+    im = tag(im, (555, 455), "BENNINGTON", 36); im = tag(im, (150, 50), "BAUM'S HILL", 36)
+    im = put(im, portrait("stark", 575, 985, 18), (255, 214, 150))
+    e = blank(); ImageDraw.Draw(e).rectangle([640, 560, W, H], fill=(8, 6, 5, 150)); im = Image.alpha_composite(im, blur(e, 60))
+    f = font(AN, 190); w = int(f.getlength(WORD)); m = torn((-20, 508, w + 84, 712), 10, 10); im = shadow(im, m, 4, 6, 8, 200)
     im.paste(Image.composite(blank((160, 16, 22, 255)), blank(RED + (255,)), noise(40).point(lambda v: 110 if v > 160 else 0)), (0, 0), m)
-    save(text(im, (38, 606), WORD, f, (250, 246, 238), tex=True), "thumb_A.jpg")
+    save(text(im, (38, 610), WORD, f, (250, 246, 238), tex=True), "thumb_A.jpg")
 
-# ---------- B: navy map with the real rivers, Stark, seal -> arrow -> seal ----------
 def seal(im, c, R, t, col):
     x, y = c; l = blank(); d = ImageDraw.Draw(l); dk = tuple(int(v * .6) for v in col)
     for i in range(20): q = i / 20 * 2 * math.pi; r = R * (.24 + .05 * math.sin(i * 2.3)); a, b = x + math.cos(q) * R * .92, y + math.sin(q) * R * .92; d.ellipse([a - r, b - r, a + r, b + r], fill=dk + (255,))
@@ -87,12 +92,16 @@ def make_B():
     r = np.asarray(Image.open(F + "/assets/hudson_hd_lift.jpg").convert("L").resize((W, H), Image.LANCZOS)).astype(float); a = a * (1 + .14 * np.clip((r - r.mean()) / r.std(), -2, 2))[..., None]
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"); wm = Image.open(F + "/assets/hudson_m_water.png").split()[3].resize((W, H), Image.LANCZOS)
     l = blank((92, 134, 200, 0)); l.putalpha(wm.point(lambda v: int(v * .55))); im = Image.alpha_composite(im, l)
-    im = put(im, portrait("stark", 540, 285, 24), (190, 210, 250))
-    im = text(im, (885, 165), WORD, fit(AN, WORD, 690), CREAM, "mm", (4, 8), 8, 230)
-    im = sweep(im, [(812, 420), (870, 368), (925, 368), (972, 398)], 27, 42, (150, 205, 255), (80, 150, 255))
-    im = seal(im, (735, 438), 84, "MARCH", (196, 26, 32)); im = seal(im, (1085, 438), 84, "AUG", (196, 146, 52))
-    for x, t in [(735, ("LEFT THE", "ARMY")), (1085, ("WON AT", "BENNINGTON"))]:
-        for i, q in enumerate(t): im = text(im, (x, 566 + 66 * i), q, font(AN, 62), (246, 240, 226), "mm")
+    im = Image.fromarray((np.asarray(im.convert("RGB")) * .8).astype(np.uint8)).convert("RGBA")
+    im = put(im, portrait("stark", 560, 285, 20), (190, 210, 250))
+    im = text(im, (890, 150), WORD, fit(AN, WORD, 730), CREAM, "mm", (4, 8), 8, 230); im = text(im, (890, 304), "THEN HE WON BENNINGTON", fit(CIN, "THEN HE WON BENNINGTON", 700), (240, 224, 180), "mm", (2, 3), 3)
+    g = blank((255, 170, 70, 0)); m = Image.new("L", (W, H)); ImageDraw.Draw(m).ellipse([935, 360, 1235, 590], fill=150); g.putalpha(blur(m, 40)); im = Image.alpha_composite(im, g); cx, cy = 1085, 474
+    s = blank(); d = ImageDraw.Draw(s)
+    for px, py, r in [(cx - 60, cy - 50, 40), (cx + 60, cy - 46, 40), (cx, cy + 62, 44)]: d.ellipse([px - r * 1.4, py - r * .7, px + r * 1.4, py + r * .7], fill=(240, 232, 214, 120))
+    im = Image.alpha_composite(im, blur(s, 14))
+    for dx, dy in [(-34, 0), (34, 0)]: im = ubox(im, (cx + dx, cy + dy), VERM, 62, 40)
+    for dx, dy in [(-116, -44), (-116, 44), (-40, -84), (40, -84), (116, -44), (116, 44), (-40, 84), (40, 84)]: im = ubox(im, (cx + dx, cy + dy), NAVY, 62, 40)
+    im = sweep(im, [(770, 474), (805, 440), (850, 440), (882, 460)], 28, 44, (150, 205, 255), (80, 150, 255)); im = seal(im, (690, 474), 84, "MARCH", (196, 26, 32))
     save(im, "thumb_B.jpg")
 
 def sheet():
