@@ -1,3 +1,31 @@
-# Archive sources
+# Pictures and pages of the John Stark film: sources
 
-Every picture and document: what it is, date, where from, rights.
+All are pages and engravings from books printed before 1900 (public domain by age), taken from archive.org and the Boston Public Library.
+
+## Pages read in the film (`desk/assets`, strips cut to whole lines)
+
+- `doc_flint.jpg` | Henry Dearborn, An Account of the Battle of Bunker Hill (1818) | see research/FACT_NOTES.md
+- `doc_fresh.jpg` | Henry Dearborn, An Account of the Battle of Bunker Hill (1818) | see research/FACT_NOTES.md
+- `doc_beach.jpg` | James Wilkinson, Memoirs of My Own Times (1816) | see research/FACT_NOTES.md
+- `doc_tenths.jpg` | British letter from Boston, 5 July 1775 · Frothingham, History of the Siege of Boston | see research/FACT_NOTES.md
+- `doc_sheep.jpg` | James Wilkinson, Memoirs of My Own Times (1816) | see research/FACT_NOTES.md
+- `doc_witness.jpg` | John Burgoyne to Lord Stanley, 25 June 1775 · Frothingham | see research/FACT_NOTES.md
+- `doc_honor.jpg` | John Stark to the New Hampshire Council, March 1777 · Memoir (1860) | see research/FACT_NOTES.md
+- `doc_horses.jpg` | Instructions for Lieutenant Colonel Baum, August 1777 · Burgoyne (1780) | see research/FACT_NOTES.md
+- `doc_fire.jpg` | John Burgoyne, A State of the Expedition from Canada (1780) | see research/FACT_NOTES.md
+- `doc_thunder.jpg` | John Stark to Horatio Gates, August 1777 · Wilkinson (1816) | see research/FACT_NOTES.md
+- `doc_storm.jpg` | Burgoyne to Lord George Germain, 20 August 1777 | see research/FACT_NOTES.md
+- `doc_congress.jpg` | Journals of the Continental Congress, 19 August 1777 | see research/FACT_NOTES.md
+- `doc_motion.jpg` | James Wilkinson, Memoirs of My Own Times (1816) | see research/FACT_NOTES.md
+- `doc_returned.jpg` | James Wilkinson, Memoirs of My Own Times (1816) | see research/FACT_NOTES.md
+- `doc_postponed.jpg` | Memoirs of General Riedesel (1868) | see research/FACT_NOTES.md
+- `doc_impossible.jpg` | Memoirs of General Riedesel (1868) | see research/FACT_NOTES.md
+- `doc_fortunate.jpg` | Evidence of Lord Harrington before Parliament, 1779 · Burgoyne (1780) | see research/FACT_NOTES.md
+- `doc_silence.jpg` | Lieutenant William Digby's journal, October 1777 | see research/FACT_NOTES.md
+- `doc_show.jpg` | John Stark to the people of Bennington, 1809 · Memoir (1860) | see research/FACT_NOTES.md
+- `doc_livefree.jpg` | John Stark, 1809 · Memoir (1860) | see research/FACT_NOTES.md
+## Portraits (`desk/assets/*_head.png`)
+- John Stark: engraved frontispiece of Caleb Stark, Memoir and Official Correspondence of General John Stark (1860), archive.org `memoirofficialco00star`; cut out, nothing redrawn.
+- William Howe: from the Washington film (Richard Purcell, colour mezzotint, 1777; `washington/assets/portraits/SOURCES.md`).
+- Gates, Burgoyne, Dearborn, Riedesel: from the Arnold film (`arnold/assets/media`), period portraits of the eighteenth and early nineteenth century; their source line is in that film's notes.
+- No portrait known to us, so no face on the banner: Baum, Breymann, Nichols, Herrick, Warner, Knowlton, Peters, Schuyler, Lincoln, Langdon.

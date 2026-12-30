@@ -16,7 +16,7 @@ file and not `setup.sh` was changed; changes to shared files are written below a
 ## 0. Install (done in this container; repeat in a new one)
 
 ```bash
-python3 -m venv ~/.venvs/doc_kit && ~/.venvs/doc_kit/bin/pip install faster-whisper==1.2.1
+python3 -m venv ~/.venvs/doc_kit && ~/.venvs/doc_kit/bin/pip install faster-whisper==1.2.1 soundfile
 ~/.venvs/doc_kit/bin/python -c "from faster_whisper.utils import download_model as d; [d(m, cache_dir='/root/.cache/doc_kit/whisper') for m in ('small.en', 'base.en')]"
 ```
 
