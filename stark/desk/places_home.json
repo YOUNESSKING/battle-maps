@@ -12,10 +12,10 @@
    "name": "Bennington",
    "size": 240,
    "side": "r",
-   "was": "Vermont town and store depot; Stark's battle was fought 9 miles west of it, 16 August 1777",
+   "was": "Vermont town and store depot; Stark's battle was fought about 6 miles north-west of it, over the New York line, 16 August 1777",
    "src": "research/GEO.json",
    "ldx": 0,
-   "ldy": 40
+   "ldy": 5
   },
   {
    "key": "saratoga",
@@ -39,7 +39,8 @@
    "size": 165,
    "side": "l",
    "was": "the ruined fort at the great carrying place of the Hudson",
-   "src": "research/GEO.json"
+   "src": "research/GEO.json",
+   "ldx": -20
   },
   {
    "key": "concord_nh",
@@ -47,7 +48,8 @@
    "size": 165,
    "side": "r",
    "was": "river town on the Merrimack",
-   "src": "research/GEO.json"
+   "src": "research/GEO.json",
+   "ldx": 20
   },
   {
    "key": "derryfield",
@@ -55,7 +57,8 @@
    "size": 165,
    "side": "l",
    "was": "Stark's home, today Manchester, New Hampshire",
-   "src": "research/GEO.json"
+   "src": "research/GEO.json",
+   "ldx": -26
   },
   {
    "key": "boston",
@@ -163,15 +166,17 @@
   },
   "derryfield": {
    "art": "derryfield",
-   "k": 0.68
+   "k": 0.68,
+   "dx": 24,
+   "why": "on the east bank of the Merrimack"
   },
   "boston": {
    "art": "boston",
-   "k": 0.66
+   "k": 0.54
   },
   "haverhill": {
    "art": "haverhill",
-   "k": 0.42
+   "k": 0.36
   },
   "fort_edward": {
    "art": "fort_edward",

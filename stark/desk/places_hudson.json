@@ -40,7 +40,8 @@
    "name": "Stillwater",
    "size": 165,
    "side": "l",
-   "src": "research/GEO.json"
+   "src": "research/GEO.json",
+   "ldy": -45
   },
   {
    "key": "albany",
@@ -69,13 +70,17 @@
    "sym": "dot"
   },
   {
-   "key": "walloomsac",
+   "key": "baum_hill",
    "name": "Walloomsac",
    "size": 150,
    "side": "b",
    "src": "research/GEO.json",
    "hidden": true,
-   "sym": "dot"
+   "sym": "dot",
+   "xy": [
+    1505,
+    894
+   ]
   },
   {
    "key": "bemis_heights",
@@ -129,7 +134,7 @@
   "stillwater": {
    "art": "stillwater",
    "k": 0.8,
-   "dx": -26,
+   "dx": -52,
    "why": "west bank"
   },
   "albany": {
@@ -171,10 +176,19 @@
   },
   {
    "id": "manchester_no4"
+  },
+  {
+   "id": "saratoga_fort_edward_west"
+  },
+  {
+   "id": "battenkill_cambridge"
   }
  ],
  "big_rivers": [
   "Hudson River",
   "Connecticut River"
- ]
+ ],
+ "border": {
+  "line": "home/vermont_line"
+ }
 }

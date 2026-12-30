@@ -8,10 +8,19 @@
  "town_k": 1.3,
  "places": [
   {
+   "key": "redoubt",
+   "name": "Breed's Hill",
+   "size": 150,
+   "side": "l",
+   "src": "research/GEO.json",
+   "hidden": true,
+   "sym": "dot"
+  },
+  {
    "key": "boston",
    "name": "Boston",
    "size": 200,
-   "side": "l",
+   "side": "r",
    "src": "research/GEO.json"
   },
   {
@@ -36,21 +45,14 @@
    "src": "research/GEO.json",
    "hidden": true,
    "sym": "dot"
-  },
-  {
-   "key": "redoubt",
-   "name": "Breed's Hill",
-   "size": 150,
-   "side": "l",
-   "src": "research/GEO.json",
-   "hidden": true,
-   "sym": "dot"
   }
  ],
  "towns": {
   "boston": {
    "art": "boston",
-   "k": 1.5
+   "k": 1.08,
+   "dx": 30,
+   "why": "the wharves on the east side, the Common left green"
   },
   "medford": {
    "art": "cambridge_ny",
@@ -58,7 +60,9 @@
   },
   "town": {
    "art": "portsmouth",
-   "k": 0.62
+   "k": 0.5,
+   "dy": -22,
+   "why": "clear of the river"
   }
  },
  "roads_file": "research/ROADS_closeb.json",

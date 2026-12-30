@@ -266,5 +266,114 @@
     -72.42453
    ]
   ]
+ },
+ "saratoga_fort_edward_west": {
+  "source": "Plan of the position which the army under Lt. Gen. Burgoyne took at Saratoga, Faden 1780 (Boston Public Library, commonwealth:z603vn27f) (Road to Fort Miller, west bank, to 43.160) and Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305); from there to the ford opposite Fort Edward the west bank road Burgoyne sent men to repair in October 1777 (Drake, Burgoyne's Invasion of 1777: the retreat by the west bank); its course there is ours, kept on the bank",
+  "acc_m": 2500,
+  "ll": [
+   [
+    43.10008,
+    -73.58178
+   ],
+   [
+    43.10381,
+    -73.58294
+   ],
+   [
+    43.11003,
+    -73.58488
+   ],
+   [
+    43.11626,
+    -73.58681
+   ],
+   [
+    43.11993,
+    -73.58843
+   ],
+   [
+    43.12296,
+    -73.59851
+   ],
+   [
+    43.126,
+    -73.59955
+   ],
+   [
+    43.13171,
+    -73.60062
+   ],
+   [
+    43.13743,
+    -73.60062
+   ],
+   [
+    43.14329,
+    -73.60062
+   ],
+   [
+    43.14971,
+    -73.59885
+   ],
+   [
+    43.15614,
+    -73.59448
+   ],
+   [
+    43.16786,
+    -73.59809
+   ],
+   [
+    43.1875,
+    -73.59651
+   ],
+   [
+    43.20714,
+    -73.59347
+   ],
+   [
+    43.22379,
+    -73.60225
+   ],
+   [
+    43.23843,
+    -73.6074
+   ],
+   [
+    43.25307,
+    -73.59543
+   ],
+   [
+    43.25915,
+    -73.59273
+   ],
+   [
+    43.26308,
+    -73.58865
+   ],
+   [
+    43.26702,
+    -73.58456
+   ]
+  ],
+  "fix": "kept 0.9 km off the river line on its own bank (west side), inside acc_m: at this scale the painted road would lie in the painted river"
+ },
+ "battenkill_cambridge": {
+  "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (the road down the east bank and over the Batten Kill to Cambridge: Baum's march did not cross the Hudson)",
+  "acc_m": 2500,
+  "ll": [
+   [
+    43.11346,
+    -73.57
+   ],
+   [
+    43.101,
+    -73.552
+   ],
+   [
+    43.079,
+    -73.5
+   ]
+  ]
  }
 }

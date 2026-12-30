@@ -1,76 +1,6 @@
 {
- "_": "Every sound recording the tools of stark open that is NOT in git under this film. The files themselves never go into git (licensed audio; the repository is public). Check: python3 tools/check_recordings.py stark (repo root); format: its -h. Licence notes and where each sound is heard: sound/SOURCES.md. Fill it as the sound is chosen: one entry per recording, with the title and the Epidemic Sound id AT THE MOMENT OF DOWNLOAD (an id that is not written down has to be searched again by title). The six TODO entries are the cue kinds of the opening (build/v9_spec.json, sfx.cues: every cue file must be here). The skeleton spec still carries Kings Mountain's cue file names: if this film keeps those recordings, copy their entries from kingsmountain/sound/recordings.json; if not, change the spec and this list together. Add one entry per music track (\"source\": \"epidemic-sound-music\", \"match\": \"sound/es/ES_<track>*.wav\", \"count\", \"stems\") and per mix A effect (build/edit.json beds and fx). The kit entries below are complete: tools/new_film.sh copied those files.",
+ "_": "Every sound recording the tools of stark open that is NOT in git under this film. The files themselves never go into git (licensed audio; the repository is public). Check: python3 tools/check_recordings.py stark (repo root); format: its -h. Licence notes and where each sound is heard: sound/SOURCES.md. Fill it as the sound is chosen: one entry per recording, with the title and the Epidemic Sound id AT THE MOMENT OF DOWNLOAD (an id that is not written down has to be searched again by title). The film uses no Epidemic Sound file: everything new is free (sound/FREE_SOURCES.md).",
  "recordings": [
-  {
-   "file": "sound/es/ES_Ambience, Scifi, Space, Dark, Airy Tone, Drone - Epidemic Sound.wav",
-   "name": "Ambience, Scifi, Space, Dark, Airy Tone, Drone",
-   "source": "epidemic-sound-sfx",
-   "id": "5cca9426-deef-410c-9432-28ee90d1521a",
-   "used_by": "build/v9_spec.json sfx cue (the opening)",
-   "sha256": "39178e28bd264fd23202685f62e77e14b320affa913056b21611a54a696e525e",
-   "seconds": 37.639
-  },
-  {
-   "file": "sound/es/ES_Designed, Boom, Cinematic Hit, Low Boom - Epidemic Sound.wav",
-   "name": "Designed, Boom, Cinematic Hit, Low Boom",
-   "source": "epidemic-sound-sfx",
-   "id": "240e5b47-f13f-49e8-a66a-75720e0a2428",
-   "used_by": "build/v9_spec.json sfx cue (the opening)",
-   "sha256": "e810f2b77bace870a36aa0f4202bcd6865a5dbe137916f288728f13cb2dbde84",
-   "seconds": 3.499
-  },
-  {
-   "file": "sound/es/ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
-   "name": "Designed, Boom, Cinematic, Deep, Boom, Impact",
-   "source": "epidemic-sound-sfx",
-   "id": "2f0a40ab-f23a-4927-a911-1d70459d52e7",
-   "used_by": "build/v9_spec.json sfx cue (the opening)",
-   "sha256": "f284f3adb26d52e11e557067144459b044a3110ca170fba6100f979e77f0afc1",
-   "seconds": 2.8
-  },
-  {
-   "file": "sound/es/ES_Designed, Riser, Transition, Whoosh, Fast, Short 02 - Epidemic Sound.wav",
-   "name": "Designed, Riser, Transition, Whoosh, Fast, Short 02",
-   "source": "epidemic-sound-sfx",
-   "id": "fc7fc7a3-57a4-47fa-9172-028fd3ec73d9",
-   "used_by": "build/v9_spec.json sfx cue (the opening)",
-   "sha256": "ebfb7265a270ac855494a6e0fd56cfa299f3e0d33f8eab44823d87bdee5f5625",
-   "seconds": 3.594
-  },
-  {
-   "file": "sound/es/ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
-   "name": "Swooshes, Whoosh, Wind Pass By 18",
-   "source": "epidemic-sound-sfx",
-   "id": "f1076c11-e165-4cd6-8daf-28671149529a",
-   "used_by": "build/v9_spec.json sfx cue (the opening)",
-   "sha256": "36ba11de4acd5f20bd3801b3fbd7088f8baf6ff47e27d89d4e6a0e2b49540f86",
-   "seconds": 4.251
-  },
-  {
-   "file": "sound/es/ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
-   "name": "Cloth, Impact, Coat, Childs, Land On Floor 01",
-   "source": "epidemic-sound-sfx",
-   "id": "9b684bf1-707b-41ab-a1de-c9f856a380f5",
-   "used_by": "build/v9_spec.json sfx cue (the opening)",
-   "sha256": "87088217892ce20da997974aaef667a65c114a3555792a40f07828158d35936f",
-   "seconds": 0.6
-  },
-  {
-   "file": "sound/es/ES_Swooshes, Whoosh, Wind, Crisp, Cinematic 03 - Epidemic Sound.wav",
-   "name": "Swooshes, Whoosh, Wind, Crisp, Cinematic 03",
-   "source": "epidemic-sound-sfx",
-   "id": "7e4201d0-2b7a-44c6-8d51-ccd9dba0a7f8",
-   "used_by": "build/v9_spec.json sfx cue (the opening)",
-   "sha256": "82b3a292f624a511cd2b69a4508280b43f8faa5ce2a86c0105f4558ee04d8f82",
-   "seconds": 5.32
-  },
-  {
-   "file": "sound/es/ES_Rocks, Impact, Heavy, Drop On Ground, Grit - Epidemic Sound.wav",
-   "name": "Rocks, Impact, Heavy, Drop On Ground, Grit",
-   "source": "epidemic-sound-sfx",
-   "id": "315b1ed5-cdb5-4043-b4ac-88fb0812f919",
-   "used_by": "build/v9_spec.json sfx cue (the opening)"
-  },
   {
    "file": "assets/media/sfx/candidates/cand1_hit.wav",
    "name": "candidates/cand1_hit.wav",
@@ -196,6 +126,294 @@
    "from": "goosegreen/assets/media/music_src_wounded.mp3",
    "used_by": "the locked music bed: tools/make_music_bed.py -> assets/media/music.wav (mix B, and the stand-in of mix A)",
    "sha256": "958100142a82f526a4d4e9985538ace6235f292e67d52d6770b30c24377b677e"
+  },
+  {
+   "file": "sound/free/Blue Feather.wav",
+   "name": "Blue Feather",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "9a0a138a2490c0ba61ef6a5a7619695e4017ed694445c9e348a4d42a6421094e"
+  },
+  {
+   "file": "sound/free/Dark Times.wav",
+   "name": "Dark Times",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "b5515d7b91fd728dfdf064a3980a51e0897de28cd41f8f9ca349b6715268c6f3"
+  },
+  {
+   "file": "sound/free/Death of Kings.wav",
+   "name": "Death of Kings",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "dab96127a260867213ae5c55719d1c8edcc2eee24e0e1830d88744824116eae4"
+  },
+  {
+   "file": "sound/free/Decline.wav",
+   "name": "Decline",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "63ce1e58f5b65ee83897669e4ad1374e6c71910c658fa888cd7e864008a648e2"
+  },
+  {
+   "file": "sound/free/Dissappointment.wav",
+   "name": "Dissappointment",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "d1a77ca57e93f67d3a8aa07e9976f17431163f13f1d475f6d5a14c025262a128"
+  },
+  {
+   "file": "sound/free/Grim League.wav",
+   "name": "Grim League",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "6f052411b49bc6bf8853bc24526aeb72eac6d40444c01ebce7275e107191d86d"
+  },
+  {
+   "file": "sound/free/Heavy Heart.wav",
+   "name": "Heavy Heart",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "01a299749638f4e327a7452dca28e34a00c824a6bfdbb37d117664a390ed69ee"
+  },
+  {
+   "file": "sound/free/Lost Frontier.wav",
+   "name": "Lost Frontier",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "47338645467005245fa805e21619e97098252a1f3c9b67b6456ee877b7dea0f9"
+  },
+  {
+   "file": "sound/free/Lost Time.wav",
+   "name": "Lost Time",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "c3aee19de31a7e8cfb0d87b7565075429a4b50095c0459603aac05426619f74e"
+  },
+  {
+   "file": "sound/free/On the Passing of Time.wav",
+   "name": "On the Passing of Time",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "aab56ab52e12541006d2cc8dea7817b7bf23c4d67435e653a6f9b050fd86bb0b"
+  },
+  {
+   "file": "sound/free/Oppressive Gloom.wav",
+   "name": "Oppressive Gloom",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "96bb091c9a3d4a223e7b259c1831a4bf16d87fe6833bbf9eac5ab1e1e6a0f4b6"
+  },
+  {
+   "file": "sound/free/Plaint.wav",
+   "name": "Plaint",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "01c2193e2100ad43a7bf03567813538d265ec519fd790fd83c96bf1e4628a5d0"
+  },
+  {
+   "file": "sound/free/Relent.wav",
+   "name": "Relent",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "c33460d2b0680ae85114bd20d37d5dc65f813b886bf36868627f61f9af581fc0"
+  },
+  {
+   "file": "sound/free/The Descent.wav",
+   "name": "The Descent",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "958099460be26ccf601a0f3648fe6bd698b2777337f28ee12a1bcab4717a9780"
+  },
+  {
+   "file": "sound/free/The Escalation.wav",
+   "name": "The Escalation",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "aff2ebbec6cb213c0138a5e01d004d32ca2e95ff1022d1be599856fd71bab0c3"
+  },
+  {
+   "file": "sound/free/air dive.wav",
+   "name": "air dive",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "c58fc935dd93dd6d563fa82b24ac6b60d70c653a66e0c457cdcd421607112db9"
+  },
+  {
+   "file": "sound/free/air drop.wav",
+   "name": "air drop",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "2b613c1af2073b466fd04f741d822c6dd41d318cd1e79af42a2e1cab4b19cd98"
+  },
+  {
+   "file": "sound/free/air riser.wav",
+   "name": "air riser",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "0d966d6f44c2052056d25b6a54122125c7234735199c47ed757636b3f62ff57e"
+  },
+  {
+   "file": "sound/free/air swing.wav",
+   "name": "air swing",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "f039af6a87893116de93aaac20bb3875e315071ac1ae4db667f093a351d3ee6b"
+  },
+  {
+   "file": "sound/free/boom low.wav",
+   "name": "boom low",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "c2858782c53e6a94cb7f31a76f5625184d438283e4d842207af7dae8bbf74dd8"
+  },
+  {
+   "file": "sound/free/boom.wav",
+   "name": "boom",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "06133030610d960da1ad81fee9042aa614a8f0bd8513bcb06c98c4f4b1a918a3"
+  },
+  {
+   "file": "sound/free/card place 1.wav",
+   "name": "card place 1",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "edf4355efcd5b9213e3044593d326cf00596739080266a3775c2f75c88e3b65f"
+  },
+  {
+   "file": "sound/free/card place 2.wav",
+   "name": "card place 2",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "d55e920462f4c85e87a162a0486b35655b76db5ba344348157ee7afba310c5b9"
+  },
+  {
+   "file": "sound/free/card place 3.wav",
+   "name": "card place 3",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "780a84ceb289a5fdabfff73c92abbd54f86ee84271355508ea0565518eaf0ebb"
+  },
+  {
+   "file": "sound/free/card place 4.wav",
+   "name": "card place 4",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "52ad1f0119276d62b361854006cb3a5b9a100c68238d8e0ae2107825c4ea502e"
+  },
+  {
+   "file": "sound/free/land book.wav",
+   "name": "land book",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "2dc915b0f7289187a1099557bb69c9664da7f90058b10382d1f79275850a0bfe"
+  },
+  {
+   "file": "sound/free/land low.wav",
+   "name": "land low",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "1a2d81df07bba7961170e4242bd25d496862a5493bbfdfd1c9ae24cce31a496a"
+  },
+  {
+   "file": "sound/free/pin tap.wav",
+   "name": "pin tap",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "0f3f1047f735c808ba23f28a7613ac625b9ab2deba5ab0ac4c2ab6d3081a4f36"
+  },
+  {
+   "file": "sound/free/space bed.wav",
+   "name": "space bed",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "8fb311102e8028cff292ad565f28b694de80ea6cde3f995627a1de181f9b629c"
+  },
+  {
+   "file": "sound/free/storm_arwen.wav",
+   "name": "storm_arwen",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "805c34e8423eceed3c8998b0c746496e7316d26004d42a5afe6efbd0d37a8ee6"
+  },
+  {
+   "file": "sound/free/boom deep.wav",
+   "name": "boom deep",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "8df96dedf6c02851ab4a457f37af2feca314c5508ff2b5b048596783ba204a5b"
+  },
+  {
+   "file": "sound/free/land deep.wav",
+   "name": "land deep",
+   "source": "own",
+   "id": null,
+   "how": "python3 tools/free_sounds_km.py (free downloads; source and licence of each: sound/FREE_SOURCES.md)",
+   "used_by": "build/v9_spec.json sfx cues and build/edit.json beds / air / taps and cards (tools/mix_a_km.py)",
+   "sha256": "5b5bf46d88f5bf821b3f1b27ba99572fdd9a4cec80def1cedfb942952b3fb763"
   }
  ]
 }

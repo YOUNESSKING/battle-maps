@@ -33,6 +33,7 @@ for k, la, lo, n in [
     ("home/sancoick", 42.92813, -73.34289, "Sancoick, Van Schaick's mill (today North Hoosick): Baum's report on the barrel head"), ("home/walloomsac", 42.92424, -73.32372, "St. Croix / Walloomsac: the road Breymann came by"),
     ("home/fort_miller", 43.16091, -73.57789, "Fort Miller, Burgoyne's camp before the Hudson crossing"), ("home/kingsbury", 43.30063, -73.58595, "the falls of the Hudson, road to Fort George")]: pt(k, la, lo, note=n)
 pt("home/derryfield", 43.0118, -71.4690, HOL + ' prints "Cap. Jno. Stark" on the east bank above Namaskeag Falls; the General John Stark house site and Stark Park, Manchester', 900, "Derryfield (today Manchester, New Hampshire): Stark's farm and sawmill by the Merrimack")
+pt("home/baum_hill", 42.9378, -73.3055, "the hill above the Walloomsac where Baum dug in (" + DUR + ")", 300, "the battle")
 # ---- roads (villages printed on them)
 R = {}
 def road(k, src, ll, acc=2500, **kw): R[k] = {"source": src + "; the vertices are the villages printed along the road, at their true positions", "acc_m": acc, "ll": [[round(a, 5), round(b, 5)] for a, b in ll], **kw}
@@ -63,8 +64,11 @@ def bank(ll, side, km, free=2.2):      # side -1 west, +1 east; the first and la
             if e is not None and (q[1] - e) * side * kx < km: q = [q[0], e + side * km / kx]
         out.append(q)
     out = [[round(v, 5) for v in q] for q in [pts[0]] + out[2::5] + [pts[-1]]]; return out
+hd["saratoga_fort_edward_west"] = {"source": FAD + " (Road to Fort Miller, west bank, to 43.160) and " + MED + "; from there to the ford opposite Fort Edward the west bank road Burgoyne sent men to repair in October 1777 (Drake, Burgoyne's Invasion of 1777: the retreat by the west bank); its course there is ours, kept on the bank", "acc_m": 2500, "ll": [g("home/saratoga"), [43.1175, -73.5872], [43.1260, -73.5915], [43.1420, -73.5945], [43.1600, -73.5900], [43.2150, -73.5880], [43.2560, -73.5960], g("home/fort_edward")]}
+hd["battenkill_cambridge"] = {"source": MED + " (the road down the east bank and over the Batten Kill to Cambridge: Baum's march did not cross the Hudson)", "acc_m": 2500, "ll": [[43.11346, -73.5700], [43.1010, -73.5520], [43.0790, -73.5000]]}
 for D, km in ((R, 2.0), (hd, 0.9)):
-    for k, sd in (("albany_saratoga", -1), ("saratoga_fort_edward", 1)):
+    for k, sd in (("albany_saratoga", -1), ("saratoga_fort_edward", 1), ("saratoga_fort_edward_west", -1)):
+        if k not in D: continue
         D[k] = copy.deepcopy(D[k]); D[k]["ll"] = bank(D[k]["ll"], sd, km); D[k]["fix"] = f"kept {km} km off the river line on its own bank ({'east' if sd > 0 else 'west'} side), inside acc_m: at this scale the painted road would lie in the painted river"
 for k in ("portsmouth_boston", "fort_edward_skenesborough"): R.pop(k)      # nobody speaks of Portsmouth or Skenesborough: their roads and towns stay off the home sheet
 json.dump(R, open(f"{H}/ROADS_home.json", "w"), indent=1); json.dump(hd, open(f"{H}/ROADS_hudson.json", "w"), indent=1)
@@ -74,6 +78,9 @@ nw = min(range(len(ring)), key=lambda i: abs(ring[i][0] - 42.746) + abs(ring[i][
 def arc(a, b):
     f = [ring[i % len(ring)] for i in range(a, b if b >= a else b + len(ring))] + [ring[b]]; r = [ring[i % len(ring)] for i in range(b, a if a >= b else a + len(ring))] + [ring[a]]; ln = lambda q: sum(math.dist(x, y) for x, y in zip(q, q[1:])); return f if ln(f) < ln(r) else r[::-1]
 L["home/massachusetts_line"] = {"ll": [[round(a, 5), round(b, 5)] for a, b in arc(ne, nw) + arc(nw, sw)[1:] + [q for q in arc(sw, se)[1:] if not (-72.8175 < q[1] < -72.755 and q[0] < 42.0345)]], "src": "US Census TIGERweb state boundary of Massachusetts: the north line run in 1741 (printed on Holland 1784 and Jefferys 1774) and the New York line of 1773; the south side with Connecticut and Rhode Island without the Southwick jog of 1804", "acc_m": 300}
+_vt = json.load(open(f"{H}/geo_src/vt_census.json"))["features"][0]["geometry"]["coordinates"][0]; _vt = [(b, a) for a, b in _vt]
+_a = min(range(len(_vt)), key=lambda i: abs(_vt[i][0] - 42.746) + abs(_vt[i][1] + 73.265)); _b = min(range(len(_vt)), key=lambda i: abs(_vt[i][0] - 43.60) + abs(_vt[i][1] + 73.35)); _q = [_vt[i % len(_vt)] for i in (range(_a, _b + 1) if _b > _a else range(_a, _b + len(_vt) + 1))]; _q2 = [_vt[i % len(_vt)] for i in (range(_a, _b - 1, -1) if _a > _b else range(_a + len(_vt), _b - 1, -1))]; _q = min(_q, _q2, key=len)
+L["home/vermont_line"] = {"ll": [[round(a, 5), round(b, 5)] for a, b in _q], "src": "US Census TIGERweb state boundary of Vermont: it follows the west lines of the towns granted by New Hampshire (Pownal, Bennington, Shaftsbury, Arlington, 1749 to 1764), the ground Vermont claimed when it declared itself independent in January 1777; New York claimed all of it to the Connecticut", "acc_m": 1000}
 # ---- fits
 def fit(ctrl, name):
     A = np.array([[x, y, 1] for x, y, *_ in ctrl], float); B = np.array([[la, lo] for *_, la, lo in ctrl]); M, *_ = np.linalg.lstsq(A, B, rcond=None); r = A @ M - B; m = np.hypot(r[:, 0] * 111100, r[:, 1] * 82000)
@@ -89,9 +96,16 @@ south = E([(-200,-300),(338,-300),(340,40),(340,90),(370,130),(410,165),(440,185
 roxb = E([(-200,404),(60,418),(103,432),(113,470),(116,532),(138,572),(190,602),(250,607),(285,612),(300,650),(310,690),(300,720),(340,725),(345,700),(330,670),(335,640),(360,632),(385,655),(398,690),(405,725),(430,713),(470,712),(498,725),(515,690),(520,665),(505,650),(492,620),(485,580),(478,545),(483,500),(487,465),(497,447),(510,455),(525,470),(545,468),(575,470),(590,460),(600,440),(615,428),(635,432),(650,440),(668,465),(672,490),(650,520),(640,545),(635,560),(645,580),(640,610),(620,630),(590,640),(560,645),(545,655),(535,680),(525,705),(520,740),(512,785),(530,803),(558,790),(575,760),(580,725),(590,702),(620,715),(660,740),(700,755),(740,752),(790,748),(830,755),(860,775),(880,810),(870,840),(835,855),(800,865),(770,855),(720,835),(680,838),(655,845),(660,880),(675,920),(700,945),(740,950),(765,970),(770,1000),(745,1015),(715,1012),(712,1030),(745,1045),(760,1060),(750,1085),(780,1105),(800,1400),(-200,1400)])
 isl = [E(q) for q in ([(735,405),(720,388),(725,360),(745,320),(735,300),(760,285),(800,285),(850,280),(880,260),(920,240),(950,240),(970,270),(965,300),(940,310),(905,305),(890,330),(850,345),(830,380),(780,400),(760,418)], [(915,165),(950,160),(1010,180),(1050,160),(1090,155),(1125,170),(1140,210),(1135,240),(1100,250),(1080,270),(1070,310),(1030,310),(985,290),(960,250),(925,215)],
         [(740,428),(780,425),(820,450),(850,490),(820,485),(780,465)], [(955,610),(985,605),(1015,615),(1045,630),(1035,660),(1015,680),(1000,660),(970,645)], [(1085,540),(1105,530),(1125,535),(1115,555),(1092,560)], [(952,760),(975,755),(992,775),(985,800),(975,822),(962,815),(955,790)])]
+# the environs map gives these shores as a few points: the corners between them are rounded (Chaikin, three passes); the peninsula of Charlestown keeps its finer trace
+def soften(g, n=3):
+    q = list(g.exterior.coords)[:-1]
+    for _ in range(n): q = [v for a, b in zip(q, q[1:] + q[:1]) for v in ((.75 * a[0] + .25 * b[0], .75 * a[1] + .25 * b[1]), (.25 * a[0] + .75 * b[0], .25 * a[1] + .75 * b[1]))]
+    return Polygon(q).buffer(0)
+north, south, roxb, isl = soften(north), soften(south), soften(roxb), [soften(q) for q in isl]
+CHW = -71.1125      # west of this the Charles is the surveyed river with tapering banks (tidal() below): the traced strip ended square
 bx = box(en(-20, 500)[1], 42.300, -70.978, 42.402)
 near = unary_union([pen, neck]); land = unary_union([north, south, roxb, *isl]).buffer(0)
-land = unary_union([land, near, north]).buffer(0.00001)
+land = unary_union([land, near, north, box(-71.20, 42.3485, CHW, 42.3765)]).buffer(0.00001)
 water = bx.difference(land)
 def split(g, d=0):   # a polygon with islands -> pieces without holes
     if g.is_empty: return []
@@ -142,4 +156,10 @@ def tidal(name, a, b, w0, w1, src="stark/kit/data/rivers_closeb.json"):
         u, v = S[max(0, k - 1)], S[min(n, k + 1)]; ex, ny = (v[1] - u[1]) * 82200, (v[0] - u[0]) * 111320; h = math.hypot(ex, ny) or 1; w = (w0 + (w1 - w0) * (k / n) ** .7) / 2; dx, dy = -ny / h * w, ex / h * w
         l.append([round(p[0] + dy / 111320, 6), round(p[1] + dx / 82200, 6)]); r.append([round(p[0] - dy / 111320, 6), round(p[1] - dx / 82200, 6)])
     return l + r[::-1]
-_p = "stark/research/WATER_1775.json"; _w = json.load(open(_p)); _w["polys"] = [[[min(p[0], 42.4005) if -71.0895 < p[1] < -71.0865 else p[0], p[1]] for p in q] for q in _w["polys"]]; _w["polys"].append(tidal("Mystic River", (42.3990, -71.0880), (42.41843, -71.10616), 200, 60)); json.dump(_w, open(_p, "w"))
+_r = "stark/kit/data/rivers_closeb.json"; _d = json.load(open(_r))
+_c = max(_d["Charles River"], key=len); _iw = next((k for k, q in enumerate(_c) if q[1] > CHW - .0005 and 42.34 < q[0] < 42.36), len(_c))
+if _iw < len(_c) - 1: _d["Charles River"] = [_c[:_iw + 1]]                                     # the survey line stops where the water of 1775 begins (it was drawn twice)
+_m = max(_d["Mystic River"], key=len); _im = min(range(len(_m)), key=lambda k: abs(_m[k][0] - 42.3999) + abs(_m[k][1] + 71.0889)); _d["Mystic River"] = [_m[:_im + 1]]      # today's channel east of the 1775 one was a false branch
+_l = max(_d["Malden River"], key=len); _il = min(range(len(_l)), key=lambda k: abs(_l[k][0] - 42.4002) + abs(_l[k][1] + 71.0751)); _d["Malden River"] = [_l[:_il + 1] + [[42.3965, -71.0753], [42.3915, -71.0757]]]      # to the bank of 1775
+json.dump(_d, open(_r, "w"))
+_p = "stark/research/WATER_1775.json"; _w = json.load(open(_p)); _w["polys"] = [[[min(p[0], 42.4005) if -71.0895 < p[1] < -71.0865 else p[0], p[1]] for p in q] for q in _w["polys"]]; _w["polys"].append(tidal("Mystic River", (42.3990, -71.0880), (42.41843, -71.10616), 200, 60)); _w["polys"].append(tidal("Charles River", (42.3528, CHW), (42.3655, -71.1450), 185, 60)); json.dump(_w, open(_p, "w"))
