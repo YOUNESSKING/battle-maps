@@ -1,0 +1,352 @@
+# THE DIRECTION SHEET: exaggeration|cfg|stop after (s)|text. Rules: tts/DOCUMENTARY_VOICE.md
+# Made by `narrate_doc.py plan`; the director's pass edits the numbers, never the words.
+@P COLD OPEN || DESK: k-1 | home | THE OPENING BLOCK (V9): title from space, 1777 on "seventeen seventy-seven", NEW YORK on "New York", THE AMERICAN REVOLUTION on its words; dive through our cloud to the home map; the red column comes down from Canada; the pin lands and the raised name BENNINGTON comes on "Bennington"; date card AUGUST 1777
+0.42|0.30|0.35|In the summer of seventeen seventy-seven, in New York,
+0.42|0.30|0.85|the American Revolution was about to be cut in two.
+0.42|0.30|0.85|A British army had come down from Canada.
+0.42|0.30|0.85|The great fort in its path had been given up almost without a fight.
+0.50|0.28|1.30|The way to the Hudson lay open.
+0.42|0.30|0.35|And about eight hundred of its men had turned east,
+0.42|0.30|0.85|toward a small town full of cattle, flour and horses: Bennington.
+@P COLD OPEN || MAP: k-2 | walloomsac | dive 1; red boxes on the hill with two guns, banner BAUM; blue boxes closing from every side; date slip 16 AUGUST 1777 on its words; counter ABOUT 900 on "nine hundred"; the red boxes go dark; then the whole red army box at SARATOGA on "laid down its guns"
+0.42|0.30|0.85|On the sixteenth of August, those men were dug in on a hill outside the town.
+0.42|0.30|0.85|They had cannon, and some of the best trained soldiers in Europe.
+0.50|0.28|1.20|By dark, they were beaten, and so was the column sent to save them.
+0.42|0.30|0.85|By the winner's count, about nine hundred men were dead or prisoners.
+0.50|0.28|1.70|Two months later, the whole army they came from laid down its guns.
+@P COLD OPEN || DESK: k-3 | home | the camera leaves New York and crosses to New Hampshire; slip RESIGNED, MARCH 1777 on "He had quit"; the page of Congress slides in, closed, on "condemn him"
+0.42|0.30|0.85|The man who won at Bennington was not in the American army.
+0.55|0.28|1.50|He had quit, five months earlier.
+0.42|0.30|0.85|And his own Congress was about to condemn him, for refusing to obey an order.
+@P COLD OPEN || DESK: k-4 | home | a farm and a sawmill by the Merrimack; the lone blue box; on "John Stark" the name slam and the portrait banner
+0.42|0.30|0.85|He was a farmer, with a sawmill, from the hills of New Hampshire.
+0.42|0.30|0.85|He would take orders from his own state, and from no one else.
+0.55|0.28|1.90|His name was John Stark.
+@P COLD OPEN || MAP: k-5 | charlestown | three snap cuts, one map each: the stone wall on the beach; the ring closing round the hill; the last road going dark; then the title card
+0.42|0.30|0.85|He built a wall on a beach, just before the British reached it.
+0.42|0.30|0.85|He closed a ring around a hill, while the enemy watched him do it.
+0.42|0.30|0.35|And he helped to shut the last way out,
+0.50|0.28|1.30|on a general who had waited one night too long.
+0.42|0.30|0.85|These are John Stark's three greatest tactical moves.
+@P COLD OPEN || DESK: k-6 | home | an old letter lies folded on the desk, its last line covered; slip LIVE FREE OR DIE on its words; the second line stays covered
+0.42|0.30|0.85|Years later, he put his whole life into one sentence.
+0.42|0.30|0.85|Half of it is on New Hampshire's license plates.
+0.55|0.28|1.40|Live free or die.
+0.45|0.30|1.00|Almost nobody knows the other half.
+0.42|0.30|1.20|We will come to it.
+@P MOVE 1 — THE WALL ON THE BEACH || DESK: a-1 | home | date slip APRIL 1775 on "Two years earlier"; the blue box leaves the sawmill and rides south-east, small boxes join it on the road to Medford
+0.42|0.30|0.75|Go back two years.
+0.42|0.30|0.75|His family told it like this.
+0.42|0.30|0.85|Stark was in his sawmill, when news came of the first shots at Lexington.
+0.42|0.30|0.85|He went home, changed his coat, got on his horse, and rode for Boston.
+0.42|0.30|0.85|Men followed him down the road, by the hundred.
+0.42|0.30|0.85|Many had served under him before, as a ranger in the last war.
+@P MOVE 1 — THE WALL ON THE BEACH || DESK: a-2 | home | date slip 17 JUNE 1775; the camera falls to Boston and Charlestown; the small fort on the hill; red boats and the arrow of the plan along the Mystic; banner HOWE on his name
+0.42|0.30|0.35|On the night of the sixteenth of June,
+0.42|0.30|0.85|Americans dug a small fort on a hill across the water from Boston.
+0.42|0.30|0.75|At dawn, the British saw it.
+0.42|0.30|0.75|Their plan was simple.
+0.42|0.30|0.35|William Howe would land on the point,
+0.42|0.30|0.85|and send his light troops along the river, around the end of the American line.
+0.42|0.30|0.85|In other words, nobody had to storm the fort.
+0.50|0.28|1.30|They would walk in behind it, and trap everyone inside.
+@P MOVE 1 — THE WALL ON THE BEACH || DESK: a-3 | home | the blue box at MEDFORD; READ Dearborn 1818, "a gill-cup, full of powder, fifteen balls, and one flint", marked as spoken; then the blue column sets out
+0.42|0.30|0.85|Stark was at Medford, four miles away, with a regiment and almost no ammunition.
+0.42|0.30|0.85|Each man was given a cup of powder, fifteen balls, and one flint.
+0.42|0.30|0.85|Hardly two muskets in a company were the same size.
+0.42|0.30|0.85|So the men cut their bullets down to fit.
+0.42|0.30|0.75|At about one o'clock, they marched.
+@P MOVE 1 — THE WALL ON THE BEACH || MAP: a-4 | charlestown | dive 2; the narrow Neck, ship guns firing across it; two blue boxes halted; Stark's box, banner STARK, goes through them at the same slow pace; name slip HENRY DEARBORN; READ "one fresh man in action is worth ten fatigued ones"
+0.42|0.30|0.85|The only way in was a narrow neck of land, and British ships were firing across it.
+0.42|0.30|0.75|Two regiments had stopped there.
+0.50|0.28|1.20|Stark's men went through them.
+0.42|0.30|0.85|A young captain named Henry Dearborn asked him to go faster.
+0.42|0.30|0.75|Stark fixed his eyes on him.
+0.75|0.30|1.50|Dearborn, he said, one fresh man in action is worth ten fatigued ones.
+0.45|0.30|1.30|And he kept the same slow pace.
+@P MOVE 1 — THE WALL ON THE BEACH || MAP: a-5 | charlestown | the camera runs down to the rail fence; banner KNOWLTON on his name; hay goes on the fence; Stark's box takes its place on the left
+0.42|0.30|0.85|Below the hill, a rail fence ran down toward the Mystic River.
+0.42|0.30|0.85|Thomas Knowlton's men from Connecticut were already behind it, stuffing it with new-cut hay.
+0.42|0.30|0.75|It looked like a wall.
+0.50|0.28|1.30|It would not stop a bullet.
+0.42|0.30|0.85|Stark spoke a few words, his men gave three cheers, and they ran for the fence.
+@P MOVE 1 — THE WALL ON THE BEACH || MAP: a-6 | charlestown | the camera slides past the end of the fence and down the bank to the bare beach; ring THE GAP; READ Wilkinson 1816, "so plain a way that the enemy could not miss it"
+0.42|0.30|0.85|Then he looked past the end of it.
+0.42|0.30|0.85|The fence stopped at the top of the river bank.
+0.55|0.28|1.60|Below the bank there was a beach.
+0.42|0.30|0.85|It was open, all the way to the back of the American line.
+0.42|0.30|0.85|It was so plain a way, he said later, that the enemy could not miss it.
+@P MOVE 1 — THE WALL ON THE BEACH || MAP: a-7 | charlestown | red boxes form at the point; stones move from the field walls to the beach, a small grey wall grows to the water; three thin blue lines behind it; a mark on the bank, slip ABOUT 50 YARDS
+0.50|0.28|1.10|The British were already forming up.
+0.42|0.30|0.75|Stark sent his boys over the bank.
+0.42|0.30|0.35|They tore stones from the nearest walls,
+0.42|0.30|0.85|and piled them across the beach, down to the edge of the water.
+0.42|0.30|0.85|Behind the stones he put his best men, three ranks deep.
+0.42|0.30|0.85|Then he marked a spot on the bank, about fifty yards out.
+0.50|0.28|1.40|Until the British reached it, nobody was to fire.
+@P MOVE 1 — THE WALL ON THE BEACH || MAP: a-8 | charlestown | Howe's light infantry comes up the beach, tag LIGHT INFANTRY; no smoke, only the drum; the distance slip counts down; everything holds on "reached the mark"
+0.42|0.30|0.85|Howe's light infantry came up the beach in a column.
+0.45|0.30|0.90|They were not firing.
+0.42|0.30|0.85|They did not seem to know what was in front of them.
+0.42|0.30|0.75|They expected an empty beach.
+0.58|0.28|1.70|But they found a wall instead.
+0.50|0.28|0.90|They came on, and on, until they reached the mark.
+@P MOVE 1 — THE WALL ON THE BEACH || MAP: a-9 | charlestown | the volley from the wall, one long bank of smoke; the red column breaks and goes back; on the bank above, three red waves, three repulses; READ the British letter of 5 July 1775, "lost three fourths, and many nine tenths of their men"; slip 96 on its word
+0.60|0.28|1.40|The whole front of the column went down.
+0.50|0.28|1.60|The rest broke, and did not come back.
+0.42|0.30|0.85|The next day, a man from Boston is said to have counted ninety-six dead on that beach.
+0.42|0.30|0.85|On the bank above, the line charged the fence three times, and three times it was thrown back.
+0.42|0.30|0.35|Most of our grenadiers and light infantry, a British letter said,
+0.55|0.28|1.60|lost three-fourths of their men, and many, nine-tenths.
+@P MOVE 1 — THE WALL ON THE BEACH || MAP: a-10 | charlestown | red boxes turn from the fence to the fort; the fort's smoke thins; blue boxes stream back past the fence, which holds; then Stark's box falls back last of the line, over the Neck
+0.42|0.30|0.85|So Howe gave up on the river, and threw everything at the fort.
+0.50|0.28|1.40|The men inside ran out of powder, and the hill was lost.
+0.42|0.30|0.75|But the fence held long enough.
+0.42|0.30|0.85|The men from the fort got away behind it.
+0.42|0.30|0.75|Only then did Stark's line fall back.
+@P MOVE 1 — THE WALL ON THE BEACH || MAP: a-11 | charlestown | result card BUNKER HILL, 17 JUNE 1775: BRITISH LOSS 1,054 on the number, THE HILL: LOST; then READ Wilkinson's note "The dead lay as thick as sheep in a fold"; method card FIND THE GAP BEFORE THE ENEMY USES IT; rise 1 begins
+0.42|0.30|0.75|The British had won the hill.
+0.55|0.28|1.70|It cost them one thousand and fifty-four men.
+0.42|0.30|0.85|Nine months later, they left Boston for good.
+0.42|0.30|0.85|Stark walked down to the beach that day, with a young officer.
+0.55|0.28|1.70|The dead, he told him, had lain here as thick as sheep in a fold.
+@P MOVE 1 — THE WALL ON THE BEACH || DESK: a-12 | home | Boston from above; banner BURGOYNE on his name; READ his letter "beyond any thing that ever came to my lot to witness"
+0.42|0.30|0.85|One British general had watched the battle from the Boston side.
+0.50|0.28|1.20|It was, he wrote, beyond anything that ever came to my lot to witness.
+0.52|0.28|1.40|His name was John Burgoyne.
+0.42|0.30|0.85|Two years later, he would come up against John Stark, with an army of his own.
+@P MOVE 1 — THE WALL ON THE BEACH || DESK: a-13 | home | the old books lie open on the desk, pages turning; small plate SUBSCRIBE on its word; then the date slip rolls to 1777
+0.42|0.30|0.85|Most of the words you are hearing were written by people who were there.
+0.42|0.30|0.85|If you like history told that way, subscribing is how you will find the next one.
+0.50|0.28|1.00|And now, John Stark is about to quit.
+@P MOVE 2 — THE RING AROUND THE HILL || DESK: b-1 | home | date slip MARCH 1777; the blue box leaves the army and goes home to New Hampshire; READ his letter "I am in honor bound to leave the service"
+0.42|0.30|0.75|Stark fought on, through Trenton and Princeton.
+0.42|0.30|0.85|Then, early in seventeen seventy-seven, Congress chose new generals.
+0.42|0.30|0.85|It passed him over, for men below him in rank.
+0.52|0.28|1.30|I am in honor bound to leave the service, he wrote.
+0.42|0.30|0.75|And he went home to his farm.
+@P MOVE 2 — THE RING AROUND THE HILL || DESK: b-2 | home | date slip JULY 1777; the red column takes TICONDEROGA and comes on to FORT EDWARD, slip MORE THAN 7,000 MEN; name slip JOHN LANGDON, coins, silver and barrels on the words
+0.42|0.30|0.85|That July, Burgoyne came south with more than seven thousand men.
+0.42|0.30|0.85|Vermont was next, and it begged for help.
+0.42|0.30|0.75|New Hampshire had almost no money.
+0.42|0.30|0.85|One of its leaders, John Langdon, is said to have offered his own fortune.
+0.42|0.30|0.85|Three thousand dollars, his silver, and seventy great barrels of rum.
+0.42|0.30|0.75|And he knew who should lead.
+@P MOVE 2 — THE RING AROUND THE HILL || DESK: b-3 | home | slip NEW HAMPSHIRE ONLY; small blue boxes light up village by village and flow to the Connecticut River; counter 1,492 on its words; slip 6 DAYS
+0.42|0.30|0.75|Stark said yes, on one condition.
+0.50|0.28|1.50|He would answer to New Hampshire, not to Congress.
+0.42|0.30|0.75|The news went from village to village.
+0.42|0.30|0.35|At Concord, the story goes, a rider walked up the aisle of the church,
+0.42|0.30|0.75|in the middle of the sermon.
+0.50|0.28|1.50|The men got up, and went to enlist.
+0.45|0.30|1.40|In six days, one thousand four hundred and ninety-two men signed up.
+@P MOVE 2 — THE RING AROUND THE HILL || DESK: b-4 | hudson | date slip AUGUST 1777; the blue column crosses the mountains to MANCHESTER; banner LINCOLN; READ "He seems to be exceedingly soured"; two roads light up, HUDSON and BENNINGTON; the one card WHAT WOULD YOU DO?
+0.42|0.30|0.85|At Manchester, in Vermont, General Benjamin Lincoln was waiting, with orders for him.
+0.42|0.30|0.85|March to the Hudson, and join the main army.
+0.42|0.30|0.85|He seems to be exceedingly soured, Lincoln reported.
+0.42|0.30|0.75|So put yourself in his place.
+0.42|0.30|0.85|In front of you, your country's army is short of men, and falling back.
+0.42|0.30|0.85|Behind you, the villages have almost nobody else to guard them.
+0.52|0.28|1.90|What would you do?
+@P MOVE 2 — THE RING AROUND THE HILL || DESK: b-5 | hudson | the blue column stays; a rider goes south toward Congress; Stark's column moves to BENNINGTON, sets out west, stops, turns back; banner SCHUYLER on his name
+0.58|0.28|1.70|Stark refused.
+0.42|0.30|0.75|The complaint went off to Congress.
+0.42|0.30|0.85|But within days, he and the army's commander, Philip Schuyler, had agreed on a better plan.
+0.48|0.30|1.20|They would strike Burgoyne from the side, together.
+0.42|0.30|0.85|Stark's men had already started down the road, old soldiers remembered, when they were told to turn around.
+0.55|0.28|1.50|The enemy was coming to them.
+@P MOVE 2 — THE RING AROUND THE HILL || DESK: b-6 | hudson | a red column leaves the Hudson and comes east, banner BAUM on his name; READ the instructions, "ought to be 1300"; slips HORSES, CATTLE, WAGONS
+0.42|0.30|0.75|The British plan was simple.
+0.42|0.30|0.85|Burgoyne's army was running short of food, and of animals to pull its wagons.
+0.42|0.30|0.85|So Friedrich Baum would lead some eight hundred men through the farms to the east.
+0.42|0.30|0.85|He was to bring back cattle, wagons, and at least thirteen hundred horses.
+0.42|0.30|0.35|In other words, if Baum came home with his prizes,
+0.50|0.28|1.30|Burgoyne could feed his army all the way to Albany.
+@P MOVE 2 — THE RING AROUND THE HILL || DESK: b-7 | hudson | date slip 14 AUGUST 1777; the red column at the mill; READ Baum "supposed to leave it on our approach"; then Stark's blue line across the road; the red box climbs the hill over the WALLOOMSAC
+0.42|0.30|0.85|On the fourteenth, Baum stopped at a mill, and wrote a report on the head of a barrel.
+0.42|0.30|0.85|There were fifteen to eighteen hundred men at Bennington, he said.
+0.42|0.30|0.85|But they were supposed to leave as he came near.
+0.42|0.30|0.75|That same day, he found them.
+0.42|0.30|0.85|Stark was drawn up across his road, ready to fight.
+0.52|0.28|1.30|Baum was not.
+0.42|0.30|0.85|He climbed a hill above the Walloomsac River, dug in, and sent for help.
+@P MOVE 2 — THE RING AROUND THE HILL || DESK: b-8 | hudson | date slip 15 AUGUST 1777; rain on the sheet; a second red column, banner BREYMANN, crawls east; READ "Scarce made half an English mile in an hour"; the camera falls to the hill
+0.42|0.30|0.75|The next day, it rained.
+0.42|0.30|0.85|Help was on its way, under Heinrich Breymann.
+0.42|0.30|0.85|But every gun had to be dragged up every hill.
+0.42|0.30|0.85|They made, he wrote, scarce half a mile in an hour.
+0.42|0.30|0.85|That night, the story goes, a preacher from Massachusetts came to Stark, and demanded to fight.
+0.75|0.30|1.70|If God sends us sunshine tomorrow, Stark told him, I will give you fighting enough.
+@P MOVE 2 — THE RING AROUND THE HILL || MAP: b-9 | walloomsac | dive 3; date slip 16 AUGUST 1777; the sun comes out; blue boxes divide, banners NICHOLS north and HERRICK south on their names; a small blue box circles a hill in front; READ Mellen "to amuse the Germans"
+0.50|0.28|1.40|On the sixteenth, the sun came out.
+0.42|0.30|0.85|Moses Nichols took about two hundred men, through the woods, around the north side of the hill.
+0.42|0.30|0.85|Samuel Herrick took three hundred, around the south.
+0.48|0.30|1.20|They were to meet behind it.
+0.42|0.30|0.85|In front, where Baum was looking, Stark had men march round and round a little hill.
+0.42|0.30|0.85|We marched till we were tired, one of them remembered.
+0.42|0.30|0.85|Stark said it was to amuse the Germans.
+@P MOVE 2 — THE RING AROUND THE HILL || MAP: b-10 | walloomsac | Baum's side: banner BAUM on the hill; small blue marks drift past the red line into the trees; name slip JULIUS WASMUS, SURGEON; READ "come and go through our camp"
+0.42|0.30|0.85|Meanwhile, local people walked in and out of the German camp.
+0.42|0.30|0.85|They will surely give the enemy information of our weakness, a surgeon wrote.
+0.42|0.30|0.75|His name was Julius Wasmus.
+0.42|0.30|0.85|Some came in shirt sleeves, and stopped close behind the lines.
+0.42|0.30|0.85|Baum was told that they were friends, loyal to the king, and he let them stay.
+0.42|0.30|0.85|Later, it is said, he saw Stark's columns through his glass, and thought they were running away.
+@P MOVE 2 — THE RING AROUND THE HILL || MAP: b-11 | walloomsac | time slip ABOUT 3 PM; the two blue arms touch behind the hill; the first volley from the rear, then all round; READ Burgoyne "were the first to fire upon him"
+0.55|0.28|1.70|Unfortunately for Baum, they were closing the ring.
+0.42|0.30|0.85|About three in the afternoon, Nichols opened fire, from behind.
+0.52|0.28|0.90|It was the signal.
+0.55|0.28|1.40|Every other party joined in at once.
+0.42|0.30|0.35|Some of the men who had come into that camp as friends,
+0.50|0.28|1.60|Burgoyne complained, were the first to fire.
+@P MOVE 2 — THE RING AROUND THE HILL || MAP: b-12 | walloomsac | the front goes in, banner STARK; smoke round the whole hill; slip TRADITION beside "Molly Stark"; READ his letter "one continued clap of thunder"
+0.42|0.30|0.85|This is where Stark is supposed to have said it.
+0.75|0.30|1.80|Tonight that hill is ours, or Molly Stark sleeps a widow.
+0.42|0.30|1.50|It is his most famous line, and there is no proof that he ever said it.
+0.42|0.30|0.90|Here is what he did write.
+0.55|0.28|0.80|It was the hottest I ever saw in my life.
+0.60|0.28|1.60|It represented one continued clap of thunder.
+@P MOVE 2 — THE RING AROUND THE HILL || MAP: b-13 | walloomsac | the red works on the hill flicker and thin; READ Wasmus "bullets went through their heads"; then the smaller work below, banner PETERS, blue boxes come out of a gully; READ "Peters you Damned Tory I have got you"
+0.42|0.30|0.85|On the hill, the Germans fired in volleys.
+0.55|0.28|1.40|But as soon as they rose to take aim, Wasmus wrote, bullets went through their heads.
+0.42|0.30|0.85|Below them was a second fort, held by Loyalists, Americans who fought for the king.
+0.42|0.30|0.85|Their colonel, John Peters, saw a man run at him with a bayonet.
+0.75|0.30|1.40|Peters, you damned Tory, the man shouted, I have got you.
+0.52|0.28|1.40|It was an old school friend.
+0.52|0.28|1.80|Peters shot him, and regretted that he had to.
+@P MOVE 2 — THE RING AROUND THE HILL || MAP: b-14 | walloomsac | the red boxes on the hill go dark, banner BAUM fades; the blue boxes come apart into small ones; READ Wasmus on the flasks of rum, then "the tailor Muller in Wolfenbuttel" on its words
+0.48|0.30|0.90|After two hours, it was over.
+0.55|0.28|1.50|Baum was dying.
+0.42|0.30|0.85|Stark's men scattered, to round up prisoners, and to look for something to drink.
+0.42|0.30|0.85|Each one, Wasmus noticed, had a flask of rum around his neck.
+0.42|0.30|0.85|The surgeon was a prisoner now, and he got a good look at the American general.
+0.42|0.30|0.85|He looked, he wrote, very much like the tailor Müller, back home in Wolfenbüttel.
+@P MOVE 2 — THE RING AROUND THE HILL || MAP: b-15 | walloomsac | the camera swings west down the road; the second red column comes on, banner BREYMANN; small blue marks climb a height on its left; READ "received no other answer than a discharge of firearms"
+0.55|0.28|1.40|And then, from the west, Breymann arrived.
+0.42|0.30|0.85|He saw armed men climbing a hill beside the road, some of them in shirts.
+0.42|0.30|0.85|A Loyalist officer told him not to worry.
+0.48|0.30|0.90|They were friends.
+0.42|0.30|0.85|The Loyalist rode out, and called to them.
+0.55|0.28|1.40|He received, Breymann wrote, no other answer than a discharge of firearms.
+0.50|0.28|1.60|It was the same mistake, twice in one day.
+@P MOVE 2 — THE RING AROUND THE HILL || MAP: b-16 | walloomsac | the scattered blue boxes give ground eastward; then a solid blue box comes up the road from the east, banner WARNER on his name; the line holds
+0.52|0.28|1.20|But this time, Stark had no plan, and almost no army.
+0.42|0.30|0.85|His men were worn out, and they began to fall back.
+0.42|0.30|0.85|Then a regiment came up the road behind him.
+0.42|0.30|0.35|It was Seth Warner's, about a hundred and fifty men,
+0.42|0.30|0.85|called down from Manchester, and they had not fought all day.
+0.48|0.30|1.20|One fresh man in action is worth ten fatigued ones.
+0.52|0.28|1.60|Now Stark had a hundred and fifty of them.
+@P MOVE 2 — THE RING AROUND THE HILL || MAP: b-17 | walloomsac | the two captured guns are turned round, banner STARK beside them, and fire; READ Boutelle "Fire on, my brave men, we shall soon have them"; Breymann's fire dies, dusk, the red boxes go back west without their guns
+0.42|0.30|0.85|He brought up Baum's own cannon, and turned them on Breymann.
+0.75|0.30|0.90|Fire on, my brave men, a soldier heard him shout.
+0.75|0.30|1.60|We shall soon have them.
+0.42|0.30|0.85|Breymann's men had forty rounds each, and they used them all.
+0.42|0.30|0.85|At dark, he left his guns, and got away over the bridge.
+0.52|0.28|1.70|One more hour of daylight, Stark wrote, and we should have taken the whole body of them.
+@P MOVE 2 — THE RING AROUND THE HILL || MAP: b-18 | walloomsac | result card BENNINGTON, 16 AUGUST 1777: 207 DEAD, ABOUT 700 PRISONERS, 4 CANNON, each on its word; STARK'S LOSS ABOUT 30 DEAD, 40 WOUNDED; method card SHOW THEM ONE THING, DO ANOTHER; rise 2 begins
+0.48|0.30|1.20|By Stark's count, two hundred and seven of the enemy were dead, and about seven hundred were prisoners.
+0.42|0.30|0.85|He had lost about thirty dead, and forty wounded.
+0.42|0.30|0.75|Burgoyne had sent for thirteen hundred horses.
+0.55|0.28|1.80|He lost some nine hundred men.
+@P MOVE 2 — THE RING AROUND THE HILL || DESK: b-19 | home | date slip 19 AUGUST 1777; the page of Congress opens; READ "destructive of military subordination"; a rider comes in on "the next day"; then READ Burgoyne "hangs like a gathering storm upon my left"
+0.42|0.30|0.85|Three days later, Congress condemned the orders he was following.
+0.48|0.30|1.40|It had not heard the news.
+0.42|0.30|0.85|New Hampshire's orders, it declared, were destructive of military subordination.
+0.42|0.30|0.85|The very next day, a rider came in with word of the victory.
+0.42|0.30|0.75|Burgoyne had heard already.
+0.55|0.28|1.30|That country, he wrote home, hangs like a gathering storm upon my left.
+0.50|0.28|1.20|He was right.
+0.42|0.30|0.85|But first, that storm would do something nobody expected.
+0.55|0.28|1.80|It would go home.
+@P MOVE 3 — THE LAST ROAD || DESK: c-1 | hudson | date slip 18 SEPTEMBER 1777; Stark's blue box beside the big blue box, banner GATES on his name; the red army a few miles north; night, small fires; READ Wilkinson "about 5 minutes after 12, I discovered them in motion"
+0.42|0.30|0.85|In September, Stark's men were in the main American camp, near Stillwater.
+0.42|0.30|0.75|Horatio Gates had taken Schuyler's place.
+0.42|0.30|0.85|Burgoyne was a few miles away, and a battle was coming any day.
+0.42|0.30|0.85|But their two months were up on the eighteenth.
+0.42|0.30|0.75|Gates asked them to stay.
+0.42|0.30|0.85|That night, a staff officer sat up to watch.
+0.42|0.30|0.85|About five minutes after twelve, he saw them in motion.
+0.50|0.28|1.50|They were going home.
+@P MOVE 3 — THE LAST ROAD || DESK: c-2 | hudson | the blue box goes east in the dark, alone; at sunrise smoke rises behind it; READ "yet not a man returned"; the camera stays on the empty place in the line
+0.42|0.30|0.75|Stark told them they ought to stay.
+0.42|0.30|0.85|But by that officer's account, he did nothing to hold them, and he went too.
+0.42|0.30|0.75|The next day, the battle began.
+0.42|0.30|0.85|They could still have heard the guns, the officer wrote.
+0.58|0.28|1.80|Yet not a man returned.
+0.50|0.28|1.30|It is the worst mark against his name.
+0.42|0.30|0.85|He had always said that these were New Hampshire's men, and not the army's.
+0.42|0.30|0.75|That rule had saved Bennington.
+0.52|0.28|1.00|That night, it could have lost Saratoga.
+@P MOVE 3 — THE LAST ROAD || DESK: c-3 | hudson | slips 19 SEPTEMBER and 7 OCTOBER with their smoke; the red army falls back north to SARATOGA, slip MORE THAN 1,000 LOST; the road to FORT EDWARD glows; the blue army follows from the south
+0.48|0.30|1.20|It did not.
+0.42|0.30|0.75|Gates held on, without them.
+0.42|0.30|0.85|In two battles, Burgoyne lost more than a thousand men, and fell back north, to Saratoga.
+0.42|0.30|0.75|His new plan was simple.
+0.50|0.28|1.30|One way was left, and it was closing.
+0.42|0.30|0.85|It ran up the river to Fort Edward, and from there to the lakes, and Canada.
+0.42|0.30|0.85|In other words, if he got away, he could rest, and come back in the spring.
+@P MOVE 3 — THE LAST ROAD || DESK: c-4 | hudson | date slip OCTOBER 1777; small blue boxes gather in New Hampshire and stream west again, banner STARK; slip BRIGADIER GENERAL, 4 OCTOBER; the box touches FORT EDWARD and turns south
+0.55|0.28|1.60|But John Stark was coming back.
+0.42|0.30|0.85|New Hampshire had called for men again, and again they came, because they would serve under him.
+0.42|0.30|0.85|More than a thousand followed him over the mountains.
+0.42|0.30|0.85|That same month, Congress thanked him for Bennington, and made him a general.
+0.42|0.30|0.85|By his family's account, he took the little post at Fort Edward first.
+0.42|0.30|0.75|Then he turned south, toward Burgoyne.
+@P MOVE 3 — THE LAST ROAD || MAP: c-5 | saratoga | dive 4; date slip 12 OCTOBER 1777; the red camp on the heights, banner BURGOYNE, blue on three sides, one thin gap to the north; banner RIEDESEL on his name; READ "leaving the artillery and baggage behind"; time slip 10 PM; READ "The retreat is postponed"
+0.42|0.30|0.85|On the twelfth of October, Burgoyne's generals met.
+0.42|0.30|0.75|They chose the last chance they had.
+0.48|0.30|1.30|Leave the guns, leave the baggage, and slip away that night, on foot.
+0.42|0.30|0.85|Friedrich Riedesel, who led the German troops, had the food given out by ten o'clock.
+0.42|0.30|0.75|He asked for the order to march.
+0.42|0.30|0.75|The answer came back.
+0.55|0.28|1.00|The retreat is postponed.
+0.52|0.28|1.70|The reason why is not known.
+0.42|0.30|0.75|Patrols had seen Americans along the way.
+0.42|0.30|0.85|But Riedesel always believed that, that evening, it was still possible.
+@P MOVE 3 — THE LAST ROAD || MAP: c-6 | saratoga | night; blue boxes cross the Hudson on rafts north of the camp, near the BATTEN KILL, banner STARK; guns go up beside the road; carved label STARK'S KNOB on "his name"; the open road goes dark
+0.42|0.30|0.85|That same night, Americans crossed the Hudson on rafts, north of the British camp.
+0.42|0.30|0.85|They took the high ground beside the road.
+0.42|0.30|0.85|By most accounts, their commander was John Stark.
+0.42|0.30|0.85|There is a black knob of rock there, close to the river, and it still carries his name.
+0.42|0.30|0.85|Whether his guns stood on top of it, or at its foot, nobody is sure.
+0.42|0.30|0.75|It hardly mattered.
+0.52|0.28|1.60|They covered the way north.
+@P MOVE 3 — THE LAST ROAD || MAP: c-7 | saratoga | sunrise, mist off the river; the camera circles the closed ring once; READ Riedesel "utterly impossible"
+0.42|0.30|0.85|There was no charge, and no famous last stand.
+0.55|0.28|1.30|By the next day, Riedesel wrote, the retreat of the army had become utterly impossible.
+0.55|0.28|1.80|In one night, the last gap had closed.
+@P MOVE 3 — THE LAST ROAD || MAP: c-8 | saratoga | date slip 13 OCTOBER 1777; slow shells from every side; slip 3,500 FIT TO FIGHT; READ the evidence in Parliament "We were not so fortunate as to find one"; the red boxes stop moving
+0.42|0.30|0.85|On the thirteenth, Burgoyne called his officers together again.
+0.42|0.30|0.85|They looked for one place in the camp that no cannon or rifle could reach.
+0.52|0.28|1.60|We were not so fortunate, one of them said later, as to find one.
+0.42|0.30|0.85|Three thousand five hundred men could still fight.
+0.50|0.28|1.00|The vote was unanimous.
+0.55|0.28|1.70|They would ask for terms.
+@P MOVE 3 — THE LAST ROAD || MAP: c-9 | saratoga | date slip 17 OCTOBER 1777; the red boxes march out and go grey; banners GATES and STARK; name slip WILLIAM DIGBY; READ "a dead silence universally reigned"
+0.42|0.30|0.75|Stark wanted more, his family said.
+0.42|0.30|0.85|He urged Gates to attack, and give no terms at all.
+0.42|0.30|0.75|Gates chose to talk.
+0.42|0.30|0.85|On the seventeenth, about five thousand eight hundred men laid down their arms.
+0.42|0.30|0.85|Lieutenant William Digby marched past the American lines, in tears.
+0.52|0.28|1.20|Nobody jeered.
+0.52|0.28|1.60|A dead silence, he wrote, reigned through their columns.
+@P MOVE 3 — THE LAST ROAD || MAP: c-10 | saratoga | result card SARATOGA, 17 OCTOBER 1777: ABOUT 5,800 SURRENDER; method card TAKE THE ONE ROAD HE NEEDS; rise 3; the camera goes up until France is at the edge of the globe, slip ALLIANCE, FEBRUARY 1778
+0.58|0.28|1.70|A whole British army was gone.
+0.42|0.30|0.85|Four months later, France joined the war, on the American side.
+@P THE OTHER HALF || DESK: e-1 | home | date slip 1809; the folded letter from k-6; READ "I never was worth much for a show"; then the covered line opens, on its words: LIVE FREE OR DIE. DEATH IS NOT THE WORST OF EVILS
+0.42|0.30|0.35|In eighteen oh nine, the people of Bennington invited him back,
+0.42|0.30|0.85|so that their young men could see him.
+0.48|0.30|1.20|He was too old to travel.
+0.50|0.28|1.30|I never was worth much for a show, he answered.
+0.42|0.30|0.85|But he sent them a sentence, to be read out in his place.
+0.55|0.28|1.40|Live free or die.
+0.45|0.30|1.30|And then the half that is not on the plates.
+0.58|0.28|1.90|Death is not the worst of evils.
+@P THE OTHER HALF || DESK: e-2 | home | the desk seen whole, three pins light in turn on One, Two, Three; end screen
+0.42|0.30|1.20|So which was Stark's greatest move?
+0.45|0.30|0.80|One, the wall on the beach?
+0.45|0.30|0.80|Two, the ring around the hill?
+0.45|0.30|1.40|Or three, the last road?
+0.42|0.30|0.85|Tell us in the comments, and tell us which commander we should cover next.
+0.42|0.30|0.85|Subscribe, and we will see you on the next map.

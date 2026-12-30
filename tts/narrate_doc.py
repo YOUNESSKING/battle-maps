@@ -98,7 +98,7 @@ def phrases(paras):
 # ---------------------------------------------------------------- check (doc_kit venv: faster-whisper)
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = dict(zip("twenty thirty forty fifty sixty seventy eighty ninety".split(), range(20, 100, 10)))
-SAME = {"piece": "peace", "core": "corps", "dr": "doctor", "jr": "junior", "towards": "toward", "matthew": "mathew"}   # one sound, two spellings: the transcriber may write either
+SAME = {"piece": "peace", "core": "corps", "dr": "doctor", "jr": "junior", "towards": "toward", "matthew": "mathew", "flower": "flour", "rained": "reigned", "write": "right", "taylor": "tailor", "lt": "lieutenant", "patroles": "patrols"}   # one sound, two spellings: the transcriber may write either
 NAMES = {}      # per film, FILM/audio/voice_names.json: {"as the transcriber spells it": "as the script spells it"}, proper names only
 ORD = {"first": "one", "second": "two", "third": "three", "fifth": "five", "eighth": "eight", "ninth": "nine", "twelfth": "twelve"}
 
@@ -106,6 +106,7 @@ ORD = {"first": "one", "second": "two", "third": "three", "fifth": "five", "eigh
 def norm(s):
     """Words for comparing: lower case, digits and number words both turned into plain numbers."""
     s = re.sub(r"(?<=\d),(?=\d)", "", s.lower()).replace("-", " ").replace("'", "")
+    s = re.sub(r"\$(\d+)", r"\1 dollars", s); s = re.sub(r"\b(%s) oh (%s)\b" % ("|".join(w for w in ONES if w.endswith("teen")), "|".join(ONES[1:10])), lambda m: str(ONES.index(m[1]) * 100 + ONES.index(m[2])), s)      # "$3,000", "eighteen oh nine"
     s = re.sub(r"\b(thousand|hundred),(?= (?:and )?(?:%s)\b)" % "|".join(ONES + list(TENS)), r"\1", s)   # "twenty-two thousand, seven hundred" is one number
     if re.search(r"[,.;:!?]", s.strip(" ,.;:!?")):          # numbers never join across punctuation
         return [w for c in re.split(r"[,.;:!?]+", s) for w in norm(c)]
@@ -198,7 +199,8 @@ def voice(film):
     state_f = f"{parts}/state.json"
     state = json.load(open(state_f)) if os.path.exists(state_f) else {}
     torch.set_num_threads(os.cpu_count() or 4)
-    model = None
+    model = None; say_f = f"{film}/audio/voice_say.json"          # {phrase key: the same words spelled as they sound}, only for a name the engine says wrong ("Baum" as "bomb")
+    spoken = json.load(open(say_f)) if os.path.exists(say_f) else {}
     todo = [ph for ph in {ph["key"]: ph for ph in allp}.values() if not state.get(ph["key"], {}).get("ok")]      # a line spoken twice has one key: check it once
     print(f"{len(allp)} phrases, {len(allp) - len(todo)} already voiced and checked", flush=True)
     for attempt in range(TRIES):
@@ -215,7 +217,7 @@ def voice(film):
             if model is None:
                 model = ChatterboxTTS.from_pretrained(device="cpu")
             torch.manual_seed(int(k[:6], 16) % 100000 + 24 * st["tries"])
-            w = model.generate(ph["text"], audio_prompt_path=REF, exaggeration=ph["ex"], cfg_weight=ph["cfg"])
+            w = model.generate(spoken.get(k, ph["text"]), audio_prompt_path=REF, exaggeration=ph["ex"], cfg_weight=ph["cfg"])
             torchaudio.save(f"{parts}/{k}.try.wav", w, model.sr)
             st["tries"] += 1; items.append(k + ".try")
             print(f"  take {st['tries']}  {w.shape[1] / model.sr:5.2f} s  {ph['text'][:60]}", flush=True)
