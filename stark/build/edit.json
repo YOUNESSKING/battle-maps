@@ -545,9 +545,9 @@
    "kicker": "1809",
    "title": "THE OTHER<br>HALF",
    "from": "c-10.end +0.05",
-   "kicker_at": "c-10.end +0.7",
-   "title_at": "c-10.end +1.1",
-   "until": "e-1 -0.5",
+   "kicker_at": "c-10.end +0.3",
+   "title_at": "c-10.end +0.5",
+   "until": "e-1 -1.1",
    "lift": 0.333
   }
  ],

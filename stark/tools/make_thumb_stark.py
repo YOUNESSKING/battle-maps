@@ -76,7 +76,7 @@ def make_A():
     x, y = P(1450, 372); im = AE.smoke(im, x, y, 24, 210, (74, 64, 56), .92, 5, -.45); x, y = P(1560, 372); im = AE.smoke(im, x, y, 17, 120, (190, 172, 146), .6, 9, -.4)
     for i, (x, y) in enumerate([(1500, 520), (1665, 500), (1330, 440), (1500, 280)]): q = P(x, y); im = AE.smoke(im, *q, 24, 14, (232, 220, 198), .62, 20 + i)
     im = sweep(im, [(600, 560), (720, 230), (640, 0), (428, 128)], 78, 34, (246, 242, 232))
-    q = P(1520, 440); im = tag(im, (int(q[0]) + 10, int(q[1]) + 98), "BAUM'S HILL", 34); im = tag(im, (186, 50), "BENNINGTON", 36)
+    q = P(1520, 440); im = tag(im, (int(q[0]) + 10, int(q[1]) + 98), "BAUM'S HILL", 34); im = tag(im, (286, 48), "BATTLE OF BENNINGTON", 35)
     im = put(im, portrait("stark", 575, 985, 18), (255, 214, 150))
     e = blank(); ImageDraw.Draw(e).rectangle([640, 560, W, H], fill=(8, 6, 5, 150)); im = Image.alpha_composite(im, blur(e, 60))
     f = font(AN, 190); w = int(f.getlength(WORD)); m = torn((-20, 508, w + 84, 712), 10, 10); im = shadow(im, m, 4, 6, 8, 200)
@@ -101,7 +101,7 @@ def colour(p):
     a = np.asarray(p).astype(np.float32); g = a[..., :3].mean(2) / 255; yy, xx = np.mgrid[0:H, 0:W]; k = 560 / 615
     X, Y = (xx - 285) / k + 335, (yy - 20) / k + 50
     skin = np.array([1.10, .90, .755]); hair = np.array([1.02, 1.0, .97]); coat = np.array([.34, .43, .70]); lin = np.array([1.0, .98, .92])
-    def area(q): m = Image.new("L", (W, H)); ImageDraw.Draw(m).polygon([((u - 335) * k + 285, (v - 50) * k + 20) for u, v in q], fill=255); return np.asarray(blur(m, 7)).astype(np.float32)[..., None] / 255
+    def area(q): m = Image.new("L", (W, H)); ImageDraw.Draw(m).polygon([((u - 335) * k + 285, (v - 50) * k + 20) for u, v in q], fill=255); return np.asarray(blur(m, 17)).astype(np.float32)[..., None] / 255
     hm = area([(330, 40), (250, 60), (180, 120), (90, 230), (70, 330), (130, 430), (190, 480), (262, 470), (262, 400), (246, 320), (238, 250), (258, 170), (300, 110), (360, 70)])
     fm = area([(360, 50), (290, 110), (252, 180), (236, 260), (248, 340), (240, 420), (205, 470), (215, 520), (270, 590), (330, 640), (400, 662), (520, 645), (560, 560), (600, 420), (610, 200), (540, 90), (450, 40)])
     lm = area([(150, 470), (195, 470), (225, 540), (330, 640), (420, 668), (580, 632), (580, 690), (520, 680), (330, 680), (270, 690), (150, 560)])
@@ -122,8 +122,8 @@ def make_B():
     m = Image.fromarray((np.clip((1 - q) / .38, 0, 1) * 255).astype(np.uint8)); cx, cy = 1062, 480
     g = blank((255, 150, 60, 0)); e = Image.new("L", (W, H)); ImageDraw.Draw(e).ellipse([cx - 190, cy - 130, cx + 190, cy + 130], fill=170); g.putalpha(blur(e, 34)); im = Image.alpha_composite(im, g); im.paste(h, (cx - hw // 2, cy - hh // 2), m)
     im = seal(im, (662, 480), 76, "", (196, 26, 32)); im = sabres(im, (654, 472), 76)
-    im = sweep(im, [(748, 474), (785, 440), (812, 440), (832, 458)], 24, 34, (150, 205, 255), (80, 150, 255)); f = font(CIN, 42)
-    im = text(im, (662, 652), "MARCH 1777", f, CREAM, "mm", (2, 3), 3); save(text(im, (1062, 652), "AUGUST 1777", f, CREAM, "mm", (2, 3), 3), "thumb_B.jpg")
+    im = sweep(im, [(748, 474), (785, 440), (812, 440), (832, 458)], 24, 34, (150, 205, 255), (80, 150, 255)); f = font(AN, 62)
+    im = text(im, (662, 648), "MARCH 1777", f, CREAM, "mm", (2, 3), 3); save(text(im, (1062, 664), "AUGUST 1777", f, CREAM, "mm", (2, 3), 3), "thumb_B.jpg")
 
 def sheet():
     S = Image.new("RGB", (1360, 700), (24, 24, 26)); d = ImageDraw.Draw(S); f = font(AN, 22)
