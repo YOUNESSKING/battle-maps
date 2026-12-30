@@ -19,5 +19,7 @@ What the film needs and this repository does not hold, and how each item is made
 - `ALIVE()` in the battle scenes lets waiting boxes take small steps toward the enemy and back. It raises the count of unit moves in `check_first_film.py`; it is movement on the screen, not marching, and the critics were told so.
 - The upper Charles and Mystic of 1775 in `WATER_1775.json` have widths of our own estimate; the west bank road north of 43.160 is sourced as a road (Drake), its exact course is ours.
 
+- Desk scenes render with hyperframes 0.10.65, battle scenes with 0.10.4 (one machine lock, so they take turns). Generals without a true portrait use `desk/assets/noface_head.png`. The rise and pull-back are set in `desk/moves.json`; `node tools/plate_view.cjs d6 3.6` and `d9 end` print the views they must join, so print them again if those cameras change. Sound spellings for the voice: `audio/voice_say.json`.
+
 ## Not saved
 The First Light kit and its work folder (licence), map bakes, working cuts.

@@ -24,7 +24,8 @@ PICTURES AND MAPS
 Portraits: engravings from nineteenth century books. No true portrait is known to us of Baum, Breymann, Nichols, Herrick or Warner, so they have none in the film. Maps and animation made with our own software, after period plans in the Boston Public Library (Page 1775, Durnford and Medcalfe 1780). Map data: U.S. Geological Survey (elevation and the National Hydrography Dataset), U.S. Census Bureau, Natural Earth.
 
 MUSIC AND SOUND EFFECTS
-[from the final mix: Music by Kevin MacLeod (incompetech.com), titles; Licensed under Creative Commons: By Attribution 4.0]
+Music by Kevin MacLeod (incompetech.com): "Blue Feather", "Dark Times", "Death of Kings", "Decline", "Dissappointment", "Grim League", "Heavy Heart", "Lost Frontier", "Lost Time", "On the Passing of Time", "Oppressive Gloom", "Plaint", "Relent", "The Descent", "The Escalation"
+Licensed under Creative Commons: By Attribution 4.0 (creativecommons.org/licenses/by/4.0)
 Sound effects: Creative Commons Zero recordings and our own sound kit.
 
 AI DISCLOSURE

@@ -33,7 +33,7 @@ def grade(raw, out, M, k, mean, G, c):
     x = im * np.asarray(Image.fromarray(g).resize((w, h), Image.BICUBIC))[..., None]; x = np.where(x > .8, .8 + .2 * np.tanh((x - .8) / .2), x); base = (np.clip(x, 0, 1) * 255 + .5).astype('uint8')
     uv, m = pc.uv_mask(G, w, h); Image.fromarray(pc.apply((im * 255 + .5).astype('uint8'), uv, m, c, pc.LEVEL, base=base)).save(out + '.part', 'PNG'); os.replace(out + '.part', out)      # the map in the sheet's colours, with the plate's own coefficients
 def main():
-    name = sys.argv[1]; s = SHOTS[name]; frames = sys.argv[sys.argv.index('--frames') + 1] if '--frames' in sys.argv else 'all'; sheet = f"{D}/sheets/{s['sheet']}/sheet_nokey.jpg"
+    name = sys.argv[1]; s = SHOTS[name]; frames = sys.argv[sys.argv.index('--frames') + 1] if '--frames' in sys.argv else 'all'; sheet = f"{D}/sheets/{s['sheet']}/" + ('sheet_nokey.jpg' if json.load(open(f'{D}/plates.json'))['plates'][s['plate']].get('print') == 'nokey' else 'sheet.jpg')
     pa = json.load(open(f'{D}/plates.json'))['plates'][s['plate']]['args'].split(); samples = '8'; res = os.environ.get('MOVE_RES', '1920x1080'); q = int(res.split('x')[0]) / 1920      # MOVE_RES=1280x720 = a faster first pass, enlarged when it is encoded
     h = hashlib.sha256(open(sheet, 'rb').read())
     for f in (f'{HERE}/km_move.py', f'{D}/plate_tools/km_plate_aim.py'): h.update(open(f, 'rb').read())
