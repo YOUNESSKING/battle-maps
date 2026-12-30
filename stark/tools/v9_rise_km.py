@@ -29,6 +29,7 @@ const root=require('child_process').execSync('npm root -g').toString().trim(); c
  await p.addInitScript(([rv,T0])=>{ window.__rvn=0; window.__RV=(t,V0)=>{ const f=window.__rvn, m=rv[Math.min(f,rv.length-1)]; const w=V0[6]*2880+V0[7]*1620+V0[8], k=m[6]*2880+m[7]*1620+m[8]; let u=T0>0?1-Math.max(0,Math.min(1,f/12)):Math.max(0,Math.min(1,(f-(rv.length-13))/12)); u=u*u*(3-2*u); return m.map((v,i)=>v/k*(1-u)+V0[i]/w*u); }; }, [JSON.parse(fs.readFileSync(dir+'/rv.json')),T0]);
  await p.goto('file://'+dir+'/index.html'); await p.evaluate(()=>document.fonts.ready); await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))); if(errs.length) throw new Error(errs.join('\n'));
  await p.evaluate(()=>{ const i=document.createElement('img'); i.id='rvbg'; i.style.cssText='position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:99'; document.querySelector('#plates').appendChild(i); });
+ if(T0>0) await p.evaluate(T0=>{ D.place('bennington').nm.to(T0/30+.25,.9,0,'power2.inOut'); },T0); /* pins crowd the name as the desk shrinks */
  for(let f=0;f<+n;f++){ await p.evaluate(async([f,ext,T0])=>{ window.__rvn=f; const i=document.querySelector('#rvbg'); i.src='bg/'+String(f).padStart(3,'0')+'.'+ext; await i.decode(); const t=(T0+f)/30+1e-4; window.__timelines.main.time(t,false); D._frame(t); },[f,ext,T0]); await p.screenshot({path:`${dir}/bg/o${String(f).padStart(3,'0')}.png`}); }
  console.log(n+' frames'); await b.close(); })().catch(e=>{ console.error(e.message); process.exit(1); });
 """
