@@ -7,7 +7,7 @@ const RD = { r1: [1530, 440], r2: [1585, 424], r3: [1640, 446], r4: [1615, 498],
 const BL = { n1: [1455, 350], n2: [1515, 322], n3: [1580, 312], h1: [1420, 545], h2: [1455, 602], h3: [1512, 645], s1: [1880, 390], s2: [1905, 450], s3: [1900, 510], s4: [1870, 565], s5: [1965, 480] }; Object.entries(BL).forEach(([q, p]) => PUT(q, "allies", p));
 const R_ = Object.keys(RD), N_ = ["n1", "n2", "n3"], H_ = ["h1", "h2", "h3"], S_ = ["s1", "s2", "s3", "s4"];
 BANR("baum", "Baum", "british", "r5", 0, [-340, 20], tFi - 0.2); BANR("nichols", "Nichols", "allies", "n1", w(a, "Nichols"), [350, 40], tSo); BANR("stark", "Stark", "allies", "s5", 0.4, [120, 120]);
-SET(N_, [[1476, 380], [1530, 355], [1590, 348]], 0.2, t3 + 0.6); SET(H_, [[1452, 515], [1482, 566], [1540, 588]], 0.2, tSig); PAPERS("left:90px;bottom:90px", tSo - 0.3, [["ABOUT 3 O'CLOCK", t3, 54]]);
+SET(N_, [[1476, 380], [1530, 355], [1590, 348]], 0.2, t3 + 0.6); SET(H_, [[1452, 515], [1482, 566], [1540, 588]], 0.2, tSig);
 VOL(N_, ["r1", "r2", "r3"], tOp, 9); VOL(H_, ["r5", "r4"], tEv, 8); VOL(S_, ["g1", "r3", "g2"], tEv + 0.45, 8); VOL(R_, [...N_, ...H_], tEv + 1.1, 7); GUN("g1", "s1", tEv + 1.5); GUN("g2", "s3", tEv + 2.0); VOL(N_, R_, tEv + 2.5, 8);
 READ("fire", tFi - 0.4, tTo - 0.5, [SPAN(a, "first to fire", "fire", 1)]); VOL(H_, R_, tSo + 1.2, 7); VOL(R_, H_, tFi + 0.9, 6); VOL(N_, R_, tFi + 1.9, 7);
 // the front

@@ -1,0 +1,196 @@
+{
+ "lock": "V9 (STYLE_LOCK 2i)",
+ "film": "build/v9_standin/film.mp4",
+ "fps": 30,
+ "root": "../..",
+ "title_landings": [
+  1.7,
+  3.48,
+  4.64
+ ],
+ "joins": [
+  {
+   "name": "globe to map",
+   "from": 4.9,
+   "to": 6.6,
+   "type": "dive",
+   "block": "opening_v9.dive1"
+  },
+  {
+   "name": "our sheet view to the kit desk shot",
+   "from": 21.9667,
+   "to": 22.4667,
+   "type": "move",
+   "block": "opening_v9.move"
+  },
+  {
+   "name": "desk to battle",
+   "from": 28.6333,
+   "to": 30.93,
+   "type": "dive",
+   "block": "opening_v9.dive2"
+  }
+ ],
+ "opening_cues": [
+  {
+   "id": "title-1777",
+   "t": 1.7,
+   "frame": 51,
+   "words": "seventeen seventy-seven",
+   "word_start": 1.7,
+   "word_end": 3.23
+  },
+  {
+   "id": "title-new-york",
+   "t": 3.48,
+   "frame": 104,
+   "words": "New York",
+   "word_start": 3.48,
+   "word_end": 4.03
+  },
+  {
+   "id": "title-american-revolution",
+   "t": 4.64,
+   "frame": 139,
+   "words": "American Revolution",
+   "word_start": 4.64,
+   "word_end": 5.66
+  },
+  {
+   "id": "pin-bennington",
+   "t": 27.44,
+   "frame": 823,
+   "words": "Bennington",
+   "word_start": 27.44,
+   "word_end": 28.09
+  }
+ ],
+ "word_times": "audio/word_times.json",
+ "labels": [],
+ "cards": [],
+ "cuts": [],
+ "flags": {
+  "year": 1777,
+  "drawn": [
+   {
+    "file": "assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "assets/media/gb_flag_1606.png",
+    "side": "gb"
+   }
+  ]
+ },
+ "sfx": {
+  "stem": "build/v9_standin/fx_stem.wav",
+  "voice_stem": "build/v9_standin/voice_stem.wav",
+  "cues": [
+   {
+    "kind": "bed",
+    "t": 0.0,
+    "file": "space bed.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "db": -27,
+    "to": 6.6
+   },
+   {
+    "kind": "hit",
+    "t": 1.7,
+    "file": "boom low.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "db": -7,
+    "tail": 1.6
+   },
+   {
+    "kind": "hit",
+    "t": 3.48,
+    "file": "boom deep.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "db": -8,
+    "tail": 0.9
+   },
+   {
+    "kind": "hit",
+    "t": 4.64,
+    "file": "boom deep.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "db": -8,
+    "tail": 0.9
+   },
+   {
+    "kind": "rise",
+    "t": 5.82,
+    "file": "air riser.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "db": -16
+   },
+   {
+    "kind": "wind",
+    "t": 5.85,
+    "file": "air drop.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "db": -13
+   },
+   {
+    "kind": "landing",
+    "t": 6.35,
+    "file": "land book.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "db": -15
+   },
+   {
+    "kind": "landing",
+    "t": 6.35,
+    "file": "land deep.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "db": -8,
+    "tail": 0.5
+   },
+   {
+    "kind": "whoosh",
+    "t": 22.2,
+    "file": "air swing.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "db": -19,
+    "tail": 0.5
+   },
+   {
+    "kind": "wind",
+    "t": 29.93,
+    "file": "air dive.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "db": -13
+   },
+   {
+    "kind": "landing",
+    "t": 30.93,
+    "file": "land book.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "db": -13
+   },
+   {
+    "kind": "landing",
+    "t": 30.93,
+    "file": "land low.wav",
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "db": -12,
+    "tail": 0.35
+   }
+  ]
+ },
+ "desk_shot": {
+  "from": 22.47,
+  "to": 28.63,
+  "uv_dump": "/home/user/kits/first-light/work_stark/v9/v9_atlas_uv.json",
+  "print_canvas": [
+   4740,
+   3555
+  ],
+  "print_offset": [
+   -91,
+   86
+  ],
+  "printed_names": []
+ }
+}

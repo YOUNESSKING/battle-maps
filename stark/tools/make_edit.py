@@ -27,13 +27,13 @@ DOWN = []; UP = [("rise_s1", "k-3"), ("rise_k5", "k-6")]
 def fall(i, k, film): c = S(k); dive(i, c, F_(film)); DOWN.append((i, c, 0))
 tK2, tK3 = r(W("k-5", "He closed") - .15), r(W("k-5", "And he helped") - .15)
 fall("dive_k", "k-5", "b"); battle("k5a", "k-5", "k-5"); battle("k5b", "k-5", "k-5", **{"from": tK2}); battle("k5c", "k-5", "k-5", **{"from": tK3})
-desk("d2", "k-6", "a-1", dissolve=0); desk("d2b", "a-2", "a-3", dissolve=14)
+desk("d2", "k-6", "a-1", dissolve=0); desk("d2b", "a-2", "a-3", dissolve=0, swing=14)
 fall("dive_b", "a-4", "b"); battle("b1", "a-4", "a-6"); battle("b2", "a-7", "a-9", dissolve=8); battle("b3", "a-10", "a-11", dissolve=8)
 desk("d3", "a-12", "b-3", dissolve=0); UP.append(("rise_b", "a-12"))
-desk("d4", "b-4", "b-5", dissolve=0, swing=14); desk("d5", "b-6", "b-8", dissolve=12)
+desk("d4", "b-4", "b-5", dissolve=0, swing=14); desk("d5", "b-6", "b-8", dissolve=0, swing=14)
 fall("dive_w", "b-9", "clean"); battle("w1", "b-9", "b-10"); battle("w2", "b-11", "b-12", dissolve=8); battle("w3", "b-13", "b-14", dissolve=8); battle("w4", "b-15", "b-18", dissolve=8)
 desk("d6", "b-19", "b-19", dissolve=0); UP.append(("rise_w", "b-19"))
-desk("d7", "c-1", "c-2", dissolve=0, swing=14); desk("d8", "c-3", "c-4", dissolve=12)
+desk("d7", "c-1", "c-2", dissolve=0, swing=14); desk("d8", "c-3", "c-4", dissolve=0, swing=14)
 fall("dive_s", "c-5", "s"); battle("g1", "c-5", "c-7"); battle("g2", "c-8", "c-10", dissolve=8)
 desk("d9", "e-1", "e-2", dissolve=0); UP.append(("rise_s", "e-1"))
 passes = [{"id": "dive1b", "with": "v9_opening", "dir": "down", "cut": 28.3, "slow": 1.7}, {"id": "dive1", "without": "v9_opening", "dir": "down", "cut": "k-2"}] + [dict(id=i, dir="up", cut=c) for i, c in UP] + [dict(id=i, dir="down", cut=c, slow=1.7) for i, c, _ in DOWN]
@@ -42,7 +42,7 @@ clips = [dict(id="rise_d6", at="b-19", **{"in": 0}, dur=3.6, src=["kit_shots/out
 # air: the wind of a dive, a rise, a swing. Only WHERE it may sound is said here; how loud and bright it is at each frame is the camera's own speed, measured on the picture (tools/air_curves_km.py)
 sec = lambda c: S(c) if isinstance(c, str) else c
 air = [dict(a=r(sec(c) - 3.2), b=r(sec(c) + 1.6), db=-23, what="the fall into the map: " + i) for i, c, _ in DOWN] + [dict(a=r(sec(c) - .4), b=r(sec(c) + (4.5 if c == "b-19" else 3.0)), db=-27, what="up from the battle: " + i) for i, c in UP]
-air += [dict(a=r(S(k) - 1), b=r(S(k) + 1), db=-30, what="the camera swings to the next map") for k in ("b-4", "c-1")] + [dict(a=r(T["duration"] - .2), b=r(T["duration"] + 6.5), db=-31, what="the last pull-back")]
+air += [dict(a=r(S(k) - 1), b=r(S(k) + 1), db=-30, what="the camera swings to the next map") for k in ("a-2", "b-4", "b-6", "c-1", "c-3")] + [dict(a=r(T["duration"] - .2), b=r(T["duration"] + 6.5), db=-31, what="the last pull-back")]
 fx = []
 # music: one free track per part of the story (sources and licences: sound/FREE_SOURCES.md); it changes where the picture changes
 bed = lambda t, a, b, i=0, **o: {"track": t, "from": a, "to": b, "in": i, **o}
@@ -50,14 +50,16 @@ beds = [bed("Lost Frontier", 0, 28.3, fade_in=1.5), bed("The Descent", 28.3, "k-
         bed("Grim League", "a-4", "a-7"), bed("Dark Times", "a-7", "a-10"), bed("Plaint", "a-10", "a-12"), bed("On the Passing of Time", "a-12", "b-4"), bed("Lost Time", "b-4", "b-6"), bed("Decline", "b-6", "b-9"),
         bed("The Escalation", "b-9", "b-11", 60), bed("The Descent", "b-11", "b-15", 60), bed("Dark Times", "b-15", "b-18", 70), bed("Heavy Heart", "b-18", "c-1"), bed("Oppressive Gloom", "c-1", "c-3", 60), bed("Lost Frontier", "c-3", "c-5", 40),
         bed("Grim League", "c-5", "c-8", 60), bed("Death of Kings", "c-8", "e-1"), bed("Blue Feather", "e-1", "end", "align_end")]
+# the fourth chapter opens over the battle (the other three are D.chapter in d2, d3 and d6)
+cards = [{"kicker": "1809", "title": "THE OTHER<br>HALF", "from": "c-10.end +0.05", "kicker_at": "c-10.end +0.7", "title_at": "c-10.end +1.1", "until": "e-1 -0.5", "lift": 0.333}]
 E = {"_": "THE EDIT of the film, WRITTEN BY tools/make_edit.py (edit that). Format: tools/README_km.md. Times are film seconds, or a paragraph id with an offset. A piece runs from its 'from' to the next piece's 'from'.",
      "tail": 16, "tail_live": 1, "tail_zoom": .04, "end_fade": 1.5, "key_rows": [["blue", "AMERICANS"], ["red", "BRITISH AND GERMANS"]], "pieces": P, "switches": {"v9_opening": "build/v9/opening.mp4"}, "patches": [], "passes": passes, "clips": clips, "furniture_patch": {},
-     "overlays": [], "cards": [], "fx": fx, "air": air, "sound_dir": "sound/free", "beds": beds}
+     "overlays": [], "cards": cards, "date_track": [[S("k-3"), None], [S("k-6"), None]], "fx": fx, "air": air, "sound_dir": "sound/free", "beds": beds}
 json.dump(E, open("build/edit.json", "w"), indent=1, ensure_ascii=False)
-def fu(s, first, dates, time=(), key=(), hide=()): t0 = S(first); q = lambda x: x if x is None or isinstance(x, str) else r(x - t0); return dict(scene=s, date=[[max(0, r(a - t0)), b] for a, b in dates], time=[[r(a - t0), b] for a, b in time], key=[[r(a - t0), r(b - t0)] for a, b in key], hide=[[r(a - t0), r(b - t0)] for a, b in hide])
+def fu(s, first, dates, time=(), key=(), hide=()): t0 = S(first); q = lambda x: x if x is None or isinstance(x, str) else r(x - t0); return dict(scene=s, date=[[max(0, r(a - t0)), b] for a, b in dates], time=[[r(a - t0), b] for a, b in time], key=[[r(k[0] - t0), r(k[1] - t0), *k[2:]] for k in key], hide=[[r(a - t0), r(b - t0)] for a, b in hide])
 A, B, C = "17 JUNE 1775", "16 AUGUST 1777", "12 OCTOBER 1777"; K = lambda k, a=2, b=11: [(S(k) + a, S(k) + b)]
 F = [fu("s1", "k-2", [(0, B)], key=K("k-2")), fu("k5a", "k-5", [(0, A)]), fu("k5b", "k-5", [(0, B)]), fu("k5c", "k-5", [(0, "OCTOBER 1777")]),
-     fu("b1", "a-4", [(0, A)], key=K("a-4")), fu("b2", "a-7", [(0, A)]), fu("b3", "a-10", [(0, A)]),
+     fu("b1", "a-4", [(0, A)], key=[(*K("a-4")[0], [["blue", "AMERICANS"], ["red", "BRITISH"]])]), fu("b2", "a-7", [(0, A)]), fu("b3", "a-10", [(0, A), (W("a-11", "Nine months"), "MARCH 1776")]),
      fu("w1", "b-9", [(0, B)], key=K("b-9")), fu("w2", "b-11", [(0, B)], [(W("b-11", "three in"), "ABOUT 3 IN THE AFTERNOON"), (S("b-12"), None)]), fu("w3", "b-13", [(0, B)]), fu("w4", "b-15", [(0, B)], [(W("b-17", "At dark"), "DARK"), (S("b-18"), None)]),
-     fu("g1", "c-5", [(0, C), (W("c-7", "By the next"), "13 OCTOBER 1777")], [(W("c-5", "ten o'clock"), "10 IN THE EVENING"), (W("c-5", "But Riedesel"), None)], key=K("c-5")), fu("g2", "c-8", [(0, "13 OCTOBER 1777"), (W("c-9", "On the seventeenth"), "17 OCTOBER 1777")])]
+     fu("g1", "c-5", [(0, C), (W("c-7", "By the next"), "13 OCTOBER 1777")], [(W("c-5", "ten o'clock"), "10 IN THE EVENING"), (W("c-5", "But Riedesel"), None)], key=K("c-5")), fu("g2", "c-8", [(0, "13 OCTOBER 1777"), (W("c-9", "On the seventeenth"), "17 OCTOBER 1777"), (W("c-10", "Four months"), "FEBRUARY 1778")])]
 json.dump(F, open("build/furniture.json", "w"), indent=1); print(f"edit.json: {len(P)} pieces, film {T['duration'] / 60:.1f} min; furniture.json: {len(F)} scenes")

@@ -165,7 +165,8 @@
      "fallback": true
     }
    ],
-   "dissolve": 14
+   "dissolve": 0,
+   "swing": 14
   },
   {
    "id": "dive_b",
@@ -267,7 +268,8 @@
      "fallback": true
     }
    ],
-   "dissolve": 12
+   "dissolve": 0,
+   "swing": 14
   },
   {
    "id": "dive_w",
@@ -381,7 +383,8 @@
      "fallback": true
     }
    ],
-   "dissolve": 12
+   "dissolve": 0,
+   "swing": 14
   },
   {
    "id": "dive_s",
@@ -537,7 +540,27 @@
  ],
  "furniture_patch": {},
  "overlays": [],
- "cards": [],
+ "cards": [
+  {
+   "kicker": "1809",
+   "title": "THE OTHER<br>HALF",
+   "from": "c-10.end +0.05",
+   "kicker_at": "c-10.end +0.7",
+   "title_at": "c-10.end +1.1",
+   "until": "e-1 -0.5",
+   "lift": 0.333
+  }
+ ],
+ "date_track": [
+  [
+   56.34,
+   null
+  ],
+  [
+   101.97,
+   null
+  ]
+ ],
  "fx": [],
  "air": [
   {
@@ -595,14 +618,32 @@
    "what": "up from the battle: rise_s"
   },
   {
+   "a": 144.8,
+   "b": 146.8,
+   "db": -30,
+   "what": "the camera swings to the next map"
+  },
+  {
    "a": 496.15,
    "b": 498.15,
    "db": -30,
    "what": "the camera swings to the next map"
   },
   {
+   "a": 551.63,
+   "b": 553.63,
+   "db": -30,
+   "what": "the camera swings to the next map"
+  },
+  {
    "a": 958.25,
    "b": 960.25,
+   "db": -30,
+   "what": "the camera swings to the next map"
+  },
+  {
+   "a": 1022.47,
+   "b": 1024.47,
    "db": -30,
    "what": "the camera swings to the next map"
   },
