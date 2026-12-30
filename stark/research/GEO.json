@@ -1,1 +1,1062 @@
-{"points": {}, "lines": {}}
+{
+ "points": {
+  "home/bennington": {
+   "ll": [
+    42.88341,
+    -73.21344
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "Old Bennington, the 1777 village on the hill; the storehouse the British wanted"
+  },
+  "home/albany": {
+   "ll": [
+    42.65258,
+    -73.75623
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "city on the Hudson, Burgoyne's goal"
+  },
+  "home/fort_edward": {
+   "ll": [
+    43.26702,
+    -73.58456
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "old fort at the bend of the Hudson; Burgoyne here from 30 July 1777"
+  },
+  "home/saratoga": {
+   "ll": [
+    43.10008,
+    -73.58178
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "the hamlet of Saratoga (today Schuylerville), Schuyler's house at Fish Creek"
+  },
+  "home/stillwater": {
+   "ll": [
+    42.93841,
+    -73.65317
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "village on the Hudson, the American camp near by"
+  },
+  "home/bemis_heights": {
+   "ll": [
+    42.98928,
+    -73.63164
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "the American lines, September 1777"
+  },
+  "home/manchester_vt": {
+   "ll": [
+    43.16369,
+    -73.07233
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "village; Lincoln and Warner's regiment here, August 1777"
+  },
+  "home/concord_nh": {
+   "ll": [
+    43.20814,
+    -71.53757
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "village on the Merrimack (Rumford, Pennicook)"
+  },
+  "home/no4": {
+   "ll": [
+    43.23869,
+    -72.42453
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "Charlestown, New Hampshire: the old Fort at Number 4, Stark's gathering place"
+  },
+  "home/portsmouth": {
+   "ll": [
+    43.07176,
+    -70.76255
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "seaport and seat of the province"
+  },
+  "home/exeter": {
+   "ll": [
+    42.98148,
+    -70.94783
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "seat of the revolutionary assembly, July 1777"
+  },
+  "home/boston": {
+   "ll": [
+    42.35843,
+    -71.05977
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "seaport on its peninsula, British garrison to March 1776"
+  },
+  "home/medford": {
+   "ll": [
+    42.41843,
+    -71.10616
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "village on the Mystic; Stark's quarters in 1775"
+  },
+  "home/charlestown_ma": {
+   "ll": [
+    42.37787,
+    -71.062
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "the town on the peninsula opposite Boston, burnt 17 June 1775"
+  },
+  "home/lexington": {
+   "ll": [
+    42.44732,
+    -71.2245
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "first shots, 19 April 1775"
+  },
+  "home/haverhill": {
+   "ll": [
+    42.7762,
+    -71.07728
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "town on the Merrimack"
+  },
+  "home/newburyport": {
+   "ll": [
+    42.81259,
+    -70.87728
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "seaport at the mouth of the Merrimack"
+  },
+  "home/salem": {
+   "ll": [
+    42.51954,
+    -70.89672
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "seaport"
+  },
+  "home/ticonderoga": {
+   "ll": [
+    43.8416,
+    -73.3876
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "the fort, taken 6 July 1777"
+  },
+  "home/skenesborough": {
+   "ll": [
+    43.55562,
+    -73.40372
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "Skenesborough (today Whitehall), head of Lake Champlain"
+  },
+  "home/cambridge_ny": {
+   "ll": [
+    43.02813,
+    -73.38122
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "Cambridge: Baum's road"
+  },
+  "home/arlington": {
+   "ll": [
+    43.0748,
+    -73.154
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "village on the Batten Kill"
+  },
+  "home/shaftsbury": {
+   "ll": [
+    43.00869,
+    -73.19122
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "village"
+  },
+  "home/sancoick": {
+   "ll": [
+    42.92813,
+    -73.34289
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "Sancoick, Van Schaick's mill (today North Hoosick): Baum's report on the barrel head"
+  },
+  "home/walloomsac": {
+   "ll": [
+    42.92424,
+    -73.32372
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "St. Croix / Walloomsac: the road Breymann came by"
+  },
+  "home/fort_miller": {
+   "ll": [
+    43.16091,
+    -73.57789
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "Fort Miller, Burgoyne's camp before the Hudson crossing"
+  },
+  "home/kingsbury": {
+   "ll": [
+    43.30063,
+    -73.58595
+   ],
+   "src": "USGS GNIS (position of the village today)",
+   "acc_m": 400,
+   "note": "the falls of the Hudson, road to Fort George"
+  },
+  "home/derryfield": {
+   "ll": [
+    43.0118,
+    -71.469
+   ],
+   "src": "Holland, A topographical map of the Province of New Hampshire, surveyed before 1775, Faden 1784 (Boston Public Library, commonwealth:z603vs65p) prints \"Cap. Jno. Stark\" on the east bank above Namaskeag Falls; the General John Stark house site and Stark Park, Manchester",
+   "acc_m": 900,
+   "note": "Derryfield (today Manchester, New Hampshire): Stark's farm and sawmill by the Merrimack"
+  },
+  "charlestown/redoubt": {
+   "ll": [
+    42.37649,
+    -71.06086
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "the redoubt on Breed's Hill"
+  },
+  "charlestown/breastwork": {
+   "ll": [
+    42.37716,
+    -71.06028
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "breastwork north of the redoubt"
+  },
+  "charlestown/bunker_hill": {
+   "ll": [
+    42.3829,
+    -71.0699
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "Bunker Hill, the higher hill behind"
+  },
+  "charlestown/fence_south": {
+   "ll": [
+    42.3787,
+    -71.06184
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "south end of the rail fence"
+  },
+  "charlestown/fence_north": {
+   "ll": [
+    42.38093,
+    -71.05995
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "north end of the rail fence, at the top of the bank"
+  },
+  "charlestown/wall_beach": {
+   "ll": [
+    42.38101,
+    -71.05979
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "the stone wall across the beach"
+  },
+  "charlestown/light_infantry": {
+   "ll": [
+    42.37958,
+    -71.05783
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "light infantry on the plan's second position"
+  },
+  "charlestown/grenadiers": {
+   "ll": [
+    42.37853,
+    -71.05871
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "grenadiers"
+  },
+  "charlestown/moultons_point": {
+   "ll": [
+    42.3788,
+    -71.05067
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "Moulton's Point, the landing"
+  },
+  "charlestown/first_position": {
+   "ll": [
+    42.37825,
+    -71.05246
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "first position of the king's troops"
+  },
+  "charlestown/neck": {
+   "ll": [
+    42.38405,
+    -71.07156
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "Charlestown Neck"
+  },
+  "charlestown/neck_in": {
+   "ll": [
+    42.38487,
+    -71.07252
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "road from Medford"
+  },
+  "charlestown/town": {
+   "ll": [
+    42.37225,
+    -71.06162
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "Charlestown, burnt that day"
+  },
+  "charlestown/lively": {
+   "ll": [
+    42.36855,
+    -71.05948
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "HMS Lively"
+  },
+  "charlestown/falcon": {
+   "ll": [
+    42.37157,
+    -71.05322
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "HMS Falcon"
+  },
+  "charlestown/gunboat": {
+   "ll": [
+    42.37596,
+    -71.07368
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "gun vessel firing on the Neck"
+  },
+  "charlestown/second_landing": {
+   "ll": [
+    42.37292,
+    -71.05629
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "landing of the reinforcement"
+  },
+  "charlestown/copps": {
+   "ll": [
+    42.36698,
+    -71.05606
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40,
+   "note": "Copp's Hill battery"
+  },
+  "walloomsac/dragoon_redoubt": {
+   "ll": [
+    42.9381,
+    -73.3029
+   ],
+   "src": "Lieut. Durnford, Position of the detachment under Lieut. Col. Baum, 16 August 1777, Faden 1780 (Boston Public Library, commonwealth:z603vr61c); the plan is a sketch turned a quarter, fitted on the river bends",
+   "acc_m": 150,
+   "note": "the dragoons' work on the hill: Baum's main post"
+  },
+  "walloomsac/bridge": {
+   "ll": [
+    42.93405,
+    -73.29981
+   ],
+   "src": "Lieut. Durnford, Position of the detachment under Lieut. Col. Baum, 16 August 1777, Faden 1780 (Boston Public Library, commonwealth:z603vr61c); the plan is a sketch turned a quarter, fitted on the river bends",
+   "acc_m": 150,
+   "note": "the bridge over the Walloomsac"
+  },
+  "walloomsac/tory_redoubt": {
+   "ll": [
+    42.93172,
+    -73.29912
+   ],
+   "src": "Lieut. Durnford, Position of the detachment under Lieut. Col. Baum, 16 August 1777, Faden 1780 (Boston Public Library, commonwealth:z603vr61c); the plan is a sketch turned a quarter, fitted on the river bends",
+   "acc_m": 150,
+   "note": "the smaller work across the river, held by Loyalists"
+  },
+  "walloomsac/grenadiers": {
+   "ll": [
+    42.93525,
+    -73.30448
+   ],
+   "src": "Lieut. Durnford, Position of the detachment under Lieut. Col. Baum, 16 August 1777, Faden 1780 (Boston Public Library, commonwealth:z603vr61c); the plan is a sketch turned a quarter, fitted on the river bends",
+   "acc_m": 150,
+   "note": "German grenadiers and volunteers by the Saratoga road"
+  },
+  "walloomsac/nichols": {
+   "ll": [
+    42.93927,
+    -73.30425
+   ],
+   "src": "Lieut. Durnford, Position of the detachment under Lieut. Col. Baum, 16 August 1777, Faden 1780 (Boston Public Library, commonwealth:z603vr61c); the plan is a sketch turned a quarter, fitted on the river bends",
+   "acc_m": 150,
+   "note": "attack from the rear, north side"
+  },
+  "walloomsac/rear": {
+   "ll": [
+    42.93572,
+    -73.30567
+   ],
+   "src": "Lieut. Durnford, Position of the detachment under Lieut. Col. Baum, 16 August 1777, Faden 1780 (Boston Public Library, commonwealth:z603vr61c); the plan is a sketch turned a quarter, fitted on the river bends",
+   "acc_m": 150,
+   "note": "attack from the rear"
+  },
+  "walloomsac/herrick_rear": {
+   "ll": [
+    42.93749,
+    -73.30474
+   ],
+   "src": "Lieut. Durnford, Position of the detachment under Lieut. Col. Baum, 16 August 1777, Faden 1780 (Boston Public Library, commonwealth:z603vr61c); the plan is a sketch turned a quarter, fitted on the river bends",
+   "acc_m": 150,
+   "note": "attack from the rear"
+  },
+  "walloomsac/stark_front": {
+   "ll": [
+    42.93772,
+    -73.2941
+   ],
+   "src": "Lieut. Durnford, Position of the detachment under Lieut. Col. Baum, 16 August 1777, Faden 1780 (Boston Public Library, commonwealth:z603vr61c); the plan is a sketch turned a quarter, fitted on the river bends",
+   "acc_m": 150,
+   "note": "the front, on the Bennington road"
+  },
+  "walloomsac/tory_attack": {
+   "ll": [
+    42.93033,
+    -73.29907
+   ],
+   "src": "Lieut. Durnford, Position of the detachment under Lieut. Col. Baum, 16 August 1777, Faden 1780 (Boston Public Library, commonwealth:z603vr61c); the plan is a sketch turned a quarter, fitted on the river bends",
+   "acc_m": 150,
+   "note": "attack on the smaller work"
+  },
+  "walloomsac/breymann_fight": {
+   "ll": [
+    42.9252,
+    -73.316
+   ],
+   "src": "Wasmus and Breymann's report (NY State Parks source book): on the road west of Baum's hill, about a mile; placed on the river road",
+   "acc_m": 700,
+   "note": "the second fight, late afternoon"
+  },
+  "walloomsac/warner_in": {
+   "ll": [
+    42.9225,
+    -73.279
+   ],
+   "src": "Warner came down from Manchester by Bennington",
+   "acc_m": 1500,
+   "note": "the road from Bennington, east"
+  },
+  "saratoga/camp_main": {
+   "ll": [
+    43.11174,
+    -73.58571
+   ],
+   "src": "Plan of the position which the army under Lt. Gen. Burgoyne took at Saratoga, Faden 1780 (Boston Public Library, commonwealth:z603vn27f)",
+   "acc_m": 200,
+   "note": "the fortified camp: Germans and British"
+  },
+  "saratoga/camp_light": {
+   "ll": [
+    43.09829,
+    -73.59459
+   ],
+   "src": "Plan of the position which the army under Lt. Gen. Burgoyne took at Saratoga, Faden 1780 (Boston Public Library, commonwealth:z603vn27f)",
+   "acc_m": 200,
+   "note": "camp of the light infantry and grenadiers"
+  },
+  "saratoga/park": {
+   "ll": [
+    43.10762,
+    -73.5817
+   ],
+   "src": "Plan of the position which the army under Lt. Gen. Burgoyne took at Saratoga, Faden 1780 (Boston Public Library, commonwealth:z603vn27f)",
+   "acc_m": 200,
+   "note": "artillery park"
+  },
+  "saratoga/morgan": {
+   "ll": [
+    43.10899,
+    -73.59469
+   ],
+   "src": "Plan of the position which the army under Lt. Gen. Burgoyne took at Saratoga, Faden 1780 (Boston Public Library, commonwealth:z603vn27f)",
+   "acc_m": 200,
+   "note": "Morgan's riflemen, west"
+  },
+  "saratoga/gates": {
+   "ll": [
+    43.09363,
+    -73.58724
+   ],
+   "src": "Plan of the position which the army under Lt. Gen. Burgoyne took at Saratoga, Faden 1780 (Boston Public Library, commonwealth:z603vn27f)",
+   "acc_m": 200,
+   "note": "the American army south of the Fish Kill"
+  },
+  "saratoga/fellows": {
+   "ll": [
+    43.10588,
+    -73.56852
+   ],
+   "src": "Plan of the position which the army under Lt. Gen. Burgoyne took at Saratoga, Faden 1780 (Boston Public Library, commonwealth:z603vn27f)",
+   "acc_m": 200,
+   "note": "Fellows's guns across the Hudson"
+  },
+  "saratoga/bridge_boats": {
+   "ll": [
+    43.12362,
+    -73.58649
+   ],
+   "src": "Plan of the position which the army under Lt. Gen. Burgoyne took at Saratoga, Faden 1780 (Boston Public Library, commonwealth:z603vn27f)",
+   "acc_m": 200,
+   "note": "where the army crossed in September"
+  },
+  "saratoga/schuyler_house": {
+   "ll": [
+    43.09755,
+    -73.58358
+   ],
+   "src": "Plan of the position which the army under Lt. Gen. Burgoyne took at Saratoga, Faden 1780 (Boston Public Library, commonwealth:z603vn27f)",
+   "acc_m": 200,
+   "note": "Schuyler's house, burnt"
+  },
+  "saratoga/starks_knob": {
+   "ll": [
+    43.1183,
+    -73.5877
+   ],
+   "src": "Stark's Knob, New York State Museum geological site (Wikipedia coordinates); the name of the place",
+   "acc_m": 150,
+   "note": "a dark knob of rock by the river road"
+  },
+  "saratoga/rafts": {
+   "ll": [
+    43.117,
+    -73.5805
+   ],
+   "src": "Riedesel's memoirs: rafts near the Battenkill, during the night of 12 to 13 October; the mouth of the Batten Kill from USGS NHD",
+   "acc_m": 700,
+   "note": "the crossing"
+  },
+  "saratoga/surrender": {
+   "ll": [
+    43.1005,
+    -73.579
+   ],
+   "src": "the flat by old Fort Hardy at the mouth of the Fish Kill, Plan of the position which the army under Lt. Gen. Burgoyne took at Saratoga, Faden 1780 (Boston Public Library, commonwealth:z603vn27f)",
+   "acc_m": 200,
+   "note": "where the arms were laid down"
+  }
+ },
+ "lines": {
+  "home/massachusetts_line": {
+   "ll": [
+    [
+     42.87179,
+     -70.82024
+    ],
+    [
+     42.86087,
+     -70.84772
+    ],
+    [
+     42.88283,
+     -70.8856
+    ],
+    [
+     42.88678,
+     -70.90353
+    ],
+    [
+     42.88503,
+     -70.92959
+    ],
+    [
+     42.8688,
+     -70.96702
+    ],
+    [
+     42.85909,
+     -71.0312
+    ],
+    [
+     42.84867,
+     -71.04492
+    ],
+    [
+     42.80627,
+     -71.06442
+    ],
+    [
+     42.82148,
+     -71.13281
+    ],
+    [
+     42.80888,
+     -71.16665
+    ],
+    [
+     42.79094,
+     -71.18614
+    ],
+    [
+     42.73734,
+     -71.18179
+    ],
+    [
+     42.74648,
+     -71.22383
+    ],
+    [
+     42.74255,
+     -71.24543
+    ],
+    [
+     42.73655,
+     -71.25515
+    ],
+    [
+     42.73655,
+     -71.25515
+    ],
+    [
+     42.69704,
+     -71.29464
+    ],
+    [
+     42.73658,
+     -72.80911
+    ],
+    [
+     42.74585,
+     -73.26483
+    ],
+    [
+     42.08613,
+     -73.50821
+    ],
+    [
+     42.04962,
+     -73.49702
+    ]
+   ],
+   "src": "US Census TIGERweb state boundary of Massachusetts: the north line run in 1741 (printed on Holland 1784 and Jefferys 1774) and the New York line of 1773",
+   "acc_m": 300
+  },
+  "road/charlestown_main": {
+   "ll": [
+    [
+     42.38534,
+     -71.07446
+    ],
+    [
+     42.38477,
+     -71.07287
+    ],
+    [
+     42.38411,
+     -71.07165
+    ],
+    [
+     42.38368,
+     -71.07139
+    ],
+    [
+     42.38309,
+     -71.07146
+    ],
+    [
+     42.38216,
+     -71.07098
+    ],
+    [
+     42.38023,
+     -71.06942
+    ],
+    [
+     42.378,
+     -71.06752
+    ],
+    [
+     42.3766,
+     -71.06578
+    ],
+    [
+     42.37559,
+     -71.06474
+    ],
+    [
+     42.37486,
+     -71.06422
+    ],
+    [
+     42.37392,
+     -71.06318
+    ],
+    [
+     42.37346,
+     -71.06257
+    ],
+    [
+     42.3726,
+     -71.06196
+    ]
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40
+  },
+  "road/charlestown_hill": {
+   "ll": [
+    [
+     42.38309,
+     -71.07146
+    ],
+    [
+     42.38313,
+     -71.07025
+    ],
+    [
+     42.38246,
+     -71.06902
+    ],
+    [
+     42.38132,
+     -71.06728
+    ],
+    [
+     42.38033,
+     -71.06535
+    ],
+    [
+     42.37945,
+     -71.06289
+    ],
+    [
+     42.37877,
+     -71.06184
+    ],
+    [
+     42.37802,
+     -71.05937
+    ],
+    [
+     42.37715,
+     -71.05744
+    ],
+    [
+     42.37739,
+     -71.05478
+    ],
+    [
+     42.37695,
+     -71.05248
+    ]
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40
+  },
+  "road/charlestown_back": {
+   "ll": [
+    [
+     42.378,
+     -71.06752
+    ],
+    [
+     42.37865,
+     -71.06609
+    ],
+    [
+     42.37897,
+     -71.06396
+    ],
+    [
+     42.37938,
+     -71.06262
+    ]
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 40
+  },
+  "charlestown/fence": {
+   "ll": [
+    [
+     42.3787,
+     -71.06184
+    ],
+    [
+     42.37942,
+     -71.06111
+    ],
+    [
+     42.38032,
+     -71.06039
+    ],
+    [
+     42.38093,
+     -71.05995
+    ]
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 25
+  },
+  "charlestown/bank": {
+   "ll": [
+    [
+     42.38351,
+     -71.06528
+    ],
+    [
+     42.38275,
+     -71.0637
+    ],
+    [
+     42.38221,
+     -71.0629
+    ],
+    [
+     42.38179,
+     -71.06204
+    ],
+    [
+     42.38141,
+     -71.06125
+    ],
+    [
+     42.381,
+     -71.06046
+    ],
+    [
+     42.3808,
+     -71.05981
+    ],
+    [
+     42.3806,
+     -71.05918
+    ],
+    [
+     42.38029,
+     -71.05858
+    ],
+    [
+     42.37974,
+     -71.05774
+    ],
+    [
+     42.37943,
+     -71.05704
+    ],
+    [
+     42.37923,
+     -71.05625
+    ]
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 25
+  },
+  "charlestown/beach_wall": {
+   "ll": [
+    [
+     42.38074,
+     -71.06006
+    ],
+    [
+     42.38101,
+     -71.05977
+    ]
+   ],
+   "src": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+   "acc_m": 25
+  },
+  "road/walloomsac": {
+   "ll": [
+    [
+     42.92813,
+     -73.34289
+    ],
+    [
+     42.9262,
+     -73.333
+    ],
+    [
+     42.92424,
+     -73.32372
+    ],
+    [
+     42.9262,
+     -73.315
+    ],
+    [
+     42.9302,
+     -73.3105
+    ],
+    [
+     42.9322,
+     -73.3062
+    ],
+    [
+     42.934,
+     -73.3003
+    ],
+    [
+     42.9348,
+     -73.296
+    ],
+    [
+     42.933,
+     -73.288
+    ],
+    [
+     42.9285,
+     -73.279
+    ],
+    [
+     42.9215,
+     -73.265
+    ],
+    [
+     42.91,
+     -73.245
+    ],
+    [
+     42.88341,
+     -73.21344
+    ]
+   ],
+   "src": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) and Lieut. Durnford, Position of the detachment under Lieut. Col. Baum, 16 August 1777, Faden 1780 (Boston Public Library, commonwealth:z603vr61c): from Sancoick along the river, over the bridge under the hill, to Bennington; between the named points the line follows the river side",
+   "acc_m": 400
+  },
+  "road/saratoga": {
+   "ll": [
+    [
+     43.06,
+     -73.593
+    ],
+    [
+     43.08,
+     -73.588
+    ],
+    [
+     43.096,
+     -73.5835
+    ],
+    [
+     43.1035,
+     -73.585
+    ],
+    [
+     43.112,
+     -73.585
+    ],
+    [
+     43.1175,
+     -73.5862
+    ],
+    [
+     43.126,
+     -73.5905
+    ],
+    [
+     43.142,
+     -73.5925
+    ],
+    [
+     43.16,
+     -73.586
+    ]
+   ],
+   "src": "Plan of the position which the army under Lt. Gen. Burgoyne took at Saratoga, Faden 1780 (Boston Public Library, commonwealth:z603vn27f) (Road from Albany, Road to Fort Miller) and Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305)",
+   "acc_m": 200
+  },
+  "road/saratoga_east": {
+   "ll": [
+    [
+     43.1236,
+     -73.5838
+    ],
+    [
+     43.13,
+     -73.58
+    ],
+    [
+     43.145,
+     -73.579
+    ],
+    [
+     43.1609,
+     -73.5735
+    ],
+    [
+     43.2,
+     -73.576
+    ]
+   ],
+   "src": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (east bank, Fort Miller to Fort Edward)",
+   "acc_m": 400
+  }
+ }
+}

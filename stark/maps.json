@@ -1,11 +1,148 @@
 {
- "_": "The windows of this film's maps (tools/film_maps/README.md). kind: battle | desk | dive. zoom 7 = 0.98 km per map px, 9 = 250 m, 11 = 62 m, 14 = 7.8 m, 16 = 2 m. relief_as = the Kings Mountain map whose painter settings fit this scale. THE HOME MAP (STYLE_LOCK 2j recipe, research/style_tests/home_map_rules/RULES.md) is \"home\": always zoom 9, its centre chosen so the story's five to seven places fill the middle 1800 x 1145 map px; it is the sheet on the desk, never the dive's zoom 11 map. The cloud dive's pair = two more maps (each also needs its entry in kit/data/places.py): \"wide\": {\"kind\": \"desk\", \"lat\": .., \"lon\": .., \"zoom\": 11, \"hu4\": [..], \"relief_as\": \"kmwide\"} and \"close\": {\"kind\": \"dive\", \"dive\": {\"wide\": \"wide\", \"onto\": \"field\"}, \"hu4\": [..], \"relief_as\": \"km14\", \"crest\": false}: close has no lat / lon / zoom, make_maps.py computes them (centre of \"onto\", zoom of \"wide\" + 3 = exactly 8x) and writes them here.",
+ "_": "John Stark. home = zoom 9 home sheet (New England and the Hudson); hudson = zoom 11, second desk sheet AND the wide map of two dives (Walloomsac, Saratoga); bayside = zoom 11 wide map of the Charlestown dive; closeb/closew/closes = the dives' close maps; charlestown, walloomsac = zoom 16, saratoga = zoom 15 battle maps. See tools/film_maps/README.md.",
  "maps": {
-  "home": {"kind": "desk", "lat": 0, "lon": 0, "zoom": 9, "border": true, "smooth": 2.2, "hu4": [], "relief_as": "carolinas"},
-  "field": {"kind": "battle", "lat": 0, "lon": 0, "zoom": 16, "survey_dem": true, "hu4": [], "relief_as": "kmridge", "crest": false},
-  "wide": {"kind": "desk", "lat": 0, "lon": 0, "zoom": 11, "hu4": [], "relief_as": "kmwide"},
-  "close": {"kind": "dive", "dive": {"wide": "wide", "onto": "field"}, "hu4": [], "relief_as": "km14", "crest": false}
+  "home": {
+   "kind": "desk",
+   "lat": 42.95,
+   "lon": -72.45,
+   "zoom": 9,
+   "border": true,
+   "smooth": 2.2,
+   "hu4": [
+    "0103",
+    "0104",
+    "0106",
+    "0107",
+    "0108",
+    "0109",
+    "0110",
+    "0202",
+    "0204",
+    "0205",
+    "0430"
+   ],
+   "relief_as": "carolinas"
+  },
+  "hudson": {
+   "kind": "desk",
+   "lat": 43.05,
+   "lon": -73.35,
+   "zoom": 11,
+   "hu4": [
+    "0202",
+    "0108",
+    "0430",
+    "0110"
+   ],
+   "relief_as": "kmwide"
+  },
+  "bayside": {
+   "kind": "desk",
+   "lat": 42.42,
+   "lon": -71.06,
+   "zoom": 11,
+   "hu4": [
+    "0109",
+    "0107"
+   ],
+   "relief_as": "kmwide"
+  },
+  "closeb": {
+   "kind": "dive",
+   "dive": {
+    "wide": "bayside",
+    "onto": "charlestown",
+    "film": "stark_b"
+   },
+   "hu4": [
+    "0109"
+   ],
+   "relief_as": "km14",
+   "crest": false,
+   "lat": 42.3785,
+   "lon": -71.063,
+   "zoom": 14
+  },
+  "closew": {
+   "kind": "dive",
+   "dive": {
+    "wide": "hudson",
+    "onto": "walloomsac",
+    "film": "stark_clean"
+   },
+   "hu4": [
+    "0202"
+   ],
+   "relief_as": "km14",
+   "crest": false,
+   "lat": 42.9325,
+   "lon": -73.306,
+   "zoom": 14
+  },
+  "closes": {
+   "kind": "dive",
+   "dive": {
+    "wide": "hudson",
+    "onto": "saratoga",
+    "film": "stark_s"
+   },
+   "hu4": [
+    "0202"
+   ],
+   "relief_as": "km14",
+   "crest": false,
+   "lat": 43.1095,
+   "lon": -73.583,
+   "zoom": 14
+  },
+  "charlestown": {
+   "kind": "battle",
+   "lat": 42.3785,
+   "lon": -71.063,
+   "zoom": 16,
+   "survey_dem": false,
+   "hu4": [
+    "0109"
+   ],
+   "relief_as": "kmridge",
+   "crest": false,
+   "_survey_dem": "off: the USGS survey service returns no data over the harbour and the locked fetcher stops on it; the open zoom 15 elevation tiles are used"
+  },
+  "walloomsac": {
+   "kind": "battle",
+   "lat": 42.9325,
+   "lon": -73.306,
+   "zoom": 16,
+   "survey_dem": true,
+   "hu4": [
+    "0202"
+   ],
+   "relief_as": "kmridge",
+   "crest": false
+  },
+  "saratoga": {
+   "kind": "battle",
+   "lat": 43.1095,
+   "lon": -73.583,
+   "zoom": 15,
+   "survey_dem": true,
+   "hu4": [
+    "0202"
+   ],
+   "relief_as": "kmridge",
+   "crest": false
+  }
  },
- "sheets": ["home"],
- "slots": {}
+ "sheets": [
+  "home",
+  "hudson"
+ ],
+ "slots": {
+  "lowcountry": "closeb",
+  "santee": "closew",
+  "blackriver": "charlestown",
+  "blackmingo": "walloomsac",
+  "congaree": "saratoga",
+  "edisto": "closes"
+ }
 }

@@ -210,6 +210,8 @@ def voice(film):
             k = ph["key"]; st = state.setdefault(k, {"tries": 0, "ok": False, "best": 99})
             if st["best"] == 99 and os.path.exists(f"{parts}/{k}.wav"):   # a part from a killed run or put there by hand: check it first
                 items.append(k); continue
+            if os.path.exists(f"{parts}/{k}.try.wav"):                    # a take a killed run or `takes` left: check it, do not voice it again
+                st["tries"] += 1; items.append(k + ".try"); continue
             if model is None:
                 model = ChatterboxTTS.from_pretrained(device="cpu")
             torch.manual_seed(int(k[:6], 16) % 100000 + 24 * st["tries"])
@@ -234,6 +236,25 @@ def voice(film):
         bad = [ph for ph in todo if not state[ph["key"]]["ok"]]
         print(f"round {attempt + 1}: {len(todo) - len(bad)} of {len(todo)} match the script", flush=True)
     join(film)
+
+
+# ---------------------------------------------------------------- takes (one share of the first takes, so that two processes can work side by side)
+def takes(film, i, n):
+    import torch, torchaudio
+    from chatterbox.tts import ChatterboxTTS
+    parts = f"{film}/audio/voice_doc.parts"; os.makedirs(parts, exist_ok=True)
+    state = json.load(open(f"{parts}/state.json")) if os.path.exists(f"{parts}/state.json") else {}
+    torch.set_num_threads(max(1, (os.cpu_count() or 4) // n))
+    model = ChatterboxTTS.from_pretrained(device="cpu")
+    for ph in phrases(read_sheet(film))[i::n]:
+        k = ph["key"]; f = f"{parts}/{k}.try.wav"
+        if k in state or os.path.exists(f) or os.path.exists(f"{parts}/{k}.wav"):
+            continue
+        torch.manual_seed(int(k[:6], 16) % 100000)
+        w = model.generate(ph["text"], audio_prompt_path=REF, exaggeration=ph["ex"], cfg_weight=ph["cfg"])
+        torchaudio.save(f"{parts}/{k}.part{i}.wav", w, model.sr); os.replace(f"{parts}/{k}.part{i}.wav", f)
+        print(f"  {w.shape[1] / model.sr:5.2f} s  {ph['text'][:60]}", flush=True)
+    print("TAKES DONE", flush=True)
 
 
 # ---------------------------------------------------------------- join
@@ -294,6 +315,8 @@ if __name__ == "__main__":
         check(film, sys.argv[3:])
     elif mode == "voice":
         voice(film)
+    elif mode == "takes":                       # narrate_doc.py takes FILM 0 2 & narrate_doc.py takes FILM 1 2, then `voice`
+        takes(film, int(sys.argv[3]), int(sys.argv[4]))
     elif mode == "join":
         join(film)
     else:

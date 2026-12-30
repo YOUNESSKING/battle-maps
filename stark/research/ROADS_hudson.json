@@ -1,0 +1,188 @@
+{
+ "albany_saratoga": {
+  "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) and Jefferys, A map of the most inhabited part of New England, 1774 (Boston Public Library, commonwealth:3f462v77c) (west bank); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    42.65258,
+    -73.75623
+   ],
+   [
+    42.7926,
+    -73.687
+   ],
+   [
+    42.9029,
+    -73.6935
+   ],
+   [
+    42.93841,
+    -73.65317
+   ],
+   [
+    42.9712,
+    -73.6365
+   ],
+   [
+    43.04,
+    -73.6
+   ],
+   [
+    43.10008,
+    -73.58178
+   ]
+  ]
+ },
+ "saratoga_fort_edward": {
+  "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (the march of 1777: over the Hudson above Saratoga, up the east bank); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    43.10008,
+    -73.58178
+   ],
+   [
+    43.1235,
+    -73.59
+   ],
+   [
+    43.1609,
+    -73.5735
+   ],
+   [
+    43.215,
+    -73.578
+   ],
+   [
+    43.26702,
+    -73.58456
+   ]
+  ]
+ },
+ "fort_edward_skenesborough": {
+  "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (the march of 1777: Skenesborough, Fort Ann, Kingsbury, Fort Edward); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    43.26702,
+    -73.58456
+   ],
+   [
+    43.30063,
+    -73.58595
+   ],
+   [
+    43.34368,
+    -73.5315
+   ],
+   [
+    43.41424,
+    -73.48761
+   ],
+   [
+    43.55562,
+    -73.40372
+   ]
+  ]
+ },
+ "saratoga_cambridge": {
+  "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (Batten Kill to Cambridge); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    43.10008,
+    -73.58178
+   ],
+   [
+    43.079,
+    -73.5
+   ],
+   [
+    43.02813,
+    -73.38122
+   ]
+  ]
+ },
+ "cambridge_bennington": {
+  "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (Cambridge, Sancoick, Walloomsac, Bennington: Baum's road); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    43.02813,
+    -73.38122
+   ],
+   [
+    42.92813,
+    -73.34289
+   ],
+   [
+    42.92424,
+    -73.32372
+   ],
+   [
+    42.934,
+    -73.3003
+   ],
+   [
+    42.92,
+    -73.256
+   ],
+   [
+    42.88341,
+    -73.21344
+   ]
+  ]
+ },
+ "bennington_manchester": {
+  "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (Shaftsbury, Arlington, Manchester); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    42.88341,
+    -73.21344
+   ],
+   [
+    43.00869,
+    -73.19122
+   ],
+   [
+    43.0748,
+    -73.154
+   ],
+   [
+    43.16369,
+    -73.07233
+   ]
+  ]
+ },
+ "manchester_no4": {
+  "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (over the mountains to Rockingham and Springfield, opposite Number 4); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    43.16369,
+    -73.07233
+   ],
+   [
+    43.2298,
+    -72.89788
+   ],
+   [
+    43.22646,
+    -72.80649
+   ],
+   [
+    43.26285,
+    -72.59509
+   ],
+   [
+    43.265,
+    -72.47
+   ],
+   [
+    43.23869,
+    -72.42453
+   ]
+  ]
+ }
+}

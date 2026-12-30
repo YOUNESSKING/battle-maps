@@ -1,5 +1,11 @@
 {
  "_": "Read by tools/pipeline_check.py. Findings a person has LOOKED at and accepted, each with its reason; everything else fails the check.",
  "land_accept": {},
- "qa_accept": []
+ "qa_accept": [],
+ "sample": {
+  "file": "build/stark_sample.mp4",
+  "owner_said": "It meant to prove everything. Prove everything. The usual pipeline with the critics.",
+  "date": "2026-12-30",
+  "reading": "'prove' read as 'approve': approved in advance, before the sample was made; the critics judge the sample"
+ }
 }

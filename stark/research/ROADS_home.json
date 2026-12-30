@@ -1,0 +1,392 @@
+{
+ "albany_saratoga": {
+  "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) and Jefferys, A map of the most inhabited part of New England, 1774 (Boston Public Library, commonwealth:3f462v77c) (west bank); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    42.65258,
+    -73.75623
+   ],
+   [
+    42.7926,
+    -73.687
+   ],
+   [
+    42.9029,
+    -73.6935
+   ],
+   [
+    42.93841,
+    -73.65317
+   ],
+   [
+    42.9712,
+    -73.6365
+   ],
+   [
+    43.04,
+    -73.6
+   ],
+   [
+    43.10008,
+    -73.58178
+   ]
+  ]
+ },
+ "saratoga_fort_edward": {
+  "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (the march of 1777: over the Hudson above Saratoga, up the east bank); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    43.10008,
+    -73.58178
+   ],
+   [
+    43.1235,
+    -73.59
+   ],
+   [
+    43.1609,
+    -73.5735
+   ],
+   [
+    43.215,
+    -73.578
+   ],
+   [
+    43.26702,
+    -73.58456
+   ]
+  ]
+ },
+ "fort_edward_skenesborough": {
+  "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (the march of 1777: Skenesborough, Fort Ann, Kingsbury, Fort Edward); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    43.26702,
+    -73.58456
+   ],
+   [
+    43.30063,
+    -73.58595
+   ],
+   [
+    43.34368,
+    -73.5315
+   ],
+   [
+    43.41424,
+    -73.48761
+   ],
+   [
+    43.55562,
+    -73.40372
+   ]
+  ]
+ },
+ "saratoga_cambridge": {
+  "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (Batten Kill to Cambridge); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    43.10008,
+    -73.58178
+   ],
+   [
+    43.079,
+    -73.5
+   ],
+   [
+    43.02813,
+    -73.38122
+   ]
+  ]
+ },
+ "cambridge_bennington": {
+  "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (Cambridge, Sancoick, Walloomsac, Bennington: Baum's road); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    43.02813,
+    -73.38122
+   ],
+   [
+    42.92813,
+    -73.34289
+   ],
+   [
+    42.92424,
+    -73.32372
+   ],
+   [
+    42.934,
+    -73.3003
+   ],
+   [
+    42.92,
+    -73.256
+   ],
+   [
+    42.88341,
+    -73.21344
+   ]
+  ]
+ },
+ "bennington_manchester": {
+  "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (Shaftsbury, Arlington, Manchester); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    42.88341,
+    -73.21344
+   ],
+   [
+    43.00869,
+    -73.19122
+   ],
+   [
+    43.0748,
+    -73.154
+   ],
+   [
+    43.16369,
+    -73.07233
+   ]
+  ]
+ },
+ "manchester_no4": {
+  "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (over the mountains to Rockingham and Springfield, opposite Number 4); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    43.16369,
+    -73.07233
+   ],
+   [
+    43.2298,
+    -72.89788
+   ],
+   [
+    43.22646,
+    -72.80649
+   ],
+   [
+    43.26285,
+    -72.59509
+   ],
+   [
+    43.265,
+    -72.47
+   ],
+   [
+    43.23869,
+    -72.42453
+   ]
+  ]
+ },
+ "no4_concord": {
+  "source": "Holland, A topographical map of the Province of New Hampshire, surveyed before 1775, Faden 1784 (Boston Public Library, commonwealth:z603vs65p); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    43.23869,
+    -72.42453
+   ],
+   [
+    43.21785,
+    -72.29203
+   ],
+   [
+    43.23841,
+    -72.21064
+   ],
+   [
+    43.30119,
+    -72.14786
+   ],
+   [
+    43.32146,
+    -72.03592
+   ],
+   [
+    43.33424,
+    -71.95147
+   ],
+   [
+    43.28063,
+    -71.81675
+   ],
+   [
+    43.19147,
+    -71.67535
+   ],
+   [
+    43.20814,
+    -71.53757
+   ]
+  ]
+ },
+ "concord_derryfield": {
+  "source": "Holland, A topographical map of the Province of New Hampshire, surveyed before 1775, Faden 1784 (Boston Public Library, commonwealth:z603vs65p) (east bank: Pembroke, Hooksett); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    43.20814,
+    -71.53757
+   ],
+   [
+    43.14675,
+    -71.45757
+   ],
+   [
+    43.09675,
+    -71.4595
+   ],
+   [
+    43.03,
+    -71.46
+   ],
+   [
+    43.0118,
+    -71.469
+   ]
+  ]
+ },
+ "derryfield_haverhill": {
+  "source": "Holland, A topographical map of the Province of New Hampshire, surveyed before 1775, Faden 1784 (Boston Public Library, commonwealth:z603vs65p) (Londonderry, Hampstead, Haverhill); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    43.0118,
+    -71.469
+   ],
+   [
+    42.988,
+    -71.44
+   ],
+   [
+    42.89175,
+    -71.31201
+   ],
+   [
+    42.87453,
+    -71.18117
+   ],
+   [
+    42.83842,
+    -71.147
+   ],
+   [
+    42.7762,
+    -71.07728
+   ]
+  ]
+ },
+ "haverhill_medford": {
+  "source": "The seat of war in New England, by an American volunteer, Sayer and Bennett 1775 (Boston Public Library, commonwealth:z603vr778) (Andover, Wilmington, Woburn, Medford; the road is printed \"March of the New Hampshire Troops\"); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    42.7762,
+    -71.07728
+   ],
+   [
+    42.6987,
+    -71.13506
+   ],
+   [
+    42.65843,
+    -71.137
+   ],
+   [
+    42.54648,
+    -71.17367
+   ],
+   [
+    42.47926,
+    -71.15228
+   ],
+   [
+    42.41843,
+    -71.10616
+   ]
+  ]
+ },
+ "medford_boston": {
+  "source": "Lieut. Page R.E., Boston its environs and harbour, 1775 (Boston Public Library, commonwealth:z603vj614) (Medford, Winter Hill, Charlestown Neck, the ferry); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 300,
+  "ll": [
+   [
+    42.41843,
+    -71.10616
+   ],
+   [
+    42.39537,
+    -71.0995
+   ],
+   [
+    42.3838,
+    -71.0745
+   ],
+   [
+    42.372,
+    -71.0615
+   ],
+   [
+    42.35843,
+    -71.05977
+   ]
+  ]
+ },
+ "portsmouth_boston": {
+  "source": "Jefferys, A map of the most inhabited part of New England, 1774 (Boston Public Library, commonwealth:3f462v77c) (the eastern post road: Hampton, Newbury, Ipswich, Beverly, Salem, Lynn, Medford); the vertices are the villages printed along the road, at their true positions",
+  "acc_m": 2500,
+  "ll": [
+   [
+    43.07176,
+    -70.76255
+   ],
+   [
+    42.93759,
+    -70.83894
+   ],
+   [
+    42.89481,
+    -70.87116
+   ],
+   [
+    42.81259,
+    -70.87728
+   ],
+   [
+    42.71676,
+    -70.87866
+   ],
+   [
+    42.67926,
+    -70.84116
+   ],
+   [
+    42.55843,
+    -70.88005
+   ],
+   [
+    42.51954,
+    -70.89672
+   ],
+   [
+    42.46676,
+    -70.94949
+   ],
+   [
+    42.4251,
+    -71.06616
+   ],
+   [
+    42.41843,
+    -71.10616
+   ]
+  ]
+ }
+}

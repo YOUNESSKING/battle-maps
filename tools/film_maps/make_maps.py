@@ -37,7 +37,7 @@ def dive(m, d):
         if not os.path.exists(src): sys.exit(f"DIVE PAIR BROKEN: {src} is missing: python3 tools/film_maps/make_maps.py {a.film} {src.split('/')[1].split('_m')[0]}")
         if Image.open(src).convert("L").resize((64, 36)).getextrema()[1] < 8: sys.exit(f"DIVE PAIR BROKEN: {src} is black (no river or creek inside the map: see the README)")
     for src, dst in cp: shutil.copy(src, f"{MA}/{dst}")              # the names carry the film: no other film's art is touched
-    f = f"dive/films/{film}_clean.json"; tgt = [box[0] + box[2] / 2, box[1] + box[3] / 2]
+    f = f"dive/films/{d.get('film', film + '_clean')}.json"; tgt = [box[0] + box[2] / 2, box[1] + box[3] / 2]
     if os.path.exists(f):
         q = json.load(open(f)); q["maps"].update(wide=f"{film}_{w}", wideSize=A["size"], close=f"{film}_{m}", closeBox=box); q["target"] = tgt; json.dump(q, open(f, "w"), indent=1)
     print(f"DIVE PAIR OK: {m} is exactly 8x inside {w}: closeBox {box}, target {tgt} ({w} map px)" + (f", written into {f}" if os.path.exists(f) else f"; no {f} to write them into") + f"; pictures: marion/assets/{film}_{w}_m.jpg, _m_close.jpg, {film}_{m}_m.jpg, _m2.jpg", flush=True)
