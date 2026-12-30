@@ -1,7 +1,7 @@
 {
  "_": "Written by: python3 tools/check_map_lock.py stark --record (never by hand). The bake record of every map: STYLE_LOCK 2k.",
  "film": "stark",
- "recorded": "2026-12-30T11:19Z",
+ "recorded": "2026-12-30T11:40Z",
  "python_packages": {
   "numpy": "2.5.5",
   "scipy": "1.18.1",
@@ -121,6 +121,10 @@
   "desk/towns_2j/stillwater.png": {
    "sha256": "7dc3dcc0fc2cc3e9bd55f297e6aa9cb3dbf6acc4c88694eb393bff1d83080ecf",
    "bytes": 106031
+  },
+  "research/ROADS_closeb.json": {
+   "sha256": "2bfe15bbb2cdb21313d548b083b33cabc25f28ecdbfff42c124967fdf1119456",
+   "bytes": 1948
   },
   "research/ROADS_home.json": {
    "sha256": "26c6b047906aca8998fde102799b31256bcd03a6b15428719d3da75d450d3fdf",
@@ -309,24 +313,24 @@
      "bytes": 251
     },
     "assets/bayside_m.jpg": {
-     "sha256": "b29c1db2f244a2e86438e5f22e831ca3e24d6e94ea31e1701c45397748681125",
-     "bytes": 2935555
+     "sha256": "312f6a3aca845ae7d757691a13efced9645ac61f344c84945700d3427b76c994",
+     "bytes": 2934725
     },
     "assets/bayside_m_close.jpg": {
-     "sha256": "a66417a319f52ff00d488b8e61b4cff45f254abf3d99c09ad731e894854168d4",
-     "bytes": 3777608
+     "sha256": "87c9b2c30a7a7921938faca3b212a7243a105bed3a41cfba5071641fdca10be1",
+     "bytes": 3777073
     },
     "assets/bayside_m.json": {
      "sha256": "a170f2a95d6c03a5f9dbf235a1d61fc33635e410dedf63c51c1521b4789b4263",
      "bytes": 294
     },
     "assets/bayside_m_water.png": {
-     "sha256": "4694214e2fa8b761b14e8be87b8d3057539904fed7172211c9a7114db3e53a6f",
-     "bytes": 114446
+     "sha256": "f396fc664381ea403c4693cc2a8120e9255cd22c792da9c721db41c49a1182f2",
+     "bytes": 114476
     },
     "assets/bayside_m_land.png": {
-     "sha256": "3a737af2bbd010d1f43c7455624fc3b02ca382d9ccada71f5cfb33c1d3194d84",
-     "bytes": 115877
+     "sha256": "36b9617622a8806a80cf8ddd9c6611de2a1d2994c5833010219fec19dc2d38e2",
+     "bytes": 115897
     },
     "assets/bayside_m_swamp.png": {
      "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
@@ -337,12 +341,12 @@
      "bytes": 117
     },
     "kit/data/masks_bayside/rivers_w.png": {
-     "sha256": "e1cfc38bbb3a22c99924ae173ac6d893df8150aeb0c6079d10f94910044c3766",
-     "bytes": 103807
+     "sha256": "5f76c673b43e502be943d5c5c7a82049be233ae20389b35ddde6ca5bcb5a86e4",
+     "bytes": 103822
     },
     "kit/data/masks_bayside/woods_w.png": {
-     "sha256": "b051401337f206345149bc094abb03d79e26102962f4b505acfdd37b40875a0a",
-     "bytes": 163014
+     "sha256": "43fabfe8304dc6a0d6eb7dc0fc8c041a7f3af2cc04c0d8688943e09fe1ed4415",
+     "bytes": 163107
     },
     "kit/data/masks_bayside/towns.png": {
      "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
@@ -357,24 +361,24 @@
      "bytes": 18192
     },
     "assets/bayside_w.jpg": {
-     "sha256": "0f9bfa08278349cffb102e6dcba39ad209aefcd6dee8f8fa4d316782d9603426",
-     "bytes": 2989922
+     "sha256": "48f5b0e55148934d273cac74ae650fbc97717e71894314af2116691f7efe293d",
+     "bytes": 2990488
     },
     "assets/bayside_w_close.jpg": {
-     "sha256": "62cf0d5d653bca6386f02bac5f5ac8f37d6c026f86434f6f866a92c24cb28034",
-     "bytes": 3871934
+     "sha256": "edc2099df8d5174ee4401386648c908503e00edc4e2fe2e078beceb50cef2f9b",
+     "bytes": 3871796
     },
     "assets/src/bayside_hd_elev.npy": {
      "sha256": "b8458c519f64aebd48f6d1c2f9638f1b587520fb8686c8f76e73aedaeb14e462",
      "bytes": 74649728
     },
     "build/relief_src/bayside_m.jpg": {
-     "sha256": "1e3f6e2ea3611e0ceefbd8144544f0ca82052df352904e9c6dc3d4b59b25c7d8",
-     "bytes": 2946951
+     "sha256": "14a3dd2d0364225beb559142649e6796bce995f6ccbd438027a1b23989dea6ea",
+     "bytes": 2946063
     },
     "build/relief_src/bayside_m_close.jpg": {
-     "sha256": "8b99c294e5ce190b992b65cfb49308da9f0b26a6d517fdaddf5a66bc3e05d982",
-     "bytes": 3793235
+     "sha256": "c917090a8c2039ef98200dd40224f7d64f7432b152863fd6d1a2756846dc0e68",
+     "bytes": 3792717
     }
    }
   },
@@ -391,24 +395,24 @@
      "bytes": 254
     },
     "assets/closeb_m.jpg": {
-     "sha256": "52248e02f5a0b1c87d3951eb942914506290b1228db7067ce11bc473bf2c3963",
-     "bytes": 2689615
+     "sha256": "882f40bab32744554044cbbc6c5bb6806716c766bbea2e5a580449af3c4d878c",
+     "bytes": 2688633
     },
     "assets/closeb_m_close.jpg": {
-     "sha256": "14c413a168e80d6fb211fd9982d599dad8a3325985eb9a2e6dd399f8ddaabb3f",
-     "bytes": 3965124
+     "sha256": "c9cf36a1f5f026a60b00bf7429c5d1dc42f2c4916fbb45635b9c836fab077d1a",
+     "bytes": 3961975
     },
     "assets/closeb_m.json": {
      "sha256": "4dbbbb3c1301c8e386aae6359196f13e99dfcd9dcab7af1f3a5ce0c6c23b9853",
      "bytes": 297
     },
     "assets/closeb_m_water.png": {
-     "sha256": "6da996a4d1e5a2cccbc6bfad24a72cdf74308177731c4a02a7949a18e399b9b8",
-     "bytes": 72030
+     "sha256": "7ee60981c6b79ef48baed48f9afff9122cacf45d6865a855f2bb94692b065040",
+     "bytes": 72118
     },
     "assets/closeb_m_land.png": {
-     "sha256": "0acc630b19c547a261f854618529b5941c764d5928bde945ec557740d9e20227",
-     "bytes": 72710
+     "sha256": "701c92d7dbb838290f6da396839f901ffb1a3f6825e1e566dbf6254e435ecccc",
+     "bytes": 72799
     },
     "assets/closeb_m_swamp.png": {
      "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
@@ -419,12 +423,12 @@
      "bytes": 9312
     },
     "kit/data/masks_closeb/rivers_w.png": {
-     "sha256": "72fc8a9f128a97e8b4bd68048c91b6c0882dd0bb7fb3a6cf517abc93daa4801f",
-     "bytes": 66596
+     "sha256": "8ea77ac283aeb45b6105004b4d0a16275fad75bf6d6be00d28f434135ccbd828",
+     "bytes": 66721
     },
     "kit/data/masks_closeb/woods_w.png": {
-     "sha256": "a9c000f9b151d9fb352fd9746848d98f14fd6b5935de06ee89d7ab1ee50132ef",
-     "bytes": 75526
+     "sha256": "8615945b7089f479799ce2dc73fff4f4600982f3d7998c7b48cf544e7bde751e",
+     "bytes": 77304
     },
     "kit/data/masks_closeb/towns.png": {
      "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
@@ -439,24 +443,24 @@
      "bytes": 22521
     },
     "assets/closeb_w.jpg": {
-     "sha256": "9dceaa106cf24cb2ddffbeec990f474e06dec6e3dd9b1159b805c51d5c7453e5",
-     "bytes": 2706843
+     "sha256": "d075a2591ab759d4b8b69e93fcc64ed68ea58a79b985dff06fa9be1e08fc35bc",
+     "bytes": 2704881
     },
     "assets/closeb_w_close.jpg": {
-     "sha256": "896f40721c1561a3c1197bab092462ab3f81a1f6b6f7f4458d72539d8a8575e2",
-     "bytes": 4072823
+     "sha256": "4a7440e64b3d2ae942939f6da34da3cf5ac3bd21655dd585fb13b14a411052f4",
+     "bytes": 4068950
     },
     "assets/src/closeb_hd_elev.npy": {
      "sha256": "c218ab287caccc42365417c389e35a637192279bfe245be0f67406991835f500",
      "bytes": 74649728
     },
     "build/relief_src/closeb_m.jpg": {
-     "sha256": "2a7ec405d311116607bff967c75d129a7570e821880098fc48ad92bf17d7bffe",
-     "bytes": 2683714
+     "sha256": "7b3dc3a7dbc993999df4eaee8b15cec0226109e42cabcaa7c1b7784521112515",
+     "bytes": 2682841
     },
     "build/relief_src/closeb_m_close.jpg": {
-     "sha256": "e6cede0e6da6b3c88ca021207ce8e45290f3039328741733c2d8297217de23ed",
-     "bytes": 3974617
+     "sha256": "12baf2e9269c2791d847373bd6fbdca335e493a502a87c543ad4d90f4eabe7c2",
+     "bytes": 3971404
     }
    }
   },
@@ -1019,14 +1023,18 @@
     "desk/sheets/hudson/sheet.jpg": {
      "sha256": "f30792755dd31fcc15b402d9680a8655cc7b18493598dcd565232ff8fbcc54f4",
      "bytes": 4335880
+    },
+    "desk/sheets/hudson/sheet_nokey.jpg": {
+     "sha256": "f30792755dd31fcc15b402d9680a8655cc7b18493598dcd565232ff8fbcc54f4",
+     "bytes": 4335880
     }
    }
   }
  },
  "proof": {
   "build/maps_proof.jpg": {
-   "sha256": "3ebe769059db1343cda79bf6a133061bce5729476295ef3570866c2aede9e24e",
-   "bytes": 5016247
+   "sha256": "dc109959c7238fed750a4583fb15a13e171d244d34673820e350498d85fc1a1e",
+   "bytes": 5015987
   }
  }
 }

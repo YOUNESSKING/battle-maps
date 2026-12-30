@@ -11,6 +11,7 @@ P=(); for r in "${RS[@]}"; do set -- $r; nice -n 5 python3 tools/assemble_km.py 
 for p in "${P[@]}"; do wait $p || { echo "a part failed: see logs/master_part_*.log"; exit 1; }; done; rm -f build/${N}_part_*.mp4; date -u +%H:%M:%S
 nice -n 5 python3 tools/assemble_km.py --final --height 1080 --out $V | tail -3
 [ "$(ffprobe -v error -select_streams v -show_entries stream=color_space -of csv=p=0 $V | tr -d ,)" = bt709 ]
+python3 tools/air_curves_km.py $V | tail -3      # the dive wind follows the camera of THIS picture: measured before the mix
 for L in -3.0 -3.4 -3.8 -4.2; do
   TP_LIMIT=$L python3 tools/mix_a_km.py --out build/${N}_mix.wav > logs/master_mix.log 2>&1; grep "MIX A" logs/master_mix.log
   ffmpeg -v error -y -i $V -i build/${N}_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -movflags +faststart $O.part.mp4
@@ -18,6 +19,7 @@ for L in -3.0 -3.4 -3.8 -4.2; do
 done
 [ "${R##* }" = 1 ] || { echo "true peak not reached"; exit 1; }
 mv $O.part.mp4 $O; rm -f build/${N}_mix.wav $V; (cd build && md5sum $(basename $O) | tee $(basename $O).md5); date -u +%H:%M:%S
-nice ffmpeg -v error -y -i $O -vf scale=1280:720:flags=lanczos -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a copy -movflags +faststart build/Stark_preview_720p.mp4
+[ -n "$NO_PREVIEW" ] || nice ffmpeg -v error -y -i $O -vf scale=1280:720:flags=lanczos -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a copy -movflags +faststart build/Stark_preview_720p.mp4
+[ -n "$NO_GATES" ] && { echo MASTER DONE; exit 0; }      # tools/pipeline_check.py runs the same gates
 echo "--- gates"; python3 tools/gates_km.py $O || echo "GATES: CHECK"; rm -f build/battle_only.mp4
 python3 ../tools/check_v9_lock.py $O --manifest v9_lock_manifest.json > build/v9_gate_film_master.txt 2>&1 || true; cat build/v9_gate_film_master.txt; date -u +%H:%M:%S; echo MASTER DONE

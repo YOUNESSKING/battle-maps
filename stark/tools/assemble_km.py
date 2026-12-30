@@ -162,6 +162,8 @@ def patch(fm, f):
             o = cv2.inpaint(c, k, 5, cv2.INPAINT_TELEA); w = cv2.GaussianBlur(cv2.dilate(k, np.ones((5, 5), np.uint8)), (0, 0), 2)[..., None] / 255.; rgb[Y0:y1 + m, X0:x1 + m] = np.rint(c * (1 - w) + o * w); g = rgb2yuv(rgb.astype(np.float32)); y, uv = fm[0].copy(), fm[1].copy(); a, b, d, e = Y0, min(H, y1 + m), X0, min(W, x1 + m); y[a:b, d:e] = g[0][a:b, d:e]; uv[a // 2:b // 2, d // 2:e // 2] = g[1][a // 2:b // 2, d // 2:e // 2]; fm = (y, uv)
     return fm
 def raw(p, f, fresh=False, passes=True):
+    if p["kind"] == "tail" and p.get("live"):                              # edit.json "tail_live": the last scene was rendered past the narration (--post), so the tail plays on instead of freezing
+        return raw(R[p["i"] - 1], f, fresh, passes)
     if p["kind"] == "tail":
         b = last_of(R[p["i"] - 1]); u = (f - p["f0"] + 1) / (p["f1"] - p["f0"]); z = 1 + p["zoom"] * u; g = lambda im, w, h: cv2.warpAffine(im, np.float32([[z, 0, (1 - z) * (w - 1) / 2], [0, z, (1 - z) * (h - 1) / 2]]), (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         return g(b[0], W, H), g(b[1], W // 2, H // 2)
@@ -193,8 +195,13 @@ def swing(fm, f):
 def endfade(f):                                                       # edit.json "end_fade": seconds; picture (here) and music (mix_a_km.py) go out together, the last frame is black
     n = ED.fr(L["E"].get("end_fade", 0)); u = (L["n"] - 1 - f) / n if n else 1
     return 1 if u >= 1 else u * u * (3 - 2 * u)
+def cloud_over(b, c):
+    """edit.json "matte": "cloud": only the clouds of the dive clip, laid over the desk map that keeps falling under them (the clip's own ground is another map: it never shows)"""
+    y = c[0].astype(np.float32); uv = np.abs(c[1].astype(np.float32) - 128).max(-1); n = cv2.resize(np.clip((20 - uv) / 10, 0, 1), (W, H), interpolation=cv2.INTER_LINEAR)
+    a = np.clip((y - 98) / 62, 0, 1) * n; a = cv2.GaussianBlur(a * a * (3 - 2 * a), (0, 0), 1.2 * H / 1080); k = cv2.resize(a, (W // 2, H // 2), interpolation=cv2.INTER_AREA)[..., None]
+    return np.rint(b[0] * (1 - a) + c[0] * a).astype(np.uint8), np.rint(b[1] * (1 - k) + c[1] * k).astype(np.uint8)
 def frame(p, f):
-    fm = swing(raw(p, f), f)
+    fm = furnish(cloud_over(raw(R[p["i"] - 1], f), raw(p, f)), p, f) if p.get("matte") == "cloud" else swing(raw(p, f), f)
     if swinging(f): fm = furnish(fm, p, f)
     i = f - p["f0"]
     if i < p["dissolve"]:
@@ -210,10 +217,10 @@ def chunks():
         while f < p["f1"]: g = min(p["f1"], f + CHUNK); yield p, max(f, N0), min(g, N1); f = g
 def key(p, f0, f1):
     pr = R[p["i"] - 1] if p["i"] else None; q = lambda x: x and {k: v for k, v in x.items() if k not in ("i", "src", "miss", "at0", "nat_end", "whoosh", "paras", "from", "to", "_")}
-    ev = [furn_state(p, f) for f in range(f0, f1)]; dep = f0 - p["f0"] < p["dissolve"] or p["kind"] == "tail"; ca = [[c["d"], c["f0"]] for c in L["E"].get("cards", []) if c["f0"] < f1 and c["f0"] + c["n"] > f0]
+    ev = [furn_state(p, f) for f in range(f0, f1)]; dep = f0 - p["f0"] < p["dissolve"] or p["kind"] == "tail" or bool(p.get("matte")); ca = [[c["d"], c["f0"]] for c in L["E"].get("cards", []) if c["f0"] < f1 and c["f0"] + c["n"] > f0]
     if dep: ev += [furn_state(pr, pr["f1"] - 1)] + [furn_state(pr, f) for f in range(p["f0"], p["f0"] + p["dissolve"])]
     ov = [[v['id'], v['f0'], v['sig']] for v in OVL if v['f0'] < f1 and v['f1'] > f0]
-    return hashlib.md5(json.dumps([VERSION, H, ENC, f0, f1, q(p), q(pr) if dep else 0, ev, ca, sorted(DIR.values()) if any(ev) else 0] + ([ov] if ov else []) + [[CP.VER, v["dir"], v["cutf"], v.get("slow", 1)] for v in PASS if v["w"][0] < f1 and v["w"][1] > f0] + [["patch", q["frames"], q["rect"]] for q in L["E"].get("patches", []) if q["frames"][0] < f1 and q["frames"][1] >= f0] + ([["end_fade", L["E"]["end_fade"]]] if L["E"].get("end_fade") and f1 > L["n"] - ED.fr(L["E"]["end_fade"]) else []) + [["swing3", c, n_, c in STAND] for c, n_ in SW.items() if c - n_ // 2 < f1 and c + n_ // 2 > f0], sort_keys=True, default=str).encode()).hexdigest()[:16]
+    return hashlib.md5(json.dumps([VERSION, H, ENC, f0, f1, q(p), q(pr) if dep else 0, ev, ca, sorted(DIR.values()) if any(ev) else 0] + ([ov] if ov else []) + [[CP.VER, v["dir"], v["cutf"], v.get("slow", 1), v.get("gather", 0)] for v in PASS if v["w"][0] < f1 and v["w"][1] > f0] + [["patch", q["frames"], q["rect"]] for q in L["E"].get("patches", []) if q["frames"][0] < f1 and q["frames"][1] >= f0] + ([["end_fade", L["E"]["end_fade"]]] if L["E"].get("end_fade") and f1 > L["n"] - ED.fr(L["E"]["end_fade"]) else []) + [["swing3", c, n_, c in STAND] for c, n_ in SW.items() if c - n_ // 2 < f1 and c + n_ // 2 > f0], sort_keys=True, default=str).encode()).hexdigest()[:16]
 def count(f): return int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f], capture_output=True, text=True).stdout.strip().split(",")[0] or 0)
 def main():
     for v in ED.overlays(L["E"]):

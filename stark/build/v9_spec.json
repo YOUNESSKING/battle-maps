@@ -6,22 +6,22 @@
   "_": "the title words, the globe's place, the desk shot's raised name, date card, print sheet and pin place: opening_kit.py work / render read them; no tool holds a film's word",
   "work": "/home/user/kits/first-light/work_stark",
   "orbit": {
-   "year": "TODO",
-   "place": "TODO",
-   "third": "TODO",
+   "year": "1777",
+   "place": "NEW YORK",
+   "third": "AMERICAN REVOLUTION",
    "lon_lat": [
-    "TODO",
-    "TODO"
+    -73.2,
+    42.88
    ],
    "res": "1920x1080",
    "samples": 8
   },
   "atlas": {
-   "year": "TODO",
-   "place": "TODO",
-   "date_card": "TODO",
-   "sheet": "TODO",
-   "pin_place": "TODO",
+   "year": "1777",
+   "place": "BENNINGTON",
+   "date_card": "16 AUGUST",
+   "sheet": "home",
+   "pin_place": "bennington",
    "print_names": [],
    "dur": 6.5,
    "land": 5.3,
@@ -41,18 +41,31 @@
  ],
  "word_times": "audio/word_times.json",
  "title": {
-  "shot": "kit Orbit title, render_hero.sh orbit --dur 7.0 --land 1.02 --land-place 2.28 --land-third 5.24 --res 1920x1080",
-  "words": []
+  "shot": "kit Orbit title; the render command comes from this file: opening_kit.py args",
+  "words": [
+   {
+    "text": "1777",
+    "t": 2.09
+   },
+   {
+    "text": "NEW YORK",
+    "t": 3.56
+   },
+   {
+    "text": "AMERICAN REVOLUTION",
+    "t": 4.77
+   }
+  ]
  },
  "clips": {
   "orbit": "build/v9/orbit.mp4",
   "desk_shot": "$KIT/out/shot2_atlas_2j.mp4",
   "desk_uv": "$KIT/v9/v9_atlas_uv.json",
-  "comp": "desk/renders_p/v9_home_0-11.mp4",
-  "comp_after": "desk/renders_p/v9_home_0-11.mp4",
-  "plate": "$KIT/plates/TODO_SHEET/whole.jpg",
-  "plate_corners": "$KIT/plates/TODO_SHEET/whole.corners.json",
-  "sheet": "desk/sheets/TODO_SHEET/sheet.jpg"
+  "comp": "desk/renders_p/v9_home.mp4",
+  "comp_after": "desk/renders_p/v9_home.mp4",
+  "plate": "$KIT/plates/home/whole.jpg",
+  "plate_corners": "$KIT/plates/home/whole.corners.json",
+  "sheet": "desk/sheets/home/sheet.jpg"
  },
  "cloud": {
   "_": "our own cloud dive with deeper billows (tools/v9_cloudsrc_km.py; frame 0 = page frame 206). White inside = page frames 219-237, never used (218 left out too: flat once enlarged). In = 206-217, out = 239-258. Crop: no gap at the edges of the closed cloud, and the hard-edged ground chip right of x 1650 stays outside.",
@@ -71,25 +84,25 @@
   "key_span": 92
  },
  "dive1": {
-  "start_f": 165,
-  "end_f": 216,
-  "orbit_frames": 210,
+  "start_f": 151,
+  "end_f": 202,
+  "orbit_frames": 196,
   "ring": [
    0.507,
    0.795
   ],
   "top_zoom": 12.0,
-  "drop_from_f": 171,
+  "drop_from_f": 157,
   "drop_frames": 20,
-  "cloud_in_f": 182,
-  "swap_f": 190,
+  "cloud_in_f": 168,
+  "swap_f": 176,
   "fall_frames": 24,
-  "own_frames_from_f": 196,
-  "clean_f": 212
+  "own_frames_from_f": 182,
+  "clean_f": 198
  },
  "move": {
-  "start_f": 310,
-  "end_f": 325,
+  "start_f": 656,
+  "end_f": 671,
   "desk_frame": 9,
   "swing": 0.9,
   "ref": [
@@ -115,13 +128,13 @@
    3555
   ],
   "print_offset": [
-   5,
-   116
+   -91,
+   86
   ]
  },
  "dive2": {
-  "start_f": 510,
-  "end_f": 558,
+  "start_f": 856,
+  "end_f": 904,
   "desk_last_frame": 194,
   "pin": [
    0.505,
@@ -129,9 +142,9 @@
   ],
   "push": 3.4,
   "push_frames": 44,
-  "cloud_in_f": 525,
-  "jump_f": 547,
-  "lands_t": 19.3,
+  "cloud_in_f": 871,
+  "jump_f": 893,
+  "lands_t": 30.83,
   "_": "4 frames longer than the cut to s1 (554): the assembly dissolves them into the cloud pass 'dive1b', where the clouds part over the battle scene itself (no bare ridge)"
  },
  "rise": null,
@@ -141,157 +154,220 @@
   "dive2": "build/v9/dive2.mp4",
   "rise": "build/v9/rise_unused.mp4"
  },
- "opening_cues": [],
+ "opening_cues": [
+  {
+   "id": "title-1777",
+   "t": 2.09,
+   "frame": 62,
+   "words": "seventeen seventy-seven",
+   "word_start": 2.09,
+   "word_end": 3.35
+  },
+  {
+   "id": "title-new-york",
+   "t": 3.56,
+   "frame": 106,
+   "words": "New York",
+   "word_start": 3.56,
+   "word_end": 4.13
+  },
+  {
+   "id": "title-american-revolution",
+   "t": 4.77,
+   "frame": 143,
+   "words": "American Revolution",
+   "word_start": 4.77,
+   "word_end": 6.02
+  },
+  {
+   "id": "pin-bennington",
+   "t": 27.35,
+   "frame": 820,
+   "words": "Bennington",
+   "word_start": 27.35,
+   "word_end": 28.19
+  }
+ ],
  "cuts": [],
  "labels": [],
  "cards": [],
  "later_joins": [],
  "sfx": {
-  "dir": "sound/es",
+  "dir": "sound/free",
   "stem": "build/v9/fx_stem.wav",
   "voice_stem": "build/v9/voice_stem.wav",
-  "stem_seconds": 21.5,
+  "stem_seconds": 33.0,
   "cues": [
    {
     "kind": "bed",
     "t": 0.0,
-    "to": 7.2,
-    "skip": 4.0,
+    "to": 6.73,
+    "skip": 2.0,
     "db": -27,
-    "source": "Epidemic Sound",
-    "file": "ES_Ambience, Scifi, Space, Dark, Airy Tone, Drone - Epidemic Sound.wav",
-    "on": "TODO"
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "space bed.wav",
+    "on": "space under the title",
+    "ref_t": 0.0
    },
    {
     "kind": "hit",
-    "t": 1.02,
-    "db": -12,
+    "t": 2.09,
+    "db": -7,
     "tail": 1.6,
     "tail_fade": 1.0,
-    "source": "Epidemic Sound",
-    "file": "ES_Designed, Boom, Cinematic Hit, Low Boom - Epidemic Sound.wav",
-    "on": "TODO"
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "boom low.wav",
+    "on": "1777 lands",
+    "ref_t": 1.02
    },
    {
     "kind": "hit",
-    "t": 2.28,
-    "db": -17,
+    "t": 3.56,
+    "db": -8,
     "tail": 0.9,
     "tail_fade": 0.7,
-    "source": "Epidemic Sound",
-    "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
-    "on": "TODO"
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "boom deep.wav",
+    "on": "NEW YORK lands",
+    "ref_t": 2.28
    },
    {
     "kind": "hit",
-    "t": 5.24,
-    "db": -17,
+    "t": 4.77,
+    "db": -8,
     "tail": 0.9,
     "tail_fade": 0.7,
-    "source": "Epidemic Sound",
-    "file": "ES_Designed, Boom, Cinematic, Deep, Boom, Impact - Epidemic Sound.wav",
-    "on": "TODO"
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "boom deep.wav",
+    "on": "AMERICAN REVOLUTION lands",
+    "ref_t": 5.24
    },
    {
     "kind": "rise",
-    "t": 6.42,
+    "t": 5.95,
     "db": -16,
-    "source": "Epidemic Sound",
-    "file": "ES_Designed, Riser, Transition, Whoosh, Fast, Short 02 - Epidemic Sound.wav",
-    "on": "TODO"
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "air riser.wav",
+    "on": "the drop toward the map begins",
+    "ref_t": 6.42
    },
    {
     "kind": "wind",
-    "t": 6.45,
+    "t": 5.98,
     "db": -13,
-    "source": "Epidemic Sound",
-    "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
-    "on": "TODO"
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "air drop.wav",
+    "on": "air rush of the dive",
+    "ref_t": 6.45
    },
    {
     "kind": "landing",
-    "t": 6.95,
+    "t": 6.48,
     "db": -15,
-    "source": "Epidemic Sound",
-    "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
-    "on": "TODO"
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "land book.wav",
+    "on": "the dive lands on the map",
+    "ref_t": 6.95
+   },
+   {
+    "kind": "landing",
+    "t": 6.48,
+    "db": -8,
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "land deep.wav",
+    "on": "the dive lands on the map",
+    "ref_t": 6.95,
+    "tail": 0.5,
+    "tail_fade": 0.3
    },
    {
     "kind": "whoosh",
-    "t": 10.57,
+    "t": 22.1,
     "db": -19,
     "tail": 0.5,
     "tail_fade": 0.4,
-    "source": "Epidemic Sound",
-    "file": "ES_Swooshes, Whoosh, Wind Pass By 18 - Epidemic Sound.wav",
-    "on": "TODO"
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "air swing.wav",
+    "on": "the camera swings to the desk shot",
+    "ref_t": 10.57
    },
    {
     "kind": "wind",
-    "t": 18.3,
+    "t": 29.83,
     "db": -13,
-    "source": "Epidemic Sound",
-    "file": "ES_Swooshes, Whoosh, Wind, Crisp, Cinematic 03 - Epidemic Sound.wav",
-    "on": "TODO"
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "air dive.wav",
+    "on": "air rush of the dive",
+    "ref_t": 18.3
    },
    {
     "kind": "landing",
-    "t": 19.3,
+    "t": 30.83,
     "db": -13,
-    "source": "Epidemic Sound",
-    "file": "ES_Cloth, Impact, Coat, Childs, Land On Floor 01 - Epidemic Sound.wav",
-    "on": "TODO"
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "land book.wav",
+    "on": "the dive lands on the map",
+    "ref_t": 19.3
    },
    {
     "kind": "landing",
-    "t": 19.3,
+    "t": 30.83,
     "db": -12,
     "tail": 0.35,
     "tail_fade": 0.25,
-    "source": "Epidemic Sound",
-    "file": "ES_Rocks, Impact, Heavy, Drop On Ground, Grit - Epidemic Sound.wav",
-    "on": "TODO"
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "land low.wav",
+    "on": "the dive lands on the map",
+    "ref_t": 19.3
    }
   ]
  },
  "flags": {
-  "year": null,
-  "drawn": []
+  "year": 1777,
+  "drawn": [
+   {
+    "file": "assets/media/us_flag_13star.png",
+    "side": "us"
+   },
+   {
+    "file": "assets/media/gb_flag_1606.png",
+    "side": "gb"
+   }
+  ]
  },
  "desk_shot": {
-  "from": 10.8,
-  "to": 17.0,
+  "from": 22.37,
+  "to": 28.53,
   "uv_dump": "/home/user/kits/first-light/work_stark/v9/v9_atlas_uv.json",
   "print_canvas": [
    4740,
    3555
   ],
   "print_offset": [
-   5,
-   116
+   -91,
+   86
   ],
   "printed_names": []
  },
  "_rise": "the first rise back onto the desk: either fill \"rise\" (the opening block's own rise: from_t, start_f, end_f, comp_first_f, cloud_frames) or name it in \"later_joins\" when it is a cloud pass of tools/cloudpass_km.py",
  "opening_plan": {
-  "_": "opening_kit.py plan fills every time and frame number of the opening from the word times: give only the words as they are spoken",
   "title": [
    {
-    "text": "TODO",
-    "words": "TODO"
+    "text": "1777",
+    "words": "seventeen seventy-seven"
    },
    {
-    "text": "TODO",
-    "words": "TODO"
+    "text": "NEW YORK",
+    "words": "New York"
    },
    {
-    "text": "TODO",
-    "words": "TODO"
+    "text": "AMERICAN REVOLUTION",
+    "words": "American Revolution"
    }
   ],
   "pin": {
-   "id": "pin-TODO",
-   "words": "TODO"
+   "id": "pin-bennington",
+   "words": "Bennington"
   }
  }
 }

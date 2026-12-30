@@ -83,7 +83,7 @@ export function initWorld(canvas, opts = {}) {
   const D = window.GM3D_DATA; if (!D) throw new Error("GM3D: load assets/world_data.js first");
   const MPU = D.geo.mpu;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: O.antialias, preserveDrawingBuffer: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(1); renderer.setSize(O.width, O.height, false);
+  renderer.setPixelRatio(window.__PR || 1); renderer.setSize(O.width, O.height, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.enabled = O.shadows; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = true;
   const camera = new THREE.PerspectiveCamera(30, O.width / O.height, 1, 5000);

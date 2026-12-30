@@ -135,7 +135,8 @@
  },
  "sheets": [
   "home",
-  "hudson"
+  "hudson",
+  "closeb"
  ],
  "slots": {
   "lowcountry": "closeb",

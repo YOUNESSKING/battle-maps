@@ -18,6 +18,6 @@ for a in "$@"; do
   fi
   [ -f "$o.ok" ] && [ "$o" -nt desk/$S/$s/index.html ] && { echo "skip $o"; continue; }
   echo "$(date -u +%H:%M:%S) render $a"; rm -f "$o.ok"; l=logs/desk_$s.log; [ -n "$PLATES" ] && l=logs/desk_p_$s.log
-  flock /tmp/render.lock hyperframes render desk/$S/$s -o "$o" --workers 2 --quality looks $r > $l 2>&1 \
+  flock /tmp/render.lock hyperframes render desk/$S/$s -o "$o" --workers ${WORKERS:-2} --quality looks $r > $l 2>&1 \
     && ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 "$o" > "$o.ok" && echo "$(date -u +%H:%M:%S) done $a frames $(cat $o.ok)" || echo "FAILED $a ($l)"
 done

@@ -33,7 +33,7 @@ else:
     # date card: 3.70 x 2.35 units; the raised year covers x 340..1880, y 388..1021. Reads "7 OCTOBER" / (raised) "1780".
     d = paper(2220, 1410, (238, 227, 201)); g = ImageDraw.Draw(d)
     g.rectangle([58, 58, 2162, 1352], outline=line, width=6); g.rectangle([86, 86, 2134, 1324], outline=line, width=2)
-    spaced(g, (0, 128), DATE, ImageFont.truetype(press, 212 if len(DATE) <= 10 else int(212 * 10 / len(DATE))), ink, 36, anchor_centre_x=1110)
+    spaced(g, (0, 84), DATE, ImageFont.truetype(press, 176 if len(DATE) <= 10 else int(176 * 10 / len(DATE))), ink, 36, anchor_centre_x=1110)
     g.line([330, 1190, 1890, 1190], fill=red, width=5)
     d.save(os.path.join(outdir, 'date.png'))
     # note card: 4.60 x 2.81 units; a plain ruled card, no text (no cue was given for a note; eyelets at (196,176) and (321,176))

@@ -19,7 +19,8 @@ if P_ and not a.no_battle:
         s = S.shots(p)
         for x, y in segs:
             sel.append(f"between(n,{x - f0},{y - f0 - 1})")
-            if s: sh += [[n + ED.fr(t + p["scene_start"]) - x, X, Y, f"{p['id']} musket, film frame {ED.fr(t + p['scene_start'])}"] for t, X, Y in s[2] if x <= ED.fr(t + p["scene_start"]) < y]
+            FF = lambda t: p["f0"] + round(t * 30) - ED.srcframe(p, p["f0"])      # the film frame that SHOWS the render's own frame of the shot (a scene that starts on half a frame was read one frame early)
+            if s: sh += [[n + FF(t) - x, X, Y, f"{p['id']} musket, film frame {FF(t)}"] for t, X, Y in s[2] if x <= FF(t) < y]
             n += y - x
     for c0, c1, t in CW:
         if c0 < f1 and c1 > f0: print(f"left out of the dark-frame test: film frames {c0}..{c1 - 1} ({c0 / 30:.2f}-{(c1 - 1) / 30:.2f} s), the chapter card {t}")
