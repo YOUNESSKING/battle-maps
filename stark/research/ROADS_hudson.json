@@ -8,30 +8,79 @@
     -73.75623
    ],
    [
-    42.7926,
-    -73.687
+    42.68258,
+    -73.74139
+   ],
+   [
+    42.73259,
+    -73.71667
+   ],
+   [
+    42.7826,
+    -73.69195
+   ],
+   [
+    42.82411,
+    -73.68886
+   ],
+   [
+    42.86351,
+    -73.69118
    ],
    [
     42.9029,
-    -73.6935
+    -73.69489
    ],
    [
-    42.93841,
-    -73.65317
+    42.91558,
+    -73.6918
    ],
    [
-    42.9712,
-    -73.6365
+    42.92826,
+    -73.68084
    ],
    [
-    43.04,
-    -73.6
+    42.94075,
+    -73.66898
+   ],
+   [
+    42.95246,
+    -73.64603
+   ],
+   [
+    42.96417,
+    -73.64136
+   ],
+   [
+    42.98103,
+    -73.63648
+   ],
+   [
+    43.0056,
+    -73.61825
+   ],
+   [
+    43.03017,
+    -73.60521
+   ],
+   [
+    43.05287,
+    -73.59675
+   ],
+   [
+    43.07433,
+    -73.59161
+   ],
+   [
+    43.09579,
+    -73.58308
    ],
    [
     43.10008,
     -73.58178
    ]
-  ]
+  ],
+  "fix": "kept 0.9 km off the river line on its own bank (west side), inside acc_m: at this scale the painted road would lie in the painted river"
  },
  "saratoga_fort_edward": {
   "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (the march of 1777: over the Hudson above Saratoga, up the east bank); the vertices are the villages printed along the road, at their true positions",
@@ -42,22 +91,55 @@
     -73.58178
    ],
    [
-    43.1235,
-    -73.59
+    43.1051,
+    -73.58354
+   ],
+   [
+    43.11346,
+    -73.58648
+   ],
+   [
+    43.12183,
+    -73.56905
+   ],
+   [
+    43.13419,
+    -73.57637
+   ],
+   [
+    43.14754,
+    -73.5694
    ],
    [
     43.1609,
-    -73.5735
+    -73.5694
    ],
    [
-    43.215,
-    -73.578
+    43.18022,
+    -73.57429
+   ],
+   [
+    43.19954,
+    -73.56947
+   ],
+   [
+    43.21872,
+    -73.56973
+   ],
+   [
+    43.23729,
+    -73.57777
+   ],
+   [
+    43.25587,
+    -73.58315
    ],
    [
     43.26702,
     -73.58456
    ]
-  ]
+  ],
+  "fix": "kept 0.9 km off the river line on its own bank (east side), inside acc_m: at this scale the painted road would lie in the painted river"
  },
  "fort_edward_skenesborough": {
   "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (the march of 1777: Skenesborough, Fort Ann, Kingsbury, Fort Edward); the vertices are the villages printed along the road, at their true positions",

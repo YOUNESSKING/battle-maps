@@ -8,30 +8,79 @@
     -73.75623
    ],
    [
-    42.7926,
-    -73.687
+    42.68258,
+    -73.74495
+   ],
+   [
+    42.73259,
+    -73.72184
+   ],
+   [
+    42.7826,
+    -73.70452
+   ],
+   [
+    42.82411,
+    -73.69031
+   ],
+   [
+    42.86351,
+    -73.69954
    ],
    [
     42.9029,
-    -73.6935
+    -73.70842
    ],
    [
-    42.93841,
-    -73.65317
+    42.91558,
+    -73.70533
    ],
    [
-    42.9712,
-    -73.6365
+    42.92826,
+    -73.69437
    ],
    [
-    43.04,
-    -73.6
+    42.94075,
+    -73.68251
+   ],
+   [
+    42.95246,
+    -73.65697
+   ],
+   [
+    42.96417,
+    -73.65489
+   ],
+   [
+    42.98103,
+    -73.65001
+   ],
+   [
+    43.0056,
+    -73.62936
+   ],
+   [
+    43.03017,
+    -73.61595
+   ],
+   [
+    43.05287,
+    -73.61028
+   ],
+   [
+    43.07433,
+    -73.60514
+   ],
+   [
+    43.09579,
+    -73.58308
    ],
    [
     43.10008,
     -73.58178
    ]
-  ]
+  ],
+  "fix": "kept 2.0 km off the river line on its own bank (west side), inside acc_m: at this scale the painted road would lie in the painted river"
  },
  "saratoga_fort_edward": {
   "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (the march of 1777: over the Hudson above Saratoga, up the east bank); the vertices are the villages printed along the road, at their true positions",
@@ -42,48 +91,55 @@
     -73.58178
    ],
    [
-    43.1235,
-    -73.59
+    43.1051,
+    -73.58354
+   ],
+   [
+    43.11346,
+    -73.58648
+   ],
+   [
+    43.12183,
+    -73.55552
+   ],
+   [
+    43.13419,
+    -73.56284
+   ],
+   [
+    43.14754,
+    -73.55587
    ],
    [
     43.1609,
-    -73.5735
+    -73.55587
    ],
    [
-    43.215,
-    -73.578
+    43.18022,
+    -73.56076
+   ],
+   [
+    43.19954,
+    -73.55594
+   ],
+   [
+    43.21872,
+    -73.5562
+   ],
+   [
+    43.23729,
+    -73.56424
+   ],
+   [
+    43.25587,
+    -73.58315
    ],
    [
     43.26702,
     -73.58456
    ]
-  ]
- },
- "fort_edward_skenesborough": {
-  "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (the march of 1777: Skenesborough, Fort Ann, Kingsbury, Fort Edward); the vertices are the villages printed along the road, at their true positions",
-  "acc_m": 2500,
-  "ll": [
-   [
-    43.26702,
-    -73.58456
-   ],
-   [
-    43.30063,
-    -73.58595
-   ],
-   [
-    43.34368,
-    -73.5315
-   ],
-   [
-    43.41424,
-    -73.48761
-   ],
-   [
-    43.55562,
-    -73.40372
-   ]
-  ]
+  ],
+  "fix": "kept 2.0 km off the river line on its own bank (east side), inside acc_m: at this scale the painted road would lie in the painted river"
  },
  "saratoga_cambridge": {
   "source": "Medcalfe, A map of the country in which the army under Lt. General Burgoyne acted in the campaign of 1777, Faden 1780 (Boston Public Library, commonwealth:z603vq305) (Batten Kill to Cambridge); the vertices are the villages printed along the road, at their true positions",
@@ -336,56 +392,6 @@
    [
     42.35843,
     -71.05977
-   ]
-  ]
- },
- "portsmouth_boston": {
-  "source": "Jefferys, A map of the most inhabited part of New England, 1774 (Boston Public Library, commonwealth:3f462v77c) (the eastern post road: Hampton, Newbury, Ipswich, Beverly, Salem, Lynn, Medford); the vertices are the villages printed along the road, at their true positions",
-  "acc_m": 2500,
-  "ll": [
-   [
-    43.07176,
-    -70.76255
-   ],
-   [
-    42.93759,
-    -70.83894
-   ],
-   [
-    42.89481,
-    -70.87116
-   ],
-   [
-    42.81259,
-    -70.87728
-   ],
-   [
-    42.71676,
-    -70.87866
-   ],
-   [
-    42.67926,
-    -70.84116
-   ],
-   [
-    42.55843,
-    -70.88005
-   ],
-   [
-    42.51954,
-    -70.89672
-   ],
-   [
-    42.46676,
-    -70.94949
-   ],
-   [
-    42.4251,
-    -71.06616
-   ],
-   [
-    42.41843,
-    -71.10616
    ]
   ]
  }

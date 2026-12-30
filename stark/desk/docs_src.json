@@ -1,0 +1,159 @@
+{
+ "flint": {
+  "book": "accountofbattleo00dear_1",
+  "leaf": 7,
+  "first": "gillcup full",
+  "last": "one flint",
+  "cap": "Henry Dearborn, An Account of the Battle of Bunker Hill (1818)"
+ },
+ "fresh": {
+  "book": "accountofbattleo00dear_1",
+  "leaf": 7,
+  "first": "one fresh man",
+  "last": "in action is worth",
+  "cap": "Henry Dearborn, An Account of the Battle of Bunker Hill (1818)"
+ },
+ "beach": {
+  "book": "memoirsofmyownti01wilk",
+  "leaf": 874,
+  "first": "so plain a way",
+  "last": "could not miss.*",
+  "cap": "James Wilkinson, Memoirs of My Own Times (1816)"
+ },
+ "tenths": {
+  "book": "historyofsiegeof00frot",
+  "leaf": 169,
+  "first": "the moment",
+  "last": "nine tenths of their men",
+  "cap": "British letter from Boston, 5 July 1775 \u00b7 Frothingham, History of the Siege of Boston"
+ },
+ "sheep": {
+  "book": "memoirsofmyownti01wilk",
+  "leaf": 875,
+  "first": "as thick as",
+  "last": "in a fold",
+  "cap": "James Wilkinson, Memoirs of My Own Times (1816)"
+ },
+ "witness": {
+  "book": "historyofsiegeof00frot",
+  "leaf": 171,
+  "first": "beyond anything",
+  "last": "lot to witness",
+  "cap": "John Burgoyne to Lord Stanley, 25 June 1775 \u00b7 Frothingham"
+ },
+ "honor": {
+  "book": "memoirofficialco00star",
+  "leaf": 48,
+  "first": "i am in honor",
+  "last": "leave the service",
+  "cap": "John Stark to the New Hampshire Council, March 1777 \u00b7 Memoir (1860)"
+ },
+ "horses": {
+  "book": "cihm_28212",
+  "leaf": 283,
+  "first": "the regiment",
+  "last": "1300",
+  "cap": "Instructions for Lieutenant Colonel Baum, August 1777 \u00b7 Burgoyne (1780)",
+  "x": [
+   -6,
+   2
+  ],
+  "after": 1,
+  "pit": 50
+ },
+ "fire": {
+  "book": "cihm_28212",
+  "leaf": 258,
+  "first": "firft to fire",
+  "last": "upon him",
+  "cap": "John Burgoyne, A State of the Expedition from Canada (1780)",
+  "x": [
+   -238,
+   470
+  ]
+ },
+ "thunder": {
+  "book": "memoirsofmyownti01wilk",
+  "leaf": 232,
+  "first": "it represented",
+  "last": "of thunder",
+  "cap": "John Stark to Horatio Gates, August 1777 \u00b7 Wilkinson (1816)"
+ },
+ "storm": {
+  "book": "cihm_28212",
+  "leaf": 262,
+  "first": "hangs .*",
+  "last": "my left",
+  "cap": "Burgoyne to Lord George Germain, 20 August 1777"
+ },
+ "congress": {
+  "book": "journalscontine09statgoog",
+  "leaf": 292,
+  "first": "destructive of",
+  "last": "military subordination",
+  "cap": "Journals of the Continental Congress, 19 August 1777"
+ },
+ "motion": {
+  "book": "memoirsofmyownti01wilk",
+  "leaf": 270,
+  "first": "about 5",
+  "last": "them in",
+  "cap": "James Wilkinson, Memoirs of My Own Times (1816)",
+  "after": 2
+ },
+ "returned": {
+  "book": "memoirsofmyownti01wilk",
+  "leaf": 270,
+  "first": "yet not a",
+  "last": "man returned",
+  "cap": "James Wilkinson, Memoirs of My Own Times (1816)"
+ },
+ "postponed": {
+  "book": "riedeselresident01stonrich",
+  "leaf": 199,
+  "first": "the retreat is",
+  "last": "is not known",
+  "cap": "Memoirs of General Riedesel (1868)"
+ },
+ "impossible": {
+  "book": "riedeselresident01stonrich",
+  "leaf": 200,
+  "first": "the retreat of the army",
+  "last": "utterly impossible",
+  "cap": "Memoirs of General Riedesel (1868)"
+ },
+ "fortunate": {
+  "book": "cihm_28212",
+  "leaf": 62,
+  "first": "we were not",
+  "last": "to find one",
+  "cap": "Evidence of Lord Harrington before Parliament, 1779 \u00b7 Burgoyne (1780)",
+  "x": [
+   -118,
+   312
+  ],
+  "pit": 46,
+  "before": 2
+ },
+ "silence": {
+  "book": "britishinvasionf00baxtuoft",
+  "leaf": 345,
+  "first": "a dead silence",
+  "last": "universally reigned",
+  "cap": "Lieutenant William Digby's journal, October 1777"
+ },
+ "show": {
+  "book": "memoirofficialco00star",
+  "leaf": 317,
+  "first": "i never was",
+  "last": "for a show",
+  "cap": "John Stark to the people of Bennington, 1809 \u00b7 Memoir (1860)"
+ },
+ "livefree": {
+  "book": "memoirofficialco00star",
+  "leaf": 318,
+  "first": "live free",
+  "last": "worst of evils",
+  "cap": "John Stark, 1809 \u00b7 Memoir (1860)"
+ }
+}

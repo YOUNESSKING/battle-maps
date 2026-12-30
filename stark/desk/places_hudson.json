@@ -112,11 +112,15 @@
   },
   "saratoga": {
    "art": "saratoga",
-   "k": 0.8
+   "k": 0.8,
+   "dx": -30,
+   "why": "west bank"
   },
   "fort_edward": {
    "art": "fort_edward",
-   "k": 0.8
+   "k": 0.8,
+   "dx": 30,
+   "why": "east bank"
   },
   "manchester_vt": {
    "art": "manchester_vt",
@@ -124,11 +128,15 @@
   },
   "stillwater": {
    "art": "stillwater",
-   "k": 0.8
+   "k": 0.8,
+   "dx": -26,
+   "why": "west bank"
   },
   "albany": {
    "art": "albany",
-   "k": 1.1
+   "k": 1.1,
+   "dx": -70,
+   "why": "west bank"
   },
   "cambridge_ny": {
    "art": "cambridge_ny",
@@ -136,7 +144,9 @@
   },
   "no4": {
    "art": "no4",
-   "k": 0.9
+   "k": 0.9,
+   "dx": 40,
+   "why": "east bank"
   }
  },
  "roads_file": "research/ROADS_hudson.json",
@@ -164,6 +174,7 @@
   }
  ],
  "big_rivers": [
-  "Hudson River"
+  "Hudson River",
+  "Connecticut River"
  ]
 }

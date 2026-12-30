@@ -1,5 +1,5 @@
 {
- "_": "The home sheet: New England and the Hudson, 1775 to 1777 (STYLE_LOCK 2j). Printed (7). Painted without a name because a printed road ends there: Portsmouth, Haverhill, Skenesborough.",
+ "_": "The home sheet: New England and the Hudson, 1775 to 1777 (STYLE_LOCK 2j). Printed (7). Painted without a name: No. 4 (Charlestown, N.H.) and Haverhill, on printed roads.",
  "look": "2j",
  "plate": [
   "stark/assets/home_m.jpg"
@@ -11,11 +11,11 @@
    "key": "bennington",
    "name": "Bennington",
    "size": 240,
-   "side": "b",
+   "side": "r",
    "was": "Vermont town and store depot; Stark's battle was fought 9 miles west of it, 16 August 1777",
    "src": "research/GEO.json",
-   "ldx": 130,
-   "ldy": 0
+   "ldx": 0,
+   "ldy": 40
   },
   {
    "key": "saratoga",
@@ -34,16 +34,16 @@
    "src": "research/GEO.json"
   },
   {
-   "key": "no4",
-   "name": "No. 4",
+   "key": "fort_edward",
+   "name": "Fort Edward",
    "size": 165,
-   "side": "t",
-   "was": "the fort and town at Charlestown, New Hampshire, where Stark gathered his men, July 1777",
+   "side": "l",
+   "was": "the ruined fort at the great carrying place of the Hudson",
    "src": "research/GEO.json"
   },
   {
    "key": "concord_nh",
-   "name": "Concord",
+   "name": "Concord, N.H.",
    "size": 165,
    "side": "r",
    "was": "river town on the Merrimack",
@@ -66,21 +66,13 @@
    "src": "research/GEO.json"
   },
   {
-   "key": "portsmouth"
-  },
-  {
-   "key": "skenesborough"
+   "key": "no4",
+   "side": "t",
+   "was": "the fort and town at Charlestown, New Hampshire, where Stark gathered his men, July 1777",
+   "src": "research/GEO.json"
   },
   {
    "key": "haverhill"
-  },
-  {
-   "key": "fort_edward",
-   "name": "Fort Edward",
-   "size": 165,
-   "side": "r",
-   "src": "research/GEO.json",
-   "hidden": true
   },
   {
    "key": "ticonderoga",
@@ -147,19 +139,27 @@
   },
   "albany": {
    "art": "albany",
-   "k": 0.62
+   "k": 0.62,
+   "dx": -44,
+   "why": "on the west bank, beside the Hudson"
   },
   "saratoga": {
    "art": "saratoga",
-   "k": 0.72
+   "k": 0.72,
+   "dx": -26,
+   "why": "on the west bank"
   },
   "no4": {
    "art": "no4",
-   "k": 0.72
+   "k": 0.72,
+   "dx": 26,
+   "why": "on the east bank of the Connecticut"
   },
   "concord_nh": {
    "art": "concord_nh",
-   "k": 0.74
+   "k": 0.74,
+   "dx": -24,
+   "why": "on the west bank of the Merrimack"
   },
   "derryfield": {
    "art": "derryfield",
@@ -169,17 +169,15 @@
    "art": "boston",
    "k": 0.66
   },
-  "portsmouth": {
-   "art": "portsmouth",
-   "k": 0.6
-  },
   "haverhill": {
    "art": "haverhill",
-   "k": 0.6
+   "k": 0.42
   },
-  "skenesborough": {
-   "art": "skenesborough",
-   "k": 0.6
+  "fort_edward": {
+   "art": "fort_edward",
+   "k": 0.7,
+   "dx": 26,
+   "why": "on the east bank of the Hudson"
   }
  },
  "_towns": "{\"key\": {\"art\": \"file in desk/towns_2j without .png\", \"k\": 1.0}} for every painted town; dx / dy (plate px) + \"why\" when the picture must stand beside a river; \"no_road\": \"why\" for a town no sourced road reaches.",
@@ -190,9 +188,6 @@
   },
   {
    "id": "saratoga_fort_edward"
-  },
-  {
-   "id": "fort_edward_skenesborough"
   },
   {
    "id": "saratoga_cambridge"
@@ -220,9 +215,6 @@
   },
   {
    "id": "medford_boston"
-  },
-  {
-   "id": "portsmouth_boston"
   }
  ],
  "_roads": "[{\"id\": an id of the roads file}]; cut_at / drop only to join two traces. No source, no road. What is left out and why: \"_not_drawn\".",

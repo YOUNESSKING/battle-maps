@@ -51,13 +51,29 @@ road("haverhill_medford", SEA + ' (Andover, Wilmington, Woburn, Medford; the roa
 road("medford_boston", ENV + " (Medford, Winter Hill, Charlestown Neck, the ferry)", [g("home/medford"), [42.39537, -71.0995], [42.3838, -71.0745], [42.3720, -71.0615], g("home/boston")], 300)
 road("portsmouth_boston", JEF + " (the eastern post road: Hampton, Newbury, Ipswich, Beverly, Salem, Lynn, Medford)", [g("home/portsmouth"), [42.93759, -70.83894], [42.89481, -70.87116], g("home/newburyport"), [42.71676, -70.87866], [42.67926, -70.84116], [42.55843, -70.88005], g("home/salem"), [42.46676, -70.94949], [42.4251, -71.06616], g("home/medford")])
 hd = {k: R[k] for k in ("albany_saratoga", "saratoga_fort_edward", "fort_edward_skenesborough", "saratoga_cambridge", "cambridge_bennington", "bennington_manchester", "manchester_no4")}
+# the Hudson road beside its river: below about 2 km the small scale map cannot place it, so it is kept on the bank the sources give (east side above Saratoga, west side below), well inside acc_m
+import copy
+_HR = max(json.load(open(f"{H}/../kit/data/rivers_home.json"))["Hudson River"], key=len) if 0 else [p for s in json.load(open(f"{H}/../kit/data/rivers_home.json"))["Hudson River"] for p in s]
+def bank(ll, side, km, free=2.2):      # side -1 west, +1 east; the first and last points stay, the road meets them over `free` km
+    out = []; n = 14; pts = [[a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n] for a, b in zip(ll, ll[1:]) for i in range(n)] + [ll[-1]]; kx = 81.3
+    for q in pts[1:-1]:
+        near = [r for r in _HR if abs(r[0] - q[0]) < .008]
+        if near and min(math.dist(q, r) for r in (pts[0], pts[-1])) * 100 > free:
+            e = (max if side > 0 else min)(r[1] for r in near if abs(r[1] - q[1]) < .06) if any(abs(r[1] - q[1]) < .06 for r in near) else None
+            if e is not None and (q[1] - e) * side * kx < km: q = [q[0], e + side * km / kx]
+        out.append(q)
+    out = [[round(v, 5) for v in q] for q in [pts[0]] + out[2::5] + [pts[-1]]]; return out
+for D, km in ((R, 2.0), (hd, 0.9)):
+    for k, sd in (("albany_saratoga", -1), ("saratoga_fort_edward", 1)):
+        D[k] = copy.deepcopy(D[k]); D[k]["ll"] = bank(D[k]["ll"], sd, km); D[k]["fix"] = f"kept {km} km off the river line on its own bank ({'east' if sd > 0 else 'west'} side), inside acc_m: at this scale the painted road would lie in the painted river"
+for k in ("portsmouth_boston", "fort_edward_skenesborough"): R.pop(k)      # nobody speaks of Portsmouth or Skenesborough: their roads and towns stay off the home sheet
 json.dump(R, open(f"{H}/ROADS_home.json", "w"), indent=1); json.dump(hd, open(f"{H}/ROADS_hudson.json", "w"), indent=1)
 # ---- the Massachusetts line: its north side (with New Hampshire and the Grants) and its west side (with New York, settled 1773)
 ring = json.load(open(f"{H}/geo_src/ma_census.json"))["features"][0]["geometry"]["coordinates"][0]; ring = [(b, a) for a, b in ring]
-nw = min(range(len(ring)), key=lambda i: abs(ring[i][0] - 42.746) + abs(ring[i][1] + 73.265)); sw = min(range(len(ring)), key=lambda i: abs(ring[i][0] - 42.05) + abs(ring[i][1] + 73.4874)); ne = min(range(len(ring)), key=lambda i: abs(ring[i][0] - 42.872) + abs(ring[i][1] + 70.817))
+nw = min(range(len(ring)), key=lambda i: abs(ring[i][0] - 42.746) + abs(ring[i][1] + 73.265)); sw = min(range(len(ring)), key=lambda i: abs(ring[i][0] - 42.05) + abs(ring[i][1] + 73.4874)); se = min(range(len(ring)), key=lambda i: abs(ring[i][0] - 41.4928) + abs(ring[i][1] + 71.1211)); ne = min(range(len(ring)), key=lambda i: abs(ring[i][0] - 42.872) + abs(ring[i][1] + 70.817))
 def arc(a, b):
     f = [ring[i % len(ring)] for i in range(a, b if b >= a else b + len(ring))] + [ring[b]]; r = [ring[i % len(ring)] for i in range(b, a if a >= b else a + len(ring))] + [ring[a]]; ln = lambda q: sum(math.dist(x, y) for x, y in zip(q, q[1:])); return f if ln(f) < ln(r) else r[::-1]
-L["home/massachusetts_line"] = {"ll": [[round(a, 5), round(b, 5)] for a, b in arc(ne, nw) + arc(nw, sw)[1:]], "src": "US Census TIGERweb state boundary of Massachusetts: the north line run in 1741 (printed on Holland 1784 and Jefferys 1774) and the New York line of 1773", "acc_m": 300}
+L["home/massachusetts_line"] = {"ll": [[round(a, 5), round(b, 5)] for a, b in arc(ne, nw) + arc(nw, sw)[1:] + [q for q in arc(sw, se)[1:] if not (-72.8175 < q[1] < -72.755 and q[0] < 42.0345)]], "src": "US Census TIGERweb state boundary of Massachusetts: the north line run in 1741 (printed on Holland 1784 and Jefferys 1774) and the New York line of 1773; the south side with Connecticut and Rhode Island without the Southwick jog of 1804", "acc_m": 300}
 # ---- fits
 def fit(ctrl, name):
     A = np.array([[x, y, 1] for x, y, *_ in ctrl], float); B = np.array([[la, lo] for *_, la, lo in ctrl]); M, *_ = np.linalg.lstsq(A, B, rcond=None); r = A @ M - B; m = np.hypot(r[:, 0] * 111100, r[:, 1] * 82000)

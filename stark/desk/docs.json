@@ -1,0 +1,467 @@
+{
+ "flint": {
+  "img": "doc_flint.jpg",
+  "w": 1720,
+  "h": 323,
+  "rects": [
+   [
+    563,
+    91,
+    1132,
+    70
+   ],
+   [
+    41,
+    157,
+    122,
+    70
+   ]
+  ],
+  "lines": [
+   "gillcup full of powder fifteen balls and one",
+   "flint"
+  ],
+  "cap": "Henry Dearborn, An Account of the Battle of Bunker Hill (1818)",
+  "xh": 31.3
+ },
+ "fresh": {
+  "img": "doc_fresh.jpg",
+  "w": 1720,
+  "h": 272,
+  "rects": [
+   [
+    831,
+    87,
+    841,
+    70
+   ]
+  ],
+  "lines": [
+   "one fresh man in action is worth"
+  ],
+  "cap": "Henry Dearborn, An Account of the Battle of Bunker Hill (1818)",
+  "xh": 31.3
+ },
+ "beach": {
+  "img": "doc_beach.jpg",
+  "w": 1711,
+  "h": 352,
+  "rects": [
+   [
+    631,
+    101,
+    1049,
+    77
+   ],
+   [
+    23,
+    171,
+    314,
+    77
+   ]
+  ],
+  "lines": [
+   "so plain a way that the enemy could",
+   "not miss"
+  ],
+  "cap": "James Wilkinson, Memoirs of My Own Times (1816)",
+  "xh": 34.0
+ },
+ "tenths": {
+  "img": "doc_tenths.jpg",
+  "w": 1720,
+  "h": 336,
+  "rects": [
+   [
+    1619,
+    59,
+    80,
+    67
+   ],
+   [
+    22,
+    138,
+    1672,
+    67
+   ],
+   [
+    21,
+    187,
+    296,
+    67
+   ]
+  ],
+  "lines": [
+   "the",
+   "moment of presenting themselves lost three fourths and many nine tenths of",
+   "their men"
+  ],
+  "cap": "British letter from Boston, 5 July 1775 · Frothingham, History of the Siege of Boston",
+  "xh": 29.8
+ },
+ "sheep": {
+  "img": "doc_sheep.jpg",
+  "w": 1720,
+  "h": 283,
+  "rects": [
+   [
+    1496,
+    63,
+    188,
+    77
+   ],
+   [
+    25,
+    146,
+    500,
+    77
+   ]
+  ],
+  "lines": [
+   "as thick",
+   "as sheep in a fold"
+  ],
+  "cap": "James Wilkinson, Memoirs of My Own Times (1816)",
+  "xh": 34.0
+ },
+ "witness": {
+  "img": "doc_witness.jpg",
+  "w": 1720,
+  "h": 274,
+  "rects": [
+   [
+    863,
+    72,
+    835,
+    68
+   ],
+   [
+    24,
+    126,
+    359,
+    68
+   ]
+  ],
+  "lines": [
+   "beyond anything that ever came to my",
+   "lot to witness"
+  ],
+  "cap": "John Burgoyne to Lord Stanley, 25 June 1775 · Frothingham",
+  "xh": 30.3
+ },
+ "honor": {
+  "img": "doc_honor.jpg",
+  "w": 1720,
+  "h": 272,
+  "rects": [
+   [
+    1000,
+    57,
+    694,
+    71
+   ],
+   [
+    23,
+    129,
+    299,
+    71
+   ]
+  ],
+  "lines": [
+   "i am in honor bound to leave",
+   "the service"
+  ],
+  "cap": "John Stark to the New Hampshire Council, March 1777 · Memoir (1860)",
+  "xh": 31.4
+ },
+ "horses": {
+  "img": "doc_horses.jpg",
+  "w": 1202,
+  "h": 497,
+  "rects": [
+   [
+    420,
+    148,
+    746,
+    77
+   ],
+   [
+    43,
+    243,
+    982,
+    77
+   ]
+  ],
+  "lines": [
+   "the regiment of dra",
+   "goons ought to be 1300"
+  ],
+  "cap": "Instructions for Lieutenant Colonel Baum, August 1777 · Burgoyne (1780)",
+  "xh": 34.0
+ },
+ "fire": {
+  "img": "doc_fire.jpg",
+  "w": 1627,
+  "h": 287,
+  "rects": [
+   [
+    321,
+    119,
+    697,
+    77
+   ]
+  ],
+  "lines": [
+   "firft to fire upon him"
+  ],
+  "cap": "John Burgoyne, A State of the Expedition from Canada (1780)",
+  "xh": 34.0
+ },
+ "thunder": {
+  "img": "doc_thunder.jpg",
+  "w": 1710,
+  "h": 351,
+  "rects": [
+   [
+    564,
+    102,
+    1127,
+    77
+   ],
+   [
+    38,
+    180,
+    301,
+    77
+   ]
+  ],
+  "lines": [
+   "it represented one continued clap of",
+   "thunder"
+  ],
+  "cap": "John Stark to Horatio Gates, August 1777 · Wilkinson (1816)",
+  "xh": 34.0
+ },
+ "storm": {
+  "img": "doc_storm.jpg",
+  "w": 1720,
+  "h": 344,
+  "rects": [
+   [
+    840,
+    110,
+    844,
+    71
+   ],
+   [
+    30,
+    190,
+    417,
+    71
+   ]
+  ],
+  "lines": [
+   "hangs likea gathering ftorm",
+   "upon my left"
+  ],
+  "cap": "Burgoyne to Lord George Germain, 20 August 1777",
+  "xh": 31.6
+ },
+ "congress": {
+  "img": "doc_congress.jpg",
+  "w": 1720,
+  "h": 242,
+  "rects": [
+   [
+    13,
+    97,
+    1123,
+    68
+   ]
+  ],
+  "lines": [
+   "destructive of military subordination"
+  ],
+  "cap": "Journals of the Continental Congress, 19 August 1777",
+  "xh": 30.3
+ },
+ "motion": {
+  "img": "doc_motion.jpg",
+  "w": 1720,
+  "h": 322,
+  "rects": [
+   [
+    138,
+    90,
+    1296,
+    70
+   ]
+  ],
+  "lines": [
+   "about 5 minutes after 12 i discovered them in"
+  ],
+  "cap": "James Wilkinson, Memoirs of My Own Times (1816)",
+  "xh": 31.1
+ },
+ "returned": {
+  "img": "doc_returned.jpg",
+  "w": 1720,
+  "h": 243,
+  "rects": [
+   [
+    21,
+    89,
+    705,
+    70
+   ]
+  ],
+  "lines": [
+   "yet not a man returned"
+  ],
+  "cap": "James Wilkinson, Memoirs of My Own Times (1816)",
+  "xh": 31.1
+ },
+ "postponed": {
+  "img": "doc_postponed.jpg",
+  "w": 1720,
+  "h": 338,
+  "rects": [
+   [
+    523,
+    99,
+    1178,
+    74
+   ],
+   [
+    33,
+    159,
+    380,
+    74
+   ]
+  ],
+  "lines": [
+   "the retreat is postponed  the reason why is",
+   "not known"
+  ],
+  "cap": "Memoirs of General Riedesel (1868)",
+  "xh": 32.8
+ },
+ "impossible": {
+  "img": "doc_impossible.jpg",
+  "w": 1720,
+  "h": 338,
+  "rects": [
+   [
+    737,
+    96,
+    964,
+    73
+   ],
+   [
+    22,
+    177,
+    485,
+    73
+   ]
+  ],
+  "lines": [
+   "the retreat of the army had become",
+   "utterly impossible"
+  ],
+  "cap": "Memoirs of General Riedesel (1868)",
+  "xh": 32.5
+ },
+ "fortunate": {
+  "img": "doc_fortunate.jpg",
+  "w": 1720,
+  "h": 313,
+  "rects": [
+   [
+    168,
+    168,
+    1148,
+    52
+   ]
+  ],
+  "lines": [
+   "we were not o fortunate as to find one"
+  ],
+  "cap": "Evidence of Lord Harrington before Parliament, 1779 · Burgoyne (1780)",
+  "xh": 22.9
+ },
+ "silence": {
+  "img": "doc_silence.jpg",
+  "w": 1720,
+  "h": 364,
+  "rects": [
+   [
+    1459,
+    102,
+    241,
+    66
+   ],
+   [
+    19,
+    206,
+    911,
+    66
+   ]
+  ],
+  "lines": [
+   "a dead",
+   "silence universally reigned"
+  ],
+  "cap": "Lieutenant William Digby's journal, October 1777",
+  "xh": 29.5
+ },
+ "show": {
+  "img": "doc_show.jpg",
+  "w": 1720,
+  "h": 253,
+  "rects": [
+   [
+    980,
+    83,
+    719,
+    71
+   ],
+   [
+    30,
+    175,
+    338,
+    71
+   ]
+  ],
+  "lines": [
+   "i never was worth much",
+   "for a show"
+  ],
+  "cap": "John Stark to the people of Bennington, 1809 · Memoir (1860)",
+  "xh": 31.5
+ },
+ "livefree": {
+  "img": "doc_livefree.jpg",
+  "w": 1720,
+  "h": 302,
+  "rects": [
+   [
+    637,
+    96,
+    1052,
+    72
+   ],
+   [
+    21,
+    159,
+    448,
+    72
+   ]
+  ],
+  "lines": [
+   "live free or die  death is not the",
+   "worst of evils"
+  ],
+  "cap": "John Stark, 1809 · Memoir (1860)",
+  "xh": 32.0
+ }
+}
