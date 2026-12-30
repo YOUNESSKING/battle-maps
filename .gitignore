@@ -84,3 +84,4 @@ littlebighorn/build/gofile_state*.json
 
 # Gofile guest tokens: never commit (owner 2026-12-22)
 **/gofile_state*.json
+stark/critics/first_film/
