@@ -3,7 +3,7 @@ const P=(k,s,n)=>D.P(k,s,n), F1=1/30, c01=v=>Math.max(0,Math.min(1,v));
 const HIDE=(...ks)=>{ for(const k of ks){ const p=D.place(k); p.op.v0=0; p.nm.v0=0; } }, NONAME=(...ks)=>{ for(const k of ks) D.place(k).nm.v0=0; }, name=(k,t,h)=>D.place(k,{name:t,hide:h}), town=(k,t,h)=>D.place(k,{t,hide:h});
 const S=(i,o)=>Object.assign({right:110,top:150+i*118,size:54,rot:i%2?.4:-.5},o||{});
 /* banner: the pennant is the flag of the side and the date. June 1775: no Stars and Stripes yet (14 June 1777), so pennant null */
-const bn=(p,side,nm,img,t,until,o)=>D.banner(p,Object.assign({side,name:nm,portrait:img,t,until,k:1.2},o||{}));
+const bn=(p,side,nm,img,t,until,o)=>D.banner(p,Object.assign({side,name:nm,portrait:img||"noface_head.png",t,until,k:1.2},o||{}));
 const still=(u)=>{ u.dt=null; return u; }, fromDark=()=>{ D.darkT.v0=.86; D.darkT.to(0,.8,0,"sine.inOut"); };
 const KEY=(t0,t1,o)=>D.key(t0,t1,[["blue","AMERICANS"],["red","BRITISH AND GERMANS"]],o);
 const small=(p,t,o)=>{ o=o||{}; const u=D.unit(o.side||"blue",p,{hidden:true,k:o.k||.5,type:o.type}); u.op.to(t-4*F1,4*F1,1); if(o.until!=null) D.hide(u,o.until,.4); return u; };

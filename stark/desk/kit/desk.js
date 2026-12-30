@@ -122,7 +122,7 @@ D.path=(spec)=>{ if(spec.at&&spec.d) return spec; const parts=(Array.isArray(spe
 const SIDE={b:"b",blue:"b",patriot:"b",r:"r",red:"r",loyalist:"r"};
 D.unit=(side,p,o)=>{ o=o||{}; const sd=SIDE[side]; if(!sd) throw new Error("unit side "+side); const u=fx([0,0],UK*(o.k||1)), xy=D.px(p); u.side=sd; u.b=mk("div","blk "+sd+" "+({cavalry:"cav",plain:"plain"}[o.type]||"inf"),u.el); u.mv=[]; u.op=new Track(o.t!=null||o.hidden?0:1); u.sc=new Track(1); u.dt=null;
   u.pos=(t)=>{ let m=null; for(const g of u.mv) if(g.t<=t+1e-6) m=g; if(!m) return xy; return m.p.at(m.p.L*m.e(seg(t,m.t,m.d))); }; u.xy0=xy;
-  UPD.push(t=>{ let s=u.sc.at(t),y=0,a=u.op.at(t); if(u.dt!=null&&t<u.dt){ const e=EZ.in3(seg(t,u.dt-0.26,0.26)); s*=lerp(1.9,1,e); y=lerp(-26,0,e); } sty(u.b,"opacity",a.toFixed(3)); sty(u.b,"transform",`translateY(${y.toFixed(2)}px) scale(${s.toFixed(4)})`); sty(u.b,"filter",o.noglow?"none":glow(t,2.1,1.5)); });
+  UPD.push(t=>{ let s=u.sc.at(t),y=0,a=u.op.at(t); if(u.dt!=null&&t<u.dt){ const e=EZ.in3(seg(t,u.dt-0.26,0.26)); s*=lerp(1.9,1,e); y=lerp(-26,0,e); } sty(u.b,"opacity",a.toFixed(3)); sty(u.b,"transform",`translateY(${y.toFixed(2)}px) scale(${s.toFixed(4)})`); sty(u.b,"filter",o.noglow?"none":glow(t,1.55,1.25)); });
   if(o.t!=null) D.drop(u,o.t,o); return u; };
 D.drop=(u,t,o)=>{ const h=t-BLOCK; u.op.v0=0; u.op.to(h-0.26,0.26,1,"power3.in"); u.dt=h; if(o&&o.id) D.land(o.id,h,o.what||"unit box set down"); return u; };   // t = the word; the hit ends 2 frames before it
 D.move=(u,pts,t,d,ease)=>{ const last=u.mv[u.mv.length-1]; if(last&&t<last.t) throw new Error("D.move: give a unit its moves in time order"); const c=u.pos(t); const path=pts.at&&pts.d?pts:D.path(pts.bez?pts:[[c[0]/2,c[1]/2]].concat(pts)); u.mv.push({t,d,p:path,e:ez(ease||"power1.inOut")}); return t+d; };
@@ -218,7 +218,7 @@ D.chapter=(t,o)=>darkCard(o,t,true); D.cardDark=(t0,t1,o)=>darkCard(Object.assig
 /* commanders: kit/banner.js draws it (one file, so V7's version can be dropped in), the kit places and times it */
 D.banner=(p,o)=>{ if(!window.DeskBanner) throw new Error("kit/banner.js missing"); if(!("portrait" in o)) throw new Error("D.banner: give portrait: 'file' or portrait: null (no authentic likeness = no face)"); const f=fx(p,o.k||1), b=window.DeskBanner.build({side:SIDE[o.side],name:o.name,pennant:o.pennant,src:o.portrait?"assets/"+o.portrait:null,focus:o.focus,U}); f.el.appendChild(b.el); f.up=1; f.op=new Track(o.t!=null?0:1); b.el.classList.add("dbanner");
   if(o.t!=null){ f.op.to(o.t-IN,IN,1,"power3.out"); D.land(o.id||"banner-"+slug(o.name),o.t,"banner "+o.name,{el:b.plaque||b.el}); window.PAPER.push(+o.t.toFixed(3)); } if(o.until!=null) D.hide(f,o.until);
-  UPD.push(t=>{ const a=f.op.at(t); sty(b.el,"opacity",a.toFixed(3)); if(a<=0) return; const u=o.t==null?1:EZ.out3(seg(t,o.t-IN,IN)); sty(b.el,"transform",`translate(${o.dx||0}px,${o.dy||0}px) scale(${lerp(.86,1,u).toFixed(4)})`); sty(b.el,"filter",glow(t,1.7)); b.frame(t); }); return f; };
+  UPD.push(t=>{ const a=f.op.at(t); sty(b.el,"opacity",a.toFixed(3)); if(a<=0) return; const u=o.t==null?1:EZ.out3(seg(t,o.t-IN,IN)); sty(b.el,"transform",`translate(${o.dx||0}px,${o.dy||0}px) scale(${lerp(.86,1,u).toFixed(4)})`); sty(b.el,"filter",glow(t,1.15)); b.frame(t); }); return f; };
 
 /* ---------- one frame ---------- */
 D._frame=(t)=>{ camAt(t); if(PM) PM.frame(t); else { world.style.transform=`translate(${960-cam.x*cam.s}px,${540-cam.y*cam.s}px) scale(${cam.s})`; tilt.style.transform=`rotateX(${cam.tilt}deg) rotateZ(${cam.rot}deg)`;

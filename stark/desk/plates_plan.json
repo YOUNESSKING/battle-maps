@@ -1,4 +1,107 @@
 {
- "_": "Written by plates_plan.py --scenes.",
- "scenes": {}
+ "_": "Written by plates_plan.py --scenes. build_desk.py --plates waits only for these plates.",
+ "scenes": {
+  "v9_home": {
+   "sheet": "home",
+   "plates": [
+    "home/half_a",
+    "home/low_b",
+    "home/whole",
+    "home/whole_nokey"
+   ]
+  },
+  "d1": {
+   "sheet": "home",
+   "plates": [
+    "home/half_a",
+    "home/low_a",
+    "home/whole",
+    "home/whole_nokey"
+   ]
+  },
+  "d2": {
+   "sheet": "home",
+   "plates": [
+    "home/half_a",
+    "home/low_a",
+    "home/whole",
+    "home/whole_nokey"
+   ]
+  },
+  "d2b": {
+   "sheet": "closeb",
+   "plates": [
+    "closeb/low_a",
+    "closeb/top_a",
+    "closeb/whole",
+    "closeb/whole_nokey"
+   ]
+  },
+  "d3": {
+   "sheet": "home",
+   "plates": [
+    "home/half_a",
+    "home/low_a",
+    "home/whole",
+    "home/whole_nokey"
+   ]
+  },
+  "d4": {
+   "sheet": "hudson",
+   "plates": [
+    "hudson/half_a",
+    "hudson/low_a",
+    "hudson/low_b",
+    "hudson/whole",
+    "hudson/whole_nokey"
+   ]
+  },
+  "d5": {
+   "sheet": "hudson",
+   "plates": [
+    "hudson/half_a",
+    "hudson/low_a",
+    "hudson/top_a",
+    "hudson/whole",
+    "hudson/whole_nokey"
+   ]
+  },
+  "d6": {
+   "sheet": "home",
+   "plates": [
+    "home/half_a",
+    "home/low_b",
+    "home/whole",
+    "home/whole_nokey"
+   ]
+  },
+  "d7": {
+   "sheet": "hudson",
+   "plates": [
+    "hudson/low_a",
+    "hudson/low_d",
+    "hudson/top_b",
+    "hudson/whole",
+    "hudson/whole_nokey"
+   ]
+  },
+  "d8": {
+   "sheet": "hudson",
+   "plates": [
+    "hudson/half_a",
+    "hudson/low_c",
+    "hudson/low_d",
+    "hudson/whole",
+    "hudson/whole_nokey"
+   ]
+  },
+  "d9": {
+   "sheet": "home",
+   "plates": [
+    "home/half_a",
+    "home/whole",
+    "home/whole_nokey"
+   ]
+  }
+ }
 }
