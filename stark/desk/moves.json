@@ -2,6 +2,6 @@
  "_": "The film's two moving 3D shots (first_light/tools/render_move.py). view = the plate crop of the desk scene at the join (node tools/plate_view.cjs d6 3.6 | d9 end): make both again when the camera of d6 (0-4 s) or the end of d9 changes. from-uv = the battlefield on the Walloomsac, v counted from below.",
  "shots": {
   "rise": {"sheet": "home", "plate": "home/half_a", "n": 108, "join": 107, "out": "shotA_rise", "view": "0.690752,-341.949668,-413.361078", "move": "--from-uv .3915,.496 --cover-from .22"},
-  "pullback": {"sheet": "home", "plate": "home/whole", "n": 210, "join": 0, "out": "shotB_pullback", "view": "0.633291,-256.326202,-149.884912", "move": "--back 1.55 --tilt-to 28 --az-to 6"}
+  "pullback": {"sheet": "home", "plate": "home/whole", "n": 210, "join": 0, "out": "shotB_pullback", "view": "0.633291,-256.326202,-149.884912", "move": "--back 1.40 --tilt-to 24 --az-to 3"}
  }
 }
