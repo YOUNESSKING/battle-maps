@@ -29,3 +29,5 @@ All are pages and engravings from books printed before 1900 (public domain by ag
 - William Howe: from the Washington film (Richard Purcell, colour mezzotint, 1777; `washington/assets/portraits/SOURCES.md`).
 - Gates, Burgoyne, Dearborn, Riedesel: from the Arnold film (`arnold/assets/media`), period portraits of the eighteenth and early nineteenth century; their source line is in that film's notes.
 - No portrait known to us, so no face on the banner: Baum, Breymann, Nichols, Herrick, Warner, Knowlton, Peters, Schuyler, Lincoln, Langdon.
+- `lincoln_head.png` | Benjamin Lincoln, miniature by James Peale, 1794, The Metropolitan Museum of Art 68.222.8, public domain (open access) | toned, dark ground outside the oval filled
+- `schuyler_head.png` | Philip Schuyler, engraved by T. Kelly after John Trumbull, 1835, Library of Congress 2004666636, no known restrictions | cropped and toned
