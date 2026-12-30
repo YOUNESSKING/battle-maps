@@ -1,0 +1,19 @@
+// S1 (k-2), map walloomsac (1.75 m / map px). The whole fight in 26 seconds: Baum on the hill with two guns, the ring closes, the second column comes and is beaten, the numbers.
+LIVING({ clouds: 0.08, light: "day", lightK: 0.4 });
+const k = "k-2", tHill = w(k, "dug in"), tCan = w(k, "cannon"), tBest = w(k, "best trained"), tDk = w(k, "By dark"), tCol = w(k, "column"), t9 = w(k, "nine hundred"), tDead = w(k, "dead or"), t2 = w(k, "Two months"), tGun = w(k, "laid down");
+const KEYS = [[0, 1560, 520, 1.55], [2.6, 1575, 505, 2.05, "power2.out"], [tBest, 1580, 500, 2.2, "sine.inOut"], [tDk + 0.4, 1540, 560, 1.95, "sine.inOut"], [tCol + 1.2, 1390, 850, 1.6, "sine.inOut"], [t9, 1420, 790, 1.55, "sine.inOut"], [t2, 1500, 660, 1.5, "sine.inOut"], [END, 1500, 640, 1.42, "sine.inOut"]]; CAM_KEYS = KEYS;
+BW.dateNow(DAY);
+const RD = { r1: [1520, 446], r2: [1580, 428], r3: [1640, 452], r4: [1612, 500], r5: [1548, 505] }, BL = { n1: [1420, 330], n2: [1490, 292], n3: [1565, 276], h1: [1395, 540], h2: [1430, 610], h3: [1490, 660], s1: [1800, 330], s2: [1830, 400], s3: [1835, 470], s4: [1810, 545], s5: [1888, 446] }, C = { c1: [700, 1330], c2: [640, 1345], c3: [580, 1335] };
+Object.entries(RD).forEach(([a, p]) => PUT(a, "british", p)); PUT("g1", "british", [1690, 420], { type: "artillery" }); PUT("g2", "british", [1682, 512], { type: "artillery" }); Object.entries(BL).forEach(([a, p]) => PUT(a, "allies", p)); Object.entries(C).forEach(([a, p]) => PUT(a, "british", p));
+const R_ = Object.keys(RD), N_ = ["n1", "n2", "n3"], H_ = ["h1", "h2", "h3"], S_ = ["s1", "s2", "s3", "s4"], B_ = [...N_, ...H_, ...S_];
+BANR("baum", "Baum", "british", "r5", 1.2, [-330, 70], t9 - 0.4); BANR("stark", "Stark", "allies", "s5", 0.6, [150, 110]);
+SET(N_, [[1470, 372], [1530, 348], [1600, 345]], 0.2, tCan + 0.4); SET(H_, [[1445, 500], [1480, 560], [1545, 585]], 0.2, tCan + 0.5); SET(S_, [[1745, 370], [1772, 430], [1766, 492], [1735, 556]], 0.4, tCan + 0.6);
+GUN("g1", "s1", tCan); GUN("g2", "s4", tCan + 0.5); VOL(R_, B_, tBest - 0.2, 5); VOL(N_, R_, tBest + 0.7, 7); VOL(H_, R_, tBest + 1.1, 7); VOL(S_, R_, tBest + 1.6, 7);
+SET(N_, [[1492, 392], [1545, 374], [1606, 370]], tDk - 0.9, tDk + 0.5); SET(H_, [[1470, 492], [1505, 548], [1560, 560]], tDk - 0.9, tDk + 0.5); LEAVE("r1", tDk - 0.5, 20, 24); LEAVE("r2", tDk, 0, 34); VOL(B_, ["r3", "r4", "r5"], tDk + 0.7, 6); LEAVE("r3", tDk + 1.0, -20, 20); LEAVE("r5", tDk + 1.3, 14, -14); LEAVE("r4", tDk + 1.6, 0, -24); LEAVE("g1", tDk + 1.3); LEAVE("g2", tDk + 1.7);
+LIGHT("dusk", tDk, 3.0, 0.4);
+SET(["c1", "c2", "c3"], [[1180, 1010], [1120, 1085], [1060, 1160]], 1.0, tCol + 0.4); SET(S_, [[1400, 800], [1360, 850], [1330, 905], [1290, 960]].map((p) => [p[0] + 60, p[1]]), tDk + 1.6, tCol + 1.6); GO("s5", tDk + 1.6, tCol + 1.8, [1560, 860]);
+BANR("breymann", "Breymann", "british", "c2", tCol - 0.6, [-60, -90], t9 - 0.2); VOL(["c1", "c2", "c3"], S_, tCol + 1.0, 6); VOL(S_, ["c1", "c2", "c3"], tCol + 1.8, 8); BY(["c1", "c2", "c3"], -260, 150, t9 - 0.2, t2 + 2); LEAVE("c1", t9 + 0.4, -60, 40); LEAVE("c3", t2, -80, 40);
+PAPERS("left:90px;top:520px", t2 - 0.3, [["ABOUT 900", t9, 84], ["DEAD OR PRISONERS", tDead, 46, OX]]);
+SET(["n1", "n2", "h1"], [[1540, 440], [1600, 430], [1560, 500]], t9, t2 + 1);
+PAPERS("left:90px;top:520px", END - 0.4, [["TWO MONTHS LATER", t2, 48], ["THE WHOLE ARMY", w(k, "whole army"), 62], ["LAID DOWN ITS GUNS", tGun, 54, OX]]); LIGHT("day", t2 - 0.2, 2.0, 0.4);
+SMOKE(1.75, 1.8); SHOOTCAM(KEYS);

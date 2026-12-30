@@ -1,0 +1,6 @@
+// K5b: the ring closes round the hill
+LIVING({ clouds: 0.08, light: "day" });
+const T0 = w("k-5", "He closed"), T1 = w("k-5", "And he helped"), KEYS = [[0, 1580, 480, 1.7], [T0, 1580, 480, 1.75], [T1, 1585, 478, 2.25, "sine.inOut"], [END, 1585, 478, 2.25]]; CAM_KEYS = KEYS; BW.dateNow(DAY);
+[["r1", 1530, 440], ["r2", 1585, 424], ["r3", 1640, 446], ["r4", 1615, 498], ["r5", 1552, 500]].forEach(([q, x, y]) => PUT(q, "british", [x, y])); const BL = { n1: [1380, 280], n2: [1510, 230], n3: [1640, 250], h1: [1350, 560], h2: [1430, 670], h3: [1560, 700], s1: [1850, 360], s2: [1880, 440], s3: [1870, 520], s4: [1820, 600] }; Object.entries(BL).forEach(([q, p]) => PUT(q, "allies", p)); BANR("stark", "Stark", "allies", "s2", T0 + 0.05, [130, 60]);
+const X = { n1: [1478, 382], n2: [1535, 358], n3: [1598, 350], h1: [1460, 498], h2: [1490, 556], h3: [1552, 584], s1: [1712, 380], s2: [1722, 440], s3: [1712, 500], s4: [1668, 556] }; Object.entries(X).forEach(([q, p], i) => GO(q, T0 + 0.04 * i, T0 + 2.4, p)); VOL(["n1", "n2", "n3", "h1", "h2", "h3", "s1", "s3", "s4"], ["r1", "r2", "r3", "r4", "r5"], T0 + 2.6, 8);
+SMOKE(1.75, 1.9); SHOOTCAM(KEYS);

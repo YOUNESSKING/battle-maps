@@ -1,0 +1,19 @@
+{
+ "name": "closew",
+ "center": [
+  42.9325,
+  -73.306
+ ],
+ "zoom": 14,
+ "origin_world_px": [
+  1241635,
+  1541458
+ ],
+ "size": [
+  2880,
+  1620
+ ],
+ "meters_per_px": 7.0,
+ "sea_below": 0.5,
+ "credit": "Terrain: Mapzen / AWS Terrain Tiles (open data)"
+}

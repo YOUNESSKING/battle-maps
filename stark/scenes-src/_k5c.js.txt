@@ -1,0 +1,5 @@
+// K5c: the last road is shut
+LIVING({ clouds: 0.08, light: "dusk", lightK: 0.3 });
+const T0 = w("k-5", "And he helped"), T1 = w("k-5", "These are"), KEYS = [[0, 1410, 700, 1.5], [T0, 1410, 700, 1.5], [T0 + 2.6, 1390, 600, 1.95, "sine.inOut"], [END, 1385, 600, 2.05, "sine.inOut"]]; CAM_KEYS = KEYS; BW.dateNow(DAY);
+[["r1", 1345, 690], ["r2", 1410, 705], ["r3", 1360, 760], ["r4", 1425, 775], ["q1", 1395, 850]].forEach(([q, x, y]) => PUT(q, "british", [x, y])); [["m1", 1165, 740], ["m2", 1160, 830], ["g2", 1290, 1010], ["g3", 1400, 1000], ["f1", 1640, 800], ["f2", 1660, 880], ["s1", 1560, 575], ["s2", 1590, 545], ["s3", 1540, 540]].forEach(([q, x, y]) => PUT(q, "allies", [x, y])); PUT("k1", "allies", [1620, 580], { type: "artillery" }); BANR("burgoyne", "Burgoyne", "british", "r4", T0 + 0.1, [170, 60], T1 - 0.1);
+GO("s1", T0, T0 + 2.3, [1398, 560]); GO("s2", T0 + 0.1, T0 + 2.5, [1392, 505]); GO("s3", T0 + 0.1, T0 + 2.4, [1330, 480]); GO("k1", T0 + 0.1, T0 + 2.8, [1335, 570]); GO("r1", T0 + 1.2, T0 + 3, [1362, 640]); GUN("k1", "r1", T0 + 3.2); GO("r1", T0 + 3.5, T0 + 5, [1345, 690]); SMOKE(3.49, 1.8); SHOOTCAM(KEYS);

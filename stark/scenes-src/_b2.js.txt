@@ -1,0 +1,27 @@
+// B2 (a-7 to a-9), map charlestown. The stone wall grows across the beach; the mark; the light infantry comes on, no shot; the volley; the bank above.
+//@b0
+LIVING({ clouds: 0.08, light: "day" });
+const a = "a-7", b = "a-8", c = "a-9", tB = w(a, "already forming"), tOver = w(a, "over the bank"), tTore = w(a, "They tore"), tPile = w(a, "piled"), tEdge = w(a, "edge of"), tRank = w(a, "three ranks"), tMark = w(a, "Then he marked"), t50 = w(a, "fifty yards"), tNob = w(a, "nobody"), tHo = w(b, "Howe's"), tNot = w(b, "They were not"), tExp = w(b, "They expected"), tWall = w(b, "wall"), tOn = w(b, "They came on"), tReach = w(b, "reached the mark"), tFire = w(c, "The whole"), tRest = w(c, "The rest"), tNext = w(c, "The next"), t96 = w(c, "ninety"), tBank = w(c, "On the bank"), t3 = w(c, "three times"), tBack = w(c, "it was thrown"), tMost = w(c, "Most of"), tLost = w(c, "lost three"), tNine = w(c, "and many");
+const KEYS = [[0, 1700, 720, 1.9], [tB + 0.5, 1760, 755, 2.1, "power2.out"], [tOver + 0.5, 1590, 670, 3.6, "sine.inOut"], [tRank, 1590, 660, 4.1, "sine.inOut"], [tMark + 0.8, 1615, 672, 3.5, "sine.inOut"], [tHo + 1.2, 1690, 700, 2.7, "sine.inOut"], [tExp, 1665, 690, 3.0, "sine.inOut"], [tOn, 1640, 680, 3.5, "sine.inOut"], [tReach + 0.3, 1625, 674, 3.9, "sine.inOut"], [tFire + 1.5, 1630, 676, 3.75, "sine.inOut"], [tNext, 1650, 690, 3.1, "sine.inOut"], [tBank + 0.5, 1600, 760, 2.5, "sine.inOut"], [tMost, 1600, 765, 2.6, "sine.inOut"], [END, 1595, 775, 2.35, "sine.inOut"]]; CAM_KEYS = KEYS;
+BW.dateNow(DAY); FORT(); HAYFENCE(); STONES(tTore + 0.3, tEdge + 0.6);
+PUT("e1", "allies", [1534, 934]); PUT("e2", "allies", [1556, 896]); [["k1", 0.12], ["k2", 0.34], ["k3", 0.56]].forEach(([q, u]) => PUT(q, "allies", AT_FENCE(u))); PUT("s2", "allies", AT_FENCE(0.79)); PUT("s1", "allies", [1545, 625]); PUT("s3", "allies", [1536, 650]); PUT("s4", "allies", [1522, 636]);
+["s1", "s3", "s4"].forEach((q, i) => GO(q, tOver - 0.3 + 0.15 * i, tTore + 0.8, [[1576, 640], [1562, 648], [1566, 628]][i])); ["s1", "s3", "s4"].forEach((q, i) => GO(q, tPile, tRank + 0.4 + 0.3 * i, [[1575, 647], [1562, 636], [1549, 625]][i])); ["s1", "s3", "s4"].forEach((q, i) => PULSE(q, tRank + 0.8 + 0.25 * i, 1.15));
+BANR("stark", "Stark", "allies", "s4", 0.3, [-170, 50]); 
+const L_ = ["l1", "l2", "l3", "l4"], W_ = ["g1", "g2", "g3", "g4", "g5", "g6"]; [["l1", 1885, 790], ["l2", 1920, 800], ["l3", 1955, 812], ["l4", 1990, 824]].forEach(([q, x, y]) => PUT(q, "british", [x, y])); [["g1", 1850, 860], ["g2", 1885, 890], ["g3", 1830, 910], ["g4", 1920, 860], ["g5", 1865, 930], ["g6", 1900, 930]].forEach(([q, x, y]) => PUT(q, "british", [x, y]));
+SET(L_, [[1800, 768], [1832, 776], [1864, 786], [1896, 797]], tB, tTore); SET(W_, [[1760, 815], [1788, 850], [1740, 860], [1830, 830], [1775, 895], [1815, 885]], tB, tTore + 2);
+// the mark, 50 yards out (26 map px)
+{ const r = GMAP(`<g stroke="#5b4526" stroke-width="2.2" stroke-linecap="round"><line x1="1627" y1="664" x2="1621" y2="673"/><line x1="1627" y1="664" x2="1627" y2="652"/></g><circle cx="1625" cy="668" r="7" fill="none" stroke="#c22a2a" stroke-width="1.8"/>`); gsap.set(r, { opacity: 0 }); tl.to(r, { opacity: 1, duration: 0.1 }, tMark - 0.05); tl.to(r, { opacity: 0, duration: 0.5 }, tBank); }
+PAPERS("right:110px;top:300px", tHo - 0.2, [["ABOUT 50 YARDS", t50, 54], ["NOBODY FIRES", tNob, 42, OX]]);
+// up the beach in a column: no shot
+const BEACH = [[1755, 742], [1718, 730], [1684, 710], [1650, 688], [1632, 674]]; TAG("l1", "LIGHT INFANTRY", 60, -76, w(b, "light infantry"), tExp, 34);
+[[4, 0], [3, 1], [2, 2], [1, 3]].forEach(([n, i]) => { VIA(L_[i], BEACH.slice(0, n), tHo - 0.6 + 0.2 * i, tOn); }); L_.forEach((q, i) => GO(q, tOn, tReach + 0.05, [[1632, 674], [1656, 692], [1684, 710], [1716, 730]][i], "none"));
+BANR("howe", "Howe", "british", "l3", tHo, [150, -40], tNext);
+// the volley
+VOL(["s1", "s3", "s4"], ["l1", "l2"], tFire - 0.12, 14); VOL(["s2", "s1"], ["l2", "l1"], tFire + 0.8, 12); LEAVE("l1", tFire + 0.7, 5, 4); VOL(["s3", "s4"], ["l2"], tFire + 1.5, 10); LEAVE("l2", tFire + 1.7, 8, 6);
+VIA("l3", [[1755, 745], [1850, 785]], tRest - 0.2, tNext); VIA("l4", [[1780, 752], [1890, 800]], tRest - 0.4, tNext); THIN("l3", tRest, 0.75);
+PAPERS("right:110px;top:300px", tBank - 0.2, [["96 DEAD ON THE BEACH", t96, 50], ["ONE MAN'S COUNT THE NEXT DAY", t96 + 1.2, 28, OX]]);
+// above, three times
+const FR = [[1610, 735], [1590, 775], [1566, 815], [1640, 765], [1616, 805], [1590, 845]], RT = FR.map((p, i) => [p[0] + 62, p[1] + 38]); SET(W_, RT, tNext, tBank); const D_ = ["k1", "k2", "k3", "s2"], X3 = [tBank + 0.5, t3 - 0.5, tBack + 0.7];
+X3.forEach((t, n) => { const A = W_.slice(0, 3); SET(A, FR.slice(0, 3), t - 0.6, t + 0.5, 0.05, "power1.in"); VOL(D_, A, t + 0.55, 10); VOL(A, D_, t + 0.85, 5); SET(A, RT.slice(0, 3), t + 0.95, t + 1.9); }); LEAVE("g2", tBack + 1.7, 16, 10); THIN("g1", tMost, 0.7); THIN("g3", tLost, 0.6); THIN("g4", tNine, 0.7);
+READ("tenths", tMost - 0.1, END - 0.2, [[tLost - 0.6, tLost - 0.3], SPAN(c, "lost three", "nine tenths"), [w(c, "nine tenths", 1, true), w(c, "nine tenths", 1, true) + 0.2]]); VOL(["g4", "g1"], D_, tMost + 1.2, 5); VOL(D_, ["g1", "g3", "g4"], tLost, 8); SET(["g1", "g3", "g4", "g5", "g6"], [[1730, 810], [1720, 850], [1770, 815], [1720, 895], [1765, 880]], tLost + 0.6, END + 0.5);
+SMOKE(1.76, 3.0); SHOOTCAM(KEYS);

@@ -1,0 +1,22 @@
+// B1 (a-4 to a-6), map charlestown (1.76 m / map px). 17 June 1775: over the Neck under the ships' guns at a slow pace; down to the rail fence; the open beach beyond its end.
+//@b0
+LIVING({ clouds: 0.08, light: "day" });
+const a = "a-4", b = "a-5", c = "a-6", tNeck = w(a, "narrow neck"), tFireA = w(a, "were firing"), tTwo = w(a, "Two regiments"), tSt = w(a, "Stark's men"), tDe = w(a, "Henry"), tFast = w(a, "go faster"), tQ = w(a, "one fresh"), tKeep = w(a, "And he kept"), tRail = w(b, "rail fence"), tKn = w(b, "Thomas"), tHay = w(b, "stuffing"), tWall = w(b, "It looked"), tStop = w(b, "It would not"), tChe = w(b, "three cheers"), tRan = w(b, "they ran"), tLook = w(c, "Then he"), tFsp = w(c, "The fence stopped"), tBe = w(c, "beach"), tOpen = w(c, "It was open"), tPl = w(c, "It was so"), tMiss = w(c, "not miss");
+const KEYS = [[0, 1080, 520, 1.6], [tNeck + 0.8, 1040, 480, 2.4, "power2.out"], [tSt, 1050, 480, 2.55, "sine.inOut"], [tQ, 1070, 500, 2.8, "sine.inOut"], [tKeep + 1.5, 1110, 530, 2.5, "sine.inOut"], [tRail + 0.6, 1480, 730, 2.2, "sine.inOut"], [tHay + 1, 1520, 730, 3.0, "sine.inOut"], [tStop + 1, 1510, 725, 3.15, "sine.inOut"], [tChe, 1440, 715, 2.6, "sine.inOut"], [tRan + 2.0, 1520, 715, 2.9, "sine.inOut"], [tFsp, 1560, 680, 3.5, "sine.inOut"], [tBe + 0.6, 1600, 670, 4.0, "sine.inOut"], [tOpen + 2, 1560, 640, 3.0, "sine.inOut"], [END, 1610, 675, 3.0, "sine.inOut"]]; CAM_KEYS = KEYS;
+BW.dateNow(DAY); FORT(); HAYFENCE(tHay, tStop);
+[["o1", 985, 400], ["o2", 1010, 425], ["o3", 952, 418], ["o4", 975, 445]].forEach(([q, x, y]) => PUT(q, "allies", [x, y])); [["s1", 900, 376], ["s2", 868, 362], ["s3", 836, 350], ["s4", 804, 340]].forEach(([q, x, y]) => PUT(q, "allies", [x, y]));
+PUT("e1", "allies", [1534, 934]); PUT("e2", "allies", [1556, 896]); [["k1", 0.12], ["k2", 0.34], ["k3", 0.56]].forEach(([q, u]) => PUT(q, "allies", AT_FENCE(u)));
+PUT("v1", "british", [940, 760], { type: "artillery" }); PUT("v2", "british", [885, 690], { type: "artillery" });
+// the ships across the Neck: on their words, and slowly on
+[0.05, 1.2, 2.6, 4.2, 6.0, 8.2, 10.6].forEach((d, i) => GUN(i % 2 ? "v1" : "v2", [[1030, 440], [1052, 500], [1000, 470], [1045, 460]][i % 4], tFireA + d));
+["o1", "o2", "o3", "o4"].forEach((q, i) => GO(q, tTwo, tSt, [[968, 392], [1000, 398], [942, 402], [962, 420]][i]));
+const ROAD = [[980, 414], [1037, 456], [1049, 500], [1068, 530], [1102, 540], [1159, 560], [1241, 632], [1330, 690]]; ["s1", "s2", "s3", "s4"].forEach((q, i) => VIA(q, ROAD.slice(0, 7 - i), tSt - 1.2 + 0.2 * i, tRail - 0.6 + 0.2 * i));
+BANR("stark", "Stark", "allies", "s1", tSt, [90, -70]); BANR("dearborn", "Dearborn", "allies", "s3", tDe, [-130, 150], tRail - 1.5);
+READ("fresh", tQ - 0.4, tKeep + 1.2, [SPAN(a, "one fresh", "in action is")]); 
+BANR("knowlton", "Knowlton", "allies", "k1", tKn, [-150, 90], tFsp); TAG("k3", "A FENCE AND HAY", 230, 40, tWall, tStop + 1.8, 34); PULSE("k1", tHay); PULSE("k2", tHay + 0.4); PULSE("k3", tHay + 0.8);
+["s1", "s2", "s3", "s4"].forEach((q, i) => GO(q, tRail, tChe - 0.3, [[1420, 660], [1396, 638], [1372, 660], [1396, 682]][i])); ["s1", "s2", "s3", "s4"].forEach((q) => { PULSE(q, tChe); PULSE(q, tChe + 0.45); PULSE(q, tChe + 0.9); });
+SET(["s1", "s2", "s3", "s4"], [AT_FENCE(0.96, 20), AT_FENCE(0.77), AT_FENCE(0.9, 46), AT_FENCE(0.68, 44)], tRan, tRan + 1.9, 0.08, "power1.in");
+GO("s1", tLook, tFsp + 0.6, [1572, 646]); PINGAP: { const r = GMAP(`<circle cx="1600" cy="656" r="22" fill="none" stroke="#c22a2a" stroke-width="2.6"/><path d="M1760,752 C1720,722 1670,692 1612,662" fill="none" stroke="#c22a2a" stroke-width="3.4" stroke-dasharray="7 5" opacity="0"/>`), [ci, pa] = r.children; gsap.set(ci, { opacity: 0 }); tl.to(ci, { opacity: 1, duration: 0.09 }, tBe - 0.05); tl.to(pa, { opacity: 0.95, duration: 0.5 }, tOpen); tl.to(r, { opacity: 0, duration: 0.4 }, END - 0.5); }
+[["b1", 1935, 800], ["b2", 1985, 815], ["b3", 1950, 850], ["b4", 2005, 860]].forEach(([q, x, y]) => PUT(q, "british", [x, y])); ["b1", "b2", "b3", "b4"].forEach((q, i) => GO(q, tOpen, END, [1840 + 40 * (i % 2), 800 + 40 * (i >> 1)]));
+READ("beach", tPl - 0.3, END - 0.2, [SPAN(c, "so plain", "enemy could"), [tMiss, w(c, "not miss", 1, true)]], { w: 1240 });
+SMOKE(1.76, 2.6); SHOOTCAM(KEYS);
