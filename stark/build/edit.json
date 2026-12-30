@@ -94,7 +94,7 @@
    "speed": 1,
    "dissolve": 0,
    "matte": "cloud",
-   "from": 81.12,
+   "from": 81.44,
    "_": "the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"
   },
   {
@@ -120,7 +120,7 @@
     "renders_v5/k5b.mp4"
    ],
    "dissolve": 0,
-   "from": 86.5
+   "from": 86.84
   },
   {
    "id": "k5c",
@@ -133,7 +133,7 @@
     "renders_v5/k5c.mp4"
    ],
    "dissolve": 0,
-   "from": 90.9
+   "from": 91.24
   },
   {
    "id": "d2",
@@ -181,7 +181,7 @@
    "speed": 1,
    "dissolve": 0,
    "matte": "cloud",
-   "from": 197.04,
+   "from": 197.37,
    "_": "the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"
   },
   {
@@ -283,7 +283,7 @@
    "speed": 1,
    "dissolve": 0,
    "matte": "cloud",
-   "from": 638.68,
+   "from": 638.45,
    "_": "the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"
   },
   {
@@ -397,7 +397,7 @@
    "speed": 1,
    "dissolve": 0,
    "matte": "cloud",
-   "from": 1076.66,
+   "from": 1079.77,
    "_": "the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"
   },
   {
@@ -487,25 +487,25 @@
   {
    "id": "dive_k",
    "dir": "down",
-   "cut": 82.32,
+   "cut": 82.64,
    "slow": 1.7
   },
   {
    "id": "dive_b",
    "dir": "down",
-   "cut": 198.24,
+   "cut": 198.57,
    "slow": 1.7
   },
   {
    "id": "dive_w",
    "dir": "down",
-   "cut": 639.88,
+   "cut": 639.65,
    "slow": 1.7
   },
   {
    "id": "dive_s",
    "dir": "down",
-   "cut": 1077.86,
+   "cut": 1080.97,
    "slow": 1.7
   }
  ],
@@ -541,26 +541,26 @@
  "fx": [],
  "air": [
   {
-   "a": 79.12,
-   "b": 83.92,
+   "a": 79.44,
+   "b": 84.24,
    "db": -23,
    "what": "the fall into the map: dive_k"
   },
   {
-   "a": 195.04,
-   "b": 199.84,
+   "a": 195.37,
+   "b": 200.17,
    "db": -23,
    "what": "the fall into the map: dive_b"
   },
   {
-   "a": 636.68,
-   "b": 641.48,
+   "a": 636.45,
+   "b": 641.25,
    "db": -23,
    "what": "the fall into the map: dive_w"
   },
   {
-   "a": 1074.66,
-   "b": 1079.46,
+   "a": 1077.77,
+   "b": 1082.57,
    "db": -23,
    "what": "the fall into the map: dive_s"
   },
@@ -571,44 +571,44 @@
    "what": "up from the battle: rise_s1"
   },
   {
-   "a": 101.25,
-   "b": 104.65,
+   "a": 101.57,
+   "b": 104.97,
    "db": -27,
    "what": "up from the battle: rise_k5"
   },
   {
-   "a": 389.36,
-   "b": 392.76,
+   "a": 386.88,
+   "b": 390.28,
    "db": -27,
    "what": "up from the battle: rise_b"
   },
   {
-   "a": 916.45,
-   "b": 921.35,
+   "a": 920.82,
+   "b": 925.72,
    "db": -27,
    "what": "up from the battle: rise_w"
   },
   {
-   "a": 1223.87,
-   "b": 1227.27,
+   "a": 1229.46,
+   "b": 1232.86,
    "db": -27,
    "what": "up from the battle: rise_s"
   },
   {
-   "a": 497.43,
-   "b": 499.43,
+   "a": 496.15,
+   "b": 498.15,
    "db": -30,
    "what": "the camera swings to the next map"
   },
   {
-   "a": 953.78,
-   "b": 955.78,
+   "a": 958.25,
+   "b": 960.25,
    "db": -30,
    "what": "the camera swings to the next map"
   },
   {
-   "a": 1273.65,
-   "b": 1280.35,
+   "a": 1279.97,
+   "b": 1286.67,
    "db": -31,
    "what": "the last pull-back"
   }

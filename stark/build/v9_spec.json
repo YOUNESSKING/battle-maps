@@ -45,15 +45,15 @@
   "words": [
    {
     "text": "1777",
-    "t": 2.09
+    "t": 1.7
    },
    {
     "text": "NEW YORK",
-    "t": 3.56
+    "t": 3.48
    },
    {
     "text": "AMERICAN REVOLUTION",
-    "t": 4.77
+    "t": 4.64
    }
   ]
  },
@@ -84,25 +84,25 @@
   "key_span": 92
  },
  "dive1": {
-  "start_f": 151,
-  "end_f": 202,
-  "orbit_frames": 196,
+  "start_f": 147,
+  "end_f": 198,
+  "orbit_frames": 192,
   "ring": [
    0.507,
    0.795
   ],
   "top_zoom": 12.0,
-  "drop_from_f": 157,
+  "drop_from_f": 153,
   "drop_frames": 20,
-  "cloud_in_f": 168,
-  "swap_f": 176,
+  "cloud_in_f": 164,
+  "swap_f": 172,
   "fall_frames": 24,
-  "own_frames_from_f": 182,
-  "clean_f": 198
+  "own_frames_from_f": 178,
+  "clean_f": 194
  },
  "move": {
-  "start_f": 656,
-  "end_f": 671,
+  "start_f": 659,
+  "end_f": 674,
   "desk_frame": 9,
   "swing": 0.9,
   "ref": [
@@ -133,8 +133,8 @@
   ]
  },
  "dive2": {
-  "start_f": 856,
-  "end_f": 904,
+  "start_f": 859,
+  "end_f": 907,
   "desk_last_frame": 194,
   "pin": [
    0.505,
@@ -142,9 +142,9 @@
   ],
   "push": 3.4,
   "push_frames": 44,
-  "cloud_in_f": 871,
-  "jump_f": 893,
-  "lands_t": 30.83,
+  "cloud_in_f": 874,
+  "jump_f": 896,
+  "lands_t": 30.93,
   "_": "4 frames longer than the cut to s1 (554): the assembly dissolves them into the cloud pass 'dive1b', where the clouds part over the battle scene itself (no bare ridge)"
  },
  "rise": null,
@@ -157,35 +157,35 @@
  "opening_cues": [
   {
    "id": "title-1777",
-   "t": 2.09,
-   "frame": 62,
+   "t": 1.7,
+   "frame": 51,
    "words": "seventeen seventy-seven",
-   "word_start": 2.09,
-   "word_end": 3.35
+   "word_start": 1.7,
+   "word_end": 3.23
   },
   {
    "id": "title-new-york",
-   "t": 3.56,
-   "frame": 106,
+   "t": 3.48,
+   "frame": 104,
    "words": "New York",
-   "word_start": 3.56,
-   "word_end": 4.13
+   "word_start": 3.48,
+   "word_end": 4.03
   },
   {
    "id": "title-american-revolution",
-   "t": 4.77,
-   "frame": 143,
+   "t": 4.64,
+   "frame": 139,
    "words": "American Revolution",
-   "word_start": 4.77,
-   "word_end": 6.02
+   "word_start": 4.64,
+   "word_end": 5.66
   },
   {
    "id": "pin-bennington",
-   "t": 27.35,
-   "frame": 820,
+   "t": 27.44,
+   "frame": 823,
    "words": "Bennington",
-   "word_start": 27.35,
-   "word_end": 28.19
+   "word_start": 27.44,
+   "word_end": 28.09
   }
  ],
  "cuts": [],
@@ -196,12 +196,12 @@
   "dir": "sound/free",
   "stem": "build/v9/fx_stem.wav",
   "voice_stem": "build/v9/voice_stem.wav",
-  "stem_seconds": 33.0,
+  "stem_seconds": 33.1,
   "cues": [
    {
     "kind": "bed",
     "t": 0.0,
-    "to": 6.73,
+    "to": 6.6,
     "skip": 2.0,
     "db": -27,
     "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
@@ -211,7 +211,7 @@
    },
    {
     "kind": "hit",
-    "t": 2.09,
+    "t": 1.7,
     "db": -7,
     "tail": 1.6,
     "tail_fade": 1.0,
@@ -222,7 +222,7 @@
    },
    {
     "kind": "hit",
-    "t": 3.56,
+    "t": 3.48,
     "db": -8,
     "tail": 0.9,
     "tail_fade": 0.7,
@@ -233,7 +233,7 @@
    },
    {
     "kind": "hit",
-    "t": 4.77,
+    "t": 4.64,
     "db": -8,
     "tail": 0.9,
     "tail_fade": 0.7,
@@ -244,7 +244,7 @@
    },
    {
     "kind": "rise",
-    "t": 5.95,
+    "t": 5.82,
     "db": -16,
     "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "file": "air riser.wav",
@@ -253,7 +253,7 @@
    },
    {
     "kind": "wind",
-    "t": 5.98,
+    "t": 5.85,
     "db": -13,
     "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "file": "air drop.wav",
@@ -262,7 +262,7 @@
    },
    {
     "kind": "landing",
-    "t": 6.48,
+    "t": 6.35,
     "db": -15,
     "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "file": "land book.wav",
@@ -271,7 +271,7 @@
    },
    {
     "kind": "landing",
-    "t": 6.48,
+    "t": 6.35,
     "db": -8,
     "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "file": "land deep.wav",
@@ -282,7 +282,7 @@
    },
    {
     "kind": "whoosh",
-    "t": 22.1,
+    "t": 22.2,
     "db": -19,
     "tail": 0.5,
     "tail_fade": 0.4,
@@ -293,7 +293,7 @@
    },
    {
     "kind": "wind",
-    "t": 29.83,
+    "t": 29.93,
     "db": -13,
     "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "file": "air dive.wav",
@@ -302,7 +302,7 @@
    },
    {
     "kind": "landing",
-    "t": 30.83,
+    "t": 30.93,
     "db": -13,
     "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
     "file": "land book.wav",
@@ -311,7 +311,7 @@
    },
    {
     "kind": "landing",
-    "t": 30.83,
+    "t": 30.93,
     "db": -12,
     "tail": 0.35,
     "tail_fade": 0.25,
@@ -336,8 +336,8 @@
   ]
  },
  "desk_shot": {
-  "from": 22.37,
-  "to": 28.53,
+  "from": 22.47,
+  "to": 28.63,
   "uv_dump": "/home/user/kits/first-light/work_stark/v9/v9_atlas_uv.json",
   "print_canvas": [
    4740,
