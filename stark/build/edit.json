@@ -1,28 +1,747 @@
 {
- "_": "THE EDIT of the film (format: tools/README_km.md). Times are film seconds, or a paragraph id with an offset ('q-1', 'h-5.end +0.1'). A piece runs from its 'from' to the next piece's 'from'.",
+ "_": "THE EDIT of the film, WRITTEN BY tools/make_edit.py (edit that). Format: tools/README_km.md. Times are film seconds, or a paragraph id with an offset. A piece runs from its 'from' to the next piece's 'from'.",
  "tail": 16,
+ "tail_live": 1,
  "tail_zoom": 0.04,
  "end_fade": 1.5,
  "key_rows": [
   [
    "blue",
-   "TODO"
+   "AMERICANS"
   ],
   [
    "red",
-   "TODO"
+   "BRITISH AND GERMANS"
   ]
  ],
- "pieces": [],
+ "pieces": [
+  {
+   "id": "open",
+   "kind": "clip",
+   "with": "v9_opening",
+   "from": 0,
+   "src": [
+    {
+     "path": "build/v9/opening.mp4",
+     "start": 0
+    }
+   ],
+   "_": "the V9 opening (tools/assemble_v9_km.sh); film frames 0-848"
+  },
+  {
+   "id": "v9_home",
+   "kind": "desk",
+   "paras": [
+    "k-1",
+    "k-1"
+   ],
+   "src": [
+    "desk/renders_p/v9_home.mp4",
+    {
+     "path": "desk/renders/v9_home.mp4",
+     "fallback": true
+    }
+   ],
+   "pre": 1.0,
+   "without": "v9_opening",
+   "from": 0
+  },
+  {
+   "id": "s1",
+   "kind": "stylew",
+   "paras": [
+    "k-2",
+    "k-2"
+   ],
+   "src": [
+    "renders_v5/s1.mp4"
+   ],
+   "dissolve": 0,
+   "if": {
+    "v9_opening": {
+     "from": 28.3,
+     "dissolve": 4
+    }
+   }
+  },
+  {
+   "id": "d1",
+   "kind": "desk",
+   "paras": [
+    "k-3",
+    "k-4"
+   ],
+   "src": [
+    "desk/renders_p/d1.mp4",
+    {
+     "path": "desk/renders/d1.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 0
+  },
+  {
+   "id": "dive_k",
+   "kind": "dive",
+   "src": [
+    {
+     "path": "build/dive/b/f%04d.jpg",
+     "first": 176,
+     "min_frames": 47
+    }
+   ],
+   "src_in": 0.2,
+   "speed": 1,
+   "dissolve": 0,
+   "matte": "cloud",
+   "from": 81.12,
+   "_": "the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"
+  },
+  {
+   "id": "k5a",
+   "kind": "stylew",
+   "paras": [
+    "k-5",
+    "k-5"
+   ],
+   "src": [
+    "renders_v5/k5a.mp4"
+   ],
+   "dissolve": 0
+  },
+  {
+   "id": "k5b",
+   "kind": "stylew",
+   "paras": [
+    "k-5",
+    "k-5"
+   ],
+   "src": [
+    "renders_v5/k5b.mp4"
+   ],
+   "dissolve": 0,
+   "from": 86.5
+  },
+  {
+   "id": "k5c",
+   "kind": "stylew",
+   "paras": [
+    "k-5",
+    "k-5"
+   ],
+   "src": [
+    "renders_v5/k5c.mp4"
+   ],
+   "dissolve": 0,
+   "from": 90.9
+  },
+  {
+   "id": "d2",
+   "kind": "desk",
+   "paras": [
+    "k-6",
+    "a-1"
+   ],
+   "src": [
+    "desk/renders_p/d2.mp4",
+    {
+     "path": "desk/renders/d2.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 0
+  },
+  {
+   "id": "d2b",
+   "kind": "desk",
+   "paras": [
+    "a-2",
+    "a-3"
+   ],
+   "src": [
+    "desk/renders_p/d2b.mp4",
+    {
+     "path": "desk/renders/d2b.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 14
+  },
+  {
+   "id": "dive_b",
+   "kind": "dive",
+   "src": [
+    {
+     "path": "build/dive/b/f%04d.jpg",
+     "first": 176,
+     "min_frames": 47
+    }
+   ],
+   "src_in": 0.2,
+   "speed": 1,
+   "dissolve": 0,
+   "matte": "cloud",
+   "from": 197.04,
+   "_": "the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"
+  },
+  {
+   "id": "b1",
+   "kind": "stylew",
+   "paras": [
+    "a-4",
+    "a-6"
+   ],
+   "src": [
+    "renders_v5/b1.mp4"
+   ],
+   "dissolve": 0
+  },
+  {
+   "id": "b2",
+   "kind": "stylew",
+   "paras": [
+    "a-7",
+    "a-9"
+   ],
+   "src": [
+    "renders_v5/b2.mp4"
+   ],
+   "dissolve": 8
+  },
+  {
+   "id": "b3",
+   "kind": "stylew",
+   "paras": [
+    "a-10",
+    "a-11"
+   ],
+   "src": [
+    "renders_v5/b3.mp4"
+   ],
+   "dissolve": 8
+  },
+  {
+   "id": "d3",
+   "kind": "desk",
+   "paras": [
+    "a-12",
+    "b-3"
+   ],
+   "src": [
+    "desk/renders_p/d3.mp4",
+    {
+     "path": "desk/renders/d3.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 0
+  },
+  {
+   "id": "d4",
+   "kind": "desk",
+   "paras": [
+    "b-4",
+    "b-5"
+   ],
+   "src": [
+    "desk/renders_p/d4.mp4",
+    {
+     "path": "desk/renders/d4.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 0,
+   "swing": 14
+  },
+  {
+   "id": "d5",
+   "kind": "desk",
+   "paras": [
+    "b-6",
+    "b-8"
+   ],
+   "src": [
+    "desk/renders_p/d5.mp4",
+    {
+     "path": "desk/renders/d5.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 12
+  },
+  {
+   "id": "dive_w",
+   "kind": "dive",
+   "src": [
+    {
+     "path": "build/dive/clean/f%04d.jpg",
+     "first": 176,
+     "min_frames": 47
+    }
+   ],
+   "src_in": 0.2,
+   "speed": 1,
+   "dissolve": 0,
+   "matte": "cloud",
+   "from": 638.68,
+   "_": "the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"
+  },
+  {
+   "id": "w1",
+   "kind": "stylew",
+   "paras": [
+    "b-9",
+    "b-10"
+   ],
+   "src": [
+    "renders_v5/w1.mp4"
+   ],
+   "dissolve": 0
+  },
+  {
+   "id": "w2",
+   "kind": "stylew",
+   "paras": [
+    "b-11",
+    "b-12"
+   ],
+   "src": [
+    "renders_v5/w2.mp4"
+   ],
+   "dissolve": 8
+  },
+  {
+   "id": "w3",
+   "kind": "stylew",
+   "paras": [
+    "b-13",
+    "b-14"
+   ],
+   "src": [
+    "renders_v5/w3.mp4"
+   ],
+   "dissolve": 8
+  },
+  {
+   "id": "w4",
+   "kind": "stylew",
+   "paras": [
+    "b-15",
+    "b-18"
+   ],
+   "src": [
+    "renders_v5/w4.mp4"
+   ],
+   "dissolve": 8
+  },
+  {
+   "id": "d6",
+   "kind": "desk",
+   "paras": [
+    "b-19",
+    "b-19"
+   ],
+   "src": [
+    "desk/renders_p/d6.mp4",
+    {
+     "path": "desk/renders/d6.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 0
+  },
+  {
+   "id": "d7",
+   "kind": "desk",
+   "paras": [
+    "c-1",
+    "c-2"
+   ],
+   "src": [
+    "desk/renders_p/d7.mp4",
+    {
+     "path": "desk/renders/d7.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 0,
+   "swing": 14
+  },
+  {
+   "id": "d8",
+   "kind": "desk",
+   "paras": [
+    "c-3",
+    "c-4"
+   ],
+   "src": [
+    "desk/renders_p/d8.mp4",
+    {
+     "path": "desk/renders/d8.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 12
+  },
+  {
+   "id": "dive_s",
+   "kind": "dive",
+   "src": [
+    {
+     "path": "build/dive/s/f%04d.jpg",
+     "first": 176,
+     "min_frames": 47
+    }
+   ],
+   "src_in": 0.2,
+   "speed": 1,
+   "dissolve": 0,
+   "matte": "cloud",
+   "from": 1076.66,
+   "_": "the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"
+  },
+  {
+   "id": "g1",
+   "kind": "stylew",
+   "paras": [
+    "c-5",
+    "c-7"
+   ],
+   "src": [
+    "renders_v5/g1.mp4"
+   ],
+   "dissolve": 0
+  },
+  {
+   "id": "g2",
+   "kind": "stylew",
+   "paras": [
+    "c-8",
+    "c-10"
+   ],
+   "src": [
+    "renders_v5/g2.mp4"
+   ],
+   "dissolve": 8
+  },
+  {
+   "id": "d9",
+   "kind": "desk",
+   "paras": [
+    "e-1",
+    "e-2"
+   ],
+   "src": [
+    "desk/renders_p/d9.mp4",
+    {
+     "path": "desk/renders/d9.mp4",
+     "fallback": true
+    }
+   ],
+   "dissolve": 0
+  }
+ ],
  "switches": {
   "v9_opening": "build/v9/opening.mp4"
  },
  "patches": [],
- "passes": [],
- "clips": [],
+ "passes": [
+  {
+   "id": "dive1b",
+   "with": "v9_opening",
+   "dir": "down",
+   "cut": 28.3,
+   "slow": 1.7
+  },
+  {
+   "id": "dive1",
+   "without": "v9_opening",
+   "dir": "down",
+   "cut": "k-2"
+  },
+  {
+   "id": "rise_s1",
+   "dir": "up",
+   "cut": "k-3"
+  },
+  {
+   "id": "rise_k5",
+   "dir": "up",
+   "cut": "k-6"
+  },
+  {
+   "id": "rise_b",
+   "dir": "up",
+   "cut": "a-12"
+  },
+  {
+   "id": "rise_w",
+   "dir": "up",
+   "cut": "b-19"
+  },
+  {
+   "id": "rise_s",
+   "dir": "up",
+   "cut": "e-1"
+  },
+  {
+   "id": "dive_k",
+   "dir": "down",
+   "cut": 82.32,
+   "slow": 1.7
+  },
+  {
+   "id": "dive_b",
+   "dir": "down",
+   "cut": 198.24,
+   "slow": 1.7
+  },
+  {
+   "id": "dive_w",
+   "dir": "down",
+   "cut": 639.88,
+   "slow": 1.7
+  },
+  {
+   "id": "dive_s",
+   "dir": "down",
+   "cut": 1077.86,
+   "slow": 1.7
+  }
+ ],
+ "clips": [
+  {
+   "id": "rise_d6",
+   "at": "b-19",
+   "in": 0,
+   "dur": 3.6,
+   "src": [
+    "kit_shots/out/rise_d6.mp4"
+   ],
+   "dissolve": 0,
+   "dissolve_out": 4,
+   "sounds": true,
+   "_": "the real 3D rise off the field (tools/v9_rise_km.py); the clouds of rise_w open over it"
+  },
+  {
+   "id": "pullback",
+   "at": "end",
+   "in": 0,
+   "dur": 7.0,
+   "src": [
+    "kit_shots/out/pullback.mp4"
+   ],
+   "dissolve": 6,
+   "_": "the lamp-lit desk; the tail holds on its last frame"
+  }
+ ],
  "furniture_patch": {},
  "overlays": [],
  "cards": [],
  "fx": [],
- "beds": []
+ "air": [
+  {
+   "a": 79.12,
+   "b": 83.92,
+   "db": -23,
+   "what": "the fall into the map: dive_k"
+  },
+  {
+   "a": 195.04,
+   "b": 199.84,
+   "db": -23,
+   "what": "the fall into the map: dive_b"
+  },
+  {
+   "a": 636.68,
+   "b": 641.48,
+   "db": -23,
+   "what": "the fall into the map: dive_w"
+  },
+  {
+   "a": 1074.66,
+   "b": 1079.46,
+   "db": -23,
+   "what": "the fall into the map: dive_s"
+  },
+  {
+   "a": 55.94,
+   "b": 59.34,
+   "db": -27,
+   "what": "up from the battle: rise_s1"
+  },
+  {
+   "a": 101.25,
+   "b": 104.65,
+   "db": -27,
+   "what": "up from the battle: rise_k5"
+  },
+  {
+   "a": 389.36,
+   "b": 392.76,
+   "db": -27,
+   "what": "up from the battle: rise_b"
+  },
+  {
+   "a": 916.45,
+   "b": 921.35,
+   "db": -27,
+   "what": "up from the battle: rise_w"
+  },
+  {
+   "a": 1223.87,
+   "b": 1227.27,
+   "db": -27,
+   "what": "up from the battle: rise_s"
+  },
+  {
+   "a": 497.43,
+   "b": 499.43,
+   "db": -30,
+   "what": "the camera swings to the next map"
+  },
+  {
+   "a": 953.78,
+   "b": 955.78,
+   "db": -30,
+   "what": "the camera swings to the next map"
+  },
+  {
+   "a": 1273.65,
+   "b": 1280.35,
+   "db": -31,
+   "what": "the last pull-back"
+  }
+ ],
+ "sound_dir": "sound/free",
+ "beds": [
+  {
+   "track": "Lost Frontier",
+   "from": 0,
+   "to": 28.3,
+   "in": 0,
+   "fade_in": 1.5
+  },
+  {
+   "track": "The Descent",
+   "from": 28.3,
+   "to": "k-3",
+   "in": 0,
+   "xf": 1.5
+  },
+  {
+   "track": "Dissappointment",
+   "from": "k-3",
+   "to": "k-5",
+   "in": 0
+  },
+  {
+   "track": "The Escalation",
+   "from": "k-5",
+   "to": "k-6",
+   "in": 0
+  },
+  {
+   "track": "Relent",
+   "from": "k-6",
+   "to": "a-2",
+   "in": 0
+  },
+  {
+   "track": "Oppressive Gloom",
+   "from": "a-2",
+   "to": "a-4",
+   "in": 0
+  },
+  {
+   "track": "Grim League",
+   "from": "a-4",
+   "to": "a-7",
+   "in": 0
+  },
+  {
+   "track": "Dark Times",
+   "from": "a-7",
+   "to": "a-10",
+   "in": 0
+  },
+  {
+   "track": "Plaint",
+   "from": "a-10",
+   "to": "a-12",
+   "in": 0
+  },
+  {
+   "track": "On the Passing of Time",
+   "from": "a-12",
+   "to": "b-4",
+   "in": 0
+  },
+  {
+   "track": "Lost Time",
+   "from": "b-4",
+   "to": "b-6",
+   "in": 0
+  },
+  {
+   "track": "Decline",
+   "from": "b-6",
+   "to": "b-9",
+   "in": 0
+  },
+  {
+   "track": "The Escalation",
+   "from": "b-9",
+   "to": "b-11",
+   "in": 60
+  },
+  {
+   "track": "The Descent",
+   "from": "b-11",
+   "to": "b-15",
+   "in": 60
+  },
+  {
+   "track": "Dark Times",
+   "from": "b-15",
+   "to": "b-18",
+   "in": 70
+  },
+  {
+   "track": "Heavy Heart",
+   "from": "b-18",
+   "to": "c-1",
+   "in": 0
+  },
+  {
+   "track": "Oppressive Gloom",
+   "from": "c-1",
+   "to": "c-3",
+   "in": 60
+  },
+  {
+   "track": "Lost Frontier",
+   "from": "c-3",
+   "to": "c-5",
+   "in": 40
+  },
+  {
+   "track": "Grim League",
+   "from": "c-5",
+   "to": "c-8",
+   "in": 60
+  },
+  {
+   "track": "Death of Kings",
+   "from": "c-8",
+   "to": "e-1",
+   "in": 0
+  },
+  {
+   "track": "Blue Feather",
+   "from": "e-1",
+   "to": "end",
+   "in": "align_end"
+  }
+ ]
 }

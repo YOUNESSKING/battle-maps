@@ -1,0 +1,74 @@
+{
+ "_": "Third desk sheet: Boston and Charlestown, 17 June 1775 (2j look, zoom 14; the close map of the Charlestown dive).",
+ "look": "2j",
+ "plate": [
+  "stark/assets/closeb_m.jpg"
+ ],
+ "fs": 1.0,
+ "town_k": 1.3,
+ "places": [
+  {
+   "key": "boston",
+   "name": "Boston",
+   "size": 200,
+   "side": "l",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "medford",
+   "name": "Medford",
+   "size": 185,
+   "side": "r",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "town",
+   "name": "Charlestown",
+   "size": 170,
+   "side": "l",
+   "src": "research/GEO.json"
+  },
+  {
+   "key": "bunker_hill",
+   "name": "Bunker Hill",
+   "size": 150,
+   "side": "l",
+   "src": "research/GEO.json",
+   "hidden": true,
+   "sym": "dot"
+  },
+  {
+   "key": "redoubt",
+   "name": "Breed's Hill",
+   "size": 150,
+   "side": "l",
+   "src": "research/GEO.json",
+   "hidden": true,
+   "sym": "dot"
+  }
+ ],
+ "towns": {
+  "boston": {
+   "art": "boston",
+   "k": 1.5
+  },
+  "medford": {
+   "art": "cambridge_ny",
+   "k": 1.0
+  },
+  "town": {
+   "art": "portsmouth",
+   "k": 0.62
+  }
+ },
+ "roads_file": "research/ROADS_closeb.json",
+ "roads": [
+  {
+   "id": "medford_charlestown"
+  },
+  {
+   "id": "hill"
+  }
+ ],
+ "big_rivers": []
+}

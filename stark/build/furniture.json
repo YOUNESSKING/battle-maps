@@ -1,1 +1,213 @@
-[]
+[
+ {
+  "scene": "s1",
+  "date": [
+   [
+    0,
+    "16 AUGUST 1777"
+   ]
+  ],
+  "time": [],
+  "key": [
+   [
+    2.0,
+    11.0
+   ]
+  ],
+  "hide": []
+ },
+ {
+  "scene": "k5a",
+  "date": [
+   [
+    0,
+    "17 JUNE 1775"
+   ]
+  ],
+  "time": [],
+  "key": [],
+  "hide": []
+ },
+ {
+  "scene": "k5b",
+  "date": [
+   [
+    0,
+    "16 AUGUST 1777"
+   ]
+  ],
+  "time": [],
+  "key": [],
+  "hide": []
+ },
+ {
+  "scene": "k5c",
+  "date": [
+   [
+    0,
+    "OCTOBER 1777"
+   ]
+  ],
+  "time": [],
+  "key": [],
+  "hide": []
+ },
+ {
+  "scene": "b1",
+  "date": [
+   [
+    0,
+    "17 JUNE 1775"
+   ]
+  ],
+  "time": [],
+  "key": [
+   [
+    2.0,
+    11.0
+   ]
+  ],
+  "hide": []
+ },
+ {
+  "scene": "b2",
+  "date": [
+   [
+    0,
+    "17 JUNE 1775"
+   ]
+  ],
+  "time": [],
+  "key": [],
+  "hide": []
+ },
+ {
+  "scene": "b3",
+  "date": [
+   [
+    0,
+    "17 JUNE 1775"
+   ]
+  ],
+  "time": [],
+  "key": [],
+  "hide": []
+ },
+ {
+  "scene": "w1",
+  "date": [
+   [
+    0,
+    "16 AUGUST 1777"
+   ]
+  ],
+  "time": [],
+  "key": [
+   [
+    2.0,
+    11.0
+   ]
+  ],
+  "hide": []
+ },
+ {
+  "scene": "w2",
+  "date": [
+   [
+    0,
+    "16 AUGUST 1777"
+   ]
+  ],
+  "time": [
+   [
+    5.35,
+    "ABOUT 3 IN THE AFTERNOON"
+   ],
+   [
+    23.29,
+    null
+   ]
+  ],
+  "key": [],
+  "hide": []
+ },
+ {
+  "scene": "w3",
+  "date": [
+   [
+    0,
+    "16 AUGUST 1777"
+   ]
+  ],
+  "time": [],
+  "key": [],
+  "hide": []
+ },
+ {
+  "scene": "w4",
+  "date": [
+   [
+    0,
+    "16 AUGUST 1777"
+   ]
+  ],
+  "time": [
+   [
+    74.09,
+    "DARK"
+   ],
+   [
+    85.27,
+    null
+   ]
+  ],
+  "key": [],
+  "hide": []
+ },
+ {
+  "scene": "g1",
+  "date": [
+   [
+    0,
+    "12 OCTOBER 1777"
+   ],
+   [
+    72.77,
+    "13 OCTOBER 1777"
+   ]
+  ],
+  "time": [
+   [
+    17.58,
+    "10 IN THE EVENING"
+   ],
+   [
+    33.38,
+    null
+   ]
+  ],
+  "key": [
+   [
+    2.0,
+    11.0
+   ]
+  ],
+  "hide": []
+ },
+ {
+  "scene": "g2",
+  "date": [
+   [
+    0,
+    "13 OCTOBER 1777"
+   ],
+   [
+    34.44,
+    "17 OCTOBER 1777"
+   ]
+  ],
+  "time": [],
+  "key": [],
+  "hide": []
+ }
+]

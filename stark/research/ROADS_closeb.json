@@ -1,0 +1,123 @@
+{
+ "_": "Roads of the Charlestown desk sheet: the Medford road over Winter Hill to the Neck (Page 1775, Boston its environs and harbour), then the two roads of the peninsula (Page, plan of the action).",
+ "medford_charlestown": {
+  "source": "Lieut. Page R.E., Boston its environs and harbour, 1775 (Boston Public Library, commonwealth:z603vj614) (Medford, Winter Hill, Charlestown Neck, the ferry); the vertices are the villages printed along the road, at their true positions; from the Neck on: Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+  "acc_m": 400,
+  "ll": [
+   [
+    42.41843,
+    -71.10616
+   ],
+   [
+    42.39537,
+    -71.0995
+   ],
+   [
+    42.38534,
+    -71.07446
+   ],
+   [
+    42.38477,
+    -71.07287
+   ],
+   [
+    42.38411,
+    -71.07165
+   ],
+   [
+    42.38368,
+    -71.07139
+   ],
+   [
+    42.38309,
+    -71.07146
+   ],
+   [
+    42.38216,
+    -71.07098
+   ],
+   [
+    42.38023,
+    -71.06942
+   ],
+   [
+    42.378,
+    -71.06752
+   ],
+   [
+    42.3766,
+    -71.06578
+   ],
+   [
+    42.37559,
+    -71.06474
+   ],
+   [
+    42.37486,
+    -71.06422
+   ],
+   [
+    42.37392,
+    -71.06318
+   ],
+   [
+    42.37346,
+    -71.06257
+   ],
+   [
+    42.3726,
+    -71.06196
+   ]
+  ]
+ },
+ "hill": {
+  "source": "Lieut. Page R.E., A plan of the action at Bunkers-Hill, 17 June 1775, ground from Capt. Montresor's survey (Boston Public Library, commonwealth:z603vj304)",
+  "acc_m": 40,
+  "ll": [
+   [
+    42.38309,
+    -71.07146
+   ],
+   [
+    42.38313,
+    -71.07025
+   ],
+   [
+    42.38246,
+    -71.06902
+   ],
+   [
+    42.38132,
+    -71.06728
+   ],
+   [
+    42.38033,
+    -71.06535
+   ],
+   [
+    42.37945,
+    -71.06289
+   ],
+   [
+    42.37877,
+    -71.06184
+   ],
+   [
+    42.37802,
+    -71.05937
+   ],
+   [
+    42.37715,
+    -71.05744
+   ],
+   [
+    42.37739,
+    -71.05478
+   ],
+   [
+    42.37695,
+    -71.05248
+   ]
+  ]
+ }
+}

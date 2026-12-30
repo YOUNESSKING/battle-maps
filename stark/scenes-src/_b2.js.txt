@@ -6,7 +6,7 @@ const KEYS = [[0, 1700, 720, 1.9], [tB + 0.5, 1760, 755, 2.1, "power2.out"], [tO
 BW.dateNow(DAY); FORT(); BEACHSTRIP(); HAYFENCE(); STONES(tTore + 0.3, tEdge + 0.6);
 PUT("e1", "allies", [1534, 934]); PUT("e2", "allies", [1556, 896]); [["k1", 0.12], ["k2", 0.34], ["k3", 0.56]].forEach(([q, u]) => PUT(q, "allies", AT_FENCE(u))); PUT("s2", "allies", AT_FENCE(0.79)); PUT("s1", "allies", [1545, 625]); PUT("s3", "allies", [1536, 650]); PUT("s4", "allies", [1522, 636]);
 ["s1", "s3", "s4"].forEach((q, i) => GO(q, tOver - 0.3 + 0.15 * i, tTore + 0.8, [[1576, 640], [1562, 648], [1566, 628]][i])); ["s1", "s3", "s4"].forEach((q, i) => GO(q, tPile, tRank + 0.4 + 0.3 * i, [[1575, 647], [1562, 636], [1549, 625]][i])); ["s1", "s3", "s4"].forEach((q, i) => PULSE(q, tRank + 0.8 + 0.25 * i, 1.15));
-BANR("stark", "Stark", "allies", "s4", 0.3, [-170, 50]); 
+BANR("stark", "Stark", "allies", "s4", 0.3, [-190, 110]); 
 const L_ = ["l1", "l2", "l3", "l4"], W_ = ["g1", "g2", "g3", "g4", "g5", "g6"]; [["l1", 1885, 790], ["l2", 1920, 800], ["l3", 1955, 812], ["l4", 1990, 824]].forEach(([q, x, y]) => PUT(q, "british", [x, y])); [["g1", 1850, 860], ["g2", 1885, 890], ["g3", 1830, 910], ["g4", 1920, 860], ["g5", 1865, 930], ["g6", 1900, 930]].forEach(([q, x, y]) => PUT(q, "british", [x, y]));
 SET(L_, [[1800, 768], [1832, 776], [1864, 786], [1896, 797]], tB, tTore); SET(W_, [[1760, 815], [1788, 850], [1740, 860], [1830, 830], [1775, 895], [1815, 885]], tB, tTore + 2);
 // the mark, 50 yards out (26 map px)

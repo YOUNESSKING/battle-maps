@@ -1,0 +1,1032 @@
+{
+ "_": "Written by: python3 tools/check_map_lock.py stark --record (never by hand). The bake record of every map: STYLE_LOCK 2k.",
+ "film": "stark",
+ "recorded": "2026-12-30T11:19Z",
+ "python_packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "cv2": "5.1.0",
+  "PIL": "13.0.0",
+  "skimage": "0.26.0"
+ },
+ "inputs": {
+  "maps.json": {
+   "sha256": "d002b81a651d3159032c6e5635a2a5a799ec5eceb8e7c8638bbadba28ce97d56",
+   "bytes": 2720
+  },
+  "kit/data/places.py": {
+   "sha256": "cc17e76b3a9ca2461638924cdc4d5e98005dac58a28034ed04682f149dc6fe28",
+   "bytes": 11280
+  },
+  "research/GEO.json": {
+   "sha256": "1dc3ee92a977b7638a158946082188b116dd3bc5f3583b49772ea4539c060aef",
+   "bytes": 26881
+  },
+  "kit/data/rivers_home.json": {
+   "sha256": "5eb00ffe136d15ad6208be4de1f72f266ba8229ef0ff590233cb0390b8de32a9",
+   "bytes": 739383
+  },
+  "kit/data/rivers_hudson.json": {
+   "sha256": "50c560d47f1cae0cdc981fa88df350702373847b21b681961be66062e832f75d",
+   "bytes": 188683
+  },
+  "kit/data/rivers_bayside.json": {
+   "sha256": "a5cedb34575384d86286d8240b4157c0761b08377aeb6581261db9979d3d01ef",
+   "bytes": 138171
+  },
+  "kit/data/rivers_closeb.json": {
+   "sha256": "fbe468f77550ddf9859d4025976b8d78277f85c84f23d9f34c520c1e3624f2d5",
+   "bytes": 56779
+  },
+  "kit/data/rivers_closew.json": {
+   "sha256": "a8da0049f3feaf3bb3a063b5480b9bec123335463c1b5f9fbbf39d782e95aac2",
+   "bytes": 87095
+  },
+  "kit/data/rivers_closes.json": {
+   "sha256": "a432c530aea19d89fef978443a70187573f4df5db9a5a5817b330679c20d0105",
+   "bytes": 173359
+  },
+  "kit/data/rivers_charlestown.json": {
+   "sha256": "a0b9ed966ac0bf7378e183c841540297c41a309b43c0336107e2a140957bf640",
+   "bytes": 2750
+  },
+  "kit/data/rivers_walloomsac.json": {
+   "sha256": "3a90bba084e3a8d65f3f24274759deac3ea1e33dde3682b0075783f429775a29",
+   "bytes": 100885
+  },
+  "kit/data/rivers_saratoga.json": {
+   "sha256": "4dc0bb1819646ee356235546c451cc2b602312bda06bab335342234f5167ffc9",
+   "bytes": 128230
+  },
+  "desk/places_home.json": {
+   "sha256": "08471d2c4c644df1f36bf343c04d51edeb2dba4aa0d1f168ea4ffcc4b1a62748",
+   "bytes": 5565
+  },
+  "desk/places_hudson.json": {
+   "sha256": "4d54b5b9f135653bf6f60e26b654b33fb9097d3c00abfcf31184757dc36147ce",
+   "bytes": 2945
+  },
+  "desk/towns_2j/albany.png": {
+   "sha256": "e1e3bae30eb6a71b334a259d537c3a9af36b49c583f1f5252d345244f1f0059a",
+   "bytes": 353921
+  },
+  "desk/towns_2j/bennington.png": {
+   "sha256": "459150d7022a577a3c5eb6573ea581e6a0ec36eeb96f8b218ecb3297e90a42d1",
+   "bytes": 131302
+  },
+  "desk/towns_2j/boston.png": {
+   "sha256": "68dcd9676a96f8441d5377dee4d2318fd02e3064aad3d79a3684b9e2dfe66c90",
+   "bytes": 491799
+  },
+  "desk/towns_2j/cambridge_ny.png": {
+   "sha256": "d62d30f4f77ee356b24f71280208036a8578c08b27799792773a283a0e26f526",
+   "bytes": 112386
+  },
+  "desk/towns_2j/concord_nh.png": {
+   "sha256": "e503e9d50c8f9697f5405fcfa5c6671a8418a97d0dec2a101fb9e0f43604d8f2",
+   "bytes": 141178
+  },
+  "desk/towns_2j/derryfield.png": {
+   "sha256": "3cebe9ecab47dd4e6d4eb101514e29ef63e726e8d4a554eec3bcfc75439a0ddd",
+   "bytes": 91168
+  },
+  "desk/towns_2j/fort_edward.png": {
+   "sha256": "d1474d2210a51dc8c08aa7e97655e404f5f5159b1b90c940fc471a309a83c846",
+   "bytes": 110866
+  },
+  "desk/towns_2j/haverhill.png": {
+   "sha256": "bf4773b7a2f75bebf0fa01d7c52902efd3ef98e777bc2646757a9a297851ee90",
+   "bytes": 201969
+  },
+  "desk/towns_2j/manchester_vt.png": {
+   "sha256": "6dfed58b318a2eb8c8df966b05cc8ea96fefab7b2a6441c15f5fb24343e71b0a",
+   "bytes": 131269
+  },
+  "desk/towns_2j/no4.png": {
+   "sha256": "cd83e9855049650fe635f1ffeec08be5ec08293ef9b45c68a7500fb93500bfb2",
+   "bytes": 130826
+  },
+  "desk/towns_2j/portsmouth.png": {
+   "sha256": "7a4676d564183fe34a0e382c98411cc61fb4af58af8c8a04730d5a5b17adc87b",
+   "bytes": 346777
+  },
+  "desk/towns_2j/saratoga.png": {
+   "sha256": "f5f9d595c74243595ec1c31d03f01de72611bc3e33d457029f4d300ae877c009",
+   "bytes": 99681
+  },
+  "desk/towns_2j/skenesborough.png": {
+   "sha256": "6054044de396ffa071a65b35f517e4292e302b1706f9890deede3c590ebfb86a",
+   "bytes": 81120
+  },
+  "desk/towns_2j/stillwater.png": {
+   "sha256": "7dc3dcc0fc2cc3e9bd55f297e6aa9cb3dbf6acc4c88694eb393bff1d83080ecf",
+   "bytes": 106031
+  },
+  "research/ROADS_home.json": {
+   "sha256": "26c6b047906aca8998fde102799b31256bcd03a6b15428719d3da75d450d3fdf",
+   "bytes": 7377
+  },
+  "research/ROADS_hudson.json": {
+   "sha256": "f8140a1cc270df0c205b3cc4b63ae64bb6f31daadae2d32acecbeba1b2e3552c",
+   "bytes": 5149
+  }
+ },
+ "maps": {
+  "home": {
+   "window": {
+    "lat": 42.95,
+    "lon": -72.45,
+    "zoom": 9
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py stark home",
+   "files": {
+    "assets/home.json": {
+     "sha256": "5eb194d4b499cfe22003ead80fb96f5ad3022bdd55d01fcc558129c54bcbdcb0",
+     "bytes": 246
+    },
+    "assets/home_m.jpg": {
+     "sha256": "a1e3e92498bf1525473e8b140f69d58b11883bcd7a956587d2ddc0ff609014fc",
+     "bytes": 3452802
+    },
+    "assets/home_m_close.jpg": {
+     "sha256": "9de4c85875cbdb02a3c7686f692e5607e949c587851126f32199c8f28ac43145",
+     "bytes": 4455109
+    },
+    "assets/home_m.json": {
+     "sha256": "2189cbd8a3b03397c69be1af37be8db4e83134a7ac9f8f45cfef716c549d2b57",
+     "bytes": 289
+    },
+    "assets/home_m_water.png": {
+     "sha256": "04f1d2ee8ea38bfd18b15333eec306800fbd12cc4d0164f9404153585b6b8cca",
+     "bytes": 192067
+    },
+    "assets/home_m_land.png": {
+     "sha256": "0657c06da4e78f25b694265a68b5b4918405dada7378a6b66adb312c593e0ce2",
+     "bytes": 193780
+    },
+    "assets/home_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/home_bake.json": {
+     "sha256": "c4d1817ed75036277901902f684d37ec0d8040474de613ed53e2f4f51eb308c2",
+     "bytes": 114
+    },
+    "kit/data/masks_home/rivers_w.png": {
+     "sha256": "50fd1df2d855f335e621b12bbed1c7dbbe842f8cdc09ebb0ca115826b4920c83",
+     "bytes": 166461
+    },
+    "kit/data/masks_home/woods_w.png": {
+     "sha256": "0d8b79b8b6185a2d7b7d1b8901f8bdac847af352fc0f6776d65f822a89f78cbe",
+     "bytes": 213724
+    },
+    "kit/data/masks_home/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_home/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_home/roads.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "assets/home_w.jpg": {
+     "sha256": "3cc2b83885ede2b496bcc17b70b22bacd78aa691cef428576c28428888bf0a78",
+     "bytes": 3609498
+    },
+    "assets/home_w_close.jpg": {
+     "sha256": "792fb8f4c33ef6ee486a18178320b0b6ae2feb62438447f8deb50f54242f9387",
+     "bytes": 4688127
+    },
+    "assets/src/home_hd_elev.npy": {
+     "sha256": "0aa74d9ec82c377e2e26f89cb507c48501dacbbb2518628186f8ee78a29af3ae",
+     "bytes": 74649728
+    },
+    "build/relief_src/home_m.jpg": {
+     "sha256": "7a2353876ccade1a95eaf79f9a56d0916a62d006bfc038b06cd928c2af81d486",
+     "bytes": 3725466
+    },
+    "build/relief_src/home_m_close.jpg": {
+     "sha256": "271ac8f1c170a18b2dbc32fb82e22cdcae428cf00d19e39a32e888ce1ea2ac17",
+     "bytes": 4779925
+    }
+   }
+  },
+  "hudson": {
+   "window": {
+    "lat": 42.98,
+    "lon": -73.35,
+    "zoom": 11
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py stark hudson",
+   "files": {
+    "assets/hudson.json": {
+     "sha256": "d67788c73aa7d039e878d400a5464b70260820428e7dec940f7f484d9eba820c",
+     "bytes": 250
+    },
+    "assets/hudson_m.jpg": {
+     "sha256": "c2f6d40022669ba4d2fa18bd65dbac23910e09f7f0350b59ca5e70e1c7d1fc4b",
+     "bytes": 4134104
+    },
+    "assets/hudson_m_close.jpg": {
+     "sha256": "721c0d89abfc232418d04a096d828a4b35ed197f6d529ff726bb16d72884402d",
+     "bytes": 5490298
+    },
+    "assets/hudson_m.json": {
+     "sha256": "c6c4cd4f9dd9cb4e787dec565f79cbb7123d8a18b21320f13af8c092772fffda",
+     "bytes": 293
+    },
+    "assets/hudson_m_water.png": {
+     "sha256": "b18148a4276922429a18229f453e12bcc63b99539accfa4efe02e4e4f1a89f30",
+     "bytes": 137746
+    },
+    "assets/hudson_m_land.png": {
+     "sha256": "7ef0b259942883aeb80b75a0b5ac008826fe37ee57556c5012b8fde66346118e",
+     "bytes": 138963
+    },
+    "assets/hudson_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/hudson_bake.json": {
+     "sha256": "83610273796a43a2f047c132736446bb7e85d9e85e890ac76c84ac8edb23553d",
+     "bytes": 116
+    },
+    "kit/data/masks_hudson/rivers_w.png": {
+     "sha256": "86f28635f1d0026c464e016df4e7446238ee423f7b113bad778a0c143ae1623a",
+     "bytes": 123353
+    },
+    "kit/data/masks_hudson/woods_w.png": {
+     "sha256": "2596c69c65f80dcf6ae43a21ab9c06067a0597d209946598a131f245a4624b00",
+     "bytes": 199873
+    },
+    "kit/data/masks_hudson/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_hudson/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_hudson/roads.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "assets/hudson_w.jpg": {
+     "sha256": "c89332c234e397c4721decf70bd265cc3329c56619620a1b998fd93c5a580ef9",
+     "bytes": 4258497
+    },
+    "assets/hudson_w_close.jpg": {
+     "sha256": "ee24652fea9b06fd04d02ccccfe14a90e6d5e5cbaf31dc4c296223a91dc70076",
+     "bytes": 5696658
+    },
+    "assets/src/hudson_hd_elev.npy": {
+     "sha256": "513e7621583b75de39b4a3c1745a54cd71191c77e62a6b0120652a8a4440c8b0",
+     "bytes": 74649728
+    },
+    "build/relief_src/hudson_m.jpg": {
+     "sha256": "baedec68548f69c21fe3f98ab2544be0203c99407547a6ea6927efe92e05ca0d",
+     "bytes": 4184734
+    },
+    "build/relief_src/hudson_m_close.jpg": {
+     "sha256": "ae17cbdcc5baa58c4ef57e291ce7cded4050a1e8d69d78b53393b36747b89484",
+     "bytes": 5560428
+    }
+   }
+  },
+  "bayside": {
+   "window": {
+    "lat": 42.42,
+    "lon": -71.06,
+    "zoom": 11
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py stark bayside",
+   "files": {
+    "assets/bayside.json": {
+     "sha256": "f597e5937a33f43b86970b3b060e6af1b5d081df4372889b17595c5c97335d6a",
+     "bytes": 251
+    },
+    "assets/bayside_m.jpg": {
+     "sha256": "b29c1db2f244a2e86438e5f22e831ca3e24d6e94ea31e1701c45397748681125",
+     "bytes": 2935555
+    },
+    "assets/bayside_m_close.jpg": {
+     "sha256": "a66417a319f52ff00d488b8e61b4cff45f254abf3d99c09ad731e894854168d4",
+     "bytes": 3777608
+    },
+    "assets/bayside_m.json": {
+     "sha256": "a170f2a95d6c03a5f9dbf235a1d61fc33635e410dedf63c51c1521b4789b4263",
+     "bytes": 294
+    },
+    "assets/bayside_m_water.png": {
+     "sha256": "4694214e2fa8b761b14e8be87b8d3057539904fed7172211c9a7114db3e53a6f",
+     "bytes": 114446
+    },
+    "assets/bayside_m_land.png": {
+     "sha256": "3a737af2bbd010d1f43c7455624fc3b02ca382d9ccada71f5cfb33c1d3194d84",
+     "bytes": 115877
+    },
+    "assets/bayside_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/bayside_bake.json": {
+     "sha256": "2e3d123ad8bf1d6bdd84108f0091bfb20b5a00353c4cdd055fec9774b7a444ca",
+     "bytes": 117
+    },
+    "kit/data/masks_bayside/rivers_w.png": {
+     "sha256": "e1cfc38bbb3a22c99924ae173ac6d893df8150aeb0c6079d10f94910044c3766",
+     "bytes": 103807
+    },
+    "kit/data/masks_bayside/woods_w.png": {
+     "sha256": "b051401337f206345149bc094abb03d79e26102962f4b505acfdd37b40875a0a",
+     "bytes": 163014
+    },
+    "kit/data/masks_bayside/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_bayside/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_bayside/roads.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "assets/bayside_w.jpg": {
+     "sha256": "0f9bfa08278349cffb102e6dcba39ad209aefcd6dee8f8fa4d316782d9603426",
+     "bytes": 2989922
+    },
+    "assets/bayside_w_close.jpg": {
+     "sha256": "62cf0d5d653bca6386f02bac5f5ac8f37d6c026f86434f6f866a92c24cb28034",
+     "bytes": 3871934
+    },
+    "assets/src/bayside_hd_elev.npy": {
+     "sha256": "b8458c519f64aebd48f6d1c2f9638f1b587520fb8686c8f76e73aedaeb14e462",
+     "bytes": 74649728
+    },
+    "build/relief_src/bayside_m.jpg": {
+     "sha256": "1e3f6e2ea3611e0ceefbd8144544f0ca82052df352904e9c6dc3d4b59b25c7d8",
+     "bytes": 2946951
+    },
+    "build/relief_src/bayside_m_close.jpg": {
+     "sha256": "8b99c294e5ce190b992b65cfb49308da9f0b26a6d517fdaddf5a66bc3e05d982",
+     "bytes": 3793235
+    }
+   }
+  },
+  "closeb": {
+   "window": {
+    "lat": 42.3785,
+    "lon": -71.063,
+    "zoom": 14
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py stark closeb",
+   "files": {
+    "assets/closeb.json": {
+     "sha256": "769d93600b6db6b9c56b3c722303e8009af23b15a2eaf31ba6c5512c9a0c332f",
+     "bytes": 254
+    },
+    "assets/closeb_m.jpg": {
+     "sha256": "52248e02f5a0b1c87d3951eb942914506290b1228db7067ce11bc473bf2c3963",
+     "bytes": 2689615
+    },
+    "assets/closeb_m_close.jpg": {
+     "sha256": "14c413a168e80d6fb211fd9982d599dad8a3325985eb9a2e6dd399f8ddaabb3f",
+     "bytes": 3965124
+    },
+    "assets/closeb_m.json": {
+     "sha256": "4dbbbb3c1301c8e386aae6359196f13e99dfcd9dcab7af1f3a5ce0c6c23b9853",
+     "bytes": 297
+    },
+    "assets/closeb_m_water.png": {
+     "sha256": "6da996a4d1e5a2cccbc6bfad24a72cdf74308177731c4a02a7949a18e399b9b8",
+     "bytes": 72030
+    },
+    "assets/closeb_m_land.png": {
+     "sha256": "0acc630b19c547a261f854618529b5941c764d5928bde945ec557740d9e20227",
+     "bytes": 72710
+    },
+    "assets/closeb_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/closeb_bake.json": {
+     "sha256": "db6c7497273d6903e26e3f186f6739db82b4e2fb634de0337e14947daa7f5a2b",
+     "bytes": 9312
+    },
+    "kit/data/masks_closeb/rivers_w.png": {
+     "sha256": "72fc8a9f128a97e8b4bd68048c91b6c0882dd0bb7fb3a6cf517abc93daa4801f",
+     "bytes": 66596
+    },
+    "kit/data/masks_closeb/woods_w.png": {
+     "sha256": "a9c000f9b151d9fb352fd9746848d98f14fd6b5935de06ee89d7ab1ee50132ef",
+     "bytes": 75526
+    },
+    "kit/data/masks_closeb/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_closeb/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_closeb/roads.png": {
+     "sha256": "71c3ad8b6553fec4dff046e40a06d2ff8d4fe293378e67f9181c34c6f40ce766",
+     "bytes": 22521
+    },
+    "assets/closeb_w.jpg": {
+     "sha256": "9dceaa106cf24cb2ddffbeec990f474e06dec6e3dd9b1159b805c51d5c7453e5",
+     "bytes": 2706843
+    },
+    "assets/closeb_w_close.jpg": {
+     "sha256": "896f40721c1561a3c1197bab092462ab3f81a1f6b6f7f4458d72539d8a8575e2",
+     "bytes": 4072823
+    },
+    "assets/src/closeb_hd_elev.npy": {
+     "sha256": "c218ab287caccc42365417c389e35a637192279bfe245be0f67406991835f500",
+     "bytes": 74649728
+    },
+    "build/relief_src/closeb_m.jpg": {
+     "sha256": "2a7ec405d311116607bff967c75d129a7570e821880098fc48ad92bf17d7bffe",
+     "bytes": 2683714
+    },
+    "build/relief_src/closeb_m_close.jpg": {
+     "sha256": "e6cede0e6da6b3c88ca021207ce8e45290f3039328741733c2d8297217de23ed",
+     "bytes": 3974617
+    }
+   }
+  },
+  "closew": {
+   "window": {
+    "lat": 42.9325,
+    "lon": -73.306,
+    "zoom": 14
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py stark closew",
+   "files": {
+    "assets/closew.json": {
+     "sha256": "d6075ec89f908a1fb1f5187de24902c15b2b7dc8575867a5b8d053095da3232d",
+     "bytes": 253
+    },
+    "assets/closew_m.jpg": {
+     "sha256": "d7d85942293e2fb1fea2879eb6d8a4c986a3033cc8984d6302c7512a0758c357",
+     "bytes": 4236273
+    },
+    "assets/closew_m_close.jpg": {
+     "sha256": "0bef8b94836ef2c7735bfabc3d89529233c9caf8e6825d571c1642882448a1f8",
+     "bytes": 5367267
+    },
+    "assets/closew_m.json": {
+     "sha256": "2dd2d7ae2d08cd0d67737ce3423a70b925189341337641589bb6232e83fe24d1",
+     "bytes": 296
+    },
+    "assets/closew_m_water.png": {
+     "sha256": "b967a3fc2aef59e02d41e655d3accad5f49f36dba6fb0481748d6a5afff69c8a",
+     "bytes": 71431
+    },
+    "assets/closew_m_land.png": {
+     "sha256": "f8a3b7abae31ac942e855006a5004595ef75ef12471a4de9cd8283af82b6b1ad",
+     "bytes": 72402
+    },
+    "assets/closew_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/closew_bake.json": {
+     "sha256": "95d47bebc49f5cb03659cf3989e0d6b3e16d5c3e1d4e49275bc82cba7bf6193b",
+     "bytes": 33289
+    },
+    "kit/data/masks_closew/rivers_w.png": {
+     "sha256": "c3437c3791c8579a570697dc57a017c8190b381a170ea9e591357a220476698c",
+     "bytes": 67366
+    },
+    "kit/data/masks_closew/woods_w.png": {
+     "sha256": "841d73f6688fc1de765524ae91ec9cf3afc73f986c0d1a272a7921d70b040704",
+     "bytes": 221393
+    },
+    "kit/data/masks_closew/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_closew/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_closew/roads.png": {
+     "sha256": "32351a2db7beca811f793b1c901c1a0bbac994c105349f91224c257fb6e23f72",
+     "bytes": 34448
+    },
+    "assets/closew_w.jpg": {
+     "sha256": "c242d775f49808cc7c9ca4869c60844e27164f8a8c810e01d4a2aaf446f72909",
+     "bytes": 4391994
+    },
+    "assets/closew_w_close.jpg": {
+     "sha256": "8c6054bdd88c2e691d817e3e08a6baf447080a4661061a3ec107e21147e5d910",
+     "bytes": 5579245
+    },
+    "assets/src/closew_hd_elev.npy": {
+     "sha256": "3b54fd5a14532db1fdd98e6518f53cef3db255b977ba0af33847010a63a1defe",
+     "bytes": 74649728
+    },
+    "build/relief_src/closew_m.jpg": {
+     "sha256": "b3e592966dbf218fd7ff0572b24919cac3b26d204efa861c9097b8247989bb5d",
+     "bytes": 4319939
+    },
+    "build/relief_src/closew_m_close.jpg": {
+     "sha256": "aca4ab8c9bd9b04bc5252acf0c19d2203d3de565a93b81de52a45131b1ede1be",
+     "bytes": 5457351
+    }
+   }
+  },
+  "closes": {
+   "window": {
+    "lat": 43.1095,
+    "lon": -73.583,
+    "zoom": 14
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py stark closes",
+   "files": {
+    "assets/closes.json": {
+     "sha256": "a68d6342a3c13887aaa87590afbea55a874d7c5258e48a9a2ad7cdbc73bf8ada",
+     "bytes": 254
+    },
+    "assets/closes_m.jpg": {
+     "sha256": "9a7077abdf42c8cfc9316243426ac84ef53d7fd173d5515f9c5ac19fb1d60d7c",
+     "bytes": 4297743
+    },
+    "assets/closes_m_close.jpg": {
+     "sha256": "4c1abee86ec3796716bd82f6d72b8bbe0ae8db6758019c304d3ec7f8c3cdbda5",
+     "bytes": 5371748
+    },
+    "assets/closes_m.json": {
+     "sha256": "7af3d7880c9188ccdf6c49d144dc69e3450ae2a203b0073b80860d0d585e8481",
+     "bytes": 297
+    },
+    "assets/closes_m_water.png": {
+     "sha256": "03bff6f8ab15d1ee7a2c763bf15c8b1460e61672471e302cdf125a4de2a3c71f",
+     "bytes": 82643
+    },
+    "assets/closes_m_land.png": {
+     "sha256": "c6052e3f3e947136cf6e5f988e31140a01908e5f95dfa49b8d8f95f28daa1b07",
+     "bytes": 83167
+    },
+    "assets/closes_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/closes_bake.json": {
+     "sha256": "4d25e1eef18f72a3b515f1ea2f6f31e9cb55ae1f7df14d1e056ee046bb34bff9",
+     "bytes": 51220
+    },
+    "kit/data/masks_closes/rivers_w.png": {
+     "sha256": "49c30c4585aa677c48256b408ab96c96398a3ac5be10f9aa68e9ef634042d81e",
+     "bytes": 76217
+    },
+    "kit/data/masks_closes/woods_w.png": {
+     "sha256": "06cd2dbca1e4fc0c4cc0e02b144d98c38339d7f75d88b391048cb2d87c5ba30c",
+     "bytes": 228203
+    },
+    "kit/data/masks_closes/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_closes/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_closes/roads.png": {
+     "sha256": "0d711a7af136de428f2181ea0d10cbb69e79d807aaa6520ed8d8b88099beec9c",
+     "bytes": 34232
+    },
+    "assets/closes_w.jpg": {
+     "sha256": "bef0971e8f3c0717feed07c7b4020b07e42250e9aa8319b19227373f88b294ef",
+     "bytes": 4426642
+    },
+    "assets/closes_w_close.jpg": {
+     "sha256": "4b8447918f23ac5841b10adaf9838a31631a79353c316b28c80e60ae2933a34b",
+     "bytes": 5547954
+    },
+    "assets/src/closes_hd_elev.npy": {
+     "sha256": "fbca446937fa528c89540a11366eb345d87061cb92842ba7b3812fcaf9e5b14e",
+     "bytes": 74649728
+    },
+    "build/relief_src/closes_m.jpg": {
+     "sha256": "3c2ed4b1469ad8efc5ee52b4e28c861e6e7378a5470803ff5373b2ca00074e64",
+     "bytes": 4354563
+    },
+    "build/relief_src/closes_m_close.jpg": {
+     "sha256": "8e786f848a31495407d06ab5611f81e81f7f5d8731b69ded12d99aa1da1cfd97",
+     "bytes": 5429154
+    }
+   }
+  },
+  "charlestown": {
+   "window": {
+    "lat": 42.3785,
+    "lon": -71.063,
+    "zoom": 16
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py stark charlestown",
+   "files": {
+    "assets/charlestown.json": {
+     "sha256": "ba57b7cbbff157ede2a94b09e47a953624c73b1191b7ee5b02c2e61c51cf48eb",
+     "bytes": 259
+    },
+    "assets/charlestown_m.jpg": {
+     "sha256": "233ea31777f8df4d409143a6b43b416fc1fd287748eb443d9891e7433cef92ac",
+     "bytes": 2364022
+    },
+    "assets/charlestown_m_close.jpg": {
+     "sha256": "a86c723896d8aa2d5c2d683a9c915bb3a0dc759dfe708b72026cfddc435a9b16",
+     "bytes": 3432024
+    },
+    "assets/charlestown_m.json": {
+     "sha256": "3165837b9446f178939d4c8ddc9940ec21529007723cb0d96d6f5466e0d0acbb",
+     "bytes": 302
+    },
+    "assets/charlestown_m_water.png": {
+     "sha256": "4e45b1b0371ef754625ca52da6a2fbe622560f42204fbbfbd0aa22f98d9bd69a",
+     "bytes": 55588
+    },
+    "assets/charlestown_m_land.png": {
+     "sha256": "4bfdd422474186704cbe7c8a1e79a44417933e97ff136558cf1008ce97cf0269",
+     "bytes": 55776
+    },
+    "assets/charlestown_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/charlestown_bake.json": {
+     "sha256": "74542da51752cdd57c54274fd632f4a28e1017f7e30f13984d0b7162eb1caed1",
+     "bytes": 53194
+    },
+    "kit/data/masks_charlestown/rivers_w.png": {
+     "sha256": "804dd5348af28c76d98f347b8d0e7d66d759669b39b261999eee435686ae60e2",
+     "bytes": 51880
+    },
+    "kit/data/masks_charlestown/woods_w.png": {
+     "sha256": "d02b5ee1e2e7c7bc855b8cda2ceeaac9f3a7e89403eaa8b626fe0d5bbafb1016",
+     "bytes": 66776
+    },
+    "kit/data/masks_charlestown/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_charlestown/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_charlestown/roads.png": {
+     "sha256": "1306adea8fe30c834b49460bbb8ec711df721cd65fb708329268543de4d3b525",
+     "bytes": 31858
+    },
+    "assets/charlestown_w.jpg": {
+     "sha256": "f842f7acdda44a03ce1ea3521c18c4e1954feb5279a7497f02c0aa9ab6c31510",
+     "bytes": 2373870
+    },
+    "assets/charlestown_w_close.jpg": {
+     "sha256": "08cde04c4d9cc25a31ebca78b78a19c7eae4d21814ca1d6476c4b3a99fed648f",
+     "bytes": 3525784
+    },
+    "assets/src/charlestown_hd_elev.npy": {
+     "sha256": "654c97bbf4e06725417cd115e735ce6f25b3cab5ed198c5d52a60b28135f38d7",
+     "bytes": 74649728
+    },
+    "build/relief_src/charlestown_m.jpg": {
+     "sha256": "c799aa9a7a783d0ba70a5d58484faf685e705c38ab366c68fd13939b9e863fb0",
+     "bytes": 2357190
+    },
+    "build/relief_src/charlestown_m_close.jpg": {
+     "sha256": "ded55569a76306a36cde4246102701cd76f89f20ffb2453c14e700f8128f48ea",
+     "bytes": 3438048
+    }
+   }
+  },
+  "walloomsac": {
+   "window": {
+    "lat": 42.9325,
+    "lon": -73.306,
+    "zoom": 16
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py stark walloomsac",
+   "files": {
+    "assets/walloomsac.json": {
+     "sha256": "0a81a6c9e23ae702ebbc5ff2864172dedab328afd790f5a9bb0f4e575d4dd088",
+     "bytes": 258
+    },
+    "assets/walloomsac_m.jpg": {
+     "sha256": "403442a96f2586405649d191c32654ffdc795867364c01a3ee21e18f7cde74cb",
+     "bytes": 4066282
+    },
+    "assets/walloomsac_m_close.jpg": {
+     "sha256": "4eb55d8b4816422e6c78e69f17ee3900d5b4fa6f7da8db6f58017e9dff4c0fe6",
+     "bytes": 5293523
+    },
+    "assets/walloomsac_m.json": {
+     "sha256": "3228e9aba0e003cea74ffb96ef1c7bbea07eceac4ac6da262f5579ef124c26ba",
+     "bytes": 301
+    },
+    "assets/walloomsac_m_water.png": {
+     "sha256": "644c9d4a60e6f548b350ac940f37ee1c1c0af8f24b1a99810b6e8471783dcfe4",
+     "bytes": 45208
+    },
+    "assets/walloomsac_m_land.png": {
+     "sha256": "f768466c0b80abc803082bda9b35454c3e7dbf6c9c614769f4bb242f97e88a6e",
+     "bytes": 45598
+    },
+    "assets/walloomsac_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/walloomsac_bake.json": {
+     "sha256": "ba0b2330da57045eb7dbe5194d9bf4c14e57ca06baa6f08a693b2337048d978f",
+     "bytes": 178814
+    },
+    "kit/data/masks_walloomsac/rivers_w.png": {
+     "sha256": "efcdcf5c42efc639447bf1e44ad076e3c69f9b4cd231938a85a3f3429f83eec5",
+     "bytes": 45006
+    },
+    "kit/data/masks_walloomsac/woods_w.png": {
+     "sha256": "37ebc0551d3ed89d2db271891d2f46fa2f5b9a1744f8eb28e48a46ed3af38869",
+     "bytes": 192801
+    },
+    "kit/data/masks_walloomsac/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_walloomsac/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_walloomsac/roads.png": {
+     "sha256": "b5e6e0407f2dc90982ab15bae6d5ada7fb15b423dfe5b42979f14bcd0cd7dce3",
+     "bytes": 32716
+    },
+    "assets/walloomsac_w.jpg": {
+     "sha256": "11315f913b86d6d08dc74c1e844840463edfaa451c1cceb0b2da8fdb8d6e1480",
+     "bytes": 4226657
+    },
+    "assets/walloomsac_w_close.jpg": {
+     "sha256": "74a3e6d847ade7429f5c54a2870ac9355c210890362490ea4106f619746ef270",
+     "bytes": 5529000
+    },
+    "assets/src/walloomsac_hd_elev.npy": {
+     "sha256": "00387b587344ccaf4b3401b28fc36224a140b86088d37ee21900c9e4559cb3f2",
+     "bytes": 74649728
+    },
+    "build/relief_src/walloomsac_m.jpg": {
+     "sha256": "38a357d994e4f4a793e242ebb8d9f932e0f0c4b5a066dead45866ad7bc784fc2",
+     "bytes": 4164439
+    },
+    "build/relief_src/walloomsac_m_close.jpg": {
+     "sha256": "96e12023c026b0eafef8f42c3e4d1962dc6e695b587d8211d0ccc4f881ab0a31",
+     "bytes": 5404582
+    }
+   }
+  },
+  "saratoga": {
+   "window": {
+    "lat": 43.1095,
+    "lon": -73.583,
+    "zoom": 15
+   },
+   "made_by": "python3 tools/film_maps/make_maps.py stark saratoga",
+   "files": {
+    "assets/saratoga.json": {
+     "sha256": "fd3ff00036a6bac55b80e49cd1d5bf9d1ec9ab6d615e484876a0f4d886f0c697",
+     "bytes": 256
+    },
+    "assets/saratoga_m.jpg": {
+     "sha256": "a6fe88a17a6fe6ee52822ec271bf425684ac1714de0fd692a43221585c17c00a",
+     "bytes": 4127907
+    },
+    "assets/saratoga_m_close.jpg": {
+     "sha256": "8c833ca574d75fe7799f985f31d7af3c77032e8963d12aee0ec422e183704a87",
+     "bytes": 5302849
+    },
+    "assets/saratoga_m.json": {
+     "sha256": "86c977acc5da07d76d281b3f48d68625b3d0be76419cb5f5bda18973c499aa82",
+     "bytes": 299
+    },
+    "assets/saratoga_m_water.png": {
+     "sha256": "2152063c5aa24c21f4bf0eccdfff068a8f6fdb231704c859919e0cb519a53966",
+     "bytes": 53645
+    },
+    "assets/saratoga_m_land.png": {
+     "sha256": "7e01f2356dd1bdeff310239b73843cc5c210abd9c631525b00c456b522d28016",
+     "bytes": 54115
+    },
+    "assets/saratoga_m_swamp.png": {
+     "sha256": "e58eecb0c88ef492124b4f05ee2dc55afb09d723fc63b2ebb07c187b2fc09e4a",
+     "bytes": 22075
+    },
+    "kit/data/saratoga_bake.json": {
+     "sha256": "157b2ba258503f44df567ba71b6e6cbe39c19b5a6d4a46314ac39d00a7a18460",
+     "bytes": 139980
+    },
+    "kit/data/masks_saratoga/rivers_w.png": {
+     "sha256": "3eae5408cd073c8a1d19acbbbb663563915f823c8b7cd79d4b2745daf470d8d8",
+     "bytes": 51378
+    },
+    "kit/data/masks_saratoga/woods_w.png": {
+     "sha256": "a1fc91d0cceb0abc46d0786bcfc2b1cb010866ac01f7ac9b0ad0bd7bcd8f398b",
+     "bytes": 207783
+    },
+    "kit/data/masks_saratoga/towns.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_saratoga/labels.png": {
+     "sha256": "dd981234235122d8a04abb3362b70e41e30457b3c356a25fcb7f8119526ade76",
+     "bytes": 18192
+    },
+    "kit/data/masks_saratoga/roads.png": {
+     "sha256": "ba2110e52b5bbd900f419de83dc1dd1f44b56c3d84a6fa6030fbf848fa245812",
+     "bytes": 29891
+    },
+    "assets/saratoga_w.jpg": {
+     "sha256": "99d3210e842a87d17789dc32292f52cdb41420b3c5036d099019e0329369efbe",
+     "bytes": 4283627
+    },
+    "assets/saratoga_w_close.jpg": {
+     "sha256": "6685a508a20c336b94b0719d82790f6b107835a82db66f8b8a84312e631bbb9f",
+     "bytes": 5520296
+    },
+    "assets/src/saratoga_hd_elev.npy": {
+     "sha256": "53e246abe948e0feda8aa26cde0a1d0f4c767390e532f9f6b3029d350c7a7ee6",
+     "bytes": 74649728
+    },
+    "build/relief_src/saratoga_m.jpg": {
+     "sha256": "1dc15cfc731dbff2215b97dcccd7e63c3c87e047cf75e7079303f8e84397823b",
+     "bytes": 4218962
+    },
+    "build/relief_src/saratoga_m_close.jpg": {
+     "sha256": "b10485f24993eee6a273f8c3ad14c0acfd03d21f4a5a752da152a0d058856999",
+     "bytes": 5402011
+    }
+   }
+  }
+ },
+ "sheets": {
+  "home": {
+   "made_by": "python3 desk/make_sheet.py home",
+   "files": {
+    "desk/sheets/home/lb_albany.png": {
+     "sha256": "ab93903212c064d28fa2daa82d9a41bf27a114e8e7551c44209a86141b985648",
+     "bytes": 51650
+    },
+    "desk/sheets/home/lb_bennington.png": {
+     "sha256": "930dd3271d1fa60f2eea00d6db2ae71eee60bb1f63bc2966eadf4159fee7af54",
+     "bytes": 96579
+    },
+    "desk/sheets/home/lb_boston.png": {
+     "sha256": "1ddc5c85fd60e5af0042c355109db81e49082e3b1bb719fd0577d3b8108ec6d1",
+     "bytes": 43000
+    },
+    "desk/sheets/home/lb_charlestown_ma.png": {
+     "sha256": "436ebbd86d8fff77d7e0c53ddc7616f8e2f43693c421ca9b8d54789e2ab6a9be",
+     "bytes": 78048
+    },
+    "desk/sheets/home/lb_concord_nh.png": {
+     "sha256": "605698aa7c1960739f495ed39dad36c9e2f06c23023a2c2a8bb592b0282c74ce",
+     "bytes": 82065
+    },
+    "desk/sheets/home/lb_derryfield.png": {
+     "sha256": "fa921f2ad5c39c99f914120e16c3152c90be0ed60da96a4572fb0fdef81070e0",
+     "bytes": 60267
+    },
+    "desk/sheets/home/lb_exeter.png": {
+     "sha256": "5dd58d51047081bb29bc2f19a2cf95669027c690513e5548d949cc00309db311",
+     "bytes": 35915
+    },
+    "desk/sheets/home/lb_fort_edward.png": {
+     "sha256": "40e4f9dd061328537ad405aa0c7341f48f8f732c206953fa5e0a66cd2f5dba90",
+     "bytes": 66071
+    },
+    "desk/sheets/home/lb_lexington.png": {
+     "sha256": "ed0408edae64486c57276eaab4cf75951911f5bdcd87b2777ccff802de70ebb1",
+     "bytes": 60433
+    },
+    "desk/sheets/home/lb_manchester_vt.png": {
+     "sha256": "6d0271bdaba7eb7454013bd0fedd9e49546a9c279736b3951afa8eb84faf5e2a",
+     "bytes": 69475
+    },
+    "desk/sheets/home/lb_medford.png": {
+     "sha256": "08dc7151355bad8a465f2f676d24389a7657dc9b51829566eca87686ceb2b2ce",
+     "bytes": 54248
+    },
+    "desk/sheets/home/lb_saratoga.png": {
+     "sha256": "9837c3fa086b5598252c906f38f90b645c81ad0fc5b40447f89bb936084b7579",
+     "bytes": 54830
+    },
+    "desk/sheets/home/lb_stillwater.png": {
+     "sha256": "e34c348e383652c60f506f595c535c2e4ef7cbf5ad0dfb12672252f5ff44fda5",
+     "bytes": 59220
+    },
+    "desk/sheets/home/lb_ticonderoga.png": {
+     "sha256": "bd0a2b329f1f4d5291f6761fb5f8960896dfc9b691e554e43a78de6db0dc161b",
+     "bytes": 78001
+    },
+    "desk/sheets/home/pl_dot.png": {
+     "sha256": "3e635b817518b8d881222cfe760fca2adf47cb2752026c3dd9ca1f4474e28699",
+     "bytes": 3502
+    },
+    "desk/sheets/home/pl_none.png": {
+     "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634",
+     "bytes": 69
+    },
+    "desk/sheets/home/places.json": {
+     "sha256": "81e63a1ed1ea54264b9e7eacd18c6f6e63f52638a924c26bd981f77258d6131f",
+     "bytes": 7106
+    },
+    "desk/sheets/home/sheet.jpg": {
+     "sha256": "6e7bd1f443297b38053ae7faa45be2dd8c8dc19423cff15bfde465d9f73bf38b",
+     "bytes": 3612395
+    },
+    "desk/sheets/home/sheet_nokey.jpg": {
+     "sha256": "41e41236e38392da85d4e850f61c6fbd0d8180a489f0aa610e5f11854cb71bb7",
+     "bytes": 3630219
+    }
+   }
+  },
+  "hudson": {
+   "made_by": "python3 desk/make_sheet.py hudson",
+   "files": {
+    "desk/sheets/hudson/lb_albany.png": {
+     "sha256": "ab93903212c064d28fa2daa82d9a41bf27a114e8e7551c44209a86141b985648",
+     "bytes": 51650
+    },
+    "desk/sheets/hudson/lb_arlington.png": {
+     "sha256": "e4be3654b8049a016ef2807278a7865c448739726184b2cb03442df2e32057e4",
+     "bytes": 51677
+    },
+    "desk/sheets/hudson/lb_bemis_heights.png": {
+     "sha256": "327086e2f0d7d6171ca57c6631c66bce213838260b53215e878cea332330e732",
+     "bytes": 69006
+    },
+    "desk/sheets/hudson/lb_bennington.png": {
+     "sha256": "eb51074fa69eecb7619455bf3ec4a55aa333b57399825d7e83adec2ca4a4aec3",
+     "bytes": 76747
+    },
+    "desk/sheets/hudson/lb_fort_edward.png": {
+     "sha256": "e7e59a2c1ffd89d7236c5e67fa900f4b8937ea45c6ede7dfe1b9911250ffa76a",
+     "bytes": 76464
+    },
+    "desk/sheets/hudson/lb_fort_miller.png": {
+     "sha256": "a32e9a9e72d6539d97f371001427656af4babe5886ad537ef62ec40de80885ed",
+     "bytes": 53009
+    },
+    "desk/sheets/hudson/lb_manchester_vt.png": {
+     "sha256": "a794502160a6bc164acffb99a3cc878bfb6966daf6a298b4eaa1e54324c88171",
+     "bytes": 78273
+    },
+    "desk/sheets/hudson/lb_no4.png": {
+     "sha256": "a27b9d79df9ce6984495d8834b552d1679bd7f3df10ee86a5ce44db27df38083",
+     "bytes": 34170
+    },
+    "desk/sheets/hudson/lb_sancoick.png": {
+     "sha256": "b0a537822375d4e245042cd086e206982a0a182e32b36b65f6cb827c962abd35",
+     "bytes": 35636
+    },
+    "desk/sheets/hudson/lb_saratoga.png": {
+     "sha256": "19b959060315071d8636d203bfe72c110b56c8957b34d22286903674d6e8c5c5",
+     "bytes": 63271
+    },
+    "desk/sheets/hudson/lb_stillwater.png": {
+     "sha256": "e34c348e383652c60f506f595c535c2e4ef7cbf5ad0dfb12672252f5ff44fda5",
+     "bytes": 59220
+    },
+    "desk/sheets/hudson/lb_walloomsac.png": {
+     "sha256": "6ad4fe65dfab41e6298e4a71d767c780eac131da32df862b7082870115cbfa97",
+     "bytes": 56036
+    },
+    "desk/sheets/hudson/pl_dot.png": {
+     "sha256": "3e635b817518b8d881222cfe760fca2adf47cb2752026c3dd9ca1f4474e28699",
+     "bytes": 3502
+    },
+    "desk/sheets/hudson/pl_none.png": {
+     "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634",
+     "bytes": 69
+    },
+    "desk/sheets/hudson/places.json": {
+     "sha256": "37330a576285b04c42f798cec70d7256750659985af8f40bf21c76aac4e110b4",
+     "bytes": 5117
+    },
+    "desk/sheets/hudson/sheet.jpg": {
+     "sha256": "f30792755dd31fcc15b402d9680a8655cc7b18493598dcd565232ff8fbcc54f4",
+     "bytes": 4335880
+    }
+   }
+  }
+ },
+ "proof": {
+  "build/maps_proof.jpg": {
+   "sha256": "3ebe769059db1343cda79bf6a133061bce5729476295ef3570866c2aede9e24e",
+   "bytes": 5016247
+  }
+ }
+}

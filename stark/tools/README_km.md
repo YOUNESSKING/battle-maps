@@ -1,14 +1,14 @@
 # Assembly and sound of the Kings Mountain film
 
 ```bash
-cd /home/user/battle-maps/stark
+cd /home/user/battle-maps/antietam
 python3 tools/edit_km.py                                  # the resolved timeline: frames, sources found / missing / short, furniture
 python3 tools/assemble_km.py --height 480                 # quick picture proof; missing renders = labelled grey cards
 python3 tools/assemble_km.py --from 340 --to 360          # a part (film seconds)          --no-clips = without the 3D clips
 python3 tools/mix_a_km.py [--from S --to S]               # V5-style sound                 python3 tools/mix_b_km.py = the locked-music master
 PILOT=1 setsid nohup bash tools/finalize_km2.sh > logs/pilot.log 2>&1 &       # pilot 0-95 s, both mixes, gates
 setsid nohup bash tools/finalize_km2.sh > logs/finalize.log 2>&1 &            # the film (stops if a render is missing); MIXB=0 = mix A only
-NAME=Stark_cut2 H=720 MIXB=0 setsid nohup flock /tmp/render.lock bash tools/finalize_km2.sh > logs/cut2.log 2>&1 &   # a 720p working cut under its own name
+NAME=Antietam_cut2 H=720 MIXB=0 setsid nohup flock /tmp/render.lock bash tools/finalize_km2.sh > logs/cut2.log 2>&1 &   # a 720p working cut under its own name
 python3 tools/gates_km.py FILM.mp4                        # gates alone
 ```
 Everything resumes: picture chunks (30 s) in `build/seg_km/`, furniture pictures in `build/furn/`, gun stems in `build/audio/`. A chunk is made

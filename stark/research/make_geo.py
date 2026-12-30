@@ -130,3 +130,16 @@ L["road/saratoga"] = {"ll": [[43.0600, -73.5930], [43.0800, -73.5880], [43.0960,
 L["road/saratoga_east"] = {"ll": [[43.1236, -73.5838], [43.1300, -73.5800], [43.1450, -73.5790], [43.1609, -73.5735], [43.2000, -73.5760]], "src": MED + " (east bank, Fort Miller to Fort Edward)", "acc_m": 400}
 json.dump({"points": P, "lines": L}, open(f"{H}/GEO.json", "w"), indent=1); print(len(P), "points", len(L), "lines", len(R), "roads")
 json.dump({"penland": [list(map(list, pen.exterior.coords))]}, open("/tmp/pen.json", "w"))
+
+# the tidal Mystic above the plan's edge (Page's environs map shows it as open tidal water winding up to Medford; the widths here, 190 m narrowing to 60 m, are our estimate):
+# without it the drawn water ends in a straight line where the traced water stops
+def tidal(name, a, b, w0, w1, src="stark/kit/data/rivers_closeb.json"):
+    import math
+    L = max(json.load(open(src))[name], key=len); L = L if L[0][0] < L[-1][0] or L[-1][0] < L[0][0] else L
+    L = [p for p in L if a[0] - .0005 <= p[0] <= b[0] + .0005 or True]; d = lambda p, q: math.hypot((p[0] - q[0]) * 111320, (p[1] - q[1]) * 82200)
+    i, j = min(range(len(L)), key=lambda k: d(L[k], a)), min(range(len(L)), key=lambda k: d(L[k], b)); S = L[i:j + 1] if i < j else L[j:i + 1][::-1]; n = len(S) - 1; l, r = [], []
+    for k, p in enumerate(S):
+        u, v = S[max(0, k - 1)], S[min(n, k + 1)]; ex, ny = (v[1] - u[1]) * 82200, (v[0] - u[0]) * 111320; h = math.hypot(ex, ny) or 1; w = (w0 + (w1 - w0) * (k / n) ** .7) / 2; dx, dy = -ny / h * w, ex / h * w
+        l.append([round(p[0] + dy / 111320, 6), round(p[1] + dx / 82200, 6)]); r.append([round(p[0] - dy / 111320, 6), round(p[1] - dx / 82200, 6)])
+    return l + r[::-1]
+_p = "stark/research/WATER_1775.json"; _w = json.load(open(_p)); _w["polys"] = [[[min(p[0], 42.4005) if -71.0895 < p[1] < -71.0865 else p[0], p[1]] for p in q] for q in _w["polys"]]; _w["polys"].append(tidal("Mystic River", (42.3990, -71.0880), (42.41843, -71.10616), 200, 60)); json.dump(_w, open(_p, "w"))
