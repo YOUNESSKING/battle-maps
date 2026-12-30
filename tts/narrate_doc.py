@@ -167,7 +167,7 @@ def norm(s):
 def check(film, keys):
     import numpy as np, soundfile as sf
     from faster_whisper import WhisperModel
-    m = WhisperModel("small.en", device="cpu", compute_type="int8",
+    m = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("CHECK_THREADS", "2")),
                      download_root=os.path.expanduser("~/.cache/doc_kit/whisper"))
     by = {ph["key"]: ph for ph in phrases(read_sheet(film))}
     if os.path.exists(f"{film}/audio/voice_names.json"):
@@ -199,7 +199,7 @@ def voice(film):
     state = json.load(open(state_f)) if os.path.exists(state_f) else {}
     torch.set_num_threads(os.cpu_count() or 4)
     model = None
-    todo = [ph for ph in allp if not state.get(ph["key"], {}).get("ok")]
+    todo = [ph for ph in {ph["key"]: ph for ph in allp}.values() if not state.get(ph["key"], {}).get("ok")]      # a line spoken twice has one key: check it once
     print(f"{len(allp)} phrases, {len(allp) - len(todo)} already voiced and checked", flush=True)
     for attempt in range(TRIES):
         todo = [ph for ph in todo if not state.get(ph["key"], {}).get("ok")]
@@ -219,11 +219,14 @@ def voice(film):
             torchaudio.save(f"{parts}/{k}.try.wav", w, model.sr)
             st["tries"] += 1; items.append(k + ".try")
             print(f"  take {st['tries']}  {w.shape[1] / model.sr:5.2f} s  {ph['text'][:60]}", flush=True)
-        out = subprocess.run([DOCKIT, os.path.abspath(__file__), "check", film] + items, capture_output=True, text=True)
-        line = [l for l in out.stdout.split("\n") if l.startswith("CHECKJSON ")]
-        if not line:
-            sys.exit("the check did not run (doc_kit venv? tools/doc_kit/README.md section 0):\n" + out.stderr[-800:])
-        res = json.loads(line[0][10:])
+        res = {}; n = min(3, max(1, len(items) // 12)); model = None if len(items) > 60 else model      # up to three listeners side by side
+        ps = [subprocess.Popen([DOCKIT, os.path.abspath(__file__), "check", film] + items[i::n], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for i in range(n)]
+        for q in ps:
+            o, e = q.communicate(); line = [l for l in o.split("\n") if l.startswith("CHECKJSON ")]
+            if not line:
+                sys.exit("the check did not run (doc_kit venv? tools/doc_kit/README.md section 0):\n" + e[-800:])
+            res.update(json.loads(line[0][10:]))
+        json.dump(res, open(f"{parts}/check_round{attempt + 1}.json", "w"), indent=0)
         for item in items:                                # keep a take only when it is closer to the script than the one kept
             k = item.split(".")[0]; r = res[k]; st = state[k]
             if r["diff"] < st["best"]:
