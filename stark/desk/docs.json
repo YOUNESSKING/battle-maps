@@ -201,21 +201,21 @@
  },
  "fire": {
   "img": "doc_fire.jpg",
-  "w": 1627,
-  "h": 287,
+  "w": 1720,
+  "h": 272,
   "rects": [
    [
-    321,
-    119,
-    697,
-    77
+    304,
+    113,
+    661,
+    73
    ]
   ],
   "lines": [
    "firft to fire upon him"
   ],
   "cap": "John Burgoyne, A State of the Expedition from Canada (1780)",
-  "xh": 34.0
+  "xh": 32.2
  },
  "thunder": {
   "img": "doc_thunder.jpg",
@@ -374,20 +374,20 @@
  "fortunate": {
   "img": "doc_fortunate.jpg",
   "w": 1720,
-  "h": 313,
+  "h": 303,
   "rects": [
    [
-    168,
-    168,
-    1148,
-    52
+    218,
+    163,
+    1111,
+    50
    ]
   ],
   "lines": [
    "we were not o fortunate as to find one"
   ],
   "cap": "Evidence of Lord Harrington before Parliament, 1779 · Burgoyne (1780)",
-  "xh": 22.9
+  "xh": 22.1
  },
  "silence": {
   "img": "doc_silence.jpg",
