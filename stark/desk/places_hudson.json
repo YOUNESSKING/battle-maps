@@ -76,11 +76,7 @@
    "side": "b",
    "src": "research/GEO.json",
    "hidden": true,
-   "sym": "dot",
-   "xy": [
-    1505,
-    894
-   ]
+   "sym": "dot"
   },
   {
    "key": "bemis_heights",

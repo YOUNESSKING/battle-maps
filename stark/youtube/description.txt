@@ -1,13 +1,33 @@
-TODO first two lines: the result and the question
+In the summer of 1777 the American Revolution was about to be cut in two. The man who stopped it had quit the army five months earlier.
+John Stark was a farmer with a sawmill in New Hampshire. He took orders from his own state, and from no one else. These are his three greatest tactical moves: the wall on the beach at Bunker Hill, the ring around the hill at Bennington, and the last road at Saratoga.
+
+Most of the words in this film were written by people who were there, and the pages are shown on screen. Where a famous line has no proof behind it, the film says so.
 
 CHAPTERS
-0:00 TODO
+[from the final film]
 
 SOURCES
-TODO
+Henry Dearborn, An Account of the Battle of Bunker Hill (1818)
+James Wilkinson, Memoirs of My Own Times (1816)
+Richard Frothingham, History of the Siege of Boston (with the British letters of June and July 1775)
+Caleb Stark, Memoir and Official Correspondence of General John Stark (1860)
+John Burgoyne, A State of the Expedition from Canada (1780), with the evidence given to Parliament
+Memoirs of General Riedesel (English edition, 1868)
+Journals of the Continental Congress, 19 August 1777
+Lieutenant William Digby's journal, 1777
+New York State Parks, Bennington Battlefield: letters, reports and journals from both sides (Baum, Breymann, Wasmus, Peters)
+
+A NOTE ON THE FACTS
+The numbers of the dead and the prisoners at Bennington are Stark's own count. The "Molly Stark" line, the preacher and the church at Concord are old stories, and the film calls them that. The brigade that closed the road at Saratoga is given to Stark by most accounts, not by all.
+
+PICTURES AND MAPS
+Portraits: engravings from nineteenth century books. No true portrait is known to us of Baum, Breymann, Nichols, Herrick or Warner, so they have none in the film. Maps and animation made with our own software, after period plans in the Boston Public Library (Page 1775, Durnford and Medcalfe 1780). Map data: U.S. Geological Survey (elevation and the National Hydrography Dataset), U.S. Census Bureau, Natural Earth.
 
 MUSIC AND SOUND EFFECTS
-TODO
+[from the final mix: Music by Kevin MacLeod (incompetech.com), titles; Licensed under Creative Commons: By Attribution 4.0]
+Sound effects: Creative Commons Zero recordings and our own sound kit.
 
 AI DISCLOSURE
-The narration is AI-generated (synthetic voice). The maps are animated graphics. TODO thumbnails
+The narration is AI-generated (synthetic voice). The maps are animated graphics. No AI-generated images of real people.
+
+#JohnStark #AmericanRevolution #MilitaryHistory

@@ -1,4 +1,110 @@
 {
  "_": "Written by plates_plan.py --write; edit by hand if needed.",
- "plates": {}
+ "plates": {
+  "home/half_a": {
+   "cls": "half",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.46,0.50 --cover 0.86 --tilt 30 --azimuth 6 --lens 60"
+  },
+  "home/low_b": {
+   "cls": "low",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.38,0.54 --cover 0.54 --tilt 37 --azimuth -7 --lens 60"
+  },
+  "home/whole": {
+   "cls": "whole",
+   "res": "3840x2160",
+   "args": "--view whole --lens 90 --frame-margin .13"
+  },
+  "home/whole_nokey": {
+   "cls": "whole",
+   "res": "3840x2160",
+   "args": "--view whole --lens 90 --frame-margin .13",
+   "print": "nokey"
+  },
+  "home/low_a": {
+   "cls": "low",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.58,0.50 --cover 0.54 --tilt 37 --azimuth 7 --lens 60"
+  },
+  "closeb/low_a": {
+   "cls": "low",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.46,0.38 --cover 0.54 --tilt 37 --azimuth 7 --lens 60"
+  },
+  "closeb/top_a": {
+   "cls": "top",
+   "res": "2880x1620",
+   "print": "nokey",
+   "args": "--aim 0.46,0.46 --cover 0.3 --tilt 10 --azimuth 0 --lens 60"
+  },
+  "closeb/whole": {
+   "cls": "whole",
+   "res": "3840x2160",
+   "args": "--view whole --lens 90 --frame-margin .13"
+  },
+  "closeb/whole_nokey": {
+   "cls": "whole",
+   "res": "3840x2160",
+   "args": "--view whole --lens 90 --frame-margin .13",
+   "print": "nokey"
+  },
+  "hudson/half_a": {
+   "cls": "half",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.54,0.38 --cover 0.86 --tilt 30 --azimuth 6 --lens 60"
+  },
+  "hudson/low_a": {
+   "cls": "low",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.50,0.42 --cover 0.54 --tilt 37 --azimuth 7 --lens 60"
+  },
+  "hudson/low_b": {
+   "cls": "low",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.58,0.34 --cover 0.54 --tilt 37 --azimuth 7 --lens 60"
+  },
+  "hudson/whole": {
+   "cls": "whole",
+   "res": "3840x2160",
+   "args": "--view whole --lens 90 --frame-margin .13"
+  },
+  "hudson/whole_nokey": {
+   "cls": "whole",
+   "res": "3840x2160",
+   "args": "--view whole --lens 90 --frame-margin .13",
+   "print": "nokey"
+  },
+  "hudson/low_d": {
+   "cls": "low",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.38,0.50 --cover 0.54 --tilt 37 --azimuth -7 --lens 60"
+  },
+  "hudson/top_a": {
+   "cls": "top",
+   "res": "2880x1620",
+   "print": "nokey",
+   "args": "--aim 0.50,0.54 --cover 0.3 --tilt 10 --azimuth 0 --lens 60"
+  },
+  "hudson/top_b": {
+   "cls": "top",
+   "res": "2880x1620",
+   "print": "nokey",
+   "args": "--aim 0.34,0.50 --cover 0.3 --tilt 10 --azimuth 0 --lens 60"
+  },
+  "hudson/low_c": {
+   "cls": "low",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim 0.38,0.18 --cover 0.54 --tilt 37 --azimuth 7 --lens 60"
+  }
+ }
 }

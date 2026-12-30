@@ -162,4 +162,14 @@ if _iw < len(_c) - 1: _d["Charles River"] = [_c[:_iw + 1]]                      
 _m = max(_d["Mystic River"], key=len); _im = min(range(len(_m)), key=lambda k: abs(_m[k][0] - 42.3999) + abs(_m[k][1] + 71.0889)); _d["Mystic River"] = [_m[:_im + 1]]      # today's channel east of the 1775 one was a false branch
 _l = max(_d["Malden River"], key=len); _il = min(range(len(_l)), key=lambda k: abs(_l[k][0] - 42.4002) + abs(_l[k][1] + 71.0751)); _d["Malden River"] = [_l[:_il + 1] + [[42.3965, -71.0753], [42.3915, -71.0757]]]      # to the bank of 1775
 json.dump(_d, open(_r, "w"))
-_p = "stark/research/WATER_1775.json"; _w = json.load(open(_p)); _w["polys"] = [[[min(p[0], 42.4005) if -71.0895 < p[1] < -71.0865 else p[0], p[1]] for p in q] for q in _w["polys"]]; _w["polys"].append(tidal("Mystic River", (42.3990, -71.0880), (42.41843, -71.10616), 200, 60)); _w["polys"].append(tidal("Charles River", (42.3528, CHW), (42.3655, -71.1450), 185, 60)); json.dump(_w, open(_p, "w"))
+_p = "stark/research/WATER_1775.json"; _w = json.load(open(_p)); _w["polys"] = [[[min(p[0], 42.4005) if -71.0895 < p[1] < -71.0865 else p[0], p[1]] for p in q] for q in _w["polys"]]; _w["polys"].append(tidal("Mystic River", (42.3990, -71.0880), (42.41843, -71.10616), 200, 60)); _w["polys"].append(tidal("Charles River", (42.3528, CHW), (42.3655, -71.1450), 185, 60))
+from shapely import affinity
+from shapely.geometry import LineString
+_f = lambda g: affinity.scale(g, .7385, 1, origin=(0, 0)); _b = lambda g: affinity.scale(g, 1 / .7385, 1, origin=(0, 0)); _pl = [Polygon([(x, y) for y, x in q]).buffer(0) for q in _w["polys"]]
+def _soft(q, n=4):
+    for _ in range(n): q = [q[0]] + [v for a, b in zip(q, q[1:]) for v in ((.75 * a[0] + .25 * b[0], .75 * a[1] + .25 * b[1]), (.25 * a[0] + .75 * b[0], .25 * a[1] + .75 * b[1]))] + [q[-1]]
+    return q
+for _cut, _mid, _hw in (((-71.0918, 42.3970, -71.0850, 42.4022), [(-71.0928, 42.4021), (-71.0904, 42.4006), (-71.0889, 42.3995), (-71.0883, 42.3980), (-71.0872, 42.3964)], .00076), ((-71.1149, 42.3500, -71.1098, 42.3560), [(-71.1158, 42.3547), (-71.1138, 42.3534), (-71.1118, 42.35225), (-71.1088, 42.3520)], .00070)):      # where a tapered piece meets the traced water the step is cut out and a short bend of the same width put in, there and nowhere else
+    _pl = [g.difference(box(*_cut)) for g in _pl] + [_b(_f(LineString(_soft(_mid))).buffer(_hw, cap_style="flat"))]
+_w["polys"] = [[[round(b, 6), round(a, 6)] for a, b in h.exterior.coords] for g in _pl for h in getattr(g, "geoms", [g]) if h.geom_type == "Polygon" and h.area > 1e-8]
+json.dump(_w, open(_p, "w"))
