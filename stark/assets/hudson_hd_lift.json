@@ -1,19 +1,19 @@
 {
  "name": "hudson_hd_lift",
  "center": [
-  43.05,
+  42.98,
   -73.35
  ],
  "zoom": 11,
  "origin_world_px": [
   153880,
-  191739
+  191879
  ],
  "size": [
   2880,
   1620
  ],
- "meters_per_px": 55.86,
+ "meters_per_px": 55.92,
  "sea_below": 0.5,
  "credit": "Terrain: Mapzen / AWS Terrain Tiles (open data)",
  "hd_scale": 2

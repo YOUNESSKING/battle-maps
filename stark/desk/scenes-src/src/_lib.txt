@@ -1,0 +1,18 @@
+/* ---- shared by the desk scenes of John Stark (desk/scenes-src/src/_lib.txt; make.py joins it with src/NAME.js) ---- */
+const P=(k,s,n)=>D.P(k,s,n), F1=1/30, c01=v=>Math.max(0,Math.min(1,v));
+const HIDE=(...ks)=>{ for(const k of ks){ const p=D.place(k); p.op.v0=0; p.nm.v0=0; } }, NONAME=(...ks)=>{ for(const k of ks) D.place(k).nm.v0=0; }, name=(k,t,h)=>D.place(k,{name:t,hide:h}), town=(k,t,h)=>D.place(k,{t,hide:h});
+const S=(i,o)=>Object.assign({right:110,top:150+i*118,size:54,rot:i%2?.4:-.5},o||{});
+/* banner: the pennant is the flag of the side and the date. June 1775: no Stars and Stripes yet (14 June 1777), so pennant null */
+const bn=(p,side,nm,img,t,until,o)=>D.banner(p,Object.assign({side,name:nm,portrait:img,t,until,k:1.2},o||{}));
+const still=(u)=>{ u.dt=null; return u; }, fromDark=()=>{ D.darkT.v0=.86; D.darkT.to(0,.8,0,"sine.inOut"); };
+const KEY=(t0,t1,o)=>D.key(t0,t1,[["blue","AMERICANS"],["red","BRITISH AND GERMANS"]],o);
+const small=(p,t,o)=>{ o=o||{}; const u=D.unit(o.side||"blue",p,{hidden:true,k:o.k||.5,type:o.type}); u.op.to(t-4*F1,4*F1,1); if(o.until!=null) D.hide(u,o.until,.4); return u; };
+/* roads of the sheet, traced (research/ROADS_*.json), in map px; join(...) makes one route; "-name" = the other way */
+const join=(...ks)=>{ const L=[]; for(const k of ks){ const q=typeof k!=="string"?k:k[0]==="-"?RD[k.slice(1)].slice().reverse():RD[k]; for(const p of q){ const z=L[L.length-1]; if(!z||Math.hypot(p[0]-z[0],p[1]-z[1])>6) L.push(p); } } return L; };
+/* an army on its road: n boxes one behind the other; stops = the share of the road reached at each time: [[t,d,share],...] */
+const ARMY=(side,road,n,stops,until,o)=>{ o=o||{}; const R=D.path(road), k=o.k||.8, lead=D.track(o.from||0), gone=D.track(1).to(until-.4,.4,0), us=[], t0=stops[0][0]; for(const [t,d,v,e] of stops) lead.to(t,d,v,e||"sine.inOut"); for(let i=0;i<n;i++){ const u=D.unit(side,road[0],{hidden:true,k,type:(o.types||[])[i]}); u.dt=null; const q=t=>lead.at(t)*R.L-i*(o.gap||118)*k/D.camAt(t).s; u.pos=t=>R.at(Math.max(0,q(t))); u.op={at:t=>t<t0-.2?0:Math.max(0,Math.min(1,(q(t)+(i?0:30))/24+(i?0:.2)))*gone.at(t),to(){return this;}}; us.push(u); }
+  if(!o.noroad) D.thread(road,t0,o.td||stops[stops.length-1][0]+stops[stops.length-1][1]-t0,{colour:side,until:until-.1,ease:"sine.inOut",w:5}); if(o.id) D.land(o.id,t0,o.what||"the boxes are on the road"); return us; };
+/* a strip cut from the real printed page; T = [start, end] of the spoken words for each marked line */
+const SP=(k,a,b,n)=>[P(k,a,n),P(k,b)+.35];
+const STRIP=(key,t0,t1,T,o)=>{ o=o||{}; const d=DOCS[key], w=o.w||1500, z=w/d.w, r=o.rects||d.rects; delete o.w; delete o.rects; const e=D.doc(t0,t1,Object.assign({img:d.img,pageW:d.w,pageH:d.h,xh:46,scale:z,w,h:Math.round(d.h*z),crop:[0,0],cap:d.cap,left:960,bottom:48,rot:-.5,base:"translateX(-50%)",marks:r.map((q,i)=>({rect:q,t:T[i][0],dur:Math.max(.25,T[i][1]-T[i][0]),id:`mark-${key}-${i+1}`}))},o)); const c=e.el?e.el.querySelector(".cap"):null; if(c){ c.style.fontSize="38px"; c.style.lineHeight="1.15"; } return e; };
+const settle=()=>{ window.addEventListener("load",()=>D._frame(D.tl.time())); document.fonts.ready.then(()=>D._frame(D.tl.time())); };

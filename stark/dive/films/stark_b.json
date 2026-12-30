@@ -1,23 +1,23 @@
 {
  "name": "John Stark's Top 3 Legendary Tactical Moves: the CLEAN dive, no pins, no plaque, no labels. maps, closeBox and target are written by tools/film_maps/make_maps.py (DIVE PAIR OK); TODO: gradeMatch, landKey from the finished maps",
  "maps": {
-  "wide": "TODO",
+  "wide": "stark_bayside",
   "wideSize": [
    2880,
    1620
   ],
-  "close": "TODO",
+  "close": "stark_closeb",
   "closeBox": [
-   0,
-   0,
-   360,
+   1256.0,
+   791.375,
+   360.0,
    202.5
   ]
  },
  "K": 1.6,
  "target": [
-  0,
-  0
+  1436.0,
+  892.625
  ],
  "sw": 7.5,
  "landDur": 1.4,
