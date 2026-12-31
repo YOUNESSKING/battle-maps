@@ -7,9 +7,9 @@ K = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sp = json.load(
 fx, _ = sf.read(f"{K}/{S['stem']}", dtype="float32", always_2d=True); vp = f"{K}/{S['voice_stem']}"
 if not os.path.exists(vp): sys.exit("no voice stem yet: tools/mix_a_km.py writes it; run this again after the first mix")
 v = sf.read(vp, dtype="float32", always_2d=True)[0][:len(fx)]; v = np.pad(v, ((0, len(fx) - len(v)), (0, 0)))
-low = sosfiltfilt(butter(4, float(os.environ.get("LOW_HZ", "110")), fs=SR, output="sos"), fx, axis=0).astype(np.float32); hi = fx - low; g = np.ones(len(fx), np.float32)
+low = sosfiltfilt(butter(4, float(os.environ.get("LOW_HZ", "170")), fs=SR, output="sos"), fx, axis=0).astype(np.float32); hi = fx - low; g = np.ones(len(fx), np.float32)
 band = lambda x: sosfilt(np.vstack([butter(2, 300, "high", fs=SR, output="sos"), butter(2, 4000, fs=SR, output="sos")]), x.mean(1)); bv = band(v); db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); W = [w for p in json.load(open(f"{K}/{sp['word_times']}"))["paragraphs"] for w in p["words"] if w["start"] < 20]; low_set = {}
-NEED = float(os.environ.get("DUCK_DB", "7"))   # Stark: DUCK_DB=10.2 LOW_HZ=170, the gate's ffmpeg reads a stereo stem 3 dB above this script's mean of the two channels
+NEED = float(os.environ.get("DUCK_DB", "10.2"))   # 10.2 and 170 Hz are this film's values (Kings Mountain 7 and 110): the gate's ffmpeg reads a stereo stem 3 dB above this script's mean of the two channels
 for _ in range(12):
     bs = band(low + hi * g[:, None]); n = 0
     for w in W:
