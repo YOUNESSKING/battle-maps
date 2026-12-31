@@ -1,0 +1,376 @@
+{
+ "_": "SKELETON of the V9 opening (STYLE_LOCK 2i, tools/first_light/opening_v9/README.md). The geometry and the shape of the times are Kings Mountain's; every time, word, label, join and flag is this film's own: fill the empty lists, move the times. Root = antietam/.",
+ "root": "..",
+ "kit_work": "/home/user/kits/first-light/work_antietam",
+ "kit": {
+  "_": "the title words, the globe's place, the desk shot's raised name, date card, print sheet and pin place: opening_kit.py work / render read them; no tool holds a film's word",
+  "work": "/home/user/kits/first-light/work_antietam",
+  "orbit": {
+   "year": "1862",
+   "place": "MARYLAND",
+   "third": "THE UNITED STATES",
+   "lon_lat": [
+    -77.745,
+    39.47
+   ],
+   "res": "1920x1080",
+   "samples": 8
+  },
+  "atlas": {
+   "year": "1862",
+   "place": "ANTIETAM",
+   "date_card": "17 SEPTEMBER",
+   "sheet": "home",
+   "pin_place": "sharpsburg",
+   "print_names": [],
+   "dur": 6.5,
+   "land": 5.3,
+   "res": "1920x1080",
+   "samples": 8,
+   "name_color": "0.93,0.87,0.70",
+   "hide": "Typeset,Wax underline,Draughtsman pencil",
+   "loupe": "2.3,-1.3"
+  }
+ },
+ "film": "build/Antietam_master_A_1080p.mp4",
+ "manifest": "v9_lock_manifest.json",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "word_times": "audio/word_times.json",
+ "title": {
+  "shot": "kit Orbit title; the render command comes from this file: opening_kit.py args",
+  "words": [
+   {
+    "text": "1862",
+    "t": 1.9
+   },
+   {
+    "text": "MARYLAND",
+    "t": 3.4
+   },
+   {
+    "text": "THE UNITED STATES",
+    "t": 4.55
+   }
+  ]
+ },
+ "clips": {
+  "orbit": "build/v9/orbit.mp4",
+  "desk_shot": "$KIT/out/shot2_atlas_2j.mp4",
+  "desk_uv": "$KIT/v9/v9_atlas_uv.json",
+  "comp": "desk/renders_p/v9_home.mp4",
+  "comp_after": "desk/renders_p/v9_home.mp4",
+  "plate": "$KIT/plates/home/whole.jpg",
+  "plate_corners": "$KIT/plates/home/whole.corners.json",
+  "sheet": "desk/sheets/home/sheet.jpg"
+ },
+ "cloud": {
+  "_": "our own cloud dive with deeper billows (tools/v9_cloudsrc_km.py; frame 0 = page frame 206). White inside = page frames 219-237, never used (218 left out too: flat once enlarged). In = 206-217, out = 239-258. Crop: no gap at the edges of the closed cloud, and the hard-edged ground chip right of x 1650 stays outside.",
+  "clip": "build/v9/cloud_src.mp4",
+  "first": 0,
+  "in_frames": 11,
+  "out_from": 33,
+  "out_frames": 19,
+  "crop": [
+   160,
+   0,
+   1600,
+   810
+  ],
+  "key_lo": 26,
+  "key_span": 92
+ },
+ "dive1": {
+  "start_f": 144,
+  "end_f": 195,
+  "orbit_frames": 189,
+  "ring": [
+   0.507,
+   0.795
+  ],
+  "top_zoom": 12.0,
+  "drop_from_f": 150,
+  "drop_frames": 20,
+  "cloud_in_f": 161,
+  "swap_f": 169,
+  "fall_frames": 24,
+  "own_frames_from_f": 175,
+  "clean_f": 191
+ },
+ "move": {
+  "start_f": 601,
+  "end_f": 616,
+  "desk_frame": 9,
+  "swing": 0.9,
+  "ref": [
+   [
+    1500,
+    600
+   ],
+   [
+    4600,
+    600
+   ],
+   [
+    4600,
+    2700
+   ],
+   [
+    1500,
+    2700
+   ]
+  ],
+  "print_canvas": [
+   4740,
+   3555
+  ],
+  "print_offset": [
+   175,
+   108
+  ]
+ },
+ "dive2": {
+  "start_f": 801,
+  "end_f": 849,
+  "desk_last_frame": 194,
+  "pin": [
+   0.505,
+   0.39
+  ],
+  "push": 3.4,
+  "push_frames": 44,
+  "cloud_in_f": 816,
+  "jump_f": 838,
+  "lands_t": 29.0,
+  "_": "4 frames longer than the cut to s1 (554): the assembly dissolves them into the cloud pass 'dive1b', where the clouds part over the battle scene itself (no bare ridge)"
+ },
+ "rise": null,
+ "out": {
+  "dive1": "build/v9/dive1.mp4",
+  "move": "build/v9/move.mp4",
+  "dive2": "build/v9/dive2.mp4",
+  "rise": "build/v9/rise_unused.mp4"
+ },
+ "opening_cues": [
+  {
+   "id": "title-1862",
+   "t": 1.9,
+   "frame": 57,
+   "words": "eighteen sixty-two",
+   "word_start": 1.9,
+   "word_end": 2.85
+  },
+  {
+   "id": "title-maryland",
+   "t": 3.4,
+   "frame": 102,
+   "words": "Maryland",
+   "word_start": 3.4,
+   "word_end": 4.15
+  },
+  {
+   "id": "title-the-united-states",
+   "t": 4.55,
+   "frame": 136,
+   "words": "the United States",
+   "word_start": 4.55,
+   "word_end": 5.4
+  },
+  {
+   "id": "pin-antietam",
+   "t": 25.52,
+   "frame": 765,
+   "words": "Antietam",
+   "word_start": 25.52,
+   "word_end": 26.18
+  }
+ ],
+ "cuts": [
+  190.77,
+  662.53
+ ],
+ "labels": [],
+ "cards": [],
+ "later_joins": [],
+ "sfx": {
+  "dir": "sound/free",
+  "stem": "build/v9/fx_stem.wav",
+  "voice_stem": "build/v9/voice_stem.wav",
+  "stem_seconds": 31.2,
+  "cues": [
+   {
+    "kind": "bed",
+    "t": 0.0,
+    "to": 6.5,
+    "skip": 2.0,
+    "db": -27,
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "space bed.wav",
+    "on": "space under the title",
+    "ref_t": 0.0
+   },
+   {
+    "kind": "hit",
+    "t": 1.9,
+    "db": -7,
+    "tail": 1.6,
+    "tail_fade": 1.0,
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "boom low.wav",
+    "on": "1862 lands",
+    "ref_t": 1.02
+   },
+   {
+    "kind": "hit",
+    "t": 3.4,
+    "db": -8,
+    "tail": 0.9,
+    "tail_fade": 0.7,
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "boom deep.wav",
+    "on": "MARYLAND lands",
+    "ref_t": 2.28
+   },
+   {
+    "kind": "hit",
+    "t": 4.55,
+    "db": -8,
+    "tail": 0.9,
+    "tail_fade": 0.7,
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "boom deep.wav",
+    "on": "THE UNITED STATES lands",
+    "ref_t": 5.24
+   },
+   {
+    "kind": "rise",
+    "t": 5.72,
+    "db": -16,
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "air riser.wav",
+    "on": "the drop toward the map begins",
+    "ref_t": 6.42
+   },
+   {
+    "kind": "wind",
+    "t": 5.75,
+    "db": -13,
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "air drop.wav",
+    "on": "air rush of the dive",
+    "ref_t": 6.45
+   },
+   {
+    "kind": "landing",
+    "t": 6.25,
+    "db": -15,
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "land book.wav",
+    "on": "the dive lands on the map",
+    "ref_t": 6.95
+   },
+   {
+    "kind": "landing",
+    "t": 6.25,
+    "db": -8,
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "land deep.wav",
+    "on": "the dive lands on the map",
+    "ref_t": 6.95,
+    "tail": 0.5,
+    "tail_fade": 0.3
+   },
+   {
+    "kind": "whoosh",
+    "t": 20.27,
+    "db": -19,
+    "tail": 0.5,
+    "tail_fade": 0.4,
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "air swing.wav",
+    "on": "the camera swings to the desk shot",
+    "ref_t": 10.57
+   },
+   {
+    "kind": "wind",
+    "t": 28.4,
+    "db": -13,
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "air dive.wav",
+    "on": "air rush of the dive",
+    "ref_t": 18.3
+   },
+   {
+    "kind": "landing",
+    "t": 29.0,
+    "db": -13,
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "land book.wav",
+    "on": "the dive lands on the map",
+    "ref_t": 19.3
+   },
+   {
+    "kind": "landing",
+    "t": 29.0,
+    "db": -12,
+    "tail": 0.35,
+    "tail_fade": 0.25,
+    "source": "recorded, Creative Commons Zero (sound/FREE_SOURCES.md)",
+    "file": "land low.wav",
+    "on": "the dive lands on the map",
+    "ref_t": 19.3
+   }
+  ]
+ },
+ "flags": {
+  "year": 1862,
+  "drawn": [
+   {
+    "file": "assets/media/us34_flag.png",
+    "side": "us"
+   },
+   {
+    "file": "assets/media/csa1_13_flag.png",
+    "side": "cs"
+   }
+  ]
+ },
+ "desk_shot": {
+  "from": 20.53,
+  "to": 26.7,
+  "uv_dump": "/home/user/kits/first-light/work_antietam/v9/v9_atlas_uv.json",
+  "print_canvas": [
+   4740,
+   3555
+  ],
+  "print_offset": [
+   175,
+   108
+  ],
+  "printed_names": []
+ },
+ "_rise": "the first rise back onto the desk: either fill \"rise\" (the opening block's own rise: from_t, start_f, end_f, comp_first_f, cloud_frames) or name it in \"later_joins\" when it is a cloud pass of tools/cloudpass_km.py",
+ "opening_plan": {
+  "title": [
+   {
+    "text": "1862",
+    "words": "eighteen sixty-two"
+   },
+   {
+    "text": "MARYLAND",
+    "words": "Maryland"
+   },
+   {
+    "text": "THE UNITED STATES",
+    "words": "the United States"
+   }
+  ],
+  "pin": {
+   "id": "pin-antietam",
+   "words": "Antietam"
+  }
+ }
+}

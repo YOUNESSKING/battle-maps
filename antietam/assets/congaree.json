@@ -1,0 +1,19 @@
+{
+ "name": "lane",
+ "center": [
+  39.4735,
+  -77.7395
+ ],
+ "zoom": 16,
+ "origin_world_px": [
+  4764244,
+  6382602
+ ],
+ "size": [
+  2880,
+  1620
+ ],
+ "meters_per_px": 1.84,
+ "sea_below": 0.5,
+ "credit": "Terrain: Mapzen / AWS Terrain Tiles (open data)"
+}

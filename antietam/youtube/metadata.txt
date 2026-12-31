@@ -1,0 +1,15 @@
+ANTIETAM (Battle 31, In The Margins format): upload settings
+
+Title:            title A in titles.txt (our recommendation; owner picks)
+Thumbnail:        thumb_A.jpg (our recommendation); thumb_B.jpg (Test & Compare)
+Description:      description.txt (complete, paste as it is)
+Tags:             tags.txt
+Category:         Education (27)
+Video language:   English
+Captions:         English; check the auto-captions for names
+Audience:         Not made for kids
+Altered or synthetic content: YES, tick the box. AI narration (synthetic voice); maps are animated graphics; no AI-generated images of people.
+Playlist:         Civil War; also the In The Margins / "what happened after" playlist if there is one
+
+PINNED COMMENT
+"Fallen" at Antietam meant killed, wounded, missing or captured, and most of the 23,000 lived. One was a young captain shot through the neck, who later sat on the Supreme Court. If it had been your farm at Sharpsburg, would you have stayed? And which battle's aftermath should we follow next?
