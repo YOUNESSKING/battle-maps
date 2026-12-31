@@ -15,16 +15,56 @@ Worked example: `patton/research/PACKAGING_TEST_PATTON.md`, `patton/youtube/test
    - The OWNER picks the main title (Patton: B) and the main thumbnail (Patton: BROKE THE SIEGE); the others go into Test & Compare. A title that leaves the locked format is allowed when the owner picks it, and the PDF says so.
    - Score every title with vidIQ (`vidiq_score_title`, >= 85) and show the owner all of them with score and sources.
 2. **Every claim in a title, banner or thumbnail label is literally true and sourced** in `<name>/research/FACT_NOTES.md` (add a "Packaging TEST claims" table: claim, verdict, source). No invented time limits ("in 48 hours"), no "saved the war", no "forgotten", no exact figures that are only on one source, no code words or quotes that the check found unsourced. Concrete + time-bound + famous works ONLY when literally true (Patton: "in a Week" = Verdun 19 Dec to link-up 26 Dec).
-3. **THUMBNAILS: RESET (owner 2026-12-31: "delete these rules about thumbnails and recreate them again because I don't like these ... These look cheap.")** Every earlier thumbnail recipe is retired (Back Door, Grand Maneuver, the contradiction-word rule, the vidIQ battlefield + red banner, the TG formula, the colour rule). Backups: `research/rules_backup/*_before_thumb_reset_2026-12-31.md`. New rules are being rebuilt through owner-approved test rounds in `research/thumbnail_reset/`; until the owner approves a new recipe there, no thumbnail recipe is locked: make options and let the owner pick.
+3. **Every thumbnail = the commander's face (face pop, STYLE_LOCK 6) + ONE instantly recognisable context image + 1-3 words in high contrast that match a title's promise:**
+   - context images: snow + tanks + the town's road sign; a clear map of the key move (an arrow that visibly turns or breaks through); a battle-shape map of the breakout. Colour portrait only; the context stays dark and desaturated (HANDOVER 1b).
+   - made by vidIQ in one go (battlefield first, then the same image + portrait + torn red banner; variant text by editing the finished image).
+   - **check before showing:** banner spelling; every map label spelled and placed right (a label hidden by the portrait or on the wrong side is fixed); no stray rank insignia (three stars on the helmet only, no single collar star); the whole face inside the frame; the picture matches the video (no fake battle details). Show all variants on ONE sheet WITH a 168x94 feed-size strip.
+   - match each thumbnail to the title it can sit with; if one fits only one title, say so (Test & Compare mixes them).
 4. **Description, chapters and tags as usual, no links.** The publishing PDF lists the test titles and thumbnails, says which are main/optional, and carries the Test & Compare note.
 5. **End screen:** from the channel's busiest video (currently Morgan) to the new video, plus subscribe, over the last ~20 s. Free; expect little (channel end-screen CTR 0.6%).
 6. **After the upload, log in `research/CHANNEL_LOG.md`:** which title and thumbnail won, CTR, and impressions on days 1-3, kept SEPARATE from retention at 0:30 and 1:00. Packaging never fixes retention: the opening rule (STYLE_LOCK 1a, 1c) decides 0:30.
 
 ---
 
-## 0c. THUMBNAILS: RESET (owner 2026-12-31)
-**THUMBNAILS: RESET (owner 2026-12-31: "delete these rules about thumbnails and recreate them again because I don't like these ... These look cheap.")** Every earlier thumbnail recipe is retired (Back Door, Grand Maneuver, the contradiction-word rule, the vidIQ battlefield + red banner, the TG formula, the colour rule). Backups: `research/rules_backup/*_before_thumb_reset_2026-12-31.md`. New rules are being rebuilt through owner-approved test rounds in `research/thumbnail_reset/`; until the owner approves a new recipe there, no thumbnail recipe is locked: make options and let the owner pick.
-Titles stay as in 0b item 1 (title A locked format, B famous-battle curiosity, C hybrid; vidIQ scores; owner picks).
+## 0c. THUMBNAIL + TITLE RECIPE (LOCKED, owner 2026-11-19: "make the way you made the thumbnail, the two variants and the title rules"; from Marion #18. Where it differs from 0b item 3 or §3, 0c WINS. Old guide: `research/rules_backup/PACKAGING_GUIDE_before_thumb_rules_2026-11-19.md`)
+References: `reference/thumbnails/` (the published Grant thumbnail + both Marion thumbnails). Code: `marion/tools/make_thumb_backdoor.py` (variant A) and `marion/tools/make_thumb_v10.py` (variant B). Copy them into `<name>/tools/` and change only the inputs, positions and labels.
+
+**1. The word: one contradiction (the "HE WON." rule).**
+- The thumbnail's 1-2 words must contradict what the viewer believes or expects about the hero, and still be literally true.
+  - Grand Maneuver's "HE WON." on Napoleon works because everyone knows he lost that campaign.
+  - Marion's "HE RAN." works because a legend is not expected to run. His escape was the tactic.
+- A word that only repeats the title or the nickname is rejected. Rejected words included SWAMP FOX, UNCATCHABLE, OUTFOXED, GONE. and HE VANISHED.
+- Write 4-6 candidate words. Run each through the test: "what does the viewer think is true, and does the word flip it?" Then source the fact in FACT_NOTES.
+- Short and final: 2 words plus a full stop.
+
+**2. Title A pairs with the word.**
+- Keep the locked format: `<Name>'s Top 3 Legendary Tactical Moves | <subtitle>`.
+- The subtitle states the famous result. The thumbnail word supplies the surprising "how", so title and thumbnail read as one promise with a question in between.
+  - Marion: "| The Swamp Fox Tarleton Couldn't Catch" + "HE RAN." (couldn't catch + ran = how?).
+- A famous nickname is allowed in the subtitle when it is the name people search for, as "Swamp Fox" is. This changes the "avoid nicknames" line in §2.
+- Titles B and C stay as in 0b item 1. Score all three with vidIQ, owner picks.
+
+**3. Always two thumbnail variants, same word, both shown on one sheet with the feed strip:**
+- **A = MAIN, the "Back Door" recipe** (the channel's own published Grant thumbnail, `reference/thumbnails/ref-A-backdoor-PUBLISHED-grant.jpg`):
+  - **Background:** a painted aerial view of the real place (vidIQ `vidiq_generate_thumbnail`, purpose "image", with NO people or soldiers in it), slightly desaturated.
+  - **Troops are OUR style only.** Small red and blue unit blocks grouped into formations along the roads, with shadows, where the armies really were. No painted soldiers.
+  - **Arrow:** ONE wide grungy off-white sweep arrow for the hero's move.
+  - **Place tags:** 2 torn-parchment tags in dark serif capitals: the enemy (or his position) and the objective.
+  - **Portrait:** big SEPIA cut-out on the right, facing the action, on dark. The face fills ~1/3 of the height and the shoulders bleed off the bottom.
+  - **Word:** bottom-left red torn brush band with the word in speckled white Anton.
+- **B = Test & Compare, the Grand Maneuver recipe** (their "HE WON." Napoleon thumbnail):
+  - **Background:** a dark navy map with faint hairline rivers.
+  - **Portrait:** a colour cut-out on the left, helmet or hat fully in frame.
+  - **Word:** huge cream Anton at the top right, with one Cinzel line under it that completes the twist (Marion: "THEN TARLETON TURNED BACK").
+  - **The move:** a red wax seal with crossed sabres at the start place, then ONE glowing blue arrow to an iconic painted payoff object (Marion: the lit swamp island). Both places carry bold ivory Cinzel labels.
+- **Portrait source.** Use the best known period portrait. If it is a print or poor quality, make an oil repaint with vidIQ that keeps the face. Cut it out with rembg (isnet), use a hard 2 px matte, and add a warm rim and a drop shadow. Never a pasted rectangle, never halo edges.
+- Fonts are in `marion/tools/` (Anton, Cinzel, Oswald). Every image is 1280x720 JPG.
+
+**4. How we get there (the process is part of the rule):**
+- Before making anything, look at the current published reference thumbnails: the channel's best performers (download them from i.ytimg.com) and the competitor's. Never a repo draft.
+- Build both variants, then send them to **2 harsh critic agents**. One compares against the published reference and one against the competitor. Fix their findings, and repeat until neither finds a "cheap" tell such as sticker boxes, halo edges, a flat portrait, painted soldiers or a wrong reference.
+- Then the 0b item 3 checks: spelling, labels, insignia, flags of the period, face in frame, true to the video. Also the 168x94 feed strip.
+- In the publishing PDF, disclose AI-made thumbnail images under altered content.
 
 ---
 
