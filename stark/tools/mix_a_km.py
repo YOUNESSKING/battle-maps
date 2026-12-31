@@ -61,7 +61,7 @@ def echo_rests(mu):
             w = np.ones(q1 - q0); w[:f] = np.sin(np.linspace(0, np.pi / 2, f)) ** 2; w[-f:] = np.cos(np.linspace(0, np.pi / 2, f)) ** 2; mu[q0:q1] += (wet * w[:, None]).astype(np.float32); done.append(round(T0 + a / SR, 1))
         i = j
     print(f"rests of the music filled with its own echo: {len(done)} at", done); return mu
-mu = echo_rests(mu)
+if L['E'].get('air'): mu = echo_rests(mu)          # only with the free sounds; the first film's mix has none
 MW = SR * 2; mw = np.array([dB(rms(mu[j:j + MW])) for j in range(0, n - MW + 1, SR // 2)])                 # the music stem alone, 2 s windows every 0.5 s
 inn = np.array([(T0 + j * .5 >= 2) and (T0 + j * .5 + 2 <= L["n"] / 30 - 4) for j in range(len(mw))]); od = [j for j in np.argsort(mw) if inn[j]]; q5 = []
 for j in od:
@@ -126,7 +126,7 @@ x = S.fit(S.load(k["vo"]), n); x -= S.fit(S.load(k["vk"]), n);
 _r = [dB(rms(x[int((p["f0"] / 30 - T0) * SR) + 3 * SR:int((p["f1"] / 30 - T0) * SR)])) for p in L["R"] if p["kind"] == "desk" and p["f0"] / 30 >= T0 and p["f1"] / 30 <= Tn and p["f1"] - p["f0"] > 300]
 print(f"voice is in the mix once: the locked mix's own copy is taken out of the gun stem (left over in the desk parts, no guns there: {max(_r) if _r else -180:.0f} dB)")
 x *= g
-GUN_OVER = float(os.environ.get("GUN_OVER", "-0.5"))              # a shot that falls ON a word: at most this many dB louder than that word (critic B, rounds 2 and 3); in the rests between words the guns stay as they are
+GUN_OVER = float(os.environ.get("GUN_OVER", "99"))              # 99 = off, as in the first film (the owner heard glitches: turning shots down in 50 ms steps was one of them). A shot that falls ON a word: at most this many dB louder than that word (critic B, rounds 2 and 3); in the rests between words the guns stay as they are
 ge = q(x); gm = (ge > vv * db(GUN_OVER)) & (vv > db(-36)); ga = np.where(gm, vv * db(GUN_OVER) / np.maximum(ge, 1e-9), 1); ga = np.maximum(ga, db(-12)); ga = np.minimum(np.minimum(ga, np.roll(ga, 1)), np.roll(ga, -1))
 x *= np.interp(np.arange(n), np.arange(len(ga)) * w, ga).astype(np.float32)[:, None]; print(f"guns over a word turned down in {int(gm.sum())} slots of 50 ms, by up to {-20 * np.log10(ga.min()):.1f} dB")
 mix += x; del x                                       # the gun stem = the locked mix without its voice, same balance against the voice
