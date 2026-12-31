@@ -37,7 +37,7 @@ CHAP(t2,"MOVE ONE","THE WALL ON<br>THE BEACH"); D.cam(t2-2.4,2.2,{x:1790,y:900,s
 const L=STRIP("livefree",tOne-.2,t2-3.3,[[tL,P(k,"or die")+.35]],{rects:[[637,96,480,72]],top:330,bottom:undefined,w:1560}); COVER(L,1560/1720,[tL,null,null],tOt);
 D.slip(tHa,tAl-.3,"NEW HAMPSHIRE'S LICENSE PLATES",{left:110,bottom:210,size:46}); D.slip(tOt,t2-3.3,"THE OTHER HALF?",{right:150,bottom:210,size:62,ox:true});
 /* a-1 the ride */
-D.date(t2,"APRIL 1775"); town("derryfield",t2+.2,tN-.4); town("lexington",tLe,tN-.4); D.ring("lexington",tLe,{w:120,h:90,until:tHo}); const one=D.unit("blue",[1798,800],{t:tSm,k:.9,id:"at-the-sawmill"}); one.dt=null; D.hide(one,tHo,.3); bn(one,"blue","Stark","stark_head.png",tSm+.1,tHo-.1,{dx:-190,dy:70,k:1.3,pennant:null,id:"banner-stark-mill"}); D.slip(tNe,tHo-.3,"APRIL 19: THE FIRST SHOTS",{left:110,bottom:130,size:46}); D.slip(tCo,tRi-.2,"HE CHANGED HIS COAT",S(0,{size:50}));
+D.date(t2,"APRIL 1775"); town("derryfield",t2+.2,tN-.4); town("lexington",tLe,tBo-.3); D.ring("lexington",tLe,{w:120,h:90,until:tBo-.3}); const one=D.unit("blue",[1798,800],{t:tSm,k:.9,id:"at-the-sawmill"}); one.dt=null; D.hide(one,tHo,.3); bn(one,"blue","Stark","stark_head.png",tSm+.1,tHo-.1,{dx:-190,dy:70,k:1.3,pennant:null,id:"banner-stark-mill"}); D.slip(tNe,tHo-.3,"APRIL 19: THE FIRST SHOTS",{left:110,bottom:50,size:46}); D.slip(tCo,tRi-.2,"HE CHANGED HIS COAT",S(0,{size:50}));
 const RT=join("derryfield_haverhill","haverhill_medford"); const rd=ARMY("blue",RT,5,[[tHo-.2,tHu-tHo,.42],[tHu,tN-tHu-.6,1]],tN+1.2,{k:.72,gap:104,id:"the-ride-to-boston"}); bn(rd[0],"blue","Stark","stark_head.png",tHo+.3,tN-.5,{dx:-170,dy:60,pennant:null}); town("boston",tBo,null); D.slip(tHu,tN-.5,"MEN BY THE HUNDRED",S(0)); 
 
 settle();

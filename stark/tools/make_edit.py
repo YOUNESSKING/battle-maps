@@ -52,7 +52,7 @@ beds = [bed("Lost Frontier", 0, 28.3, fade_in=1.5), bed("The Descent", 28.3, "k-
         bed("The Escalation", "b-9", "b-11", 60), bed("The Descent", "b-11", "b-15", 60), bed("Dark Times", "b-15", "b-18", 70), bed("Heavy Heart", "b-18", "c-1"), bed("Oppressive Gloom", "c-1", "c-3", 60), bed("Lost Frontier", "c-3", "c-5", 40),
         bed("Grim League", "c-5", "c-8", 60), bed("Death of Kings", "c-8", "e-1"), bed("Blue Feather", "e-1", "end", "align_end")]
 # the fourth chapter opens over the battle (the other three are D.chapter in d2, d3 and d6)
-cards = [{"kicker": "1809", "title": "THE OTHER<br>HALF", "from": "c-10.end +0.05", "kicker_at": "c-10.end +0.3", "title_at": "c-10.end +0.5", "until": "e-1 -1.1", "lift": 0.333}]
+cards = [{"kicker": "1809", "title": "THE OTHER<br>HALF", "from": "c-10.end +0.05", "kicker_at": "c-10.end +0.3", "title_at": "c-10.end +0.5", "until": "e-1 -0.55", "lift": 0.333}]
 E = {"_": "THE EDIT of the film, WRITTEN BY tools/make_edit.py (edit that). Format: tools/README_km.md. Times are film seconds, or a paragraph id with an offset. A piece runs from its 'from' to the next piece's 'from'.",
      "tail": 16, "tail_live": 1, "tail_zoom": .04, "end_fade": 1.5, "key_rows": [["blue", "AMERICANS"], ["red", "BRITISH AND GERMANS"]], "pieces": P, "switches": {"v9_opening": "build/v9/opening.mp4"}, "patches": [], "passes": passes, "clips": clips, "furniture_patch": {},
      "overlays": [], "cards": cards, "date_track": [[S("k-3"), None], [S("k-6"), None]], "fx": fx, "air": air, "sound_dir": "sound/free", "beds": beds}

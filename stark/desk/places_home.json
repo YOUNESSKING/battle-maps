@@ -106,6 +106,7 @@
    "name": "Lexington",
    "size": 165,
    "side": "r",
+   "ldx": -790,
    "src": "research/GEO.json",
    "hidden": true
   },
