@@ -57,3 +57,20 @@ The arrow now climbs from the marsh up to the abatis, which is the real line of 
 **B v3.** The plain navy hairline map is a clear improvement and now on-recipe. The words are the strongest in the sidebar strip. The seal → arrow → 472 group is bigger.
 
 **Remaining must-fix:** the cut-out still has a thin beige/tan rim of 3-4 px. It shows on the left and top of the wig and the left of the coat (crop x 60-420, y 90-450). It reads as a light halo, not a warm rim. Erode the matte by 3 px, defringe the edge colour to the wig and coat tones, and then add the warm rim as light on the edge rather than a band of background. Once that is done, B clears.
+
+## Round 3 (v4)
+
+**A v4 = 8.7/10. CLEARED.**
+- The MIDNIGHT tag is gone, so the top-left corner is clean.
+- The north blue boxes now sit on the shore at the abatis, where the northern column really hit.
+- The unit shadows are deeper.
+- At 168x94 it reads as house style: map, arrow, two-line word and sepia face on the red disc. No cheap tell left.
+
+**B v4 = 8.6/10. CLEARED.**
+- I checked the wig and coat edge at full resolution (x 60-420, y 90-450, and the coat at y 350-720).
+- The beige band is gone. What is left is a thin, even warm rim that follows the wig and coat colours, so it reads as edge light, not a halo.
+- The coat and shoulder edge is clean against the navy.
+- It has the strongest words in the sidebar strip.
+- Optional, not blocking: the red seal slightly kisses the coat's right edge. Moving it about 10 px right would give it air.
+
+Both variants cleared. No remaining must-fix.

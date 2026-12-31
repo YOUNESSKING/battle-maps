@@ -6,6 +6,7 @@ clean end-screen tail), 1080p30, -14.1 LUFS, TP -2.0 dBTP.
 **Gofile:** https://gofile.io/d/NMcR7r7A (wayne.mp4 1080p 610 MB md5 daa851451d8ccaa37b644bff4f536449; wayne-720p.mp4 md5
 5570580b8fa4b0a46355b16a1602a7dd; Wayne-publishing-guide.pdf; thumb_A.jpg; thumb_B.jpg).
 Fresh Gofile 2026-12-22: https://gofile.io/d/tILn2lyW
+New thumbnails 2026-12-31 (owner: the first pair looked cheap): youtube/thumb_A.jpg + thumb_B.jpg = v4, caption THEY CALLED HIM MAD / HE TOOK IT IN 30 MINUTES, our usual layout (sepia Peale portrait on the red disc + vidIQ-painted Stony Point; B navy). Independent critics A 8.7, B 8.6; vidIQ A 87, B 76. Added to the same Gofile folder (thumb_A_v4.jpg, thumb_B_v4.jpg, thumbs_sheet_v4.jpg, Wayne-publishing-guide-v2.pdf). Old pair kept as *_v1_rejected.jpg.
 
 ## Moves
 1. THE NIGHT ASSAULT: Stony Point, 15-16 Jul 1779 (set-up: Paoli, 20-21 Sep 1777 -> "Paoli in reverse").
