@@ -1,0 +1,15 @@
+JOHN STARK (Battle 32, Top 3 Tactical Moves format): upload settings
+
+Title:            title A in titles.txt (our recommendation; owner picks)
+Thumbnail:        thumb_A.jpg (our recommendation); thumb_B.jpg (Test & Compare)
+Description:      description.txt (complete, paste as it is)
+Tags:             tags.txt
+Category:         Education (27)
+Video language:   English
+Captions:         English; check the auto-captions for names
+Audience:         Not made for kids
+Altered or synthetic content: YES, tick the box. AI narration (synthetic voice); maps are animated graphics; no AI-generated images of people.
+Playlist:         American Revolution, if there is one
+
+PINNED COMMENT
+Everyone knows "Live free or die". Did you know the second half of the sentence before this film? And which commander should we do next?

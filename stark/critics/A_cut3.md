@@ -26,8 +26,8 @@ Checked: one frame every 2 s of the whole film, the five sheets, about 110 large
 12. 1775 TO 1777 on the pin and key: **FIXED** (21:23 to 21:36).
 
 ## Scores
-- **LOOK 8.4.** One film with the first in paint, desk, dives, rise, cards and end. Held down by two commanders' names spoiled in the battle and a slip on a pin.
-- **REALISM 8.5.** Dates, sources, sides, quotations and "as the story goes" labels agree with FACT_NOTES in what I checked. Held down by one place name in the wrong place.
+- **LOOK 8.4 / 10.** One film with the first in paint, desk, dives, rise, cards and end. Held down by two commanders' names spoiled in the battle and a slip on a pin.
+- **REALISM 8.5 / 10.** Dates, sources, sides, quotations and "as the story goes" labels agree with FACT_NOTES in what I checked. Held down by one place name in the wrong place.
 
 **Verdict: YES-with-fixes.** Four small placing faults and one check on the opening. No new scene is needed.
 

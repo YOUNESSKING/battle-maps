@@ -1,6 +1,87 @@
 {
  "_": "Read by tools/pipeline_check.py. Findings a person has LOOKED at and accepted, each with its reason; everything else fails the check.",
- "land_accept": {},
+ "land_accept": {
+  "d1": {
+   "he-goes-home": "not a text: the box starts for home just before 'he had quit'",
+   "place-derryfield": "his home town, never spoken: comes 0.4 s after 'farmer' beside his box; looked at in the film"
+  },
+  "d2": {
+   "move-one": "chapter card: it stands in the pause after the last word, on purpose",
+   "the-wall-on-the-beach": "chapter card: it stands in the pause after the last word, on purpose",
+   "banner-stark-mill": "banner 3 frames (0.1 s) after the word",
+   "the-ride-to-boston": "slip, name or movement 6 frames (0.2 s) before the word",
+   "banner-stark": "banner 2 frames (0.1 s) before the word"
+  },
+  "d2b": {
+   "place-boston": "the place name starts to fade in on or just after its word, so it is still clear on that exact frame; looked at in the film",
+   "place-town": "Charlestown's name joins Boston's 0.5 s later: two names, one after the other; looked at in the film",
+   "the-regiment-at-medford": "slip, name or movement 4 frames (0.1 s) after the word",
+   "banner-stark": "the camera flies four miles up the river to Medford; banner and name are whole in the picture 1.8 s after the word; looked at in the film",
+   "name-medford": "the camera flies four miles up the river to Medford; banner and name are whole in the picture 1.8 s after the word; looked at in the film"
+  },
+  "d3": {
+   "move-two": "chapter card: it stands in the pause after the last word, on purpose",
+   "the-ring-around-the-hill": "chapter card: it stands in the pause after the last word, on purpose",
+   "through-trenton-and-princeton": "slip, name or movement 6 frames (0.2 s) before the word",
+   "banner-stark": "banner 3 frames (0.1 s) after the word",
+   "place-derryfield": "the place name starts to fade in on or just after its word, so it is still clear on that exact frame; looked at in the film",
+   "burgoyne-comes-south": "slip, name or movement 6 frames (0.2 s) before the word",
+   "side-key": "the colour key belongs to the map, not to a word: it comes with the first red boxes",
+   "place-ticonderoga": "the place name starts to fade in on or just after its word, so it is still clear on that exact frame; looked at in the film",
+   "banner-burgoyne-2": "comes down from Canada with his column, whole in the picture about 1.8 s later; looked at in the film",
+   "place-fort_edward": "slip, name or movement 4 frames (0.1 s) before the word",
+   "a-rider-in-the-middle-of-the-sermon": "the slip comes 0.4 s into its own sentence; looked at in the film",
+   "date-july-1777-2": "date slip 6 frames (0.2 s) before the word"
+  },
+  "d4": {
+   "banner-stark": "rides in from the frame's edge with his column, whole 0.8 s later; looked at in the film",
+   "place-fort_edward": "the place name starts to fade in on or just after its word, so it is still clear on that exact frame; looked at in the film",
+   "place-saratoga": "the place name starts to fade in on or just after its word, so it is still clear on that exact frame; looked at in the film",
+   "burgoyne-on-the-hudson": "slip, name or movement 12 frames (0.4 s) before the word",
+   "the-army-falls-back": "slip, name or movement 6 frames (0.2 s) before the word",
+   "place-stillwater": "the place name starts to fade in on or just after its word, so it is still clear on that exact frame; looked at in the film",
+   "west-then-back": "slip, name or movement 3 frames (0.1 s) before the word",
+   "banner-stark-2": "banner 2 frames (0.1 s) before the word",
+   "the-enemy-is-coming": "not a text: the red boxes start to move inside the sentence that names them"
+  },
+  "d5": {
+   "baum-goes-east": "slip, name or movement 4 frames (0.1 s) before the word",
+   "place-albany": "the place name starts to fade in on or just after its word, so it is still clear on that exact frame; looked at in the film",
+   "breymann-crawls": "not a text: the red boxes start to move inside the sentence that names them",
+   "quote-scarce-made-half-an-english-mile": "slip, name or movement 3 frames (0.1 s) before the word",
+   "banner-stark-night": "the camera swings from Breymann to Stark's camp; whole in the picture 0.8 s later; looked at in the film"
+  },
+  "d6": {
+   "date-19-august-1777": "date slip 3 frames (0.1 s) before the word",
+   "place-saratoga": "the name stays off: Burgoyne's banner and boxes stand on that spot and the voice does not say it; looked at in the film at 15:43 to 15:50",
+   "he-was-right": "slip, name or movement 5 frames (0.2 s) before the word",
+   "banner-stark": "banner 2 frames (0.1 s) before the word",
+   "move-three": "chapter card: it stands in the pause after the last word, on purpose",
+   "the-last-road": "chapter card: it stands in the pause after the last word, on purpose"
+  },
+  "d7": {
+   "banner-stark": "banner 11 frames (0.4 s) before the word",
+   "name-stillwater": "the place name starts to fade in on or just after its word, so it is still clear on that exact frame; looked at in the film"
+  },
+  "d8": {
+   "date-19-september-1777": "date slip 2 frames (0.1 s) before the word",
+   "place-fort_edward": "the place name starts to fade in on or just after its word, so it is still clear on that exact frame; looked at in the film",
+   "date-october-1777": "date slip 3 frames (0.1 s) before the word",
+   "banner-stark": "\"was coming\": the camera travels to him and he comes in from the right about 1.8 s later, on purpose; looked at in the film"
+  },
+  "d9": {
+   "banner-stark": "banner 4 frames (0.1 s) after the word",
+   "name-pin-1": "slip, name or movement 3 frames (0.1 s) after the word",
+   "name-pin-2": "slip, name or movement 3 frames (0.1 s) after the word",
+   "name-pin-3": "slip, name or movement 1 frames (0.0 s) before the word",
+   "john-stark": "the end screen lands in the silence after the last word",
+   "1775-to-1777": "the end screen lands in the silence after the last word",
+   "next-the-commander-you-choose": "the end screen lands in the silence after the last word"
+  },
+  "v9_home": {
+   "the-army-from-canada": "slip, name or movement 12 frames (0.4 s) before the word"
+  }
+ },
  "qa_accept": [],
  "sample": {
   "file": "build/stark_sample.mp4",

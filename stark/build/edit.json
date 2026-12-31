@@ -26,7 +26,7 @@
      "start": 0
     }
    ],
-   "_": "the V9 opening (tools/assemble_v9_km.sh); film frames 0-848"
+   "_": "the V9 opening (tools/assemble_v9_km.sh); film frames 0-906; the last 4 lie under the cloud pass dive1b"
   },
   {
    "id": "v9_home",
@@ -59,7 +59,7 @@
    "dissolve": 0,
    "if": {
     "v9_opening": {
-     "from": 28.3,
+     "from": 30.1,
      "dissolve": 4
     }
    }
@@ -467,7 +467,7 @@
    "id": "dive1b",
    "with": "v9_opening",
    "dir": "down",
-   "cut": 28.3,
+   "cut": 30.1,
    "slow": 1.7
   },
   {
@@ -499,7 +499,8 @@
   {
    "id": "rise_s",
    "dir": "up",
-   "cut": "e-1"
+   "cut": "e-1",
+   "early": 24
   },
   {
    "id": "dive_k",
@@ -561,7 +562,7 @@
    "from": "c-10.end +0.05",
    "kicker_at": "c-10.end +0.3",
    "title_at": "c-10.end +0.5",
-   "until": "e-1 -0.55",
+   "until": "e-1 -1.1",
    "lift": 0.333
   }
  ],
@@ -679,13 +680,13 @@
   {
    "track": "Lost Frontier",
    "from": 0,
-   "to": 28.3,
+   "to": 30.1,
    "in": 0,
    "fade_in": 1.5
   },
   {
    "track": "The Descent",
-   "from": 28.3,
+   "from": 30.1,
    "to": "k-3",
    "in": 0,
    "xf": 1.5

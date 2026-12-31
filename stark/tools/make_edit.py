@@ -14,13 +14,14 @@ def W(k, ph, n=1):      # film second at which these words of a paragraph start
             if not n: return round(L[i][1], 3)
     raise SystemExit(f"{k}: the words {ph!r} are not there")
 S = lambda k: WT[k]["start"]; r = lambda x: round(x, 3)
+OPEN_CUT = 30.1      # = (dive2.end_f - 4) / 30 of build/v9_spec.json (907 frames)
 P = []
 def desk(i, a, b, **o): P.append(dict(id=i, kind="desk", paras=[a, b], src=[f"desk/renders_p/{o.get('scene', i)}.mp4", dict(path=f"desk/renders/{o.get('scene', i)}.mp4", fallback=True)], **o))
 def battle(i, a, b, **o): P.append(dict(id=i, kind="stylew", paras=[a, b], src=[f"renders_v5/{o.get('scene', i)}.mp4"], **{"dissolve": 0, **o}))
 def dive(i, cut, clip): P.append(dict(id=i, kind="dive", src=[clip], src_in=r((182 - clip.get("first", 0)) / 30), speed=1, dissolve=0, matte="cloud", **{"from": r(cut - 1.2)}, _="the real fall into the map: page frames 182 to 218; the cut to the battle lies under full cloud"))
-P.append({"id": "open", "kind": "clip", "with": "v9_opening", "from": 0, "src": [{"path": "build/v9/opening.mp4", "start": 0}], "_": "the V9 opening (tools/assemble_v9_km.sh); film frames 0-848"})
+P.append({"id": "open", "kind": "clip", "with": "v9_opening", "from": 0, "src": [{"path": "build/v9/opening.mp4", "start": 0}], "_": "the V9 opening (tools/assemble_v9_km.sh); film frames 0-906; the last 4 lie under the cloud pass dive1b"})
 desk("v9_home", "k-1", "k-1", pre=1.0, without="v9_opening", **{"from": 0})
-battle("s1", "k-2", "k-2", **{"if": {"v9_opening": {"from": 28.3, "dissolve": 4}}})
+battle("s1", "k-2", "k-2", **{"if": {"v9_opening": {"from": OPEN_CUT, "dissolve": 4}}})
 battle("s1b", "k-2", "k-2", **{"from": r(W("k-2", "Two months") - .15)})
 desk("d1", "k-3", "k-4", dissolve=0)
 F_ = lambda n: dict(path=f"build/dive/{n}/f%04d.jpg", first=176, min_frames=47)
@@ -37,7 +38,7 @@ desk("d6", "b-19", "b-19", dissolve=0); UP.append(("rise_w", "b-19"))
 desk("d7", "c-1", "c-2", dissolve=0, swing=14); desk("d8", "c-3", "c-4", dissolve=0, swing=14)
 fall("dive_s", "c-5", "s"); battle("g1", "c-5", "c-7"); battle("g2", "c-8", "c-10", dissolve=4)
 desk("d9", "e-1", "e-2", dissolve=0); UP.append(("rise_s", "e-1"))
-passes = [{"id": "dive1b", "with": "v9_opening", "dir": "down", "cut": 28.3, "slow": 1.7}, {"id": "dive1", "without": "v9_opening", "dir": "down", "cut": "k-2"}] + [dict(id=i, dir="up", cut=c) for i, c in UP] + [dict(id=i, dir="down", cut=c, slow=1.7) for i, c, _ in DOWN]
+passes = [{"id": "dive1b", "with": "v9_opening", "dir": "down", "cut": OPEN_CUT, "slow": 1.7}, {"id": "dive1", "without": "v9_opening", "dir": "down", "cut": "k-2"}] + [dict(id=i, dir="up", cut=c, **({"early": 24} if i == "rise_s" else {})) for i, c in UP] + [dict(id=i, dir="down", cut=c, slow=1.7) for i, c, _ in DOWN]
 clips = [dict(id="rise_d6", at="b-19", **{"in": 0}, dur=3.6, src=["kit_shots/out/rise_d6.mp4"], dissolve=0, dissolve_out=4, sounds=True, _="the real 3D rise off the field (tools/v9_rise_km.py); the clouds of rise_w open over it"),
          dict(id="pullback", at="end", **{"in": 0}, dur=7.0, src=["kit_shots/out/pullback.mp4"], dissolve=6, _="the lamp-lit desk; the tail holds on its last frame")]
 # air: the wind of a dive, a rise, a swing. Only WHERE it may sound is said here; how loud and bright it is at each frame is the camera's own speed, measured on the picture (tools/air_curves_km.py)
@@ -47,12 +48,12 @@ air += [dict(a=r(S(k) - 1), b=r(S(k) + 1), db=-30, what="the camera swings to th
 fx = []
 # music: one free track per part of the story (sources and licences: sound/FREE_SOURCES.md); it changes where the picture changes
 bed = lambda t, a, b, i=0, **o: {"track": t, "from": a, "to": b, "in": i, **o}
-beds = [bed("Lost Frontier", 0, 28.3, fade_in=1.5), bed("The Descent", 28.3, "k-3", xf=1.5), bed("Dissappointment", "k-3", "k-5"), bed("The Escalation", "k-5", "k-6"), bed("Relent", "k-6", "a-2"), bed("Oppressive Gloom", "a-2", "a-4"),
+beds = [bed("Lost Frontier", 0, OPEN_CUT, fade_in=1.5), bed("The Descent", OPEN_CUT, "k-3", xf=1.5), bed("Dissappointment", "k-3", "k-5"), bed("The Escalation", "k-5", "k-6"), bed("Relent", "k-6", "a-2"), bed("Oppressive Gloom", "a-2", "a-4"),
         bed("Grim League", "a-4", "a-7"), bed("Dark Times", "a-7", "a-10"), bed("Plaint", "a-10", "a-12"), bed("On the Passing of Time", "a-12", "b-4"), bed("Lost Time", "b-4", "b-6"), bed("Decline", "b-6", "b-9"),
         bed("The Escalation", "b-9", "b-11", 60), bed("The Descent", "b-11", "b-15", 60), bed("Dark Times", "b-15", "b-18", 70), bed("Heavy Heart", "b-18", "c-1"), bed("Oppressive Gloom", "c-1", "c-3", 60), bed("Lost Frontier", "c-3", "c-5", 40),
         bed("Grim League", "c-5", "c-8", 60), bed("Death of Kings", "c-8", "e-1"), bed("Blue Feather", "e-1", "end", "align_end")]
 # the fourth chapter opens over the battle (the other three are D.chapter in d2, d3 and d6)
-cards = [{"kicker": "1809", "title": "THE OTHER<br>HALF", "from": "c-10.end +0.05", "kicker_at": "c-10.end +0.3", "title_at": "c-10.end +0.5", "until": "e-1 -0.55", "lift": 0.333}]
+cards = [{"kicker": "1809", "title": "THE OTHER<br>HALF", "from": "c-10.end +0.05", "kicker_at": "c-10.end +0.3", "title_at": "c-10.end +0.5", "until": "e-1 -1.1", "lift": 0.333}]
 E = {"_": "THE EDIT of the film, WRITTEN BY tools/make_edit.py (edit that). Format: tools/README_km.md. Times are film seconds, or a paragraph id with an offset. A piece runs from its 'from' to the next piece's 'from'.",
      "tail": 16, "tail_live": 1, "tail_zoom": .04, "end_fade": 1.5, "key_rows": [["blue", "AMERICANS"], ["red", "BRITISH AND GERMANS"]], "pieces": P, "switches": {"v9_opening": "build/v9/opening.mp4"}, "patches": [], "passes": passes, "clips": clips, "furniture_patch": {},
      "overlays": [], "cards": cards, "date_track": [[S("k-3"), None], [S("k-6"), None]], "fx": fx, "air": air, "sound_dir": "sound/free", "beds": beds}

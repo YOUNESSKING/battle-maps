@@ -15,9 +15,9 @@ Looked at: `build/Stark_cut3_A_720p.mp4`, one frame every 2 s from 0:28 to the e
 "In the summer of seventeen seventy-seven, in New York, the American Revolution was about to be cut in two." **PASS.**
 
 ## Scores
-- STORY + SYNC **8.3**
-- SOUND + READABILITY **8.0** (sound measured, not heard)
-- FORMAT **8.5**
+- STORY + SYNC **8.3 / 10**
+- SOUND + READABILITY **8.0 / 10** (sound measured, not heard)
+- FORMAT **8.5 / 10**
 - Verdict: **YES-with-fixes.** Four small, local faults are left; none touches the story or the script.
 
 ## The MUST points of round 2
