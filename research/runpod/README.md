@@ -67,6 +67,7 @@ Three moving 3D desk shots of a film, 1920x1080, 8 samples, OptiX, denoiser on t
 
 - **Look:** GPU against our own CPU frames (11 compared): mean difference 0.003-0.02 of 255, same fine detail, nothing visible, so a shot begun here may be finished there. Test 3 frames again for a new set.
 - **Pick the machine by vCPU count, not by GPU; run one or two renders at once.** With three at once the GPU sat idle most of the time: scene sync, denoising and compositing are CPU work.
+- **Pin each render to its own cores (2026-12-31).** A pod can show 112 cores and allow 23.8 (`cat /sys/fs/cgroup/cpu.max`): two renders then fight over them, 17 s per frame each. `taskset -acp 0-11 PID` and `12-23` on the running Blenders made it about 8 s, without a restart. 318 frames in 1080p: 37 minutes, $0.17 (RTX 3090 Ti, $0.27/h).
 - 37 minutes of pod time in all: ready in ~1 minute, upload 29 MB in 3 s, 408 PNGs back in about 2 minutes with 8 parallel downloads.
 - Finding a machine is the hard part: 3 of the 4 last attempts said "no instances available" for offers that were listed (stock "Low"). Failed attempts cost nothing.
 - Not measured: the orbit title and the still plates.
