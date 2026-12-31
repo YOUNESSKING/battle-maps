@@ -65,8 +65,7 @@ The finished Rokossovsky video is the channel's locked look + sound, end to end.
       fades away from the front, cream keylines on counters, the navy/blue day grade.
   - Sound: the locked kit (section 3/3a), music 0.08 (section 4-5), -14 LUFS; **after ANY timing change, `assemble_full.py --audio-only`
     and check one bomb run frame vs sound** (the Rokossovsky remix fixed a 7 s drift).
-  - Voice A (section 6). Thumbnail: vidIQ battlefield (left 2/3, labels checked/redone) + the commander's REAL photo cut out on the
-    right third + red brush banner, 1-3 words (`rokossovsky/tools/make_thumb.py`). Title: vidIQ >= 85, TG pattern.
+  - Voice A (section 6). Thumbnail: RESET 2026-12-31 (section 6). Title: vidIQ >= 85, TG pattern.
 - **NEW IN THIS VIDEO, EACH ONE LOCKED (owner 2026-10-10: "I do like it... the things that we changed"):**
   1. **The hook v2** (section 1a): hard number + disaster as line 1, a big number card slamming in during the first second, a camera
      dive into the battlefield by ~6 s, a beat every 2-4 s, white-flash cut to the payoff by ~0:22, the commander's name held back
@@ -89,8 +88,7 @@ The finished Rokossovsky video is the channel's locked look + sound, end to end.
      move** (`GG.METHOD` + `GG.METHOD_TITLE = "<NAME>'S METHOD"`).
   8. **Archive from US government film** (Capra's "The Battle of Russia", Army-Navy Screen Magazine / Signal Corps) + CC BY 4.0
      stills, in the projector frame with headline date cards; a designed headline card (no real masthead) for events with no film.
-  9. **Thumbnail = vidIQ battlefield + the commander's REAL photo cut out + red banner** (`rokossovsky/tools/make_thumb.py`; check the
-     AI image's labels and redo wrong ones).
+  9. Thumbnail: RESET 2026-12-31 (see section 6).
   10. **Partial re-voice without re-recording everything:** `narrate_changed.py`, convert only the changed head with voice A and splice
      it onto the old voice-A take; then `--audio-only` remix (sound sync is automatic now, `sfx_cues.py`).
   11. **Engine (in `rokossovsky/lib`):** USSR + Reich flag keys (`flag: "ussr"` / `"reich"`, or any png path), method-card title.
@@ -578,7 +576,7 @@ Rule: **the boom is always on the impact.** **Bombing always SHAKES the screen**
 - **Voice A (the default from 2026-10-06 to 2026-12-25, now the FALLBACK):** voice A = the Kokoro am_michael narration converted to the owner's reference voice with `tts/convert_voice.py` (ref `tts/voices/owner_ref.wav`, sample `tts/voices/test_A_chatterbox.mp3`; setup `bash tts/setup_clone.sh`). Same pacing and timestamps as the Kokoro take. **Option 2 (fallback only, or when the owner asks):** the plain Kokoro am_michael narration.
   Steps: `tools/narrate.py` (am_michael) → `audio/voice.wav` + `timing.json` → `/home/user/cb-venv/bin/python /home/user/battle-maps/tts/convert_voice.py audio/voice.wav /home/user/battle-maps/tts/voices/owner_ref.wav audio/voice_owner.wav` (~15-20 min per 18 min) → mix `voice_owner.wav`.
 - Hook: formula in HANDOVER section 1 (stakes-first line, flash-forward, change every 3-5 s, SFX on every beat).
-- Thumbnail: formula in HANDOVER 1b (vidIQ + Tactical Genius references, 1-3 word text, generic officer). **Face pop (Thomas read 2026-10-26):** the portrait's face gets extra contrast + saturation (and a light rim against the map) so the expression reads at 168×94; text stays 1-3 words in high contrast.
+- Thumbnail: **THUMBNAILS: RESET (owner 2026-12-31: "delete these rules about thumbnails and recreate them again because I don't like these ... These look cheap.")** Every earlier thumbnail recipe is retired (Back Door, Grand Maneuver, the contradiction-word rule, the vidIQ battlefield + red banner, the TG formula, the colour rule). Backups: `research/rules_backup/*_before_thumb_reset_2026-12-31.md`. New rules are being rebuilt through owner-approved test rounds in `research/thumbnail_reset/`; until the owner approves a new recipe there, no thumbnail recipe is locked: make options and let the owner pick.
 - Description: copy the layout of `goosegreen/build/youtube_description.txt` (chapters, sources, map/music/SFX/image credits), but with **NO links at all** (owner rule 2026-10: new channels get flagged as spam; write "licensed under Creative Commons Attribution 4.0" instead of the URL). Full rules: `research/PACKAGING_GUIDE.md`.
 
 ## 7. Tried and REJECTED (don't offer these again)
