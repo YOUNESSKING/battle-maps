@@ -1,7 +1,7 @@
 {
  "_": "Written by: python3 tools/check_map_lock.py stark --record (never by hand). The bake record of every map: STYLE_LOCK 2k.",
  "film": "stark",
- "recorded": "2026-12-30T12:21Z",
+ "recorded": "2026-12-31T11:00Z",
  "python_packages": {
   "numpy": "2.5.5",
   "scipy": "1.18.1",
@@ -59,8 +59,8 @@
    "bytes": 128230
   },
   "desk/places_home.json": {
-   "sha256": "ba433b1d6485e8349a5935c1c90f8c2ceedd49e09e450f50e1e21e4ff14d2ce5",
-   "bytes": 5705
+   "sha256": "76a13911231225bcb5eed93e4562d39bd6d34ba181823c6a7640d658109e1a84",
+   "bytes": 5721
   },
   "desk/places_hudson.json": {
    "sha256": "e8949d594c22b40bb4c0816a480142f71f906aa9c430a7851ccd54e0f1609896",
@@ -948,8 +948,8 @@
      "bytes": 69
     },
     "desk/sheets/home/places.json": {
-     "sha256": "e919ead74d1670adb3bfa1fb281270a87b6839fa2a1e461fb62902a1fc47dbb6",
-     "bytes": 7152
+     "sha256": "42bad6741a82468bf4c2397309071ac3dd41f5e2e86397495333ab431eb88a61",
+     "bytes": 7155
     },
     "desk/sheets/home/sheet.jpg": {
      "sha256": "0621dba53f2484ae79e2656fcad56f9440fad744c056ee599a81cc46b9856b62",
