@@ -20,6 +20,8 @@ What the film needs and this repository does not hold, and how each item is made
 - The upper Charles and Mystic of 1775 in `WATER_1775.json` have widths of our own estimate; the west bank road north of 43.160 is sourced as a road (Drake), its exact course is ours.
 
 - Desk scenes render with hyperframes 0.10.65, battle scenes with 0.10.4 (one machine lock, so they take turns). Generals without a true portrait use `desk/assets/noface_head.png`. The rise and pull-back are set in `desk/moves.json`; `node tools/plate_view.cjs d6 3.6` and `d9 end` print the views they must join, so print them again if those cameras change. Sound spellings for the voice: `audio/voice_say.json`.
+- Unit boxes keep a gap: `node tools/box_overlap_km.mjs scenes_v5/NAME` lists boxes and banners that lie on each other, `node tools/spread_boxes_km.mjs NAME` writes the shifts to `scenes-src/spread.json`, and `bash scenes-src/build.sh NAME` puts them in. Run the list again after any change to a scene's boxes or camera, before rendering. Seven overlaps of about a second are left on purpose.
+- The first film's sound, dive timing and desk pages are kept as they were: free replacements and a changed dive were tried in cuts 1 to 4 and youness rejected them on 31 Dec.
 
 ## Not saved
 The First Light kit and its work folder (licence), map bakes, working cuts.
