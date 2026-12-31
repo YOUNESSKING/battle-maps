@@ -49,3 +49,10 @@ NOT FOUND / NOT FETCHED (Commons blocked): thumb_wayne_oil.jpg, thumb_bg_stony_p
 - youtube/thumb/bg_vidiq_stonypoint.jpg - AI-MADE (vidIQ image generation, gpt_image_2_6): painted aerial of Stony Point at night, no people. Thumbnail A background.
 - youtube/thumb/icon_fort_raw.jpg - AI-MADE (vidIQ image generation): fort on a rock at night; its post-1801 Union flag replaced with our 1606 flag (assets/media/gb_flag_1606.png) -> icon_fort_1606.jpg (tools/fix_flag_1606_wy.py). Thumbnail B payoff icon.
 - youtube/thumb/competitors/ - competitor thumbnails from i.ytimg.com (Timeline Archives V9OoJX2xNxg, Chronicles of America FQO1YKemZ9o), for the comparison sheet only.
+
+## Thumbnails v2 (2026-12-31, owner: "these look cheap ... create our usual ... use vidIQ to create the background")
+- youtube/thumb_v2/bg_vidiq_c2_aerial.jpg - AI-MADE (vidIQ image generation, GPT Image 2.6): painted aerial of Stony Point at midnight, earthwork + abatis, marsh, Verplanck's shore; no people, no flags, no text, no lighthouse. Background of thumb_A_v2 and (darkened to navy) thumb_B_v2 / thumb_B_v2_navy's alternative. Candidate not used: bg_vidiq_c1_cliff.jpg (AI-made, same tool).
+- Portrait in thumb_A_v2 / thumb_B_v2: Charles Willson Peale, Anthony Wayne, oil c.1783 (PD), cut-out youtube/thumb/wayne_oil_cut.png; tone only, nothing redrawn; the coat is extended below the frame by repeating its last rows (hidden under the disc / bottom burn). MIRRORED in A so he faces the caption; not mirrored in B.
+- Unit blocks, arrow, labels, disc, seal, slip: drawn by tools/make_thumb_wy2.py (ours). Navy B alternative uses our Hudson relief assets/hwide_hd_lift.jpg.
+- youtube/thumb_v2/comp/ - competitor thumbnails from i.ytimg.com (V9OoJX2xNxg Timeline Archives, ao5Ucw3xRUU Behind The Battle, 4RgNCBIB43w Jon Scott Bennett, FQO1YKemZ9o Chronicles of America), for thumbs_sheet_v2.jpg only.
+- Publishing PDF: disclose the AI-made background under altered content.
