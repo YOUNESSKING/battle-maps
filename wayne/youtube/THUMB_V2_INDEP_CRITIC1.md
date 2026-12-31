@@ -35,3 +35,25 @@ Judged: `thumb_A_v2.jpg` (main), `thumb_B_v2.jpg` (test), `thumbs_sheet_v2.jpg`.
 3. Enlarge the seal → arrow → "472 PRISONERS" group by about 20% so the payoff survives at sidebar size.
 
 Re-check both at 168x94 after the fixes. If A gets fixes 1-4 it should reach about 8.6 or more, and B with fixes 1-2 about 8.5.
+
+## Round 2 (v3)
+
+**A v3 = 8.6/10. CLEARED.**
+**B v3 = 8.4/10. NOT CLEARED: one fix left.**
+
+**The words.** "THEY CALLED HIM MAD / HE TOOK IT IN 30 MINUTES" is sourced: FACT_NOTES line 17 and the claims table line 71, which rest on FACTS_A line 36 ("about thirty minutes", action about 25-30 min). It is concrete and time-bound, so it fits 0b item 2. It flips the viewer's belief less than "planned" did, but "mad → done in 30 minutes" still reads as a payoff with a question attached. Accepted.
+
+**A v3.** All four v2 must-fixes are done:
+- The portrait is now sepia on the red disc and matches Kings Mountain, Geronimo and Little Bighorn A. Only one red now competes, the "30 MINUTES" text.
+- The unit boxes are smaller.
+- The two blue boxes are off the parapet.
+- The duplicate place and date line is gone.
+
+The arrow now climbs from the marsh up to the abatis, which is the real line of approach. At 168x94 it reads as house style: map, arrow, two-line word and face. Small things left, not blocking:
+- The boxes still show almost no drop shadow.
+- The two upper-left blue boxes float over the trees.
+- The "MIDNIGHT" tag top-left is orphaned and can't be read at feed size. Drop it, or add a ~4 px shadow to it.
+
+**B v3.** The plain navy hairline map is a clear improvement and now on-recipe. The words are the strongest in the sidebar strip. The seal → arrow → 472 group is bigger.
+
+**Remaining must-fix:** the cut-out still has a thin beige/tan rim of 3-4 px. It shows on the left and top of the wig and the left of the coat (crop x 60-420, y 90-450). It reads as a light halo, not a warm rim. Erode the matte by 3 px, defringe the edge colour to the wig and coat tones, and then add the warm rim as light on the edge rather than a band of background. Once that is done, B clears.

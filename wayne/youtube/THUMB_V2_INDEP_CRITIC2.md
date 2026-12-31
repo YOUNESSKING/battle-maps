@@ -41,3 +41,31 @@ Judged: thumb_A_v2.jpg, thumb_B_v2.jpg, thumbs_sheet_v2.jpg, against kingsmounta
 
 ## Bottom line
 A is close to the house standard, but it misses the geography that makes Stony Point Stony Point, and it carries a word block that the notes do not support. B has the better type but a cheap cut-out. Fix item 1 first (both thumbnails), then items 3-5 on A. Re-judge after that; A can reach 8.5+.
+
+## Round 2 (v3)
+Judged: thumb_A_v3.jpg and thumb_B_v3.jpg, with the new "Packaging claims" section of FACT_NOTES.
+
+- **A (main): 8.7 / 10, CLEARED**
+- **B (test): 8.5 / 10, CLEARED** (only just)
+
+**Words:** all fixed. "HE TOOK IT IN 30 MINUTES" is sourced ("about thirty minutes" [V]). "STONY POINT · 16 JULY 1779" appears once. "MAD" no longer sits next to a year. "472 PRISONERS" and "NIGHT" are backed. "HE PLANNED EVERY STEP" is gone and is noted as dropped.
+
+**A: round 1 items 3-6 are fixed.**
+- The point now juts into the Hudson with water on three sides.
+- There is a marsh at the lower left, and the arrow starts in it (the southern column).
+- Two blue boxes to the north stand for the northern column, and the boxes are all outside the works.
+- The portrait is sepia, matching Kings Mountain and Geronimo.
+- The fort glow is cooled, and the clutter is cut to one tag plus one small line.
+- The duration-badge corner is clear.
+
+**B:**
+- It is now the navy-map Grand Maneuver recipe.
+- The big three-line word block reads at feed size.
+- The cut-out fringe is much softer.
+- I withdraw my round-1 complaint about the glowing arrow, because it is the house B recipe (Kings Mountain B uses the same one).
+
+**Remaining items (optional, not blocking):**
+1. B: the hair outline at the upper left still has a faint beige fringe. Tighten the mask by 1-2 px.
+2. B: the map has no marker for Stony Point. A small red dot plus a tiny "STONY POINT" label on the Hudson's west bank, level with the seal, would give the map one recognisable context point.
+3. A: the "MIDNIGHT" tag at the top left is small and isolated. It could be enlarged by about 15% or moved to the start of the arrow.
+4. Both: keep the description free of any claim that the "Mad" nickname came from Stony Point.

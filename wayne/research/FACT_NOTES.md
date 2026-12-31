@@ -63,3 +63,14 @@ the states, to a British fort on a rock called Stony Point."
 - Fort Miamis: Maj. William Campbell shut the gates [V]. Greenville 3 Aug 1795, ~two-thirds of Ohio [V]; Little Turtle "the last to sign ...
   the last to break" [V WP].
 - Death 15 Dec 1796, Presque Isle (Erie), aged 51, returning from Detroit [V]; British handed over the Northwest forts 1796 [V NPS].
+
+## Packaging claims (thumbnails v3, 2026-12-31)
+| On-screen words | Claim | Source | Label |
+|---|---|---|---|
+| THEY CALLED HIM MAD | The nickname "Mad Anthony" was in use by 1781 (Andre's "Cow Chace", Wharry 1781); NOT coined at Stony Point, so the thumbnail does not tie it to 1779 (no year beside it; place + date appear once, in the small line) | line 24 above; FACTS_A_stonypoint.md | [V JAR] |
+| HE TOOK IT IN 30 MINUTES | Stony Point was taken in "about thirty minutes" (action ~25-30 min, assault ~midnight, fort taken ~1 am); Wayne commanded and led the assault | lines 17 + FACTS_A_stonypoint.md line 36 (Wikipedia, NY Parks, HISTORY.com) | [V] |
+| STONY POINT · 16 JULY 1779 | The assault began about midnight 15/16 Jul 1779 | FACTS_A_stonypoint.md line 36 | [V] |
+| MIDNIGHT (A) / NIGHT (B seal) | Assault began about midnight / shortly after | FACTS_A_stonypoint.md line 36 | [V] |
+| 472 PRISONERS (B) | 472 captured unwounded (official) | lines 18, 36 above | [V official] |
+| Map (A) | Blue = Wayne's columns: southern column across the marsh on the landward (west) side, northern column round the north end; red = garrison in the works | FACTS_A_stonypoint.md lines 36-37 | [V/H] |
+Dropped: "HE PLANNED EVERY STEP" (unsourced; the core plan, bayonets + unloaded muskets, was Washington's, and Wayne first doubted a storm was practicable).
