@@ -1,0 +1,8 @@
+// S1b (k-2, from "Two months later"), map saratoga: the whole army lays down its guns, 17 October 1777
+LIVING({ clouds: 0.08, light: "day", lightK: 0.4 });
+const k = "k-2", T0 = w(k, "Two months"), tW = w(k, "whole army"), tG = w(k, "laid down"), KEYS = [[0, 1335, 895, 1.35], [T0, 1335, 895, 1.35], [tG, 1365, 940, 1.55, "sine.inOut"], [END, 1370, 950, 1.62, "sine.inOut"]]; CAM_KEYS = KEYS; BW.dateNow(DAY);
+const COL = [[1520, 1060], [1500, 1015], [1482, 970], [1464, 925], [1448, 880], [1434, 835], [1420, 790], [1408, 745]]; COL.forEach((p, i) => { const q = "r" + i; PUT(q, "british", [p[0] - 34, p[1] - 95]); GO(q, T0 - 0.2, tG + 1.6, p); tl.fromTo(BLK(q), { filter: "saturate(1) brightness(1)" }, { filter: "saturate(0.12) brightness(1.02)", duration: 0.6, immediateRender: false }, tG + 0.09 * i); });
+[["m1", 1300, 860], ["m2", 1325, 945], ["m3", 1360, 1030], ["g1", 1400, 1110], ["g2", 1460, 1165], ["g3", 1530, 1195], ["f1", 1650, 940], ["f2", 1665, 1030]].forEach(([q, x, y]) => { PUT(q, "allies", [x, y]); GO(q, T0, tG + 1, [x + (x < 1500 ? 14 : -10), y - 6]); });
+BANR("burgoyne", "Burgoyne", "british", "r6", T0 + 0.1, [-230, 170]);
+PAPERS("left:90px;top:520px", END - 0.1, [["TWO MONTHS LATER", T0, 48], ["THE WHOLE ARMY", tW, 62], ["LAID DOWN ITS GUNS", tG, 54, OX]]);
+SMOKE(3.49, 1.6); SHOOTCAM(KEYS);

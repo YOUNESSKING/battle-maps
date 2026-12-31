@@ -2,5 +2,5 @@
 // K5a: the wall on the beach, one hit
 LIVING({ clouds: 0.08, light: "day" });
 const T1 = w("k-5", "He closed"), tW = w("k-5", "wall"), KEYS = [[0, 1600, 668, 3.6], [T1, 1625, 676, 3.9, "sine.inOut"], [END, 1625, 676, 3.9]]; CAM_KEYS = KEYS; BW.dateNow(DAY); BEACHSTRIP(); HAYFENCE(); STONES(0.1, tW + 0.9);
-[["s1", 1569, 655], ["s3", 1556, 644], ["s4", 1543, 633]].forEach(([q, x, y]) => PUT(q, "allies", [x, y])); PUT("s2", "allies", AT_FENCE(0.79)); [["l1", 1700, 716], ["l2", 1728, 732], ["l3", 1758, 748]].forEach(([q, x, y]) => PUT(q, "british", [x, y])); BANR("stark", "Stark", "allies", "s4", 0.1, [-150, 40]);
+[["s1", 1569, 655], ["s3", 1556, 644], ["s4", 1543, 633]].forEach(([q, x, y]) => PUT(q, "allies", [x, y])); PUT("s2", "allies", AT_FENCE(0.79)); [["l1", 1700, 716], ["l2", 1728, 732], ["l3", 1758, 748]].forEach(([q, x, y]) => PUT(q, "british", [x, y])); BANR("stark", "Stark", "allies", "s4", 0.1, [-250, 330]);
 SET(["l1", "l2", "l3"], [[1638, 678], [1664, 694], [1692, 712]], 0.1, T1 - 0.9, 0.05, "none"); VOL(["s1", "s3", "s4"], ["l1", "l2"], T1 - 0.85, 14); LEAVE("l1", T1 - 0.4, 6, 4, 0.5); PAPERS("left:90px;bottom:90px", END - 0.1, [["A WALL ON A BEACH", tW, 64]]); SMOKE(1.76, 3.4); SHOOTCAM(KEYS);

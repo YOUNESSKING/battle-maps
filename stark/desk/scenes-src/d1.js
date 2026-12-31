@@ -18,15 +18,23 @@ const ARMY=(side,road,n,stops,until,o)=>{ o=o||{}; const R=D.path(road), k=o.k||
 /* a strip cut from the real printed page; T = [start, end] of the spoken words for each marked line */
 const SP=(k,a,b,n)=>[P(k,a,n),P(k,b)+.35];
 const STRIP=(key,t0,t1,T,o)=>{ o=o||{}; const d=DOCS[key], w=o.w||1500, z=w/d.w, r=o.rects||d.rects; delete o.w; delete o.rects; const e=D.doc(t0,t1,Object.assign({img:d.img,pageW:d.w,pageH:d.h,xh:46,scale:z,w,h:Math.round(d.h*z),crop:[0,0],cap:d.cap,left:960,bottom:48,rot:-.5,base:"translateX(-50%)",marks:r.map((q,i)=>({rect:q,t:T[i][0],dur:Math.max(.25,T[i][1]-T[i][0]),id:`mark-${key}-${i+1}`}))},o)); const c=e.el?e.el.querySelector(".cap"):null; if(c){ c.style.fontSize="38px"; c.style.lineHeight="1.15"; } return e; };
+/* the motto page: three slips of paper over its three pieces; open = [time, time, time], each slides off just before its words (null = stays; wobble = the time it is touched) */
+const COVER=(L,z,open,wobble)=>{ const w=L.el.querySelector(".win"); [[596,84,528,76],[1170,84,560,76],[-4,158,520,82]].forEach(([x,y,W,h],i)=>{ const q=document.createElement("div"), v=[620,620,-620][i], E=u=>1-Math.pow(1-c01(u),3); q.style.cssText=`position:absolute;left:${x*z}px;top:${y*z}px;width:${W*z}px;height:${h*z}px;background:linear-gradient(174deg,#cdb88c,#bda677);box-shadow:0 3px 9px rgba(0,0,0,.45)`; w.appendChild(q);
+  D.always(t=>{ const u=open[i]==null?0:E((t-open[i]+.45)/.5); let r=(i===2?-7:9)*u; if(open[i]==null&&wobble!=null&&t>wobble-.05&&t<wobble+.5) r=1.1*Math.sin((t-wobble)*22); q.style.transform=`translate(${(v*2*u).toFixed(1)}px,${(-150*u).toFixed(1)}px) rotate(${r.toFixed(2)}deg)`; q.style.opacity=u>.98?0:1; }); }); };
+/* a night in which boxes and faces stay readable: the same dark, a little over half as deep (critics, round 1) */
+const DUSK=(t,d)=>{ D.nightT.to(t,d,.50,"sine.inOut"); D.lampT.to(t,d,.04,"sine.inOut"); document.querySelector("#torches").style.opacity=.45; };
+/* lamplight on a unit or a banner in a night scene: it stays readable under the dark (critics, round 1) */
+const LIT=(us,t0,t1,k)=>{ for(const u of [].concat(us)) D.always(t=>{ const a=c01((t-t0)/1.6)*(t1==null?1:1-c01((t-t1)/1.4)); u.el.style.filter=a>0?`brightness(${(1+((k||1.75)-1)*a).toFixed(3)})`:""; }); };
+const CHAP=(t,kicker,title)=>D.chapter(t-2.0,{kicker,kickerT:t-2.6,title,size:130,darkFrom:t-3.25,darkDur:.6,until:t-.25,lift:.5});
 const settle=()=>{ window.addEventListener("load",()=>D._frame(D.tl.time())); document.fonts.ready.then(()=>D._frame(D.tl.time())); };
 
 D.init({start:{x:1200,y:830,s:.72,tilt:17,rot:-.6}, breathe:false}); HIDE("saratoga","albany","fort_edward","concord_nh","derryfield","boston"); NONAME("bennington");
 const a="k-3", b="k-4", tQ=P(a,"He had quit"), t5=P(a,"five months"), tC=P(a,"And his own"), tCo=P(a,"condemn"), tR=P(a,"refusing"), tF=P(b,"farmer"), tS=P(b,"sawmill"), tN=P(b,"New Hampshire"), tO=P(b,"his own"), tNo=P(b,"no one"), tJ=P(b,"John Stark");
 D.cam(tQ-.3,3.6,{x:1520,y:800,s:.66,tilt:18,rot:-.4},"sine.inOut"); D.drift(tQ+3.2,tF-tQ-3.6,{push:.05}); D.cam(tF-.6,3.2,{x:1760,y:775,s:1.35,tilt:12,rot:0},"sine.inOut"); D.drift(tF+2.6,tO-tF-2.8,{push:.06}); D.cam(tJ-1.6,2.2,{x:1800,y:760,s:1.72,tilt:10,rot:0},"sine.inOut"); D.drift(tJ+.7,D.DUR-tJ-.7,{push:.05});
 /* the man leaves the army and goes home, over the mountains */
-const HOME_=[[1162,843],[1250,770],[1360,730],[1480,700],[1620,690],[1772,690],[1797,770]]; const u=ARMY("blue",HOME_,1,[[tQ-.6,tF-tQ+2.0,.985]],D.DUR+1,{k:.9,id:"he-goes-home"});
+const HOME_=[[1162,843],[1250,770],[1360,730],[1480,700],[1620,690],[1790,690],[1846,752]]; const u=ARMY("blue",HOME_,1,[[tQ-.6,tF-tQ+2.0,.985]],D.DUR+1,{k:.9,id:"he-goes-home"});
 D.slip(tQ,tC-.3,"HE HAD QUIT",S(0,{size:66})); D.slip(t5,tC-.3,"FIVE MONTHS EARLIER",S(1,{top:285})); D.slip(tC,tF-.5,"HIS OWN CONGRESS",{left:110,top:170,size:56}); D.slip(tCo,tF-.5,"ABOUT TO CONDEMN HIM",{left:110,top:290,size:54,ox:true}); D.slip(tR,tF-.5,"FOR REFUSING AN ORDER",{left:110,top:405,size:48});
-town("derryfield",tN,null); D.slip(tF,tO-.3,"A FARMER",{left:110,top:220,size:60}); town("concord_nh",tN,tJ-.4);
+town("derryfield",P(b,"farmer")+.4,null); D.slip(tF,tO-.3,"A FARMER",{left:110,top:220,size:60});
 D.slip(tO,tJ-.5,"HIS OWN STATE",{left:110,top:220,size:60}); D.slip(tNo,tJ-.5,"AND NO ONE ELSE",{left:110,top:345,size:52,ox:true});
 bn(u[0],"blue","Stark","stark_head.png",tJ,null,{dx:220,dy:230,k:1.6}); D.big(tJ,null,"JOHN STARK",{top:110,size:150});
 

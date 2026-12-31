@@ -15,5 +15,5 @@ SET(["c1", "c2", "c3"], [[1180, 1010], [1120, 1085], [1060, 1160]], 1.0, tCol + 
 VOL(["c1", "c2", "c3"], S_, tCol + 1.0, 6); VOL(S_, ["c1", "c2", "c3"], tCol + 1.8, 8); BY(["c1", "c2", "c3"], -260, 150, t9 - 0.2, t2 + 2); LEAVE("c1", t9 + 0.4, -60, 40); LEAVE("c3", t2, -80, 40);
 PAPERS("left:90px;top:520px", t2 - 0.3, [["ABOUT 900", t9, 84], ["DEAD OR PRISONERS", tDead, 46, OX]]);
 SET(["n1", "n2", "h1"], [[1540, 440], [1600, 430], [1560, 500]], t9, t2 + 1);
-PAPERS("left:90px;top:520px", END - 0.4, [["TWO MONTHS LATER", t2, 48], ["THE WHOLE ARMY", w(k, "whole army"), 62], ["LAID DOWN ITS GUNS", tGun, 54, OX]]); LIGHT("day", t2 - 0.2, 2.0, 0.4);
+LIGHT("day", t2 - 0.2, 2.0, 0.4);
 SMOKE(1.75, 1.8); SHOOTCAM(KEYS);

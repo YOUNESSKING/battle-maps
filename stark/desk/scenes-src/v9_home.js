@@ -18,6 +18,14 @@ const ARMY=(side,road,n,stops,until,o)=>{ o=o||{}; const R=D.path(road), k=o.k||
 /* a strip cut from the real printed page; T = [start, end] of the spoken words for each marked line */
 const SP=(k,a,b,n)=>[P(k,a,n),P(k,b)+.35];
 const STRIP=(key,t0,t1,T,o)=>{ o=o||{}; const d=DOCS[key], w=o.w||1500, z=w/d.w, r=o.rects||d.rects; delete o.w; delete o.rects; const e=D.doc(t0,t1,Object.assign({img:d.img,pageW:d.w,pageH:d.h,xh:46,scale:z,w,h:Math.round(d.h*z),crop:[0,0],cap:d.cap,left:960,bottom:48,rot:-.5,base:"translateX(-50%)",marks:r.map((q,i)=>({rect:q,t:T[i][0],dur:Math.max(.25,T[i][1]-T[i][0]),id:`mark-${key}-${i+1}`}))},o)); const c=e.el?e.el.querySelector(".cap"):null; if(c){ c.style.fontSize="38px"; c.style.lineHeight="1.15"; } return e; };
+/* the motto page: three slips of paper over its three pieces; open = [time, time, time], each slides off just before its words (null = stays; wobble = the time it is touched) */
+const COVER=(L,z,open,wobble)=>{ const w=L.el.querySelector(".win"); [[596,84,528,76],[1170,84,560,76],[-4,158,520,82]].forEach(([x,y,W,h],i)=>{ const q=document.createElement("div"), v=[620,620,-620][i], E=u=>1-Math.pow(1-c01(u),3); q.style.cssText=`position:absolute;left:${x*z}px;top:${y*z}px;width:${W*z}px;height:${h*z}px;background:linear-gradient(174deg,#cdb88c,#bda677);box-shadow:0 3px 9px rgba(0,0,0,.45)`; w.appendChild(q);
+  D.always(t=>{ const u=open[i]==null?0:E((t-open[i]+.45)/.5); let r=(i===2?-7:9)*u; if(open[i]==null&&wobble!=null&&t>wobble-.05&&t<wobble+.5) r=1.1*Math.sin((t-wobble)*22); q.style.transform=`translate(${(v*2*u).toFixed(1)}px,${(-150*u).toFixed(1)}px) rotate(${r.toFixed(2)}deg)`; q.style.opacity=u>.98?0:1; }); }); };
+/* a night in which boxes and faces stay readable: the same dark, a little over half as deep (critics, round 1) */
+const DUSK=(t,d)=>{ D.nightT.to(t,d,.50,"sine.inOut"); D.lampT.to(t,d,.04,"sine.inOut"); document.querySelector("#torches").style.opacity=.45; };
+/* lamplight on a unit or a banner in a night scene: it stays readable under the dark (critics, round 1) */
+const LIT=(us,t0,t1,k)=>{ for(const u of [].concat(us)) D.always(t=>{ const a=c01((t-t0)/1.6)*(t1==null?1:1-c01((t-t1)/1.4)); u.el.style.filter=a>0?`brightness(${(1+((k||1.75)-1)*a).toFixed(3)})`:""; }); };
+const CHAP=(t,kicker,title)=>D.chapter(t-2.0,{kicker,kickerT:t-2.6,title,size:130,darkFrom:t-3.25,darkDur:.6,until:t-.25,lift:.5});
 const settle=()=>{ window.addEventListener("load",()=>D._frame(D.tl.time())); document.fonts.ready.then(()=>D._frame(D.tl.time())); };
 
 D.init({home:{x:1440,y:820,s:.30,tilt:25,rot:0}, start:{x:1440,y:820,s:.30,tilt:25,rot:0}, breathe:false}); D.view(0,"whole_nokey");

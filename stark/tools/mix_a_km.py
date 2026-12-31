@@ -125,7 +125,11 @@ VO = vo.copy() if "v9_opening" in L["on"] else None; mix = mu; mix += vo; mix +=
 x = S.fit(S.load(k["vo"]), n); x -= S.fit(S.load(k["vk"]), n); 
 _r = [dB(rms(x[int((p["f0"] / 30 - T0) * SR) + 3 * SR:int((p["f1"] / 30 - T0) * SR)])) for p in L["R"] if p["kind"] == "desk" and p["f0"] / 30 >= T0 and p["f1"] / 30 <= Tn and p["f1"] - p["f0"] > 300]
 print(f"voice is in the mix once: the locked mix's own copy is taken out of the gun stem (left over in the desk parts, no guns there: {max(_r) if _r else -180:.0f} dB)")
-x *= g; mix += x; del x                                       # the gun stem = the locked mix without its voice, same balance against the voice
+x *= g
+GUN_OVER = float(os.environ.get("GUN_OVER", "2.5"))              # a shot that falls ON a word: at most this many dB louder than that word (critic B, round 2); in the rests between words the guns stay as they are
+ge = q(x); gm = (ge > vv * db(GUN_OVER)) & (vv > db(-30)); ga = np.where(gm, vv * db(GUN_OVER) / np.maximum(ge, 1e-9), 1); ga = np.maximum(ga, db(-9)); ga = np.minimum(np.minimum(ga, np.roll(ga, 1)), np.roll(ga, -1))
+x *= np.interp(np.arange(n), np.arange(len(ga)) * w, ga).astype(np.float32)[:, None]; print(f"guns over a word turned down in {int(gm.sum())} slots of 50 ms, by up to {-20 * np.log10(ga.min()):.1f} dB")
+mix += x; del x                                       # the gun stem = the locked mix without its voice, same balance against the voice
 mix += kit; del kit
 pre = a.out + ".pre.wav"; sf.write(pre, mix, SR, subtype="FLOAT")
 if "v9_opening" in L["on"] and T0 == 0:          # the opening's effects stem (opening_v9.py sfx): its levels are peak dBFS against the film at -14 LUFS, so it is laid in under the gain that is still to come
