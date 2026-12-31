@@ -105,6 +105,12 @@
    "res": "3840x2160",
    "print": "nokey",
    "args": "--aim 0.38,0.18 --cover 0.54 --tilt 37 --azimuth 7 --lens 60"
+  },
+  "home/desk": {
+   "cls": "desk",
+   "res": "3840x2160",
+   "print": "nokey",
+   "args": "--aim=-.215,.62 --cover .74 --tilt 27 --azimuth 7 --lens 60 --props pencils --pages desk_pages.json"
   }
  }
 }

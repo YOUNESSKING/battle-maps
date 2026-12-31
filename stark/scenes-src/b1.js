@@ -113,7 +113,7 @@ BW.dateNow(DAY); FORT(); BEACHSTRIP(); HAYFENCE(tHay, tStop);
 PUT("e1", "allies", [1534, 934]); PUT("e2", "allies", [1556, 896]); [["k1", 0.12], ["k2", 0.34], ["k3", 0.56]].forEach(([q, u]) => PUT(q, "allies", AT_FENCE(u)));
 PUT("v1", "british", [940, 760], { type: "artillery" }); PUT("v2", "british", [885, 690], { type: "artillery" });
 // the ships across the Neck: on their words, and slowly on
-[0.05, 1.2, 2.6, 4.2, 6.0, 8.2, 10.6].forEach((d, i) => GUN(i % 2 ? "v1" : "v2", [[1030, 440], [1052, 500], [1000, 470], [1045, 460]][i % 4], tFireA + d));
+[0.05, 2.9, 5.9, 9.2].forEach((d, i) => GUN(i % 2 ? "v1" : "v2", [[1030, 440], [1052, 500], [1000, 470], [1045, 460]][i % 4], tFireA + d));
 ["o1", "o2", "o3"].forEach((q, i) => GO(q, tTwo, tSt - 0.6, [[974, 374], [1012, 386], [936, 360]][i])); LEAVE("o4", tTwo + 0.4, -30, -14);
 const ROAD = [[980, 414], [1037, 456], [1049, 500], [1068, 530], [1102, 540], [1159, 560], [1241, 632], [1330, 690]]; ["s1", "s2", "s3", "s4"].forEach((q, i) => VIA(q, ROAD.slice(0, 7 - i), tSt - 1.2 + 0.2 * i, tRail - 0.6 + 0.2 * i));
 NAME("CHARLESTOWN NECK", [1185, 420], tNeck, tTwo + 1.2, { size: 36 }); NAME("MYSTIC RIVER", [1748, 585], w(b, "Mystic"), END, { size: 40 }); BANR("stark", "Stark", "allies", "s1", tSt, [170, 70]); BANR("dearborn", "Dearborn", "allies", "s3", tDe, [-230, 300], tRail - 1.5);

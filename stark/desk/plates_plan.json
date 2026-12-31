@@ -40,6 +40,7 @@
   "d3": {
    "sheet": "home",
    "plates": [
+    "home/desk",
     "home/half_a",
     "home/low_a",
     "home/whole",
@@ -69,6 +70,7 @@
   "d6": {
    "sheet": "home",
    "plates": [
+    "home/desk",
     "home/half_a",
     "home/low_b",
     "home/whole",

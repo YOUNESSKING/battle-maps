@@ -1,5 +1,45 @@
 {
  "_": "Printed pages laid on the 3D desk beside the sheet; format: kingsmountain/desk/desk_pages.json.",
- "pages": [],
- "pencils": []
+ "pages": [
+  {
+   "img": "page_frothingham_p142.jpg",
+   "left": -760,
+   "top": -520,
+   "w": 1150,
+   "rot": 7
+  },
+  {
+   "img": "page_wilkinson_p845.jpg",
+   "left": -520,
+   "top": 2260,
+   "w": 1150,
+   "rot": 5
+  },
+  {
+   "img": "page_stark_p44.jpg",
+   "left": -2960,
+   "top": -760,
+   "w": 1150,
+   "rot": -6
+  },
+  {
+   "img": "page_dearborn_p6.jpg",
+   "left": -1760,
+   "top": 1180,
+   "w": 1150,
+   "rot": -4
+  }
+ ],
+ "pencils": [
+  [
+   -330,
+   1560,
+   4
+  ],
+  [
+   -2150,
+   3300,
+   62
+  ]
+ ]
 }

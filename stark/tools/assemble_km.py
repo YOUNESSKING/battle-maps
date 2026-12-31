@@ -113,7 +113,7 @@ def furn_state(p, f):
     return out
 DIR = {}
 def prep():
-    jobs = {("date", t): dict(kind="date", text=t) for _, t in FN["dates"]}; jobs.update({("time", e[1]): dict(kind="time", text=e[1]) for e in FN["times"] if e[1]})
+    jobs = {("date", t): dict(kind="date", text=t) for _, t, *_c in FN["dates"]}; jobs.update({("time", e[1]): dict(kind="time", text=e[1]) for e in FN["times"] if e[1]})
     for k in FN["keys"]: r = k[2] or L["E"].get("key_rows", FU.ROWS); jobs[("key", json.dumps(r))] = dict(kind="key", rows=r)
     for i, c in enumerate(L["E"].get("cards", [])):
         f0 = ED.fr(ED.tm(c["from"])); t0 = f0 / FPS; un = ED.tm(c["until"]); n = ED.fr(un + max(c.get("lift", .333), .25)) - f0 + 2; c.update(f0=f0, n=n)

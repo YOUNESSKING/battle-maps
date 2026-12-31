@@ -147,6 +147,8 @@ def furniture(L):
     dates.sort(key=lambda x: x[0]); times.sort(key=lambda x: x[0]); keys.sort(key=lambda x: x[0]); D = []
     for d in dates:
         if not D or D[-1][1] != d[1]: D.append(d)
+    R_ = L["R"]; hard = {q["f0"] for o, q in zip(R_, R_[1:]) if o["kind"] == "stylew" and q["kind"] == "stylew"}          # a straight cut between two battle shots: the new date comes WITH the new picture, not 3 frames before it over the old one (a flicker the owner saw)
+    D = [d + ["cut"] if d[0] in hard and len(d) == 2 else d for d in D]
     q = []
     for e in times:
         if not q or q[-1][1] != e[1] or len(e) > 2: q.append(e)

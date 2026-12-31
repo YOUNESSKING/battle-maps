@@ -31,3 +31,6 @@ All are pages and engravings from books printed before 1900 (public domain by ag
 - No portrait known to us, so no face on the banner: Baum, Breymann, Nichols, Herrick, Warner, Knowlton, Peters, Schuyler, Lincoln, Langdon.
 - `lincoln_head.png` | Benjamin Lincoln, miniature by James Peale, 1794, The Metropolitan Museum of Art 68.222.8, public domain (open access) | toned, dark ground outside the oval filled
 - `schuyler_head.png` | Philip Schuyler, engraved by T. Kelly after John Trumbull, 1835, Library of Congress 2004666636, no known restrictions | cropped and toned
+
+## Whole pages that lie on the desk (`desk/assets/page_*.jpg`, camera leaves the map for them in d3 and d6, as in the first film)
+All scanned pages from archive.org, only toned to one warm paper colour: `page_dearborn_p6` (Dearborn 1818, `accountofbattleo00dear_1` leaf n7), `page_wilkinson_p845/p846` (Wilkinson 1816, `memoirsofmyownti01wilk` n874, n875), `page_frothingham_p142` (`historyofsiegeof00frot` n169), `page_stark_p44` (Memoir 1860, `memoirofficialco00star` n49), `page_congress_p656` (Journals of the Continental Congress vol. 8, 1907, `journalsofcontin08unit` n289, 19 August 1777).
