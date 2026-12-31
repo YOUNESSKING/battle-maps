@@ -12,7 +12,7 @@ What the film needs and this repository does not hold, and how each item is made
 | Desk renders (`desk/renders_p`, 12 files) | `desk/` | `python3 desk/scenes-src/make.py NAME`, `PLATES=1 bash tools/desk_rq_km.sh NAME` |
 | 18 desk plates | `plates/` | `python3 desk/plate_tools/render_plates.py` (list in `desk/plates.json`) |
 | Title, desk shot, rise, pull-back | `kit_shots/` | `../tools/first_light/opening_v9/opening_kit.py work/render/uv/finish build/v9_spec.json`; `first_light/tools/render_move.py`; `tools/v9_rise_km.py` |
-| Music and effects (`sound/free`) | no | `python3 tools/free_sounds_km.py`; licences in `sound/FREE_SOURCES.md` (music CC BY 4.0, the credit in the description is required) |
+| Music and effects (`sound/es`, Epidemic Sound, licensed) | no | list and ids in `sound/recordings.json`, check with `python3 tools/check_recordings.py stark`; the same eight tracks as Kings Mountain |
 | Portraits and page strips | in git | sources in `assets/media/archive/SOURCES.md` |
 
 ## What a later reader should know

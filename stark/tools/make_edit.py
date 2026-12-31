@@ -50,8 +50,8 @@ fx += [dict(t=k, sound=WM, db=-23, **{"from": 2.05, "to": 2.95}, sync="loudest",
 fx += [{"t": 27.43, "with": "v9_opening", "sound": "Tap On Paper", "db": -11, "what": "the kit pin touches the sheet"}]
 # music: the first film's eight tracks, in its order, long beds, each change 2 s before a new part, 4 s crossfades
 bed = lambda t, a, b, i=0, **o: {"track": t, "from": a, "to": b, "in": i, **o}
-beds = [bed("Down to Seconds", 0, "a-1 -2.0", 26, fade_in=1.5), bed("There Is Still Time", "a-1 -2.0", "a-7 -2.0", 32.0), bed("Mystic Denial", "a-7 -2.0", "a-12 -2.0"), bed("Incertitude", "a-12 -2.0", "b-4 -2.0", 20.0), bed("Seasick", "b-4 -2.0", "b-9 -2.0", 24.0),
-        bed("Mystic Denial", "b-9 -2.0", "b-14 -2.0"), bed("Down to Seconds", "b-14 -2.0", "b-19 -2.0", 18.0), bed("Eaux", "b-19 -2.0", "c-5 -2.0"), bed("Whispering Horizon", "c-5 -2.0", "e-1 -2.0", 0), bed("Boxes of Memories", "e-1 -2.0", "end", 1.0)]
+beds = [bed("Down to Seconds", 0, "a-1 -2.0", 26, fade_in=1.5), bed("There Is Still Time", "a-1 -2.0", "a-7 -2.0", 32.0), bed("Mystic Denial", "a-7 -2.0", "a-11 -2.0", 43.5), bed("Incertitude", "a-11 -2.0", "b-4 -2.0", 47.0), bed("Seasick", "b-4 -2.0", "b-9 -2.0", 24.0),
+        bed("Mystic Denial", "b-9 -2.0", "b-12 -2.0", 43.5), bed("There Is Still Time", "b-12 -2.0", "b-14 -2.0", 96.0), bed("Down to Seconds", "b-14 -2.0", "b-19 -2.0", 18.0), bed("Eaux", "b-19 -2.0", "c-6 -2.0"), bed("Whispering Horizon", "c-6 -2.0", "e-1 -2.0", 0), bed("Boxes of Memories", "e-1 -2.0", "end", 1.0)]
 # the fourth chapter opens over the battle (the other three are D.chapter in d2, d3 and d6)
 cards = [{"kicker": "1809", "title": "THE OTHER<br>HALF", "from": "c-10.end +0.05", "kicker_at": "c-10.end +0.3", "title_at": "c-10.end +0.5", "until": "e-1 -1.1", "lift": 0.333}]
 E = {"_": "THE EDIT of the film, WRITTEN BY tools/make_edit.py (edit that). Format: tools/README_km.md. Times are film seconds, or a paragraph id with an offset. A piece runs from its 'from' to the next piece's 'from'.",

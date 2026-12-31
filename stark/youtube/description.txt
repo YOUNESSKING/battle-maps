@@ -28,9 +28,7 @@ PICTURES AND MAPS
 Portraits: engravings from nineteenth century books. No true portrait is known to us of Baum, Breymann, Nichols, Herrick or Warner, so they have none in the film. Maps and animation made with our own software, after period plans in the Boston Public Library (Page 1775, Durnford and Medcalfe 1780). Map data: U.S. Geological Survey (elevation and the National Hydrography Dataset), U.S. Census Bureau, Natural Earth.
 
 MUSIC AND SOUND EFFECTS
-Music by Kevin MacLeod (incompetech.com): "Blue Feather", "Dark Times", "Death of Kings", "Decline", "Dissappointment", "Grim League", "Heavy Heart", "Lost Frontier", "Lost Time", "On the Passing of Time", "Oppressive Gloom", "Plaint", "Relent", "The Descent", "The Escalation"
-Licensed under Creative Commons: By Attribution 4.0
-Sound effects: Creative Commons Zero recordings and our own sound kit.
+Music from Epidemic Sound: "Down to Seconds" by Trevor Kowalski; "There Is Still Time" by John Utah; "Mystic Denial" by Anna Dager and Hanna Ekström; "Incertitude" by Hanna Ekström and Anna Dager; "Seasick" by Blue Saga; "Eaux" by Franz Gordon; "Whispering Horizon" by Victor Lundberg; "Boxes of Memories" by Franz Gordon, Hanna Ekström and Anna Dager. Sound effects from Epidemic Sound.
 
 AI DISCLOSURE
 The narration is AI-generated (synthetic voice). The maps are animated graphics. No AI-generated images of real people.

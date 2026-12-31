@@ -24,7 +24,7 @@ assert int(last[0]) * 60 + int(last[1]) < length, "last chapter is after the end
 
 BEFORE = ["Listen to the whole film once. No tool can hear tone. Names and words to check: 'ten fatigued ones' 3:41, Wasmus 11:25, 'Peters, you damned Tory' 12:55, Wolfenbüttel 13:34, Riedesel 18:19, 'Death is not the worst of evils' 20:59, and Walloomsac and Breymann wherever they come.",
           "The last screen says NEXT: THE COMMANDER YOU CHOOSE. Tell us if you want a named film there instead.",
-          "Music is by Kevin MacLeod under Creative Commons By Attribution 4.0: free for monetized videos as long as the credit stays in the description. Do not remove it. The film uses no Epidemic Sound file."]
+          "Music and recorded effects are from Epidemic Sound, as in the Kings Mountain film. The plan must be active and this channel linked on that account on the day you publish, or YouTube can claim the film. Keep the credit in the description."]
 STEPS = ["Upload the film; paste title A, the description and the tags; upload thumb_A.jpg.",
          "Tick 'altered or synthetic content'. Not made for kids.",
          "Test & Compare: thumb_B.jpg against thumb_A.jpg; titles B and C against A.",
