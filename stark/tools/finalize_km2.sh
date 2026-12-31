@@ -8,7 +8,7 @@ H=${H:-1080}; MIXB=${MIXB:-1}; SFX=""; [ "$H" = 1080 ] || SFX="_${H}p"
 if [ -n "$PILOT" ]; then N=${PILOT_NAME:-KM_pilot}; V=build/${N}_video$SFX.mp4; PA="--pilot --out $V"; WIN="--from 0 --to ${PILOT_TO:-107.2}"; else N=${NAME:-Stark}; V=build/${N}_video$SFX.mp4; PA="--out $V"; WIN=""; fi
 [ "${FINAL:-1}" = 0 ] || PA="$PA --final"
 ok=0; for i in 1 2 3; do if nice -n 10 python3 tools/assemble_km.py $PA --height $H; then ok=1; break; fi; sleep 45; done; [ $ok = 1 ]    # retries: a render may be replaced while it is read
-python3 tools/air_curves_km.py $V    # the dive wind follows the camera of THIS picture, so it is measured before the mix
+if grep -q "\"air\"" build/edit.json; then python3 tools/air_curves_km.py $V; fi    # only films whose dive wind follows the camera; this film uses the first film's own dive sound
 mk(){ # mix letter
   nice -n 10 python3 tools/mix_$1_km.py $WIN $MIXARGS --out build/${N}_mix_$2.wav
   ffmpeg -v error -y -i $V -i build/${N}_mix_$2.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart build/${N}_$2$SFX.part.mp4; mv build/${N}_$2$SFX.part.mp4 build/${N}_$2$SFX.mp4; }
