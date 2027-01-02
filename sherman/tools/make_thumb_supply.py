@@ -1,6 +1,7 @@
 """Sherman thumbnail "NO SUPPLY LINE" in the look of our five hits (painted aerial, blocks, one arrow, big face, red band).
 Base = our own sherman-thumb-B-cut-loose.jpg: old arrows and band painted out. No paid tools.
-usage (repo root): python3 sherman/tools/make_thumb_supply.py "NO SUPPLY LINE" OUT.jpg [A|B]   (A = arrow above the cut railroad; B = first version)"""
+usage (repo root): python3 sherman/tools/make_thumb_supply.py "NO SUPPLY LINE" OUT.jpg [A|B|T troops.png]   (B = first version; A = arrow above the cut railroad;
+T = first version with the 3D soldiers of thumb_troops_blender.py)"""
 import sys, math, re, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageOps, ImageChops
 word, out = sys.argv[1], sys.argv[2]; lay = sys.argv[3] if len(sys.argv) > 3 else 'A'
@@ -12,6 +13,8 @@ z = np.zeros((H, W), np.uint8)
 cv2.polylines(z, [np.array([(122, 320), (135, 400), (170, 460), (230, 500), (300, 520), (435, 530)])], False, 255, 46)
 cv2.fillPoly(z, [np.array([(92, 365), (122, 300), (160, 360)])], 255)
 cv2.polylines(z, [np.array([(500, 238), (560, 240), (620, 255), (665, 285), (695, 338)])], False, 255, 40)
+if lay == 'T':   # the old flat unit blocks go too
+    for x0, y0, x1, y1 in [(18, 396, 54, 440), (66, 494, 102, 520), (94, 514, 134, 540), (412, 216, 454, 244), (16, 238, 84, 276), (592, 210, 670, 238)]: z[y0:y1, x0:x1] = 255
 b = cv2.inpaint(b, z, 9, cv2.INPAINT_TELEA)
 g = b.astype(np.float32); n = cv2.GaussianBlur(rng.normal(0, 26, (H, W)).astype(np.float32), (0, 0), 1.6) * 2
 zf = cv2.GaussianBlur(z, (0, 0), 5)[..., None] / 255.; g += n[..., None] * zf
@@ -21,12 +24,18 @@ hsv = np.array(im.convert("HSV")).astype(np.float32); yy, xx = np.mgrid[0:H, 0:W
 hair = ((xx > 890) & (yy < 300) & (hsv[..., 1] > 130) & (hsv[..., 0] < 25)); hm = cv2.GaussianBlur(hair.astype(np.float32), (0, 0), 3)
 hsv[..., 1] *= 1 - 0.42 * hm; im = Image.fromarray(hsv.astype(np.uint8), "HSV").convert("RGB")
 a = np.array(im).astype(np.float32); m = np.clip((880 - xx) / 90., 0, 1)[..., None]
-a2 = 255 * (a / 255) ** 0.70 * np.array([1.14, 1.0, 0.76]); a = a * (1 - m) + np.clip(a2, 0, 255) * m
+a2 = 255 * (a / 255) ** (0.72 if lay == 'T' else 0.70) * np.array([1.10, 1.0, 0.84] if lay == 'T' else [1.14, 1.0, 0.76]); a = a * (1 - m) + np.clip(a2, 0, 255) * m
 im = ImageEnhance.Contrast(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))).enhance(1.12).convert("RGBA")
 J0 = lambda k: int(rng.integers(-k, k))
 src = open("marion/tools/make_thumb_backdoor.py").read()           # same arrow, blocks and tags as the Marion hit
 for name in ("formation", "grunge_arrow", "parchment"): exec(re.search(rf"^def {name}\(.*?(?=^\S)", src, re.S | re.M)[0])
-if lay == 'B':
+if lay == 'T':
+    im = grunge_arrow(im, [(345, 395), (480, 505), (640, 500), (862, 345)], 40, 62)
+    tr = Image.open(sys.argv[4]).convert("RGBA").resize((W, H), Image.LANCZOS)
+    tr = Image.merge("RGBA", (*Image.fromarray(np.clip(np.array(ImageEnhance.Color(ImageEnhance.Contrast(tr.convert("RGB")).enhance(1.12)).enhance(.84)) * [1.06, 1., .90], 0, 255).astype(np.uint8)).split(), tr.split()[3]))
+    im = Image.alpha_composite(im, tr)
+    im = parchment(im, (165, 165), ["ATLANTA"], 36); im = parchment(im, (462, 312), ["TO THE SEA"], 36)
+elif lay == 'B':
     for x, y, c, r, an in [(180, 385, 5, 3, .55), (285, 452, 5, 3, .35), (400, 490, 5, 2, .12)]: im = formation(im, (x, y), (38, 78, 168), c, r, 15, 10, 4, an)
     for x, y in [(596, 203)]: im = formation(im, (x, y), (176, 34, 40), 5, 3, 13, 8, 4, .1)
     im = grunge_arrow(im, [(345, 395), (480, 505), (640, 500), (862, 345)], 40, 62)
