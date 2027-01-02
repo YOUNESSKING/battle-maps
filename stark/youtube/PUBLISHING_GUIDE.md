@@ -8,10 +8,10 @@ Battle 32. Made by make_publish_guide_st.py from the text files in this folder.
 ## Before you upload
 - Listen to the whole film once. No tool can hear tone. Names and words to check: 'ten fatigued ones' 3:41, Wasmus 11:25, 'Peters, you damned Tory' 12:55, Wolfenbüttel 13:34, Riedesel 18:19, 'Death is not the worst of evils' 20:59, and Walloomsac and Breymann wherever they come.
 - The last screen says NEXT: THE COMMANDER YOU CHOOSE. Tell us if you want a named film there instead.
-- Music is by Kevin MacLeod under Creative Commons By Attribution 4.0: free for monetized videos as long as the credit stays in the description. Do not remove it. The film uses no Epidemic Sound file.
+- Music and recorded effects are from Epidemic Sound, as in the Kings Mountain film. The plan must be active and this channel linked on that account on the day you publish, or YouTube can claim the film. Keep the credit in the description.
 
 ## The film
-- Stark_cut4_A_720p.mp4
+- Stark_master_A_1080p.mp4
 - Running time 21:40
 
 ## Titles
@@ -77,9 +77,7 @@ PICTURES AND MAPS
 Portraits: engravings from nineteenth century books. No true portrait is known to us of Baum, Breymann, Nichols, Herrick or Warner, so they have none in the film. Maps and animation made with our own software, after period plans in the Boston Public Library (Page 1775, Durnford and Medcalfe 1780). Map data: U.S. Geological Survey (elevation and the National Hydrography Dataset), U.S. Census Bureau, Natural Earth.
 
 MUSIC AND SOUND EFFECTS
-Music by Kevin MacLeod (incompetech.com): "Blue Feather", "Dark Times", "Death of Kings", "Decline", "Dissappointment", "Grim League", "Heavy Heart", "Lost Frontier", "Lost Time", "On the Passing of Time", "Oppressive Gloom", "Plaint", "Relent", "The Descent", "The Escalation"
-Licensed under Creative Commons: By Attribution 4.0
-Sound effects: Creative Commons Zero recordings and our own sound kit.
+Music from Epidemic Sound: "Down to Seconds" by Trevor Kowalski; "There Is Still Time" by John Utah; "Mystic Denial" by Anna Dager and Hanna Ekström; "Incertitude" by Hanna Ekström and Anna Dager; "Seasick" by Blue Saga; "Eaux" by Franz Gordon; "Whispering Horizon" by Victor Lundberg; "Boxes of Memories" by Franz Gordon, Hanna Ekström and Anna Dager. Sound effects from Epidemic Sound.
 
 AI DISCLOSURE
 The narration is AI-generated (synthetic voice). The maps are animated graphics. No AI-generated images of real people.

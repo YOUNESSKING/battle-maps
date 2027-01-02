@@ -11,7 +11,7 @@ P=(); for r in "${RS[@]}"; do set -- $r; nice -n 5 python3 tools/assemble_km.py 
 for p in "${P[@]}"; do wait $p || { echo "a part failed: see logs/master_part_*.log"; exit 1; }; done; rm -f build/${N}_part_*.mp4; date -u +%H:%M:%S
 nice -n 5 python3 tools/assemble_km.py --final --height 1080 --out $V | tail -3
 [ "$(ffprobe -v error -select_streams v -show_entries stream=color_space -of csv=p=0 $V | tr -d ,)" = bt709 ]
-python3 tools/air_curves_km.py $V | tail -3      # the dive wind follows the camera of THIS picture: measured before the mix
+if python3 -c "import json,sys; sys.exit('air' not in json.load(open('build/edit.json')))"; then python3 tools/air_curves_km.py $V | tail -3; fi      # only a film with an "air" block; this one has the first film's own dive sounds      # the dive wind follows the camera of THIS picture: measured before the mix
 for L in -3.0 -3.4 -3.8 -4.2; do
   TP_LIMIT=$L python3 tools/mix_a_km.py --out build/${N}_mix.wav > logs/master_mix.log 2>&1; grep "MIX A" logs/master_mix.log
   ffmpeg -v error -y -i $V -i build/${N}_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -movflags +faststart $O.part.mp4
