@@ -215,3 +215,8 @@ Ferry name; Chattahoochee crossing 8-9 Jul at Sope Creek; Johnston relieved 17 v
 Milledgeville 22 vs 23 Nov; Confederates splitting to cover Macon and Augusta (Trudeau not reached); Griswoldville Confederate losses (523 vs
 1,100); Fort McAllister Union losses (92-134); Johnston restored 22-23 Feb 1865; Raleigh 13 Apr; the Julius Caesar attribution; Lincoln
 "hole" wording; Atlanta campaign casualties (31,687 vs 37,081 vs ABT 34,500).
+
+## Thumbnail G "HIS OWN BRIDGE" (2 Jan 2027)
+- 13 Nov 1864: Sherman's engineers "brought down the Western & Atlantic bridge over the Chattahoochee, which Northerners had rebuilt on wooden beams months earlier, after the Rebels had destroyed it" (Civil War News, April 2016, "The Burning of Atlanta: What Really Happened?", page read).
+- Burned: Maj. James L. Orr's diary, Acworth, 13 Nov 1864, "Bridge over Chattahoochie burned" (researchonline.net, Burning of Acworth). Single transcription, seen only in a search quote, page not opened. Enough for the picture; do not let the narrator say "burned" as firm fact until the page is read.
+- The scene itself (army beside the burning bridge, night, river bank) is an illustration.
