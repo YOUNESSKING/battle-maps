@@ -1,9 +1,9 @@
 """Sherman thumbnail "NO SUPPLY LINE" in the look of our five hits (painted aerial, blocks, one arrow, big face, red band).
 Base = our own sherman-thumb-B-cut-loose.jpg: old arrows and band painted out. No paid tools.
-usage (repo root): python3 sherman/tools/make_thumb_supply.py "NO SUPPLY LINE" OUT.jpg"""
+usage (repo root): python3 sherman/tools/make_thumb_supply.py "NO SUPPLY LINE" OUT.jpg [A|B]   (A = arrow above the cut railroad; B = first version)"""
 import sys, math, re, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageOps, ImageChops
-word, out = sys.argv[1], sys.argv[2]
+word, out = sys.argv[1], sys.argv[2]; lay = sys.argv[3] if len(sys.argv) > 3 else 'A'
 W, H = 1280, 720; AN = "marion/tools/Anton-Regular.ttf"; SERB = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 rng = np.random.default_rng(8); np.random.seed(8)
 b = cv2.imread("sherman/youtube/thumb/sherman-thumb-B-cut-loose.jpg")
@@ -21,19 +21,39 @@ hsv = np.array(im.convert("HSV")).astype(np.float32); yy, xx = np.mgrid[0:H, 0:W
 hair = ((xx > 890) & (yy < 300) & (hsv[..., 1] > 130) & (hsv[..., 0] < 25)); hm = cv2.GaussianBlur(hair.astype(np.float32), (0, 0), 3)
 hsv[..., 1] *= 1 - 0.42 * hm; im = Image.fromarray(hsv.astype(np.uint8), "HSV").convert("RGB")
 a = np.array(im).astype(np.float32); m = np.clip((880 - xx) / 90., 0, 1)[..., None]
-a2 = 255 * (a / 255) ** 0.72 * np.array([1.10, 1.0, 0.84]); a = a * (1 - m) + np.clip(a2, 0, 255) * m
+a2 = 255 * (a / 255) ** 0.70 * np.array([1.14, 1.0, 0.76]); a = a * (1 - m) + np.clip(a2, 0, 255) * m
 im = ImageEnhance.Contrast(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))).enhance(1.12).convert("RGBA")
+J0 = lambda k: int(rng.integers(-k, k))
 src = open("marion/tools/make_thumb_backdoor.py").read()           # same arrow, blocks and tags as the Marion hit
 for name in ("formation", "grunge_arrow", "parchment"): exec(re.search(rf"^def {name}\(.*?(?=^\S)", src, re.S | re.M)[0])
-for x, y, c, r, an in [(180, 385, 5, 3, .55), (285, 452, 5, 3, .35), (400, 490, 5, 2, .12)]: im = formation(im, (x, y), (38, 78, 168), c, r, 15, 10, 4, an)
-for x, y in [(596, 203)]: im = formation(im, (x, y), (176, 34, 40), 5, 3, 13, 8, 4, .1)
-im = grunge_arrow(im, [(345, 395), (480, 505), (640, 500), (862, 345)], 40, 62)
-im = parchment(im, (165, 165), ["ATLANTA"], 36); im = parchment(im, (462, 312), ["TO THE SEA"], 36)
+if lay == 'B':
+    for x, y, c, r, an in [(180, 385, 5, 3, .55), (285, 452, 5, 3, .35), (400, 490, 5, 2, .12)]: im = formation(im, (x, y), (38, 78, 168), c, r, 15, 10, 4, an)
+    for x, y in [(596, 203)]: im = formation(im, (x, y), (176, 34, 40), 5, 3, 13, 8, 4, .1)
+    im = grunge_arrow(im, [(345, 395), (480, 505), (640, 500), (862, 345)], 40, 62)
+    im = parchment(im, (165, 165), ["ATLANTA"], 36); im = parchment(im, (462, 312), ["TO THE SEA"], 36)
+else:
+    # fire glow: the burning pixels light the smoke and the ground around them
+    px = np.array(im.convert("RGB")).astype(np.float32); fire = ((px[..., 0] > 190) & (px[..., 0] > px[..., 2] * 1.9) & (xx < 560) & (yy < 440)).astype(np.float32)
+    g1 = cv2.GaussianBlur(fire, (0, 0), 7) * 1.5 + cv2.GaussianBlur(fire, (0, 0), 34) * 3.2
+    px = 255 - (255 - px) * (1 - np.clip(g1, 0, .8)[..., None] * np.array([1.0, .50, .12]))
+    # the wrecked railroad: lighter and sharper, so "no supply line" is something you can see
+    zr = np.zeros((H, W), np.float32); cv2.ellipse(zr, (632, 425), (135, 125), 0, 0, 360, 1, -1); zr = cv2.GaussianBlur(zr, (0, 0), 28)[..., None]
+    sh = np.clip(px * 1.7 - cv2.GaussianBlur(px, (0, 0), 2.2) * 0.7, 0, 255); px = px * (1 - zr) + np.clip(sh * 1.18 + 4, 0, 255) * zr
+    im = Image.fromarray(np.clip(px, 0, 255).astype(np.uint8)).convert("RGBA")
+    BL = (44, 92, 200)   # Sherman's army: dense formations, like the Thomas and Morgan thumbnails
+    for x, y, c, r, an in [(30, 372, 6, 4, .42), (14, 452, 6, 4, .40), (168, 425, 7, 5, .30), (318, 455, 7, 4, .10), (452, 420, 5, 4, -.22)]:
+        im = formation(im, (x, y), BL, c, r, 15, 10, 4, an)
+    im = grunge_arrow(im, [(395, 350), (530, 392), (690, 375), (868, 232)], 36, 66)
+    c0 = (628, 452); L = Image.new("RGBA", im.size); d = ImageDraw.Draw(L)   # red cross on the cut track
+    for dx, dy in ((50, 42), (50, -42)):
+        for k in range(-9, 10): d.line([(c0[0] - dx + J0(4), c0[1] - dy + k), (c0[0] + dx + J0(4), c0[1] + dy + k)], fill=(222, 24, 30, 255), width=3)
+    sd = Image.new("RGBA", im.size); sd.paste((0, 0, 0, 190), (4, 6), L.split()[3]); im = Image.alpha_composite(im, sd.filter(ImageFilter.GaussianBlur(5))); im = Image.alpha_composite(im, L)
+    im = parchment(im, (90, 150), ["ATLANTA"], 38); im = parchment(im, (498, 212), ["TO THE SEA"], 38)
 # red band over the old one
 f = ImageFont.truetype(AN, 142); tw = ImageDraw.Draw(im).textlength(word, font=f); x1 = int(max(tw + 95, 862))
 m = Image.new("L", (W, H), 0); J = lambda k: int(rng.integers(-k, k))
-d = ImageDraw.Draw(m); top = 536 + np.cumsum(rng.normal(0, 1.3, 1300)) * .5
-for y in range(534, 724, 9):   # brush strokes of uneven length with tapered ends, like the band of the hits
+d = ImageDraw.Draw(m); top = 529 + 5 * np.sin(np.arange(1300) / 31.) * np.sin(np.arange(1300) / 83.) + rng.normal(0, 1.6, 1300)
+for y in range(522, 724, 9):   # brush strokes of uneven length with tapered ends, like the band of the hits
     e = x1 - 30 + J(22); d.polygon([(0, y - 6), (e - 40, y - 6), (e, y + J(3)), (e - 46, y + 6), (0, y + 6)], fill=255)
 for x in range(0, x1 + 30): d.line([(x, 500), (x, int(top[x]))], fill=0)
 im.paste((192, 24, 30, 255), (0, 0), m.filter(ImageFilter.GaussianBlur(1)))
