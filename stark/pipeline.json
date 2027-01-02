@@ -31,7 +31,8 @@
    "banner-burgoyne-2": "comes down from Canada with his column, whole in the picture about 1.8 s later; looked at in the film",
    "place-fort_edward": "slip, name or movement 4 frames (0.1 s) before the word",
    "a-rider-in-the-middle-of-the-sermon": "the slip comes 0.4 s into its own sentence; looked at in the film",
-   "date-july-1777-2": "date slip 6 frames (0.2 s) before the word"
+   "date-july-1777-2": "date slip 6 frames (0.2 s) before the word",
+   "banner-stark-quits": "banner lands while the camera is still gliding back from the desk page: it slides into the picture 0.3 s after the word, whole and readable for 2 s; looked at in the master (7:00)"
   },
   "d4": {
    "banner-stark": "rides in from the frame's edge with his column, whole 0.8 s later; looked at in the film",
@@ -82,7 +83,13 @@
    "the-army-from-canada": "slip, name or movement 12 frames (0.4 s) before the word"
   }
  },
- "qa_accept": [],
+ "qa_accept": [
+  {
+   "at": 118.1,
+   "kind": "black",
+   "why": "the MOVE ONE chapter card, 0.6 s on dark before its title lights up"
+  }
+ ],
  "sample": {
   "file": "build/stark_sample.mp4",
   "owner_said": "It meant to prove everything. Prove everything. The usual pipeline with the critics.",

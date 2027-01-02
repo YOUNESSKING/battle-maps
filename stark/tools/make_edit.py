@@ -56,7 +56,7 @@ beds = [bed("Down to Seconds", 0, "a-1 -2.0", 26, fade_in=1.5), bed("There Is St
 cards = [{"kicker": "1809", "title": "THE OTHER<br>HALF", "from": "c-10.end +0.05", "kicker_at": "c-10.end +0.3", "title_at": "c-10.end +0.5", "until": "e-1 -1.1", "lift": 0.333}]
 E = {"_": "THE EDIT of the film, WRITTEN BY tools/make_edit.py (edit that). Format: tools/README_km.md. Times are film seconds, or a paragraph id with an offset. A piece runs from its 'from' to the next piece's 'from'.",
      "tail": 16, "tail_live": 1, "tail_zoom": .04, "end_fade": 1.5, "key_rows": [["blue", "AMERICANS"], ["red", "BRITISH AND GERMANS"]], "pieces": P, "switches": {"v9_opening": "build/v9/opening.mp4"}, "patches": [], "passes": passes, "clips": clips, "furniture_patch": {},
-     "overlays": [], "cards": cards, "date_track": [[S("k-3"), None], [S("k-6"), None]], "fx": fx, "beds": beds}
+     "overlays": [], "cards": cards, "date_track": [[S("k-3"), None], [S("k-6"), None]], "fx": fx, "beds": beds, "fill_rests": [1152.0, 1222.3]}
 json.dump(E, open("build/edit.json", "w"), indent=1, ensure_ascii=False)
 def fu(s, first, dates, time=(), key=(), hide=()): t0 = S(first); q = lambda x: x if x is None or isinstance(x, str) else r(x - t0); return dict(scene=s, date=[[max(0, r(a - t0)), b] for a, b in dates], time=[[r(a - t0), b] for a, b in time], key=[[r(k[0] - t0), r(k[1] - t0), *k[2:]] for k in key], hide=[[r(a - t0), r(b - t0)] for a, b in hide])
 A, B, C = "17 JUNE 1775", "16 AUGUST 1777", "12 OCTOBER 1777"; K = lambda k, a=2, b=11: [(S(k) + a, S(k) + b)]

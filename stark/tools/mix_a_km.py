@@ -48,19 +48,20 @@ mu *= (db(2.0 * gap) * (1 - (1 - db(-4)) * env))[:, None]                       
 _h = SR // 10; _m = n // _h; _e = np.array([rms(mu[i * _h:(i + 1) * _h]) for i in range(_m)]) ** 2; _d = dB(np.sqrt(uniform_filter1d(_e, 15, mode="nearest"))); _ref = np.median(_d); _g = np.clip(_ref - 4 - _d, 0, 22)
 _t = T0 + np.arange(_m) * .1; _g[(_t < 1.5) | (_t > L["n"] / 30 - 2.2)] = 0; _g = uniform_filter1d(maximum_filter1d(_g, 9), 13, mode="nearest"); mu *= db(np.interp(np.arange(n), np.arange(_m) * _h + _h / 2, _g)).astype(np.float32)[:, None]
 # short rests of the music (0.25 to 2 s, e.g. the whole band stops for a beat) are filled with the bed's own echo: gate K1 heard three of them as holes when the voice paused there too
-def echo_rests(mu):
+def echo_rests(mu, only=None):
     from scipy.signal import fftconvolve
-    h = SR // 50; m = n // h; e = dB(np.sqrt((mu[:m * h].reshape(m, -1) ** 2).mean(1)) + 1e-9); ref = np.median(e); i = 100; done = []; rg = np.random.default_rng(7); L_ = int(2.2 * SR)
+    h = SR // 50; m = n // h; e = dB(np.sqrt((mu[:m * h].reshape(m, -1) ** 2).mean(1)) + 1e-9); ref = np.median(e); i = 100; done = []; dp = 13 if only is None else 7; rg = np.random.default_rng(7); L_ = int(2.2 * SR)
     ir = (rg.standard_normal((L_, 2)) * np.exp(-np.arange(L_) / SR * 2.6)[:, None]).astype(np.float32); ir[:int(.02 * SR)] = 0
     while i < m - 200:
-        if e[i] >= ref - 13: i += 1; continue
+        if e[i] >= ref - dp: i += 1; continue
         j = i
-        while j < m - 200 and e[j] < ref - 13: j += 1
-        if 12 <= j - i <= 100 and env[i * h:j * h].mean() < .5:          # only where the voice pauses too: every other rest stays as the composer wrote it
+        while j < m - 200 and e[j] < ref - dp: j += 1
+        if (12 if only is None else 5) <= j - i <= 100 and (only is not None or env[i * h:j * h].mean() < .5) and (only is None or any(i / 50 - .6 <= t - T0 <= j / 50 + .6 for t in only)):          # only where the voice pauses too: every other rest stays as the composer wrote it
             a, b = i * h, j * h; s = max(0, a - 3 * SR); f = int(.12 * SR); q0, q1 = a - f, min(n, b + f); wet = np.stack([fftconvolve(mu[s:q1, c], ir[:, c])[q0 - s:q1 - s] for c in (0, 1)], 1); wet *= db(ref - 3) / rms(wet[f:-f])
             w = np.ones(q1 - q0); w[:f] = np.sin(np.linspace(0, np.pi / 2, f)) ** 2; w[-f:] = np.cos(np.linspace(0, np.pi / 2, f)) ** 2; mu[q0:q1] += (wet * w[:, None]).astype(np.float32); done.append(round(T0 + a / SR, 1))
         i = j
     print(f"rests of the music filled with its own echo: {len(done)} at", done); return mu
+if L['E'].get('fill_rests'): mu = echo_rests(mu, L['E']['fill_rests'])          # the rests named in edit.json only (gate K1: music and voice silent together)
 if L['E'].get('air'): mu = echo_rests(mu)          # only with the free sounds; the first film's mix has none
 MW = SR * 2; mw = np.array([dB(rms(mu[j:j + MW])) for j in range(0, n - MW + 1, SR // 2)])                 # the music stem alone, 2 s windows every 0.5 s
 inn = np.array([(T0 + j * .5 >= 2) and (T0 + j * .5 + 2 <= L["n"] / 30 - 4) for j in range(len(mw))]); od = [j for j in np.argsort(mw) if inn[j]]; q5 = []
@@ -129,6 +130,14 @@ x *= g
 GUN_OVER = float(os.environ.get("GUN_OVER", "99"))              # 99 = off, as in the first film (the owner heard glitches: turning shots down in 50 ms steps was one of them). A shot that falls ON a word: at most this many dB louder than that word (critic B, rounds 2 and 3); in the rests between words the guns stay as they are
 ge = q(x); gm = (ge > vv * db(GUN_OVER)) & (vv > db(-36)); ga = np.where(gm, vv * db(GUN_OVER) / np.maximum(ge, 1e-9), 1); ga = np.maximum(ga, db(-12)); ga = np.minimum(np.minimum(ga, np.roll(ga, 1)), np.roll(ga, -1))
 x *= np.interp(np.arange(n), np.arange(len(ga)) * w, ga).astype(np.float32)[:, None]; print(f"guns over a word turned down in {int(gm.sum())} slots of 50 ms, by up to {-20 * np.log10(ga.min()):.1f} dB")
+# a gun's peak that would push the whole film into the last limiter takes the voice down with it (gate A12: 36 dips of 3 to 6 dB): only the gun gives way, for the milliseconds of its peak (5 ms look-ahead, 80 ms back)
+from scipy.ndimage import minimum_filter1d; from scipy.signal import lfilter
+pre_ = a.out + ".g.wav"; sf.write(pre_, mix + x + kit, SR, subtype="FLOAT"); C_ = db(float(os.environ.get("TP_LIMIT", "-3.0")) - .7 + 14 + S.lufs(pre_)[0]); os.remove(pre_)
+r_ = np.abs(mix + kit).max(1); p_ = np.abs(x).max(1); g_ = np.where(r_ + p_ > C_, np.clip((C_ - r_) / np.maximum(p_, 1e-9), .12, 1), 1).astype(np.float32); g_ = minimum_filter1d(g_, int(.010 * SR))
+c_ = np.exp(-1 / (.08 * SR)); red = 1 - g_; out_ = np.empty_like(red); y_ = 0.0
+for j in range(0, n, SR * 30):          # release: the reduction falls back over 80 ms (peak hold, exponential), block by block
+    b_ = red[j:j + SR * 30]; lg = np.maximum.accumulate(np.log(np.maximum(np.r_[y_, b_], 1e-9)) + np.arange(len(b_) + 1) * (1 - 0) / (.08 * SR)) - np.arange(len(b_) + 1) / (.08 * SR); q_ = np.exp(lg)[1:]; out_[j:j + len(b_)] = q_; y_ = float(q_[-1])
+g_ = uniform_filter1d(1 - out_, int(.005 * SR)).astype(np.float32); x *= g_[:, None]; print(f"gun peaks held under the limiter: {float((g_ < .9).mean()) * n / SR:.1f} s of the film turned down by more than 1 dB, at most {-20 * np.log10(g_.min()):.1f} dB"); del r_, p_, red, out_, g_
 mix += x; del x                                       # the gun stem = the locked mix without its voice, same balance against the voice
 mix += kit; del kit
 pre = a.out + ".pre.wav"; sf.write(pre, mix, SR, subtype="FLOAT")

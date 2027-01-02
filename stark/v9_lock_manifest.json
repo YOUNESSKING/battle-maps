@@ -68,7 +68,13 @@
  "word_times": "audio/word_times.json",
  "labels": [],
  "cards": [],
- "cuts": [],
+ "cuts": [
+  86.83,
+  91.23,
+  145.8,
+  499.17,
+  554.63
+ ],
  "flags": {
   "year": 1777,
   "drawn": [
